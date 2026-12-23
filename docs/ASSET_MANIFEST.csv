@@ -1,0 +1,81 @@
+﻿asset_id,group,phase,concept_file,views,status,notes
+chr_hero_bup,hero,MVP available,concepts/heroes/hero_bup.webp,5 views; render sides from model,user reference / source mesh unverified,Preserve model and design. Verify GLB rig and triangle count.
+chr_hero_gam,hero,MVP available,concepts/heroes/hero_gam.webp,5 views; render sides from model,user reference / source mesh unverified,Preserve model and design. Verify GLB rig and triangle count.
+chr_hero_meo,hero,MVP available,concepts/heroes/hero_meo.webp,5 views; render sides from model,user reference / source mesh unverified,Preserve model and design. Verify GLB rig and triangle count.
+chr_hero_roc,hero,MVP available,concepts/heroes/hero_roc.webp,5 views; render sides from model,user reference / source mesh unverified,Preserve model and design. Verify GLB rig and triangle count.
+chr_hero_veo,hero,MVP available,concepts/heroes/hero_veo.webp,5 views; render sides from model,user reference / source mesh unverified,Preserve model and design. Verify GLB rig and triangle count.
+pet_stone_monkey,creature,P2,concepts/creatures/pet_stone_monkey_turnaround.png,7 views,concept review,Mesh/rig pending; pickup only; no pet combat
+enemy_rock_lizard,creature,P1,concepts/creatures/enemy_rock_lizard_turnaround.png,7 views,concept review,Mesh/rig pending; chase/bite
+enemy_wild_boar,creature,P1,concepts/creatures/enemy_wild_boar_turnaround.png,7 views,concept review,Mesh/rig pending; telegraph charge
+enemy_wild_monkey,creature,P1,concepts/creatures/enemy_wild_monkey_turnaround.png,7 views,concept review,Mesh/rig pending; ranged throw
+elite_stone_rhino,creature,P2,concepts/creatures/elite_stone_rhino_turnaround.png,7 views,concept review,Mesh/rig pending; charge and recover
+boss_stonehorn_king,creature,P2,concepts/creatures/boss_stonehorn_king_turnaround.png,7 views,concept review,Mesh/rig pending; sweep charge stomp; chest core
+npc_chief_guide,creature,P2,concepts/creatures/npc_chief_guide_turnaround.png,7 views,concept review,Mesh/rig pending; stationary guide; staff prop separately
+wp_pebble,weapon,P1,concepts/weapons/wp_pebble_turnaround.png,7 views,concept review,base damage 20; 0.8s
+wp_fire_bomb,weapon,P1,concepts/weapons/wp_fire_bomb_turnaround.png,7 views,concept review,AoE 2m + Burn; 30 damage; 2s
+wp_oil_flask,weapon,P1,concepts/weapons/wp_oil_flask_turnaround.png,7 views,concept review,Oil; 8 damage; 3s
+env_tree_canopy_a,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_tree_canopy_b,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_tree_fern,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_fern_cluster,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_grass_tuft,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_bush_berries,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_rock_small,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_boulder_moss,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_hollow_log,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_rock_wall,environment,P2,concepts/environment/env_forest_nature_modular.png,3/4 atlas,concept review,Modular; simplify decorative motifs and collision.
+env_dirt_edge_tile,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_grass_tile,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_dirt_curve_tile,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_stepping_stone,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_fence,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_gate_keystone,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_checkpoint,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_chest,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_stone_deposit,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_wood_pile,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_craft_station,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_chief_tent,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_pet_pen,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_storage_hut,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_welcome_sign,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_boss_gate,environment,P2,concepts/environment/env_boss_gate_turnaround.png,7 views,concept review,"Fixed gate, separate barrier; validate opening/collider."
+fx_hit,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_burn,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_oil,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_fire_oil_explosion,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_xp,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_coin_drop,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_loot,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_warning_fan,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_warning_line,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+fx_warning_circle,vfx,P1/P2,concepts/vfx/combat_vfx_board.png,3/4 atlas,concept review,Implement shader/particles; not runtime sprites.
+ui_gold,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_gem,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_stone,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_wood,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_bone,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_xp,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_heart,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_chest,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_key,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_shield,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_pause,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_settings,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_back,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_check,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_close,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_oil,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_fire,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_fire_bomb,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_hammer,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_lightning,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_speed,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_map,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_quest,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_paw,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+ui_craft,ui,P2,concepts/ui/ui_icon_atlas.png,5x5 grid,concept review,Separate alpha and optimize.
+scene_rung_soi,environment,P2,concepts/environment/scene_rung_soi_gameplay.png,board,concept review,Gameplay camera target; build level not baked scene.
+ui_hud,ui,P2,concepts/ui/ui_hud_high_fidelity.png,board,concept review,HUD high-fidelity reference only.
+ui_screen_flow,ui,P2,concepts/ui/ui_screens_board.png,board,concept review,Level up inventory craft boss result.
+boss_attack_storyboard,creature,P2,concepts/creatures/boss_attack_storyboard.png,board,concept review,Three attack sequences; use GDD phase rules.
