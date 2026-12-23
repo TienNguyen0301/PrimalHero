@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "status": "proposed_graybox_not_balanced",
+  "coordinates": "[x,z] in meters",
+  "areas": [
+    {
+      "id": "forest_of_pebbles",
+      "name": "Rừng Sỏi",
+      "bounds_m": [
+        60,
+        60
+      ],
+      "entry": [
+        0,
+        25
+      ],
+      "checkpoint": [
+        0,
+        20
+      ],
+      "enemy_clusters": [
+        {
+          "center": [
+            -14,
+            10
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            12,
+            -3
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            -9,
+            -16
+          ],
+          "radius": 4
+        }
+      ],
+      "chest": [
+        13,
+        17
+      ],
+      "collection": [
+        -20,
+        -6
+      ],
+      "boss_gate": [
+        0,
+        -26
+      ],
+      "boss_id": "stonehorn_king",
+      "hazards": [],
+      "boss_scene_separate": true,
+      "boss_arena_seed_diameter_m": 28
+    },
+    {
+      "id": "bone_marsh",
+      "name": "Đầm Xương",
+      "bounds_m": [
+        60,
+        60
+      ],
+      "entry": [
+        0,
+        25
+      ],
+      "checkpoint": [
+        0,
+        20
+      ],
+      "enemy_clusters": [
+        {
+          "center": [
+            12,
+            12
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            -12,
+            0
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            9,
+            -15
+          ],
+          "radius": 4
+        }
+      ],
+      "chest": [
+        -9,
+        17
+      ],
+      "collection": [
+        18,
+        -14
+      ],
+      "boss_gate": [
+        0,
+        -26
+      ],
+      "boss_id": "bogbone_crocodile",
+      "hazards": [
+        {
+          "kind": "poison_pool",
+          "center": [
+            -20,
+            -8
+          ],
+          "radius": 5
+        },
+        {
+          "kind": "shallow_water",
+          "center": [
+            20,
+            0
+          ],
+          "radius": 7
+        }
+      ],
+      "boss_scene_separate": true,
+      "boss_arena_seed_diameter_m": 28
+    },
+    {
+      "id": "volcano",
+      "name": "Núi Lửa",
+      "bounds_m": [
+        60,
+        60
+      ],
+      "entry": [
+        0,
+        25
+      ],
+      "checkpoint": [
+        0,
+        20
+      ],
+      "enemy_clusters": [
+        {
+          "center": [
+            -12,
+            13
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            14,
+            1
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            -11,
+            -15
+          ],
+          "radius": 4
+        }
+      ],
+      "chest": [
+        13,
+        18
+      ],
+      "collection": [
+        -19,
+        0
+      ],
+      "boss_gate": [
+        0,
+        -26
+      ],
+      "boss_id": "volcanic_tortoise",
+      "hazards": [
+        {
+          "kind": "lava_channel",
+          "center": [
+            -24,
+            0
+          ],
+          "radius": 5
+        },
+        {
+          "kind": "steam_vent",
+          "center": [
+            20,
+            -10
+          ],
+          "radius": 3
+        }
+      ],
+      "boss_scene_separate": true,
+      "boss_arena_seed_diameter_m": 28
+    },
+    {
+      "id": "ice_plains",
+      "name": "Băng Nguyên",
+      "bounds_m": [
+        60,
+        60
+      ],
+      "entry": [
+        0,
+        25
+      ],
+      "checkpoint": [
+        0,
+        20
+      ],
+      "enemy_clusters": [
+        {
+          "center": [
+            11,
+            15
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            -14,
+            0
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            10,
+            -16
+          ],
+          "radius": 4
+        }
+      ],
+      "chest": [
+        -16,
+        19
+      ],
+      "collection": [
+        17,
+        -9
+      ],
+      "boss_gate": [
+        0,
+        -26
+      ],
+      "boss_id": "frost_mammoth",
+      "hazards": [
+        {
+          "kind": "slippery_ice",
+          "center": [
+            0,
+            0
+          ],
+          "radius": 8
+        }
+      ],
+      "boss_scene_separate": true,
+      "boss_arena_seed_diameter_m": 28
+    },
+    {
+      "id": "ancient_valley",
+      "name": "Thung Lũng Cổ",
+      "bounds_m": [
+        60,
+        60
+      ],
+      "entry": [
+        0,
+        25
+      ],
+      "checkpoint": [
+        0,
+        20
+      ],
+      "enemy_clusters": [
+        {
+          "center": [
+            -14,
+            13
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            12,
+            0
+          ],
+          "radius": 4
+        },
+        {
+          "center": [
+            -10,
+            -15
+          ],
+          "radius": 4
+        }
+      ],
+      "chest": [
+        13,
+        18
+      ],
+      "collection": [
+        -18,
+        -6
+      ],
+      "boss_gate": [
+        0,
+        -26
+      ],
+      "boss_id": "ancient_sentinel",
+      "hazards": [
+        {
+          "kind": "relic_pulse",
+          "center": [
+            20,
+            -8
+          ],
+          "radius": 4
+        }
+      ],
+      "boss_scene_separate": true,
+      "boss_arena_seed_diameter_m": 28
+    }
+  ]
+}

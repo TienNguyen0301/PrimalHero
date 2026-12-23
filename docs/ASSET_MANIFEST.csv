@@ -30,13 +30,13 @@ env_dirt_curve_tile,environment,P2,concepts/environment/env_forest_interactive_m
 env_stepping_stone,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
 env_fence,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
 env_gate_keystone,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
-env_checkpoint,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
-env_chest,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
+env_checkpoint,environment,P2,concepts/environment/props/prop_checkpoint_turnaround.png,7 views,concept review,Separate prop meshes and gameplay logic. Detailed turnaround controls over atlas.
+env_chest,environment,P2,concepts/environment/props/prop_chest_turnaround.png,7 views,concept review,Separate prop meshes and gameplay logic. Detailed turnaround controls over atlas.
 env_stone_deposit,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
 env_wood_pile,environment,P2,concepts/environment/env_forest_interactive_modular.png,3/4 atlas,concept review,Separate prop meshes and gameplay logic.
-env_craft_station,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
-env_chief_tent,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
-env_pet_pen,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
+env_craft_station,village,P2,concepts/environment/props/prop_craft_station_turnaround.png,7 views,concept review,Craft station interactive; other stations decorative in MVP. Detailed turnaround controls over atlas.
+env_chief_tent,village,P2,concepts/environment/props/prop_chief_tent_turnaround.png,7 views,concept review,Craft station interactive; other stations decorative in MVP. Detailed turnaround controls over atlas.
+env_pet_pen,village,P2,concepts/environment/props/prop_pet_pen_turnaround.png,7 views,concept review,Craft station interactive; other stations decorative in MVP. Detailed turnaround controls over atlas.
 env_storage_hut,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
 env_welcome_sign,village,P2,concepts/environment/env_village_hub.png,3/4 atlas,concept review,Craft station interactive; other stations decorative in MVP.
 env_boss_gate,environment,P2,concepts/environment/env_boss_gate_turnaround.png,7 views,concept review,"Fixed gate, separate barrier; validate opening/collider."
@@ -79,3 +79,118 @@ scene_rung_soi,environment,P2,concepts/environment/scene_rung_soi_gameplay.png,b
 ui_hud,ui,P2,concepts/ui/ui_hud_high_fidelity.png,board,concept review,HUD high-fidelity reference only.
 ui_screen_flow,ui,P2,concepts/ui/ui_screens_board.png,board,concept review,Level up inventory craft boss result.
 boss_attack_storyboard,creature,P2,concepts/creatures/boss_attack_storyboard.png,board,concept review,Three attack sequences; use GDD phase rules.
+boss_ancient_sentinel,creature,Full game proposal,concepts/creatures/regions/boss_ancient_sentinel_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+boss_bogbone_crocodile,creature,Full game proposal,concepts/creatures/regions/boss_bogbone_crocodile_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+boss_frost_mammoth,creature,Full game proposal,concepts/creatures/regions/boss_frost_mammoth_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+boss_volcanic_tortoise,creature,Full game proposal,concepts/creatures/regions/boss_volcanic_tortoise_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_basalt_beetle,creature,Full game proposal,concepts/creatures/regions/enemy_basalt_beetle_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_bone_snapper,creature,Full game proposal,concepts/creatures/regions/enemy_bone_snapper_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_frost_wolf,creature,Full game proposal,concepts/creatures/regions/enemy_frost_wolf_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_ice_ram,creature,Full game proposal,concepts/creatures/regions/enemy_ice_ram_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_relic_guard,creature,Full game proposal,concepts/creatures/regions/enemy_relic_guard_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_swamp_toad,creature,Full game proposal,concepts/creatures/regions/enemy_swamp_toad_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+pet_fire_lizard,creature,Full game proposal,concepts/creatures/pet_fire_lizard_turnaround.png,7 views,concept review,Future pet per GDD; validate behavior and rig.
+pet_baby_mammoth,creature,Full game proposal,concepts/creatures/pet_baby_mammoth_turnaround.png,7 views,concept review,Future pet per GDD; validate behavior and rig.
+pet_ancient_bird,creature,Full game proposal,concepts/creatures/pet_ancient_bird_turnaround.png,7 views,concept review,Future pet per GDD; validate behavior and rig.
+wp_ice_stone,weapon,Full game proposal,concepts/weapons/wp_ice_stone_turnaround.png,7 views,concept review,Future weapon per GDD; tuning pending.
+wp_stone_hammer,weapon,Full game proposal,concepts/weapons/wp_stone_hammer_turnaround.png,7 views,concept review,Future weapon per GDD; tuning pending.
+wp_lightning_stone,weapon,Full game proposal,concepts/weapons/wp_lightning_stone_turnaround.png,7 views,concept review,Future weapon per GDD; tuning pending.
+env_swamp_kit,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Modular regional prop set; separate mesh, collision and terrain logic."
+env_volcano_kit,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Modular regional prop set; separate mesh, collision and terrain logic."
+env_frost_kit,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Modular regional prop set; separate mesh, collision and terrain logic."
+env_village_scene,village,P2 supporting,concepts/environment/env_village_scene.png,3/4 scene,concept review,Hub composition; stations modeled individually.
+env_boss_arena,environment,P2 supporting,concepts/environment/env_boss_arena.png,3/4 scene,concept review,Rung Soi boss arena mood.
+boss_arena_variants,environment,Full game proposal,concepts/environment/regions/boss_arena_variants.png,4 x 3/4 scene,concept review,Four regional arena proposals.
+weapon_evolution_board,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3 x 3 tier atlas,concept review,Lv5 visual changes per GDD; Lv10 proposal; base weapon turnaround is authoritative.
+anim_hero,animation,P2 supporting,concepts/animation/anim_hero.png,key poses,concept review,Animation storyboard only; not clip.
+anim_quadruped,animation,P2 supporting,concepts/animation/anim_quadruped.png,key poses,concept review,Quadruped motion reference only.
+anim_monkeys,animation,P2 supporting,concepts/animation/anim_monkeys.png,key poses,concept review,Pet and wild monkey motion reference only.
+ui_support_screens,ui,P2 supporting,concepts/ui/ui_support_screens.png,4 mockups,concept review,Map placeholder labels/order are not canon; use GDD.
+loading_explore,ui,P2 supporting,concepts/ui/loading_explore.png,portrait 9:16,concept review,"Loading illustration, overlay actual progress in engine."
+loading_return,ui,P2 supporting,concepts/ui/loading_return.png,portrait 9:16,concept review,"Return illustration, overlay actual progress in engine."
+scene_swamp,environment,Full game proposal,concepts/environment/regions/scene_swamp.png,gameplay mood board,concept review,Illustrative environment; build blockout separately.
+env_ancient_kit,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Modular regional prop set; separate mesh, collision and terrain logic."
+gear_armor_turnaround,gear,Full game proposal,concepts/gear/gear_armor_turnaround.png,7 views,concept review,Modular armor geometry direction; separate socket meshes.
+env_swamp_willow_tree,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 1 in reading order; visual proposal, consult labels on atlas."
+env_swamp_reed_patch,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 2 in reading order; visual proposal, consult labels on atlas."
+env_swamp_lily_pad,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 3 in reading order; visual proposal, consult labels on atlas."
+env_swamp_toxic_mushrooms,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 4 in reading order; visual proposal, consult labels on atlas."
+env_swamp_fossil_rib_arch,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 5 in reading order; visual proposal, consult labels on atlas."
+env_swamp_stone_causeway,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 6 in reading order; visual proposal, consult labels on atlas."
+env_swamp_muddy_shore,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 7 in reading order; visual proposal, consult labels on atlas."
+env_swamp_dead_log,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 8 in reading order; visual proposal, consult labels on atlas."
+env_swamp_poison_vent,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 9 in reading order; visual proposal, consult labels on atlas."
+env_swamp_swamp_gate_pillar,environment,Full game proposal,concepts/environment/regions/env_swamp_kit.png,3/4 atlas,concept review,"Prop cell 10 in reading order; visual proposal, consult labels on atlas."
+env_volcano_basalt_spire,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 1 in reading order; visual proposal, consult labels on atlas."
+env_volcano_cooled_lava_wall,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 2 in reading order; visual proposal, consult labels on atlas."
+env_volcano_charcoal_tile,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 3 in reading order; visual proposal, consult labels on atlas."
+env_volcano_lava_straight,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 4 in reading order; visual proposal, consult labels on atlas."
+env_volcano_lava_curve,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 5 in reading order; visual proposal, consult labels on atlas."
+env_volcano_ember_fern,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 6 in reading order; visual proposal, consult labels on atlas."
+env_volcano_burnt_trunk,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 7 in reading order; visual proposal, consult labels on atlas."
+env_volcano_obsidian_deposit,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 8 in reading order; visual proposal, consult labels on atlas."
+env_volcano_steam_vent,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 9 in reading order; visual proposal, consult labels on atlas."
+env_volcano_amber_gate,environment,Full game proposal,concepts/environment/regions/env_volcano_kit.png,3/4 atlas,concept review,"Prop cell 10 in reading order; visual proposal, consult labels on atlas."
+env_frost_snow_conifer,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 1 in reading order; visual proposal, consult labels on atlas."
+env_frost_frosted_fern,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 2 in reading order; visual proposal, consult labels on atlas."
+env_frost_snow_boulder,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 3 in reading order; visual proposal, consult labels on atlas."
+env_frost_ice_crystal,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 4 in reading order; visual proposal, consult labels on atlas."
+env_frost_tusk_arch,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 5 in reading order; visual proposal, consult labels on atlas."
+env_frost_slippery_ice_tile,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 6 in reading order; visual proposal, consult labels on atlas."
+env_frost_snow_ground_tile,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 7 in reading order; visual proposal, consult labels on atlas."
+env_frost_frozen_stream_edge,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 8 in reading order; visual proposal, consult labels on atlas."
+env_frost_frozen_log,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 9 in reading order; visual proposal, consult labels on atlas."
+env_frost_runestone_checkpoint,environment,Full game proposal,concepts/environment/regions/env_frost_kit.png,3/4 atlas,concept review,"Prop cell 10 in reading order; visual proposal, consult labels on atlas."
+scene_frost,environment,Full game proposal,concepts/environment/regions/scene_frost.png,gameplay mood board,concept review,Illustrative environment; build blockout separately.
+env_ancient_monolith,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 1 in reading order; visual proposal, consult labels on atlas."
+env_ancient_ruined_wall,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 2 in reading order; visual proposal, consult labels on atlas."
+env_ancient_broken_column,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 3 in reading order; visual proposal, consult labels on atlas."
+env_ancient_stone_floor,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 4 in reading order; visual proposal, consult labels on atlas."
+env_ancient_stairs,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 5 in reading order; visual proposal, consult labels on atlas."
+env_ancient_sandstone_arch,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 6 in reading order; visual proposal, consult labels on atlas."
+env_ancient_hanging_vine,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 7 in reading order; visual proposal, consult labels on atlas."
+env_ancient_collapsed_statue,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 8 in reading order; visual proposal, consult labels on atlas."
+env_ancient_energy_core,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 9 in reading order; visual proposal, consult labels on atlas."
+env_ancient_vault_door,environment,Full game proposal,concepts/environment/regions/env_ancient_kit.png,3/4 atlas,concept review,"Prop cell 10 in reading order; visual proposal, consult labels on atlas."
+gear_modular_tiers,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,tier atlas,concept review,Five hero gear style proposals; preserve original hero meshes.
+enemy_ember_raptor,creature,Full game proposal,concepts/creatures/regions/enemy_ember_raptor_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+enemy_ruin_scarab,creature,Full game proposal,concepts/creatures/regions/enemy_ruin_scarab_turnaround.png,7 views,concept review,"New region proposal; mesh, rig and combat tuning pending."
+ui_hero_and_results,ui,P2 supporting,concepts/ui/ui_hero_and_results.png,mockups,concept review,"Hero, equipment and result layout. Placeholder portraits and numbers; use five original hero references."
+world_map,environment,Full game proposal,concepts/environment/regions/world_map.png,world map,concept review,"Use GDD region order and labels, not image text."
+scene_volcano,environment,Full game proposal,concepts/environment/regions/scene_volcano.png,gameplay mood board,concept review,Illustrative environment; build blockout separately.
+scene_ancient,environment,Full game proposal,concepts/environment/regions/scene_ancient.png,gameplay mood board,concept review,Illustrative environment; build blockout separately.
+gear_scarf_warrior_t1,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 1, column 1. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_scarf_warrior_t2,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 2, column 1. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_scarf_warrior_t3,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 3, column 1. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_fire_bomber_t1,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 1, column 2. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_fire_bomber_t2,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 2, column 2. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_fire_bomber_t3,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 3, column 2. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_tank_t1,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 1, column 3. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_tank_t2,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 2, column 3. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_tank_t3,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 3, column 3. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_mage_t1,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 1, column 4. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_mage_t2,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 2, column 4. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_mage_t3,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 3, column 4. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_hunter_t1,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 1, column 5. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_hunter_t2,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 2, column 5. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+gear_hunter_t3,gear,Full game proposal,concepts/gear/gear_modular_tiers.png,3/4 atlas,concept review,"Row 3, column 5. Modular wearable proposal; illustrative class labels only, preserve hero identity."
+wp_pebble_visual_lv1,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 1, column 1; level 10 only proposed. Base turnaround authoritative."
+wp_pebble_visual_lv5,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 2, column 1; level 10 only proposed. Base turnaround authoritative."
+wp_pebble_visual_lv10,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 3, column 1; level 10 only proposed. Base turnaround authoritative."
+wp_fire_bomb_visual_lv1,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 1, column 2; level 10 only proposed. Base turnaround authoritative."
+wp_fire_bomb_visual_lv5,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 2, column 2; level 10 only proposed. Base turnaround authoritative."
+wp_fire_bomb_visual_lv10,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 3, column 2; level 10 only proposed. Base turnaround authoritative."
+wp_oil_flask_visual_lv1,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 1, column 3; level 10 only proposed. Base turnaround authoritative."
+wp_oil_flask_visual_lv5,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 2, column 3; level 10 only proposed. Base turnaround authoritative."
+wp_oil_flask_visual_lv10,weapon,Full game proposal,concepts/weapons/weapon_evolution_board.png,3/4 atlas,concept review,"Row 3, column 3; level 10 only proposed. Base turnaround authoritative."
+vfx_elements,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,Elemental telegraph and status direction; implement runtime effects.
+fx_ice_shard_burst,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 1 in reading order; shader and particle reference, not runtime effect."
+fx_chill_ground_hex,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 2 in reading order; shader and particle reference, not runtime effect."
+fx_hammer_shatter,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 3 in reading order; shader and particle reference, not runtime effect."
+fx_lightning_arc,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 4 in reading order; shader and particle reference, not runtime effect."
+fx_wet_splash,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 5 in reading order; shader and particle reference, not runtime effect."
+fx_wet_lightning_chain,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 6 in reading order; shader and particle reference, not runtime effect."
+fx_toxic_pool,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 7 in reading order; shader and particle reference, not runtime effect."
+fx_lava_hazard,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 8 in reading order; shader and particle reference, not runtime effect."
+fx_slippery_ice,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 9 in reading order; shader and particle reference, not runtime effect."
+fx_relic_pulse,vfx,Full game proposal,concepts/vfx/vfx_elements.png,effect atlas,concept review,"Effect cell 10 in reading order; shader and particle reference, not runtime effect."
