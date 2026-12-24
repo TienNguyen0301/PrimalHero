@@ -55,3 +55,40 @@ pk_starter,Gói tân thủ,shop,,icons/pk_starter.png,da_tao_kiem_tra
 pk_noads,Gỡ quảng cáo,shop,,icons/pk_noads.png,da_tao_kiem_tra
 shop,Quầy hàng bộ lạc,shop,,icons/shop.png,da_tao_kiem_tra
 turtle,Đầu Cụ Rùa,shop,,icons/turtle.png,da_tao_kiem_tra
+slot_common,slot_common (256×256),kit,,kit/slot_common.png,da_tao_kiem_tra
+slot_rare,slot_rare (256×256),kit,,kit/slot_rare.png,da_tao_kiem_tra
+slot_epic,slot_epic (256×256),kit,,kit/slot_epic.png,da_tao_kiem_tra
+slot_empty,slot_empty (256×256),kit,,kit/slot_empty.png,da_tao_kiem_tra
+slot_locked,slot_locked (256×256),kit,,kit/slot_locked.png,da_tao_kiem_tra
+slot_select,slot_select (256×256),kit,,kit/slot_select.png,da_tao_kiem_tra
+tab_on,tab_on (360×128),kit,,kit/tab_on.png,da_tao_kiem_tra
+tab_off,tab_off (360×128),kit,,kit/tab_off.png,da_tao_kiem_tra
+nav_on,nav_on (240×240),kit,,kit/nav_on.png,da_tao_kiem_tra
+nav_off,nav_off (240×240),kit,,kit/nav_off.png,da_tao_kiem_tra
+nav_bar,nav_bar (1080×280),kit,,kit/nav_bar.png,da_tao_kiem_tra
+header_bar,header_bar (1080×160),kit,,kit/header_bar.png,da_tao_kiem_tra
+section_plate,section_plate (520×90),kit,,kit/section_plate.png,da_tao_kiem_tra
+wallet_pill,wallet_pill (320×88),kit,,kit/wallet_pill.png,da_tao_kiem_tra
+stat_pill,stat_pill (240×80),kit,,kit/stat_pill.png,da_tao_kiem_tra
+panel,panel (512×512),kit,,kit/panel.png,da_tao_kiem_tra
+popup,popup (512×512),kit,,kit/popup.png,da_tao_kiem_tra
+item_card,item_card (512×512),kit,,kit/item_card.png,da_tao_kiem_tra
+offer_card,offer_card (512×512),kit,,kit/offer_card.png,da_tao_kiem_tra
+btn_gold,btn_gold (480×150),kit,,kit/btn_gold.png,da_tao_kiem_tra
+btn_green,btn_green (480×150),kit,,kit/btn_green.png,da_tao_kiem_tra
+btn_grey,btn_grey (480×150),kit,,kit/btn_grey.png,da_tao_kiem_tra
+btn_red,btn_red (480×150),kit,,kit/btn_red.png,da_tao_kiem_tra
+btn_gold_down,btn_gold_down (480×150),kit,,kit/btn_gold_down.png,da_tao_kiem_tra
+btn_green_down,btn_green_down (480×150),kit,,kit/btn_green_down.png,da_tao_kiem_tra
+btn_grey_down,btn_grey_down (480×150),kit,,kit/btn_grey_down.png,da_tao_kiem_tra
+btn_red_down,btn_red_down (480×150),kit,,kit/btn_red_down.png,da_tao_kiem_tra
+stage_hero,stage_hero (1000×620),kit,,kit/stage_hero.png,da_tao_kiem_tra
+stage_turtle,stage_turtle (1000×620),kit,,kit/stage_turtle.png,da_tao_kiem_tra
+badge_new,badge_new (96×96),kit,,kit/badge_new.png,da_tao_kiem_tra
+badge_up,badge_up (96×96),kit,,kit/badge_up.png,da_tao_kiem_tra
+badge_lock,badge_lock (96×96),kit,,kit/badge_lock.png,da_tao_kiem_tra
+badge_check,badge_check (96×96),kit,,kit/badge_check.png,da_tao_kiem_tra
+nhan_vat,Nhân vật (1080×1920),screens,,screens/nhan_vat.png,mockup
+cu_rua,Cụ Rùa (1080×1920),screens,,screens/cu_rua.png,mockup
+cua_hang,Cửa hàng (1080×1920),screens,,screens/cua_hang.png,mockup
+the_mon_do,Thẻ món đồ (1080×1920),screens,,screens/the_mon_do.png,mockup

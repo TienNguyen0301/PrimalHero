@@ -18,6 +18,14 @@ Thứ tự tờ tổng từ trái sang phải, trên xuống theo từng nhóm t
  
 QA: 56 file đã đủ tên, 512×512 RGBA và alpha thật; đối chiếu các nhóm trên nền chuẩn. Bản đá cuội đã vẽ lại để bỏ ngọc không phù hợp cấp Thường.
 
+## Đợt 2 — UI Kit 33 mảnh + 4 màn mẫu (hoàn thành)
+
+- [Tờ tổng hợp kit](sheets/kit.png) — slot 6; tab/nav 5; header/pill 4; panel 4; button 8; stage 2; badge 4.
+- [Kit PNG](kit/) — các texture riêng đúng tên/kích thước brief.
+- [KIT_SPEC.md](KIT_SPEC.md) — margin 9-slice gợi ý, cách ráp UI trong Godot, trạng thái nút.
+- Bốn màn theo hàng C: [Nhân vật](screens/nhan_vat.png) · [Cụ Rùa](screens/cu_rua.png) · [Cửa hàng](screens/cua_hang.png) · [Thẻ món đồ](screens/the_mon_do.png).
+- [Layout JSON](screens/layout_reference.json) — lớp ảnh / label và tọa độ mẫu 1080×1920.
+- Preview Róc là crop từ hero gốc; preview Cụ Rùa là concept render mới bám thiết kế hiện tại, không thay đổi model 3D của dự án. Các số chỉ là minh họa; chính thức đọc từ dữ liệu game.
+
 ## Đợt tiếp theo
-2. Bộ kit UI 33 mảnh + 4 màn ráp từ kit.
-3. Tờ nhiều góc cho 38 model; các tờ là concept tham chiếu, không phải render orthographic từ cùng một mesh.
+3. Tờ nhiều góc cho 38 món; concept tham chiếu, không phải render orthographic từ một mesh.
