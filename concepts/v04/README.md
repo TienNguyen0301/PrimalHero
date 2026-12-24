@@ -27,5 +27,12 @@ QA: 56 file đã đủ tên, 512×512 RGBA và alpha thật; đối chiếu các
 - [Layout JSON](screens/layout_reference.json) — lớp ảnh / label và tọa độ mẫu 1080×1920.
 - Preview Róc là crop từ hero gốc; preview Cụ Rùa là concept render mới bám thiết kế hiện tại, không thay đổi model 3D của dự án. Các số chỉ là minh họa; chính thức đọc từ dữ liệu game.
 
-## Đợt tiếp theo
-3. Tờ nhiều góc cho 38 món; concept tham chiếu, không phải render orthographic từ một mesh.
+## Đợt 3 — 38 tờ turnaround (hoàn thành)
+
+- [Danh mục / hướng dẫn dựng model](MODEL_GUIDE.md) — 38 món có link từng icon và tờ sáu góc.
+- [model/](model/) — PNG 1536×1024, FRONT / RIGHT / BACK / LEFT / TOP / 3/4: 10 vũ khí, 12 trang bị hero, 8 trang bị Cụ Rùa, 3 thú cưỡi, 5 vật phẩm/cửa hàng.
+- Concept không phải mesh 3D/GLB. Các góc do AI tạo để tham khảo; artist cần dựng một mesh, xác định kích thước/pivot, render orthographic thật, UV, rig và animation.
+
+## Trạng thái bàn giao
+
+56 icon + 33 mảnh kit + 4 màn hình tham chiếu + 38 tờ model. Manifest liệt kê 131 mục có ID. Các tờ tổng và tài liệu đi kèm không phải asset gameplay. Toàn bộ chỉ thêm trong `concepts/v04/`; không đụng file cũ.

@@ -92,3 +92,41 @@ nhan_vat,Nhân vật (1080×1920),screens,,screens/nhan_vat.png,mockup
 cu_rua,Cụ Rùa (1080×1920),screens,,screens/cu_rua.png,mockup
 cua_hang,Cửa hàng (1080×1920),screens,,screens/cua_hang.png,mockup
 the_mon_do,Thẻ món đồ (1080×1920),screens,,screens/the_mon_do.png,mockup
+wp_pebble_turnaround,Đá cuội · 6 góc,model_weapons,Thường,model/wp_pebble_turnaround.png,concept_da_kiem_tra
+wp_stone_ice_turnaround,Đá băng · 6 góc,model_weapons,Hiếm,model/wp_stone_ice_turnaround.png,concept_da_kiem_tra
+wp_stone_boulder_turnaround,Đá tảng · 6 góc,model_weapons,Hiếm,model/wp_stone_boulder_turnaround.png,concept_da_kiem_tra
+wp_stone_thunder_turnaround,Đá sét · 6 góc,model_weapons,Quý,model/wp_stone_thunder_turnaround.png,concept_da_kiem_tra
+wp_stone_lava_turnaround,Đá nham thạch · 6 góc,model_weapons,Quý,model/wp_stone_lava_turnaround.png,concept_da_kiem_tra
+wp_fire_bomb_turnaround,Bom lửa · 6 góc,model_weapons,Thường,model/wp_fire_bomb_turnaround.png,concept_da_kiem_tra
+wp_oil_flask_turnaround,Bình dầu · 6 góc,model_weapons,Hiếm,model/wp_oil_flask_turnaround.png,concept_da_kiem_tra
+wp_bomb_ice_turnaround,Bom băng · 6 góc,model_weapons,Hiếm,model/wp_bomb_ice_turnaround.png,concept_da_kiem_tra
+wp_bomb_poison_turnaround,Bom độc · 6 góc,model_weapons,Quý,model/wp_bomb_poison_turnaround.png,concept_da_kiem_tra
+wp_bomb_cluster_turnaround,Bom chùm · 6 góc,model_weapons,Quý,model/wp_bomb_cluster_turnaround.png,concept_da_kiem_tra
+gr_hat_1_turnaround,Băng đô lông chim · 6 góc,model_gear,Thường,model/gr_hat_1_turnaround.png,concept_da_kiem_tra
+gr_hat_2_turnaround,Mũ sừng xương · 6 góc,model_gear,Hiếm,model/gr_hat_2_turnaround.png,concept_da_kiem_tra
+gr_hat_3_turnaround,Vương miện lửa · 6 góc,model_gear,Quý,model/gr_hat_3_turnaround.png,concept_da_kiem_tra
+gr_armor_1_turnaround,Áo vai lông thú · 6 góc,model_gear,Thường,model/gr_armor_1_turnaround.png,concept_da_kiem_tra
+gr_armor_2_turnaround,Giáp xương sườn · 6 góc,model_gear,Hiếm,model/gr_armor_2_turnaround.png,concept_da_kiem_tra
+gr_armor_3_turnaround,Giáp đá tím viền vàng · 6 góc,model_gear,Quý,model/gr_armor_3_turnaround.png,concept_da_kiem_tra
+gr_boots_1_turnaround,Ghệt lông thú · 6 góc,model_gear,Thường,model/gr_boots_1_turnaround.png,concept_da_kiem_tra
+gr_boots_2_turnaround,Ghệt ống xương · 6 góc,model_gear,Hiếm,model/gr_boots_2_turnaround.png,concept_da_kiem_tra
+gr_boots_3_turnaround,Ghệt cánh vàng · 6 góc,model_gear,Quý,model/gr_boots_3_turnaround.png,concept_da_kiem_tra
+gr_charm_1_turnaround,Vòng răng thú · 6 góc,model_gear,Thường,model/gr_charm_1_turnaround.png,concept_da_kiem_tra
+gr_charm_2_turnaround,Vòng ngọc cổ · 6 góc,model_gear,Hiếm,model/gr_charm_2_turnaround.png,concept_da_kiem_tra
+gr_charm_3_turnaround,Vòng mặt trời · 6 góc,model_gear,Quý,model/gr_charm_3_turnaround.png,concept_da_kiem_tra
+tg_catapult_turnaround,Máy bắn đá · 6 góc,model_turtle,Thường,model/tg_catapult_turnaround.png,concept_da_kiem_tra
+tg_cuff_spike_turnaround,Vòng chân gai · 6 góc,model_turtle,Thường,model/tg_cuff_spike_turnaround.png,concept_da_kiem_tra
+tg_spike_turnaround,Mai gai · 6 góc,model_turtle,Thường,model/tg_spike_turnaround.png,concept_da_kiem_tra
+tg_horn_turnaround,Mũ sừng húc · 6 góc,model_turtle,Hiếm,model/tg_horn_turnaround.png,concept_da_kiem_tra
+tg_plate_turnaround,Mai khiên đá · 6 góc,model_turtle,Hiếm,model/tg_plate_turnaround.png,concept_da_kiem_tra
+tg_cuff_stone_turnaround,Giày đá nặng · 6 góc,model_turtle,Hiếm,model/tg_cuff_stone_turnaround.png,concept_da_kiem_tra
+tg_ballista_turnaround,Nỏ xương lớn · 6 góc,model_turtle,Quý,model/tg_ballista_turnaround.png,concept_da_kiem_tra
+tg_crown_turnaround,Vương miện băng · 6 góc,model_turtle,Quý,model/tg_crown_turnaround.png,concept_da_kiem_tra
+mt_boar_turnaround,Lợn Gai · 6 góc,model_shop,,model/mt_boar_turnaround.png,concept_da_kiem_tra
+mt_lizard_turnaround,Thằn Lằn Gió · 6 góc,model_shop,,model/mt_lizard_turnaround.png,concept_da_kiem_tra
+mt_rhino_turnaround,Tê Giác Con · 6 góc,model_shop,,model/mt_rhino_turnaround.png,concept_da_kiem_tra
+shell_turnaround,Vỏ Sò · 6 góc,model_shop,,model/shell_turnaround.png,concept_da_kiem_tra
+tgem_turnaround,Ngọc Rùa · 6 góc,model_shop,,model/tgem_turnaround.png,concept_da_kiem_tra
+ch_wood_turnaround,Rương gỗ · 6 góc,model_shop,,model/ch_wood_turnaround.png,concept_da_kiem_tra
+ch_crystal_turnaround,Rương pha lê · 6 góc,model_shop,,model/ch_crystal_turnaround.png,concept_da_kiem_tra
+shop_turnaround,Quầy hàng bộ lạc · 6 góc,model_shop,,model/shop_turnaround.png,concept_da_kiem_tra
