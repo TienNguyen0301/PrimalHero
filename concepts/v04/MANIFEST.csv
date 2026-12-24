@@ -1,0 +1,57 @@
+id,ten,nhom,do_hiem,file,trang_thai
+wp_pebble,Đá cuội,weapons,Thường,icons/wp_pebble.png,da_tao_kiem_tra
+wp_stone_ice,Đá băng,weapons,Hiếm,icons/wp_stone_ice.png,da_tao_kiem_tra
+wp_stone_boulder,Đá tảng,weapons,Hiếm,icons/wp_stone_boulder.png,da_tao_kiem_tra
+wp_stone_thunder,Đá sét,weapons,Quý,icons/wp_stone_thunder.png,da_tao_kiem_tra
+wp_stone_lava,Đá nham thạch,weapons,Quý,icons/wp_stone_lava.png,da_tao_kiem_tra
+wp_fire_bomb,Bom lửa,weapons,Thường,icons/wp_fire_bomb.png,da_tao_kiem_tra
+wp_oil_flask,Bình dầu,weapons,Hiếm,icons/wp_oil_flask.png,da_tao_kiem_tra
+wp_bomb_ice,Bom băng,weapons,Hiếm,icons/wp_bomb_ice.png,da_tao_kiem_tra
+wp_bomb_poison,Bom độc,weapons,Quý,icons/wp_bomb_poison.png,da_tao_kiem_tra
+wp_bomb_cluster,Bom chùm,weapons,Quý,icons/wp_bomb_cluster.png,da_tao_kiem_tra
+gr_hat_1,Băng đô lông chim,gear,Thường,icons/gr_hat_1.png,cho_tao
+gr_hat_2,Mũ sừng xương,gear,Hiếm,icons/gr_hat_2.png,cho_tao
+gr_hat_3,Vương miện lửa,gear,Quý,icons/gr_hat_3.png,cho_tao
+gr_armor_1,Áo vai lông thú,gear,Thường,icons/gr_armor_1.png,cho_tao
+gr_armor_2,Giáp xương sườn,gear,Hiếm,icons/gr_armor_2.png,cho_tao
+gr_armor_3,Giáp đá tím viền vàng,gear,Quý,icons/gr_armor_3.png,cho_tao
+gr_boots_1,Ghệt lông thú,gear,Thường,icons/gr_boots_1.png,cho_tao
+gr_boots_2,Ghệt ống xương,gear,Hiếm,icons/gr_boots_2.png,cho_tao
+gr_boots_3,Ghệt cánh vàng,gear,Quý,icons/gr_boots_3.png,cho_tao
+gr_charm_1,Vòng răng thú,gear,Thường,icons/gr_charm_1.png,cho_tao
+gr_charm_2,Vòng ngọc cổ,gear,Hiếm,icons/gr_charm_2.png,cho_tao
+gr_charm_3,Vòng mặt trời,gear,Quý,icons/gr_charm_3.png,cho_tao
+sk_slam,Dậm đất,skills,,icons/sk_slam.png,cho_tao
+sk_meteor,Mưa đá,skills,,icons/sk_meteor.png,cho_tao
+sk_tornado,Lốc xoáy,skills,,icons/sk_tornado.png,cho_tao
+sk_shield,Khiên đá,skills,,icons/sk_shield.png,cho_tao
+sk_bombs,Vòng bom,skills,,icons/sk_bombs.png,cho_tao
+sk_claws,Vuốt lốc,skills,,icons/sk_claws.png,cho_tao
+tg_catapult,Máy bắn đá,turtle,Thường,icons/tg_catapult.png,cho_tao
+tg_cuff_spike,Vòng chân gai,turtle,Thường,icons/tg_cuff_spike.png,cho_tao
+tg_spike,Mai gai,turtle,Thường,icons/tg_spike.png,cho_tao
+tg_horn,Mũ sừng húc,turtle,Hiếm,icons/tg_horn.png,cho_tao
+tg_plate,Mai khiên đá,turtle,Hiếm,icons/tg_plate.png,cho_tao
+tg_cuff_stone,Giày đá nặng,turtle,Hiếm,icons/tg_cuff_stone.png,cho_tao
+tg_ballista,Nỏ xương lớn,turtle,Quý,icons/tg_ballista.png,cho_tao
+tg_crown,Vương miện băng,turtle,Quý,icons/tg_crown.png,cho_tao
+mt_boar,Lợn Gai,shop,,icons/mt_boar.png,cho_tao
+mt_lizard,Thằn Lằn Gió,shop,,icons/mt_lizard.png,cho_tao
+mt_rhino,Tê Giác Con,shop,,icons/mt_rhino.png,cho_tao
+lk_sad_red,Yên đỏ lửa,shop,,icons/lk_sad_red.png,cho_tao
+lk_sad_royal,Yên hoàng gia,shop,,icons/lk_sad_royal.png,cho_tao
+lk_shell_jade,Mai ngọc xanh,shop,,icons/lk_shell_jade.png,cho_tao
+lk_shell_lava,Mai dung nham,shop,,icons/lk_shell_lava.png,cho_tao
+lk_tent_red,Lều cờ đỏ,shop,,icons/lk_tent_red.png,cho_tao
+lk_tent_star,Lều trời sao,shop,,icons/lk_tent_star.png,cho_tao
+shell,Vỏ Sò,shop,,icons/shell.png,cho_tao
+tgem,Ngọc Rùa,shop,,icons/tgem.png,cho_tao
+ch_wood,Rương gỗ,shop,,icons/ch_wood.png,cho_tao
+ch_crystal,Rương pha lê,shop,,icons/ch_crystal.png,cho_tao
+pk_gem1,Túi ngọc,shop,,icons/pk_gem1.png,cho_tao
+pk_gem2,Hũ ngọc,shop,,icons/pk_gem2.png,cho_tao
+pk_gem3,Rương ngọc,shop,,icons/pk_gem3.png,cho_tao
+pk_starter,Gói tân thủ,shop,,icons/pk_starter.png,cho_tao
+pk_noads,Gỡ quảng cáo,shop,,icons/pk_noads.png,cho_tao
+shop,Quầy hàng bộ lạc,shop,,icons/shop.png,cho_tao
+turtle,Đầu Cụ Rùa,shop,,icons/turtle.png,cho_tao
