@@ -1,0 +1,11 @@
+id,ten,nhom,do_hiem,file,trang_thai
+wp_sling,Ná gỗ,weapons,Thường,icons/wp_sling.png,da_tao_kiem_tra
+wp_bow_ice,Cung băng,weapons,Hiếm,icons/wp_bow_ice.png,da_tao_kiem_tra
+wp_crossbow,Nỏ xương,weapons,Hiếm,icons/wp_crossbow.png,da_tao_kiem_tra
+wp_bow_thunder,Cung sừng sét,weapons,Quý,icons/wp_bow_thunder.png,da_tao_kiem_tra
+wp_crossbow_fire,Nỏ thần lửa,weapons,Quý,icons/wp_crossbow_fire.png,da_tao_kiem_tra
+wp_spear_fire,Lao lửa,weapons,Thường,icons/wp_spear_fire.png,da_tao_kiem_tra
+wp_bolas,Dây bi dầu,weapons,Hiếm,icons/wp_bolas.png,da_tao_kiem_tra
+wp_axe_ice,Rìu băng,weapons,Hiếm,icons/wp_axe_ice.png,da_tao_kiem_tra
+wp_blowgun,Ống thổi độc,weapons,Quý,icons/wp_blowgun.png,da_tao_kiem_tra
+wp_boomerang,Boomerang xương,weapons,Quý,icons/wp_boomerang.png,da_tao_kiem_tra
