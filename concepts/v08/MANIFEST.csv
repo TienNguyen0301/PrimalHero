@@ -1,0 +1,5 @@
+batch,id,path,width,height,format,background,views_or_description,reference
+1,bld_forge,model/bld_forge_turnaround.png,1536,1024,PNG,light gray,"FRONT | RIGHT | BACK | LEFT / TOP | BOTTOM | 3/4 | blank; stone forge, hide roof, anvil, hammer, bellows",concepts/v04/model/tg_catapult_turnaround.png
+1,bld_brick,model/bld_brick_turnaround.png,1536,1024,PNG,light gray,"FRONT | RIGHT | BACK | LEFT / TOP | BOTTOM | 3/4 | blank; domed brick kiln, chimney, brick stack, teal flag",concepts/v04/model/tg_catapult_turnaround.png
+1,bld_bronze,model/bld_bronze_turnaround.png,1536,1024,PNG,light gray,"FRONT | RIGHT | BACK | LEFT / TOP | BOTTOM | 3/4 | blank; bronze beast-head flame tower",concepts/v04/model/tg_catapult_turnaround.png
+1,bld_heart,model/bld_heart_turnaround.png,1536,1024,PNG,light gray,"FRONT | RIGHT | BACK | LEFT / TOP | BOTTOM | 3/4 | blank; turtle-inspired beast statue embracing teal Heartstone",concepts/v04/model/tg_catapult_turnaround.png
