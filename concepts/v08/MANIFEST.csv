@@ -8,3 +8,8 @@ batch,id,path,width,height,format,background,views_or_description,reference
 2,meet_triceratops,scenes/meet_triceratops.png,1024,1536,PNG,opaque,"Róc offers Heartstone on Ash Plains; clear bottom quarter for dialogue",concepts/v05/beasts/triceratops/turnaround.png; concepts/v04/screens/preview_roc.png
 2,meet_dragon,scenes/meet_dragon.png,1024,1536,PNG,opaque,"Róc offers Heartstone at the volcano; high front deck and low rear deck; clear bottom quarter for dialogue",concepts/v05/beasts/dragon/turnaround.png; concepts/v04/screens/preview_roc.png
 2,meet_deer,scenes/meet_deer.png,1024,1536,PNG,opaque,"Róc offers Heartstone in Green Land with a waterfall; clear bottom quarter for dialogue",concepts/v05/beasts/deer/turnaround.png; concepts/v04/screens/preview_roc.png
+3,mammoth,portraits/mammoth.png,768,768,PNG,transparent RGBA,"Upper-body dialogue portrait, 3/4 facing right; gentle and dependable",concepts/v05/beasts/mammoth/turnaround.png
+3,pangolin,portraits/pangolin.png,768,768,PNG,transparent RGBA,"Upper-body dialogue portrait, 3/4 facing right; shy and clever",concepts/v05/beasts/pangolin/turnaround.png
+3,triceratops,portraits/triceratops.png,768,768,PNG,transparent RGBA,"Upper-body dialogue portrait, 3/4 facing right; hotheaded and generous",concepts/v05/beasts/triceratops/turnaround.png
+3,dragon,portraits/dragon.png,768,768,PNG,transparent RGBA,"Head and long-neck dialogue portrait, 3/4 facing right; majestic",concepts/v05/beasts/dragon/turnaround.png
+3,deer,portraits/deer.png,768,768,PNG,transparent RGBA,"Upper-body dialogue portrait, 3/4 facing right; gentle with tree antlers",concepts/v05/beasts/deer/turnaround.png
