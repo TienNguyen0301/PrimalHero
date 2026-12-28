@@ -1,0 +1,302 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RUA vùng 4 từ ngày 26, cấp 17, nối tiếp true, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=0 chỉ dẫn: Rèn đồ mới
+  t=7 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":17,"core":10,"da":74,"do":{"body":40,"boots":40,"hat":40,"neck":30},"gem":222,"go":21,"gold":3,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":3,"spire":2,"store":4,"tower":5},"luc":4320,"ngay":26,"ren":4,"rua":{"back_ballista":3,"back_catapult":3,"feet_spike":3,"feet_stone":3,"head_crown":1,"head_horn":3,"shell_plate":3,"shell_spike":1},"tieu":{"gear":0,"mount":0,"tgear":0,"weapon":72},"vk":{"blow":21,"bow":49,"rang":11,"sling":50,"spear":50,"xbow":44},"vung":4}
+   ví 380 Vỏ Sò 222 Ngọc, tiêu 377: ["head_crown", "xbow", "xbow", "xbow"] | lực chiến 4320
+-- Ngày 26 xuống đất, kho 21g 74đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=9 việc: Hạ 24 quái (39 m)
+t=20 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 21, "stone": 74, "wood": 21, "bone": 0, "gem": 222, "core": 10 } vt=(13.4, 0.0, -9.3)
+t=39 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 39, "stone": 79, "wood": 33, "bone": 0, "gem": 222, "core": 10 } vt=(8.7, 0.0, -7.2)
+t=59 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 50, "stone": 84, "wood": 45, "bone": 0, "gem": 222, "core": 10 } vt=(-20.7, 0.0, 19.0)
+  t=73 chỉ dẫn: Rèn đồ mới
+t=79 vung=back cap=17 hp=519 nv=0/0 vi={ "gold": 76, "stone": 169, "wood": 70, "bone": 0, "gem": 222, "core": 11 } vt=(-3.3, 0.0, 198.3)
+  t=82 chỉ dẫn: Xuống đất săn đồ
+t=99 vung=hunt cap=17 hp=515 nv=0/0 vi={ "gold": 76, "stone": 144, "wood": 44, "bone": 0, "gem": 222, "core": 12 } vt=(-19.6, 0.0, -15.4)
+t=119 vung=hunt cap=17 hp=499 nv=0/0 vi={ "gold": 116, "stone": 149, "wood": 56, "bone": 0, "gem": 222, "core": 13 } vt=(34.4, 0.0, 5.7)
+  t=120 chỉ dẫn: Rèn đồ mới
+   đêm 26 bắt đầu t=126 kho 30g 167đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0  cấp 17
+t=140 vung=back cap=17 hp=519 nv=0/0 vi={ "gold": 167, "stone": 167, "wood": 30, "bone": 0, "gem": 222, "core": 14 } vt=(-3.2, 0.0, 203.3)
+t=160 vung=back cap=17 hp=519 nv=0/0 vi={ "gold": 223, "stone": 167, "wood": 30, "bone": 0, "gem": 222, "core": 14 } vt=(-0.7, 0.0, 205.8)
+   đêm 26 GIỮ ĐƯỢC sau 39s, lều 763/500, gục 0 lần
+  t=165 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":17,"core":8,"da":162,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":224,"go":10,"gold":23,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":3,"spire":2,"store":4,"tower":5},"luc":5408,"ngay":27,"ren":7,"rua":{"back_ballista":3,"back_catapult":3,"feet_spike":3,"feet_stone":3,"head_crown":1,"head_horn":3,"shell_plate":3,"shell_spike":1},"tieu":{"gear":150,"mount":0,"tgear":0,"weapon":344},"vk":{"blow":21,"bow":49,"rang":11,"sling":52,"spear":50,"xbow":50},"vung":4}
+   ví 430 Vỏ Sò 224 Ngọc, tiêu 407: ["neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck", "xbow", "xbow", "xbow", "xbow", "xbow", "xbow", "sling", "sling"] | lực chiến 5408
+-- Ngày 27 xuống đất, kho 10g 162đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=167 việc: Hạ 8 bọ bazan (49 m)
+t=180 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 81, "stone": 162, "wood": 10, "bone": 0, "gem": 224, "core": 8 } vt=(-11.8, 0.0, -9.6)
+t=200 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 104, "stone": 167, "wood": 22, "bone": 0, "gem": 224, "core": 8 } vt=(5.5, 0.0, 20.4)
+  t=209 việc:  (4 m)
+t=220 vung=hunt cap=17 hp=519 nv=0/0 vi={ "gold": 124, "stone": 172, "wood": 34, "bone": 0, "gem": 224, "core": 8 } vt=(23.2, 0.0, -15.2)
+  t=225 chỉ dẫn: Rèn đồ mới
+  t=235 chỉ dẫn: Xuống đất săn đồ
+t=240 vung=back cap=17 hp=519 nv=0/0 vi={ "gold": 124, "stone": 194, "wood": 24, "bone": 0, "gem": 224, "core": 10 } vt=(0.2, 0.0, 209.4)
+   đêm 27 bắt đầu t=254 kho 24g 199đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0  cấp 17
+t=260 vung=back cap=17 hp=519 nv=0/0 vi={ "gold": 124, "stone": 199, "wood": 24, "bone": 0, "gem": 224, "core": 10 } vt=(0.3, 0.0, 198.1)
+t=280 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 213, "stone": 199, "wood": 24, "bone": 0, "gem": 224, "core": 10 } vt=(-4.1, 0.0, 204.5)
+   đêm 27 GIỮ ĐƯỢC sau 41s, lều 763/500, gục 0 lần
+KT {"cap":18,"core":10,"da":179,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":232,"go":34,"gold":77,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":3,"spire":2,"store":4,"tower":5},"luc":5974,"ngay":28,"ren":9,"rua":{"back_ballista":3,"back_catapult":3,"feet_spike":3,"feet_stone":3,"head_crown":3,"head_horn":3,"shell_plate":3,"shell_spike":1},"tieu":{"gear":150,"mount":135,"tgear":135,"weapon":600},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":50,"xbow":50},"vung":4}
+   ví 583 Vỏ Sò 232 Ngọc, tiêu 506: ["sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "head_crown", "lavabuffalo", "head_crown", "lavabuffalo"] | lực chiến 5974
+-- Ngày 28 xuống đất, kho 34g 179đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=296 việc: Hạ 28 quái (31 m)
+t=300 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 77, "stone": 179, "wood": 34, "bone": 0, "gem": 232, "core": 10 } vt=(16.9, 0.0, 19.8)
+t=320 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 142, "stone": 184, "wood": 46, "bone": 0, "gem": 232, "core": 10 } vt=(-2.5, 0.0, -12.6)
+t=340 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 165, "stone": 189, "wood": 58, "bone": 0, "gem": 232, "core": 10 } vt=(16.3, 0.0, 12.3)
+  t=347 việc:  (5 m)
+  t=356 chỉ dẫn: Nâng mỏ đá
+t=360 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 222, "stone": 275, "wood": 128, "bone": 0, "gem": 232, "core": 11 } vt=(3.8, 0.0, 194.5)
+  t=369 chỉ dẫn: Xuống đất săn đồ
+t=379 vung=hunt cap=18 hp=497 nv=0/0 vi={ "gold": 222, "stone": 106, "wood": 31, "bone": 0, "gem": 232, "core": 11 } vt=(28.7, 0.0, -19.5)
+t=399 vung=hunt cap=18 hp=501 nv=0/0 vi={ "gold": 225, "stone": 112, "wood": 43, "bone": 0, "gem": 232, "core": 11 } vt=(-0.9, 0.0, -2.9)
+  t=413 chỉ dẫn: Rèn đồ mới
+   đêm 28 bắt đầu t=420 kho 24g 142đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 18
+t=419 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 231, "stone": 142, "wood": 24, "bone": 0, "gem": 232, "core": 12 } vt=(0.4, 0.0, 198.1)
+t=439 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 271, "stone": 142, "wood": 24, "bone": 0, "gem": 232, "core": 12 } vt=(0.9, 0.0, 199.4)
+   đêm 28 GIỮ ĐƯỢC sau 37s, lều 763/500, gục 0 lần
+  t=456 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":18,"core":0,"da":152,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":234,"go":34,"gold":1,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":2,"store":4,"tower":5},"luc":6998,"ngay":29,"ren":10,"rua":{"back_ballista":3,"back_catapult":3,"feet_spike":3,"feet_stone":3,"head_crown":3,"head_horn":3,"shell_plate":3,"shell_spike":1},"tieu":{"gear":150,"mount":135,"tgear":135,"weapon":1144},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":60,"xbow":53},"vung":4}
+   ví 520 Vỏ Sò 234 Ngọc, tiêu 519: ["spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "xbow", "xbow", "xbow"] | lực chiến 6998
+-- Ngày 29 xuống đất, kho 34g 152đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=458 việc: Gom 130 món gỗ, đá (16 m)
+t=459 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 1, "stone": 152, "wood": 34, "bone": 0, "gem": 234, "core": 0 } vt=(31.5, 0.0, 28.7)
+t=479 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 15, "stone": 158, "wood": 46, "bone": 0, "gem": 234, "core": 0 } vt=(-12.0, 0.0, -21.2)
+  t=496 việc: Hạ 26 quái (9 m)
+t=499 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 48, "stone": 164, "wood": 58, "bone": 0, "gem": 234, "core": 0 } vt=(-16.4, 0.0, 3.4)
+  t=505 việc:  (4 m)
+  t=516 chỉ dẫn: Nâng đài pha lê
+t=519 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 107, "stone": 246, "wood": 102, "bone": 0, "gem": 234, "core": 0 } vt=(0.2, 0.0, 203.0)
+  t=528 chỉ dẫn: Xuống đất săn đồ
+t=539 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 141, "stone": 78, "wood": 44, "bone": 0, "gem": 234, "core": 1 } vt=(-22.7, 0.0, 9.5)
+t=559 vung=hunt cap=18 hp=547 nv=0/0 vi={ "gold": 168, "stone": 78, "wood": 56, "bone": 0, "gem": 234, "core": 1 } vt=(-19.0, 0.0, 0.0)
+  t=572 chỉ dẫn: Rèn đồ mới
+t=579 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 168, "stone": 120, "wood": 57, "bone": 0, "gem": 234, "core": 2 } vt=(-3.3, 0.0, 198.2)
+   đêm 29 bắt đầu t=584 kho 2g 84đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 18
+t=599 vung=back cap=18 hp=547 nv=0/0 vi={ "gold": 184, "stone": 84, "wood": 2, "bone": 0, "gem": 234, "core": 3 } vt=(3.1, 0.0, 200.1)
+t=619 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 264, "stone": 84, "wood": 2, "bone": 0, "gem": 234, "core": 3 } vt=(1.6, 0.0, 205.2)
+   đêm 29 GIỮ ĐƯỢC sau 37s, lều 763/500, gục 0 lần
+  t=621 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":19,"core":3,"da":34,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":236,"go":27,"gold":11,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":7523,"ngay":30,"ren":12,"rua":{"back_ballista":3,"back_catapult":3,"feet_spike":3,"feet_stone":3,"head_crown":4,"head_horn":3,"shell_plate":4,"shell_spike":1},"tieu":{"gear":150,"mount":135,"tgear":405,"weapon":1368},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":60,"xbow":60},"vung":4}
+   ví 490 Vỏ Sò 236 Ngọc, tiêu 479: ["xbow", "xbow", "xbow", "xbow", "xbow", "xbow", "xbow", "shell_plate", "head_crown"] | lực chiến 7523
+-- Ngày 30 xuống đất, kho 27g 34đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=623 việc: Lục rương trong làng hoang (25 m)
+  t=627 việc: Hạ 30 quái (4 m)
+t=639 vung=hunt cap=19 hp=555 nv=0/0 vi={ "gold": 133, "stone": 34, "wood": 27, "bone": 0, "gem": 241, "core": 3 } vt=(14.2, 0.0, -14.0)
+t=659 vung=hunt cap=19 hp=521 nv=0/0 vi={ "gold": 157, "stone": 40, "wood": 39, "bone": 0, "gem": 241, "core": 3 } vt=(8.1, 0.0, 2.3)
+  t=666 chỉ dẫn: Rèn đồ mới
+  t=672 chỉ dẫn: Xuống đất săn đồ
+  t=674 việc: Hạ 30 quái (14 m)
+t=679 vung=hunt cap=19 hp=555 nv=0/0 vi={ "gold": 163, "stone": 102, "wood": 55, "bone": 0, "gem": 241, "core": 4 } vt=(11.4, 0.0, 21.3)
+  t=682 việc:  (5 m)
+t=699 vung=hunt cap=19 hp=535 nv=0/0 vi={ "gold": 223, "stone": 108, "wood": 67, "bone": 0, "gem": 241, "core": 5 } vt=(20.1, 0.0, -1.8)
+t=719 vung=hunt cap=19 hp=533 nv=0/0 vi={ "gold": 238, "stone": 114, "wood": 79, "bone": 0, "gem": 241, "core": 5 } vt=(12.5, 0.0, -15.5)
+  t=728 chỉ dẫn: Rèn đồ mới
+t=739 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 246, "stone": 111, "wood": 3, "bone": 0, "gem": 241, "core": 7 } vt=(-3.3, 0.0, 198.2)
+   đêm 30 bắt đầu t=741 kho 3g 111đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 19
+t=759 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 278, "stone": 111, "wood": 3, "bone": 0, "gem": 241, "core": 7 } vt=(2.9, 0.0, 198.3)
+   đêm 30 GIỮ ĐƯỢC sau 36s, lều 806/500, gục 0 lần
+  t=777 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":19,"core":7,"da":76,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":253,"go":13,"gold":169,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":7523,"ngay":31,"ren":15,"rua":{"back_ballista":4,"back_catapult":3,"feet_spike":3,"feet_stone":4,"head_crown":4,"head_horn":3,"shell_plate":4,"shell_spike":1},"tieu":{"gear":150,"mount":270,"tgear":675,"weapon":1368},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":60,"xbow":60},"vung":4}
+   ví 559 Vỏ Sò 253 Ngọc, tiêu 390: ["feet_stone", "back_ballista", "lavabuffalo"] | lực chiến 7523
+-- Ngày 31 xuống đất, kho 13g 76đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=779 việc: Hạ 10 thằn lằn than (24 m)
+t=779 vung=hunt cap=19 hp=555 nv=0/0 vi={ "gold": 169, "stone": 76, "wood": 13, "bone": 0, "gem": 253, "core": 7 } vt=(33.3, 0.0, 34.0)
+t=799 vung=hunt cap=19 hp=555 nv=0/0 vi={ "gold": 196, "stone": 82, "wood": 19, "bone": 0, "gem": 253, "core": 7 } vt=(5.6, 0.0, -18.8)
+t=819 vung=hunt cap=19 hp=552 nv=0/0 vi={ "gold": 210, "stone": 88, "wood": 31, "bone": 0, "gem": 253, "core": 7 } vt=(-1.2, 0.0, 4.9)
+  t=821 việc:  (5 m)
+  t=833 chỉ dẫn: Rèn đồ mới
+t=839 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 230, "stone": 145, "wood": 28, "bone": 0, "gem": 253, "core": 7 } vt=(-3.3, 0.0, 198.3)
+  t=840 chỉ dẫn: Xuống đất săn đồ
+t=859 vung=hunt cap=19 hp=538 nv=0/0 vi={ "gold": 264, "stone": 148, "wood": 40, "bone": 0, "gem": 253, "core": 9 } vt=(-16.0, 0.0, -11.7)
+t=879 vung=hunt cap=19 hp=542 nv=0/0 vi={ "gold": 270, "stone": 154, "wood": 52, "bone": 0, "gem": 253, "core": 9 } vt=(29.0, 0.0, 7.0)
+  t=880 chỉ dẫn: Rèn đồ mới
+   đêm 31 bắt đầu t=889 kho 11g 168đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 19
+t=899 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 278, "stone": 168, "wood": 11, "bone": 0, "gem": 253, "core": 10 } vt=(0.2, 0.0, 198.5)
+t=919 vung=back cap=19 hp=555 nv=0/0 vi={ "gold": 364, "stone": 168, "wood": 11, "bone": 0, "gem": 253, "core": 10 } vt=(-1.7, 0.0, 201.6)
+   đêm 31 GIỮ ĐƯỢC sau 40s, lều 806/500, gục 0 lần
+  t=928 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":20,"core":10,"da":58,"do":{"body":40,"boots":40,"hat":40,"neck":40},"gem":256,"go":21,"gold":70,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":7557,"ngay":32,"ren":17,"rua":{"back_ballista":4,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":150,"mount":270,"tgear":1215,"weapon":1368},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":60,"xbow":60},"vung":4}
+   ví 590 Vỏ Sò 256 Ngọc, tiêu 520: ["shell_plate", "head_crown", "feet_stone"] | lực chiến 7557
+-- Ngày 32 xuống đất, kho 21g 58đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=930 việc: Hạ 30 quái (24 m)
+t=939 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 89, "stone": 58, "wood": 21, "bone": 0, "gem": 256, "core": 10 } vt=(2.4, 0.0, 5.8)
+t=959 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 141, "stone": 64, "wood": 33, "bone": 0, "gem": 256, "core": 10 } vt=(-4.3, 0.0, -6.7)
+  t=972 việc: Gom 130 món gỗ, đá (4 m)
+  t=972 việc:  (8 m)
+t=979 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 159, "stone": 70, "wood": 39, "bone": 0, "gem": 256, "core": 10 } vt=(-6.9, 0.0, 14.3)
+  t=991 chỉ dẫn: Rèn đồ mới
+  t=998 chỉ dẫn: Xuống đất săn đồ
+t=999 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 168, "stone": 123, "wood": 39, "bone": 0, "gem": 256, "core": 11 } vt=(35.0, 0.0, 19.0)
+t=1019 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 214, "stone": 129, "wood": 51, "bone": 0, "gem": 256, "core": 12 } vt=(19.3, 0.0, -22.5)
+  t=1038 chỉ dẫn: Rèn đồ mới
+t=1039 vung=back cap=20 hp=563 nv=0/0 vi={ "gold": 247, "stone": 194, "wood": 115, "bone": 0, "gem": 256, "core": 12 } vt=(-3.2, 0.0, 199.1)
+   đêm 32 bắt đầu t=1047 kho 37g 138đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 20
+t=1059 vung=back cap=20 hp=563 nv=0/0 vi={ "gold": 255, "stone": 138, "wood": 37, "bone": 0, "gem": 256, "core": 13 } vt=(-0.5, 0.0, 199.2)
+t=1079 vung=back cap=20 hp=563 nv=0/0 vi={ "gold": 383, "stone": 138, "wood": 37, "bone": 0, "gem": 256, "core": 13 } vt=(-0.8, 0.0, 201.7)
+   đêm 32 GIỮ ĐƯỢC sau 40s, lều 850/500, gục 0 lần
+  t=1086 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":20,"core":13,"da":68,"do":{"body":40,"boots":40,"hat":50,"neck":40},"gem":258,"go":7,"gold":111,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":7694,"ngay":33,"ren":19,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":330,"mount":450,"tgear":1395,"weapon":1368},"vk":{"blow":21,"bow":49,"rang":11,"sling":60,"spear":60,"xbow":60},"vung":4}
+   ví 626 Vỏ Sò 258 Ngọc, tiêu 515: ["hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "back_ballista", "lavabuffalo"] | lực chiến 7694
+-- Ngày 33 xuống đất, kho 7g 68đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1088 việc: Cứu người trong lồng (60 m)
+t=1099 vung=hunt cap=20 hp=562 nv=0/0 vi={ "gold": 126, "stone": 68, "wood": 7, "bone": 0, "gem": 258, "core": 13 } vt=(-18.8, 0.0, 10.5)
+  t=1100 việc: Gom 110 món gỗ, đá (15 m)
+  t=1106 việc:  (1 m)
+t=1119 vung=hunt cap=20 hp=556 nv=0/0 vi={ "gold": 262, "stone": 74, "wood": 19, "bone": 0, "gem": 258, "core": 14 } vt=(-23.7, 0.0, -4.8)
+  t=1130 chỉ dẫn: Rèn đồ mới
+  t=1137 chỉ dẫn: Xuống đất săn đồ
+t=1139 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 274, "stone": 112, "wood": 24, "bone": 0, "gem": 258, "core": 15 } vt=(33.1, 0.0, 20.7)
+t=1159 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 326, "stone": 118, "wood": 36, "bone": 0, "gem": 258, "core": 16 } vt=(5.8, 0.0, -21.4)
+t=1179 vung=hunt cap=20 hp=563 nv=0/0 vi={ "gold": 334, "stone": 124, "wood": 48, "bone": 0, "gem": 258, "core": 16 } vt=(19.4, 0.0, 10.5)
+  t=1193 chỉ dẫn: Rèn đồ mới
+t=1199 vung=back cap=20 hp=563 nv=0/0 vi={ "gold": 340, "stone": 171, "wood": 54, "bone": 0, "gem": 258, "core": 16 } vt=(-3.3, 0.0, 198.2)
+   đêm 33 bắt đầu t=1202 kho 54g 156đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 20
+t=1219 vung=back cap=21 hp=571 nv=0/0 vi={ "gold": 382, "stone": 156, "wood": 54, "bone": 0, "gem": 258, "core": 17 } vt=(4.0, 0.0, 205.5)
+t=1239 vung=back cap=21 hp=571 nv=0/0 vi={ "gold": 520, "stone": 156, "wood": 54, "bone": 0, "gem": 258, "core": 17 } vt=(-5.0, 0.0, 208.9)
+   đêm 33 GIỮ ĐƯỢC sau 42s, lều 850/500, gục 0 lần
+  t=1243 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":21,"core":17,"da":126,"do":{"body":50,"boots":40,"hat":50,"neck":40},"gem":260,"go":39,"gold":24,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":8328,"ngay":34,"ren":21,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":510,"mount":585,"tgear":1395,"weapon":1776},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":60,"xbow":60},"vung":4}
+   ví 732 Vỏ Sò 260 Ngọc, tiêu 708: ["body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "nghe", "nghe"] | lực chiến 8328
+-- Ngày 34 xuống đất, kho 39g 126đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1245 việc: Lục rương trong làng hoang (59 m)
+  t=1252 việc: Gom 150 món gỗ, đá (2 m)
+t=1259 vung=hunt cap=21 hp=584 nv=0/0 vi={ "gold": 104, "stone": 126, "wood": 39, "bone": 0, "gem": 265, "core": 17 } vt=(-1.8, 0.0, -25.7)
+t=1279 vung=hunt cap=21 hp=575 nv=0/0 vi={ "gold": 144, "stone": 132, "wood": 51, "bone": 0, "gem": 265, "core": 17 } vt=(-8.8, 0.0, 22.5)
+  t=1282 việc: Hạ 28 quái (10 m)
+  t=1290 chỉ dẫn: Rèn đồ mới
+  t=1298 chỉ dẫn: Xuống đất săn đồ
+t=1299 vung=back cap=21 hp=584 nv=0/0 vi={ "gold": 164, "stone": 174, "wood": 47, "bone": 0, "gem": 265, "core": 18 } vt=(0.2, 0.0, 209.3)
+  t=1300 việc: Hạ 28 quái (10 m)
+  t=1306 việc:  (5 m)
+t=1319 vung=hunt cap=21 hp=584 nv=0/0 vi={ "gold": 233, "stone": 180, "wood": 59, "bone": 0, "gem": 265, "core": 19 } vt=(18.8, 0.0, 7.2)
+t=1339 vung=hunt cap=21 hp=584 nv=0/0 vi={ "gold": 256, "stone": 186, "wood": 71, "bone": 0, "gem": 265, "core": 19 } vt=(-22.5, 0.0, 6.8)
+  t=1352 chỉ dẫn: Rèn đồ mới
+t=1359 vung=back cap=21 hp=584 nv=0/0 vi={ "gold": 264, "stone": 233, "wood": 20, "bone": 0, "gem": 265, "core": 20 } vt=(-0.8, 0.0, 197.6)
+   đêm 34 bắt đầu t=1361 kho 20g 233đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 21
+t=1379 vung=back cap=21 hp=584 nv=0/0 vi={ "gold": 288, "stone": 233, "wood": 20, "bone": 0, "gem": 265, "core": 20 } vt=(1.3, 0.0, 203.9)
+t=1399 vung=back cap=21 hp=584 nv=0/0 vi={ "gold": 452, "stone": 233, "wood": 20, "bone": 0, "gem": 265, "core": 20 } vt=(5.9, 0.0, 204.2)
+   đêm 34 GIỮ ĐƯỢC sau 43s, lều 850/500, gục 0 lần
+  t=1403 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":21,"core":4,"da":258,"do":{"body":50,"boots":40,"hat":50,"neck":40},"gem":265,"go":30,"gold":28,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":8698,"ngay":35,"ren":23,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":510,"mount":585,"tgear":1395,"weapon":2456},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":66},"vung":4}
+   ví 693 Vỏ Sò 265 Ngọc, tiêu 665: ["spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "spear", "xbow", "xbow", "xbow", "xbow", "xbow", "xbow"] | lực chiến 8698
+-- Ngày 35 xuống đất, kho 30g 258đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1406 việc: Hạ 32 quái (24 m)
+t=1419 vung=hunt cap=21 hp=584 nv=0/0 vi={ "gold": 58, "stone": 258, "wood": 30, "bone": 0, "gem": 265, "core": 4 } vt=(-21.0, 0.0, -6.7)
+t=1439 vung=hunt cap=21 hp=573 nv=0/0 vi={ "gold": 70, "stone": 264, "wood": 42, "bone": 0, "gem": 265, "core": 4 } vt=(3.7, 0.0, 4.1)
+  t=1453 chỉ dẫn: Rèn đồ mới
+t=1459 vung=back cap=21 hp=584 nv=0/0 vi={ "gold": 84, "stone": 314, "wood": 54, "bone": 0, "gem": 265, "core": 4 } vt=(-3.3, 0.0, 198.3)
+  t=1460 chỉ dẫn: Xuống đất săn đồ
+  t=1462 việc: Hạ 32 quái (8 m)
+t=1479 vung=hunt cap=22 hp=544 nv=0/0 vi={ "gold": 99, "stone": 296, "wood": 66, "bone": 0, "gem": 265, "core": 5 } vt=(7.2, 0.0, -24.1)
+  t=1484 việc:  (4 m)
+t=1499 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 118, "stone": 302, "wood": 78, "bone": 0, "gem": 265, "core": 5 } vt=(19.0, 0.0, 7.6)
+  t=1502 chỉ dẫn: Rèn đồ mới
+   đêm 35 bắt đầu t=1511 kho 24g 319đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 22
+t=1519 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 118, "stone": 319, "wood": 24, "bone": 0, "gem": 265, "core": 6 } vt=(3.0, 0.0, 197.7)
+t=1539 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 251, "stone": 319, "wood": 24, "bone": 0, "gem": 265, "core": 6 } vt=(3.0, 0.0, 202.5)
+   đêm 35 GIỮ ĐƯỢC sau 43s, lều 490/500, gục 0 lần
+  t=1554 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":22,"core":6,"da":329,"do":{"body":50,"boots":40,"hat":50,"neck":40},"gem":280,"go":34,"gold":90,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":8935,"ngay":36,"ren":25,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":510,"mount":900,"tgear":1395,"weapon":2592},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":70},"vung":4}
+   ví 521 Vỏ Sò 280 Ngọc, tiêu 431: ["xbow", "xbow", "xbow", "xbow", "nghe", "nghe"] | lực chiến 8935
+-- Ngày 36 xuống đất, kho 34g 329đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1556 việc: Hạ 32 quái (31 m)
+t=1559 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 90, "stone": 329, "wood": 34, "bone": 0, "gem": 280, "core": 6 } vt=(13.4, 0.0, 20.8)
+t=1579 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 129, "stone": 335, "wood": 46, "bone": 0, "gem": 280, "core": 6 } vt=(-1.2, 0.0, -11.5)
+t=1599 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 174, "stone": 341, "wood": 58, "bone": 0, "gem": 280, "core": 6 } vt=(24.1, 0.0, 15.8)
+t=1619 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 177, "stone": 347, "wood": 70, "bone": 0, "gem": 280, "core": 6 } vt=(29.0, 0.0, 16.6)
+  t=1620 chỉ dẫn: Rèn đồ mới
+  t=1628 chỉ dẫn: Xuống đất săn đồ
+t=1639 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 177, "stone": 411, "wood": 44, "bone": 0, "gem": 280, "core": 7 } vt=(0.2, 0.0, 209.4)
+   đêm 36 bắt đầu t=1643 kho 44g 411đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 22
+t=1659 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 222, "stone": 411, "wood": 44, "bone": 0, "gem": 280, "core": 7 } vt=(2.7, 0.0, 201.9)
+t=1679 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 362, "stone": 411, "wood": 44, "bone": 0, "gem": 280, "core": 7 } vt=(-7.2, 0.0, 206.0)
+   đêm 36 GIỮ ĐƯỢC sau 44s, lều 770/500, gục 0 lần
+KT {"cap":22,"core":7,"da":381,"do":{"body":50,"boots":50,"hat":50,"neck":40},"gem":282,"go":14,"gold":452,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":8945,"ngay":37,"ren":26,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":690,"mount":900,"tgear":1395,"weapon":2592},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":70},"vung":4}
+   ví 607 Vỏ Sò 282 Ngọc, tiêu 155: ["boots", "boots", "boots", "boots", "boots", "boots", "boots", "boots", "boots", "boots"] | lực chiến 8945
+-- Ngày 37 xuống đất, kho 14g 381đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1689 việc: Hạ 34 quái (31 m)
+t=1699 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 483, "stone": 381, "wood": 14, "bone": 0, "gem": 282, "core": 7 } vt=(-10.1, 0.0, -2.8)
+t=1719 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 507, "stone": 387, "wood": 26, "bone": 0, "gem": 282, "core": 7 } vt=(-15.0, 0.0, -15.6)
+  t=1737 chỉ dẫn: Rèn đồ mới
+t=1739 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 521, "stone": 482, "wood": 105, "bone": 0, "gem": 282, "core": 7 } vt=(-3.2, 0.0, 198.2)
+  t=1744 chỉ dẫn: Xuống đất săn đồ
+  t=1746 việc: Hạ 34 quái (23 m)
+  t=1759 việc:  (5 m)
+t=1759 vung=hunt cap=22 hp=567 nv=0/0 vi={ "gold": 558, "stone": 428, "wood": 41, "bone": 0, "gem": 282, "core": 9 } vt=(25.7, 0.0, 8.6)
+t=1779 vung=hunt cap=22 hp=592 nv=0/0 vi={ "gold": 561, "stone": 434, "wood": 53, "bone": 0, "gem": 282, "core": 9 } vt=(26.3, 0.0, -11.8)
+  t=1799 chỉ dẫn: Rèn đồ mới
+t=1799 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 596, "stone": 503, "wood": 107, "bone": 0, "gem": 282, "core": 9 } vt=(-2.4, 0.0, 203.0)
+   đêm 37 bắt đầu t=1808 kho 17g 443đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 22
+t=1819 vung=back cap=22 hp=592 nv=0/0 vi={ "gold": 614, "stone": 443, "wood": 17, "bone": 0, "gem": 282, "core": 10 } vt=(0.9, 0.0, 199.6)
+t=1839 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 706, "stone": 443, "wood": 17, "bone": 0, "gem": 282, "core": 10 } vt=(-7.0, 0.0, 205.0)
+   đêm 37 GIỮ ĐƯỢC sau 43s, lều 850/500, gục 0 lần
+  t=1850 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":23,"core":10,"da":413,"do":{"body":50,"boots":50,"hat":50,"neck":50},"gem":282,"go":2,"gold":804,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":9186,"ngay":38,"ren":28,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":870,"mount":900,"tgear":1395,"weapon":2592},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":70},"vung":4}
+   ví 969 Vỏ Sò 282 Ngọc, tiêu 165: ["neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck", "neck"] | lực chiến 9186
+-- Ngày 38 xuống đất, kho 2g 413đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1852 việc: Ghé quầy lái buôn (49 m)
+  t=1858 việc: Hạ 12 bọ bazan (2 m)
+t=1859 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 821, "stone": 413, "wood": 2, "bone": 0, "gem": 282, "core": 10 } vt=(-12.3, 0.0, 6.2)
+  t=1876 việc: Gom 150 món gỗ, đá (5 m)
+t=1879 vung=hunt cap=23 hp=617 nv=0/0 vi={ "gold": 876, "stone": 419, "wood": 14, "bone": 0, "gem": 282, "core": 10 } vt=(-19.5, 0.0, 15.1)
+  t=1896 việc:  (1 m)
+t=1899 vung=hunt cap=23 hp=619 nv=0/0 vi={ "gold": 890, "stone": 425, "wood": 26, "bone": 0, "gem": 282, "core": 10 } vt=(6.3, 0.0, -6.2)
+  t=1905 chỉ dẫn: Rèn đồ mới
+  t=1912 chỉ dẫn: Xuống đất săn đồ
+t=1919 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 935, "stone": 468, "wood": 21, "bone": 0, "gem": 282, "core": 12 } vt=(21.4, 0.0, 10.8)
+t=1939 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 950, "stone": 474, "wood": 33, "bone": 0, "gem": 282, "core": 12 } vt=(24.8, 0.0, 7.9)
+  t=1958 chỉ dẫn: Rèn đồ mới
+t=1959 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 956, "stone": 546, "wood": 103, "bone": 0, "gem": 282, "core": 12 } vt=(-3.2, 0.0, 198.1)
+   đêm 38 bắt đầu t=1967 kho 13g 486đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+t=1979 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 964, "stone": 486, "wood": 13, "bone": 0, "gem": 282, "core": 13 } vt=(-0.8, 0.0, 204.9)
+t=1999 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 1078, "stone": 486, "wood": 13, "bone": 0, "gem": 282, "core": 13 } vt=(1.9, 0.0, 203.0)
+   đêm 38 GIỮ ĐƯỢC sau 42s, lều 850/500, gục 0 lần
+  t=2008 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":23,"core":13,"da":511,"do":{"body":50,"boots":50,"hat":50,"neck":50},"gem":284,"go":23,"gold":1369,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":9186,"ngay":39,"ren":30,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":870,"mount":900,"tgear":1395,"weapon":2592},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":70},"vung":4}
+   ví 1354 Vỏ Sò 284 Ngọc, tiêu -15: [] | lực chiến 9186
+-- Ngày 39 xuống đất, kho 23g 511đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=2010 việc: Hạ 36 quái (47 m)
+t=2019 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 1381, "stone": 511, "wood": 23, "bone": 0, "gem": 284, "core": 13 } vt=(-9.6, 0.0, 11.4)
+t=2039 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 1405, "stone": 517, "wood": 35, "bone": 0, "gem": 284, "core": 13 } vt=(-12.1, 0.0, -6.7)
+t=2059 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 1425, "stone": 523, "wood": 47, "bone": 0, "gem": 284, "core": 13 } vt=(28.5, 0.0, 16.3)
+  t=2061 chỉ dẫn: Rèn đồ mới
+  t=2068 chỉ dẫn: Xuống đất săn đồ
+  t=2070 việc: Hạ 36 quái (9 m)
+t=2079 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 1470, "stone": 560, "wood": 48, "bone": 0, "gem": 284, "core": 15 } vt=(19.2, 0.0, 16.3)
+  t=2089 việc:  (5 m)
+t=2099 vung=hunt cap=23 hp=620 nv=0/0 vi={ "gold": 1493, "stone": 566, "wood": 60, "bone": 0, "gem": 284, "core": 15 } vt=(26.4, 0.0, -3.1)
+  t=2112 chỉ dẫn: Rèn đồ mới
+t=2119 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 1502, "stone": 593, "wood": 24, "bone": 0, "gem": 284, "core": 15 } vt=(-3.2, 0.0, 198.1)
+   đêm 39 bắt đầu t=2121 kho 24g 591đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+t=2139 vung=back cap=23 hp=620 nv=0/0 vi={ "gold": 1547, "stone": 591, "wood": 24, "bone": 0, "gem": 284, "core": 16 } vt=(-5.0, 0.0, 208.9)
+t=2159 vung=back cap=24 hp=628 nv=0/0 vi={ "gold": 1720, "stone": 591, "wood": 24, "bone": 0, "gem": 284, "core": 16 } vt=(5.4, 0.0, 208.3)
+   đêm 39 GIỮ ĐƯỢC sau 44s, lều 766/500, gục 0 lần
+  t=2165 chỉ dẫn: Xuống đất săn đồ
+KT {"cap":24,"core":16,"da":601,"do":{"body":50,"boots":50,"hat":50,"neck":50},"gem":289,"go":34,"gold":1979,"lang":{"bench":5,"fence":5,"home":3,"kitchen":2,"lumber":4,"pen":3,"quarry":4,"spire":3,"store":4,"tower":5},"luc":9193,"ngay":40,"ren":32,"rua":{"back_ballista":5,"back_catapult":3,"feet_spike":3,"feet_stone":5,"head_crown":5,"head_horn":3,"shell_plate":5,"shell_spike":1},"tieu":{"gear":870,"mount":900,"tgear":1395,"weapon":2592},"vk":{"blow":21,"bow":49,"rang":11,"sling":70,"spear":70,"xbow":70},"vung":4}
+   ví 1959 Vỏ Sò 289 Ngọc, tiêu -20: [] | lực chiến 9193
+-- Ngày 40 xuống đất, kho 34g 601đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=2168 việc: Tìm Đá Tim thứ tư (73 m)
+  t=2179 việc: Gom 100 món gỗ, đá (0 m)
+t=2180 vung=hunt cap=24 hp=628 nv=0/0 vi={ "gold": 2006, "stone": 601, "wood": 34, "bone": 0, "gem": 289, "core": 16 } vt=(-18.8, 0.0, -8.3)
+  t=2192 việc:  (18 m)
+t=2200 vung=hunt cap=24 hp=628 nv=0/0 vi={ "gold": 2032, "stone": 607, "wood": 46, "bone": 0, "gem": 289, "core": 16 } vt=(-2.2, 0.0, 14.5)
+  t=2214 chỉ dẫn: Rèn đồ mới
+t=2220 vung=back cap=24 hp=628 nv=0/0 vi={ "gold": 2059, "stone": 689, "wood": 47, "bone": 0, "gem": 289, "core": 16 } vt=(-3.2, 0.0, 198.2)
+  t=2221 chỉ dẫn: Xuống đất săn đồ
+t=2240 vung=hunt cap=24 hp=628 nv=0/0 vi={ "gold": 2117, "stone": 650, "wood": 59, "bone": 0, "gem": 289, "core": 18 } vt=(16.0, 0.0, 4.1)
+t=2260 vung=hunt cap=24 hp=621 nv=0/0 vi={ "gold": 2138, "stone": 656, "wood": 65, "bone": 0, "gem": 289, "core": 18 } vt=(-19.3, 0.0, 0.7)
+  t=2271 chỉ dẫn: Rèn đồ mới
+t=2280 vung=back cap=24 hp=628 nv=0/0 vi={ "gold": 2138, "stone": 692, "wood": 34, "bone": 0, "gem": 289, "core": 19 } vt=(0.4, 0.0, 198.1)
+   đêm 40 bắt đầu t=2280 kho 34g 692đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 24
+t=2300 vung=back cap=24 hp=604 nv=0/0 vi={ "gold": 2138, "stone": 692, "wood": 34, "bone": 0, "gem": 289, "core": 19 } vt=(5.6, 0.0, 198.9)
+t=2320 vung=back cap=24 hp=484 nv=0/0 vi={ "gold": 2156, "stone": 692, "wood": 34, "bone": 0, "gem": 289, "core": 19 } vt=(6.2, 0.0, 203.6)
+   HẠ BOSS sau 47s, lều 587/500, gục 0 lần
+RUA đồ: { "blow": 21, "bow": 49, "rang": 11, "sling": 70, "spear": 70, "xbow": 70 } | mặc { "body": 50, "boots": 50, "hat": 50, "neck": 50 } | kỹ năng {  }
+RUA rùa { "back_ballista": 5, "back_catapult": 3, "feet_spike": 3, "feet_stone": 5, "head_horn": 3, "shell_plate": 5, "shell_spike": 1, "head_crown": 5 } | thú { "ankylo": 1, "antelope": 1, "axolotl": 1, "boar": 1, "deer": 1, "emberfox": 1, "goat": 1, "hyena": 1, "icebear": 1, "jaguar": 1, "lavabuffalo": 5, "leafbird": 1, "lizard": 1, "mammoth": 1, "nghe": 5, "peacock": 1, "phoenix": 1, "rhino": 1, "skullbird": 1, "tricera": 1, "zebra": 1 } | ví 2656 Vỏ Sò 319 Ngọc, đã tiêu 5802 | lực chiến 9193
+RUA làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  kho 34g 692đ
+RUA who=thuong ngày=40 trễ=0 thua đêm=0 gục=0 đỏ=0
+KET THUC DAT (hết vùng 4) t=2327 cap=24 chet=0 nv=0 mo={ "village": false, "pet": false } vi={ "gold": 2656, "stone": 692, "wood": 34, "bone": 0, "gem": 319, "core": 21 } vu khi={ "blow": 21, "bow": 49, "rang": 11, "sling": 70, "spear": 70, "xbow": 70 } ha=3131 pet nhat=0
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

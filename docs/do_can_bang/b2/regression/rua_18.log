@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  rùa: 24 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  rùa: tìm chỗ đứng 4.9 ms
+  DAT  rùa có rào: rào đã dựng
+  DAT  rùa có rào: 24 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  rùa có rào: tìm chỗ đứng 3.4 ms
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  rùa rộng có rào: rào đã dựng
+  DAT  rùa rộng có rào: 56 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  rùa rộng có rào: tìm chỗ đứng 6.0 ms
+  DAT  voi: 56 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  voi: tìm chỗ đứng 6.8 ms
+  DAT  voi có rào: rào đã dựng
+  DAT  voi có rào: 56 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  voi có rào: tìm chỗ đứng 5.0 ms
+  DAT  tê tê có rào: rào đã dựng
+  DAT  tê tê có rào: 72 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  tê tê có rào: tìm chỗ đứng 18.2 ms
+  DAT  tam giác long có rào: rào đã dựng
+  DAT  tam giác long có rào: 88 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  tam giác long có rào: tìm chỗ đứng 19.2 ms
+  DAT  nai có rào: rào đã dựng
+  DAT  nai có rào: 104 lần xây, đứng phía nào xong vẫn đi về giữa làng được
+  DAT  nai có rào: tìm chỗ đứng 35.6 ms
+  DAT  đứng trong ô Kho là xây xong
+  DAT  xây xong Kho hero vẫn có lối ra ((4.646181, 0.0, -0.122421))
+  DAT  không tự góp tiếp cho cấp sau khi chưa muốn
+  DAT  lỡ lọt vào hốc kín thì đẩy cần một giây là được đưa ra
+RUA: 26 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

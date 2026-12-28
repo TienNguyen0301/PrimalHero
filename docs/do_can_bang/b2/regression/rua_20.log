@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  6 giây thì đồ vẫn còn
+  DAT  quá 10 giây không nhặt thì tự mất ([["heart_stone", 10.6000000000001, false]])
+  DAT  Đá Tim thì nằm chờ, không mất
+  DAT  đang nhấp nháy mà kịp tới thì vẫn nhặt được
+  DAT  bao đầy thì món dưới chân cũng tan sau 10 giây
+RUA: 5 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

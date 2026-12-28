@@ -1,0 +1,7 @@
+giacu 7 thuong safe
+giacu 11 thuong safe
+giacu 23 thuong safe
+giacu 7 nhat danger
+giacu 11 nhat danger
+giacu 7 lo safe
+giacu 11 lo safe

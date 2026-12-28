@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ["hero", "wp", "sling", 0]: có nút Nâng cấp
+  DAT  ["hero", "wp", "sling", 0]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 1 lên 15
+  DAT  ["hero", "wp", "sling", 0]: bấm dồn thì cấp lên theo
+  DAT  ["hero", "wp", "sling", 0]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+  DAT  ["hero", "gear", "hat", 0]: có nút Nâng cấp
+  DAT  ["hero", "gear", "hat", 0]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 1 lên 15
+  DAT  ["hero", "gear", "hat", 0]: bấm dồn thì cấp lên theo
+  DAT  ["hero", "gear", "hat", 0]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+  DAT  ["hero", "mount", "boar", 0]: có nút Nâng cấp
+  DAT  ["hero", "mount", "boar", 0]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 1 lên 5
+  DAT  ["hero", "mount", "boar", 0]: bấm dồn thì cấp lên theo
+  DAT  ["hero", "mount", "boar", 0]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+  DAT  ["turtle", "", "back_catapult", 0]: có nút Nâng cấp
+  DAT  ["turtle", "", "back_catapult", 0]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 1 lên 5
+  DAT  ["turtle", "", "back_catapult", 0]: bấm dồn thì cấp lên theo
+  DAT  ["turtle", "", "back_catapult", 0]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+  DAT  ["hero", "wp", "sling", 1]: có nút Nâng cấp
+  DAT  ["hero", "wp", "sling", 1]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 15 lên 55
+  DAT  ["hero", "wp", "sling", 1]: bấm dồn thì cấp lên theo
+  DAT  ["hero", "wp", "sling", 1]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+  DAT  ["hero", "gear", "hat", 2]: có nút Nâng cấp
+  DAT  ["hero", "gear", "hat", 2]: bấm dồn 40 lần thẻ vẫn mở (hỏng ở lần -1), cấp 15 lên 55
+  DAT  ["hero", "gear", "hat", 2]: bấm dồn thì cấp lên theo
+  DAT  ["hero", "gear", "hat", 2]: ngừng bấm rồi chạm ra ngoài thì thẻ đóng
+RUA: 24 test, 0 hỏng

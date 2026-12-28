@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  có quầy, việc đầu là ghé quầy
+  DAT  tới quầy thì mở hàng
+  DAT  mỗi món mua một lần
+  DAT  mua được đồ, gói gỗ đá, điểm kỹ năng (0 -> 1)
+  DAT  xong việc ghé quầy
+  DAT  đóng rồi không tự bật lại
+  DAT  hết Vỏ Sò thì không mua được
+  DAT  có làng hoang và quái canh
+  DAT  lục rương được Ngọc và Vỏ Sò
+  DAT  bão tro: gỗ đá gấp rưỡi
+  DAT  than rơi dày, sương tro
+  DAT  trăng đỏ: 30 -> 42 quái
+  DAT  giữ được đêm trăng đỏ: { "gold": 132, "gem": 3 }
+RUA: 13 test, 0 hỏng

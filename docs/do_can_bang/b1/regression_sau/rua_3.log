@@ -1,0 +1,44 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  kéo thả Bụp vào chòi bằng ngón tay
+  DAT  chạm vào công trình cũng đặt được
+  DAT  ngày 3 xuống đất thì hỏi chọn đường
+  DAT  thẻ Chọn đường không tràn chữ (ngày 3)
+  DAT  chọn lối nguy hiểm: có rương
+  DAT  rương cho gỗ và đá (24)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 7, Cửa hang · lối sâu)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 8, Cửa hang · lối sâu)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 11, Cửa hang · lối sâu)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 12, Cửa hang · lối sâu)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 20, Mép Đồng Tro · lối sâu)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  thẻ Chọn đường không tràn chữ (ngày 25, Mép Đồng Tro · lối sâu)
+  DAT  chưa đủ nửa giây thì chưa góp
+  DAT  đứng trong ô là tự xây
+  DAT  nhà mọc lên không đè lên hero
+  DAT  một ngón kéo xuống là chạy xuống
+  DAT  ngày 1: 30 mỏ gỗ/đá đều tới được
+  DAT  ngày 2: 33 mỏ gỗ/đá đều tới được
+  DAT  ngày 3: 34 mỏ gỗ/đá đều tới được
+  DAT  ngày 4: 34 mỏ gỗ/đá đều tới được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ngày 5: 34 mỏ gỗ/đá đều tới được
+RUA: 21 test, 0 hỏng
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  rào cấp 1: 200 máu, chắn hai bên hông
+  DAT  quái đêm đánh rào trước
+  DAT  không ai giữ thì quái đánh lều (436/500)
+  DAT  lều sập: hiện bảng thua
+  DAT  vẫn sang ngày mới, lều dựng lại
+  DAT  chòi cấp 2 khoảng 18 sát thương/giây: đo 16.0
+  DAT  hết quái là thắng đêm
+  DAT  hết 60 giây trời sáng, quái còn lại bỏ chạy
+  DAT  gục ban đêm: 6 giây dậy lại với nửa máu
+  DAT  có Đá Tim thì đêm 5 là đêm trùm
+  DAT  Vua Sừng Đá đang leo lên
+  DAT  lên tới lưng rùa thì vào trận
+  DAT  thua đêm trùm: làng giữ nguyên
+  DAT  đánh lại đúng đêm đó
+  DAT  hạ quái nhỏ không quay chậm
+  DAT  hạ trùm thì quay chậm
+  DAT  quay chậm xong thì về bình thường
+  DAT  hạ trùm: Cụ Rùa ăn Đá Tim và nói chuyện
+  DAT  rồi hiện bảng hết chặng 1
+  DAT  đi tiếp được sau bản thử
+  DAT  lỡ Đá Tim ngày 5 thì ngày 8 vẫn còn, không kẹt
+  DAT  ngày 8 có Đá Tim thì đêm đó trùm tới
+  DAT  lỡ cứu Bụp thì sau chặng vẫn gặp lại lồng
+  DAT  cứu rồi thì lại được chọn đường
+  DAT  bao đầy vẫn chỉ đường tới Đá Tim
+  DAT  bao đầy, đứng phía 0 của bệ vẫn lấy được Đá Tim
+  DAT  bao đầy, đứng phía 1 của bệ vẫn lấy được Đá Tim
+  DAT  bao đầy, đứng phía 2 của bệ vẫn lấy được Đá Tim
+  DAT  bao đầy, đứng phía 3 của bệ vẫn lấy được Đá Tim
+  DAT  chưa có Đá Tim thì đêm 5 không có trùm
+  DAT  tới gần là nhặt Đá Tim
+  DAT  mang Đá Tim lên rùa
+RUA: 32 test, 0 hỏng
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

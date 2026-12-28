@@ -1,0 +1,54 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  3 cum quai + 1 elite + 3 than lan con canh cho bat dau
+  DAT  khong ban khi muc tieu cach 7,5 m
+  DAT  ban khi muc tieu trong 6 m
+  DAT  khong ban xuyen vat can
+  DAT  vua di chuyen vua ban, dung 4 m/s
+  DAT  tha tay la dung
+  DAT  mot ngon dat cho nao cung chay, nhac len la dung (6/6)
+  DAT  mot quai thuong, mau day: khong phi ky nang
+  DAT  hai quai ap sat: tu tung Dam dat
+  DAT  ba vu khi vua nhan la tu danh het: ["oil_flask", "fire_bomb", "pebble"]
+  DAT  nut tam dung mo man va dung tran
+  DAT  doi tab giu tran dang dung
+  DAT  dong man thi chay tiep
+  DAT  nut che tao chi bam duoc canh leu [0, 1]
+  DAT  mui ten tim duoc duong toi moi diem []
+  DAT  nhiem vu nhat da: chi toi mo da
+  DAT  du do nang cap: chi ve leu
+  DAT  dung canh leu tu nang vu khi (thuong nhiem vu 20 vang)
+  DAT  du go va vang thi tu che tao binh dau
+  DAT  nhat giap la mac ngay
+  DAT  co giap tot hon thi tu doi, khong cong don
+  DAT  bua rang thu +10% chi mang
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  than lan 60 HP: dung 3 vien da (2.0 giay)
+  DAT  quai chet giua luc bao don khong gay sat thuong
+  DAT  phan ung no 40 trong 2,5 m
+  DAT  chua ha te giac: cong boss con khoa
+  DAT  ha te giac xong nhiem vu 4
+  DAT  khong dung ky nang khi chet
+  DAT  hero chet mot lan, hien man ket qua
+  DAT  ve checkpoint, giu tai nguyen, day mau
+  DAT  cong lang khoa toi khi ha boss, cong boss mo sau khi ha te giac
+  DAT  pet nhat vat lieu trong 4 m, bo qua mon o xa
+  DAT  pet cach hon 12 m thi ve gan
+  DAT  boss vao tran, san khong co quai khac
+  DAT  duoi 50% sang phase 2
+  DAT  thua boss hien man thu lai
+  DAT  boss dat lai day mau
+  DAT  ha boss mo lang va pet trong mot giao dich
+  DAT  man ket qua co thuong lan dau
+  DAT  vang: 100 lan dau + 60 roi + 50 nhiem vu, khong nhan doi (210)
+  DAT  ha boss lan hai chi co thuong lap
+  DAT  mo lai game: vao lang, giu mo khoa
+  DAT  do roi luon nam trong san
+  DAT  quai ap sat nhung khong de len hero (gan nhat 0.84 m, de 10/1320 khung)
+  DAT  25 quai cung luc khong loi, pool 40 dan
+KET QUA 45/45 dat
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

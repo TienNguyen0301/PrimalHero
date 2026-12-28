@@ -1,0 +1,144 @@
+b2tree 12 chuan choi 1
+sau 12 chuan choi 1
+b2tree 24 chuan choi 1
+sau 24 chuan choi 1
+b2tree 39 chuan choi 1
+sau 39 chuan choi 1 bronze:0
+sau 39 chuan choi 1 bronze:2
+sau 39 chuan choi 1 bronze:5
+b2tree 12 max choi 1
+sau 12 max choi 1
+b2tree 24 max choi 1
+sau 24 max choi 1
+b2tree 39 max choi 1
+sau 39 max choi 1 bronze:0
+sau 39 max choi 1 bronze:2
+sau 39 max choi 1 bronze:5
+b2tree 12 yeu choi 1
+sau 12 yeu choi 1
+b2tree 24 yeu choi 1
+sau 24 yeu choi 1
+b2tree 39 yeu choi 1
+sau 39 yeu choi 1 bronze:0
+sau 39 yeu choi 1 bronze:2
+sau 39 yeu choi 1 bronze:5
+b2tree 12 chuan dung 1
+sau 12 chuan dung 1
+b2tree 24 chuan dung 1
+sau 24 chuan dung 1
+b2tree 39 chuan dung 1
+sau 39 chuan dung 1 bronze:0
+sau 39 chuan dung 1 bronze:2
+sau 39 chuan dung 1 bronze:5
+b2tree 12 max dung 1
+sau 12 max dung 1
+b2tree 24 max dung 1
+sau 24 max dung 1
+b2tree 39 max dung 1
+sau 39 max dung 1 bronze:0
+sau 39 max dung 1 bronze:2
+sau 39 max dung 1 bronze:5
+b2tree 12 yeu dung 1
+sau 12 yeu dung 1
+b2tree 24 yeu dung 1
+sau 24 yeu dung 1
+b2tree 39 yeu dung 1
+sau 39 yeu dung 1 bronze:0
+sau 39 yeu dung 1 bronze:2
+sau 39 yeu dung 1 bronze:5
+b2tree 12 chuan choi 2
+sau 12 chuan choi 2
+b2tree 24 chuan choi 2
+sau 24 chuan choi 2
+b2tree 39 chuan choi 2
+sau 39 chuan choi 2 bronze:0
+sau 39 chuan choi 2 bronze:2
+sau 39 chuan choi 2 bronze:5
+b2tree 12 max choi 2
+sau 12 max choi 2
+b2tree 24 max choi 2
+sau 24 max choi 2
+b2tree 39 max choi 2
+sau 39 max choi 2 bronze:0
+sau 39 max choi 2 bronze:2
+sau 39 max choi 2 bronze:5
+b2tree 12 yeu choi 2
+sau 12 yeu choi 2
+b2tree 24 yeu choi 2
+sau 24 yeu choi 2
+b2tree 39 yeu choi 2
+sau 39 yeu choi 2 bronze:0
+sau 39 yeu choi 2 bronze:2
+sau 39 yeu choi 2 bronze:5
+b2tree 12 chuan dung 2
+sau 12 chuan dung 2
+b2tree 24 chuan dung 2
+sau 24 chuan dung 2
+b2tree 39 chuan dung 2
+sau 39 chuan dung 2 bronze:0
+sau 39 chuan dung 2 bronze:2
+sau 39 chuan dung 2 bronze:5
+b2tree 12 max dung 2
+sau 12 max dung 2
+b2tree 24 max dung 2
+sau 24 max dung 2
+b2tree 39 max dung 2
+sau 39 max dung 2 bronze:0
+sau 39 max dung 2 bronze:2
+sau 39 max dung 2 bronze:5
+b2tree 12 yeu dung 2
+sau 12 yeu dung 2
+b2tree 24 yeu dung 2
+sau 24 yeu dung 2
+b2tree 39 yeu dung 2
+sau 39 yeu dung 2 bronze:0
+sau 39 yeu dung 2 bronze:2
+sau 39 yeu dung 2 bronze:5
+b2tree 12 chuan choi 3
+sau 12 chuan choi 3
+b2tree 24 chuan choi 3
+sau 24 chuan choi 3
+b2tree 39 chuan choi 3
+sau 39 chuan choi 3 bronze:0
+sau 39 chuan choi 3 bronze:2
+sau 39 chuan choi 3 bronze:5
+b2tree 12 max choi 3
+sau 12 max choi 3
+b2tree 24 max choi 3
+sau 24 max choi 3
+b2tree 39 max choi 3
+sau 39 max choi 3 bronze:0
+sau 39 max choi 3 bronze:2
+sau 39 max choi 3 bronze:5
+b2tree 12 yeu choi 3
+sau 12 yeu choi 3
+b2tree 24 yeu choi 3
+sau 24 yeu choi 3
+b2tree 39 yeu choi 3
+sau 39 yeu choi 3 bronze:0
+sau 39 yeu choi 3 bronze:2
+sau 39 yeu choi 3 bronze:5
+b2tree 12 chuan dung 3
+sau 12 chuan dung 3
+b2tree 24 chuan dung 3
+sau 24 chuan dung 3
+b2tree 39 chuan dung 3
+sau 39 chuan dung 3 bronze:0
+sau 39 chuan dung 3 bronze:2
+sau 39 chuan dung 3 bronze:5
+b2tree 12 max dung 3
+sau 12 max dung 3
+b2tree 24 max dung 3
+sau 24 max dung 3
+b2tree 39 max dung 3
+sau 39 max dung 3 bronze:0
+sau 39 max dung 3 bronze:2
+sau 39 max dung 3 bronze:5
+b2tree 12 yeu dung 3
+sau 12 yeu dung 3
+b2tree 24 yeu dung 3
+sau 24 yeu dung 3
+b2tree 39 yeu dung 3
+sau 39 yeu dung 3 bronze:0
+sau 39 yeu dung 3 bronze:2
+sau 39 yeu dung 3 bronze:5

@@ -1,0 +1,126 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ngày 2 chưa mở trang bị rùa
+  DAT  ngày 3 chế máy bắn đá: 60 Vỏ Sò, 20 gỗ
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  không trang bị thì rùa không đánh
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  Máy bắn đá đánh trúng cả đám (48, 42)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  Nỏ xương lớn đánh trúng cả đám (92, 92)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  Mũ sừng húc đánh trúng cả đám (60, 60)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  Vương miện băng đánh trúng cả đám (14, 14)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  mai gai: đánh lều thì bị đâm lại (3984, lều 480, cách 1.2)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  mai khiên đá: lều 500 → 675 máu
+  DAT  quái leo lâu hơn 40%
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  vòng chân gai: leo lên là mất máu (210/269 false)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  giày đá: đang leo thì rơi xuống leo lại
+  DAT  gỡ và gắn lại không để sót model (4)
+  DAT  bản lưu cũ mở được, giữ nguyên ngày và đồ, nhận luôn hai thú
+  DAT  mở màn hero
+  DAT  mở màn turtle
+  DAT  mở màn shop
+  DAT  đủ 7 công trình để giao việc
+  DAT  cả 7 ô nằm gọn trong thẻ nổi, khỏi cuộn
+  DAT  bảng quá dài thì cuộn, không tràn khỏi màn
+  DAT  hai ngày liền nhau không đè lên nhau, gần nhất 182
+  DAT  đường chặng 1 nối liền chặng sau
+  DAT  đường chặng 2 nối liền chặng sau
+  DAT  đường chặng 3 nối liền chặng sau
+  DAT  đường chặng 4 nối liền chặng sau
+  DAT  ghim đứng đúng ngày 1
+  DAT  chặng đang đi chiếm 7 phần, chặng sau hé phần còn lại: 0.70
+  DAT  mở màn là thấy chỗ đang đứng (y 1499 trong 1564)
+  DAT  đường đã đi tô sáng tới đúng chỗ đứng
+  DAT  vùng chưa tới thì khóa, vùng đã tới thì mở
+  DAT  không còn khung thông tin phía trên
+  DAT  ghim đứng đúng ngày 4
+  DAT  chặng đang đi chiếm 7 phần, chặng sau hé phần còn lại: 0.70
+  DAT  mở màn là thấy chỗ đang đứng (y 1028 trong 1564)
+  DAT  đường đã đi tô sáng tới đúng chỗ đứng
+  DAT  vùng chưa tới thì khóa, vùng đã tới thì mở
+  DAT  không còn khung thông tin phía trên
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ghim đứng đúng ngày 6
+  DAT  chặng đang đi chiếm 7 phần, chặng sau hé phần còn lại: 0.70
+  DAT  mở màn là thấy chỗ đang đứng (y 1500 trong 1564)
+  DAT  đường đã đi tô sáng tới đúng chỗ đứng
+  DAT  vùng chưa tới thì khóa, vùng đã tới thì mở
+  DAT  không còn khung thông tin phía trên
+  DAT  màn Bản đồ: đúng tên, không có ô tiền
+  DAT  màn Cự thú: đúng tên, không có ô tiền
+  DAT  màn Nhân vật: đúng tên, không có ô tiền
+  DAT  vào game không có trời chuyển
+  DAT  trời không chặn chạm
+  DAT  hoàng hôn mặt trời lặn xuống
+  DAT  đêm mặt trăng lên cao
+  DAT  sáng mặt trăng lặn
+  DAT  xuống đất: nắng vút lên
+  DAT  xong là tắt hẳn
+  DAT  hoàng hôn: mặt trời lặn
+  DAT  đang chuyển trời game vẫn chạy
+  DAT  đêm: trăng lên
+  DAT  ánh trăng về đúng mức
+  DAT  trời đêm tắt trước khi đánh lâu
+  DAT  sáng: ngắm trăng lặn trước
+  DAT  trong lúc đó chưa đi đâu được
+  DAT  rồi bảng kết quả mới hiện
+  DAT  cây đá khai thác được có viền nắng, ngoài khung hình chưa hiện icon
+  DAT  mỏ vào khung hình là hiện icon gỗ hoặc đá, không đợi tới sát
+  DAT  cây đá của dân làng không đánh dấu
+  DAT  túi đầy thì ẩn icon
+  DAT  lấy hết thì tắt viền sáng và icon
+  DAT  wood còn thì chắn đường
+  DAT  wood: một nhát rung và văng ra một món
+  DAT  cây rung, hiện vết chém
+  DAT  wood chưa hết thì vẫn chắn
+  DAT  wood: nhát cuối thì đổ hoặc vỡ
+  DAT  cây đang nghiêng đổ
+  DAT  cây nằm xuống đất
+  DAT  wood ra đủ 6 món (6)
+  DAT  wood để lại gốc, đá vụn
+  DAT  wood hết thì gỡ khối chặn, đường và mũi tên đi xuyên qua
+  DAT  wood hết: hero bước xuyên qua chỗ cũ
+  DAT  stone còn thì chắn đường
+  DAT  stone: một nhát rung và văng ra một món
+  DAT  stone chưa hết thì vẫn chắn
+  DAT  stone: nhát cuối thì đổ hoặc vỡ
+  DAT  mọi mảnh đá đã văng ra và tan hết
+  DAT  stone ra đủ 6 món (6)
+  DAT  stone để lại gốc, đá vụn
+  DAT  stone hết thì gỡ khối chặn, đường và mũi tên đi xuyên qua
+  DAT  stone hết: hero bước xuyên qua chỗ cũ
+  DAT  bảng kết quả đêm: icon thay chữ quảng cáo
+  DAT  bình thường ô tiền không nổi
+  DAT  nhận quà: hình bay nổi trên thẻ
+  DAT  bay ra từ đúng nút vừa bấm: [24.1147747039795, 35.1121215820312, 4.4698314666748, 36.3984718322754, 21.046070098877]
+  DAT  bay xong thì ô tiền về chỗ cũ
+  DAT  không hiện chữ hướng dẫn ở bước nào
+  DAT  ở làng ban ngày có hai cột nút
+  DAT  dòng báo nằm lọt giữa hai cột nút: [P: (179.0, 760.0), S: (722.0, 123.0)]
+  DAT  tên công trình không chui dưới cột trái
+  DAT  tên công trình không chui dưới cột phải
+  DAT  giữa màn thì tên công trình đứng yên trên đầu
+  DAT  nhân vật dưới cột nút thì cột mờ đi
+  DAT  rời ra thì cột rõ lại
+  DAT  nhân vật dưới cột nút thì cột mờ đi
+  DAT  rời ra thì cột rõ lại
+RUA: 101 test, 0 hỏng

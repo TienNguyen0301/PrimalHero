@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  bản cũ sau chặng 2 vào thẳng Đồng Tro
+  DAT  gặp Ma Mút trước
+  DAT  rồi tới Tê Tê
+  DAT  làng dọn sang Tê Tê, nhà giữ nguyên
+  DAT  tab có đủ đàn
+  DAT  Rồng chưa mở thì không dọn sang được
+  DAT  bản đồ mở được
+  DAT  mammoth: tự ra tay (1 lần)
+  DAT  pangolin: tự ra tay (1 lần)
+  DAT  triceratops: tự ra tay (72 lần)
+  DAT  dragon: tự ra tay (2 lần)
+  DAT  deer: tự ra tay (6 lần)
+  DAT  rễ vá lều
+RUA: 13 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

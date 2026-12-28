@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  chưa có gì cộng thêm: hệ số = cấp
+  DAT  chỉ bàn chế tạo: cấp × (1 + bàn)
+  DAT  nâng cấp, đồ, bàn cùng một nhóm cộng
+  DAT  không còn nhân hai nhóm với nhau
+  DAT  lò rèn cộng vào đúng một lần
+  DAT  Tượng Tim không nhân vào bàn chế tạo, lò rèn
+  DAT  Tượng Tim vẫn nhân chòi, lều dân, rào, lều trưởng
+  DAT  hết trần mọi thứ, nhóm cộng ×4.13 (không quá 5,1)
+  DAT  gỡ hết thì về 1: hệ số không tích lại qua lần gọi
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  dưới trần thì giữ nguyên: 10% = 400
+  DAT  10% rồi 45% chỉ mất 1400 (trần 1400)
+  DAT  hết phần thì không mất thêm máu, hiệu ứng vẫn dính
+  DAT  trong khung 10 giây vẫn chặn
+  DAT  qua 10 giây thì tính lại
+  DAT  quái có giáp cũng đúng 35% (1400)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  vòng chân gai một mình: mất 880
+  DAT  chân gai cộng nét cự thú không quá 35% (1400)
+  DAT  nét cự thú trước, chân gai sau cũng không quá trần
+  DAT  sát thương thường không ăn vào phần trần %
+  DAT  đủ bản lưu mẫu (16)
+  DAT  bản lưu cũ ngay05_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay05_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay12_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay12_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay13_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay13_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay24_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay24_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay25_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay25_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay39_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay39_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay40_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay40_max.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay45_chuan.json: giữ đủ món, cấp, công trình
+  DAT  bản lưu cũ ngay45_max.json: giữ đủ món, cấp, công trình
+B1: 36 test, 0 hỏng
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

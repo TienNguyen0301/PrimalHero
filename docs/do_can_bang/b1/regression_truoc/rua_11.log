@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  vào vùng 2, 3, 4, 5 đúng ngày 6, 14, 26, 41: [[2, 6], [3, 14], [4, 26], [5, 41]]
+  DAT  hết ngày 45 là đi hết, đủ bốn bạn
+  DAT  đủ năm cự thú đã mở
+  DAT  vùng 3 ngày 1: đúng vùng, đúng cự thú pangolin
+  DAT  vùng 3 ngày 1: xuống Mép Đồng Tro được, nguy hiểm true
+  DAT  vùng 3 ngày 1: đứng yên thì trúng (3 chỗ, máu 401/440)
+  DAT  vùng 3 ngày 5: đúng vùng, đúng cự thú pangolin
+  DAT  vùng 3 ngày 5: xuống Bãi xương cháy được, nguy hiểm true
+  DAT  vùng 3 ngày 5: đứng yên thì trúng (3 chỗ, máu 401/440)
+  DAT  vùng 3 ngày 12: đúng vùng, đúng cự thú pangolin
+  DAT  vùng 3 ngày 12: xuống Sân nhà Gùm được, nguy hiểm true
+  DAT  vùng 3 ngày 12: đứng yên thì trúng (3 chỗ, máu 401/440)
+  DAT  vùng 4 ngày 1: đúng vùng, đúng cự thú triceratops
+  DAT  vùng 4 ngày 1: xuống Chân núi lửa được, nguy hiểm true
+  DAT  vùng 4 ngày 1: đứng yên thì trúng (5 chỗ, máu 383/440)
+  DAT  vùng 4 ngày 5: đúng vùng, đúng cự thú triceratops
+  DAT  vùng 4 ngày 5: xuống Vách lửa được, nguy hiểm true
+  DAT  vùng 4 ngày 5: đứng yên thì trúng (5 chỗ, máu 383/440)
+  DAT  vùng 4 ngày 15: đúng vùng, đúng cự thú triceratops
+  DAT  vùng 4 ngày 15: xuống Tim Núi Lửa được, nguy hiểm true
+  DAT  vùng 4 ngày 15: đứng yên thì trúng (5 chỗ, máu 383/440)
+  DAT  vùng 5 ngày 1: đúng vùng, đúng cự thú dragon
+  DAT  vùng 5 ngày 1: xuống Đất Xanh được, nguy hiểm false
+  DAT  vùng 5 ngày 5: đúng vùng, đúng cự thú dragon
+  DAT  vùng 5 ngày 5: xuống Cây cổ thụ được, nguy hiểm false
+  DAT  vùng 5 ngày 5: đúng vùng, đúng cự thú dragon
+  DAT  vùng 5 ngày 5: xuống Cây cổ thụ được, nguy hiểm false
+RUA: 27 test, 0 hỏng

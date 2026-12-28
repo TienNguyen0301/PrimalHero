@@ -1,0 +1,132 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+RUA vào hang từ ngày 6, cấp 4, làng be2 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  t=0 chỉ dẫn: Xây lều dân
+  t=3 chỉ dẫn: Xây lán gỗ
+  t=6 chỉ dẫn: Xây mỏ đá
+  t=10 chỉ dẫn: Xuống đất săn đồ
+   ví 226 Vỏ Sò 49 Ngọc, tiêu 225: ["back_catapult", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "spear", "spear", "spear", "spear"] | lực chiến 553
+-- Ngày 6 xuống đất, kho 0g 18đ, làng be2 st1 to2 fe1 ho1 pe0 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=11 việc: Hạ 6 bọ pha lê (23 m)
+t=20 vung=hunt cap=4 hp=206 nv=0/0 vi={ "gold": 5, "stone": 18, "wood": 0, "bone": 0, "gem": 49, "core": 2 } vt=(18.6, 0.0, 15.3)
+  t=22 việc: Gom 50 món gỗ, đá (5 m)
+t=39 vung=hunt cap=4 hp=206 nv=0/0 vi={ "gold": 17, "stone": 18, "wood": 3, "bone": 0, "gem": 49, "core": 2 } vt=(7.8, 0.0, -15.1)
+  t=59 chỉ dẫn: Xây chuồng thú
+t=59 vung=back cap=5 hp=214 nv=0/0 vi={ "gold": 39, "stone": 46, "wood": 28, "bone": 0, "gem": 49, "core": 3 } vt=(-4.4, 0.0, 205.4)
+  t=62 chỉ dẫn: Xuống đất săn đồ
+   đêm 6 bắt đầu t=69 kho 3g 21đ làng be2 st1 to2 fe1 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 5
+t=79 vung=back cap=5 hp=214 nv=0/0 vi={ "gold": 43, "stone": 21, "wood": 3, "bone": 0, "gem": 49, "core": 3 } vt=(0.5, 0.0, 198.9)
+   đêm 6 GIỮ ĐƯỢC sau 25s, lều 500/500, gục 0 lần
+   ví 121 Vỏ Sò 51 Ngọc, tiêu 115: ["feet_spike", "spear", "spear", "spear", "spear", "spear", "spear"] | lực chiến 593
+-- Ngày 7 xuống đất, kho 3g 16đ, làng be2 st1 to2 fe1 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=95 việc: Hạ 8 dơi hang (47 m)
+t=99 vung=hunt cap=5 hp=214 nv=0/0 vi={ "gold": 6, "stone": 16, "wood": 3, "bone": 0, "gem": 51, "core": 3 } vt=(11.8, 0.0, 9.0)
+  t=107 việc: Gom 60 món gỗ, đá (5 m)
+t=119 vung=hunt cap=5 hp=214 nv=0/0 vi={ "gold": 31, "stone": 16, "wood": 6, "bone": 0, "gem": 51, "core": 3 } vt=(-10.2, 0.0, 5.3)
+  t=127 chỉ dẫn: Xuống đất săn đồ
+  t=135 chỉ dẫn: Nâng hàng rào
+  t=137 chỉ dẫn: Xuống đất săn đồ
+t=140 vung=back cap=5 hp=214 nv=0/0 vi={ "gold": 37, "stone": 44, "wood": 1, "bone": 0, "gem": 51, "core": 3 } vt=(0.2, 0.0, 207.9)
+   đêm 7 bắt đầu t=152 kho 1g 44đ làng be2 st1 to2 fe2 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 5
+t=160 vung=back cap=5 hp=214 nv=0/0 vi={ "gold": 37, "stone": 44, "wood": 1, "bone": 0, "gem": 51, "core": 3 } vt=(0.8, 0.0, 198.6)
+t=180 vung=back cap=5 hp=214 nv=0/0 vi={ "gold": 71, "stone": 44, "wood": 1, "bone": 0, "gem": 51, "core": 3 } vt=(1.7, 0.0, 198.5)
+   đêm 7 GIỮ ĐƯỢC sau 29s, lều 500/500, gục 0 lần
+   ví 138 Vỏ Sò 56 Ngọc, tiêu 130: ["shell_spike", "xbow", "xbow", "xbow", "xbow"] | lực chiến 601
+-- Ngày 8 xuống đất, kho 1g 14đ, làng be2 st1 to2 fe2 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=183 việc: Húc và hạ 16 quái (22 m)
+t=200 vung=hunt cap=6 hp=222 nv=0/0 vi={ "gold": 32, "stone": 14, "wood": 1, "bone": 0, "gem": 56, "core": 1 } vt=(10.5, 0.0, -11.4)
+  t=204 việc: Gom 70 món gỗ, đá (7 m)
+  t=219 chỉ dẫn: Xuống đất săn đồ
+t=220 vung=back cap=6 hp=222 nv=0/0 vi={ "gold": 56, "stone": 42, "wood": 26, "bone": 0, "gem": 56, "core": 1 } vt=(0.0, 0.0, 207.8)
+t=240 vung=back cap=6 hp=222 nv=0/0 vi={ "gold": 56, "stone": 42, "wood": 29, "bone": 0, "gem": 56, "core": 1 } vt=(1.4, 0.0, 200.0)
+   đêm 8 bắt đầu t=240 kho 29g 42đ làng be2 st1 to2 fe2 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 6
+t=260 vung=back cap=6 hp=222 nv=0/0 vi={ "gold": 87, "stone": 42, "wood": 29, "bone": 0, "gem": 56, "core": 1 } vt=(0.1, 0.0, 197.2)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   đêm 8 GIỮ ĐƯỢC sau 31s, lều 484/500, gục 0 lần
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   ví 181 Vỏ Sò 73 Ngọc, tiêu 175: ["head_horn", "xbow", "xbow", "xbow", "xbow", "xbow"] | lực chiến 625
+-- Ngày 9 xuống đất, kho 29g 2đ, làng be2 st1 to2 fe2 ho1 pe1 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=274 việc: Cứu người trong lồng (58 m)
+t=280 vung=hunt cap=6 hp=222 nv=0/0 vi={ "gold": 6, "stone": 2, "wood": 29, "bone": 0, "gem": 73, "core": 1 } vt=(-2.0, 0.0, 21.0)
+  t=294 việc: Gom 60 món gỗ, đá (16 m)
+t=300 vung=hunt cap=7 hp=230 nv=0/0 vi={ "gold": 45, "stone": 2, "wood": 32, "bone": 0, "gem": 73, "core": 2 } vt=(-0.4, 0.0, 20.1)
+  t=307 chỉ dẫn: Nâng bàn chế tạo
+  t=311 chỉ dẫn: Xuống đất săn đồ
+  t=313 việc: Gom 60 món gỗ, đá (15 m)
+t=320 vung=hunt cap=7 hp=230 nv=0/0 vi={ "gold": 47, "stone": 40, "wood": 7, "bone": 0, "gem": 73, "core": 3 } vt=(19.2, 0.0, -0.5)
+  t=321 việc:  (3 m)
+  t=324 chỉ dẫn: Nâng mỏ đá
+  t=328 chỉ dẫn: Xuống đất săn đồ
+   đêm 9 bắt đầu t=330 kho 3g 1đ làng be3 st1 to2 fe2 ho1 pe1 lu1 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 7
+t=340 vung=back cap=7 hp=230 nv=0/0 vi={ "gold": 83, "stone": 1, "wood": 3, "bone": 0, "gem": 73, "core": 4 } vt=(2.8, 0.0, 204.0)
+t=360 vung=back cap=7 hp=230 nv=0/0 vi={ "gold": 142, "stone": 1, "wood": 3, "bone": 0, "gem": 73, "core": 4 } vt=(-6.2, 0.0, 193.8)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   đêm 9 GIỮ ĐƯỢC sau 32s, lều 500/500, gục 0 lần
+   ví 232 Vỏ Sò 75 Ngọc, tiêu 223: ["xbow", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "sling", "spear", "spear", "spear", "spear", "spear"] | lực chiến 747
+-- Ngày 10 xuống đất, kho 18g 1đ, làng be3 st1 to2 fe2 ho1 pe1 lu1 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=364 việc: Gom 80 món gỗ, đá (20 m)
+t=379 vung=hunt cap=7 hp=230 nv=0/0 vi={ "gold": 13, "stone": 1, "wood": 18, "bone": 0, "gem": 75, "core": 1 } vt=(-20.4, 0.0, 19.2)
+  t=395 chỉ dẫn: Nâng kho
+  t=399 chỉ dẫn: Xuống đất săn đồ
+t=399 vung=back cap=7 hp=230 nv=0/0 vi={ "gold": 21, "stone": 13, "wood": 9, "bone": 0, "gem": 75, "core": 1 } vt=(2.1, 0.0, 200.7)
+  t=401 việc: Gom 80 món gỗ, đá (19 m)
+  t=416 việc:  (2 m)
+t=419 vung=hunt cap=7 hp=230 nv=0/0 vi={ "gold": 56, "stone": 13, "wood": 12, "bone": 0, "gem": 75, "core": 1 } vt=(27.3, 0.0, 6.5)
+   đêm 10 bắt đầu t=424 kho 30g 31đ làng be3 st2 to2 fe2 ho1 pe1 lu1 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 7
+t=439 vung=back cap=8 hp=238 nv=0/0 vi={ "gold": 81, "stone": 31, "wood": 30, "bone": 0, "gem": 75, "core": 1 } vt=(8.0, 0.0, 203.0)
+   đêm 10 GIỮ ĐƯỢC sau 34s, lều 392/500, gục 0 lần
+  t=458 chỉ dẫn: Xuống đất săn đồ
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+t=459 vung=back cap=8 hp=238 nv=0/0 vi={ "gold": 184, "stone": 31, "wood": 30, "bone": 0, "gem": 90, "core": 1 } vt=(0.0, 0.0, 207.8)
+   ví 215 Vỏ Sò 92 Ngọc, tiêu 190: ["hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "hat", "body", "body", "body", "body", "body", "body", "body", "body", "body", "body", "spear", "spear", "spear", "spear", "spear", "shell_spike"] | lực chiến 892
+-- Ngày 11 xuống đất, kho 0g 6đ, làng be3 st2 to2 fe2 ho1 pe1 lu1 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=460 việc: Hạ 20 quái (37 m)
+  t=478 việc: Gom 80 món gỗ, đá (5 m)
+t=479 vung=hunt cap=8 hp=257 nv=0/0 vi={ "gold": 62, "stone": 6, "wood": 0, "bone": 0, "gem": 92, "core": 1 } vt=(-22.8, 0.0, -7.1)
+t=499 vung=hunt cap=8 hp=257 nv=0/0 vi={ "gold": 76, "stone": 6, "wood": 6, "bone": 0, "gem": 92, "core": 1 } vt=(23.6, 0.0, 10.3)
+  t=502 chỉ dẫn: Nâng lán gỗ
+  t=506 chỉ dẫn: Xuống đất săn đồ
+   đêm 11 bắt đầu t=517 kho 11g 1đ làng be3 st2 to2 fe2 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 8
+t=519 vung=back cap=8 hp=257 nv=0/0 vi={ "gold": 84, "stone": 1, "wood": 11, "bone": 0, "gem": 92, "core": 1 } vt=(0.8, 0.0, 198.6)
+t=539 vung=back cap=8 hp=257 nv=0/0 vi={ "gold": 134, "stone": 1, "wood": 11, "bone": 0, "gem": 92, "core": 1 } vt=(4.0, 0.0, 204.1)
+ERROR: Lambda capture at index 0 was freed. Passed "null" instead.
+   at: call (modules/gdscript/gdscript_lambda_callable.cpp:242)
+   đêm 11 GIỮ ĐƯỢC sau 37s, lều 446/500, gục 0 lần
+   ví 252 Vỏ Sò 97 Ngọc, tiêu 250: ["icebear", "icebear", "icebear"] | lực chiến 961
+-- Ngày 12 xuống đất, kho 11g 1đ, làng be3 st2 to2 fe2 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=555 việc: Hạ 22 quái (22 m)
+t=559 vung=hunt cap=9 hp=265 nv=0/0 vi={ "gold": 4, "stone": 1, "wood": 11, "bone": 0, "gem": 97, "core": 1 } vt=(13.7, 0.0, 10.5)
+t=579 vung=hunt cap=9 hp=265 nv=0/0 vi={ "gold": 22, "stone": 1, "wood": 15, "bone": 0, "gem": 97, "core": 1 } vt=(-23.1, 0.0, 3.2)
+  t=588 việc: Gom 90 món gỗ, đá (5 m)
+  t=595 chỉ dẫn: Xuống đất săn đồ
+  t=598 chỉ dẫn: Nâng hàng rào
+t=599 vung=back cap=9 hp=265 nv=0/0 vi={ "gold": 34, "stone": 37, "wood": 43, "bone": 0, "gem": 97, "core": 1 } vt=(0.2, 0.0, 206.5)
+  t=601 chỉ dẫn: Xuống đất săn đồ
+   đêm 12 bắt đầu t=612 kho 3g 37đ làng be3 st2 to2 fe3 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 9
+t=619 vung=back cap=9 hp=265 nv=0/0 vi={ "gold": 34, "stone": 37, "wood": 3, "bone": 0, "gem": 97, "core": 1 } vt=(0.7, 0.0, 198.8)
+t=639 vung=back cap=9 hp=265 nv=0/0 vi={ "gold": 90, "stone": 37, "wood": 3, "bone": 0, "gem": 97, "core": 1 } vt=(1.1, 0.0, 198.3)
+   đêm 12 GIỮ ĐƯỢC sau 37s, lều 366/500, gục 0 lần
+   ví 217 Vỏ Sò 99 Ngọc, tiêu 110: ["head_horn", "feet_spike", "back_catapult"] | lực chiến 978
+-- Ngày 13 xuống đất, kho 3g 7đ, làng be3 st2 to2 fe3 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=651 việc: Tìm Đá Tim thứ hai (70 m)
+t=659 vung=hunt cap=9 hp=265 nv=0/0 vi={ "gold": 111, "stone": 7, "wood": 3, "bone": 0, "gem": 99, "core": 1 } vt=(-14.5, 0.0, 0.1)
+  t=662 việc: Gom 60 món để chuẩn bị (0 m)
+t=679 vung=hunt cap=9 hp=265 nv=0/0 vi={ "gold": 139, "stone": 7, "wood": 7, "bone": 0, "gem": 99, "core": 1 } vt=(20.9, 0.0, -3.7)
+  t=683 việc:  (14 m)
+  t=687 chỉ dẫn: Xuống đất săn đồ
+t=699 vung=back cap=9 hp=265 nv=0/0 vi={ "gold": 147, "stone": 28, "wood": 54, "bone": 0, "gem": 99, "core": 1 } vt=(0.0, 0.0, 207.8)
+   đêm 13 bắt đầu t=708 kho 54g 28đ làng be3 st2 to2 fe3 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 9
+t=719 vung=back cap=9 hp=265 nv=0/0 vi={ "gold": 147, "stone": 28, "wood": 54, "bone": 0, "gem": 99, "core": 1 } vt=(-0.7, 0.0, 199.7)
+t=739 vung=back cap=9 hp=203 nv=0/0 vi={ "gold": 148, "stone": 28, "wood": 54, "bone": 0, "gem": 99, "core": 1 } vt=(6.2, 0.0, 199.8)
+   HẠ BOSS sau 35s, lều 462/500, gục 0 lần
+RUA đồ: { "blow": 1, "bow": 1, "rang": 1, "sling": 30, "spear": 30, "xbow": 20 } | mặc { "body": 20, "boots": 10, "hat": 20, "neck": 10 } | kỹ năng { "boulder": 5 }
+RUA rùa { "back_catapult": 2, "feet_spike": 2, "shell_spike": 2, "head_horn": 2 } | thú { "boar": 1, "icebear": 4 } | ví 334 Vỏ Sò 139 Ngọc, đã tiêu 1418 | lực chiến 841
+RUA làng be3 st2 to2 fe3 ho1 pe1 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 54g 28đ
+RUA who=nhat ngày=13 trễ=0 thua đêm=0 gục=0 đỏ=0
+KET THUC DAT (hết chặng 2) t=744 cap=10 chet=0 nv=0 mo={ "village": false, "pet": false } vi={ "gold": 334, "stone": 28, "wood": 54, "bone": 0, "gem": 139, "core": 3 } vu khi={ "blow": 1, "bow": 1, "rang": 1, "sling": 30, "spear": 30, "xbow": 20 } ha=551 pet nhat=0

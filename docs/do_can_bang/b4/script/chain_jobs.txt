@@ -1,0 +1,7 @@
+b2tree 7 thuong safe
+b2tree 11 thuong safe
+b2tree 23 thuong safe
+b2tree 7 nhat danger
+b2tree 11 nhat danger
+b2tree 7 lo safe
+b2tree 11 lo safe

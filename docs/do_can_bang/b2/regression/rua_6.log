@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  bản lưu ngày 10 đã hạ trùm: mở ra là vào thẳng hang, tính là ngày thứ nhất
+  DAT  làng, đồ và Bụp giữ nguyên
+  DAT  lưng rùa rộng ra, đủ 10 ô (10)
+  DAT  công trình lên tiếp được cấp 4, 5: { "wood": 70, "stone": 105 }
+  DAT  Lán gỗ, Mỏ đá mở; Bếp lửa, Đài pha lê còn khoá
+  DAT  Bàn chế tạo đủ 5 cấp, đủ model
+  DAT  Kho đủ 5 cấp, đủ model
+  DAT  Chòi ném đá đủ 5 cấp, đủ model
+  DAT  Hàng rào đủ 5 cấp, đủ model
+  DAT  Lều dân đủ 5 cấp, đủ model
+  DAT  Lán gỗ đủ 5 cấp, đủ model
+  DAT  Mỏ đá đủ 5 cấp, đủ model
+  DAT  Chuồng thú đủ 5 cấp, đủ model
+  DAT  Bếp lửa đủ 5 cấp, đủ model
+  DAT  Đài pha lê đủ 5 cấp, đủ model
+  DAT  10 ô không chồng nhau, đều trong mép mai rùa
+  DAT  đứng vào ô là chòi lên cấp 4
+  DAT  chưa cứu Bụp thì chưa vào hang
+  DAT  ngày thứ 4 trong hang: lồng của Mèo, một lối
+  DAT  Bọ chúa canh lồng
+  DAT  Bọ chúa đau thì gọi 3 con ra
+  DAT  đưa được Mèo về rùa
+  DAT  Bụp và Mèo đứng trong làng
+  DAT  Mèo ở chuồng thú: thêm 1 món mỗi sáng
+  DAT  Lều dân cấp 3: ba người, chia hai nghề
+  DAT  ba người xuống đất, có 7 chỗ làm
+  DAT  dân mang về { "wood": 4, "stone": 4 } sau 20 giây, vào thẳng kho
+  DAT  hero về rùa
+  DAT  hero ở trên rùa thì dân vẫn làm
+  DAT  xem quảng cáo giả lập: nhân đôi 16 gỗ dân gom, mỗi ngày một lần
+  DAT  cả đội một lượt (35 món) vẫn ít hơn một bao của hero (120)
+RUA: 31 test, 0 hỏng

@@ -955,7 +955,7 @@ Giữ món, cấp, công trình, cự thú, đồ đang mặc, tiến độ. C�
 
 ### 13.13 Giới hạn và điểm nghẽn còn lại
 
-1. Đêm 12 khó hơn cho người xây tối đa (mục 13.6). Chờ bạn chọn: giữ theo tài liệu và để B5 sửa đêm 12, hoặc trả trần vùng 2 về 5.
+1. Đêm 12 khó hơn cho người xây tối đa (mục 13.6). **Đã chốt 28/12/2026: giữ trần vùng 2 ở cấp 4** (B4 nghiệm thu có điều kiện, B3, B5, B6, Endgame tạm dừng); đêm 12 để B5.
 2. Vùng 4 (đêm 31–40) có lượt bot thua liên tiếp: chơi lại riêng vùng 4, farm ít kẹt đêm 40 ở bản cũ 2/5 lượt, bản B4 2/7 lượt; bot thường ở bản giá cũ thua 7–8 đêm trong 2/3 lượt. Nên đây là nghẽn có từ trước, không do B4. Thua đêm trùm thì đánh lại ngay, không có ban ngày để kiếm gỗ đá. Bot không nâng đồ giữa hai lần đánh. Chuyển B5.
 3. Nỏ xương lớn khó chế vì gỗ (mục 13.5).
 4. Đo cùng seed vẫn dao động lớn, nhất là chuỗi bot dài.

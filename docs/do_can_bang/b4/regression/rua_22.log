@@ -1,0 +1,32 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  4 ô × 8 bậc, món nào cũng có hình và model []
+  DAT  lên cấp hay tiến hoá thì chỉ số nào cũng tăng []
+  DAT  bậc 1 cấp 1 và bậc 8 cấp 10 đúng bảng
+  DAT  nâng cấp 9 lên 10 tốn 4 Vỏ Sò
+  DAT  đủ cấp 10 thì phải tiến hoá, nhặt thêm không vượt bậc
+  DAT  chưa hạ trùm thì chưa tiến hoá được, như vũ khí
+  DAT  hạ trùm rồi thì tiến hoá bằng Vỏ Sò, gỗ, đá; không tốn Lõi Thú
+  DAT  bậc 8 cấp 10 là hết
+  DAT  đồ rơi vào ô chưa có trước
+  DAT  đủ bốn ô thì vào món thấp cấp nhất
+  DAT  món nhặt được muộn vào thẳng bậc thấp hơn bậc đang mở một bậc
+  DAT  bản lưu cũ gộp về 4 ô, không chỉ số nào yếu đi: { "body": 16, "boots": 1, "hat": 72 }
+  DAT  ô đang mặc vẫn mặc, ô đã tháo vẫn tháo
+  DAT  lưu rồi mở lại không đổi cấp
+  DAT  roc mặc đủ mũ, giáp, hai giày, bùa
+  DAT  bup mặc đủ mũ, giáp, hai giày, bùa
+  DAT  veo mặc đủ mũ, giáp, hai giày, bùa
+  DAT  meo mặc đủ mũ, giáp, hai giày, bùa
+  DAT  gam mặc đủ mũ, giáp, hai giày, bùa
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  tab Trang bị còn 4 món
+  DAT  đủ cấp 10 thì thẻ có nút Tiến hoá
+  DAT  bấm Tiến hoá: lên bậc 2, thẻ vẫn mở
+  DAT  ô chưa có đồ cũng mở thẻ xem cách có
+RUA: 23 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

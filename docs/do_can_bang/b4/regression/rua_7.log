@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ngày hang 1 một lối
+  DAT  hang 1 safe Cửa hang: 38 đích tới được
+  DAT  ngày hang 2 chọn lối
+  DAT  hang 2 safe Hang dơi: 37 đích tới được
+  DAT  hang 2 danger Hang dơi · lối sâu: 39 đích tới được
+  DAT  ngày hang 3 chọn lối
+  DAT  hang 3 safe Đường hầm lợn rừng: 37 đích tới được
+  DAT  hang 3 danger Đường hầm lợn rừng · lối sâu: 38 đích tới được
+  DAT  ngày hang 4 một lối
+  DAT  hang 4 safe Tổ bọ chúa: 39 đích tới được
+  DAT  ngày hang 5 chọn lối
+  DAT  hang 5 safe Hồ pha lê: 38 đích tới được
+  DAT  hang 5 danger Hồ pha lê · lối sâu: 38 đích tới được
+  DAT  ngày hang 6 chọn lối
+  DAT  hang 6 safe Rừng tinh thể: 38 đích tới được
+  DAT  hang 6 danger Rừng tinh thể · lối sâu: 38 đích tới được
+  DAT  ngày hang 7 chọn lối
+  DAT  hang 7 safe Khe tối: 37 đích tới được
+  DAT  hang 7 danger Khe tối · lối sâu: 39 đích tới được
+  DAT  ngày hang 8 một lối
+  DAT  hang 8 safe Ngai Thạch Vương: 40 đích tới được
+RUA: 21 test, 0 hỏng
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
