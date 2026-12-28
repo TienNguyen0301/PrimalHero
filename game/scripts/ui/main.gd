@@ -58,7 +58,7 @@ func _try_level() -> void:
 	if Progress.pending_levels > 0 and open == null and not world.player.health.dead:
 		var s: Variant = Late.make("ui/level_up_screen"); s.level = int(Progress.s.level) - Progress.pending_levels + 1
 		if Progress.upgrade_choices(RandomNumberGenerator.new()).is_empty():
-			Progress.pending_levels = 0; s.free()
+			Progress.spare_levels(); s.free()
 			return
 		_show(s)
 

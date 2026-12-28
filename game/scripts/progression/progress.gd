@@ -124,12 +124,17 @@ func upgrade_choices(rng: RandomNumberGenerator) -> Array[String]:
 	var pool: Array[String] = []
 	for k: String in Data.prog.upgrades:
 		var u: Dictionary = Data.prog.upgrades[k]
-		if int(s.upgrades.get(k, 0)) < int(u.max) and (not u.has("needs") or s.weapons.has(u.needs)):
+		if int(s.upgrades.get(k, 0)) < int(u.max) and (mode == "rua" or not u.has("needs") or s.weapons.has(u.needs)):  # Lưng Rùa: "Nổ rộng" nới tầm nổ mọi vũ khí, không đợi bom lửa
 			pool.append(k)
 	var out: Array[String] = []
 	while out.size() < 3 and pool.size() > 0:
 		out.append(pool.pop_at(rng.randi() % pool.size()))
 	return out
+
+func spare_levels() -> void:  # lên cấp mà hết thứ để chọn: Lưng Rùa đổi thành Vỏ Sò
+	var n := pending_levels * int(Data.shop.earn.get("spare_level", 0)) if mode == "rua" else 0
+	pending_levels = 0
+	if n > 0: add_item("gold", n); toast.emit("Đã đủ mọi nét: +%d Vỏ Sò" % n, "gold"); save()
 
 func choose_upgrade(id: String) -> bool:
 	if pending_levels <= 0 or int(s.upgrades.get(id, 0)) >= int(Data.prog.upgrades[id].max):
@@ -466,7 +471,7 @@ func up_of(kind: String, id: String) -> Array:  # [cấp đang có, cấp cao nh
 		"weapon": return [sub_lv(id) if s.weapons.has(id) else 0, int(rule().step)] if Data.is_fam(id) else [int(s.weapons.get(id, 0)), int(Data.weapons.max_level)]
 		"gear": return [sub_lv(id) if s.gear.has(id) else 0, int(rule().step)]
 		"mount": return [int(s.mounts.get(id, 0)), int(Data.mounts.max)]
-		"tgear": return [int(s.tgear.get(id, 0)), int(Data.tgear.max)]
+		"tgear": return [int(s.tgear.get(id, 0)), tg_max()]
 	return [0, 0]
 func up_cost(kind: String, id: String) -> Dictionary:  # giá lên cấp kế; {} nếu chưa có món hoặc đã tối đa
 	var l := up_of(kind, id)
@@ -502,10 +507,34 @@ func avatar_id() -> String: return String(s.profile.avatar) if s.profile.avatar 
 func avatar_tex() -> String:  # gói thứ hai chưa về thì tạm dùng ảnh người đi săn
 	return "art/ava_" + String(s.profile.avatar) if s.profile.avatar != "" and Late.full else "art/head_" + (Tribe.hunter() if mode == "rua" else String(s.hero))
 
-func power() -> int:  # lực chiến: gộp máu, giáp, sát thương mỗi giây và kỹ năng thành một số để dễ so
-	var o := max_hp() * 0.8 + armor() * 6.0 + crit() * 200.0 + (move_speed() - 4.0) * 20.0 + 40.0 * skill_mult()
-	for id: String in s.equipped: o += 24.0 * weapon_rank(id) * (1.0 + up("rate") + gear_sum("rate"))
+func hero_dps() -> float:  # sát thương mỗi giây thật của các món đang mang, một mục tiêu cộng phần đánh lan, đã tính chí mạng
+	var o := 0.0
+	for id: String in s.equipped: o += float(Data.weapon(id).base_damage) * weapon_mult(id) / weapon_cd(id) * (1.0 + 0.35 * weapon_radius(id))
+	return o * (1.0 + minf(1.0, crit()) * (float(Data.weapons.crit_mult) - 1.0))
+func skill_dps() -> float:  # một lần tung chia cho thời gian hồi
+	var id := skill_id(); var owner_ := skill_owner(id)
+	if owner_ == "": return 0.0
+	var d: Dictionary = Data.skills.items[id]; var shots := int(d.count) + int((skill_lv() - 1) * float(d.get("more", 0.0)))
+	var hit_sum := float(d.damage) + float(d.chip) * shots if d.has("chip") else float(d.damage) * shots
+	return hit_sum * skill_mult() * fam_k(int(s.weapons[owner_])) / skill_cd()
+func toughness() -> float: return max_hp() * (1.0 + (up("armor") + gear_sum("armor")) / 100.0) * (1.0 + up("speed") + gear_sum("speed"))  # sát thương thô chịu được, chạy nhanh thì né được nhiều hơn; không tính thú
+func power() -> int:  # lực chiến của riêng hero, theo đúng công thức đánh thật; phòng thủ làng tính riêng ở village_dps, village_hp
+	if mode != "rua":
+		var o := max_hp() * 0.8 + armor() * 6.0 + crit() * 200.0 + (move_speed() - 4.0) * 20.0 + 40.0 * skill_mult()
+		for id: String in s.equipped: o += 24.0 * weapon_rank(id) * (1.0 + up("rate") + gear_sum("rate"))
+		return roundi(o)
+	return roundi((hero_dps() + skill_dps()) * POW_DPS + toughness() * POW_HP)
+const POW_DPS := 2.0
+const POW_HP := 0.5
+func village_dps() -> int:  # chòi, đài, tháp và đồ trên lưng cự thú, tính trên một mục tiêu
+	var o := Tribe.tower_dps()
+	for q: Array in [["spire", Tribe.bolt()], ["bronze", Tribe.fire()]]:
+		if int(q[1][1]) > 0: o += float(q[1][0]) / float(Tribe.bld(q[0]).every)
+	for id: String in Data.tgear.items:
+		var d: Dictionary = Data.tgear.items[id]
+		if tg_on(id) and d.has("dmg") and d.has("every"): o += float(d.dmg) * tg_k(id) / float(d.every)
 	return roundi(o)
+func village_hp() -> int: return Tribe.fence_hp() + tent_hp()
 
 # --- thú cưỡi ---
 func mount_id() -> String:
@@ -540,9 +569,10 @@ func new_mounts() -> void:  # báo thú vừa mở. Con bậc cao hơn thì cư�
 	else: loot.emit(d.icon, "%d thú cưỡi mới" % l.size(), "%s và %d con khác đang chờ trong màn Nhân vật" % [d.name, l.size() - 1], c)
 
 # --- trang bị của cự thú ---
+func tg_max() -> int: return int(Data.tgear.cap[Tribe.here() - 1])  # trần theo vùng, không hạ cấp đã nâng
 func tg_open(id: String) -> bool:
 	var d: Dictionary = Data.tgear.items[id]
-	return Tribe.on("turtle_fight") and int(s.rua.day) >= int(d.get("day", 0)) and (not d.has("flag") or s.rua.flags.has(d.flag)) and (not d.has("c2") or Tribe.c2() >= int(d.c2))
+	return Tribe.on("turtle_fight") and Tribe.script_day() >= int(d.get("day", 0)) and (not d.has("flag") or s.rua.flags.has(d.flag)) and (not d.has("c2") or Tribe.c2() >= int(d.c2))
 func tg_make(id: String) -> bool:  # chế món mới, có là gắn luôn nếu ô còn trống
 	if s.tgear.has(id) or not tg_open(id) or not pay(Data.tgear.items[id].cost): return false
 	s.tgear[id] = 1; var sl: String = Data.tgear.items[id].slot

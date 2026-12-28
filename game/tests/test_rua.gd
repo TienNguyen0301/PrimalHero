@@ -283,7 +283,7 @@ func _hang() -> void:
 	ok(Tribe.stage() == 2 and Tribe.c2() == 1 and Tribe.script_day() == 6, "bản lưu ngày 10 đã hạ trùm: mở ra là vào thẳng hang, tính là ngày thứ nhất")
 	ok(Tribe.lv("bench") == 3 and Tribe.lv("tower") == 3 and Progress.have("wood") == 275 and Tribe.d().flags.has("bup"), "làng, đồ và Bụp giữ nguyên")
 	ok(tw._w > 1.2 and tw._plots.size() == 10 and tw.fences.size() == 4, "lưng rùa rộng ra, đủ 10 ô (%d)" % tw._plots.size())
-	ok(Tribe.max_lv() == 5 and not Tribe.full("tower") and Tribe.need("tower") == {"wood": 70, "stone": 105} and not Tribe.forging("bench"), "công trình lên tiếp được cấp 4, 5: %s" % [Tribe.need("tower")])
+	ok(Tribe.max_lv() == 4 and not Tribe.full("tower") and Tribe.need("tower") == {"wood": 70, "stone": 105} and not Tribe.forging("bench"), "vùng 2 công trình lên tiếp được cấp 4: %s" % [Tribe.need("tower")])
 	ok(Tribe.opened("lumber") and Tribe.opened("quarry") and not Tribe.opened("kitchen") and not Tribe.opened("spire"), "Lán gỗ, Mỏ đá mở; Bếp lửa, Đài pha lê còn khoá")
 	for id: String in ["bench", "store", "tower", "fence", "home", "lumber", "quarry", "pen", "kitchen", "spire"]:
 		var b := Tribe.bld(id); ok(b.models.size() == 5 and b.desc.size() == 5 and b.models.all(func(q: String) -> bool: return ResourceLoader.exists("res://assets/models/env/%s.glb" % q)), "%s đủ 5 cấp, đủ model" % b.name)
@@ -675,7 +675,7 @@ func _thu(k: String) -> void:  # dọn cả làng sang một cự thú: nhà gi�
 	pre = {"ch2": 6, "ch3": 14, "ch4": 16, "ch5": 17, "hunter": "roc"}; await fresh(20, b, ["won", "won2", "won3", "won4", "won5", "heart", "heart2", "bup", "meo", "ch2", "plots2"], 50, 50); pre = {}; await shut(); Tribe.d().route = "safe"; var before := JSON.stringify(Tribe.d().build)
 	m.show_screen("turtle"); await sec(0.3); ok(m.open.find_child("nhay_1", true, false) == null and m.open.find_child("thu_" + k, true, false) != null, k + ": có ô trong đàn"); m.open._move(k); await sec(1.0); await shut()
 	ok(tw._bid == k and tw.ride.bd.model == "beast_" + k and JSON.stringify(Tribe.d().build) == before and Progress.have("wood") == 50, k + ": dọn sang, công trình và kho giữ nguyên")
-	var want: int = {"mammoth": 7, "pangolin": 9, "triceratops": 11, "dragon": 13, "deer": 13}[k]; var seen := 0
+	var want: int = {"mammoth": 7, "pangolin": 9, "triceratops": 12, "dragon": 13, "deer": 13}[k]; var seen := 0
 	for q: Dictionary in tw._plots:
 		if q.id != "fence": seen += int(tw._built.has(q.id) and is_instance_valid(tw._built[q.id].main))
 	ok(seen == want, "%s: dựng đủ %d nhà (%d)" % [k, want, seen]); ok(tw.fences.size() == 4, k + ": đủ 4 đoạn rào")

@@ -286,7 +286,7 @@ func _crew(dt: float) -> void:
 # ---------------- ô đất và công trình ----------------
 func _make_plots() -> void:
 	for q: Dictionary in Data.buildings.plots:
-		if (_w <= 1.0 and Tribe.bld(q.id).get("open", "") in ["ch2", "won2"] or Tribe.bld(q.id).get("open", "") in ["won3", "won4"]) if _bd.is_empty() else not _bd.plots.has(q.id): continue  # lưng chưa rộng thì chưa có chỗ
+		if (_w <= 1.0 and Tribe.bld(q.id).get("open", "") in ["ch2", "won2"] or Tribe.bld(q.id).get("open", "") in ["won3", "won4", "gam"]) if _bd.is_empty() else not _bd.plots.has(q.id): continue  # lưng chưa rộng thì chưa có chỗ
 		var lp := ZoneBuilder.v3((Data.buildings.wide.plots.get(q.id, q.p) if _w > 1.0 else q.p) if _bd.is_empty() else Beast.seat(_bid, q.id)); var n := Node3D.new(); back.add_child(n); n.position = lp
 		var r := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2.ONE * PAD * 2.0 * 1.18; r.mesh = pm; r.scale = Vector3(1, 1, 1) * (1.0 if _w <= 1.0 else 1.08); r.position.y = 0.06; var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/rua_pad.gdshader"); r.material_override = m; r.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; n.add_child(r)
 		var cost: Array = []  # tối đa hai cặp số + hình, in nằm trên mặt ô

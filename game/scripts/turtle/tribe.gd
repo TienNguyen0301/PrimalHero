@@ -45,7 +45,7 @@ static func enter_land() -> int:  # sáng đầu tiên sau khi hạ trùm: vào 
 static func siege() -> bool: return stage() == 5 and c() > span() - NIGHTS3  # ba đêm liền ở Đất Xanh
 static func siege_n() -> int: return clampi(c() - (span() - NIGHTS3), 1, NIGHTS3)
 static func siege_back() -> void: d()["ch5"] = day() - (span() - NIGHTS3) + 1  # sập lều: sáng mai lại là đêm thứ nhất trong ba đêm
-static func max_lv() -> int: return 5 if stage() >= 2 else 3
+static func max_lv() -> int: return [3, 4, 5][mini(stage(), 3) - 1]  # trần theo vùng: chỉ chặn nâng thêm, cấp đã có giữ nguyên
 static func wide() -> float: return float(Data.buildings.wide.k) if stage() >= 2 else 1.0  # lưng rùa rộng ra từ chặng 2
 static func boss_name() -> String: return Data.turtle.stages[here() - 1].boss
 static func captive() -> String:  # ai còn đang bị nhốt chờ cứu
@@ -231,7 +231,7 @@ static func broken(id: String) -> bool: return bool(st(id).broken)
 static func works(id: String) -> int: return 0 if broken(id) else lv(id)  # cấp đang có tác dụng
 static func full(id: String) -> bool: return lv(id) >= max_lv() and not broken(id) and not forging(id)
 static func forging(id: String) -> bool: return id == "bench" and lv(id) >= max_lv() and not broken(id) and Progress.can_forge()  # bàn hết cấp: ô xây thành lò rèn, đổi gỗ đá lấy đồ
-static func opened(id: String) -> bool: return not bld(id).has("open") or d().flags.has(bld(id).open)  # hai ô sau cần hạ trùm
+static func opened(id: String) -> bool: return not bld(id).has("open") or d().flags.has(bld(id).open) or id == "bronze" and d().flags.has("won4")  # hai ô sau cần hạ trùm; Tháp đồng trước B4 mở bằng won4, giữ cho bản lưu cũ
 static func locked(id: String) -> bool: return lv("bench") > 0 and not opened(id)  # đang khoá nhưng đã nhìn thấy ô
 
 static func shown(id: String) -> bool:  # bàn chế tạo trước, có bàn rồi mới tới các ô khác

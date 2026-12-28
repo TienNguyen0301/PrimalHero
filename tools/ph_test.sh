@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kiem tra game Primal Hero. tools/ph_test.sh check | rules | b1|b2 | world | play [seed] | shots <part> <thu_muc> | rua | ruaplay [seed] [thuong|tham|nhat|lo] [safe|danger] | ruashots <part> <thu_muc>
+# Kiem tra game Primal Hero. tools/ph_test.sh check | rules | b1|b2|b4 | world | play [seed] | shots <part> <thu_muc> | rua | ruaplay [seed] [thuong|tham|nhat|lo] [safe|danger] | ruashots <part> <thu_muc>
 cd "$(dirname "$0")/../game" || exit 1
 G="${GODOT:-$HOME/Applications/godot/Godot_v4.7.2-stable_linux.x86_64}"
 run() { # chay va dung ngay khi co loi script
@@ -9,6 +9,7 @@ case "$1" in
   rules) run timeout 60 "$G" --headless --path . res://tests/test_rules.tscn;;
   b1) run timeout "${T:-90}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b1.tscn;;
   b2) run timeout "${T:-90}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b2.tscn;;
+  b4) run timeout "${T:-90}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b4.tscn;;
   world) run timeout 60 "$G" --headless --fixed-fps 60 --path . res://tests/test_world.tscn;;
   play) run timeout "${T:-55}" "$G" --headless --fixed-fps 60 --path . res://tests/bot.tscn -- mode=play seed="${2:-7}" hero="${3:-roc}";;
   rua) run timeout "${T:-60}" "$G" --headless --fixed-fps 60 --path . res://tests/test_rua.tscn -- "${2:-}";;

@@ -27,6 +27,7 @@ func _ready() -> void:
 			Progress.s = SaveStore.validate(d if d is Dictionary else o); Progress._auto_equip()
 			if not d is Dictionary: for q: String in Data.gear.slots: Progress.s.gear[q] = BeastTry.LV[n - 2] - 4  # trang bị theo sau vũ khí vài cấp
 			if a.has("nhay"): var D := Tribe.d(); Tribe.enter_land(); Tribe.enter_land(); D["ch%d" % n] = int(D.day) + 1; D.flags["ch%d" % n] = true; D.day = int(D.day) + int(a.nhay) - 1; for q: String in ["veo", "gam"]: if int(Tribe.SAVED.get(n, ["", 99])[1]) < int(a.nhay): D.flags[Tribe.SAVED[n][0]] = true
+			if a.has("thu"): for q: String in Beast.OPEN: if Tribe.d().flags.has(Beast.OPEN[q]): Tribe.d().flags["met:" + q] = true; Tribe.d()["beast"] = q  # thu=1: cưỡi con mới nhất, mới xây được Lò rèn, Tháp đồng
 			Tribe.d().day = int(Tribe.d().day) + 1; Progress.s.stats.deaths = 0; print("RUA vùng %d từ ngày %d, cấp %d, nối tiếp %s, làng %s" % [n, Tribe.day(), Progress.s.level, d is Dictionary, _lang()])
 		_start()
 
@@ -72,6 +73,7 @@ func _process(_d: float) -> void:
 	if a.has("dbg") and tw and tw.cyc.phase == DayCycle.P.NIGHT and Engine.get_process_frames() % 180 == 0: print("   dbg nt=%.1f waves=%d hero=%s %s" % [tw.night_t, tw.waves.size(), tw.player.global_position.snappedf(0.1), tw.enemies.map(func(e: Enemy) -> String: return "%s %s st=%d hp=%d hid=%s" % [e.kind, e.global_position.snappedf(0.1), e.state, e.health.hp, e.hidden_now])])
 
 var paid: int = 0
+var spent := {"weapon": 0, "gear": 0, "tgear": 0, "mount": 0}  # Vỏ Sò đã tiêu theo nhóm, trong lượt chạy này
 var free_to: int = 0
 func _spend() -> void:  # tham: không bao giờ mở túi, đo mức thấp nhất; hai bot kia tiêu hết Vỏ Sò mỗi sáng
 	var g0 := Progress.have("gold"); var o: Array = []
@@ -85,8 +87,13 @@ func _spend() -> void:  # tham: không bao giờ mở túi, đo mức thấp nh�
 			for q: Array in Progress.s.equipped.map(func(i: String) -> Array: return ["weapon", i]) + Data.gear.slots.keys().map(func(i: String) -> Array: return ["gear", Progress.worn(i)]) + Progress.s.tworn.values().map(func(i: String) -> Array: return ["tgear", i]) + [["mount", Progress.mount_id()]]:
 				if q[1] == "" or not Progress.can_up(q[0], q[1]): continue
 				if best.is_empty() or _gia(q) < _gia(best): best = q
-			if not best.is_empty(): (Progress.evolve(best[1]) if best[0] in ["weapon", "gear"] and Progress.at_edge(best[1]) else Progress.level_item(best[0], best[1])); o.append(best[1]); go = true
-	paid += g0 - Progress.have("gold"); print("   ví %d Vỏ Sò %d Ngọc, tiêu %d: %s | lực chiến %d" % [g0, Progress.have("gem"), g0 - Progress.have("gold"), o, Progress.power()])
+			if not best.is_empty(): var g1 := Progress.have("gold"); (Progress.evolve(best[1]) if best[0] in ["weapon", "gear"] and Progress.at_edge(best[1]) else Progress.level_item(best[0], best[1])); spent[best[0]] += g1 - Progress.have("gold"); o.append(best[1]); go = true
+	paid += g0 - Progress.have("gold"); _so(); print("   ví %d Vỏ Sò %d Ngọc, tiêu %d: %s | lực chiến %d" % [g0, Progress.have("gem"), g0 - Progress.have("gold"), o, Progress.power()])
+
+func _so() -> void:  # một dòng sổ kinh tế mỗi ngày, để bộ đo đọc lại
+	var lv := {}
+	for id: String in Data.buildings.order: if Tribe.lv(id) > 0: lv[id] = Tribe.lv(id)
+	print("KT " + JSON.stringify({"ngay": Tribe.day(), "vung": Tribe.here(), "gold": Progress.have("gold"), "tieu": spent, "gem": Progress.have("gem"), "core": Progress.have("core"), "go": Progress.have("wood"), "da": Progress.have("stone"), "vk": Progress.s.weapons, "do": Progress.s.gear, "rua": Progress.s.tgear, "lang": lv, "ren": int(Tribe.d().get("forged", 0)), "luc": Progress.power(), "cap": int(Progress.s.level)}))
 
 func _gia(q: Array) -> int: return int((Progress.evolve_cost(q[1]) if q[0] in ["weapon", "gear"] and Progress.at_edge(q[1]) else Progress.up_cost(q[0], q[1])).gold) / (3 if q[0] == "weapon" and q[1] == Progress.main_weapon() else 1)  # ưu tiên món ở ô chính
 func _vi() -> String: return "%dg %dđ" % [Progress.have("wood"), Progress.have("stone")]
@@ -157,7 +164,7 @@ func _screen() -> void:
 	elif s is ChapterScreen and a.get("from", "") == "cave" and not Tribe.done2(): s._go()  # màn kết chương 1 lúc chơi tiếp từ hang: đi tiếp, không phải đã xong
 	elif s is ChapterScreen:
 		s.close(); ended = true
-		if not Tribe.done2(): var f := FileAccess.open(KEEP % a.get("who", "thuong"), FileAccess.WRITE); f.store_string(JSON.stringify(Progress.s)); f.close()
+		var f := FileAccess.open(LAND % [2, a.get("who", "thuong")] if Tribe.done2() else KEEP % a.get("who", "thuong"), FileAccess.WRITE); f.store_string(JSON.stringify(Progress.s)); f.close()
 		_end(true, "hết chặng %d" % (2 if Tribe.done2() else 1))
 	else: s.close()
 

@@ -118,7 +118,7 @@ func _info(id: String) -> void:
 	if own:
 		var on := Progress.tg_on(id); A.append(big_button("Tháo ra" if on else "Gắn", func() -> void: (Progress.tg_off(id) if on else Progress.tg_wear(id)); _did(true), UiKit.RED if on else UiKit.MOSS)); var c := Progress.up_cost("tgear", id)
 		if not c.is_empty(): L.append(["Cấp %d: %s" % [lv + 1, Progress.tg_text(id, lv + 1)], "", Color("#8ef06a")])
-		A.append(big_button("Cấp tối đa", func() -> void: pass, UiKit.AMBER, true) if c.is_empty() else pay_button("Nâng cấp", c, func() -> void: _did(Progress.level_item("tgear", id)); _quiet = true; _info(id)))
+		A.append(big_button("Cấp tối đa" if lv >= int(Data.tgear.max) else "Vùng sau nâng tiếp", func() -> void: pass, UiKit.AMBER, true) if c.is_empty() else pay_button("Nâng cấp", c, func() -> void: _did(Progress.level_item("tgear", id)); _quiet = true; _info(id)))
 	elif Progress.tg_open(id): A.append(pay_button("Chế và gắn", d.cost, func() -> void: _did(Progress.tg_make(id)); _quiet = true; _info(id)))
 	else: L.append(["Mở khoá: " + _how(d), "", UiKit.AMBER])
 	popup(Data.icon(d.icon), _tier(id), d.name, ("%s · Cấp %d/%d" % [Data.tgear.slots[d.slot], lv, int(Data.tgear.max)]) if own else "%s · chưa có" % Data.tgear.slots[d.slot], d.desc, L, A)

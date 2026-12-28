@@ -24,7 +24,7 @@ static func how(b: String) -> String: return "Hạ %s để mở" % Data.turtle.
 static func fits(b: String) -> Array[String]:  # những nhà đã xây mà lưng con này không có ô: cất tạm, công dụng vẫn giữ
 	var o: Array[String] = []; var big: bool = Tribe.stage() >= 2
 	for q: Dictionary in Data.buildings.plots:
-		var has: bool = (Tribe.bld(q.id).get("open", "") not in (["won3", "won4"] if big else ["ch2", "won2", "won3", "won4"])) if b == "turtle" else of(b).plots.has(q.id)
+		var has: bool = (Tribe.bld(q.id).get("open", "") not in (["won3", "won4", "gam"] if big else ["ch2", "won2", "won3", "won4", "gam"])) if b == "turtle" else of(b).plots.has(q.id)
 		if Tribe.lv(q.id) > 0 and not has: o.append(String(Tribe.bld(q.id).name))
 	return o
 

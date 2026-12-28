@@ -1238,9 +1238,9 @@
     "Phun lửa 6 quái, 460 sát thương"
    ],
    "height": 3.6,
-   "open": "won4",
-   "open_short": "Hạ\nHoả Gầm",
-   "open_text": "Hạ Hoả Gầm để mở ô này",
+   "open": "gam",
+   "open_short": "Cứu\nGầm",
+   "open_text": "Cứu Gầm để mở ô này",
    "fire": [
     [
      90,

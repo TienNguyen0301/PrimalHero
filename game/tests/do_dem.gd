@@ -1,6 +1,7 @@
 extends "res://tests/bot_rua.gd"
 ## Bộ đo cân bằng (B6): mỗi lượt đo đúng một đêm, in một dòng "DEM {json}". Chạy cả bảng: tools/do_can_bang.sh
 ## ngay=<1..45> do=<chuan|max|yeu|file> file=<bản lưu .json> cach=<choi|dung|vang> seed=<n> xuat=<ghi bản lưu rồi thoát>
+## nha=bronze:3,heart:0 đặt riêng cấp vài công trình (0 = chưa xây), để so một công trình có và không
 ## choi: bot né và đánh. dung: AFK, đứng yên, vũ khí và kỹ năng vẫn tự chạy. vang: hero không đánh, đo riêng sức làng.
 var tent_low := 1.0
 var hp_low := 1.0
@@ -20,6 +21,8 @@ func _ready() -> void:
 	var day := int(a.ngay); var o: Dictionary
 	if a.get("do", "chuan") == "file": o = SaveStore.validate(JSON.parse_string(FileAccess.get_file_as_string(a.file)))
 	else: o = _build(day, a.get("do", "chuan"))
+	for q: String in String(a.get("nha", "")).split(",", false):
+		var k := q.split(":"); o.rua.build[k[0]] = {"lv": int(k[1]), "paid": {}, "broken": false}
 	o.settings.music = 0.0; o.settings.sfx = 0.0; Progress.s = o; Progress.load_source = "new"
 	Progress._auto_equip(); Progress.pending_levels = 0
 	if a.has("xuat"):
@@ -41,6 +44,7 @@ func _build(day: int, kind: String) -> Dictionary:  # bản lưu mẫu ở sáng
 	if kind == "yeu": total = maxi(1, total - 10); o.level = maxi(1, o.level - 3); house = maxi(1, house - 1)
 	if kind == "max": total = mo * 10; o.level += 3; house = 3 if n == 1 else 5
 	for w: String in o.weapons: o.weapons[w] = total
+	house = mini(house, Tribe.max_lv())  # trần theo vùng
 	for b: String in r.build: r.build[b].lv = house
 	if kind != "max":  # công trình vừa mở ở vùng này thì mới xây được ít cấp
 		for b: String in r.build:
@@ -61,7 +65,7 @@ func _build(day: int, kind: String) -> Dictionary:  # bản lưu mẫu ở sáng
 	for w: String in o.weapons: o.skills[Data.weapons.fam[w].skill] = {"yeu": 1, "chuan": clampi(1 + day / 10, 1, 5), "max": 5}[kind]
 	if kind != "yeu":
 		for id: String in Data.tgear.items:
-			if Progress.tg_open(id): o.tgear[id] = 5 if kind == "max" else clampi(1 + c / 3, 1, 5); o.tworn[Data.tgear.items[id].slot] = id
+			if Progress.tg_open(id): o.tgear[id] = mini(5 if kind == "max" else clampi(1 + c / 3, 1, 5), Progress.tg_max()); o.tworn[Data.tgear.items[id].slot] = id
 	return o
 
 func _static() -> Dictionary:  # số tính thẳng từ công thức của game, lúc đêm bắt đầu

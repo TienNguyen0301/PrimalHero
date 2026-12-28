@@ -752,3 +752,220 @@ Không thấy điểm nghẽn mới do B2. Còn:
 - **B3:** đo lại cả 6 vũ khí trước khi đổi chỉ số; kiểm trần sát thương theo % máu và các nguồn kích hoạt; đánh giá lối chơi, điểm mạnh, điểm yếu từng loại.
 - **B4:** đánh giá lại giá trị Tượng Tim; sửa công thức lực chiến cho đúng sức thật sau B1 (không chỉ đổi số hiển thị); chỗ tiêu Vỏ Sò ở vùng 1; đo kinh tế ngày 14–45 với giá trang bị mới trước khi đổi thêm; dời 3 món cự thú sang ngày 14, 20, 26; Tháp đồng ngày 34 rồi đo lại đêm 39.
 - **B5:** ưu tiên đêm 12; kiểm lại đêm 24, 39; đo lại toàn bộ trùm sau khi xong B2, B4, B3; chặn đứng yên thắng trùm bằng cơ chế và hành vi, không chỉ tăng máu; máu Gùm 32.000, Tàn Lửa 205.000 chưa duyệt.
+
+## 13. B4: trang bị, công trình, cự thú (28/12/2026)
+
+Phạm vi: trang bị hero, đồ cự thú, công trình, chuồng thú, Tượng Tim, lực chiến, điều kiện mở và nâng, kinh tế liên quan. Không đổi chỉ số vũ khí, kỹ năng, quái, trùm. Không đổi giá nào.
+
+### 13.1 Đã sửa
+
+| File | Thay đổi |
+|---|---|
+| `tribe.gd` | Trần cấp công trình theo vùng 3 / 4 / 5 (trước 3 / 5 / 5). Tháp đồng vẫn hoạt động với bản lưu đã qua trùm 4 (`won4`) |
+| `tgear.json` | Trần cấp đồ cự thú theo vùng 2 / 3 / 4 / 5 / 5. Giày đá nặng, Nỏ xương lớn, Vương miện băng mở ngày 14, 20, 26 |
+| `progress.gd` | Mốc ngày của đồ cự thú tính theo ngày tiến độ (kẹt trùm không mở sớm). "Nổ rộng" hiện ra được. Hết lựa chọn lên cấp thì cho Vỏ Sò ★. Lực chiến mới, thêm sức phòng thủ làng |
+| `main.gd`, `shop.json`, `progression.json` | Gọi phần thưởng khi hết lựa chọn (20 Vỏ Sò ★); mô tả "Nổ rộng" |
+| `buildings.json`, `vung_moi.py` | Tháp đồng mở khi cứu Gầm (ngày 33–34, trước đây hạ Hoả Gầm) |
+| `beasts.json`, `bo_tri_cu_thu.py` | Thêm ô Tháp đồng trên Ba Sừng (13 ô) |
+| `turtle_world.gd`, `beast.gd` | Cụ Rùa không có ô Tháp đồng, như trước |
+| `village_screen.gd` | Dòng "Phòng thủ làng: … sát thương/giây · … máu" ★; cấp vượt trần vẫn hiện đủ sao |
+| `turtle_screen.gd` | Đồ cự thú chạm trần vùng ghi "Vùng sau nâng tiếp" |
+| `tests/`, `tools/ph_test.sh` | `test_b4` (50 test), `do_dem` thêm `nha=`, `bot_rua` ghi sổ kinh tế và `thu=1` |
+
+★ = thêm ngoài tài liệu.
+
+### 13.2 Bảng trước và sau
+
+| Chỗ | Sau B2 | Sau B4 |
+|---|---|---|
+| Trần công trình vùng 1 / 2 / 3+ | 3 / 5 / 5 | 3 / 4 / 5 |
+| Trần đồ cự thú vùng 1→5 | 5 ở mọi vùng | 2 / 3 / 4 / 5 / 5 |
+| Giày đá / Nỏ xương / Vương miện | Ngày 8 / 10 / 14 | Ngày 14 / 20 / 26 |
+| Tháp đồng | Sau trùm 4 (ngày 41) | Sau khi cứu Gầm (ngày 34) |
+| "Nổ rộng" | Không bao giờ hiện | Hiện, mọi vũ khí nổ +10% tầm |
+| Lên cấp hết lựa chọn | Mất | +20 Vỏ Sò mỗi cấp |
+| Lực chiến (chuẩn, ngày 5 / 12 / 24 / 39 / 45) | 514 / 1.032 / 1.491 / 2.175 / 2.778 | 637 / 1.913 / 4.056 / 11.333 / 17.415 |
+
+### 13.3 Kinh tế sau B2 (baseline) và sau B4
+
+Bot chơi nối tiếp từ ngày 1 đến 45, 7 chuỗi mỗi bản (thường 3, tối ưu 2, farm ít 2), cùng seed. Từ vùng 3 bot cưỡi cự thú mới nhất. Bot không mua rương, không vào cửa hàng, không xây Lò rèn, Lò gạch, Tháp đồng, Tượng Tim. Đây không phải người chơi thật.
+
+Vỏ Sò kiếm mỗi ngày (bản B4): vùng 1 69–107, vùng 2 163–197, vùng 3 281–326, vùng 4 353–556, vùng 5 358–470. Gần như trùng bản B2.
+
+Số dư cuối (thường / tối ưu / farm ít), bản B4:
+
+| Ngày | Vỏ Sò | Gỗ | Đá |
+|---|---|---|---|
+| 5 | 3–60 / 45–48 / 76–190 | 0–18 / 3–10 / 0–12 | 7–9 / 10 / 1–17 |
+| 13 | 0–77 / 28–44 / 0–105 | 7–15 / 2–37 / 7 | 4–71 / 2–4 / 4–17 |
+| 25 | 3–160 / 256–323 / 306–767 | 0–48 / 34–90 / 27–34 | 4–26 / 1–8 / 4–19 |
+| 39 | 688–1.369 / 108–682 / 1.148–1.620 | 18–57 / 12–16 / 2–9 | 511–820 / 0–14 / 3–28 |
+| 45 | 1.328–1.825 / 373–626 / 1.594 | 8–49 / 10–77 / 51 | 682–990 / 17–35 / 18 |
+
+Lượt farm ít seed 7 của bản B4 kẹt ở đêm 40 (mục 13.13), nên nhóm này ở ngày 45 chỉ còn 1 lượt.
+
+Tỷ lệ tiêu cả chiến dịch (B4):
+
+| | Vỏ Sò: vũ khí / trang bị / đồ cự thú / thú | Gỗ: công trình / trang bị / đồ cự thú | Đá: công trình / trang bị / đồ cự thú |
+|---|---|---|---|
+| Thường | 45 / 24 / 16 / 15 | 75 / 22 / 2 | 55 / 22 / 24 |
+| Tối ưu | 46 / 19 / 15 / 21 | 79 / 19 / 2 | 52 / 19 / 29 |
+| Farm ít | 52 / 12 / 13 / 24 | 78 / 17 / 5 | 54 / 18 / 28 |
+
+Vỏ Sò bot đo trực tiếp; gỗ và đá tính từ cấp đạt cuối chiến dịch nhân giá (không gồm tiền sửa nhà).
+
+Ngày đầu tiên cả 4 ô trang bị đạt hết một bậc (số lượt đạt / số lượt):
+
+| Bậc | Thường B2 → B4 | Tối ưu B2 → B4 | Farm ít B2 → B4 |
+|---|---|---|---|
+| 3 | 15–23 → 13–22 | 25–28 → 24–25 | 22–26 → 25–26 |
+| 4 | 28–37 → 20–29 | 34–36 → 36–37 | 31–36 → 30 (1/2) |
+| 5 | 34–42 → 29–39 | 39–42 → 41–43 | 41 (1/2) → — |
+| 6 | — → 34–44 (2/3) | — | — |
+
+Gỗ là thứ thiếu suốt chiến dịch. Vỏ Sò dư từ vùng 4, đá dư lớn ở người chơi thường.
+
+Chi phí đầy đủ: 13 công trình lên cấp 5 cần 9.750 gỗ, 10.000 đá; trang bị 4 ô tới bậc 8 cần 1.140 gỗ, 1.140 đá, 5.024 Vỏ Sò; 8 đồ cự thú cấp 5 cần 100 gỗ, 1.090 đá, 4.930 Vỏ Sò. Bot kiếm khoảng 2.200–3.300 gỗ và đá mỗi chiến dịch (tính theo cấp đạt được), nên không ai xây kín, và không cần xây kín để qua.
+
+**Kiểm chứng giá trang bị và quà chuồng thú của B2.** Chạy thêm 7 chuỗi trên code B4 nhưng trả riêng hai thay đổi này về mức trước B2, cùng seed:
+
+- Giá nâng kín một món: 866 → 1.256 Vỏ Sò (+45%, đúng theo dữ liệu), cộng 285 gỗ và 285 đá tiến hoá (không đổi). Cả 4 ô tăng 1.560 Vỏ Sò.
+- Quà chuồng thú mỗi sáng (số món × số cấp) ở chuồng cấp 3: 2×2 → 1×2.
+- Vỏ Sò bot thường chi cho trang bị cả chiến dịch: 1.608 (giá cũ) → 3.277 (giá mới); bot tối ưu 1.606 → 2.214.
+
+| Bậc đủ 4 ô, ngày đầu đạt | Thường cũ → mới | Tối ưu cũ → mới | Farm ít cũ → mới |
+|---|---|---|---|
+| 2 | 11–16 → 11–15 | 11–13 → 15–17 | 14–19 → 18–24 |
+| 3 | 14–22 → 13–22 | 22–23 → 24–25 | 26 → 25–26 |
+| 4 | 27–31 → 20–29 | 29–37 → 36–37 | 30–38 → 30 (1/2) |
+| 5 | 36–46 → 29–39 | 39–41 → 41–43 | 32 (1/2) → — |
+
+Không thấy chậm đi nhất quán: bot thường còn nhanh hơn với giá mới, bot tối ưu và farm ít chậm khoảng 4–6 ngày ở bậc 2. Chênh giữa hai seed tới 9 ngày, nên mẫu này không đủ để kết luận tác động nhỏ. Thứ chặn trang bị là gỗ đá tiến hoá và cổng trùm, không phải Vỏ Sò. Giữ giá và quà chuồng thú của B2; đo lại sau B3.
+
+### 13.4 Trang bị hero
+
+| Ô | Chỉ số bậc 1 → 8 | Vai trò |
+|---|---|---|
+| Mũ | chí mạng 5→27%, sát thương 0→23% | sát thương |
+| Giáp | máu 20→140, giáp 6→52 | sinh tồn |
+| Giày | tốc chạy 5→27%, tầm hút đồ 0,4→2,7 | cơ động, gom đồ |
+| Vòng cổ | tốc đánh 6→33%, sát thương 0→20% | nhịp đánh |
+
+Nguồn: rương, đầu đàn, 2% mỗi con quái, chuồng thú mỗi sáng, rương gỗ 30 Vỏ Sò, rương pha lê 30 Ngọc, lái buôn, sự kiện, quà ngày 7. Bậc mở theo trùm và người được cứu. Vai trò bốn ô đã khác nhau nên không đổi. Mỗi ô chỉ có một dòng món, nên khác biệt giữa các lối chơi chỉ nằm ở thứ tự nâng; thêm món thay thế là tính năng mới, để backlog. Bot qua chiến dịch với trang bị bậc 5–7, không cần tối đa.
+
+### 13.5 Đồ cự thú
+
+Đổi từng món trong một ô, giữ nguyên ba ô kia, đêm chuẩn, hero đứng yên, 3 seed. Số là lều thấp nhất (%):
+
+| Ô | Món | Ngày 26 (cấp 1) | Ngày 39 (cấp 5) |
+|---|---|---|---|
+| Mặc bộ mặc định | Nỏ, Giày đá, Vương miện, Mai khiên | 92–100 | 68–69 |
+| Vũ khí lưng | Máy bắn đá thay Nỏ | 96–100 | 68–94 |
+| Chân | Vòng chân gai thay Giày đá | 84–96 | 63–71 |
+| Đầu | Mũ sừng húc thay Vương miện | 76–80 | 64–66 |
+| Mai | Mai gai thay Mai khiên | 89–95 | 71–74 |
+| Không mặc gì | | 46–57 | 23–35 |
+
+Không món nào vượt trội tuyệt đối; riêng Vương miện hơn Mũ sừng húc lúc mới mở. Cả bộ đáng khoảng 35–50 điểm lều ở cuối game. Đồ cự thú không nhân vào sát thương hero.
+
+Khoảng trống: sau Mai khiên (ngày 7) tới Giày đá (ngày 14) không có món mới, chỉ nâng cấp. Sau ngày 26 cũng vậy, mục tiêu là lên cấp 5.
+
+**Nghẽn tìm thấy:** Nỏ xương lớn cần 80 gỗ. Sau B4, 3/7 lượt bot không chế được món này tới ngày 45 (trước B4 cả 7 lượt chế được, muộn nhất ngày 45). Gỗ trong ví buổi sáng ngày 20–40 trung vị chỉ 15–21, vì bot tiêu gỗ vào công trình ngay. Đề xuất (chưa làm): đổi 80 gỗ thành 30 gỗ và 50 đá, vì đá đang dư.
+
+### 13.6 Công trình và phòng thủ
+
+| Công trình | Vai trò | Mở | Tổng giá tới cấp 5 (gỗ / đá) |
+|---|---|---|---|
+| Bàn chế tạo | sát thương vũ khí, mở Lao | ngày 1 | 250 / 0 |
+| Kho | mang được nhiều đồ | ngày 2 | 375 / 250 |
+| Chòi | bắn đêm | ngày 2 | 250 / 375 |
+| Rào | chặn quái | ngày 2 | 375 / 0 |
+| Lều dân | thêm máu lều, máu hero | trùm 1 | 750 / 500 |
+| Chuồng thú | trang bị mỗi sáng, thú cưỡi | trùm 1 | 625 / 625 |
+| Lán gỗ, Mỏ đá | dân gom gỗ, đá | hang | 625 / 375, 500 / 625 |
+| Bếp lửa, Đài pha lê | hồi máu, sét lan | trùm 2 | 1.000 / 750, 750 / 1.125 |
+| Lò rèn, Lò gạch | vũ khí +15→100%; lều và rào dày hơn | trùm 3 | 750 / 1.125, 875 / 1.250 |
+| Tháp đồng | lửa trúng nhiều con | cứu Gầm | 1.125 / 1.500 |
+| Tượng Tim | phòng thủ, lều, dân mạnh thêm | trùm 4 | 1.500 / 1.500 |
+
+Không công trình nào bắt buộc: build chuẩn và mạnh thắng đêm 39 không cần Tháp đồng, đêm 45 thắng cả khi không có Tượng Tim.
+
+**Đêm 12, 24, 39** (lều thấp nhất %, hero né / đứng yên, 3 seed):
+
+| Đêm, build | Sau B2 | Sau B4 |
+|---|---|---|
+| 12 chuẩn, xây đầy trần | 3/3 53–69 / 3/3 9–45 | 3/3 6–63 / **1/3** 3–9 |
+| 12 mạnh, xây đầy trần | 74–91 / 56–61 | 21–92 / 10–50 (đều thắng) |
+| 12 chuẩn, làng cấp 3 như bot | 2/3 2–38 / 1/3 2–4 | 2/3 2–27 / **0/3** 1–2 |
+| 12 yếu | 0/3 | 0/3 |
+| 24 chuẩn | 65–92 / 86 | 65–81 / 86–89 |
+| 24 yếu | 1/3 / 3/3 | 2/3 / 3/3 |
+| 39 chuẩn, không Tháp đồng | 71–90 / 35–79 | 73–100 / 41–71 |
+| 39 chuẩn, Tháp đồng cấp 5 | — | 85–100 / 71–75 |
+| 39 yếu, không Tháp đồng | 3/3 7–50 / 0/3 | 2/3 1–56 / 0/3 |
+| 39 yếu, Tháp đồng cấp 2 | — | 3/3 60–61 / 0/3 |
+
+- **Đêm 12 khó hơn** cho người xây tối đa, do trần cấp 4 ở vùng 2 (đo riêng: ép mọi nhà cấp 5 trên bản B4 thì được 58–82 / 34–40). Việc dời đồ cự thú không phải nguyên nhân. Với làng cấp 3 như bot, người đứng yên từ 1/3 xuống 0/3.
+- **Đêm 24** không đổi đáng kể.
+- **Đêm 39:** Tháp đồng nâng lều thấp nhất vừa phải, giúp build yếu có chơi; không bắt buộc. Build yếu đứng yên thua ở cả trước và sau.
+
+### 13.7 Tượng Tim
+
+- Giá: 60 gỗ, 60 đá ở cấp 1; tổng tới cấp 5 là 1.500 gỗ, 1.500 đá, đắt nhất làng. Chỉ có 5 ngày (41–45) để dùng.
+- Đêm 45: có hay không đều thắng, lều 95–100%. Đêm 43: người né có lều thấp nhất từ 75–100 lên 100; người đứng yên thua cả hai.
+- Chữ trên game đã khớp công thức: tăng chòi, rào, lều, dân và Tháp đồng; không tăng sát thương vũ khí.
+- Giá trị thật hiện rất nhỏ. Không đổi trong B4. Muốn có giá trị riêng (ví dụ dựng lại lều một lần mỗi đêm) là cơ chế mới, cần duyệt.
+
+### 13.8 Lực chiến
+
+- **Hero** = (sát thương/giây của món đang mang + sát thương/giây kỹ năng) × 2 + sức chịu × 0,5. Hệ số 2 và 0,5 là ★.
+  - Sát thương món: sát thương × hệ số thật / hồi chiêu × (1 + 0,35 × bán kính nổ) × hệ số chí mạng.
+  - Kỹ năng: một lần tung / thời gian hồi.
+  - Sức chịu: máu × (1 + giáp%) × (1 + tốc chạy%).
+- **Phòng thủ làng** (tính riêng): sát thương/giây = chòi + đài + tháp + đồ cự thú đang mặc; máu = rào + lều.
+- Chỉ để hiển thị (màn đồ, hồ sơ), không chặn gameplay. Công thức đánh không đổi.
+- Chưa tính: thú cưỡi (chỉ dùng ban ngày), Vòng chân gai theo % máu, khống chế (đóng băng, hất), số mục tiêu trúng.
+
+### 13.9 Vỏ Sò
+
+Dư vì: vùng 4–5 thu 350–560 mỗi ngày trong khi bậc vũ khí, trang bị bị khoá theo trùm; tiến hoá trang bị cần gỗ đá; B2 lùi vũ khí nên đầu game ít món để nâng; bot không mua rương và không vào cửa hàng, nên số dư thật của người chơi thấp hơn. Sau B4 người chơi thường dư 1.328–1.825 ở ngày 45 (sau B2: 1.342–2.807). Nơi tiêu có sẵn: rương gỗ 30 Vỏ Sò không giới hạn, 21 thú cưỡi (45 × cấp), ưu đãi ngày. Không thêm tiền, không tăng giá. Đo lại sau B3.
+
+### 13.10 Mục tiêu ngày 26–45
+
+| Ngày | Mục tiêu |
+|---|---|
+| 26 | Cưỡi Ba Sừng, Nỏ, Vương miện băng, trang bị bậc 6, đồ cự thú cấp 5 |
+| 27–32 | Lò rèn, Lò gạch; nâng đồ cự thú; đủ 4 ô bậc 5–6 |
+| 33 | Cứu Gầm |
+| 34 | Bậc 7, Tháp đồng |
+| 35–39 | Tháp đồng cấp 3–5; trang bị bậc 7; giữ lều đêm 39 |
+| 40 | Trùm Hoả Gầm |
+| 41 | Rồng, Tượng Tim, bậc 8 |
+| 42–45 | Nâng Tượng Tim, Tháp đồng; trang bị bậc 8; ba đêm vây |
+
+### 13.11 Bản lưu cũ
+
+Giữ món, cấp, công trình, cự thú, đồ đang mặc, tiến độ. Cấp vượt trần không bị hạ, vẫn sửa được. Đồ cự thú đã chế trước mốc mới vẫn dùng được. Tháp đồng đã xây vẫn hoạt động. 16 bản lưu mẫu đọc lại không đổi. Không đổi giá nên không cần bồi hoàn. Chưa thử bản lưu người chơi thật.
+
+### 13.12 Kiểm chứng
+
+- Regression `rules`, `b1`, `b2`, `b4`, `world` và mọi phần `rua`: **1793 test, 0 hỏng**.
+- Sửa 2 kỳ vọng trong `test_rua.gd` theo thiết kế mới: trần công trình vùng 2 từ 5 xuống 4; Ba Sừng dựng 12 nhà thay vì 11.
+- Lỗi thật do regression bắt được và đã sửa ở code: bản lưu có `won4` mà thiếu cờ `gam` mất Tháp đồng.
+
+### 13.13 Giới hạn và điểm nghẽn còn lại
+
+1. Đêm 12 khó hơn cho người xây tối đa (mục 13.6). Chờ bạn chọn: giữ theo tài liệu và để B5 sửa đêm 12, hoặc trả trần vùng 2 về 5.
+2. Vùng 4 (đêm 31–40) có lượt bot thua liên tiếp: chơi lại riêng vùng 4, farm ít kẹt đêm 40 ở bản cũ 2/5 lượt, bản B4 2/7 lượt; bot thường ở bản giá cũ thua 7–8 đêm trong 2/3 lượt. Nên đây là nghẽn có từ trước, không do B4. Thua đêm trùm thì đánh lại ngay, không có ban ngày để kiếm gỗ đá. Bot không nâng đồ giữa hai lần đánh. Chuyển B5.
+3. Nỏ xương lớn khó chế vì gỗ (mục 13.5).
+4. Đo cùng seed vẫn dao động lớn, nhất là chuỗi bot dài.
+5. `tools/vung_moi.py` đã lệch dữ liệu: chạy lại sẽ đè chỉ số quái, đêm, chữ hero. Chỉ chạy khi so `git diff` trước.
+6. Bot không xây Lò rèn, Lò gạch, Tháp đồng, Tượng Tim; bốn công trình này chỉ đo bằng bản lưu đặt sẵn.
+7. Chưa có người chơi thử.
+
+### 13.14 Đề xuất cho B3
+
+- Đo lại 6 vũ khí với công thức B1 (thời gian hạ trùm, từng loại một) trước khi đổi chỉ số.
+- Làm trần cấp kỹ năng theo vùng (2 / 3 / 4 / 5 / 5) và giá 1, 2, 3, 4 điểm ở mục 4.
+- Kiểm trần sát thương theo % máu và các nguồn kích hoạt.
+- Sau B3 đo lại Vỏ Sò và lực chiến.

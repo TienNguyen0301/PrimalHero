@@ -6,6 +6,7 @@
   "goal": 8,
   "chest": 20,
   "boss_gem": 20,
+  "spare_level": 20,
   "mile": {
    "3": 10,
    "5": 10,

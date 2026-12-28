@@ -8,7 +8,7 @@
   "speed": {"name": "Chân gió", "icon": "boot", "desc": "Tốc độ chạy +6%", "add": 0.06, "max": 3},
   "crit": {"name": "Mắt tinh", "icon": "target", "desc": "Tỷ lệ chí mạng +5%", "add": 0.05, "max": 4},
   "armor": {"name": "Giáp xương", "icon": "shield", "desc": "Giáp +10", "add": 10, "max": 4},
-  "area": {"name": "Nổ rộng", "icon": "fire", "desc": "Vùng nổ của vũ khí phụ rộng thêm 10%", "add": 0.10, "max": 3, "needs": "fire_bomb"},
+  "area": {"name": "Nổ rộng", "icon": "fire", "desc": "Vũ khí nổ lan rộng thêm 10%", "add": 0.10, "max": 3, "needs": "fire_bomb"},
   "skill": {"name": "Địa chấn", "icon": "skill", "desc": "Hồi chiêu kỹ năng −10%", "add": 0.10, "max": 3},
   "magnet": {"name": "Tay nhặt", "icon": "paw", "desc": "Tầm hút đồ +0,5 m", "add": 0.5, "max": 3}
  },

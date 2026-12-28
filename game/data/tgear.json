@@ -1,6 +1,7 @@
 {
  "version": 1,
  "max": 5,
+ "cap": [2, 3, 4, 5, 5],
  "per": 0.25,
  "slots": {
   "shell": "Mai",
@@ -85,8 +86,8 @@
    "tier": 2,
    "name": "Giày đá nặng",
    "icon": "tg_cuff_stone",
-   "c2": 3,
-   "need": "Tới ngày 3 trong Hang Pha Lê",
+   "day": 14,
+   "need": "Tới ngày 14, ở Đồng Tro",
    "cost": {
     "gold": 200,
     "stone": 60
@@ -100,8 +101,8 @@
    "tier": 3,
    "name": "Nỏ xương lớn",
    "icon": "tg_ballista",
-   "c2": 5,
-   "need": "Tới ngày 5 trong Hang Pha Lê",
+   "day": 20,
+   "need": "Tới ngày 20",
    "cost": {
     "gold": 260,
     "wood": 80
@@ -115,8 +116,8 @@
    "tier": 3,
    "name": "Vương miện băng",
    "icon": "tg_crown",
-   "flag": "won2",
-   "need": "Hạ Thạch Vương",
+   "day": 26,
+   "need": "Tới ngày 26, ở Tim Núi Lửa",
    "cost": {
     "gold": 320,
     "stone": 80
