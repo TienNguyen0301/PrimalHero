@@ -5,6 +5,7 @@ const SUB := [["day", "Hôm nay"], ["chest", "Rương"], ["decor", "Trang trí"]
 static var sub: String = "day"
 var watch: Callable    # xem quảng cáo nhận thưởng: (chỗ, việc làm sau đó)
 var on_look: Callable
+var _back := {}        # ô hàng đổi vừa mua ở màn này: số Vỏ Sò đã hoàn
 
 func build() -> void:
 	top_h = 104.0; frame("Cửa hàng", "shop", true, "shop"); var w := top.size.x
@@ -25,6 +26,8 @@ func _price(cost: Dictionary, cb: Callable) -> Button:  # nút chỉ có hình t
 	var b := UiKit.button("", cb, UiKit.AMBER); short(b, cost); var r := UiKit.row(8); r.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); r.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(r)
 	for k: String in cost: r.add_child(UiKit.icon(Data.RES_ICON[k], 60)); r.add_child(UiKit.outlined(UiKit.label(str(int(cost[k])), 42, UiKit.CREAM if Progress.have(k) >= int(cost[k]) else Color("#ffb0a2"), UiKit.bold)))
 	UiKit.snug(b, r); return b
+func _buy_btn(i: int, q: Dictionary) -> Button:
+	var b := _price(q.cost, func() -> void: var ok := Progress.buy_deal(i); _back[i] = Progress.last_back; _ding(ok)); b.name = "doi_%d" % i; return b
 func _off(t: String) -> Button: var b := UiKit.button(t, func() -> void: pass); b.disabled = true; b.add_theme_font_size_override("font_size", 34); return b
 func _ding(ok: bool) -> void:
 	Audio.sfx("ui_mua" if ok else "ui_khong_duoc", 0.8)
@@ -44,8 +47,9 @@ func _day() -> void:
 			"pack": ic = Data.icon("shell"); nm = "%d Vỏ Sò" % int(D.pack.n); info = "Để nâng cấp"; t = 2
 			"sp": ic = Data.icon("levelup"); nm = "1 điểm kỹ năng"; info = "Nâng kỹ năng"; t = 2
 			"weapon": var w := Progress.ready_weapon(); ic = Data.icon(Data.weapon(w).icon if w != "" else "core"); nm = Data.weapon(w).name if w != "" else "1 Lõi Thú"; info = "Vũ khí mới" if w != "" else "Chưa tới mốc mở"; t = 2
-			_: var d := Data.gear_item(q.id); var up_n := int(D[q.k].n); var has_: bool = Progress.s.gear.has(q.id); ic = Data.icon(d.icon); nm = d.name; t = UiKit.WP + Progress.tier(q.id); info = "Lên cấp %d" % mini(10, Progress.sub_lv(q.id) + up_n) if has_ else "Món mới, cấp %d" % up_n
-		_good(g, ic, t, nm, info, _off("Đã mua") if Progress.deal_sold(i) else (_off("Đủ cấp 10") if Progress.deal_full(q) else _price(q.cost, func() -> void: _ding(Progress.buy_deal(i)))))
+			_: var d := Data.gear_item(q.id); var up_n := int(D[q.k].n); var has_: bool = Progress.s.gear.has(q.id); ic = Data.icon(d.icon); nm = d.name; t = UiKit.WP + Progress.tier(q.id); var back := Progress.deal_back(q); info = "Cấp 10, hoàn %d Vỏ Sò" % back if back > 0 else "Lên cấp %d" % mini(10, Progress.sub_lv(q.id) + up_n) if has_ else "Món mới, cấp %d" % up_n
+		if q.has("id") and (Progress.deal_sold(i) or Progress.deal_full(q)): info = "Hoàn %d Vỏ Sò" % _back[i] if _back.get(i, 0) > 0 else "Cấp %d" % Progress.sub_lv(q.id)  # mua rồi thì ghi kết quả, không đoán lại
+		_good(g, ic, t, nm, info, _off("Đã mua") if Progress.deal_sold(i) else (_off("Đủ cấp 10") if Progress.deal_full(q) else _buy_btn(i, q)))
 
 func _chests() -> void:
 	for id: String in Data.shop.chests:
@@ -56,7 +60,7 @@ func _chests() -> void:
 		var b := UiKit.row(16); v.add_child(b); var p := _price({"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}, func() -> void: _open(id, false)); p.custom_minimum_size = Vector2(0, 136); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(p)
 		if c.has("ad"):
 			var ok := Tribe.ad_ok("chest"); var a := ad_button("Miễn phí", func() -> void: watch.call("chest", func() -> void: _open(id, true))) if ok else UiKit.button("Mai mở tiếp", func() -> void: pass); a.disabled = not ok; a.custom_minimum_size = Vector2(0, 136); a.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(a)
-	note("Vào món thấp cấp nhất. Cấp dư đổi ra Vỏ Sò.")
+	note("Cấp dư đổi ra Vỏ Sò, không quá giá đã trả.")
 
 func _open(id: String, free: bool) -> void:
 	var l := Progress.open_chest(id, free)

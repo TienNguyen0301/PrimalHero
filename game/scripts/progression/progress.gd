@@ -14,6 +14,7 @@ signal save_problem(source: String)
 var store: SaveStore = SaveStore.new()
 var s: Dictionary = SaveStore.fresh()
 var pending_levels: int = 0
+var last_back: int = 0  # số Vỏ Sò vừa hoàn khi mua hay rèn, để màn đang mở ghi lại (không lưu)
 var load_source: String = "new"
 var mode: String = "classic":
 	set(v): mode = v; Data.set_mode(v == "rua")
@@ -305,16 +306,29 @@ func give_gear(id: String, n: int = 1) -> int:  # nhặt được món cho ô id
 	loot.emit(d.icon, ("%s lên cấp %d" % [d.name, sub_lv(id)] if sub_lv(id) > was else String(d.name)) if had else "%s · Bậc %d" % [d.name, tier(id)], "Đủ cấp 10, tiến hoá được rồi" if at_edge(id) else gear_desc(id) + (" · ô này đang tháo" if worn(id) == "" else ""), Color(Data.weapons.fam_set[tier(id) - 1].color)); return left
 func gear_back(id: String, n: int) -> int:  # cấp dư đổi ra Vỏ Sò, bằng nửa giá nâng
 	return ceili(n * float(Data.gear.rule.cost[(tier(id) if id != "" else tier_open()) - 1]) * 0.5)
+# Đã trả bằng gì đó thì phần hoàn không được quá số đó (cap < 0: nhận không mất gì nên không trần), để không có vòng mua rồi hoàn mà lời.
+func gear_back_max(id: String, n: int, cap: int) -> int: return gear_back(id, n) if cap < 0 else mini(gear_back(id, n), cap)
+func paid_worth(cost: Dictionary) -> int: return int(cost.get("gold", 0)) + int(cost.get("gem", 0)) * int(Data.shop.swap.gold) / int(Data.shop.swap.gem)  # Ngọc quy theo tỉ giá đổi
+func mat_worth(cost: Dictionary) -> int:  # gỗ đá quy ra Vỏ Sò theo chỗ bán rẻ nhất: hàng đổi hằng ngày hay gói của lái buôn
+	var w := 0.0
+	for k: String in cost:
+		var r := float(Data.shop.deal[k].gold) / float(Data.shop.deal[k].n)
+		for q: Dictionary in Data.turtle.events.items.trader.offers:
+			if q.k == "pack": r = minf(r, float(q.gold) / (2.0 * float(q.n)))
+		w += int(cost[k]) * r
+	return floori(w)
 
-func loot_gear(least: int = 1, back: bool = true) -> String:  # đồ rơi: +1, +2 hay +3 cấp theo may rủi và theo ngày. Cả bốn món đều chờ tiến hoá thì đổi ra Vỏ Sò (back)
+func loot_gear(least: int = 1, back: bool = true, cap: int = -1) -> String:  # đồ rơi: +1, +2 hay +3 cấp theo may rủi và theo ngày. Cả bốn món đều chờ tiến hoá thì đổi ra Vỏ Sò (back = false: người gọi trả thứ khác thay); cấp dư của món nhận được luôn đổi ra Vỏ Sò, tối đa cap
 	var day := int(s.rua.day); var r := randf(); var t := 3 if r < clampf(0.02 * day - 0.02, 0.0, 0.20) else (2 if r < clampf(0.10 + 0.07 * day, 0.0, 0.60) else 1); t = maxi(t, least)
 	var id := gear_pick(); var left := give_gear(id, t) if id != "" else t
-	if left > 0 and back: reward({"gold": gear_back(id, left)})
+	if left > 0 and (back or id != ""):
+		var n := gear_back_max(id, left, cap); reward({"gold": n})
+		if cap >= 0: last_back = n; toast.emit("Cấp dư đổi ra %d Vỏ Sò" % n, "gold")  # mua hay rèn thì báo rõ; đồ rơi thì như cũ
 	return id
 
 func can_forge() -> bool: return true  # đồ đã tối đa thì rèn ra Lõi Thú, nên lò lúc nào cũng còn việc
 func forge() -> String:  # ra trang bị từ +2 cấp trở lên; cứ ba lần có một lần ra vũ khí
-	var f: Dictionary = Data.buildings.forge; var w := int(s.rua.get("forged", 0)) % int(f.weapon_every) == 0; var got := loot_weapon() if w else loot_gear(int(f.least), false)
+	var f: Dictionary = Data.buildings.forge; var w := int(s.rua.get("forged", 0)) % int(f.weapon_every) == 0; var got := loot_weapon() if w else loot_gear(int(f.least), false, mat_worth(Tribe.forge_price(int(s.rua.get("forged", 0)) - 1)))  # hoàn cấp dư không quá giá gỗ đá của lượt rèn này
 	return got if got != "" else loot_weapon()
 
 func skill_buy(id: String) -> bool:  # 1 điểm: mở kỹ năng mới hoặc nâng một cấp
@@ -620,7 +634,11 @@ func _shop() -> Dictionary:
 func deal_sold(i: int) -> bool: return i in _shop().got
 func deal_full(q: Dictionary) -> bool:  # mua về cũng không dùng được thì không cho mua
 	return q.has("id") and s.gear.has(q.id) and sub_lv(q.id) >= int(rule().step)
+func deal_back(q: Dictionary) -> int:  # mua món trang bị này thì được hoàn bao nhiêu Vỏ Sò, để ghi sẵn lên thẻ
+	var step := int(rule().step); var n := int(Data.shop.deal[q.k].n); var left := maxi(0, n - (step - sub_lv(q.id)) if s.gear.has(q.id) else n - step)
+	return gear_back_max(q.id, left, paid_worth(q.cost)) if left > 0 else 0
 func buy_deal(i: int) -> bool:
+	last_back = 0
 	var q: Dictionary = deals()[i]
 	if deal_sold(i) or deal_full(q) or not pay(q.cost): return false
 	s.shop.got.append(i)
@@ -629,7 +647,9 @@ func buy_deal(i: int) -> bool:
 		"pack": reward({"gold": int(Data.shop.deal.pack.n)})
 		"sp": s.sp = int(s.sp) + 1; stats_changed.emit()
 		"weapon": loot_weapon()
-		_: give_gear(q.id, int(Data.shop.deal[q.k].n))
+		_:
+			var left := give_gear(q.id, int(Data.shop.deal[q.k].n))
+			if left > 0: last_back = gear_back_max(q.id, left, paid_worth(q.cost)); reward({"gold": last_back}); toast.emit("Cấp dư đổi ra %d Vỏ Sò" % last_back, "gold")
 	Services.track("shop", {"item": q.k}); return true
 func swap_gem() -> bool:  # đổi Ngọc ra Vỏ Sò, lúc nào cũng đổi được
 	var q: Dictionary = Data.shop.swap
@@ -643,14 +663,16 @@ func take_gift() -> Dictionary:
 
 func open_chest(kind: String, free: bool = false) -> Array:  # trả danh sách món; tỉ lệ đúng như bảng in trên màn
 	var c: Dictionary = Data.shop.chests[kind]; var o: Array = []
-	if not free and not pay({"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}): return o
+	var cost := {"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}
+	if not free and not pay(cost): return o
+	var cap := -1 if free else paid_worth(cost)  # trần hoàn cho cả lần mở này
 	for i in int(c.n):
 		var r := randf(); var t := 1
 		while t < 3 and r >= float(c.rates[t - 1]): r -= float(c.rates[t - 1]); t += 1
 		var up_n := int(c.lv[t - 1]); var id := gear_pick()
-		if id == "": var n := gear_back("", up_n); reward({"gold": n}); o.append({"icon": "shell", "name": "%d Vỏ Sò" % n, "sub": "Đồ chờ tiến hoá", "tier": t}); continue
+		if id == "": var n := gear_back_max("", up_n, cap); cap -= n if cap >= 0 else 0; reward({"gold": n}); o.append({"icon": "shell", "name": "%d Vỏ Sò" % n, "sub": "Đồ chờ tiến hoá", "tier": t}); continue
 		var had: bool = s.gear.has(id); var left := gear_add(s, id, up_n); var d := Data.gear_item(id); var sub_ := ("Lên cấp %d" if had else "Món mới, cấp %d") % sub_lv(id)
-		if left > 0: reward({"gold": gear_back(id, left)}); sub_ += "\n+%d Vỏ Sò" % gear_back(id, left)
+		if left > 0: var back := gear_back_max(id, left, cap); cap -= back if cap >= 0 else 0; reward({"gold": back}); sub_ += "\n+%d Vỏ Sò" % back
 		o.append({"icon": d.icon, "name": d.name, "sub": sub_, "tier": t})
 	s.news = int(s.news) + o.size(); stats_changed.emit(); Services.track("chest", {"kind": kind}); return o
 

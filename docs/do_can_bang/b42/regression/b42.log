@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  giá, tỉ lệ, số cấp rương gỗ giữ nguyên
+  DAT  bậc 1: hoàn cao nhất 18 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 1: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 2: hoàn cao nhất 23 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 2: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 3: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 3: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 4: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 4: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 5: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 5: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 6: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 6: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 7: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 7: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 8: hoàn cao nhất 30 ≤ 30, không lần mở nào lời (0 lần lời)
+  DAT  bậc 8: số hoàn đúng công thức cũ có trần 30 (0 lần lệch)
+  DAT  bậc 8, bốn món đầy, 500 rương liên tiếp: 1000 → 1000 Vỏ Sò
+  DAT  rương miễn phí không trả Vỏ Sò: hoàn như cũ (39)
+  DAT  rương Ngọc giữ nguyên; 30 Ngọc đổi được 360 Vỏ Sò
+  DAT  rương Ngọc bậc 1: hoàn cao nhất 54, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 2: hoàn cao nhất 69, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 3: hoàn cao nhất 108, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 4: hoàn cao nhất 204, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 5: hoàn cao nhất 243, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 6: hoàn cao nhất 324, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 7: hoàn cao nhất 351, không bị ép theo trần 30 (0 lần lệch)
+  DAT  rương Ngọc bậc 8: hoàn cao nhất 351, không bị ép theo trần 30 (0 lần lệch)
+  DAT  bậc 8 đầy: rương Ngọc vẫn hoàn theo cấp như cũ (tới 351)
+  DAT  gear1 mọi bậc, cấp 1–10: hoàn đúng phần dư, không quá giá đã trả []
+  DAT  gear1: mua bằng Vỏ Sò không lần nào lời (0)
+  DAT  gear2 mọi bậc, cấp 1–10: hoàn đúng phần dư, không quá giá đã trả []
+  DAT  gear2: mua bằng Vỏ Sò không lần nào lời (0)
+  DAT  gear3 mọi bậc, cấp 1–10: hoàn đúng phần dư, không quá giá đã trả []
+  DAT  gear3: mua bằng Vỏ Sò không lần nào lời (0)
+  DAT  món mới tinh: không có cấp dư, không hoàn
+  DAT  lò rèn: cấp dư hoàn đúng, không quá giá vật liệu rẻ nhất []
+  DAT  lò rèn: lần nào dư cấp cũng được hoàn (960/960, cao nhất 13)
+  DAT  bốn món đầy: lò ra vũ khí hoặc Lõi Thú như cũ, không hoàn thêm (29, 0)
+  DAT  lái buôn bậc 8 (4 đầy bậc 1): giá 60, hoàn không quá giá (còn 1000/1000)
+  DAT  lái buôn (4 đầy bậc 1): báo rõ hoàn 60
+  DAT  lái buôn bậc 8 (4 đầy bậc đang mở): giá 60, hoàn không quá giá (còn 1000/1000)
+  DAT  lái buôn (4 đầy bậc đang mở): báo rõ hoàn 60
+  DAT  lái buôn bậc 8 (1 gần đầy): giá 60, hoàn không quá giá (còn 1000/1000)
+  DAT  lái buôn (1 gần đầy): báo rõ hoàn 60
+  DAT  lái buôn bậc 8 (2 gần đầy): giá 60, hoàn không quá giá (còn 1000/1000)
+  DAT  lái buôn (2 gần đầy): báo rõ hoàn 60
+  DAT  lái buôn bậc 8 (3 gần đầy): giá 60, hoàn không quá giá (còn 1000/1000)
+  DAT  lái buôn (3 gần đầy): báo rõ hoàn 60
+  DAT  vùng 1 ngày trùm: không tới lượt sự kiện mới
+  DAT  vùng 2 ngày trùm: không tới lượt sự kiện mới
+  DAT  vùng 3 ngày trùm: không tới lượt sự kiện mới
+  DAT  vùng 4 ngày trùm: không tới lượt sự kiện mới
+  DAT  chuẩn bị thêm ba lần, mở lại ba lần (không sự kiện): sự kiện, quà, cửa hàng, nhiệm vụ giữ nguyên []
+  DAT  chuẩn bị thêm ba lần, mở lại ba lần (có sự kiện): sự kiện, quà, cửa hàng, nhiệm vụ giữ nguyên []
+  DAT  thẻ hàng ghi rõ lên cấp 10 và hoàn 16 Vỏ Sò
+ERROR: Resource file not found: res://assets/ui/icons2/gold.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] icon (res://scripts/services/data_db.gd:73)
+       [1] icon (res://scripts/ui/ui_kit.gd:104)
+       [2] toast (res://scripts/ui/hud.gd:78)
+       [3] buy_deal (res://scripts/progression/progress.gd:652)
+       [4] <anonymous lambda> (res://scripts/turtle/shop_screen.gd:30)
+       [5] <anonymous lambda> (res://scripts/ui/ui_kit.gd:113)
+       [6] _man_hang (res://tests/test_b42.gd:175)
+       [7] sec (res://tests/test_world.gd:14)
+  DAT  mua xong thẻ ghi đúng số đã hoàn 16, không tính lại
+  DAT  ghi chú rương: cấp dư hoàn không quá giá đã trả
+  DAT  lái buôn: thẻ ghi rõ đã hoàn 60
+B42: 59 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

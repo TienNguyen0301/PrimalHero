@@ -1,0 +1,147 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ngày 3 có Ná và Lao: { "sling": 1, "spear": 1 }
+  DAT  nhận đủ 6 loại theo thứ tự, mang 3 món: ["sling", "xbow", "bow"]
+  DAT  có đủ loại rồi thì ra Lõi Thú
+  DAT  sling lắp được ô stone
+  DAT  sling lắp được ô b1
+  DAT  sling lắp được ô b2
+  DAT  spear lắp được ô stone
+  DAT  spear lắp được ô b1
+  DAT  spear lắp được ô b2
+  DAT  bow lắp được ô stone
+  DAT  bow lắp được ô b1
+  DAT  bow lắp được ô b2
+  DAT  xbow lắp được ô stone
+  DAT  xbow lắp được ô b1
+  DAT  xbow lắp được ô b2
+  DAT  rang lắp được ô stone
+  DAT  rang lắp được ô b1
+  DAT  rang lắp được ô b2
+  DAT  blow lắp được ô stone
+  DAT  blow lắp được ô b1
+  DAT  blow lắp được ô b2
+  DAT  đưa món phụ lên ô chính thì hai món đổi chỗ: { "stone": "sling", "b1": "blow", "b2": "xbow" }
+  DAT  ô phụ đánh thưa gấp đôi: 2.25 / 1.12 giây
+  DAT  lưu rồi mở lại còn đủ vũ khí và ô mang
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  bậc 3 làm chậm
+  DAT  bậc 4 giật lan đủ 4 con
+  DAT  bậc 5 đốt quái, cháy mạnh theo cấp
+  DAT  nỏ đau và hất văng: 36 ST, 1.4 m
+  DAT  ống thổi làm dính độc
+  DAT  độc rút máu dần
+  DAT  ná: phát thứ 5 làm choáng (0.47)
+  DAT  cung: tên xuyên trúng con đứng sau, nhẹ hơn
+  DAT  boomerang bay về trúng thêm lần nữa: 37 ST, một lượt 17
+  DAT  về tới tay thì hết
+  DAT  ống thổi: con dính độc chết thì lây sang con bên
+  DAT  bậc 6 để lại đất nóng
+  DAT  bậc 7: viên ngọc tự tìm con khác
+  DAT  sling bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  spear bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  bow bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  xbow bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  rang bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  blow bậc 8: phát thứ 6 gọi hồn cự thú rồi tan
+  DAT  Ná Gỗ bậc 1 bắn trúng: 20 ST
+  DAT  Ná Hàm Thú bậc 2 bắn trúng: 27 ST
+  DAT  Ná Băng Nhũ bậc 3 bắn trúng: 36 ST
+  DAT  Ná Sừng Đôi bậc 4 bắn trúng: 73 ST
+  DAT  Ná Than Hồng bậc 5 bắn trúng: 66 ST
+  DAT  Ná Miệng Núi bậc 6 bắn trúng: 89 ST
+  DAT  Ná Mặt Nạ bậc 7 bắn trúng: 162 ST
+  DAT  Ná Cụ Rùa bậc 8 bắn trúng: 161 ST
+  DAT  Lao Đá bậc 1 bắn trúng: 52 ST
+  DAT  Lao Nanh bậc 2 bắn trúng: 40 ST
+  DAT  Lao Băng bậc 3 bắn trúng: 54 ST
+  DAT  Lao Lôi bậc 4 bắn trúng: 73 ST
+  DAT  Lao Lửa bậc 5 bắn trúng: 115 ST
+  DAT  Lao Địa Tâm bậc 6 bắn trúng: 155 ST
+  DAT  Lao Tế Thần bậc 7 bắn trúng: 273 ST
+  DAT  Lao Ma Mút bậc 8 bắn trúng: 282 ST
+  DAT  Cung Cành Cây bậc 1 bắn trúng: 18 ST
+  DAT  Cung Xương Sườn bậc 2 bắn trúng: 24 ST
+  DAT  Cung Băng bậc 3 bắn trúng: 33 ST
+  DAT  Cung Sừng Sét bậc 4 bắn trúng: 44 ST
+  DAT  Cung Phượng Tro bậc 5 bắn trúng: 59 ST
+  DAT  Cung Lưỡi Dung Nham bậc 6 bắn trúng: 80 ST
+  DAT  Cung Trăng Ngọc bậc 7 bắn trúng: 146 ST
+  DAT  Cung Hươu Thần bậc 8 bắn trúng: 145 ST
+  DAT  Nỏ Gỗ bậc 1 bắn trúng: 36 ST
+  DAT  Nỏ Xương bậc 2 bắn trúng: 49 ST
+  DAT  Nỏ Pha Lê bậc 3 bắn trúng: 65 ST
+  DAT  Nỏ Trống Sấm bậc 4 bắn trúng: 88 ST
+  DAT  Nỏ Thần Lửa bậc 5 bắn trúng: 119 ST
+  DAT  Nỏ Núi Lửa bậc 6 bắn trúng: 160 ST
+  DAT  Nỏ Thần Điện bậc 7 bắn trúng: 291 ST
+  DAT  Nỏ Ba Sừng bậc 8 bắn trúng: 290 ST
+  DAT  Boomerang Gỗ bậc 1 bắn trúng: 59 ST
+  DAT  Boomerang Xương bậc 2 bắn trúng: 50 ST
+  DAT  Boomerang Băng bậc 3 bắn trúng: 68 ST
+  DAT  Boomerang Rìu Sấm bậc 4 bắn trúng: 92 ST
+  DAT  Boomerang Cánh Lửa bậc 5 bắn trúng: 139 ST
+  DAT  Boomerang Lưỡi Núi bậc 6 bắn trúng: 189 ST
+  DAT  Boomerang Nhật Thực bậc 7 bắn trúng: 290 ST
+  DAT  Boomerang Tê Tê bậc 8 bắn trúng: 342 ST
+  DAT  Ống Tre bậc 1 bắn trúng: 29 ST
+  DAT  Ống Xương Rỗng bậc 2 bắn trúng: 38 ST
+  DAT  Ống Nấm Băng bậc 3 bắn trúng: 53 ST
+  DAT  Ống Sét Cóc bậc 4 bắn trúng: 71 ST
+  DAT  Ống Khói Lửa bậc 5 bắn trúng: 111 ST
+  DAT  Ống Lưu Huỳnh bậc 6 bắn trúng: 184 ST
+  DAT  Ống Sáo Cổ bậc 7 bắn trúng: 235 ST
+  DAT  Ống Rồng Sấm bậc 8 bắn trúng: 233 ST
+  DAT  sling ở ô chính thì dùng kỹ năng boulder
+  DAT  spear ở ô chính thì dùng kỹ năng javelins
+  DAT  bow ở ô chính thì dùng kỹ năng rain
+  DAT  xbow ở ô chính thì dùng kỹ năng volley
+  DAT  rang ở ô chính thì dùng kỹ năng whirl
+  DAT  blow ở ô chính thì dùng kỹ năng darts
+  DAT  kỹ năng boulder trúng quái và tự hết (máu [772, 772, 772], đỡ 1.0 1.0, còn 0)
+  DAT  kỹ năng rain trúng quái và tự hết (máu [780, 780, 780], đỡ 1.0 1.0, còn 0)
+  DAT  kỹ năng volley trúng quái và tự hết (máu [844, 900, 844], đỡ 1.0 1.0, còn 0)
+  DAT  kỹ năng javelins trúng quái và tự hết (máu [816, 816, 816], đỡ 1.0 1.0, còn 0)
+  DAT  kỹ năng whirl trúng quái và tự hết (máu [660, 660, 660], đỡ 1.0 1.0, còn 0)
+  DAT  kỹ năng darts trúng quái và tự hết (máu [599, 900, 837], đỡ 1.0 1.0, còn 0)
+  DAT  sling bậc 1: kỹ năng dùng hình pr_ball_1
+  DAT  sling bậc 6: kỹ năng dùng hình pr_ball_6
+  DAT  sling: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([128, 679])
+  DAT  spear bậc 1: kỹ năng dùng hình wp_spear_1
+  DAT  spear bậc 6: kỹ năng dùng hình wp_spear_6
+  DAT  spear: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([252, 1232])
+  DAT  bow bậc 1: kỹ năng dùng hình pr_arrow_1
+  DAT  bow bậc 6: kỹ năng dùng hình pr_arrow_6
+  DAT  bow: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([120, 644])
+  DAT  xbow bậc 1: kỹ năng dùng hình pr_bolt_1
+  DAT  xbow bậc 6: kỹ năng dùng hình pr_bolt_6
+  DAT  xbow: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([168, 854])
+  DAT  rang bậc 1: kỹ năng dùng hình wp_rang_1
+  DAT  rang bậc 6: kỹ năng dùng hình wp_rang_6
+  DAT  rang: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([220, 1111])
+  DAT  blow bậc 1: kỹ năng dùng hình pr_dart_1
+  DAT  blow bậc 6: kỹ năng dùng hình pr_dart_6
+  DAT  blow: kỹ năng bậc 6 mạnh hơn bậc 1 nhiều ([301, 1405])
+  DAT  sling trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  spear trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  bow trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  xbow trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  rang trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  blow trúng quái: không có đá văng, không mảnh nào nảy lại
+  DAT  chưa cầm vũ khí nào vẫn không lỗi kỹ năng
+  DAT  điểm kỹ năng nâng kỹ năng của vũ khí
+  DAT  kỹ năng cũ không còn dùng thì không nâng được
+  DAT  nâng tới cấp 5 thì dừng, còn dư 2 điểm
+  DAT  nhặt được là tự mặc, chỉ số đổi thật
+  DAT  nhặt trùng thì lên cấp
+  DAT  giáp và hai chiếc giày hiện lên người
+  DAT  nhặt mãi cũng dừng ở cấp 10 chờ tiến hoá, đồ dư đổi ra Vỏ Sò: { "body": 10, "boots": 10, "hat": 10, "neck": 10 }
+  DAT  skin còn khoá
+  DAT  không mặc được skin còn khoá
+  DAT  đủ mốc thì mở và mặc được
+RUA: 138 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

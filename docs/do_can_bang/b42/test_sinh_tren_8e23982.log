@@ -1,0 +1,27 @@
+  DAT  vu_khi: xem thử khớp JSON đang có
+  DAT  vu_khi --ghi khi đã khớp: không đổi gì
+  DAT  trang_bi: xem thử khớp JSON đang có
+  DAT  trang_bi --ghi khi đã khớp: không đổi gì
+  DAT  xem thử có thay đổi: in ra file, không ghi vào data
+  DAT  --ghi: chỉ ghi đúng file được phép ['weapons.json']
+  DAT  đổi ngoài phạm vi: từ chối cả file trong phạm vi
+  DAT  sinh thêm file lạ: từ chối
+  DAT  generator xoá file: từ chối, dữ liệu còn nguyên
+  DAT  generator lỗi giữa chừng: dữ liệu còn nguyên
+  DAT  generator ghi JSON cụt mà vẫn báo xong: không ghi
+  DAT  vung_moi đang khoá: từ chối ghi
+  DAT  bo_tri_cu_thu đang khoá: từ chối ghi
+  DAT  thu_so đang khoá: từ chối ghi
+  DAT  vung_moi xem thử: thấy chỗ lệch, không ghi
+  DAT  chạy thẳng vung_moi.py: bị khoá
+  DAT  chạy thẳng bo_tri_cu_thu.py: bị khoá
+  DAT  chạy thẳng v3/thu_so.py: bị khoá
+  DAT  hai file ghi trọn: cả hai đổi, không còn rác ['gear.json', 'weapons.json'] []
+  HONG file thứ hai ghi lỗi: trả lại cả file thứ nhất ['gear.json'] ['weapons.json.tmp']
+  HONG lỗi lúc chép bản tạm: chưa file nào đổi, không còn rác ['gear.json'] []
+  DAT  bị tắt ngang giữa hai file: đĩa đang nửa cũ nửa mới ['gear.json']
+  HONG lần chạy sau báo dở dang, xem thử không tự ghi gì
+  HONG --khoi-phuc: trả đủ bản cũ, dọn sổ ['gear.json'] ['weapons.json.tmp']
+  HONG lượt --ghi sau tự khôi phục trước rồi mới làm ['gear.json'] ['weapons.json.tmp']
+  DAT  game/data thật không đổi sau cả bộ test
+SINH: 26 test, 5 hỏng

@@ -258,8 +258,8 @@ static func price(id: String, level: int) -> Dictionary:
 		o[k] = int(bld(id).cost[k]) * int(Data.buildings.mult[clampi(level, 1, 5) - 1])
 	return o
 
-static func forge_price() -> Dictionary:  # mỗi lần rèn đắt thêm 10%, tối đa gấp ba
-	var f: Dictionary = Data.buildings.forge; var k := minf(float(f.max), 1.0 + float(f.grow) * int(d().get("forged", 0))) * (1.0 - (0.0 if works("forge") == 0 else float(bld("forge").cheap[works("forge") - 1])))
+static func forge_price(made: int = -1) -> Dictionary:  # mỗi lần rèn đắt thêm 10%, tối đa gấp ba; made: giá lúc đã rèn từng ấy món (bỏ trống: giá lượt kế)
+	var f: Dictionary = Data.buildings.forge; var k := minf(float(f.max), 1.0 + float(f.grow) * (made if made >= 0 else int(d().get("forged", 0)))) * (1.0 - (0.0 if works("forge") == 0 else float(bld("forge").cheap[works("forge") - 1])))
 	return {"wood": roundi(int(f.wood) * k), "stone": roundi(int(f.stone) * k)}
 
 static func need(id: String) -> Dictionary:  # giá của việc kế tiếp ở ô này: sửa, xây hoặc nâng

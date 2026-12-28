@@ -1018,7 +1018,7 @@ Mỗi lượt chuẩn bị vẫn có thể gặp sói đầu đàn, và quái ca
 
 Thoát game trước khi đánh (mốc `wait`) cũng được một lượt chuẩn bị mà không cần thua.
 
-### 14.4 Hoàn Vỏ Sò cho cấp dư: **chưa làm, chờ quyết định**
+### 14.4 Hoàn Vỏ Sò cho cấp dư: chưa làm ở B4.1 (đã xử lý ở B4.2, mục 15)
 
 Đã duyệt áp cách hoàn của rương cho cửa hàng và lò rèn, kèm điều kiện dừng nếu công thức hoàn hiện tại cho phép khai thác. Điều kiện đó đã xảy ra với **rương gỗ đang có** (không do B4.1): khi cả bốn món trang bị đang cấp 10 chờ tiến hoá, rương hoàn `ceil(số cấp × giá nâng của bậc đang mở × 0,5)`.
 
@@ -1058,3 +1058,63 @@ Ba script bị khoá không chạy thẳng được. Test: `python3 tools/test_s
 3. Ngày thường vẫn chỉ lưu buổi sáng: thoát giữa ngày mất phần chưa ghi (nhắc ở chuyến săn đầu, và dòng "Lưu khi sang sáng" mỗi lần cất đồ).
 4. Vùng 5 vẫn còn kẽ "hạ trùm rồi lều sập thì tính thua" (giữ nguyên cơ chế thất bại vùng 5).
 5. Chưa có người chơi thử, chưa đo trên điện thoại.
+
+## 15. B4.2: sửa nhỏ sau review B4.1 (29/12/2026)
+
+Không đổi giá, tỉ lệ rương, số cấp thưởng, sức mạnh trang bị, quái, trùm.
+
+### 15.1 Quy tắc hoàn
+
+Công thức giữ nguyên: `ceil(cấp dư × giá nâng của bậc × 0,5)`. Thêm trần theo **số đã trả**:
+
+| Nguồn | Trả bằng | Trần hoàn |
+|---|---|---|
+| Rương gỗ mua | 30 Vỏ Sò | 30 cho cả lần mở |
+| Rương Ngọc | 30 Ngọc | 360 Vỏ Sò (Ngọc quy theo tỉ giá đổi 10 → 120). Hiện hoàn cao nhất 351 nên chưa chạm trần |
+| Đồ đổi mỗi ngày `gear1`, `gear2` | Vỏ Sò | Giá vừa trả |
+| Đồ đổi mỗi ngày `gear3` | 10 Ngọc | 120 Vỏ Sò |
+| Lái buôn, món trang bị | 60 Vỏ Sò | 60 |
+| Lò rèn | Gỗ, đá | Giá gỗ đá rẻ nhất mua được bằng Vỏ Sò (gói lái buôn 35 Vỏ Sò lấy 60 gỗ + 60 đá): 14 ở giá gốc |
+| Rương miễn phí, đồ rơi, thú tha, thưởng đêm | Không trả | Không trần, như cũ |
+
+Lò rèn chỉ hoàn cấp dư của món **nhận được**; khi cả bốn món đầy thì vẫn ra vũ khí hoặc Lõi Thú như cũ, không hoàn thêm.
+
+Gói mua bằng tiền thật (`buy_pack`) không đổi.
+
+Trên màn: thẻ đồ đổi mỗi ngày ghi trước "Cấp 10, hoàn N Vỏ Sò", mua xong ghi "Hoàn N Vỏ Sò"; thẻ lái buôn ghi "Đã nhận, hoàn N Vỏ Sò"; lò rèn báo bằng dòng nổi ngoài làng (dòng nổi nằm dưới các màn đang mở, nên cửa hàng và lái buôn phải ghi ngay trên thẻ). Rương vốn đã liệt kê Vỏ Sò trong bảng mở rương, nay là số sau trần.
+
+### 15.2 Vì sao không còn vòng lời
+
+Mọi lần mua bằng Vỏ Sò hoàn không quá số vừa trả, nên Vỏ Sò không tăng sau một giao dịch. Giao dịch trả Ngọc hoàn không quá giá trị đổi của số Ngọc, và không có đường dùng Vỏ Sò mua Ngọc. Gỗ đá chỉ mua được giới hạn theo ngày, và phần hoàn của lò không quá giá mua rẻ nhất của chúng.
+
+### 15.3 Trước và sau (`test_b42.gd`, chạy trên `8e23982` và trên B4.2)
+
+| Kiểm | Trước | Sau |
+|---|---|---|
+| Rương gỗ, hoàn cao nhất một lần mở, bậc 3 / 4 / 5 / 6 / 7–8 | 36 / 68 / 81 / 108 / 117 | 30 |
+| Bậc 8, bốn món đầy, 500 rương, bắt đầu 1.000 Vỏ Sò | 10.258 | không quá 1.000 |
+| Đồ đổi mỗi ngày, mua sát cấp 10 | Mất cấp dư, không báo | Hoàn có trần; thẻ ghi "Cấp 10, hoàn N Vỏ Sò" |
+| Lò rèn, món cấp 9 | Mất cấp dư | Hoàn, tối đa theo giá vật liệu |
+| Lái buôn bậc 8, giá 60 | 1.000 → 1.057 | không quá 1.000 |
+| Tổng | 32/59 hỏng | 59/59 |
+
+Mục 14.4 ghi vòng lời bắt đầu từ bậc 5; đó là lúc trung bình có lời. Từng lần mở đã có thể lời từ bậc 3.
+
+### 15.4 Sự kiện khi chuẩn bị thêm
+
+`morning()` có gọi `Tribe.roll_event()` cả khi chuẩn bị, nhưng không đổi được gì: đã có sự kiện trong ngày thì hàm thoát ngay, còn ngày trùm thì `needs_route()` sai nên không bốc sự kiện mới. Không sửa code. Test: ba lần chuẩn bị và ba lần mở lại, sự kiện, quà, cửa hàng, nhiệm vụ giữ nguyên (đạt cả trên `8e23982`).
+
+### 15.5 `tools/sinh.py` ghi nhiều file
+
+Chép sẵn mọi bản mới, ghi sổ bản gốc (`tools/.sinh_dang_ghi`), rồi mới thay. Lỗi giữa chừng thì trả lại cả loạt. Bị tắt ngang (kill, mất điện) thì đĩa có thể nửa cũ nửa mới **cho tới** `python3 tools/sinh.py --khoi-phuc` hoặc lượt `--ghi` kế tiếp; xem thử chỉ báo, không tự ghi. Hai generator ghi được hiện mỗi cái chỉ một file. Test: 26/26 (bản cũ hỏng 5).
+
+### 15.6 Kiểm chứng
+
+- Regression `rules`, `b1`, `b2`, `b4`, `b41`, `b42`, `world`, mọi phần `rua`: **40 phần, 2.004 test, 0 hỏng** (trước B4.2: 1.945). Không đổi kỳ vọng test cũ.
+- Không đổi định dạng bản lưu; 16 bản lưu mẫu vẫn nạp (trong `b41`).
+- Log: `docs/do_can_bang/b42/`.
+
+### 15.7 Còn lại
+
+- Rương Ngọc mở lại được sau khi thoát giữa ngày (mục 14.7, câu 1): chưa sửa.
+- Mua ở cửa hàng gần đủ cấp 10 vẫn là mua lỗ (được hoàn một phần); đổi giá là việc cân bằng.

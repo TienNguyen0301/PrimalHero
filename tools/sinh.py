@@ -5,8 +5,10 @@
   python3 tools/sinh.py vu_khi          xem thử: chạy trên bản chép tạm, in file đổi và diff, không ghi gì
   python3 tools/sinh.py vu_khi --ghi    ghi vào game/data; từ chối toàn bộ nếu có file đổi ngoài phạm vi
   python3 tools/sinh.py thu_so -- <thư mục mount_*.json>     tham số sau -- chuyển cho generator
+  python3 tools/sinh.py --khoi-phuc     trả lại bản cũ nếu lượt ghi trước bị tắt ngang
 
 Generator luôn chạy trong thư mục tạm (bản chép tools/ và game/data/), nên lỗi giữa chừng không hỏng dữ liệu gốc.
+Ghi nhiều file là được ăn cả hoặc trả lại cả: bản gốc ghi vào sổ tools/.sinh_dang_ghi trước khi thay file đầu tiên.
 """
 import difflib
 import hashlib
@@ -18,6 +20,7 @@ import sys
 import tempfile
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SO = os.path.join(GOC, "tools", ".sinh_dang_ghi")  # còn thư mục này là lượt ghi trước chưa xong
 
 # ghi: file được phép đổi. khoa: lý do không được ghi (JSON đang có là nguồn chuẩn).
 BANG = {
@@ -72,11 +75,71 @@ def chep(tam):
     shutil.copytree(os.path.join(GOC, "game", "data"), os.path.join(tam, "game", "data"))
 
 
+def xoa_tam(ds):
+    for k in ds:
+        if os.path.exists(os.path.join(GOC, k) + ".tmp"):
+            os.remove(os.path.join(GOC, k) + ".tmp")
+
+
+def khoi_phuc():
+    """Trả lại bản gốc ghi trong sổ. ds.json chỉ có khi mọi bản gốc đã chép đủ, và chỉ trước đó thì chưa file nào bị thay."""
+    if not os.path.isdir(SO):
+        return
+    so = os.path.join(SO, "ds.json")
+    if os.path.exists(so):
+        with open(so, encoding="utf-8") as h:
+            ds = json.load(h)
+        xoa_tam(ds)
+        for i, k in enumerate(ds):
+            goc, cu = os.path.join(GOC, k), os.path.join(SO, str(i))
+            with open(cu, "rb") as a, open(goc, "rb") as b:
+                if a.read() == b.read():
+                    continue  # chưa bị thay
+            shutil.copyfile(cu, goc + ".tmp")
+            os.replace(goc + ".tmp", goc)
+            print("Đã trả lại bản cũ: " + k)
+    shutil.rmtree(SO)
+
+
+def ghi_ca(ds, tam):
+    """Thay các file trong ds bằng bản ở tam: được hết, hoặc giữ nguyên hết."""
+    try:
+        os.makedirs(SO)
+        for i, k in enumerate(ds):
+            shutil.copyfile(os.path.join(GOC, k), os.path.join(SO, str(i)))
+        for k in ds:  # chép sẵn mọi bản mới cạnh bản thật, đĩa đầy thì hỏng ở đây, chưa đụng gì
+            shutil.copyfile(os.path.join(tam, k), os.path.join(GOC, k) + ".tmp")
+        so = os.path.join(SO, "ds.json")
+        with open(so + ".moi", "w", encoding="utf-8") as h:
+            json.dump(ds, h)
+        os.replace(so + ".moi", so)
+        for k in ds:
+            os.replace(os.path.join(GOC, k) + ".tmp", os.path.join(GOC, k))
+        os.remove(so)  # từ đây coi như đã ghi xong
+        shutil.rmtree(SO)
+    except BaseException as e:
+        print("LỖI khi ghi: %s. Đang trả lại bản cũ." % e)
+        xoa_tam(ds)
+        try:
+            khoi_phuc()
+        except OSError as e2:
+            print("Chưa trả lại được (%s). Sổ còn ở %s; chạy: python3 tools/sinh.py --khoi-phuc" % (e2, SO))
+        return False
+    for k in ds:
+        print("Đã ghi " + k)
+    return True
+
+
 def chay(ten, ghi, them):
     q = BANG[ten]
     if ghi and "khoa" in q:
         print("TỪ CHỐI GHI: %s đang khoá. %s." % (ten, q["khoa"]))
         return 2
+    if os.path.isdir(SO):
+        if not ghi:
+            print("Lượt ghi trước còn dở dang. Chạy: python3 tools/sinh.py --khoi-phuc")
+            return 3
+        khoi_phuc()
     with tempfile.TemporaryDirectory(prefix="sinh_") as tam:
         chep(tam)
         truoc = bam(tam)
@@ -97,7 +160,7 @@ def chay(ten, ghi, them):
         if not doi:
             print("Không file nào đổi.")
             return 0
-        ngoai = [k for k in doi if k not in q["ghi"] or k not in sau]
+        ngoai = [k for k in doi if k not in q["ghi"] or k not in sau or k not in truoc]
         for k in doi:
             a, b = dong(os.path.join(GOC, k)), dong(os.path.join(tam, k))
             d = list(difflib.unified_diff(a, b, "a/" + k, "b/" + k, lineterm="", n=1))
@@ -119,11 +182,8 @@ def chay(ten, ghi, them):
         except ValueError as e:
             print("Generator ghi JSON hỏng (%s). Không ghi gì." % e)
             return 1
-        for k in doi:
-            dich = os.path.join(GOC, k)
-            shutil.copyfile(os.path.join(tam, k), dich + ".tmp")
-            os.replace(dich + ".tmp", dich)
-            print("Đã ghi " + k)
+        if not ghi_ca(doi, tam):
+            return 1
     return 0
 
 
@@ -132,6 +192,12 @@ def main(a):
     if "--" in a:
         i = a.index("--")
         a, them = a[:i], [os.path.abspath(x) for x in a[i + 1:]]
+    if a == ["--khoi-phuc"]:
+        khoi_phuc()
+        print("Không còn lượt ghi dở dang.")
+        return 0
+    if os.path.isdir(SO) and "--ghi" not in a:
+        print("Lượt ghi trước còn dở dang. Chạy: python3 tools/sinh.py --khoi-phuc")
     ghi = "--ghi" in a
     ten = [x for x in a if x != "--ghi"]
     if len(ten) != 1 or ten[0] not in BANG:

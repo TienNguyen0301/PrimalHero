@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  lối nguy hiểm ngày nào cũng khó hơn và nhiều đồ hơn (64 ngày)
+  DAT  cờ thắng trùm đặt đúng
+  DAT  ném được qua đầu rào hông
+  DAT  ngày 6–20: hôm sau khác hôm trước, hai lối khác nhau
+  DAT  năm ngày đầu có 6 vùng khác nhau
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ngày 6 Cửa hang: mỏ và rương đều tới được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ngày 7 Cửa hang · lối sâu: mỏ và rương đều tới được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ngày 9 Cửa hang · lối sâu: mỏ và rương đều tới được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ngày 12 Cửa hang: mỏ và rương đều tới được
+  DAT  vắng quái thì có tốp kéo tới (0)
+  DAT  giữa ngày có Lợn đầu đàn
+  DAT  trúng đòn thì giật lùi
+  DAT  hạ liên tiếp thì đếm x2
+  DAT  ngừng 2,6 giây thì đứt chuỗi
+  DAT  góp dở: công trường dựng tới đó
+  DAT  ban đêm công trường cất đi, nhà cũ còn đó
+  DAT  đủ đồ: nhà cấp 2 hiện ra đúng cỡ
+  DAT  chưa xây thì búa cất đi
+  DAT  xây nhà thì cầm búa gõ (30 khung cầm búa)
+  DAT  dựng nhà mới thì hero bước ra mép, không lọt trong nhà
+  DAT  xong thì cất búa, không tự nâng tiếp
+  DAT  sửa nhà hỏng cũng cầm búa gõ
+  DAT  ô khoá thu nhỏ, không in chữ trên đất
+  DAT  tới gần ô khoá thì hiện dòng nhắc điều kiện mở
+  DAT  đứng xa thì ô xây chỉ còn hình
+  DAT  lại gần thì ô nở ra và hiện giá
+  DAT  còn đủ gỗ đá thì mũi tên chỉ tới lò rèn
+  DAT  đứng ở bàn cấp 3 là rèn ra món mới, nhà không bị xây lại
+  DAT  hạ trùm thì ô mở, sáng ra thú tha về một món
+  DAT  lưu rồi mở lại còn số lần rèn và chuồng thú
+RUA: 30 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

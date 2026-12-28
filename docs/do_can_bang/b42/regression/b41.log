@@ -1,0 +1,150 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  vùng 1: sáng ngày trùm là ngày bình thường
+  DAT  vùng 1: Đá Tim về kho là ghi mốc chờ đánh trùm (wait)
+  DAT  vùng 1: vào đêm trùm ghi mốc đang đánh
+  DAT  vùng 1: thua trùm ghi mốc đã thua (lost)
+  DAT  vùng 1: có hai lựa chọn ["Đánh lại ngay", "Chuẩn bị thêm"]
+  DAT  vùng 1: đánh lại ngay vào đúng đêm trùm (retry)
+  DAT  vùng 1 lần 1: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 1 lần 1: ghi mốc chuẩn bị (prep, 1.0)
+  DAT  vùng 1 lần 1: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 1 lần 2: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 1 lần 2: ghi mốc chuẩn bị (prep, 2.0)
+  DAT  vùng 1 lần 2: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 1 lần 3: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 1 lần 3: ghi mốc chuẩn bị (prep, 3.0)
+  DAT  vùng 1 lần 3: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 1: thua bốn lần không vượt mốc nào
+  DAT  vùng 2: sáng ngày trùm là ngày bình thường
+  DAT  vùng 2: Đá Tim về kho là ghi mốc chờ đánh trùm (wait)
+  DAT  vùng 2: vào đêm trùm ghi mốc đang đánh
+  DAT  vùng 2: thua trùm ghi mốc đã thua (lost)
+  DAT  vùng 2: có hai lựa chọn ["Đánh lại ngay", "Chuẩn bị thêm"]
+  DAT  vùng 2: đánh lại ngay vào đúng đêm trùm (retry)
+  DAT  vùng 2 lần 1: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 2 lần 1: ghi mốc chuẩn bị (prep, 1.0)
+  DAT  vùng 2 lần 1: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 2 lần 2: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 2 lần 2: ghi mốc chuẩn bị (prep, 2.0)
+  DAT  vùng 2 lần 2: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 2 lần 3: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 2 lần 3: ghi mốc chuẩn bị (prep, 3.0)
+  DAT  vùng 2 lần 3: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 2: thua bốn lần không vượt mốc nào
+  DAT  vùng 3: sáng ngày trùm là ngày bình thường
+  DAT  vùng 3: Đá Tim về kho là ghi mốc chờ đánh trùm (wait)
+  DAT  vùng 3: vào đêm trùm ghi mốc đang đánh
+  DAT  vùng 3: thua trùm ghi mốc đã thua (lost)
+  DAT  vùng 3: có hai lựa chọn ["Đánh lại ngay", "Chuẩn bị thêm"]
+  DAT  vùng 3: đánh lại ngay vào đúng đêm trùm (retry)
+  DAT  vùng 3 lần 1: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 3 lần 1: ghi mốc chuẩn bị (prep, 1.0)
+  DAT  vùng 3 lần 1: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 3 lần 2: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 3 lần 2: ghi mốc chuẩn bị (prep, 2.0)
+  DAT  vùng 3 lần 2: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 3 lần 3: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 3 lần 3: ghi mốc chuẩn bị (prep, 3.0)
+  DAT  vùng 3 lần 3: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 3: thua bốn lần không vượt mốc nào
+  DAT  vùng 4: sáng ngày trùm là ngày bình thường
+  DAT  vùng 4: Đá Tim về kho là ghi mốc chờ đánh trùm (wait)
+  DAT  vùng 4: vào đêm trùm ghi mốc đang đánh
+  DAT  vùng 4: thua trùm ghi mốc đã thua (lost)
+  DAT  vùng 4: có hai lựa chọn ["Đánh lại ngay", "Chuẩn bị thêm"]
+  DAT  vùng 4: đánh lại ngay vào đúng đêm trùm (retry)
+  DAT  vùng 4 lần 1: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 4 lần 1: ghi mốc chuẩn bị (prep, 1.0)
+  DAT  vùng 4 lần 1: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 4 lần 2: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 4 lần 2: ghi mốc chuẩn bị (prep, 2.0)
+  DAT  vùng 4 lần 2: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 4 lần 3: về sáng cùng ngày, trùm vẫn còn
+  DAT  vùng 4 lần 3: ghi mốc chuẩn bị (prep, 3.0)
+  DAT  vùng 4 lần 3: kéo chuông buổi sáng là đánh sớm (retry)
+  DAT  vùng 4: thua bốn lần không vượt mốc nào
+  DAT  chuẩn bị thêm không làm mới nhiệm vụ, cửa hàng, quà ngày
+  DAT  mở lại hai lần lúc chuẩn bị: không thêm quà sáng nào (107/107 gỗ, 508/508 Vỏ Sò)
+  DAT  bản đồ chuẩn bị: còn mỏ (34), không rương, không Đá Tim, không dân gom (0)
+  DAT  không trả thưởng việc ngày lần nữa
+  DAT  đồ mang về được ghi đúng một lần (107→116 gỗ)
+  DAT  mở lại: đồ còn đủ, không nhân đôi, vẫn ngày trùm
+  DAT  nâng được công trình trong lượt chuẩn bị (bench)
+  DAT  kéo chuông đánh boss
+  DAT  thắng: ghi mốc đã thắng, chưa sang ngày, thưởng đã ghi
+  DAT  xong chuyển vùng: sang đúng một ngày, hết trạng thái chuẩn bị (ngày 13→14)
+  DAT  vùng 1: tắt ngay sau khi hạ trùm: đĩa đã ghi mốc thắng
+  DAT  vùng 1 mở lại lần 1: không nhận thưởng trùng, diễn lại đoạn chuyển vùng
+  DAT  vùng 1 mở lại lần 2: không nhận thưởng trùng, diễn lại đoạn chuyển vùng
+  DAT  vùng 1: sang đúng một ngày, không thêm Ngọc trùm
+  DAT  vùng 1: mở lại không sang ngày nữa
+  DAT  vùng 3: tắt ngay sau khi hạ trùm: đĩa đã ghi mốc thắng
+  DAT  vùng 3 mở lại lần 1: không nhận thưởng trùng, diễn lại đoạn chuyển vùng
+  DAT  vùng 3 mở lại lần 2: không nhận thưởng trùng, diễn lại đoạn chuyển vùng
+  DAT  vùng 3: sang đúng một ngày, không thêm Ngọc trùm
+  DAT  vùng 3: mở lại không sang ngày nữa
+  DAT  trùm đã lên lưng
+  DAT  trùm vừa gục, đêm chưa kết
+  DAT  hạ trùm rồi lều sập: tính là thắng (won)
+  DAT  không có màn thua, không thưởng lần hai
+  DAT  mở lại còn đủ lượt chọn nâng cấp (2)
+  DAT  đã chọn xong và ghi thì không hiện lại
+  DAT  vùng 5 đêm trùm thuộc ba đêm liền: không áp luồng mới
+  DAT  vùng 5 vào đêm trùm: không ghi mốc chuẩn bị
+  DAT  vùng 5 thua: như cũ ["Sang ngày mới"]
+  DAT  vùng 5: sang ngày, làm lại từ đêm đầu (đêm 1)
+  DAT  ngày thường: đồ giữa ngày chưa ghi
+  DAT  ngày thường: mở lại về đúng sáng đó, không nhân đôi
+  DAT  đã ghi mốc wait (wait)
+  DAT  tắt ở mốc wait: về sáng cùng ngày, trùm còn, ví nguyên
+  DAT  tắt ở mốc wait: vẫn gọi được trùm
+  DAT  đã ghi mốc fight (fight)
+  DAT  tắt ở mốc fight: về sáng cùng ngày, trùm còn, ví nguyên
+  DAT  tắt ở mốc fight: vẫn gọi được trùm
+  DAT  đã ghi mốc lost (lost)
+  DAT  tắt ở mốc lost: về sáng cùng ngày, trùm còn, ví nguyên
+  DAT  tắt ở mốc lost: vẫn gọi được trùm
+  DAT  đã ghi mốc prep (prep)
+  DAT  tắt ở mốc prep: về sáng cùng ngày, trùm còn, ví nguyên
+  DAT  tắt ở mốc prep: vẫn gọi được trùm
+  DAT  đã ghi mốc retry (retry)
+  DAT  tắt ở mốc retry: về sáng cùng ngày, trùm còn, ví nguyên
+  DAT  tắt ở mốc retry: vẫn gọi được trùm
+  DAT  về lưng giữa ngày: không còn dọn làng được
+  DAT  đổi cự thú giữa ngày bị chặn ở logic, bản đồ săn và bản lưu không đổi
+  DAT  đổi chỗ nhà giữa ngày không ghi bản lưu
+  DAT  không mở được màn đổi chỗ giữa ngày
+  DAT  màn Cự thú: nút dọn làng bị khoá kèm lời giải thích
+  DAT  mở lại: mất chuyến chưa ghi, không cộng dồn
+  DAT  buổi sáng đổi thử được
+  DAT  hết buổi sáng mới bấm Xong: trả chỗ cũ, không mất phí
+  DAT  buổi sáng đổi được như cũ, tốn đúng phí
+  DAT  buổi sáng đổi cự thú được
+  DAT  ghi hỏng: trả về false, bản lưu cũ nguyên từng byte
+  DAT  ghi hỏng: có báo cho người chơi
+  DAT  thua trùm khi đĩa hỏng: game vẫn đi tiếp, checkpoint cũ còn
+  DAT  mở lại từ checkpoint cũ: vẫn chờ trùm
+  DAT  đĩa hết lỗi thì ghi lại được
+  DAT  đủ 16 bản lưu mẫu (16)
+  DAT  ngay05_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay05_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay12_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay12_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay13_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay13_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay24_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay24_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay25_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay25_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay39_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay39_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay40_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay40_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay45_chuan.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  ngay45_max.json: bản lưu cũ nạp được, không có trạng thái chuẩn bị
+  DAT  trường prep lạ lost: coi như ngày thường
+  DAT  trường prep lạ 3: coi như ngày thường
+  DAT  trường prep lạ {  }: coi như ngày thường
+  DAT  trường prep lạ { "day": 1 }: coi như ngày thường
+B41: 147 test, 0 hỏng

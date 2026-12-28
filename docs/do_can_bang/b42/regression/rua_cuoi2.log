@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  cả 21 con cưỡi được, chạy nhanh hơn và húc trúng
+  DAT  Dê Núi: có đòn làm chậm mà chân vẫn đi đủ sức
+  DAT  Linh Cẩu: cú đầu gấp đôi (64 rồi 32)
+  DAT  Chim Mỏ Sọ: đứng yên vẫn mổ con phía trước
+  DAT  mổ theo nhịp, không mổ liên tục
+  DAT  Gấu Băng: con bị húc chậm lại
+  DAT  Kỳ Nhông Pha Lê: hồi 3 máu trong 2 giây
+  DAT  Hươu Thần Con: hồi 3 máu trong 2 giây
+  DAT  Linh Dương: sét lan đúng 2 con bên cạnh
+  DAT  Ngựa Vằn: chạy đà nhanh dần, đứng lại thì mất đà (6.50 rồi 7.00)
+  DAT  Cáo Than: để lại vệt lửa
+  DAT  vệt lửa không chồng thành đống
+  DAT  Phượng Đất: đốt con bị húc
+  DAT  Trâu Nham Thạch: húc cả hàng phía trước, không trúng bên cạnh hay sau lưng
+  DAT  Ba Sừng Con: húc cả hàng phía trước, không trúng bên cạnh hay sau lưng
+  DAT  Giáp Long: quật đuôi con phía sau
+  DAT  Nghê: đỡ trọn một đòn
+  DAT  đòn kế trong 10 giây thì vẫn mất máu
+  DAT  10 giây sau lại đỡ được
+  DAT  xuống thú là hết đỡ
+  DAT  Báo Đốm: thấy quái trước mặt thì phóng tới (13.6, thường 7.1)
+  DAT  Công Cổ: ngọc bay ra
+  DAT  ngọc tự tìm trúng quái
+  DAT  Ma Mút Con: giậm trúng quanh mình
+  DAT  đổi về Lợn Gai thì không còn lợi thế con cũ
+RUA: 25 test, 0 hỏng

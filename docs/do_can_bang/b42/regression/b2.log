@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  Lao: ngày 1 dù có bàn vẫn chưa mở
+  DAT  Lao: ngày 2 có bàn thì nhận
+  DAT  Lao: ngày 5 chưa có bàn thì chưa trao
+  DAT  Lao: ngày 6 trao cả khi chưa có bàn
+  DAT  bow: chưa có cờ won thì ngày 100 vẫn khoá
+  DAT  bow: có cờ thì nhận đúng một lần
+  DAT  bow: có câu báo điều kiện
+  DAT  rang: chưa có cờ meo thì ngày 100 vẫn khoá
+  DAT  rang: có cờ thì nhận đúng một lần
+  DAT  rang: có câu báo điều kiện
+  DAT  blow: chưa có cờ won2 thì ngày 100 vẫn khoá
+  DAT  blow: có cờ thì nhận đúng một lần
+  DAT  blow: có câu báo điều kiện
+  DAT  xbow: chưa có cờ won3 thì ngày 100 vẫn khoá
+  DAT  xbow: có cờ thì nhận đúng một lần
+  DAT  xbow: có câu báo điều kiện
+  DAT  cờ mở khớp cờ cốt truyện
+  DAT  kế tiếp của bản mới là Lao
+  DAT  trùm đến muộn: ngày 8 chưa hạ Vua Sừng Đá thì chưa có Cung
+  DAT  cửa hàng nói trước: ra Lõi Thú (Ra 1 Lõi Thú. Cung: Hạ Vua Sừng Đá)
+  DAT  ngày 1: loot, lò rèn, cửa hàng, rương, grant đều không ra vũ khí sớm (0 lọt)
+  DAT  mỗi lần chưa tới mốc bù đúng 1 Lõi Thú (120/120)
+  DAT  lái buôn bán 'Vũ khí' khi chưa tới mốc chỉ ra 1 Lõi Thú (true)
+  DAT  bow chưa có: không nâng, không tiến hoá, không mất tiền
+  DAT  bow chưa có: không mang được
+  DAT  xbow chưa có: không nâng, không tiến hoá, không mất tiền
+  DAT  xbow chưa có: không mang được
+  DAT  lịch nhận (có bàn): { "sling": 1, "spear": 2, "bow": 6, "rang": 9, "blow": 14, "xbow": 26 }
+  DAT  lịch nhận (không bàn): { "sling": 1, "spear": 6, "bow": 6, "rang": 9, "blow": 14, "xbow": 26 }
+  DAT  đủ 6 loại thì rương ra Lõi Thú
+  DAT  kẹt ở trùm 3 thì Nỏ chờ, không tự mở theo ngày
+  DAT  nhưng 5 loại còn lại đủ để đánh tiếp
+  DAT  16 bản lưu mẫu: vũ khí, ô mang, ví giữ nguyên []
+     (trong bản lưu mẫu có 14 món đã sở hữu trước mốc mới)
+  DAT  Nỏ, Cung có từ trước mốc: còn nguyên cấp và ô mang
+  DAT  và vẫn nâng cấp được
+  DAT  tháo ra mang lại được
+  DAT  điều kiện mở chỉ áp cho việc nhận thêm, không áp cho việc dùng
+  DAT  giá nâng trang bị theo bậc đúng bảng B2
+  DAT  quà chuồng thú cấp 1–5: [[1, 1], [1, 1], [1, 2], [2, 1], [2, 2]]
+  DAT  vào ngày 1 chỉ có Ná
+  DAT  sáng ngày 2 nhận Lao
+  DAT  ngày 5: chưa có Cung
+  DAT  sáng 6 chưa hạ trùm: vẫn chưa có
+  DAT  hạ Vua Sừng Đá rồi: sáng ra có Cung, tự mang vào ô trống
+  DAT  mở bản lưu ngày 9 đã qua mốc: có rang
+  DAT  rang vào bậc 2
+  DAT  mở bản lưu ngày 14 đã qua mốc: có blow
+  DAT  blow vào bậc 3
+  DAT  mở bản lưu ngày 26 đã qua mốc: có xbow
+  DAT  xbow vào bậc 3
+  DAT  bàn lên cấp 2: ra Lõi Thú (1), không ra vũ khí
+  DAT  màn Nhân vật luôn hiện mục tiêu kế tiếp
+  DAT  thẻ bow khoá: báo 'Hạ Vua Sừng Đá', không có nút mang/nâng
+  DAT  thẻ rang khoá: báo 'Cứu Mèo ở Hang Pha Lê', không có nút mang/nâng
+  DAT  thẻ blow khoá: báo 'Hạ Thạch Vương', không có nút mang/nâng
+  DAT  thẻ xbow khoá: báo 'Hạ Gùm', không có nút mang/nâng
+  DAT  màn tiến hoá: loại khoá không tiến hoá được, bấm thì báo mốc
+  DAT  lái buôn ghi rõ sẽ ra gì
+  DAT  cửa hàng ghi Lõi Thú khi chưa tới mốc
+B2: 59 test, 0 hỏng

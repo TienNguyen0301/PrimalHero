@@ -37,7 +37,7 @@ def sua(p, a, b):
 def thu(ten, *tuy, chen=""):
     """Chép ra chỗ mới, chèn thêm mã vào cuối generator nếu cần, chạy sinh.py. Trả (mã thoát, chữ, file data đã đổi)."""
     with tempfile.TemporaryDirectory(prefix="tsinh_") as d:
-        shutil.copytree(os.path.join(GOC, "tools"), os.path.join(d, "tools"), ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(os.path.join(GOC, "tools"), os.path.join(d, "tools"), ignore=shutil.ignore_patterns("__pycache__", ".sinh_*"))
         shutil.copytree(os.path.join(GOC, "game", "data"), os.path.join(d, "game", "data"))
         if chen:
             with open(os.path.join(d, "tools", ten + ".py"), "a", encoding="utf-8") as h:
@@ -83,6 +83,60 @@ for p in ("vung_moi.py", "bo_tri_cu_thu.py", os.path.join("v3", "thu_so.py")):
     with tempfile.TemporaryDirectory() as d:
         r = subprocess.run([sys.executable, os.path.join(GOC, "tools", p), d, os.path.join(d, "o.json")], capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "SINH_THU"})
         ok(r.returncode != 0 and "Đang khoá" in r.stderr and os.listdir(d) == [], "chạy thẳng %s: bị khoá" % p)
+
+# ---------------- ghi nhiều file một lượt ----------------
+HAI = "import os\nG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game', 'data')\nfor n in ('gear', 'weapons'):\n    open(os.path.join(G, n + '.json'), 'a').write('\\n')\n"
+BOC = """import os, shutil, sys
+sys.path.insert(0, sys.argv[1]); import sinh
+sinh.BANG["hai"] = {"script": "tools/hai.py", "ghi": ["game/data/gear.json", "game/data/weapons.json"]}
+kieu, that_r, that_c, dem = sys.argv[2], os.replace, shutil.copyfile, []
+def doi(a, b):
+    if str(b).endswith("weapons.json") and not dem:
+        dem.append(1)
+        if kieu == "loi": raise OSError("đĩa đầy")
+        if kieu == "tat": os._exit(9)
+    return that_r(a, b)
+def chep(a, b, **k):
+    if kieu == "tam" and str(b).endswith("weapons.json.tmp"): raise OSError("đĩa đầy")
+    return that_c(a, b, **k)
+os.replace, shutil.copyfile = doi, chep
+sys.exit(sinh.main(sys.argv[3:]))
+"""
+
+
+def nhieu(kieu, *sau_do):
+    """Chạy generator ghi hai file với lỗi chèn vào kiểu kieu; sau_do là các lượt sinh.py chạy tiếp. Trả [(mã, chữ, file khác bản đầu, rác)]."""
+    with tempfile.TemporaryDirectory(prefix="tsinh_") as d:
+        shutil.copytree(os.path.join(GOC, "tools"), os.path.join(d, "tools"), ignore=shutil.ignore_patterns("__pycache__", ".sinh_*"))
+        shutil.copytree(os.path.join(GOC, "game", "data"), os.path.join(d, "game", "data"))
+        for ten, chu in (("tools/hai.py", HAI), ("boc.py", BOC)):
+            with open(os.path.join(d, ten), "w", encoding="utf-8") as h:
+                h.write(chu)
+        data = os.path.join(d, "game", "data")
+        truoc = bam(data)
+        lenh = [[os.path.join(d, "boc.py"), os.path.join(d, "tools"), kieu, "hai", "--ghi"]] + [[os.path.join(d, "tools", "sinh.py")] + list(x) for x in sau_do]
+        o = []
+        for q in lenh:
+            r = subprocess.run([sys.executable] + q, capture_output=True, text=True)
+            sau = bam(data)
+            rac = [k for k in sau if k.endswith(".tmp")] + [k for k in os.listdir(os.path.join(d, "tools")) if k.startswith(".sinh_")]
+            o.append((r.returncode, r.stdout + r.stderr, sorted(k for k in set(truoc) | set(sau) if not k.endswith(".tmp") and truoc.get(k) != sau.get(k)), rac))
+        return o
+
+
+m, chu, doi, rac = nhieu("khong")[0]
+ok(m == 0 and doi == ["gear.json", "weapons.json"] and rac == [], "hai file ghi trọn: cả hai đổi, không còn rác %s %s" % (doi, rac))
+m, chu, doi, rac = nhieu("loi")[0]
+ok(m != 0 and doi == [] and rac == [], "file thứ hai ghi lỗi: trả lại cả file thứ nhất %s %s" % (doi, rac))
+m, chu, doi, rac = nhieu("tam")[0]
+ok(m != 0 and doi == [] and rac == [], "lỗi lúc chép bản tạm: chưa file nào đổi, không còn rác %s %s" % (doi, rac))
+l = nhieu("tat", [], ["vu_khi"], ["--khoi-phuc"])
+ok(l[0][0] == 9 and l[0][2] == ["gear.json"], "bị tắt ngang giữa hai file: đĩa đang nửa cũ nửa mới %s" % l[0][2])
+ok("dở dang" in l[1][1] and l[2][0] != 0 and "dở dang" in l[2][1] and l[2][2] == ["gear.json"], "lần chạy sau báo dở dang, xem thử không tự ghi gì")
+ok(l[3][0] == 0 and l[3][2] == [] and l[3][3] == [], "--khoi-phuc: trả đủ bản cũ, dọn sổ %s %s" % (l[3][2], l[3][3]))
+l = nhieu("tat", ["vu_khi", "--ghi"])
+ok(l[1][0] == 0 and l[1][2] == [] and l[1][3] == [], "lượt --ghi sau tự khôi phục trước rồi mới làm %s %s" % (l[1][2], l[1][3]))
+
 ok(bam(os.path.join(GOC, "game", "data")) == that, "game/data thật không đổi sau cả bộ test")
 print("SINH: %d test, %d hỏng" % tuple(dat))
 sys.exit(1 if dat[1] else 0)

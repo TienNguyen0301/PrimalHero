@@ -1,6 +1,6 @@
 # Hướng dẫn review: Beastback (PrimalHero)
 
-Game mobile action RPG, **Godot 4.7.2**, GDScript. Bản đang review là chế độ "Lưng Rùa" (làng trên lưng cự thú, 45 ngày, 5 vùng). Tài liệu trung tâm: [docs/GAME_PROGRESSION_AND_BALANCE.md](docs/GAME_PROGRESSION_AND_BALANCE.md), mục 11 (B1), 12 (B2), 13 (B4), 14 (B4.1).
+Game mobile action RPG, **Godot 4.7.2**, GDScript. Bản đang review là chế độ "Lưng Rùa" (làng trên lưng cự thú, 45 ngày, 5 vùng). Tài liệu trung tâm: [docs/GAME_PROGRESSION_AND_BALANCE.md](docs/GAME_PROGRESSION_AND_BALANCE.md), mục 11 (B1), 12 (B2), 13 (B4), 14 (B4.1), 15 (B4.2).
 
 ## 1. Nhánh và checkpoint
 
@@ -13,7 +13,8 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `e973042` | B2: nguồn nhận và mở khoá | `git diff ac9291a e973042` |
 | `de5998e` | B4: trang bị, công trình, cự thú, lực chiến | `git diff e973042 de5998e` |
 | `f5d6e33` | Hướng dẫn này, số đo thô, resource dạng text và font. Không đổi code | |
-| đầu nhánh | **B4.1: ổn định nền tảng sau review** (thua trùm, save, đổi thú/đổi nhà, generator) | `git diff f5d6e33 HEAD -- game tools` |
+| `8e23982` | B4.1: ổn định nền tảng sau review (thua trùm, save, đổi thú/đổi nhà, generator) | `git diff f5d6e33 8e23982 -- game tools` |
+| đầu nhánh | **B4.2: trần hoàn Vỏ Sò, hoàn cấp dư cửa hàng và lò rèn, `sinh.py` trả lại khi ghi lỗi** | `git diff 8e23982 HEAD -- game tools` |
 
 B3, B5, B6 (đầy đủ) và Endgame chưa làm.
 
@@ -28,7 +29,7 @@ B3, B5, B6 (đầy đủ) và Endgame chưa làm.
 | `game/assets/` | Chỉ có shader, font, giấy phép (xem mục 8) |
 | `tools/` | Sinh dữ liệu (Python), chạy test, bộ đo |
 | `docs/` | GDD (`Primal_Hero_GDD_V0.1.docx`, cũ), kịch bản `KICH_BAN_LANG_TREN_LUNG_RUA.md`, kế hoạch `KE_HOACH_*.md`, lộ trình `lo_trinh/` |
-| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1 |
+| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1, B4.2 |
 
 ### File chính theo giai đoạn
 
@@ -36,6 +37,7 @@ B3, B5, B6 (đầy đủ) và Endgame chưa làm.
 - **B2:** `progression/progress.gd`, `data/weapons.json` (`fam_rule.unlock`), `data/gear.json`, `data/buildings.json`, `turtle/shop_screen.gd`, `trader_screen.gd`, `turtle_world.gd`, `tests/test_b2.gd`.
 - **B4:** `progression/progress.gd`, `turtle/tribe.gd`, `data/tgear.json`, `buildings.json`, `beasts.json`, `shop.json`, `turtle/village_screen.gd`, `tests/test_b4.gd`.
 - **B4.1:** `turtle/turtle_world.gd`, `tribe.gd`, `turtle_main.gd`, `night_screen.gd`, `lay_screen.gd`, `turtle_screen.gd`, `progression/progress.gd`, `tests/test_b41.gd`, `test_rua.gd`, `tools/sinh.py`, `tools/test_sinh.py`.
+- **B4.2:** `progression/progress.gd` (`gear_back_max`, `mat_worth`, `open_chest`, `buy_deal`, `forge`), `turtle/tribe.gd` (`forge_price`), `shop_screen.gd`, `trader_screen.gd`, `tests/test_b42.gd`, `tools/sinh.py`.
 
 (đường dẫn tính từ `game/scripts/` hoặc `game/`)
 
@@ -59,11 +61,11 @@ Cần Godot 4.7.2 và **đủ asset** (xem mục 8). Đường dẫn Godot lấy
 
 ```bash
 bash tools/ph_test.sh check        # nạp asset, chạy một lần trước
-bash tools/ph_test.sh rules        # cũng có: b1, b2, b4, b41, world
+bash tools/ph_test.sh rules        # cũng có: b1, b2, b4, b41, b42, world
 T=600 bash tools/ph_test.sh rua 6  # một phần regression
 ```
 
-Regression đầy đủ: `rules`, `b1`, `b2`, `b4`, `b41`, `world`, `rua 1` … `rua 26`, `rua thu_ma|thu_te|thu_ro|thu_ba|thu_hu|cuoi|cuoi2`. Script đã dùng: `docs/do_can_bang/b41/script/reg.sh` (biến `SCRATCH`; tham số: thư mục bản chép, tên lượt). Kết quả cuối: 1.945 test, 0 hỏng (sau B4.1).
+Regression đầy đủ: `rules`, `b1`, `b2`, `b4`, `b41`, `b42`, `world`, `rua 1` … `rua 26`, `rua thu_ma|thu_te|thu_ro|thu_ba|thu_hu|cuoi|cuoi2`. Script đã dùng: `docs/do_can_bang/b42/script/reg.sh` (biến `SCRATCH`; tham số: thư mục bản chép, tên lượt). Kết quả cuối: 2.004 test, 0 hỏng (sau B4.2).
 
 ## 5. Bộ đo và bot
 
@@ -106,7 +108,7 @@ Bảng "lực chiến trước/sau" ở mục 13.2 không có file output; tái 
 
 ## 8. Giới hạn: thiếu asset, test và simulation
 
-- **Không build và không chạy trọn được từ repo.** `game/assets/` thiếu model `.glb`, ảnh UI, âm thanh, ảnh VFX (khoảng 190 MB). Chỉ kèm shader, 3 font (OFL) và giấy phép. Với phần đó, `rules` chạy đạt 34/34 và `tools/test_sinh.py` 19/19; `b1`, `b2`, `b4`, `b41`, `world`, `rua` và bot dừng vì thiếu model. Muốn chạy đủ cần xin chủ dự án thư mục `game/assets/`.
+- **Không build và không chạy trọn được từ repo.** `game/assets/` thiếu model `.glb`, ảnh UI, âm thanh, ảnh VFX (khoảng 190 MB). Chỉ kèm shader, 3 font (OFL) và giấy phép. Với phần đó, `rules` chạy đạt 34/34 và `tools/test_sinh.py` 26/26; `b1`, `b2`, `b4`, `b41`, `b42`, `world`, `rua` và bot dừng vì thiếu model. Muốn chạy đủ cần xin chủ dự án thư mục `game/assets/`.
 - Test kiểm quy tắc và đường đi, không kiểm cảm giác chơi. Chưa có người chơi thử, chưa thử bản lưu người chơi thật, chưa đo trên điện thoại.
 - Bot theo mũi tên dẫn đường. Bot không mua rương, không vào cửa hàng, **không tự xây Lò rèn, Lò gạch, Tháp đồng, Tượng Tim**.
 - Đo đêm (`do_dem`) dùng bản lưu dựng theo giả định, không phải trạng thái từ lối chơi thật.
@@ -134,5 +136,5 @@ Bảng "lực chiến trước/sau" ở mục 13.2 không có file output; tái 
 | 15 | Test đổi kỳ vọng. B1: không đổi test cũ. B2: 3 chỗ trong `test_rua.gd`, 2 cảnh chụp trong `bot_rua.gd`. B4: trần công trình vùng 2 từ 5 xuống 4, Ba Sừng dựng 12 nhà thay vì 11. Có hợp lý không? | `git diff ac9291a e973042 -- game/tests`, `git diff e973042 de5998e -- game/tests` | Mục 11.7, 12.4, 13.12 |
 | 16 | Bot không tự xây Lò rèn, Lò gạch, Tháp đồng, Tượng Tim nên số đo bot thiếu bốn công trình này | `tests/bot_rua.gd`, `turtle/turtle_guide.gd` | Cột công trình trong dòng `KT` |
 | 17 | Cùng seed cho kết quả khác nhau: tin được tới đâu, cần bao nhiêu lượt? | `tests/do_dem.gd`, `bot_rua.gd` | `b4/vung4_cheo/` |
-| 18 | **Rương gỗ lời Vỏ Sò vô hạn** khi bốn món trang bị cùng cấp 10 chờ tiến hoá và bậc mở từ 5. Vì thế hoàn cấp dư cho cửa hàng, lò rèn chưa làm | `progress.gd` `open_chest`, `gear_back` | Mục 14.4; `b41/script/ruong_go_vong_lap.gd` |
+| 18 | B4.2 đã đặt trần hoàn theo số đã trả. Còn đường nào mua rồi hoàn mà lời không (kể cả qua lò rèn, lái buôn, Ngọc)? | `progress.gd` `gear_back_max`, `paid_worth`, `mat_worth` | Mục 15.1–15.3; `test_b42.gd` |
 | 19 | Rương Ngọc: thoát game giữa ngày rồi mở lại ra kết quả khác. Phải sửa trước khi bán bằng tiền thật | `progress.gd` `open_chest`, `commit` | Mục 14.7 |
