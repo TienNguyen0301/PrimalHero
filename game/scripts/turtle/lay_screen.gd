@@ -3,6 +3,7 @@ extends Screen
 ## Đổi chỗ nhà: nhìn lưng cự thú từ trên xuống, chạm nhà này rồi chạm nhà kia (hoặc kéo thả) là đổi. Sáng đầu trên lưng con mới miễn phí, về sau tốn Vỏ Sò.
 const H := 1040.0
 var on_done: Callable
+var can: Callable  # còn được dọn không (buổi sáng); trống = được
 var _pad: Control
 var _was: Dictionary = {}
 var _pick: String = ""
@@ -60,12 +61,16 @@ func _input_pad(e: InputEvent) -> void:
 		if a != "" and id != "" and id != a: trade(a, id)
 		elif id != a: _pick = ""
 	_pad.queue_redraw()
-func trade(a: String, b: String) -> void: Beast.swap(_b, a, b); _pick = ""; _drag_at = Vector2.INF; Audio.sfx("len_do", 0.8); rebuild()
+func _allowed() -> bool: return not can.is_valid() or bool(can.call())
+func trade(a: String, b: String) -> void:
+	if not _allowed(): return
+	Beast.swap(_b, a, b); _pick = ""; _drag_at = Vector2.INF; Audio.sfx("len_do", 0.8); rebuild()
 func _cancel() -> void:
 	var all: Dictionary = Tribe.d().get("lay", {}); all[_b] = _was.duplicate(); Tribe.d()["lay"] = all
 	if changed(): rebuild()
 	else: close()
 func _ok() -> void:
+	if changed() and not _allowed(): _cancel(); return  # hết buổi sáng: trả về chỗ cũ, không thu phí
 	if changed():
 		if not Beast.free_lay() and not Progress.pay({"gold": Beast.LAY_COST}): return
 		_was = Beast.lay(_b).duplicate(); on_done.call(); Audio.sfx("xay_xong")

@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  giá cấp 1 đúng bảng mục 4
+  DAT  tổng 75 / 150 / 300 món như kịch bản: [75, 150, 300]
+  DAT  chưa xây gì: mang 30, không thưởng
+  DAT  góp dở được giữ lại
+  DAT  đủ 10 gỗ thì xong; ngày 1 chưa mở Lao
+  DAT  sáng ngày 2 bàn chế tạo cho Lao
+  DAT  chỉ số các cấp đúng bảng
+  DAT  bàn cấp 3 thì ô xây thành lò rèn, giá 30 gỗ 20 đá
+  DAT  đủ đồ thì rèn xong một món, lần sau đắt thêm 10%
+  DAT  giá rèn dừng ở gấp ba
+  DAT  rèn ra trang bị từ +2 cấp trở lên: neck
+  DAT  lần thứ ba, chưa tới mốc thì rèn ra Lõi Thú
+  DAT  tới mốc thì lần thứ ba rèn ra vũ khí
+  DAT  mọi trang bị chờ tiến hoá thì lò rèn ra Lõi Thú
+  DAT  chưa hạ trùm thì hai ô sau còn khoá
+  DAT  hạ trùm thì mở hai ô
+  DAT  lều dân thêm máu, chuồng thú cho đồ mỗi sáng
+  DAT  hai công trình này không cần người
+  DAT  thua đêm: hỏng, không tụt cấp, sửa bằng một phần tư giá: { "wood": 5, "stone": 8 }
+  DAT  mất 30% của 20 món = 6
+  DAT  ngày 1 chưa mở chọn đường
+  DAT  ngày 3 mở chọn đường
+  DAT  ngày 4 có trùm giữa: một lối, mở đặt dân
+  DAT  tính năng chặng sau vẫn tắt
+  DAT  số quái đêm 1–4 đúng bảng nhịp nhanh (đông hơn mục 5 kịch bản)
+  DAT  bản lưu cũ (bản 2) đọc được, giữ cấp 6
+  DAT  bắt đầu buổi sáng trên lưng rùa
+  DAT  ngày 1 dài 60 giây
+  DAT  xuống đất thì bản đồ tìm đường không còn sót mép mai rùa
+  DAT  ban ngày rùa đi 0,25 m/s
+  DAT  đứng cạnh là tự đốn tới khi cây đổ, gỗ vào bao (5)
+  DAT  số gỗ trên cao = trong kho + đang vác
+  DAT  3 gỗ, 2 vỏ sò đang bay, số chưa nhảy: 5
+  DAT  tới nơi thì số tăng đủ
+  DAT  nhặt dồn dập thì gộp hình: 18
+  DAT  gộp mà không mất số
+  DAT  xuống đất thì hiện túi
+  DAT  không còn ô hướng dẫn góc trái
+  DAT  cấp 1 nằm gọn trong huy hiệu
+  DAT  cấp 12 nằm gọn trong huy hiệu
+  DAT  cấp 128 nằm gọn trong huy hiệu
+  DAT  cấp 1280 nằm gọn trong huy hiệu
+  DAT  bốn món ở góc phải trên, không đè thanh máu và đồng hồ; không còn nút Cài đặt ngoài màn chơi
+  DAT  bao đầy ở 30 món
+  DAT  đầy thì không nhặt thêm
+  DAT  bao đầy thì chỉ dẫn bảo về rùa
+  DAT  chạm đuôi rùa là lên, đồ vào kho
+  DAT  về làng thì ẩn túi, đồ từ túi sang kho không bay lại lần nữa
+  DAT  lên sớm vẫn còn ngày
+  DAT  xuống lại được, rừng vẫn y nguyên
+  DAT  vừa xuống quay lên ngay cũng được
+  DAT  tắt giữa ngày thì về đúng buổi sáng (file lưu chưa có đồ mới)
+  DAT  hết giờ: chuông, rùa đi 2,5 m/s
+  DAT  cách 30 m lúc chuông reo, chạy tốc độ thật vẫn kịp (11.4 s), không mất đồ
+  DAT  còn nhiều giờ: mũi tên xanh
+  DAT  giờ chỉ vừa đủ chạy về: mũi tên đỏ, ghi 65 m
+  DAT  về trễ: chim cõng về, mất 30% của chuyến, còn 14
+  DAT  gục ban ngày: mất 30% của chuyến, kho không mất (14)
+  DAT  ngày 4 có Tê giác canh lồng
+  DAT  Tê giác còn sống thì chưa mở được lồng
+  DAT  hạ Tê giác thì cứu được Bụp
+  DAT  Bụp theo lên rùa
+  DAT  Bụp ở chòi: +50% (10 → 15)
+  DAT  chưa xây rào thì không đặt vào được
+  DAT  đổi chỗ miễn phí, mỗi người một việc
+RUA: 65 test, 0 hỏng

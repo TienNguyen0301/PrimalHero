@@ -47,7 +47,7 @@ func ad(place: String, cb: Callable) -> void:  # xem quảng cáo nhận thưở
 
 func _night(win: bool, bn: bool) -> void:
 	var s: Variant = Late.make("turtle/night_screen"); s.win = win; s.boss = bn; s.day = Tribe.day(); s.tw = tw; s.watch = ad
-	s.on_next = (func() -> void: _fade(tw.retry_boss if bn and not win else tw.morning)); _show(s)
+	s.on_next = (func() -> void: _fade(tw.retry_boss if bn and not win else tw.morning)); s.on_prep = (func() -> void: _fade(tw.prepare)); _show(s)
 
 func _chapter() -> void:  # cự thú ăn Đá Tim, trùm nói lời cuối, rồi gặp con mới. Hạ Gùm thì chọn cho ở lại hay không
 	var n := Tribe.last_won(); var K: Dictionary = Data.turtle.talk; tw.mood("morning"); tw.ride.act("eat"); tw.shake(0.4); tw.vfx.ring(TurtleWorld.BACK, 9.0, Color("#37d0c2"))
@@ -68,9 +68,10 @@ func _next_day() -> void: tw._busy = true; _fade(func() -> void: tw._busy = fals
 func _met(night: bool) -> void:
 	if Beast.pending() != "": _meet(night)
 	elif night: _next_day()
-	else: Progress.commit()  # đang buổi sáng: TurtleWorld thấy đổi con thì tự dọn làng
+	elif tw.cyc.phase == DayCycle.P.MORNING: Progress.commit()  # đang buổi sáng: TurtleWorld thấy đổi con thì tự dọn làng
 func _lay() -> void:
-	var s: Variant = Late.make("turtle/lay_screen"); s.on_done = tw.relay; _show(s)
+	if not tw.can_rearrange(): tw.hint.emit(TurtleWorld.REARRANGE); return
+	var s: Variant = Late.make("turtle/lay_screen"); s.on_done = tw.relay; s.can = tw.can_rearrange; _show(s)
 
 var _first: String = ""  # mở màn thẳng vào tab này; trống là tab đầu tiên, không nhớ tab lần trước
 func show_screen(n: String) -> void:
@@ -87,7 +88,7 @@ func show_screen(n: String) -> void:
 		"gift", "topup": _first = "day" if n == "gift" else "pack"; show_screen("shop")
 		"profile": _show(Late.make("ui/profile_screen"))
 		"turtle":
-			var t: Variant = Late.make("turtle/turtle_screen"); t.on_change = tw.dress_turtle; t.on_beast = tw.swap_beast; t.on_lay = (func() -> void: _switch("lay")); t.can_move = tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY]; _show(t)
+			var t: Variant = Late.make("turtle/turtle_screen"); t.on_change = tw.dress_turtle; t.on_beast = tw.swap_beast; t.on_lay = (func() -> void: _switch("lay")); t.can_move = tw.can_rearrange(); _show(t)
 		"lay": _lay()
 		"shop":
 			ShopScreen.sub = _first if _first != "" else "day"; _first = ""; var sh: Variant = Late.make("turtle/shop_screen"); sh.watch = ad; sh.on_look = tw.dress_turtle; _show(sh)

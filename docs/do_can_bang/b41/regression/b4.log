@@ -1,0 +1,53 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  vùng 1: công trình tới cấp 3, đồ cự thú tới cấp 2 (3, 2)
+  DAT  vùng 2: công trình tới cấp 4, đồ cự thú tới cấp 3 (4, 3)
+  DAT  vùng 3: công trình tới cấp 5, đồ cự thú tới cấp 4 (5, 4)
+  DAT  vùng 4: công trình tới cấp 5, đồ cự thú tới cấp 5 (5, 5)
+  DAT  vùng 5: công trình tới cấp 5, đồ cự thú tới cấp 5 (5, 5)
+  DAT  Chòi cấp 5 có từ trước ở vùng 2: giữ cấp 5 và sức 68, không nâng tiếp (68.0)
+  DAT  công trình vượt trần bị hỏng vẫn sửa được
+  DAT  sửa xong vẫn cấp 5
+  DAT  vùng 2 nâng tiếp được từ cấp 3
+  DAT  vùng 1: đồ cự thú cấp 2 không nâng tiếp, không mất Vỏ Sò
+  DAT  cấp 5 có từ trước ở vùng 1 giữ nguyên sức
+  DAT  sang vùng 2 thì lên cấp 3
+  DAT  feet_stone mở đúng ngày 14
+  DAT  feet_stone: thẻ ghi đúng ngày
+  DAT  back_ballista mở đúng ngày 20
+  DAT  back_ballista: thẻ ghi đúng ngày
+  DAT  head_crown mở đúng ngày 26
+  DAT  head_crown: thẻ ghi đúng ngày
+  DAT  kẹt ở trùm 2 thì không tự mở theo số ngày sống
+  DAT  món chế từ trước mốc mới vẫn giữ và vẫn gắn
+  DAT  và vẫn đánh
+  DAT  Tháp đồng mở khi cứu Gầm
+  DAT  vùng 4 chưa cứu Gầm: còn khoá
+  DAT  cứu Gầm: mở Tháp đồng, Tượng Tim vẫn khoá
+  DAT  bản lưu trước B4 đã qua trùm 4 mà không có cờ gam: Tháp đồng vẫn hoạt động
+  DAT  triceratops có ô Tháp đồng
+  DAT  dragon có ô Tháp đồng
+  DAT  deer có ô Tháp đồng
+  DAT  mammoth không có ô, như Lò rèn
+  DAT  pangolin không có ô, như Lò rèn
+  DAT  'Nổ rộng' hiện được, không cần bom lửa
+  DAT  và nới tầm nổ thật
+  DAT  đã đủ mọi nét
+  DAT  hai cấp dư đổi 40 Vỏ Sò
+  DAT  sát thương trong lực chiến đi đúng hệ số và nhịp đánh thật
+  DAT  đeo bùa: lực chiến tăng
+  DAT  mặc áo: lực chiến tăng
+  DAT  nâng Ná: lực chiến tăng
+  DAT  bàn chế tạo cấp cao: lực chiến tăng
+  DAT  chòi, rào, đài, tháp, đồ cự thú không cộng vào lực chiến của hero
+  DAT  mà cộng vào phòng thủ làng (228 sát thương/giây, 1475 máu)
+  DAT  Tượng Tim: làng mạnh thêm, sát thương hero không đổi
+  DAT  cưỡi thú hay đi bộ lực chiến như nhau
+  DAT  16 bản lưu mẫu nạp lại giữ nguyên vũ khí, trang bị, đồ cự thú, công trình []
+  DAT  bản lưu vượt trần: lưu rồi nạp lại không hạ cấp nào
+  DAT  quà chuồng, kho vẫn theo cấp đang có
+  DAT  trên Ba Sừng ở vùng 4 có ô Tháp đồng đang mở (triceratops)
+  DAT  đứng vào ô thì dựng được (cấp 1, đã góp {  })
+  DAT  màn Làng có dòng phòng thủ làng
+  DAT  đồ cự thú hết trần vùng: ghi rõ là vùng sau nâng tiếp
+B4: 50 test, 0 hỏng

@@ -1,0 +1,238 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  nâng Ná: 8 Vỏ Sò, lên cấp 2 ({ "gold": 8 })
+  DAT  thiếu tiền thì không nâng, không mất gì
+  DAT  bậc 2 mỗi cấp 10 Vỏ Sò
+  DAT  bậc 8 cấp 10 thì hết nút nâng
+  DAT  hạ lợn rừng rơi Vỏ Sò, nhặt vào ví ngay (2)
+  DAT  Vỏ Sò không chiếm chỗ trong bao
+  DAT  giữ đêm 3: 24 Vỏ Sò, 10 Ngọc
+  DAT  mốc ngày chỉ thưởng Ngọc một lần
+  DAT  cửa hàng có 5 món, mở lại vẫn y nguyên
+  DAT  một ngày không bán hai lần cùng một món đồ
+  DAT  mua gỗ một lần mỗi ngày
+  DAT  sang ngày thì bán lại
+  DAT  quà miễn phí mỗi ngày một lần
+  DAT  rương pha lê ra 3 món, món nào cũng từ +5 cấp
+  DAT  hết Ngọc thì không mở được
+  DAT  600 rương gỗ ra đúng tỉ lệ in trên thẻ: [415, 152, 33]
+  DAT  món nào cũng chờ tiến hoá thì rương đổi ra Vỏ Sò
+  DAT  mua yên đỏ 40 Ngọc, không mua hai lần
+  DAT  tắt máy giữa ngày vẫn còn món đã mua bằng Ngọc
+  DAT  gói tân thủ mua một lần
+  DAT  gói đã mua nằm trong bản lưu
+  DAT  skin cửa hàng chưa mua thì khoá
+  DAT  đổi 10 Ngọc ra 120 Vỏ Sò, hết Ngọc thì thôi
+  DAT  đã gỡ quảng cáo thì nhận ngay
+  DAT  có món là tự mặc, ô chưa có thì trống
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  màn phủ kín thì thôi vẽ cảnh phía sau
+  DAT  món đang mặc có nút Tháo ra
+  DAT  tháo ra thì ô trống, lực chiến giảm
+  DAT  đã tháo thì nhặt thêm không tự mặc lại
+  DAT  tháo rồi lưu, mở lại vẫn trống
+  DAT  mặc lại được
+  DAT  Mặc tốt nhất thì mặc lại cả ô đã tháo
+  DAT  đóng màn thì cảnh hiện lại
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  vũ khí đang mang có nút Tháo ra
+  DAT  tháo vũ khí chính thì ô trống: ["spear"]
+  DAT  tháo hết cũng được, màn đồ không lỗi
+  DAT  ô đã tháo thì nhặt món mới không tự mang: { "stone": "", "b1": "", "b2": "" }
+  DAT  lưu rồi mở lại vẫn trống
+  DAT  mang lại được
+  DAT  Mặc tốt nhất thì mang lại đủ ba ô
+  DAT  chơi lại từ đầu nằm trong Cài đặt
+  DAT  phải hỏi lại rồi mới xóa
+  DAT  giữ lại thì về Cài đặt
+  DAT  không còn Chơi tiếp, chơi lại nằm cuối, không có ví
+  DAT  Cài đặt là thẻ nổi, không có thanh tab, có nút đóng
+  DAT  bấm Cao
+  DAT  bấm Vừa
+  DAT  chạm ô ngôn ngữ thì xổ danh sách
+  DAT  chọn Tiếng Việt thì đóng lại
+  DAT  chạm ra ngoài thì đóng
+  DAT  bản lưu để Thấp thì thành Vừa
+  DAT  gắn đồ cho rùa
+  DAT  tháo đồ của rùa, món vẫn còn
+  DAT  cho thú nghỉ thì đi bộ
+  DAT  màn ui/confirm_screen nạp sau mở được
+  DAT  màn ui/settings_screen nạp sau mở được
+  DAT  màn ui/profile_screen nạp sau mở được
+  DAT  màn ui/kit_screen nạp sau mở được
+  DAT  màn turtle/shop_screen nạp sau mở được
+  DAT  màn turtle/turtle_screen nạp sau mở được
+  DAT  màn turtle/village_screen nạp sau mở được
+  DAT  màn turtle/journey_screen nạp sau mở được
+  DAT  màn turtle/villager_screen nạp sau mở được
+  DAT  màn turtle/night_screen nạp sau mở được
+  DAT  màn turtle/lay_screen nạp sau mở được
+  DAT  màn ui/level_up_screen nạp sau mở được
+  DAT  màn ui/result_screen nạp sau mở được
+  DAT  màn turtle/route_screen nạp sau mở được
+  DAT  màn turtle/nest_screen nạp sau mở được
+  DAT  màn turtle/hunter_screen nạp sau mở được
+  DAT  màn turtle/chapter_screen nạp sau mở được
+  DAT  màn turtle/tasks_screen nạp sau mở được
+  DAT  màn turtle/offer_screen nạp sau mở được
+  DAT  màn turtle/evolve_screen nạp sau mở được
+  DAT  màn turtle/trader_screen nạp sau mở được
+  DAT  ảnh hiệu ứng dust có
+  DAT  ảnh hiệu ứng boulder có
+  DAT  ảnh hiệu ứng bomb có
+  DAT  ảnh hiệu ứng slam có
+  DAT  ảnh hiệu ứng lava có
+  DAT  ảnh hiệu ứng icehit có
+  DAT  ảnh hiệu ứng thunder có
+  DAT  ảnh hiệu ứng ice có
+  DAT  ảnh hiệu ứng toxic có
+  DAT  ảnh hiệu ứng react có
+  DAT  ảnh hiệu ứng meteor có
+  DAT  ảnh hiệu ứng spikes có
+  DAT  55 tên tiếng trong mã đều có file []
+  DAT  nhặt liên tục lên nốt, nghỉ thì về nốt gốc
+  DAT  nhạc và tiếng nền bgm_trai có
+  DAT  nhạc và tiếng nền bgm_rung có
+  DAT  nhạc và tiếng nền bgm_boss có
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  chạm chân dung, thanh máu (110.0, 120.0) mở Hồ sơ, không hiện cần di chuyển
+  DAT  chạm chân dung, thanh máu (420.0, 90.0) mở Hồ sơ, không hiện cần di chuyển
+  DAT  Hồ sơ có cấp, kinh nghiệm, lực chiến
+  DAT  đếm đủ sáu loại vũ khí
+  DAT  bấm Đổi tên
+  DAT  đổi tên có dấu, tự bỏ khoảng trắng thừa: Đại ca
+  DAT  tên một chữ thì không nhận
+  DAT  tên dài thì cắt còn 14 chữ
+  DAT  đổi ảnh sang Cụ Rùa
+  DAT  ảnh khóa thì báo cách mở
+  DAT  bấm X thì về trận
+  DAT  ảnh đại diện roc có
+  DAT  ảnh đại diện turtle có
+  DAT  ảnh đại diện chief có
+  DAT  ảnh đại diện pet có
+  DAT  ảnh đại diện gam có
+  DAT  ảnh đại diện veo có
+  DAT  ảnh đại diện bup có
+  DAT  ảnh đại diện meo có
+  DAT  ảnh đại diện skin_forest có
+  DAT  ảnh đại diện skin_fire có
+  DAT  ảnh đại diện skin_ice có
+  DAT  ảnh đại diện skin_gold có
+  DAT  ảnh đại diện skin_night có
+  DAT  ảnh đại diện skin_sakura có
+  DAT  ảnh đại diện skin_jade có
+  DAT  ảnh đại diện boss có
+  DAT  ảnh đại diện thach có
+  DAT  ảnh đại diện gum có
+  DAT  ảnh đại diện hoagam có
+  DAT  danh sách ảnh khớp với danh sách trong bản lưu
+  DAT  gói ảnh chưa về: hiện tạm ảnh hero, lựa chọn vẫn giữ
+  DAT  lưu rồi mở lại vẫn còn
+  DAT  bản lưu cũ chưa có hồ sơ thì có tên mặc định
+  DAT  hồ sơ hỏng thì về mặc định
+  DAT  chơi lại từ đầu vẫn giữ tên, ảnh
+  DAT  đổi tab hiện liền, không mờ dần
+  DAT  tab Cài đặt trong thẻ người chơi
+  DAT  đổi tab thẻ đứng yên: [P: (20.0, 343.0), S: (1040.0, 1234.0)] / [P: (20.0, 343.0), S: (1040.0, 1234.0)]
+  DAT  hai tab nằm giữa thẻ, không đè nút đóng
+  DAT  tab Người chơi
+  DAT  đóng thẻ thì về trận
+  DAT  ở làng ban ngày hiện hai cột nút
+  DAT  nút thu nằm trên đầu cột
+  DAT  cột nút không đè dải tiền và cụm kỹ năng
+  DAT  bấm tay nắm thì gọn lại và nhớ
+  DAT  cột cuộn dọc lên trên, tay nắm không chạy ngang
+  DAT  bấm lần nữa thì thả xuống như cũ
+  DAT  nút thu nằm trên đầu cột
+  DAT  cột nút không đè dải tiền và cụm kỹ năng
+  DAT  bấm tay nắm thì gọn lại và nhớ
+  DAT  cột cuộn dọc lên trên, tay nắm không chạy ngang
+  DAT  bấm lần nữa thì thả xuống như cũ
+  DAT  nút tasks mở đúng màn
+  DAT  nút event mở đúng màn
+  DAT  nút offer mở đúng màn
+  DAT  nút topup mở đúng màn
+  DAT  chưa xong thì chưa nhận được
+  DAT  xong ba việc thì có bốn phần thưởng
+  DAT  bấm Nhận thì cộng đúng một lần
+  DAT  quên nhận thì sang ngày tự cộng
+  DAT  ngày mới có việc mới
+  DAT  sự kiện: đêm chưa giữ thì chưa mở
+  DAT  đủ bảy đêm
+  DAT  nhận ô đêm 1
+  DAT  nhận ô đêm 2
+  DAT  nhận ô đêm 3
+  DAT  nhận ô đêm 4
+  DAT  nhận ô đêm 5
+  DAT  nhận ô đêm 6
+  DAT  nhận ô đêm 7
+  DAT  nhận hết thì sang vòng mới
+  DAT  lưu rồi mở lại không nhận lần hai
+  DAT  nút Nhân vật ngoài màn chơi mở đúng màn, thanh không nhảy chỗ
+  DAT  nút Cự thú ngoài màn chơi mở đúng màn, thanh không nhảy chỗ
+  DAT  nút Làng ngoài màn chơi mở đúng màn, thanh không nhảy chỗ
+  DAT  nút Bản đồ ngoài màn chơi mở đúng màn, thanh không nhảy chỗ
+  DAT  nút Cửa hàng ngoài màn chơi mở đúng màn, thanh không nhảy chỗ
+  DAT  cụm kỹ năng ở trên, bên phải thanh: [P: (848.2347, 1506.235), S: (210.9, 213.86)] / [P: (0.0, 1724.0), S: (1080.0, 196.0)]
+  DAT  chạm khung đá không thành cần di chuyển
+  DAT  ngón một giữ cần
+  DAT  ngón hai chạm kỹ năng là tung ngay, cần vẫn giữ, không mở màn
+  DAT  đang hồi thì chạm không tung lại
+  DAT  chạm vũ khí là ném ngay dù không có quái
+  DAT  chạm sớm một chút vẫn nhận
+  DAT  chưa hồi thì chưa ném
+  DAT  vừa hồi xong là ném
+  DAT  đang hồi lâu thì không nhận
+  DAT  thả cần
+  DAT  tung mọi kỹ năng lúc không có quái vẫn êm
+  DAT  kẽ trong cụm kỹ năng cũng chặn, chỗ trống vẫn di chuyển được
+  DAT  rùa chờ thêm là icon quảng cáo, không đè túi và cụm kỹ năng: [P: (906.0, 1212.0), S: (158.0, 178.0)]
+  DAT  đi xa thì icon ẩn
+  DAT  nút bell nằm giữa, trên cụm kỹ năng
+  DAT  nút Nhân vật ở đáy mở màn đồ, trận dừng
+  DAT  bấm tab liên tục: nhân vật 3D không bị dựng lại
+  DAT  đổi đồ mặc thì hình 3D đổi theo
+  DAT  lực chiến dùng hình thay chữ
+  DAT  nút Mặc tốt nhất nằm dưới hàng tab, sát phải; lực chiến ở trên bục
+  DAT  không còn chữ ghi chú dưới tab
+  DAT  nút Mặc tốt nhất không đè lên ô Vòng cổ
+  DAT  tắt rồi mở lại màn Nhân vật thì về tab đầu tiên
+  DAT  Cửa hàng mở ở Hôm nay, Vỏ Sò và Ngọc có dấu cộng
+  DAT  bấm dấu cộng thì mở quầy Nạp
+  DAT  gỗ, đá không có dấu cộng
+  DAT  số lớn viết gọn: 15k, 15,3k, 15m
+  DAT  chuyển qua màn khác rồi quay lại cũng về tab đầu
+  DAT  bấm tab Trang bị
+  DAT  chạm ô mũ là hiện thẻ ngay, ghi bậc và cấp như vũ khí
+  DAT  dấu X nằm chung khối với thẻ, hiện cùng lúc
+  DAT  bấm Nâng cấp trên thẻ: mũ lên cấp 2
+  DAT  nâng cấp xong thẻ vẫn mở
+  DAT  bấm tiếp ngay trên thẻ: mũ lên cấp 3
+  DAT  kỹ năng nằm trong thẻ vũ khí: bấm nâng hai lần liền, thẻ không đóng
+  DAT  không còn tab Kỹ năng riêng, thẻ Cung ghi rõ Mưa tên cấp 3
+  DAT  chạm ô kỹ năng thì mở thẻ của vũ khí chính
+  DAT  tab Cửa hàng
+  DAT  mua xong số tiền tụt dần: 1000, 903, 870, 600
+  DAT  ô tiền ngoài màn chơi cũng tụt dần
+  DAT  nhận quà ngày
+  DAT  tab Hôm nay không còn mục chỉ chỗ kiếm tiền
+  DAT  Cửa hàng không có chữ xuống hàng: []
+  DAT  tên đồ dài nhất vẫn đọc được trên một dòng
+  DAT  tab Nạp không còn dòng mua thử
+  DAT  mua thử túi ngọc: +50 Ngọc
+  DAT  tab Cụ Rùa
+  DAT  chế máy bắn đá là lên lưng rùa ngay
+  DAT  ban đêm vẫn mở được cửa hàng
+RUA: 220 test, 0 hỏng
+WARNING: 32 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2735)
+WARNING: 248 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 27 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 64 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

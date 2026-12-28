@@ -1,6 +1,9 @@
 """Sinh dữ liệu cho vùng 3 Đồng Tro, vùng 4 Tim Núi Lửa, vùng 5 Đất Xanh và việc hạ trùm mở cự thú.
 Chạy lại nhiều lần vẫn ra như nhau. Dùng: python3 tools/vung_moi.py   (sửa số ở đây, không sửa tay phần này trong json)"""
 import json, os
+import os, sys
+if not os.environ.get("SINH_THU"):  # khoá: JSON đang có mới là nguồn chuẩn, chạy thẳng sẽ ghi đè lệch
+    sys.exit("Đang khoá. Xem thử: python3 tools/sinh.py vung_moi")
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "game", "data")
 def rd(n): return json.load(open(os.path.join(G, n + ".json"), encoding="utf-8"))
 def wr(n, d): json.dump(d, open(os.path.join(G, n + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

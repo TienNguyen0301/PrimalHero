@@ -729,6 +729,7 @@ func _thu(k: String) -> void:  # dọn cả làng sang một cự thú: nhà gi�
 		p.global_position += (tw.shell.tail() - p.global_position).limit_length(0.09); await get_tree().physics_frame
 	await sec(0.9); await shut(); ok(tw.at == "back" and Vector2(p.global_position.x, p.global_position.z - tw.BACK.z).distance_to(Vector2(tw._bd.inn[0], tw._bd.inn[1])) < 1.5, k + ": tới đuôi là lên lưng")
 	Progress.commit(); Progress.s = Progress.store.load_game() if Progress.store.has_method("load_game") else Progress.s; ok(Tribe.d().get("beast", "") == k, k + ": lưu lại con đang chọn")
+	tw.swap_beast("turtle"); await sec(1.0); await shut(); ok(tw._bid == k, k + ": giữa ngày không đổi được cự thú (B4.1)"); tw.morning(); await sec(0.5); await shut()  # B4.1: chỉ đổi được buổi sáng
 	tw.swap_beast("turtle"); await sec(1.0); await shut(); ok(tw._bid == "turtle" and tw._bd.is_empty() and is_equal_approx(tw._w, Tribe.wide()) and JSON.stringify(Tribe.d().build) == before, k + ": đổi về Cụ Rùa, làng như cũ")
 
 # --- mở khoá theo mạch chơi, vùng 3 tới 5 ---

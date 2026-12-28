@@ -185,6 +185,20 @@ static func boss_night() -> bool: return at_end() and (stage() == 5 or d().flags
 static func won() -> void:
 	var n := here(); d().flags[won_flag(n)] = true
 	if SAVED.has(n) and not d().flags.has(SAVED[n][0]): d().flags[SAVED[n][0]] = true; d()["came"] = SAVED[n][0]  # trùm thua thì người còn bị nhốt tự chạy về làng
+# --- chuẩn bị đánh trùm: chỉ trong ngày trùm, rua.prep = {"day", "s": wait|fight|lost|prep|retry|won, "n": số lần chuẩn bị, "lost": số lần thua} ---
+static func prep_state() -> String:  # "" = ngày bình thường
+	var q: Variant = d().get("prep")
+	return String(q.get("s", "")) if q is Dictionary and int(q.get("day", 0)) == day() else ""
+static func prepping() -> bool: return prep_state() in ["wait", "fight", "lost", "prep", "retry"]  # trùm chưa hạ, lượt săn của ngày đã qua
+static func boss_due() -> bool: return boss_night() and not siege()  # vùng 1–4; ba đêm liền ở Đất Xanh giữ luật riêng
+static func set_prep(state: String) -> void:
+	var q: Dictionary = d().prep if prep_state() != "" else {}
+	d()["prep"] = {"day": day(), "s": state, "n": int(q.get("n", 0)), "lost": int(q.get("lost", 0))}
+static func prep_def(o: Dictionary) -> Dictionary:  # bản đồ lượt chuẩn bị: còn mỏ và quái, bỏ việc ngày và rương
+	o = o.duplicate(true); o.erase("chest"); o["prep"] = true
+	o["goals"] = (o.get("goals", []) as Array).filter(func(g: Dictionary) -> bool: return g.type == "rescue")  # chỉ để chỉ đường, không thưởng
+	o["after"] = "Gom thêm đồ rồi về đánh %s" % boss_name()
+	return o
 static func nest_grow() -> float:  # nuôi quái con, nhận Gùm thì đêm đông hơn; đuổi đi thì thưa hơn
 	var k := 1.0
 	for f: String in ["nest", "gum"]:

@@ -969,3 +969,92 @@ Giữ món, cấp, công trình, cự thú, đồ đang mặc, tiến độ. C�
 - Làm trần cấp kỹ năng theo vùng (2 / 3 / 4 / 5 / 5) và giá 1, 2, 3, 4 điểm ở mục 4.
 - Kiểm trần sát thương theo % máu và các nguồn kích hoạt.
 - Sau B3 đo lại Vỏ Sò và lực chiến.
+
+## 14. B4.1: ổn định nền tảng sau review độc lập (29/12/2026)
+
+Không đổi chỉ số: giá, HP, sát thương quái và trùm, công thức B1, mốc B2, trần B4, hệ số lực chiến đều giữ nguyên.
+
+### 14.1 Lỗi đã sửa
+
+Tái hiện trên code `de5998e` (trước) và `test_b41.gd` (sau). Script tái hiện: `docs/do_can_bang/b41/script/`.
+
+| Lỗi | Trước | Sau |
+|---|---|---|
+| Thua đêm trùm chỉ đánh lại ngay | Một nút duy nhất, màn không đóng được, không có ban ngày để gom đồ | Hai nút: **Đánh lại ngay**, **Chuẩn bị thêm** |
+| Thoát game sau khi thua trùm | Mở lại về sáng cũ, mất Đá Tim, đêm đó không còn trùm | Mở lại về sáng cùng ngày, trùm vẫn chờ |
+| Đổi cự thú giữa ngày | Mỗi vòng bản đồ săn mới, +25 gỗ, +8 Vỏ Sò, ghi xuống đĩa | Chỉ đổi được buổi sáng trước khi xuống đất |
+| Đổi chỗ nhà giữa ngày rồi thoát | Mỗi vòng bản đồ săn mới, +25 gỗ | Như trên; bị từ chối thì không mất 50 Vỏ Sò |
+| (Review phát hiện) Hạ trùm xong, quái còn lại đánh sập lều trong 2,6 giây | Ghi là thua, hạ lại thì nhận thưởng trùm lần nữa (lỗi có từ trước, mốc ghi mới làm thưởng bền) | Tính là thắng (vùng 1–4) |
+| (Review phát hiện) Ghi giữa ngày lúc đang chờ chọn nâng cấp | Mở lại mất lượt chọn | `rua.lv_wait` giữ số lượt |
+
+### 14.2 Trạng thái `rua.prep`
+
+`{"day", "s", "n" (số lần chuẩn bị), "lost" (số lần thua)}`. Chỉ có hiệu lực khi `day` bằng ngày hiện tại. Không tăng schema version; bản lưu không có trường này hoặc có giá trị lạ được coi là ngày thường.
+
+| `s` | Khi nào ghi (đều gọi `Progress.commit()`) | Mở lại game thì |
+|---|---|---|
+| (không có) | Ngày thường; chỉ ghi vào buổi sáng | Về sáng đó |
+| `wait` | Lên lưng với Đá Tim đã lấy, chưa vào đêm | Sáng cùng ngày, lượt chuẩn bị |
+| `fight` | Vào đêm trùm | Như trên |
+| `lost` | Thua trùm | Như trên |
+| `prep` | Chọn Chuẩn bị thêm, hoặc mở lại từ các mốc trên; lên lưng sau mỗi chuyến săn | Sáng cùng ngày |
+| `retry` | Vào đêm trùm khi đã thua ít nhất một lần | Như `fight` |
+| `won` | Hạ trùm, chưa sang ngày | Diễn lại đoạn chuyển vùng rồi sang ngày; không đánh lại, không trao lại thưởng |
+
+Sang ngày mới thì xoá `rua.prep`. Chỉ áp cho đêm trùm vùng 1–4 (`Tribe.boss_due()`); ba đêm liền vùng 5 giữ nguyên. Riêng đêm **thắng** vùng 5 nay cũng ghi mốc `won` để không phải đánh lại.
+
+Ghi đĩa hỏng: `commit()` trả `false`, game báo "Chưa ghi được bản lưu", bản lưu cũ còn nguyên.
+
+### 14.3 Lượt chuẩn bị
+
+- Giữ: mỏ gỗ và đá, XP, Vỏ Sò và đồ rơi từ quái, sói đầu đàn, xây, nâng cấp, đổi trang bị, chuông (gọi trùm ngay từ buổi sáng).
+- Tắt: thưởng việc ngày, rương, Đá Tim, dân đi gom, thú tha đồ, quà sáng.
+- Không làm mới: cửa hàng, quà ngày, quảng cáo, sự kiện, nhiệm vụ, mốc thưởng.
+- Không giới hạn số lần, không tăng độ khó.
+
+Mỗi lượt chuẩn bị vẫn có thể gặp sói đầu đàn, và quái canh lồng nếu chưa cứu người; cả hai chắc chắn rơi đồ kèm vũ khí hoặc Lõi Thú, nên Lõi cày được không giới hạn (đúng chính sách "giữ đồ rơi", ghi lại cho B5).
+
+**Chuyển B5:** XP và Vỏ Sò tích luỹ qua các lần đánh lại (tái hiện vùng 1: mỗi lần thua khoảng +7 Vỏ Sò, +30 XP). Chính sách giữ nguyên; nay được ghi xuống đĩa khi thua.
+
+Thoát game trước khi đánh (mốc `wait`) cũng được một lượt chuẩn bị mà không cần thua.
+
+### 14.4 Hoàn Vỏ Sò cho cấp dư: **chưa làm, chờ quyết định**
+
+Đã duyệt áp cách hoàn của rương cho cửa hàng và lò rèn, kèm điều kiện dừng nếu công thức hoàn hiện tại cho phép khai thác. Điều kiện đó đã xảy ra với **rương gỗ đang có** (không do B4.1): khi cả bốn món trang bị đang cấp 10 chờ tiến hoá, rương hoàn `ceil(số cấp × giá nâng của bậc đang mở × 0,5)`.
+
+| Bậc đang mở | 2 | 3 | 4 | 5 | 6 | 7–8 |
+|---|---|---|---|---|---|---|
+| Vỏ Sò hoàn trung bình mỗi rương (giá 30) | 10,0 | 15,2 | 29,0 | 34,2 | 45,6 | 49,4 |
+
+Đo bằng `ruong_go_vong_lap.gd`: 500 rương, bắt đầu 1.000 Vỏ Sò, kết thúc 3.514 (bậc 5), 9.376 (bậc 6), 10.726 (bậc 7). **Từ bậc 5 trở lên mua rương gỗ là lời vô hạn.** Người chơi vào trạng thái này khi không (hoặc chưa đủ Lõi Thú để) tiến hoá trang bị.
+
+Cửa hàng và lò rèn vẫn mất cấp dư như cũ. Phân tích: hoàn ở cửa hàng không sinh lời (hoàn tối đa `(n−1) × c × 0,5`, giá `0,7 × n × c`); lò rèn trả bằng gỗ đá nên không tạo vòng Vỏ Sò, nhưng chỉ được hoàn phần dư của món nhận đồ (khi cả bốn món đầy thì lò đã cho vũ khí hoặc Lõi Thú).
+
+### 14.5 Generator
+
+`tools/sinh.py <tên>`: chạy trên bản chép tạm, in file đổi và diff; `--ghi` mới ghi; đổi ngoài danh sách cho phép thì từ chối toàn bộ.
+
+| Generator | Nguồn chuẩn | Trạng thái |
+|---|---|---|
+| `vu_khi.py`, `trang_bi.py` | script (đang khớp JSON) | Ghi được |
+| `vung_moi.py` | JSON | Khoá: lệch `enemies`, `nights`, `turtle` |
+| `bo_tri_cu_thu.py` | JSON | Khoá: hình học khác |
+| `v3/thu_so.py` | JSON | Khoá: chưa đủ đầu vào |
+
+Ba script bị khoá không chạy thẳng được. Test: `python3 tools/test_sinh.py` (19/19).
+
+### 14.6 Kiểm chứng
+
+- `test_b41.gd`: 147 test, 0 hỏng.
+- Không chạy lại mô phỏng 45 ngày.
+- Regression `rules`, `b1`, `b2`, `b4`, `b41`, `world`, mọi phần `rua`: **39 phần, 1.945 test, 0 hỏng** (trước B4.1: 1.793, 0 hỏng). Log: `docs/do_can_bang/b41/regression/`.
+- Đổi một kỳ vọng trong `test_rua.gd`: năm phần `thu_*` đổi cự thú về Cụ Rùa giữa ban ngày; nay kiểm là bị chặn, sang sáng rồi mới đổi (thêm 5 test).
+- Một lượt review độc lập phần save và chuyển trạng thái: không lỗi nặng, 1 vừa và 2 nhẹ, đã sửa cả ba (mục 14.1; thêm: kéo chuông buổi sáng nạp trước quái đêm).
+
+### 14.7 Backlog và giới hạn
+
+1. **Ưu tiên cao, trước khi bán bằng tiền thật:** mở rương Ngọc giữa ngày rồi thoát game thì Ngọc được trừ lại từ bản sáng, mở lại ra kết quả khác. B4.1 không làm nặng hơn (chỉ thêm mốc ghi ở ngày trùm, tức là chốt kết quả nhiều hơn).
+2. Vòng lời rương gỗ (14.4).
+3. Ngày thường vẫn chỉ lưu buổi sáng: thoát giữa ngày mất phần chưa ghi (nhắc ở chuyến săn đầu, và dòng "Lưu khi sang sáng" mỗi lần cất đồ).
+4. Vùng 5 vẫn còn kẽ "hạ trùm rồi lều sập thì tính thua" (giữ nguyên cơ chế thất bại vùng 5).
+5. Chưa có người chơi thử, chưa đo trên điện thoại.

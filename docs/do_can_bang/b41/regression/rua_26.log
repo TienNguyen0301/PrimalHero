@@ -1,0 +1,339 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  boar: có số đặt mí mắt
+  DAT  boar: có đủ hai mí
+  DAT  boar: mắt mở thì mí ẩn
+  DAT  boar: chớp thì mí khép kín
+  DAT  boar: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.08)
+  DAT  boar: chớp xong mắt mở lại, chờ 3.2 giây
+  DAT  boar: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  boar: đổi yên sad_royal được
+  DAT  goat: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  goat: có đủ hai mí
+  DAT  goat: mắt mở thì mí ẩn
+  DAT  goat: chớp thì mí khép kín
+  DAT  goat: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.09)
+  DAT  goat: chớp xong mắt mở lại, chờ 4.3 giây
+  DAT  goat: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  goat: đổi yên sad_royal được
+  DAT  leafbird: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  leafbird: có đủ hai mí
+  DAT  leafbird: mắt mở thì mí ẩn
+  DAT  leafbird: chớp thì mí khép kín
+  DAT  leafbird: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.08)
+  DAT  leafbird: chớp xong mắt mở lại, chờ 0.1 giây
+  DAT  leafbird: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  leafbird: đổi yên sad_royal được
+  DAT  lizard: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  lizard: có đủ hai mí
+  DAT  lizard: mắt mở thì mí ẩn
+  DAT  lizard: chớp thì mí khép kín
+  DAT  lizard: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.11)
+  DAT  lizard: chớp xong mắt mở lại, chờ 3.2 giây
+  DAT  lizard: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  lizard: đổi yên sad_royal được
+  DAT  hyena: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  hyena: có đủ hai mí
+  DAT  hyena: mắt mở thì mí ẩn
+  DAT  hyena: chớp thì mí khép kín
+  DAT  hyena: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  hyena: chớp xong mắt mở lại, chờ 4.4 giây
+  DAT  hyena: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  hyena: đổi yên sad_royal được
+  DAT  skullbird: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  skullbird: có đủ hai mí
+  DAT  skullbird: mắt mở thì mí ẩn
+  DAT  skullbird: chớp thì mí khép kín
+  DAT  skullbird: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.08)
+  DAT  skullbird: chớp xong mắt mở lại, chờ 2.2 giây
+  DAT  skullbird: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  skullbird: đổi yên sad_royal được
+  DAT  icebear: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  icebear: có đủ hai mí
+  DAT  icebear: mắt mở thì mí ẩn
+  DAT  icebear: chớp thì mí khép kín
+  DAT  icebear: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.11)
+  DAT  icebear: chớp xong mắt mở lại, chờ 0.1 giây
+  DAT  icebear: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  icebear: đổi yên sad_royal được
+  DAT  axolotl: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  axolotl: có đủ hai mí
+  DAT  axolotl: mắt mở thì mí ẩn
+  DAT  axolotl: chớp thì mí khép kín
+  DAT  axolotl: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.14)
+  DAT  axolotl: chớp xong mắt mở lại, chờ 2.0 giây
+  DAT  axolotl: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  axolotl: đổi yên sad_royal được
+  DAT  rhino: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  rhino: có đủ hai mí
+  DAT  rhino: mắt mở thì mí ẩn
+  DAT  rhino: chớp thì mí khép kín
+  DAT  rhino: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  rhino: chớp xong mắt mở lại, chờ 2.2 giây
+  DAT  rhino: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  rhino: đổi yên sad_royal được
+  DAT  antelope: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  antelope: có đủ hai mí
+  DAT  antelope: mắt mở thì mí ẩn
+  DAT  antelope: chớp thì mí khép kín
+  DAT  antelope: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.07)
+  DAT  antelope: chớp xong mắt mở lại, chờ 2.8 giây
+  DAT  antelope: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  antelope: đổi yên sad_royal được
+  DAT  zebra: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  zebra: có đủ hai mí
+  DAT  zebra: mắt mở thì mí ẩn
+  DAT  zebra: chớp thì mí khép kín
+  DAT  zebra: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.07)
+  DAT  zebra: chớp xong mắt mở lại, chờ 5.2 giây
+  DAT  zebra: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  zebra: đổi yên sad_royal được
+  DAT  emberfox: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  emberfox: có đủ hai mí
+  DAT  emberfox: mắt mở thì mí ẩn
+  DAT  emberfox: chớp thì mí khép kín
+  DAT  emberfox: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  emberfox: chớp xong mắt mở lại, chờ 0.1 giây
+  DAT  emberfox: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  emberfox: đổi yên sad_royal được
+  DAT  phoenix: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  phoenix: có đủ hai mí
+  DAT  phoenix: mắt mở thì mí ẩn
+  DAT  phoenix: chớp thì mí khép kín
+  DAT  phoenix: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.07)
+  DAT  phoenix: chớp xong mắt mở lại, chờ 4.7 giây
+  DAT  phoenix: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  phoenix: đổi yên sad_royal được
+  DAT  lavabuffalo: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  lavabuffalo: có đủ hai mí
+  DAT  lavabuffalo: mắt mở thì mí ẩn
+  DAT  lavabuffalo: chớp thì mí khép kín
+  DAT  lavabuffalo: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  lavabuffalo: chớp xong mắt mở lại, chờ 2.4 giây
+  DAT  lavabuffalo: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  lavabuffalo: đổi yên sad_royal được
+  DAT  ankylo: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ankylo: có đủ hai mí
+  DAT  ankylo: mắt mở thì mí ẩn
+  DAT  ankylo: chớp thì mí khép kín
+  DAT  ankylo: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  ankylo: chớp xong mắt mở lại, chờ 4.8 giây
+  DAT  ankylo: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  ankylo: đổi yên sad_royal được
+  DAT  nghe: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  nghe: có đủ hai mí
+  DAT  nghe: mắt mở thì mí ẩn
+  DAT  nghe: chớp thì mí khép kín
+  DAT  nghe: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  nghe: chớp xong mắt mở lại, chờ 4.4 giây
+  DAT  nghe: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  nghe: đổi yên sad_royal được
+  DAT  jaguar: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  jaguar: có đủ hai mí
+  DAT  jaguar: mắt mở thì mí ẩn
+  DAT  jaguar: chớp thì mí khép kín
+  DAT  jaguar: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  jaguar: chớp xong mắt mở lại, chờ 3.7 giây
+  DAT  jaguar: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  jaguar: đổi yên sad_royal được
+  DAT  peacock: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  peacock: có đủ hai mí
+  DAT  peacock: mắt mở thì mí ẩn
+  DAT  peacock: chớp thì mí khép kín
+  DAT  peacock: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.07)
+  DAT  peacock: chớp xong mắt mở lại, chờ 2.1 giây
+  DAT  peacock: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  peacock: đổi yên sad_royal được
+  DAT  mammoth: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  mammoth: có đủ hai mí
+  DAT  mammoth: mắt mở thì mí ẩn
+  DAT  mammoth: chớp thì mí khép kín
+  DAT  mammoth: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.09)
+  DAT  mammoth: chớp xong mắt mở lại, chờ 4.2 giây
+  DAT  mammoth: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  mammoth: đổi yên sad_royal được
+  DAT  deer: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  deer: có đủ hai mí
+  DAT  deer: mắt mở thì mí ẩn
+  DAT  deer: chớp thì mí khép kín
+  DAT  deer: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.07)
+  DAT  deer: chớp xong mắt mở lại, chờ 2.7 giây
+  DAT  deer: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  deer: đổi yên sad_royal được
+  DAT  tricera: có số đặt mí mắt
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  tricera: có đủ hai mí
+  DAT  tricera: mắt mở thì mí ẩn
+  DAT  tricera: chớp thì mí khép kín
+  DAT  tricera: mí nằm đúng chỗ mắt, mỗi bên một cái (lệch 0.10)
+  DAT  tricera: chớp xong mắt mở lại, chờ 4.4 giây
+  DAT  tricera: đổi yên sad_red được
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  DAT  tricera: đổi yên sad_royal được
+RUA: 168 test, 0 hỏng
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)

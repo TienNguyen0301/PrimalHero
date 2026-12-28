@@ -30,7 +30,7 @@ func set_mode(m: String) -> void:
 
 func load_game() -> void:
 	var r := store.load_save()
-	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = 0; _snap = s.duplicate(true)
+	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true)
 	if load_source in ["backup", "reset"]:
 		save_problem.emit(load_source)
 
@@ -47,8 +47,11 @@ func save() -> bool:
 	return store.save(s)
 
 func commit() -> bool:  # chốt buổi sáng: từ đây tắt máy mở lại sẽ về đúng lúc này
+	if mode == "rua": s.rua["lv_wait"] = pending_levels  # ghi giữa ngày lúc đang chờ chọn nâng cấp: mở lại vẫn còn lượt
 	_snap = s.duplicate(true)
-	return save()
+	var ok := save()
+	if not ok: toast.emit("Chưa ghi được bản lưu, đừng tắt game", "warn")  # bản cũ trên đĩa vẫn còn nguyên
+	return ok
 
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_APPLICATION_PAUSED or w == NOTIFICATION_WM_GO_BACK_REQUEST or w == NOTIFICATION_WM_CLOSE_REQUEST:

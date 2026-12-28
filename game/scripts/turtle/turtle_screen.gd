@@ -9,7 +9,7 @@ const H := 640.0  # chiều cao khung thú
 var on_change: Callable
 var on_beast: Callable  # đổi con chở làng
 var on_lay: Callable    # mở màn sắp chỗ nhà
-var can_move: bool = false  # đang ở trên lưng, buổi sáng hoặc ban ngày
+var can_move: bool = false  # đang ở trên lưng, buổi sáng, chưa xuống đất
 var pick: String = ""
 var see: String = ""    # con đang xem
 var gear: bool = false  # đang ở tab Trang bị
@@ -62,7 +62,7 @@ func _herd() -> void:
 	elif not here: body.add_child(_day(big_button("Dọn làng sang", _move.bind(see), UiKit.AMBER)))
 	for bt: Node in body.get_children():
 		if bt is Button: bt.custom_minimum_size.y = 124
-	if not can_move and (see != "turtle" or not here): note("Lên lưng cự thú vào ban ngày thì mới dọn được.")
+	if not can_move and (see != "turtle" or not here): note("Chỉ dọn được buổi sáng, trước khi xuống đất.")
 
 func _tier(id: String) -> int: return UiKit.WP + int(Data.tgear.items[id].tier) if id != "" else 0  # cùng bảng màu bậc với vũ khí và trang bị của hero
 
@@ -126,4 +126,4 @@ func _did(ok: bool) -> void:
 	Audio.sfx("xay_xong" if ok else "ui_khong_duoc", 0.7)
 	if ok and on_change.is_valid(): on_change.call()
 	rebuild()
-func _day(b: Button) -> Button: return b if can_move else block(b, "Lên lưng cự thú vào ban ngày thì mới dọn được")
+func _day(b: Button) -> Button: return b if can_move else block(b, TurtleWorld.REARRANGE)

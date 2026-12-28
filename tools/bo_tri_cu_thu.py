@@ -1,5 +1,8 @@
 # sinh data/beasts.json: bố trí làng trên từng cự thú, toạ độ tính từ tâm sàn, đầu thú ở -Z
 import json,sys
+import os, sys
+if not os.environ.get("SINH_THU"):  # khoá: JSON đang có mới là nguồn chuẩn, chạy thẳng sẽ ghi đè lệch
+    sys.exit("Đang khoá. Xem thử: python3 tools/sinh.py bo_tri_cu_thu")
 S=json.load
 C,out=sys.argv[1],sys.argv[2]
 L={

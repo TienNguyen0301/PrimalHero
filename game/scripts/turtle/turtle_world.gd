@@ -4,6 +4,7 @@ extends World
 const BACK := Vector3(0, 0, 200)
 const EXIT := Vector3(0, 0, 7.9)
 const PAD := 1.08  # nửa cạnh ô xây
+const REARRANGE := "Dọn làng chỉ làm được buổi sáng, trước khi xuống đất"
 signal bag_changed
 signal say(lines: Array, then: Callable)
 signal sky_shift(from: String, to: String, sec: float)  # sang buổi khác: màn chính vẽ trời chuyển
@@ -117,7 +118,7 @@ func count(type: String, target: String, n: int) -> void:  # việc trong ngày
 		var g: Dictionary = def.goals[k]
 		if g.type == type and (g.target == target or g.target == "any"):
 			var was := int(goal_n.get(k, 0)); goal_n[k] = mini(int(g.n), was + n)
-			if was < int(g.n) and int(goal_n[k]) >= int(g.n):
+			if was < int(g.n) and int(goal_n[k]) >= int(g.n) and not def.has("prep"):
 				Progress.toast.emit("Xong: %s, +%d Vỏ Sò" % [g.text, int(Data.shop.earn.goal)], "check"); Progress.reward({"gold": int(Data.shop.earn.goal)}); Audio.sfx("jingle_mo_khoa", 0.6)
 
 func goal_now() -> Dictionary:
@@ -132,7 +133,11 @@ func goal_now() -> Dictionary:
 func begin() -> void:  # vào game: luôn bắt đầu từ buổi sáng
 	Progress.riding = false; _make_back(); _lamp = OmniLight3D.new(); add_child(_lamp); _lamp.omni_range = 9.5; _lamp.light_color = Color("#f2e0d2"); _lamp.light_energy = 0.0; _lamp.omni_attenuation = 0.9; _lamp.visible = false
 	player = Player.new(); player.setup(self, "roc"); player.position = BACK + spot("mid", Vector3(0, 0, 4.6)); add_child(player); player.died.connect(_on_player_died); player.health.warded.connect(func() -> void: if perk: perk.warded()); carry = Carry.new(); carry.world = self; player._model.add_child(carry)
-	at = "back"; zone = "back"; dress_turtle(); _show_built(); morning(true)
+	at = "back"; zone = "back"; dress_turtle()
+	var won := Tribe.prep_state() == "won"  # tắt game ngay sau khi hạ trùm: diễn lại đoạn chuyển vùng, không đánh lại
+	if won: _met = true
+	_show_built(); morning(true, won)
+	if won: chapter_done.emit.call_deferred()
 
 func _make_back() -> void:  # dựng lại cả mặt lưng: lúc vào game và khi lưng rùa rộng ra
 	if back: remove_child(back); back.queue_free()
@@ -152,14 +157,15 @@ var _gb: Dictionary = {}
 func has_plot(id: String) -> bool: return _plots.any(func(q: Dictionary) -> bool: return q.id == id)
 func swap_beast(id: String) -> void:  # cả làng dọn sang con khác, công trình và kho giữ nguyên
 	if id == _bid or not Beast.owned(id): return
-	if _busy or at != "back" or cyc.phase not in [DayCycle.P.MORNING, DayCycle.P.DAY]: hint.emit("Đổi cự thú khi đang ở trên lưng, buổi sáng hoặc ban ngày"); return
+	if _busy or not can_rearrange(): hint.emit(REARRANGE); return
 	_busy = true; fade_request.emit(func() -> void:
 		Tribe.d()["beast"] = id
-		if cyc.phase == DayCycle.P.DAY: _drop_hunt(); cyc.start(DayCycle.P.MORNING); mood("morning"); zone_changed.emit("back")
 		_move_in(); Progress.commit(); _busy = false
 		var no := Beast.fits(id)
 		banner.emit(Beast.title(id), "Cả làng đã dọn sang" if no.is_empty() else "Thiếu ô: %s cất tạm, công dụng vẫn giữ" % ", ".join(no)))
-func relay() -> void: _move_in(); Progress.commit()  # vừa đổi chỗ nhà
+func relay() -> void:  # vừa đổi chỗ nhà
+	if can_rearrange(): _move_in(); Progress.commit()
+func can_rearrange() -> bool: return at == "back" and cyc.phase == DayCycle.P.MORNING  # ghi bản lưu giữa ngày là mở lại được bản đồ săn mới
 func _settle() -> void:  # vừa tới lưng con mới: máy quay ngắm lâu hơn, sáng nay đổi chỗ nhà miễn phí
 	if String(Tribe.d().get("lay_free", "")) == "": return
 	if not Tribe.d().has("lay_day"): Tribe.d()["lay_day"] = Tribe.day(); _over = 4.5; ask_lay.emit()
@@ -217,7 +223,7 @@ func _doze(on: bool) -> void:  # đang đi săn thì làng trên lưng (cách 20
 	for a: AnimationPlayer in back.find_children("*", "AnimationPlayer", true, false): a.active = not on
 
 func _build_hunt() -> void:
-	def = Tribe.day_def(); goal_n = {}; _nodes.clear(); _clusters.clear(); _special.clear(); _hsol = []; carry_heart = false; bag = {"wood": 0, "stone": 0}
+	def = Tribe.prep_def(Tribe.day_def()) if Tribe.prepping() else Tribe.day_def(); goal_n = {}; _nodes.clear(); _clusters.clear(); _special.clear(); _hsol = []; carry_heart = false; bag = {"wood": 0, "stone": 0}
 	_pack_t = 5.0; _alpha = false; combo = 0; work.clear(); crew_got = {"wood": 0, "stone": 0}; dropped = 0; _drop_of.clear(); _wk = {}; _wait_t = 0.0; hunt = Node3D.new(); add_child(hunt); root = hunt; solids = _hsol; var b := TurtleZones.new(self, hunt); b.hunt(def); _hfade = b.fades
 	shell = Turtle.new(); shell.bd = _bd; shell.world = self; shell.scale = Vector3.ONE * float(_bd.get("hunt", Data.turtle.model_scale)); hunt.add_child(shell); hazard = null; TurtleArms.wear(shell); shell.position = Vector3(float(Data.turtle.lane_x), 0, float(Data.turtle.start_z)); shell.speed = float(Data.turtle.speed_day); smooth(shell); shell.reset_physics_interpolation()
 	if _bd.is_empty(): TurtleZones.surface(shell.deck, 0, Vector2(13.4, 19.0))
@@ -237,7 +243,8 @@ func _build_hunt() -> void:
 	if def.has("nest") and Tribe.want_nest(): _special["nest"] = _nest(hunt, ZoneBuilder.v3(def.nest))
 	if def.has("trader"): _special["trader"] = _trader(b, ZoneBuilder.v3(def.trader))
 	if def.has("ruin"): _special["ruin"] = _ruin(b, ZoneBuilder.v3(def.ruin))
-	for i in Tribe.crew().size(): _hire(i)
+	if not def.has("prep"):
+		for i in Tribe.crew().size(): _hire(i)
 	if not (def.get("hazard", {}) as Dictionary).is_empty(): hazard = Hazard.new(); hazard.tw = self; hazard.d = def.hazard; hunt.add_child(hazard)
 
 func _person(parent: Node3D, p: Vector3, who: String) -> Dictionary:
@@ -468,21 +475,24 @@ func fence_at(g: String, p: Vector3) -> Struct:
 	return best
 
 # ---------------- pha trong ngày ----------------
-func morning(first: bool = false) -> void:
+func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở lại sau khi hạ trùm, chưa sang ngày
 	at = "back"; zone = "back"; _drop_hunt(); root = back; _doze(false); solids = _bsol; _fades = _bfade; tent.health.dead = false; tent.health.hp = tent.health.max_hp; tent.health.changed.emit()
-	if not first: Tasks.close_day(); Tribe.d().day = Tribe.day() + 1
+	if not first: Tasks.close_day(); Tribe.d().day = Tribe.day() + 1; Tribe.d().erase("prep")
+	var prep := Tribe.prepping()
+	if prep: Tribe.set_prep("prep")
 	if not first: Data.trim()
-	var into := Tribe.enter_land()
+	var into := 0 if quiet else Tribe.enter_land()
 	if into >= 2 or _bid != Beast.id() or _bd.is_empty() and not is_equal_approx(_w, Tribe.wide()): _make_back(); dress_turtle(); tent.health.dead = false; tent.health.hp = tent.health.max_hp
 	if into > 0:  # quà vào vùng mới: vừa đủ dựng ngay nhà mới để thấy khác từ ngày đầu
 		var gf: Dictionary = Tribe.land(into).gift; Progress.s.wallet.wood = Progress.have("wood") + int(gf.wood); Progress.s.wallet.stone = Progress.have("stone") + int(gf.stone); Progress.wallet_changed.emit()
 		Progress.loot.emit("village", "Tới %s" % Data.turtle.stages[into - 1].name, "Dân làng góp %d gỗ, %d đá để dựng thêm nhà" % [int(gf.wood), int(gf.stone)], Color("#ffd35a"))
 	if Tribe.d().has("came"): Progress.loot.emit("hero", "%s đã về làng" % Data.buildings.villagers[Tribe.d().came].name, "Trùm thua rồi nên tự chạy thoát được", Color("#ffd35a")); Tribe.d().erase("came")
-	_morning_gift(); _allies(); _settle()
+	if not quiet: _morning_gift()
+	_allies(); _settle()
 	player.set_mount(false); _set_hunter()
 	if not first: player.global_position = BACK + spot("mid", Vector3(0, 0, 2.2)); player.combat.cancel()  # ngày mới đứng giữa làng, không kẹt sau rào vừa dựng lại
 	Tribe.roll_event(); _met_trader = false
-	Progress.open_gate(); Progress.unlock_weapons()
+	if not quiet: Progress.open_gate(); Progress.unlock_weapons()  # thưởng mở bậc để dành đúng sáng hôm sau
 	Tribe.d().route = ""; Progress.s.hp = -1; player.health.dead = false; player.health.hp = player.health.max_hp; player.health.changed.emit()
 	if _built.has("fence"): _built.fence.key = "x"
 	Progress.new_skins(); Progress.new_mounts(); Progress.new_tgear()
@@ -492,7 +502,10 @@ func morning(first: bool = false) -> void:
 		if Tribe.d().flags.get("nest") is String and Tribe.d().flags.nest == "keep":
 			var g: Dictionary = Data.turtle.nest.keep; Progress.s.wallet.wood = Progress.have("wood") + int(g.wood); Progress.s.wallet.stone = Progress.have("stone") + int(g.stone); Progress.loot.emit("paw", "Quái con tha đồ về", "+%d gỗ, +%d đá" % [int(g.wood), int(g.stone)], Color("#a7e06a"))
 	_show_built(); Progress.commit(); cyc.start(DayCycle.P.MORNING); mood("morning"); Audio.music("bgm_trai"); guide.org = BACK; guide.build(); _leave_ok = false; _snap_cam(true); zone_changed.emit("back"); bag_changed.emit()
-	banner.emit("Ngày %d" % Tribe.day(), "Sáng: xây làng, rồi xuống đất"); Services.track("day_start", {"day": Tribe.day()})
+	banner.emit("Ngày %d" % Tribe.day(), "Chuẩn bị đánh %s" % Tribe.boss_name() if prep else "Sáng: xây làng, rồi xuống đất")
+	if prep: hint.emit("Đồ chỉ được lưu khi mang về %s. Tới chuông để đánh sớm" % Beast.word())
+	if prep or quiet: return
+	Services.track("day_start", {"day": Tribe.day()})
 	var key := "m%d" % Tribe.day()
 	if Tribe.day() > Tribe.LAST and not Tribe.done(): key = "noheart"
 	if Tribe.stage() == 2:
@@ -523,6 +536,7 @@ func leave() -> void:  # xuống đất
 		at = "hunt"; zone = "hunt"; root = hunt; _doze(true); solids = _hsol; _fades = _hfade; guide.org = Vector3(8, 0, 5); guide.build()
 		player.global_position = shell.tail() + Vector3(-1.0, 0, 2.9); player.combat.cancel(); player.set_mount(Tribe.mounted()); _leave_ok = true; _off = false; _off_t = 0.0; _snap_cam(); mood("day"); Audio.music("bgm_rung"); zone_changed.emit("hunt")
 		if new_day: cyc.start(DayCycle.P.DAY, float(def.sec) + Beast.day_more()); _warned = false; banner.emit(def.name, "Gom đồ rồi về trước khi chuông reo")
+		if new_day and not Tribe.d().flags.has("tip:save"): Tribe.d().flags["tip:save"] = true; hint.emit("Game lưu mỗi sáng: thoát giữa chuyến là làm lại từ sáng nay")
 		_busy = false)
 
 func board(carried: bool = false) -> void:  # lên rùa, cất đồ
@@ -542,10 +556,13 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		bag = {"wood": 0, "stone": 0}; Progress.wallet_changed.emit(); bag_changed.emit(); _show_built(); _snap_cam(); _busy = false; zone_changed.emit("back")
 		if night: begin_night()
 		else:
+			if Tribe.boss_due():  # Đá Tim đã về kho: từ đây tắt game không bỏ qua được trùm
+				if Tribe.prep_state() == "": Tribe.set_prep("wait")
+				Progress.commit()
 			mood("day"); Audio.music("bgm_trai")
 			if Tribe.on("villager") and not Tribe.people().is_empty() and not Tribe.d().flags.has("seen_job"): hint.emit("%s đã về làng!" % Data.buildings.villagers[Tribe.people()[-1]].name))
 
-func _fly_in(n: int) -> void: Progress.toast.emit("Cất vào kho %d món" % n, "crate")
+func _fly_in(n: int) -> void: Progress.toast.emit("Cất vào kho %d món" % n + ("" if Tribe.boss_due() else ". Lưu khi sang sáng"), "crate")  # ngày thường chỉ ghi đĩa buổi sáng
 
 func _timeout(p: int) -> void:
 	match p:
@@ -582,11 +599,20 @@ func slack(m: float) -> float:  # còn dư mấy giây nếu bắt đầu chạy
 
 func ring_bell() -> void:  # xong việc trên lưng rùa thì gọi đêm tới luôn, khỏi chờ
 	Tribe.d().flags["tip:bell"] = true
-	if at == "back" and cyc.phase == DayCycle.P.DAY and not _busy: cyc.left = 0.01
+	if at != "back" or _busy: return
+	if cyc.phase == DayCycle.P.DAY: cyc.left = 0.01
+	elif cyc.phase == DayCycle.P.MORNING and Tribe.prepping():
+		Late.flush(); Warm.models(Tribe.night_def().map(func(g: Dictionary) -> String: return g.kind))  # đánh sớm thì không qua leave(), phải nạp quái đêm ở đây
+		begin_night(2.0)
 
 # ---------------- đêm ----------------
 func begin_night(wait: float = 0.0) -> void:
-	_drop_hunt(); arms.ready_night(); power.ready_night(); siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
+	_drop_hunt(); _boss_down = false
+	if Tribe.boss_due():  # đêm trùm: ghi mốc khi vào đêm, tắt game là quay lại sáng cùng ngày, trùm vẫn còn
+		Tribe.set_prep("fight")
+		if int(Tribe.d().prep.lost) > 0: Tribe.d().prep.s = "retry"
+		Progress.commit()
+	arms.ready_night(); power.ready_night(); siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
 	for g: Dictionary in Tribe.night_def():
 		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i})
 	waves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.t < b.t)
@@ -664,6 +690,7 @@ func enemy_impact(p: Vector3, dmg: float, r: float) -> void:
 
 func end_night(win: bool) -> void:
 	if cyc.phase != DayCycle.P.NIGHT: return
+	if _boss_down and Tribe.boss_due(): win = true  # trùm đã gục thì lều sập sau đó không tính thua, kẻo nhận thưởng trùm lần nữa
 	var bn := Tribe.boss_night(); cyc.start(DayCycle.P.MORNING); waves.clear(); _down_t = 0.0; Tribe.d().nights = int(Tribe.d().nights) + (1 if win else 0); Progress.s.sp = int(Progress.s.sp) + (1 if win else 0); Services.track("night_end", {"day": Tribe.day(), "win": win})
 	for e in enemies.duplicate():
 		if is_instance_valid(e) and not e.health.dead:
@@ -678,17 +705,25 @@ func end_night(win: bool) -> void:
 		var e := Tribe.ev(); var more := {"gold": roundi(int(pay.gold) * (float(e.gold) - 1.0)), "gem": int(e.gem)}; Progress.reward(more); Progress.loot_gear(2)
 		for k: String in more: pay[k] = int(pay.get(k, 0)) + int(more[k])
 	if win and bn:
-		pay["gem"] = int(pay.get("gem", 0)) + int(Data.shop.earn.boss_gem); Progress.reward({"gem": int(Data.shop.earn.boss_gem)}); Tribe.won(); Tribe.d()["won_gift"] = Progress.loot_weapon(); Audio.sfx("jingle_thang"); chapter_done.emit()
+		pay["gem"] = int(pay.get("gem", 0)) + int(Data.shop.earn.boss_gem); Progress.reward({"gem": int(Data.shop.earn.boss_gem)}); Tribe.won(); Tribe.d()["won_gift"] = Progress.loot_weapon(); Audio.sfx("jingle_thang")
+		Tribe.set_prep("won"); Progress.commit(); chapter_done.emit()
 		return
 	if not win and Tribe.siege(): Tribe.siege_back(); siege_lost = true; bn = false  # ba đêm liền ở Đất Xanh: sập lều thì làng vẫn nguyên, giữ lại từ đêm đầu
 	elif not win and not bn: Tribe.wreck()
+	elif not win: Tribe.set_prep("lost"); Tribe.d().prep.lost += 1; Progress.commit()
 	_show_built(); Audio.sfx("jingle_thang" if win else "jingle_thua"); mood("morning"); night_done.emit(win, bn)
 
 var siege_lost: bool = false
+var _boss_down: bool = false  # trùm đêm nay đã gục, đang chờ 2,6 giây mới kết đêm
 func retry_boss() -> void:  # thua đêm trùm: đánh lại đúng đêm đó, làng giữ nguyên
 	tent.health.dead = false; tent.health.hp = tent.health.max_hp; tent.health.changed.emit(); _clear_enemies()
 	if _built.has("fence"): _built.fence.key = "x"
 	player.global_position = BACK + spot("guard", Vector3(0, 0, -2.6)); begin_night()
+
+func prepare() -> void:  # thua trùm, chọn chuẩn bị thêm: về sáng cùng ngày, không sang ngày, không trao gì thêm
+	if Tribe.prep_state() != "lost": return
+	Tribe.set_prep("prep"); Tribe.d().prep.n = int(Tribe.d().prep.n) + 1; _clear_enemies(); morning(true)
+	player.global_position = BACK + spot("mid", Vector3(0, 0, 2.2)); player.combat.cancel(); _snap_cam(true)
 
 func _clear_enemies() -> void:
 	for e in enemies:
@@ -874,7 +909,7 @@ func _on_back(dt: float) -> void:
 	if e > 2.6: _leave_ok = true
 	if _leave_ok and e < 1.5: leave(); return
 	var near := ""
-	if p.distance_to(bell_l) < 2.2 and cyc.phase == DayCycle.P.DAY: near = "bell"
+	if p.distance_to(bell_l) < 2.2 and (cyc.phase == DayCycle.P.DAY or cyc.phase == DayCycle.P.MORNING and Tribe.prepping()): near = "bell"
 	else:
 		var bd := 1.9
 		if Tribe.on("evolve") and Tribe.works("bench") > 0 and p.distance_to(plot_pos("bench") - BACK) < bd: bd = p.distance_to(plot_pos("bench") - BACK); near = "evolve"
@@ -1015,7 +1050,7 @@ func on_enemy_died(e: Enemy) -> void:
 			for i in int(t.get(k, 0)): drop(k, 1, e.global_position)
 	drop("gold", int(t.get("gold", 0)), e.global_position, 0.0 if at == "hunt" else 40.0)
 	if randf() < float(Data.turtle.heart_p) or e.def.get("elite", false): drop("heart", 1, e.global_position)
-	if e == boss: Audio.sfx("boss_ha"); shake(0.5); _slow_kill(); boss = null; waves.clear(); get_tree().create_timer(2.6, false).timeout.connect(func() -> void: end_night(true))
+	if e == boss: _boss_down = true; Audio.sfx("boss_ha"); shake(0.5); _slow_kill(); boss = null; waves.clear(); get_tree().create_timer(2.6, false).timeout.connect(func() -> void: end_night(true))
 
 func _slow_kill() -> void:  # chỉ khi hạ trùm: chậm lại một nhịp rồi nhanh dần về bình thường. Quái thường không quay chậm
 	Engine.time_scale = 0.22; var t := create_tween().set_ignore_time_scale().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS); t.tween_interval(0.8); t.tween_method(func(k: float) -> void: Engine.time_scale = k, 0.22, 1.0, 0.5)
