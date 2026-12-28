@@ -1,0 +1,384 @@
+class_name Tribe
+extends RefCounted
+## Luật làng trên lưng rùa: ngày, công trình, kho, dân làng. Chỉ đọc/ghi Progress.s.rua và ví; không đụng cảnh.
+const LAST := 5   # chặng 1 dài 5 ngày
+const LAST2 := 8  # chặng 2 dài 8 ngày, đếm từ hôm vào hang (ngày 6–13 của kịch bản)
+
+static func d() -> Dictionary: return Progress.s.rua
+static func day() -> int: return int(d().day)
+const LENS := [5, 8, 12, 15, 5]  # số ngày của năm vùng: Rừng Sỏi, Hang Pha Lê, Đồng Tro, Tim Núi Lửa, Đất Xanh
+const NIGHTS3 := 3  # ba đêm liền cuối cùng ở Đất Xanh
+const SAVED := {2: ["meo", 4], 3: ["veo", 6], 4: ["gam", 8]}  # vùng: ai bị nhốt, từ ngày thứ mấy của vùng
+
+static func won_flag(n: int) -> String: return "won" if n == 1 else "won%d" % n
+static func beaten(n: int) -> bool: return bool(d().flags.get(won_flag(n), false))  # đã hạ trùm vùng n
+static func last_won() -> int:  # trùm mới nhất đã hạ, 0 = chưa hạ ai
+	for n in [5, 4, 3, 2, 1]:
+		if beaten(n): return n
+	return 0
+static func done() -> bool: return beaten(1)
+static func done2() -> bool: return beaten(2)
+static func cn(n: int) -> int: return 0 if not d().has("ch%d" % n) else day() - int(d()["ch%d" % n]) + 1  # ngày thứ mấy ở vùng n, 0 = chưa vào
+static func c2() -> int: return cn(2)
+static func stage() -> int:  # đang ở vùng mấy; 6 = đã đi hết
+	for n in [5, 4, 3, 2]:
+		if cn(n) > 0: return n + 1 if beaten(n) else n
+	return 1
+static func here() -> int: return mini(stage(), 5)
+static func c() -> int: return cn(here()) if stage() > 1 else day()  # ngày thứ mấy của vùng đang ở
+static func span() -> int: return LENS[here() - 1]
+static func land(n: int) -> Dictionary: return Data.turtle.cave if n == 2 else Data.turtle.lands[str(n)]
+static func script_day() -> int:  # đang ở bước nào trên bản đồ 45 bước
+	if not done(): return mini(day(), LAST)
+	var o := 0
+	for n in range(1, 6):
+		if n > 1 and cn(n) == 0: return o + 1
+		if n > 1 and not beaten(n): return o + mini(cn(n), LENS[n - 1])
+		o += int(LENS[n - 1])
+	return o
+static func enter_land() -> int:  # sáng đầu tiên sau khi hạ trùm: vào vùng kế tiếp, trả số vùng vừa vào
+	for n in range(2, 6):
+		if d().has("ch%d" % n): continue
+		if not beaten(n - 1) or captive() != "": return 0
+		d()["ch%d" % n] = day(); d().flags["ch%d" % n] = true; return n
+	return 0
+static func siege() -> bool: return stage() == 5 and c() > span() - NIGHTS3  # ba đêm liền ở Đất Xanh
+static func siege_n() -> int: return clampi(c() - (span() - NIGHTS3), 1, NIGHTS3)
+static func siege_back() -> void: d()["ch5"] = day() - (span() - NIGHTS3) + 1  # sập lều: sáng mai lại là đêm thứ nhất trong ba đêm
+static func max_lv() -> int: return 5 if stage() >= 2 else 3
+static func wide() -> float: return float(Data.buildings.wide.k) if stage() >= 2 else 1.0  # lưng rùa rộng ra từ chặng 2
+static func boss_name() -> String: return Data.turtle.stages[here() - 1].boss
+static func captive() -> String:  # ai còn đang bị nhốt chờ cứu
+	if day() >= 4 and not d().flags.has("bup"): return "bup"
+	var n := stage(); if not SAVED.has(n): return ""
+	return SAVED[n][0] if cn(n) >= int(SAVED[n][1]) and not d().flags.has(SAVED[n][0]) else ""
+static func guard() -> String: return {"bup": "stone_rhino", "veo": "raptor_chief", "gam": "basalt_king"}.get(captive(), "beetle_queen")
+static func want_nest() -> bool: return stage() == 2 and c2() >= LAST2 and not d().flags.has("nest")
+static func bld(id: String) -> Dictionary: return Data.buildings.items[id]
+
+static func on(feature: String) -> bool:  # tính năng mở theo ngày, tắt được từng cái trong unlocks.json
+	for u: Dictionary in Data.unlocks.items:
+		if u.id == feature:
+			return bool(u.on) and (day() >= int(u.day) if int(u.day) <= LAST else (c2() >= int(u.day) - LAST if int(u.day) <= LAST + LAST2 else d().has("ch2") and script_day() >= int(u.day)))
+	return false
+
+# --- ngày ---
+static func needs_route() -> bool:  # ngày có trùm hoặc có người cần cứu thì chỉ có một lối
+	if stage() in [2, 3, 4]: return captive() == "" and c() > 1 and c() < span() and c() != int(SAVED[stage()][1])
+	if stage() == 5: return false
+	return on("route") and (day() == 3 or (day() > LAST and done() and not want_rescue()))
+static func cave_def(route: String) -> Dictionary:  # từ vùng 2: bố cục có sẵn, quái, màu và việc riêng từng ngày; lối dữ thêm quái, đồ và rương
+	var T: Dictionary = Data.turtle; var w := maxi(2, here()); var C: Dictionary = land(w); var q: Dictionary = C.days[clampi(cn(w), 1, C.days.size()) - 1]; var more: Array = C.get("extra", [["crystal_beetle", "cave_bat"], ["cave_bat", "cave_bat"]]); var hard := route == "danger"; var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]
+	var o: Dictionary = (src[(int(q.base) + (2 if hard else 0)) % 3 if hard else int(q.base)] as Dictionary).duplicate(true); var had: Variant = o.get("heart"); var cg: Variant = o.get("cage")
+	for k: String in ["cage", "heart", "chest", "talk"]: o.erase(k)
+	o["theme"] = q.theme; o["name"] = String(q.name) + (" · lối sâu" if hard else ""); o["seed"] = 300 + (w - 2) * 200 + cn(w) * 11 + (5 if hard else 0); o["hazard"] = C.get("hazard", {}); o["sec"] = int(C.sec); o["mult"] = float(C.hard if hard else C.mult); o["after"] = q.after; o["goals"] = q.goals.duplicate(true)
+	for i in o.clusters.size():
+		o.clusters[i].enemies = (q.kinds[i % q.kinds.size()] as Array).duplicate()
+		if hard: o.clusters[i].enemies.append_array(more[i % 2])
+	if hard:
+		var lead: Array = o.clusters[-1].center; o["chest"] = [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)]; o.goals[-1] = {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối lối sâu"}
+	if captive() != "": o["cage"] = cg if cg != null else [-21, -9]
+	if want_heart(): o["heart"] = had if had != null else [-23.5, -7]
+	if want_nest(): o["nest"] = C.nest.duplicate()
+	if captive() != "" and o.goals[0].type != "rescue": o.goals.push_front({"type": "rescue", "target": captive(), "n": 1, "text": "Cứu người trong lồng"})
+	if bool(q.flip):
+		o["flip"] = true
+		for l: Array in o.paths:
+			for z: Array in l: z[1] = -float(z[1])
+		for c: Dictionary in o.clusters: c.center[1] = -float(c.center[1])
+		for z: Array in o.nodes: z[2] = -float(z[2])
+		for k: String in ["cage", "heart", "chest", "nest"]:
+			if o.has(k): o[k] = [o[k][0], -float(o[k][1])]
+	if hard: _harder(o, cave_def("safe"), C.get("fill", ["cave_bat", "crystal_beetle"]))
+	return o
+static func foe_hp(o: Dictionary) -> float:  # tổng máu quái của một lối
+	var t := 0.0
+	for c: Dictionary in o.clusters:
+		for k: String in c.enemies: t += float(Data.enemy(k).hp)
+	return t
+static func loot_n(o: Dictionary) -> int:  # tổng gỗ đá mọc sẵn, làm tròn từng mỏ đúng như lúc dựng bản đồ
+	var t := 0
+	for z: Array in o.nodes: t += roundi(float(z[3]) * float(o.get("mult", 1.0))) if z[0] in ["wood", "stone"] else 0
+	return t
+static func _harder(o: Dictionary, safe: Dictionary, kinds: Array) -> void:  # lối dữ ngày nào cũng hơn lối an toàn: quái khoẻ hơn ít nhất foe lần, gỗ đá gấp loot lần
+	var R: Dictionary = Data.turtle.risk; var need := foe_hp(safe) * float(R.foe); var i := 0
+	while foe_hp(o) < need and i < 24:
+		var c: Dictionary = o.clusters[0]
+		for q: Dictionary in o.clusters: if q.enemies.size() < c.enemies.size(): c = q
+		c.enemies.append(kinds[i % kinds.size()]); i += 1
+	var want := loot_n(safe) * float(R.loot); var raw := 0.0
+	for z: Array in o.nodes: raw += float(z[3]) if z[0] in ["wood", "stone"] else 0.0
+	o["mult"] = want / maxf(1.0, raw)
+# --- sự kiện bất ngờ: chỉ rơi vào ngày có chọn đường nên lúc nào cũng báo trước được ---
+static func event() -> String: return String(d().event.kind) if d().get("event") is Dictionary and int(d().event.day) == day() else ""
+static func ev() -> Dictionary: return Data.turtle.events.items.get(event(), {})
+static func roll_event() -> void:  # gọi mỗi sáng: khoảng bốn ngày một lần, đủ bốn loại rồi mới lặp lại
+	if event() != "" or not on("event") or not needs_route() or day() < int(d().get("ev_next", 0)): return
+	var bag: Array = d().get("ev_bag", [])
+	if bag.is_empty():
+		bag = (Data.turtle.events.order as Array).duplicate()
+		if d().has("ev_next"): bag.shuffle()  # vòng đầu đi theo thứ tự có sẵn: lái buôn trước
+	d()["event"] = {"day": day(), "kind": bag.pop_front(), "got": []}; d()["ev_bag"] = bag; var g: Array = Data.turtle.events.gap; d()["ev_next"] = day() + randi_range(int(g[0]), int(g[1]))
+static func _with_event(o: Dictionary) -> Dictionary:
+	var k := event()
+	if k == "": return o
+	var e := ev(); o = o.duplicate(true)
+	match k:
+		"ash": o["mult"] = float(o.get("mult", 1.0)) * float(e.loot); o["hazard"] = e.hazard.duplicate(); o["fog"] = true
+		"trader", "ruin":
+			var p := _open_spot(o); o[k] = p; o.goals.push_front({"type": k, "target": k, "n": 1, "text": "Ghé quầy lái buôn" if k == "trader" else "Lục rương trong làng hoang"})
+			if k == "ruin":
+				var c: Dictionary = (o.clusters[0] as Dictionary).duplicate(true); c["center"] = [float(p[0]) + 3.0, float(p[1]) + (2.5 if float(p[1]) < 0.0 else -2.5)]; c["radius"] = 2.5; c["enemies"] = (o.clusters[-1].enemies as Array).slice(0, int(e.guards)); o.clusters.append(c)
+	return o
+static func _open_spot(o: Dictionary) -> Array:  # chỗ trống nhất bên lối đi, xa quái, mỏ và các chỗ đặc biệt
+	var no: Array[Vector2] = []; var best := Vector2(12, 8); var bd := -1.0
+	for c: Dictionary in o.clusters: no.append(Vector2(c.center[0], c.center[1]))
+	for z: Array in o.nodes: no.append(Vector2(z[1], z[2]))
+	for k: String in ["cage", "heart", "chest", "nest"]:
+		if o.has(k): no.append(Vector2(o[k][0], o[k][1]))
+	for l: Array in o.paths:
+		for i in range(1, l.size()):
+			for s: float in [-3.2, 3.2]:
+				var a := Vector2(l[i - 1][0], l[i - 1][1]); var b := Vector2(l[i][0], l[i][1]); var p := (a + b) * 0.5 + (b - a).orthogonal().normalized() * s
+				if p.x > 26.0 or absf(p.y) > 25.0 or p.x < -25.0: continue  # chừa làn cự thú đi
+				var m := 99.0
+				for q in no: m = minf(m, p.distance_to(q))
+				if m > bd: bd = m; best = p
+	return [best.x, best.y]
+static func day_def() -> Dictionary: return _with_event(_day_def())
+static func route_def(route: String) -> Dictionary: return _with_event(_route_def(route))
+static func _day_def() -> Dictionary:
+	if stage() in [2, 3, 4, 5]: return cave_def(String(d().route))
+	if day() > LAST and done() and not want_rescue(): return free_def(String(d().route))
+	if needs_route() and d().route == "danger": return Data.turtle.danger
+	if day() <= LAST: return Data.turtle.days[maxi(1, day()) - 1]
+	if not done(): return Data.turtle.days[LAST - 1]  # chưa hạ trùm thì ngày nào cũng còn Đá Tim, không bao giờ kẹt
+	return Data.turtle.days[3 if want_rescue() else 2]  # lỡ chưa cứu Bụp thì còn gặp lại lồng gỗ
+static func free_def(route: String) -> Dictionary:  # sau chặng 1: mỗi ngày một vùng khác, ghép từ bố cục có sẵn + màu vùng + lật bản đồ
+	var hard := route == "danger"; var n := day() * 2 + (1 if hard else 0); var T: Dictionary = Data.turtle; var last := stage() == 6; var th: Array = T.free.themes if not last else ["green", "green_river", "savanna", "stream"]; var key: String = th[(day() * 2 + (1 if hard else 0)) % th.size()]
+	var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]; var o: Dictionary = (src[(n + n / 5) % src.size()] as Dictionary).duplicate(true)
+	for k: String in ["cage", "heart", "chest"]: o.erase(k)
+	o["theme"] = key; o["name"] = T.free.names.get(key, "Đất Xanh"); o["seed"] = 100 + n * 7; o["sec"] = int(T.free.sec); o["mult"] = 1.5 if hard else 1.15
+	var lead: Array = o.clusters[-1].center; o["chest"] = [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)]
+	for c: Dictionary in o.clusters:
+		if c.enemies.has("stone_rhino") and not hard: c.enemies = ["wild_boar", "wild_boar", "rock_lizard"]
+		elif hard: c.enemies.append("wild_boar" if n % 2 == 0 else "wild_monkey")
+	if last:  # đã đi hết: quái ngang sức vùng cuối
+		var ps: Array = land(5).packs
+		for i in o.clusters.size(): o.clusters[i].enemies = ps[(i + n) % ps.size()].duplicate()
+	if day() % 2 == 0:  # lật bắc nam
+		o["flip"] = true
+		for l: Array in o.paths:
+			for q: Array in l: q[1] = -float(q[1])
+		for c: Dictionary in o.clusters: c.center[1] = -float(c.center[1])
+		for q: Array in o.nodes: q[2] = -float(q[2])
+		o.chest[1] = -float(o.chest[1])
+	var g: Array = T.free.goals; o["goals"] = [g[n % g.size()].duplicate(), {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối đường"}]; o["after"] = "Tham thêm chút nữa, hay về?"
+	if hard: _harder(o, free_def("safe"), ["wild_boar", "wild_monkey"])
+	return o
+static func _route_def(route: String) -> Dictionary: return cave_def(route) if stage() in [2, 3, 4, 5] else (Data.turtle.danger if route == "danger" else Data.turtle.days[2]) if day() <= LAST or not done() else free_def(route)
+static func want_rescue() -> bool: return captive() != ""
+static func heart_flag() -> String: return "heart" if stage() == 1 else "heart%d" % here()
+static func at_end() -> bool: return c() >= span() and stage() < 6 and not beaten(here())  # tới ngày trùm của vùng
+static func want_heart() -> bool: return at_end() and stage() < 5 and not d().flags.has(heart_flag())
+static func boss_night() -> bool: return at_end() and (stage() == 5 or d().flags.has(heart_flag()))
+static func won() -> void:
+	var n := here(); d().flags[won_flag(n)] = true
+	if SAVED.has(n) and not d().flags.has(SAVED[n][0]): d().flags[SAVED[n][0]] = true; d()["came"] = SAVED[n][0]  # trùm thua thì người còn bị nhốt tự chạy về làng
+static func nest_grow() -> float:  # nuôi quái con, nhận Gùm thì đêm đông hơn; đuổi đi thì thưa hơn
+	var k := 1.0
+	for f: String in ["nest", "gum"]:
+		if d().flags.get(f) is String: k *= float(Data.turtle[f][d().flags[f]].grow)
+	return k
+static func kin() -> bool: return d().flags.get("nest", "") is String and d().flags.get("nest", "") == "keep" and d().flags.get("gum", "") is String and d().flags.get("gum", "") == "keep"  # nhận quái ở cả hai ngã rẽ: kết muôn loài
+static func want_gum() -> bool: return beaten(3) and not d().flags.has("gum")
+static func allies() -> Array:  # ai canh đêm cùng hero, từ vùng 4
+	if not on("ally"): return []
+	var o: Array = []
+	if d().flags.get("nest", "") is String and d().flags.get("nest", "") == "keep": o.append_array(["cub", "cub", "cub"])
+	if d().flags.get("gum", "") is String and d().flags.get("gum", "") == "keep": o.append("gum")
+	return o if not o.is_empty() else ["folk", "folk"]
+static func foe_k() -> Array:  # quái đêm khoẻ thêm bao nhiêu lần: [máu, đòn]
+	var h: Dictionary = Data.nights.hard; var n := day() if stage() <= 2 else mini(day(), int(h.cap)); var a := maxi(0, n - int(h.from)); var b := maxi(0, script_day() - int(h.cap)) if stage() > 2 else 0
+	var l: Array = h.land.get(str(stage()), [1.0, 1.0]); return [(1.0 + float(h.hp) * a + float(h.hp2) * b) * float(l[0]) * pow(float(h.tier), Progress.tier_open() - 1), (1.0 + float(h.hit) * a + float(h.hit2) * b) * float(l[1])]
+
+static func night_def() -> Array: return _grown(_night_def(), float(ev().foe)) if event() == "moon" and not boss_night() else _night_def()
+static func _night_def() -> Array:
+	var n := stage()
+	if n == 6: return _grown(Data.nights.after, (1.0 + float(Data.nights.free_grow) * 0.3 * mini(c() - span(), 10)) * nest_grow())
+	if n >= 3:
+		var L: Array = Data.nights.lands[str(n)]
+		return L[-1] if boss_night() else _grown(L[mini(c(), L.size() - 1) - 1], nest_grow())
+	if n == 2: return Data.nights.cave[LAST2 - 1] if boss_night() else _grown(Data.nights.cave[mini(c2(), LAST2 - 1) - 1], nest_grow())
+	if boss_night():
+		return Data.nights.nights[LAST - 1]
+	if day() < LAST:
+		return Data.nights.nights[day() - 1]
+	return _grown(Data.nights.free, 1.0 + float(Data.nights.free_grow) * maxi(0, day() - LAST))  # ngày 5 chưa có Đá Tim, hoặc chưa cứu được Bụp
+static func _grown(src: Array, k: float) -> Array:
+	var o: Array = []
+	for g: Dictionary in src:
+		var q := g.duplicate(); q.n = maxi(1, roundi(int(g.n) * minf(k, 2.5))); o.append(q)
+	return o
+
+# --- công trình ---
+static func st(id: String) -> Dictionary:
+	if not d().build.has(id):
+		d().build[id] = {"lv": 0, "paid": {}, "broken": false}
+	return d().build[id]
+static func lv(id: String) -> int: return int(st(id).lv)
+static func broken(id: String) -> bool: return bool(st(id).broken)
+static func works(id: String) -> int: return 0 if broken(id) else lv(id)  # cấp đang có tác dụng
+static func full(id: String) -> bool: return lv(id) >= max_lv() and not broken(id) and not forging(id)
+static func forging(id: String) -> bool: return id == "bench" and lv(id) >= max_lv() and not broken(id) and Progress.can_forge()  # bàn hết cấp: ô xây thành lò rèn, đổi gỗ đá lấy đồ
+static func opened(id: String) -> bool: return not bld(id).has("open") or d().flags.has(bld(id).open)  # hai ô sau cần hạ trùm
+static func locked(id: String) -> bool: return lv("bench") > 0 and not opened(id)  # đang khoá nhưng đã nhìn thấy ô
+
+static func shown(id: String) -> bool:  # bàn chế tạo trước, có bàn rồi mới tới các ô khác
+	return id == "bench" and (day() >= 2 or have_wood()) or lv("bench") > 0 and opened(id)
+static func have_wood() -> bool: return Progress.have("wood") >= 10
+
+static func price(id: String, level: int) -> Dictionary:
+	var o := {}
+	for k: String in bld(id).cost:
+		o[k] = int(bld(id).cost[k]) * int(Data.buildings.mult[clampi(level, 1, 5) - 1])
+	return o
+
+static func forge_price() -> Dictionary:  # mỗi lần rèn đắt thêm 10%, tối đa gấp ba
+	var f: Dictionary = Data.buildings.forge; var k := minf(float(f.max), 1.0 + float(f.grow) * int(d().get("forged", 0))) * (1.0 - (0.0 if works("forge") == 0 else float(bld("forge").cheap[works("forge") - 1])))
+	return {"wood": roundi(int(f.wood) * k), "stone": roundi(int(f.stone) * k)}
+
+static func need(id: String) -> Dictionary:  # giá của việc kế tiếp ở ô này: sửa, xây hoặc nâng
+	if broken(id):
+		var o := price(id, lv(id))
+		for k: String in o:
+			o[k] = ceili(int(o[k]) * float(Data.buildings.repair))
+		return o
+	if forging(id): return forge_price()
+	return {} if lv(id) >= max_lv() else price(id, lv(id) + 1)
+
+static func left(id: String) -> Dictionary:  # còn thiếu bao nhiêu sau phần đã góp
+	var o := {}; var n := need(id)
+	for k: String in n:
+		var r := int(n[k]) - int(st(id).paid.get(k, 0))
+		if r > 0:
+			o[k] = r
+	return o
+
+static func can_give(id: String) -> String:  # món kế tiếp có thể bay vào ô, "" nếu kho hết thứ đang cần
+	var l := left(id)
+	for k: String in l:
+		if Progress.have(k) > 0:
+			return k
+	return ""
+
+static func affordable(id: String) -> bool:
+	return shown(id) and not full(id) and Progress.can_pay(left(id))
+
+static func give(id: String) -> String:  # góp một món từ kho; trả "done" khi vừa đủ, "forged" khi rèn xong một món
+	var k := can_give(id)
+	if k == "":
+		return ""
+	Progress.s.wallet[k] -= 1; st(id).paid[k] = int(st(id).paid.get(k, 0)) + 1; Progress.wallet_changed.emit()
+	if not left(id).is_empty():
+		return k
+	st(id).paid = {}
+	if forging(id):
+		d()["forged"] = int(d().get("forged", 0)) + 1; return "forged"
+	if broken(id):
+		st(id).broken = false
+	else:
+		st(id).lv = lv(id) + 1
+	if id == "bench":
+		Progress.grant_weapon("spear")
+	Progress.weapons_changed.emit(); Progress.stats_changed.emit()
+	return "done"
+
+static func wreck() -> void:  # thua đêm: mọi công trình hỏng, không tụt cấp
+	for id: String in Data.buildings.items:
+		if lv(id) > 0:
+			st(id).broken = true; st(id).paid = {}
+	Progress.weapons_changed.emit()
+
+# --- dân làng: mỗi người một công trình, đúng nghề thì giúp nhiều hơn ---
+static func people() -> Array: return Data.buildings.villagers.keys().filter(func(k: String) -> bool: return d().flags.has(k))
+static func job_of(who: String) -> String: return d().jobs.get(who, "")
+static func worker(id: String) -> String:
+	for w: String in d().jobs:
+		if d().jobs[w] == id:
+			return w
+	return ""
+static func assign(who: String, id: String) -> bool:
+	if not Data.buildings.help.has(id) or not on("villager") or not d().flags.has(who) or lv(id) == 0:
+		return false
+	var old := worker(id)
+	if old != "":
+		d().jobs.erase(old)
+	d().jobs[who] = id
+	Progress.stats_changed.emit()
+	return true
+static func help(id: String) -> float:
+	var w := worker(id)
+	if w == "" or works(id) == 0 or (w == hunter() and w != "roc"):  # đi săn thì hôm đó không làm ở công trình
+		return 0.0
+	var best: bool = Data.buildings.villagers[w].best == id; var h: Array = Data.buildings.help[id]
+	return maxf(float(h[0]), float(h[1])) if best else minf(float(h[0]), float(h[1]))  # đúng nghề lấy mức cao
+static func help_text(id: String) -> String:
+	var h := help(id)
+	return "" if h == 0.0 else help_word(id, h)
+static func help_word(id: String, h: float) -> String:
+	match id:
+		"store": return "mang thêm %d món" % int(h)
+		"pen": return "thêm %d trang bị mỗi sáng" % int(h) if h >= 1.0 else "không giúp được"
+	return "%s +%d%%" % [{"bench": "vũ khí", "tower": "sức chòi", "fence": "máu rào", "lumber": "gỗ dân gom", "quarry": "đá dân gom"}[id], roundi(h * 100)]
+
+# --- chỉ số lấy từ làng ---
+static func cap() -> int: return int(Data.buildings.bag if works("store") == 0 else bld("store").cap[works("store") - 1]) + int(help("store") * heart_k())
+static func weapon_bonus() -> float: return 1.0 + (0.0 if works("bench") == 0 else float(bld("bench").weapon[works("bench") - 1]) * heart_k()) + (0.0 if works("forge") == 0 else float(bld("forge").weapon[works("forge") - 1]) * heart_k()) + help("bench")
+static func tower_dps() -> float: return 0.0 if works("tower") == 0 else float(bld("tower").dps[works("tower") - 1]) * (1.0 + help("tower")) * heart_k()
+static func home_hp() -> int: return 0 if works("home") == 0 else roundi(int(bld("home").hp[works("home") - 1]) * heart_k())
+static func gifts() -> Array: return [0, 1] if works("pen") == 0 else [int(bld("pen").gift[works("pen") - 1][0]) + int(help("pen")), bld("pen").gift[works("pen") - 1][1]]  # chuồng thú: [số món mỗi sáng, bậc thấp nhất]
+static func fence_hp() -> int: return 0 if works("fence") == 0 else roundi(int(bld("fence").hp[works("fence") - 1]) * (1.0 + help("fence")) * tough() * heart_k())
+static func heart_k() -> float: return 1.0 if works("heart") == 0 else 1.0 + float(bld("heart").all[works("heart") - 1])  # Tượng Tim: mọi công trình và dân mạnh thêm
+static func tough() -> float: return 1.0 if works("brick") == 0 else 1.0 + float(bld("brick").tough[works("brick") - 1])  # gạch nung: rào và lều dày thêm
+static func fire() -> Array: return [0.0, 0] if works("bronze") == 0 else [float(bld("bronze").fire[works("bronze") - 1][0]) * heart_k(), int(bld("bronze").fire[works("bronze") - 1][1])]
+
+# --- mất đồ ---
+static func lose(bag: Dictionary) -> int:  # về trễ hoặc gục ban ngày: mất 30% đồ của chuyến đó, làm tròn lên
+	var n := 0
+	for k: String in bag:
+		n += int(bag[k])
+	var out := ceili(n * float(Data.turtle.late_loss)); var gone := out
+	while gone > 0:
+		var big := "wood" if int(bag.wood) >= int(bag.stone) else "stone"; bag[big] = int(bag[big]) - 1; gone -= 1
+	d().lost = int(d().lost) + out
+	return out
+
+# --- chặng 2: dân đi khai thác, cưỡi thú, ai đi săn ---
+static func regen() -> int: return 0 if works("kitchen") == 0 else ceili(int(bld("kitchen").regen[works("kitchen") - 1]) * (heart_k() if works("heart") > 0 else 1.0))
+static func bolt() -> Array: return [0, 0] if works("spire") == 0 else [int(bld("spire").bolt[works("spire") - 1][0]) * heart_k(), int(bld("spire").bolt[works("spire") - 1][1])]
+static func crew() -> Array:  # mỗi người dân làm nghề gì: chia đều hai chỗ đã dựng, gỗ trước
+	var n := 0 if works("home") == 0 else int(bld("home").people[works("home") - 1]); var o: Array = []; var jobs: Array = ["lumber", "quarry"].filter(func(q: String) -> bool: return works(q) > 0)
+	if jobs.is_empty(): return o
+	for i in n: o.append(jobs[i % jobs.size()])
+	return o
+static func haul(id: String) -> int: return 0 if works(id) == 0 else roundi(float(bld(id).haul[works(id) - 1]) * (1.0 + help(id)) * heart_k())
+static func no_ads() -> bool: return Progress.pack_done("noads")  # đã mua gỡ quảng cáo: bấm là nhận luôn
+static func ad_ok(place: String) -> bool: return int((d().get("ads", {}) as Dictionary).get(place, 0)) != day()
+static func ad_used(place: String) -> void:
+	if not d().has("ads"): d()["ads"] = {}
+	d().ads[place] = day()
+static func mend() -> void:  # sửa sạch mọi công trình
+	for id: String in Data.buildings.items:
+		if lv(id) > 0: st(id).broken = false; st(id).paid = {}
+	Progress.weapons_changed.emit()
+static func mount_open(id: String) -> bool:  # chỉ theo cấp chuồng hoặc trùm đã hạ, đúng như thẻ thú ghi; không kèm ngày
+	var m: Dictionary = Data.mounts.items[id]
+	return on("mount") and (not m.has("pen") or lv("pen") >= int(m.pen)) and (not m.has("flag") or d().flags.has(m.flag))
+static func mounts() -> Array: return Data.mounts.items.keys().filter(mount_open)  # thú đã mở
+static func mounted() -> bool: return works("pen") > 0 and Progress.mount_id() != "" and not d().flags.has("walk")  # đã bấm Cho nghỉ thì đi bộ
+static func hunters() -> Array: return ["roc"] + people().filter(func(k: String) -> bool: return Data.turtle.heroes.has(k))
+static func hunter() -> String:
+	var h: String = d().get("hunter", "roc")
+	return h if on("swap") and h in hunters() else "roc"
+static func hero_def() -> Dictionary: return Data.turtle.heroes[hunter()]

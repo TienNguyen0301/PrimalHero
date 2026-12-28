@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "items": {
+  "base": {
+   "name": "Róc gốc",
+   "need": "",
+   "color": "#37d0c2"
+  },
+  "forest": {
+   "name": "Lính rừng",
+   "need": "Giữ được 3 đêm",
+   "nights": 3,
+   "color": "#a6e83a"
+  },
+  "fire": {
+   "name": "Chiến binh lửa",
+   "need": "Hạ Vua Sừng Đá",
+   "flag": "won",
+   "color": "#ff8a1e"
+  },
+  "ice": {
+   "name": "Thợ săn băng",
+   "need": "Tới ngày 8",
+   "day": 8,
+   "color": "#8fe0ff"
+  },
+  "gold": {
+   "name": "Vua bộ lạc",
+   "need": "Tới ngày 12",
+   "day": 12,
+   "color": "#ffcf4a"
+  },
+  "night": {
+   "name": "Sát thủ đêm",
+   "need": "Mua ở cửa hàng",
+   "gem": 60,
+   "color": "#8a7bff"
+  },
+  "sakura": {
+   "name": "Hoa anh đào",
+   "need": "Mua ở cửa hàng",
+   "gem": 80,
+   "color": "#ff9ac4"
+  },
+  "jade": {
+   "name": "Chiến tướng ngọc",
+   "need": "Mua ở cửa hàng",
+   "gem": 120,
+   "color": "#4affb0"
+  }
+ }
+}

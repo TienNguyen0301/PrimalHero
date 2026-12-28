@@ -1,0 +1,83 @@
+{
+ "version": 1,
+ "max": 5,
+ "per": 0.25,
+ "cd_per": 0.06,
+ "items": {
+  "boulder": {
+   "name": "Sỏi khổng lồ",
+   "icon": "sk_boulder",
+   "desc": "Bắn thẳng viên sỏi to bằng người vào giữa bầy, vỡ tung thành sỏi nhỏ ghim vào từng con",
+   "cooldown": 14.0,
+   "damage": 110,
+   "chip": 18,
+   "count": 5,
+   "more": 1.0,
+   "radius": 3.2,
+   "knock": 2.2,
+   "use": 6.5
+  },
+  "rain": {
+   "name": "Mưa tên",
+   "icon": "sk_rain",
+   "desc": "Bắn một chùm tên lên trời, rơi như mưa xuống chỗ quái đông nhất",
+   "cooldown": 13.0,
+   "damage": 20,
+   "radius": 3.2,
+   "count": 6,
+   "more": 1.0,
+   "use": 6.5
+  },
+  "volley": {
+   "name": "Loạt tên xuyên",
+   "icon": "sk_volley",
+   "desc": "Bắn liền một loạt tên nỏ to, xuyên qua cả hàng quái và đẩy lùi",
+   "cooldown": 12.0,
+   "damage": 28,
+   "radius": 0.75,
+   "reach": 9.0,
+   "count": 6,
+   "more": 1.0,
+   "knock": 0.7,
+   "use": 6.5
+  },
+  "javelins": {
+   "name": "Rừng lao",
+   "icon": "sk_javelins",
+   "desc": "Ném một bó lao lên trời, cắm xuống từng con và ghim chân tại chỗ",
+   "cooldown": 12.0,
+   "damage": 42,
+   "radius": 1.2,
+   "count": 6,
+   "more": 1.0,
+   "pin": 0.9,
+   "use": 6.0
+  },
+  "whirl": {
+   "name": "Vòng xoáy boomerang",
+   "icon": "sk_whirl",
+   "desc": "Ba boomerang bay vòng quanh mình, quái lại gần là trúng, hết giờ thì bay về tay",
+   "cooldown": 13.0,
+   "damage": 20,
+   "radius": 2.1,
+   "count": 3,
+   "more": 0.5,
+   "time": 4.5,
+   "use": 3.2
+  },
+  "darts": {
+   "name": "Ba hơi độc",
+   "icon": "sk_darts",
+   "desc": "Thổi ba hơi, mỗi hơi một chùm phi tiêu độc xoè ra trước mặt, hơi cuối để lại khói độc",
+   "cooldown": 12.0,
+   "damage": 11,
+   "radius": 0.55,
+   "reach": 7.0,
+   "count": 3,
+   "fan": 7,
+   "gas": 3.0,
+   "use": 5.5
+  }
+ },
+ "heroes": {}
+}

@@ -1,0 +1,266 @@
+BEASTBACK: Bộ Lạc Cự Thú
+	Cách đọc
+		✅ đã có trong game
+		📘 có trong kịch bản, chưa làm
+		📌 đã chốt, chưa làm
+		💡 đề xuất mới, chờ duyệt
+	1. Một ngày trong game
+		Ngày: săn quái, gom gỗ đá (120 giây) ✅
+		Hoàng hôn: chạy đuổi theo linh vật (15 giây) ✅
+		Đêm: giữ làng (60 giây) ✅
+		Sáng: xây, nâng, chọn đường ✅
+		Câu hỏi chính: tham thêm chút nữa hay về?
+	2. Vùng đất và linh vật chở làng
+		Khởi đầu: Cụ Rùa ✅
+			Núi lửa phun, tro nuốt đất, bộ lạc dọn lên lưng rùa
+			Lưng tròn, 6 ô đất, quái leo từ 2–3 hướng
+			Đi chậm nên dễ đuổi kịp lúc hoàng hôn
+			Có sẵn: Lều trưởng (lều chính, sập là thua đêm đó) và vũ khí đầu tiên
+		Luật dọn làng ✅
+			Linh vật là thú khổng lồ cõng cả ngôi làng, không phải thú cưng hay thú cưỡi ✅
+			Mỗi lúc chỉ một con chở làng ✅
+			Hạ trùm thì nhặt được Đá Tim (viên đá linh vật cần để đi tiếp), đưa cho linh vật mới, sáng hôm sau cả làng dọn sang ✅
+			Không phải xây lại: công trình, cấp và đồ trong kho giữ nguyên, có thêm ô đất trống ✅
+			Game tự xếp nhà cũ vào ô đất trên lưng con mới ✅
+			Sáng đầu tiên trên lưng con mới: kéo đổi chỗ nhà miễn phí ✅
+			Con cũ đi cùng đàn, mỗi sáng đổi lại được nếu làng vừa số ô ✅
+			Thú cưỡi là loại khác: Lợn Gai, Thằn Lằn Gió, Tê Giác Con, để hero cưỡi đi săn
+		Vùng 1: Rừng Sỏi, ngày 1–5 ✅
+			Thời Đồ Đá 💡
+			Ngày 1: học chạy, tự đánh, nghe chuông thì về
+			Ngày 2: xây bàn chế tạo
+			Ngày 3: mở Chọn đường và Máy bắn đá trên lưng
+			Ngày 4: hạ Tê Giác, cứu Bụp, mở Đặt dân làng
+			Ngày 5: trùm Vua Sừng Đá
+			Thắng thì mở
+				Cả làng dọn sang lưng Ma Mút Đá ✅
+					Lưng cao: quái leo lâu hơn, chòi bắn xa hơn
+					8 ô đất, nhà dựng quanh bướu lưng
+					Lên lưng bằng vòi: chạm vòi là được nhấc lên
+					Giữ làng: rùng mình, quái đang leo rơi xuống
+				Vũ khí: ná gỗ, lao lửa 💡
+				Kỹ năng: Dậm đất 💡
+				Công trình: Lều dân, Chuồng thú ✅
+				Đồ linh vật: Mũ sừng húc ✅
+				Skin: Chiến binh lửa ✅
+				Đường vào Hang Pha Lê ✅
+		Vùng 2: Hang Pha Lê, ngày 6–13 ✅
+			Thời Đồ Xương 💡
+			Ngày 6: vào hang, mở Lán gỗ và Mỏ đá
+			Ngày 7: Mai khiên đá
+			Ngày 8: mở Cưỡi thú, Giày đá nặng, skin Thợ săn băng
+			Ngày 9: trùm giữa vùng
+			Ngày 10: Nỏ xương lớn
+			Ngày 11: mở Đổi hero
+			Ngày 12: skin Vua bộ lạc
+			Ngày 13: trùm Thạch Vương
+			Ngã rẽ: cho đàn quái con lên hay đuổi đi? ✅
+			Thắng thì mở
+				Cả làng dọn sang lưng Tê Tê Pha Lê ✅
+					Lưng dài và hẹp: quái lên từ đuôi và hai cổng hông
+					10 ô đất xếp thành một dãy phố
+					Lên lưng bằng đuôi dài kéo sát đất
+					Giữ làng: dựng vảy pha lê làm tường băng quanh làng
+				Vũ khí: cung băng, rìu băng, nỏ xương 💡
+				Kỹ năng: Khiên đá 💡
+				Công trình: Bếp lửa, Đài pha lê ✅
+				Thú cưỡi: Tê Giác Con ✅
+				Đồ linh vật: Vương miện băng ✅
+				PvP: hai ngôi làng đối đầu 💡
+		Vùng 3: Đồng Tro, ngày 14–25 ✅
+			Thời Lửa 💡
+			Ngày 6: mở Tiến hoá vũ khí ✅
+			Ngày 18: mở Sự kiện bất ngờ 📘
+			Ngày 19: trùm giữa vùng
+			Linh vật tự giúp giữ làng mỗi đêm, không cần bấm (có từ vùng 1) ✅
+			Ngày 25: trùm Gùm
+			Nguy hiểm: mưa tro, đất cháy dần, phải đổi đường về
+			Ngã rẽ: nhận Gùm vào làng hay không?
+			Thắng thì mở
+				Cả làng dọn sang lưng Ba Sừng Lửa ✅
+					Diềm cổ là bức tường lớn che phía trước
+					Lưng rộng, 12 ô đất, có chỗ cho lò rèn
+					Đi nhanh: lúc hoàng hôn có ít thời gian chạy về hơn, bù lại đi được xa hơn
+					Giữ làng: sườn nóng đỏ, quái leo lên bị bỏng
+				Vũ khí: dây bi dầu, nỏ thần lửa 💡
+				Kỹ năng: Mưa đá, Đá lăn 💡
+				Công trình: Lò rèn, Lò gạch (rào và lều thêm máu) ✅
+				Cứu được Vèo, giỏi việc kho
+		Vùng 4: Tim Núi Lửa, ngày 26–40 ✅
+			Thời Đồ Đồng 💡
+			Ngày 26: mở Quái về phe mình
+			Ngày 33: trùm giữa vùng
+			Ngày 40: trùm Hoả Gầm
+			Nguy hiểm: đất nứt, tro và đường hẹp cùng lúc
+			Thắng thì mở
+				Cả làng dọn sang lưng Rồng Sấm ✅
+					Lưng dài nhất, làng dựng hai bên lối giữa
+					14 ô đất, có bệ cho Tượng Tim
+					Lên lưng bằng cổ dài cúi xuống đất
+					Giữ làng: gai lưng hút sét, đánh quái đang leo
+				Vũ khí: cung sừng sét, boomerang xương 💡
+				Kỹ năng: Gai đá cho mọi hero 💡
+				Công trình: Tượng Tim (mọi công trình và dân mạnh hơn), Tháp đồng phun lửa ✅
+				Cứu được Gầm, giỏi việc rào
+				Đường tới Đất Xanh
+		Vùng 5: Đất Xanh, ngày 41–45 ✅
+			Thời Bộ Lạc Lớn
+			Chuỗi 5 nhiệm vụ dựng làng mới
+			Thử thách cuối: giữ làng 3 đêm liền, sập lều thì giữ lại từ đêm đầu
+			Thắng thì mở
+				Cả làng dọn sang lưng Hươu Thần
+					Gạc là tán cây lớn che trên đầu làng
+					14 ô đất trên lưng
+					Giữ làng: rễ cây tự vá rào và lều
+				Vũ khí: ống thổi độc
+				Các chế độ chơi sau khi phá đảo
+	3. Mở khoá theo cấp làng 💡
+		Cấp tối đa theo vùng: 3, 5, 7, 10 📘
+		Ô đất: kịch bản 6, 8, 10, 12; nay theo lưng linh vật 6, 8, 10, 12, 14, 16 💡
+		Cấp 1: bàn chế tạo, hàng rào
+		Cấp 2: kho, chòi ném đá
+		Cấp 3: ô kỹ năng thứ nhất, đủ điều kiện gặp trùm vùng 1
+		Cấp 4: lều dân, chuồng thú, Lợn Gai
+		Cấp 5: lán gỗ, mỏ đá, Thằn Lằn Gió
+		Cấp 6: bếp lửa, đài pha lê, ô kỹ năng thứ hai
+		Cấp 7: lò rèn, tiến hoá vũ khí bậc cao
+		Cấp 8: dân thứ tư, ô thứ năm để gắn đồ lên linh vật
+		Cấp 9: ô kỹ năng thứ ba, tháp đồng
+		Cấp 10: Tượng Tim, đủ điều kiện gặp Hoả Gầm
+	4. Các thứ nâng cấp được
+		Công trình: cấp 1–5 ✅
+			Bàn chế tạo: vũ khí mạnh thêm tới 120%
+			Kho: mang từ 50 lên 240 món
+			Chòi: từ 10 lên 68 sát thương mỗi giây
+			Hàng rào: từ 200 lên 2.600 máu
+			Lều dân: từ 1 lên 5 dân
+		Vũ khí: 6 loại, mỗi loại 8 bậc, 10 cấp lên 1 bậc ✅
+			Đổi hình ở cấp 5
+		Kỹ năng: cấp 1–5, mỗi cấp mạnh thêm 25% ✅
+		Thú cưỡi: cấp 1–5 ✅
+		Linh vật chở làng: cấp 1–5 💡
+			Cấp 1: chở làng, có cách giữ làng riêng
+			Cấp 2: Lều trưởng thêm máu
+			Cấp 3: lưng mọc thêm 1 ô đất
+			Cấp 4: chờ người chơi lâu hơn lúc hoàng hôn
+			Cấp 5: trên lưng mọc thêm cây, suối, tượng cổ
+	5. Đi hết các vùng thì làm gì
+		Hai cái kết ✅
+			Đất Xanh của riêng ta
+			Đất Xanh của muôn loài: nhận quái ở cả hai ngã rẽ
+			Chơi lại để xem kết còn lại
+		Mở ngay khi tới đích
+			Hành trình mới 📘
+				Giữ hero, linh vật và đồ trang trí
+				Vòng 2: quái biết phối hợp 💡
+				Vòng 3: đêm có hai trùm 💡
+				Vòng 4: mỗi vùng có một điều khác thường, ví dụ đêm dài gấp đôi 💡
+				Vòng 5: kiểu lưng đặc biệt, chỉ có ở vòng này 💡
+			Đêm vô tận 📘
+				Mỗi 5 đợt một trùm 💡
+				Bảng xếp hạng tuần
+			Thử thách trùm 💡
+				Đánh lại 4 trùm bản khó
+				Thắng thì nhận mảnh để nâng cấp linh vật
+			Vùng theo mùa 📘
+				Mùa gợi ý: Đầm Độc, Biển Băng, Sa Mạc Xương 💡
+				Mỗi mùa một trùm, một linh vật chở làng mới, hai vũ khí 💡
+			Thăm làng bạn bè 📘
+			Liên minh 20 người, cùng đánh trùm tuần 💡
+		Cấp bộ lạc sau cấp 10 💡
+			Cấp 11: Hành trình mới, Đêm vô tận
+			Cấp 15: Thử thách trùm
+			Cấp 20: Liên minh
+			Cấp 25: làng thứ hai trên lưng một linh vật khác, đi song song
+			Cấp 30: nối cầu giữa hai linh vật, dân qua lại hai làng
+			Cấp 40: vũ khí bậc 8 Cự Thú
+			Cấp 50: danh hiệu và Lều trưởng vàng
+		Một ngày của người đã phá đảo 💡
+			Nhận quà, làm 3 việc nhỏ
+			Đánh 3–5 trận PvP
+			Một lượt vùng theo mùa
+			Chơi Đêm vô tận để phá kỷ lục, hoặc đi tiếp Hành trình mới
+	6. PvP: hai ngôi làng đối đầu 💡
+		Hai linh vật chở làng đi sát nhau, hero nhảy sang làng địch
+		Mở sau khi thắng vùng 2
+		Máy điều khiển làng của người kia, họ không cần đang online
+		Trận 90 giây, phá Lều trưởng là thắng
+		Con này mạnh hơn con kia khoảng 15%
+			Ma Mút thắng Tê Tê
+			Tê Tê thắng Ba Sừng
+			Ba Sừng thắng Ma Mút
+		Bên bị đánh không mất đồ, có lượt phục thù
+		Hạng: Gỗ, Đá, Xương, Pha Lê, Rồng
+		Giải tuần: đồ của ai cũng được tính cùng một cấp
+		Thưởng: Cúp, Vỏ Sò (tiền kiếm được khi chơi), đồ trang trí theo hạng
+	7. Bảng xếp hạng 💡
+		Hành trình: đi tới ngày nào, vùng nào
+			Mở từ đầu game, không làm mới
+		Đêm vô tận: giữ làng được bao nhiêu đợt 📘
+			Mở khi tới Đất Xanh, làm mới mỗi tuần
+		PvP: số Cúp, chia hạng Gỗ tới Rồng
+			Mở khi thắng vùng 2, làm mới mỗi mùa khoảng 6 tuần
+		Liên minh: tổng sát thương lên trùm tuần
+			Mở ở cấp bộ lạc 20, làm mới mỗi tuần
+		Để người mới không nản
+			Nhóm khoảng 50 người gần ngang sức
+			Tab Bạn bè và tab Toàn server riêng
+			Hiện khoảng cách tới người ngay trên mình
+		Thưởng
+			Vỏ Sò, khung tên, cờ, kiểu trang trí lưng linh vật
+			Không thưởng sức mạnh
+		Thứ tự làm
+			Trước: kỷ lục của chính mình, lưu trên máy
+			Sau: bảng Hành trình, Đêm vô tận (cần máy chủ, chống gian lận)
+			Cuối: PvP và Liên minh, khi đủ người chơi
+	8. Cửa hàng
+		Hôm nay: quà miễn phí và 5 món đổi mỗi ngày ✅
+		Rương gỗ và rương pha lê, ghi rõ tỉ lệ ✅
+		Trang trí: skin, mai rùa, yên thú, kiểu lều ✅
+		Nạp Ngọc Rùa (tiền mua bằng tiền thật): 25.000đ, 129.000đ, 249.000đ (đang mua thử) ✅
+		Tân thủ 49.000đ, gỡ quảng cáo 79.000đ (đang mua thử) ✅
+		Kiểu lưng linh vật: màu da, cây cối, cờ; chỉ để đẹp, không mạnh thêm 💡
+		Thẻ mùa: mua một lần, chơi cả mùa để nhận dần quà 📘
+		Không bán linh vật, không bán món nào làm người nạp tiền mạnh hơn hẳn
+	9. Doanh thu
+		Hiện tại: 0 đồng
+		Quảng cáo tự chọn xem
+			Linh vật chờ thêm 20 giây
+			Lấy lại đồ rơi khi về trễ
+			Sửa làng miễn phí
+		Mua một lần: gói tân thủ, gỡ quảng cáo, thêm thợ
+		Trang trí bằng Ngọc
+		Thẻ mùa, khi đã có người chơi đều
+	10. Vì sao người chơi quay lại
+		Mỗi 4 phút: xong một ngày, làng to thêm
+		Mỗi ngày: quà sáng, đồ dân làm, 3 việc nhỏ
+		Mỗi tuần: trùm, linh vật mới, giải PvP
+		Mỗi mùa, khoảng 6 tuần: vùng, trùm và linh vật mới
+		Thích ngôi làng của mình: làng tự xây, dân có tên
+		Muốn biết sắp có gì: bản đồ hiện hình đen của linh vật sắp mở, hai cái kết
+		Bạn bè: thăm làng, phục thù, liên minh
+	11. Mốc phát triển
+		Mốc 1: Bản đang chạy (đang ở đây)
+			Vùng 1 và 2 đã chạy trên web
+			Qua khi: chơi không giật trên điện thoại thật
+		Mốc 2: Linh vật đầu tiên
+			Ma Mút Đá trước, rồi Tê Tê Pha Lê
+			Bộ vũ khí cổ đại
+			Kỷ lục cá nhân trên máy
+			Qua khi: người chơi hiểu ngay vì sao đổi linh vật
+		Mốc 3: Người lạ chơi thử
+			Giảm dung lượng tải dưới 50 MB
+			Qua khi: 80% người chơi chơi hết ngày đầu, 35% quay lại hôm sau
+		Mốc 4: Ra mắt nhỏ
+			Cổng game web trước, rồi Google Play
+			Qua khi: 30% tự bấm xem quảng cáo
+		Mốc 5: Trọn 40 ngày
+			Vùng 3, vùng 4, Ba Sừng Lửa, Rồng Sấm, hai cái kết
+			Qua khi: đủ 2–3 tuần chơi
+		Mốc 6: Sau phá đảo và PvP
+			Đất Xanh, Hươu Thần, Hành trình mới, Đêm vô tận
+			Máy chủ, tài khoản, chống gian lận, bảng xếp hạng
+			Qua khi: ai cũng tìm được đối thủ gần bằng sức
+		Mốc 7: Ra vùng mới đều đặn
+			Vùng theo mùa, thẻ mùa, liên minh
+			Qua khi: tiền kiếm được nhiều hơn tiền chạy quảng cáo

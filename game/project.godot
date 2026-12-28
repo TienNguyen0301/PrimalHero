@@ -1,0 +1,51 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/name="Beastback: Bộ Lạc Cự Thú"
+config/version="0.3.0"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="primal-hero"
+run/main_scene="res://scenes/boot/rua.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://assets/ui/lobby/app_icon.png"
+boot_splash/bg_color=Color(0.125, 0.169, 0.161, 1)
+boot_splash/show_image=false
+
+[autoload]
+Data="*res://scripts/services/data_db.gd"
+Audio="*res://scripts/services/audio.gd"
+Progress="*res://scripts/progression/progress.gd"
+Services="*res://scripts/services/services.gd"
+Frame="*res://scripts/ui/frame.gd"
+
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/size/window_width_override.pc=540
+window/size/window_height_override.pc=960
+window/handheld/orientation=1
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+
+[layer_names]
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+3d_physics/layer_3="enemy"
+3d_physics/layer_4="hitbox"
+
+[physics]
+common/physics_ticks_per_second=60
+common/physics_interpolation=false
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.23, 0.36, 0.25, 1)
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=2048

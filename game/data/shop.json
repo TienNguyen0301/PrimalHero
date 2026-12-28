@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "earn": {
+  "night": 15,
+  "night_day": 3,
+  "goal": 8,
+  "chest": 20,
+  "boss_gem": 20,
+  "mile": {
+   "3": 10,
+   "5": 10,
+   "8": 15,
+   "10": 15,
+   "13": 20
+  },
+  "mile_every": 5,
+  "mile_gem": 10
+ },
+ "cost": {
+  "weapon": 20,
+  "mount": 45,
+  "tgear": 45
+ },
+ "gift": [
+  {
+   "gold": 25
+  },
+  {
+   "gold": 15,
+   "wood": 15
+  },
+  {
+   "gold": 15,
+   "stone": 15
+  },
+  {
+   "gold": 20,
+   "gem": 3
+  }
+ ],
+ "swap": {
+  "gem": 10,
+  "gold": 120
+ },
+ "deals": 5,
+ "deal": {
+  "wood": {
+   "n": 40,
+   "gold": 18
+  },
+  "stone": {
+   "n": 40,
+   "gold": 22
+  },
+  "gear1": {
+   "n": 3,
+   "off": 0.7,
+   "new": 25
+  },
+  "gear2": {
+   "n": 5,
+   "off": 0.7,
+   "new": 25
+  },
+  "weapon": {
+   "gold": 80
+  },
+  "sp": {
+   "gold": 120
+  },
+  "pack": {
+   "n": 120,
+   "gem": 8
+  },
+  "gear3": {
+   "n": 9,
+   "gem": 10
+  }
+ },
+ "chests": {
+  "wood": {
+   "name": "Rương gỗ",
+   "icon": "ch_wood",
+   "n": 1,
+   "gold": 30,
+   "ad": true,
+   "rates": [
+    0.7,
+    0.25,
+    0.05
+   ],
+   "lv": [
+    3,
+    5,
+    9
+   ]
+  },
+  "crystal": {
+   "name": "Rương pha lê",
+   "icon": "ch_crystal",
+   "n": 3,
+   "gem": 30,
+   "rates": [
+    0.0,
+    0.7,
+    0.3
+   ],
+   "lv": [
+    3,
+    5,
+    9
+   ]
+  }
+ },
+ "decor": {
+  "skin": [
+   "night",
+   "sakura",
+   "jade"
+  ],
+  "shell": [
+   "shell_jade",
+   "shell_lava"
+  ],
+  "saddle": [
+   "sad_red",
+   "sad_royal"
+  ],
+  "tent": [
+   "tent_red",
+   "tent_star"
+  ]
+ },
+ "decor_name": {
+  "skin": "Skin",
+  "shell": "Mai rùa",
+  "saddle": "Yên thú",
+  "tent": "Kiểu lều"
+ },
+ "looks": {
+  "shell_jade": {
+   "name": "Mai ngọc xanh",
+   "gem": 80,
+   "icon": "lk_shell_jade"
+  },
+  "shell_lava": {
+   "name": "Mai dung nham",
+   "gem": 120,
+   "icon": "lk_shell_lava"
+  },
+  "sad_red": {
+   "name": "Yên đỏ lửa",
+   "gem": 40,
+   "icon": "lk_sad_red"
+  },
+  "sad_royal": {
+   "name": "Yên hoàng gia",
+   "gem": 60,
+   "icon": "lk_sad_royal"
+  },
+  "tent_red": {
+   "name": "Lều cờ đỏ",
+   "gem": 40,
+   "icon": "lk_tent_red",
+   "tint": "#ff8f7a"
+  },
+  "tent_star": {
+   "name": "Lều trời sao",
+   "gem": 60,
+   "icon": "lk_tent_star",
+   "tint": "#8f9cff"
+  }
+ },
+ "packs": [
+  {
+   "id": "starter",
+   "name": "Gói tân thủ",
+   "icon": "pk_starter",
+   "vnd": 49000,
+   "once": true,
+   "give": {
+    "gem": 80,
+    "gold": 300
+   },
+   "gear": 9,
+   "text": "80 Ngọc Rùa · 300 Vỏ Sò\n1 trang bị +9 cấp · mua 1 lần"
+  },
+  {
+   "id": "noads",
+   "name": "Gỡ quảng cáo",
+   "icon": "pk_noads",
+   "vnd": 79000,
+   "once": true,
+   "give": {},
+   "text": "Nhận quà liền\nMua 1 lần"
+  },
+  {
+   "id": "gem1",
+   "name": "Túi ngọc",
+   "icon": "pk_gem1",
+   "vnd": 25000,
+   "give": {
+    "gem": 50
+   },
+   "text": "50 Ngọc Rùa"
+  },
+  {
+   "id": "gem2",
+   "name": "Hũ ngọc",
+   "icon": "pk_gem2",
+   "vnd": 129000,
+   "give": {
+    "gem": 300
+   },
+   "text": "300 Ngọc Rùa"
+  },
+  {
+   "id": "gem3",
+   "name": "Rương ngọc",
+   "icon": "pk_gem3",
+   "vnd": 249000,
+   "give": {
+    "gem": 650
+   },
+   "text": "650 Ngọc Rùa"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "kill",
+   "text": "Hạ # quái",
+   "n": 10,
+   "grow": 2,
+   "icon": "target",
+   "give": {
+    "gold": 8
+   }
+  },
+  {
+   "id": "gather",
+   "text": "Nhặt # gỗ, đá",
+   "n": 20,
+   "grow": 2,
+   "icon": "wood",
+   "give": {
+    "gold": 6
+   }
+  },
+  {
+   "id": "build",
+   "text": "Xây hoặc nâng # nhà",
+   "n": 1,
+   "icon": "hammer",
+   "give": {
+    "gold": 8
+   }
+  },
+  {
+   "id": "up",
+   "text": "Nâng cấp # món đồ",
+   "n": 1,
+   "icon": "up_green",
+   "give": {
+    "gold": 8
+   }
+  },
+  {
+   "id": "combo",
+   "text": "Hạ liền # quái",
+   "n": 5,
+   "icon": "hit",
+   "give": {
+    "gold": 8
+   }
+  }
+ ],
+ "tasks_all": {
+  "gem": 2
+ },
+ "seven": [
+  {
+   "gold": 20
+  },
+  {
+   "wood": 20,
+   "stone": 20
+  },
+  {
+   "gem": 3
+  },
+  {
+   "gold": 35
+  },
+  {
+   "wood": 40,
+   "stone": 40
+  },
+  {
+   "gem": 5
+  },
+  {
+   "chest": "crystal"
+  }
+ ]
+}

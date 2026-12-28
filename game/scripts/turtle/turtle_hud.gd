@@ -1,0 +1,350 @@
+class_name TurtleHud
+extends Hud
+## HUD chế độ Lưng Rùa: bao đồ hoặc kho, đồng hồ ngày/đêm, máu Lều trưởng, cảnh báo quái ngoài mép màn hình, chữ lớn khi đổi pha.
+var tw: TurtleWorld
+var _bag: Control
+var _tags: Control
+var _names: Control
+var _pa: float = 0.0  # độ hiện của thanh góp đồ
+var _pk: float = 0.0
+var _pn: String = ""
+var _clock: Control
+var _tent: Control
+var _edge: Control
+var _big: Control
+var _big_t: float = 0.0
+var _big_a: String = ""
+var _big_b: String = ""
+var _lost: String = ""
+
+func _new_coach() -> Coach: return TurtleCoach.new()
+func _slot_ids() -> Array:
+	return [Progress.s.load.stone, Progress.s.load.b1, Progress.s.load.b2]
+func _spare(_i: int) -> bool: return Progress.s.weapons.keys().any(func(q: String) -> bool: return not Progress.s.load.values().has(q))  # ô trống vì đã tháo, không phải chưa có đồ
+
+func _ready() -> void:
+	tw = world as TurtleWorld; super(); (_gold.get_parent() as Control).visible = false; var sa := UiKit.safe(self)
+	_bag = _pane(Control.PRESET_CENTER_RIGHT, -176 - sa.z, -170, 168, 300, _draw_bag); _qbox.visible = false; _pause.visible = false; _clock = _pane(Control.PRESET_TOP_RIGHT, -440 - sa.z, 192 + sa.y, 424, 64, _draw_clock); _tent = _pane(Control.PRESET_CENTER_TOP, -430, 280 + sa.y, 860, 96, _draw_tent)
+	_tags = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_tags); move_child(_tags, 0); _names = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_names); move_child(_names, 0); _edge = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_edge); _big = _pane(Control.PRESET_CENTER_TOP, -520, 480 + sa.y, 1040, 300, _draw_big)
+	_boss.offset_top = 388 + sa.y; _boss.offset_bottom = 518 + sa.y; _toasts.offset_top = 640 + sa.y
+	_zone(_clock, Rect2(0, 0, 424, 64), "journey"); _act.custom_minimum_size = Vector2(330, 104); _act.grow_horizontal = Control.GROW_DIRECTION_BOTH; _at(_act, -165, -652 - sa.w, 330, 104); _act.add_theme_font_size_override("font_size", 32); _act.add_theme_constant_override("icon_max_width", 60); _card = _pane(Control.PRESET_CENTER_TOP, -400, 640 + sa.y, 800, 176, _draw_card); Progress.loot.connect(_on_loot)
+	_slots.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT); _at(_slots, -480 - sa.z, -540 - sa.w, 480, 540); _purse = _pane(Control.PRESET_TOP_RIGHT, -440 - sa.z, 40 + sa.y, 424, 144, _draw_purse); _zone(_purse, Rect2(0, 0, 424, 68), "topup"); _zone(_purse, Rect2(0, 76, 424, 68), "village")
+	_bottom(sa)
+	for i in 2: var ra := SideRail.new(); ra.right = i == 1; ra.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT if i else Control.PRESET_TOP_LEFT); add_child(ra); _at(ra, -136 - sa.z if i else 12 + sa.x, 276 + sa.y, SideRail.W, 0); ra.pick.connect(func(n: String) -> void: open_screen.emit(n)); _rails.append(ra)
+	_fly = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_fly)
+	tw.banner.connect(func(a: String, b: String) -> void: _big_a = a; _big_b = b; _big_t = 2.6); tw.lost_items.connect(func(n: int, why: String) -> void: _big_a = why; _big_b = "Chim cõng về, rơi mất %d món" % n if n > 0 else "Chim cõng về làng"; _big_t = 3.4)
+
+var _purse: Control
+var _rails: Array[SideRail] = []
+var _rail_t: float = 0.0
+func _run_rails(dt: float) -> void:  # chỉ hiện lúc ở làng ban ngày; đi săn và ban đêm thì cất để khỏi vướng
+	var on := tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and Late.full and _coach._step > 0
+	for ra in _rails: ra.visible = on
+	_toast_w = 590.0 if on else 720.0  # có hai cột nút thì dòng báo nằm gọn ở giữa
+	if on and tw.player and tw.player.is_inside_tree():
+		for ra in _rails: ra.modulate.a = move_toward(ra.modulate.a, 0.22 if _under(ra) else 1.0, dt * 5.0)  # có thứ cần nhìn ở dưới thì cột mờ đi, vẫn bấm được
+	_rail_t -= dt
+	if not on or _rail_t > 0.0: return
+	_rail_t = 0.4; _rails[0].show_items([["tasks", "quest", "Nhiệm vụ", Tasks.ready()], ["event", "camp", "Sự kiện", Tasks.nights_ready()]]); var l: Array = []
+	if Data.shop.packs.any(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id)): l.append(["offer", "pk_starter", "Ưu đãi", 0])
+	l.append(["topup", "pk_gem2", "Nạp ngọc", 0])
+	if Progress.gift_ready(): l.append(["gift", "ch_wood", "Quà ngày", 1])
+	_rails[1].show_items(l)
+const SMALL := 0.74  # cụm kỹ năng thu nhỏ, nép trên góc phải thanh điều hướng
+func _bottom(sa: Vector4) -> void:  # thanh điều hướng như trong các màn, cụm kỹ năng ngồi ngay trên nó
+	_tools = Control.new(); _tools.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT); var vs := get_viewport_rect().size; var w := minf(Screen.MAX_W, vs.x); _at(_tools, (vs.x - w) * 0.5, -Screen.NAV_H - sa.w, w, Screen.NAV_H); _tools.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_tools)
+	_tools.draw.connect(func() -> void: _tools.draw_texture_rect(Data.tex("kit4/nav_slim"), Rect2(0, 0, w, Screen.NAV_H), false)); _nav = Screen.nav(_tools, w, Screen.NAV_H, "", func(n: String) -> void: open_screen.emit(n))
+	_new = Control.new(); _new.mouse_filter = Control.MOUSE_FILTER_IGNORE; _new.size = _tools.size; _tools.add_child(_new); _new.draw.connect(_draw_new)
+	var c := Vector2(-126 - sa.z, -Screen.NAV_H - 112 - sa.w); var o := Vector2(124.5, 124.5) * N
+	_at(_skill, c.x - o.x, c.y - o.y, 285, 289); _skill.pivot_offset = o; _skill.scale = Vector2.ONE * SMALL; _at(_slots, c.x - ARC.x, c.y - ARC.y, 480, 540); _slots.pivot_offset = ARC; _slots.scale = Vector2.ONE * SMALL; joy.lift = 186.0; _taps(c)
+func _on_button(p: Vector2) -> bool:  # chạm khung đá, túi đồ hay kẽ giữa các ô kỹ năng cũng không thành cần di chuyển
+	return _tools.get_global_rect().has_point(p) or _skills_r().has_point(p) or (_bag.visible and _bag.get_global_rect().has_point(p)) or super(p)
+func _skills_r() -> Rect2:  # cả cụm vòng kỹ năng và ba ô vũ khí
+	var z := _slots.get_global_transform().get_scale().x; var c := _slots.get_global_transform() * ARC; return Rect2(c - Vector2(282, 282) * z, Vector2(282 + 146, 282 + 146) * z)
+func _taps(c: Vector2) -> void:  # vùng chạm của vòng kỹ năng và ba ô vũ khí: chạm là dùng ngay; nút quảng cáo lúc hoàng hôn nằm ngay trên cụm này
+	for i in 4:
+		var q := ARC if i == 0 else ARC + Vector2.from_angle(deg_to_rad([191.0, 235.0, 279.0][i - 1])) * 216.0; var s := 270.0 if i == 0 else 128.0
+		var b := Control.new(); b.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.name = "tap_%d" % i; b.position = q - Vector2(s, s) * 0.5; b.size = Vector2(s, s); b.set_meta("k", 1.0); b.set_meta("ok", true); _slots.add_child(b); _tap.append(b)
+		b.draw.connect(func() -> void:  # quầng nháy báo đã chạm: vàng là tung được, xám là đang hồi
+			var k: float = b.get_meta("k"); var ok: bool = b.get_meta("ok")
+			if k < 1.0: b.draw_arc(b.size * 0.5, s * (0.44 + 0.16 * k), 0, TAU, 48, Color(UiKit.AMBER if ok else Color("#9aa69e"), 1.0 - k), 12.0 * (1.0 - k) + 2.0, true))
+	_ad = UiKit.icon_button("", _on_act, 150); _ad.name = "ad"; _ad.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT); add_child(_ad); _at(_ad, -174 - UiKit.safe(self).z, c.y - 400, 158, 178); _ad.visible = false; _ad.draw.connect(_draw_ad)
+var _tap: Array[Control] = []
+func _input(e: InputEvent) -> void:  # bắt chạm trực tiếp để ngón thứ hai bấm được trong lúc ngón kia đang giữ cần di chuyển
+	if e is InputEventScreenTouch and e.pressed and not get_tree().paused and not (_ad.visible and _ad.get_global_rect().has_point(e.position)):
+		for i in _tap.size():
+			if _tap[i].is_visible_in_tree() and _tap[i].get_global_rect().get_center().distance_to(e.position) < _tap[i].get_global_rect().size.x * 0.5: _use(i); break
+	super(e)
+func _use(i: int) -> void:
+	if world.player == null: return
+	var id: String = "" if i == 0 else _slot_ids()[i - 1]
+	if i > 0 and id == "": open_screen.emit("weapon"); return  # ô trống thì chưa có gì để dùng: mở chỗ gắn vũ khí
+	var ok := world.player.use_skill() if i == 0 else world.player.combat.use(id); var b := _tap[i]; b.set_meta("ok", ok); Audio.sfx("ui_bam", 0.7 if ok else 0.35)
+	create_tween().tween_method(func(k: float) -> void: b.set_meta("k", k); b.queue_redraw(), 0.0, 1.0, 0.28)
+var _ad: Button
+func _draw_ad() -> void:  # xem quảng cáo thì rùa chờ thêm: icon nhún nhẹ, dưới là số giây được thêm
+	var z := 1.0 + 0.06 * sin(Time.get_ticks_msec() * 0.007); var o := Vector2(79, 70); _ad.draw_circle(o, 78, Color(1.0, 0.80, 0.36, 0.20 + 0.10 * sin(Time.get_ticks_msec() * 0.007)))
+	_ad.draw_texture_rect(Data.icon("cooldown" if Tribe.no_ads() else "ad"), Rect2(o - Vector2(66, 66) * z, Vector2(132, 132) * z), false); _ad.draw_style_box(UiKit.box(Color("#b8322a"), 22, 3, UiKit.CREAM, 0), Rect2(24, 128, 110, 46))
+	_ad.draw_string(UiKit.bold, Vector2(24, 162), "+20s", HORIZONTAL_ALIGNMENT_CENTER, 110, 32, Color.WHITE)
+var _tools: Control
+var _nav: HBoxContainer
+
+const ARC := Vector2(307, 311)  # tâm vòng kỹ năng trong khung các ô
+func _draw_slots() -> void:  # ba ô đá, bom uốn quanh vòng kỹ năng ở góc phải
+	if world.player == null: return
+	var i := 0
+	for id: String in _slot_ids():
+		var c := ARC + Vector2.from_angle(deg_to_rad([191.0, 235.0, 279.0][i])) * 216.0; i += 1; var own := id != ""; var lv := Progress.sub_lv(id) if own else 0; var col := UiKit.tier_hue(UiKit.WP + Progress.tier(id)) if own else Color("#5c6660")
+		_slots.draw_circle(c, 62, Color("#0b1310")); _slots.draw_circle(c, 56, Color("#26352e")); _slots.draw_arc(c, 57, 0, TAU, 40, col, 6, true)
+		if not own and _spare(i - 1): _text(_slots, c + Vector2(-60, 16), "Trống", 120, 28, Color("#8d9a90")); continue
+		if not own: _slots.draw_texture_rect(Data.icon("lock"), Rect2(c - Vector2(25, 25), Vector2(50, 50)), false, Color(0.75, 0.78, 0.75)); continue
+		_slots.draw_texture_rect(Data.icon(Data.weapon(id).icon), Rect2(c - Vector2(37, 42), Vector2(74, 74)), false)
+		var k := clampf(float(world.player.combat.cd.get(id, 0.0)) / Progress.weapon_cd(id), 0, 1)
+		if k > 0.02: _slots.draw_arc(c, 57, -PI / 2, -PI / 2 + TAU * k, 32, Color(0.04, 0.07, 0.06, 0.85), 7, true)
+		_text(_slots, c + Vector2(-60, 56), str(lv), 120, 38, UiKit.AMBER)
+
+## Bốn món ở góc phải trên, hai hàng: Vỏ Sò, Ngọc, gỗ, đá (trong kho cộng với đang vác). Nhặt được gì thì món đó bay từ hero lên đúng ô, tới nơi số mới tăng và nảy một nhịp.
+const RES := ["gold", "gem", "wood", "stone"]
+const FLY := 0.62
+var _pn2: Array = []
+var _pp: Array = [0.0, 0.0, 0.0, 0.0]
+var _fly: Control
+var _air: Array = []  # [món, số lượng, tuổi, điểm xuất phát, điểm uốn]
+func _sum(i: int) -> int: return Progress.have(RES[i]) + (int(tw.bag[RES[i]]) if i > 1 else 0)
+func _shown(i: int) -> int: return maxi(0, _sum(i) - _air.reduce(func(a: int, q: Array) -> int: return a + (int(q[1]) if q[0] == i else 0), 0))
+var _vw: Array = [-1.0, -1.0, -1.0, -1.0]  # số đang hiện: tiêu tiền thì tụt dần, nhặt thêm thì đã có hình bay lên lo
+func _drain(dt: float) -> void:
+	for i in 4: var to := float(_shown(i)); _vw[i] = to if _vw[i] < 0.0 or to >= _vw[i] else move_toward(_vw[i], to, dt * maxf(12.0, (_vw[i] - to) * 5.0))
+func _spot_of(i: int) -> Vector2: return Vector2(12.0 + 216.0 * (i % 2), 5.0 + 76.0 * floorf(i / 2.0))
+func _draw_purse() -> void:
+	for i in 4:
+		_chip(_purse, Rect2(216.0 * (i % 2), 76.0 * floorf(i / 2.0), 208, 68))
+		var o := _spot_of(i)
+		if float(_pp[i]) > 0.05: _purse.draw_circle(o + Vector2(30, 30), 44, Color(1.0, 0.86, 0.45, 0.45 * float(_pp[i])))
+		_purse.draw_texture_rect(Data.icon(Data.RES_ICON[RES[i]]), Rect2(o, Vector2(58, 58)).grow(10.0 * float(_pp[i])), false); var t := _short(ceili(_vw[i])); var fs := 38
+		while UiKit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > (84.0 if i < 2 else 126.0): fs -= 1
+		_num(_purse, o.x + 66, o.y + 42, t, fs, UiKit.CREAM.lerp(Color("#ffe27a"), float(_pp[i])))
+		if i < 2: UiKit.plus(_purse, Vector2(216.0 * (i % 2) + 183.0, o.y + 29), 18.0)  # chỉ Vỏ Sò và Ngọc nạp được
+
+func _toss(i: int, n: int) -> void:  # n món vừa có: tối đa 5 hình, dồn dập quá thì gộp vào hình đang bay
+	if tw.player == null or not tw.player.is_inside_tree(): _pp[i] = 1.0; return
+	var z := _fly.size / get_viewport_rect().size; var from := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 1.3) * z
+	if _over(): from = Screen.tap * z  # nhận quà trong thẻ nổi: bay ra từ chỗ vừa bấm
+	var k := mini(n, 5)
+	if _air.size() + k > 18:
+		for q: Array in _air:
+			if q[0] == i: q[1] += n; return
+		k = 1
+	for j in k:
+		var a := from + Vector2(randf_range(-46, 46), randf_range(-34, 20)); var b := _purse.position + _spot_of(i) + Vector2(30, 30)
+		_air.append([i, n / k + (1 if j < n % k else 0), -0.055 * j, a, a.lerp(b, 0.35) + Vector2(randf_range(-190, 60), randf_range(-60, 90))])
+func _over() -> bool: return get_parent().get_children().any(func(c: Node) -> bool: return c is Screen and not c.is_queued_for_deletion())  # đang có thẻ nổi hay màn khác mở
+func _run_air(dt: float) -> void:
+	var up := (not _air.is_empty() or _pp.any(func(k: float) -> bool: return k > 0.05)) and _over(); _purse.z_index = 40 if up else 0; _fly.z_index = 50 if up else 0  # có thẻ đang che thì ô tiền và hình bay nổi lên trên, không bị khuất
+	for q: Array in _air.duplicate():
+		q[2] += dt
+		if q[2] >= FLY: _air.erase(q); _pp[q[0]] = 1.0
+func _draw_fly() -> void:
+	for q: Array in _air:
+		if q[2] < 0.0: continue
+		var b := _purse.position + _spot_of(q[0]) + Vector2(30, 30); var tex := Data.icon(Data.RES_ICON[RES[q[0]]])
+		for g in 4:  # hình chính và ba bóng mờ kéo sau
+			var t := clampf((float(q[2]) - 0.028 * (3 - g)) / FLY, 0.0, 1.0); var e := t * t * (1.6 - 0.6 * t); var p := (q[3] as Vector2).lerp(q[4], e).lerp((q[4] as Vector2).lerp(b, e), e)
+			var s := lerpf(92.0, 60.0, e) * (0.55 + 0.15 * g) * minf(1.0, 0.5 + t * 4.0); _fly.draw_texture_rect(tex, Rect2(p - Vector2(s, s) * 0.5, Vector2(s, s)), false, Color(1, 1, 1, [0.14, 0.24, 0.38, 1.0][g]))
+static func _short(n: int) -> String:  # 9999, 15k, 15,3k, 240k, 15m; luôn làm tròn xuống để không báo nhiều hơn số thật có
+	if n < 10000: return str(n)
+	var u := 1000 if n < 1000000 else 1000000; var t := n / (u / 10); return (str(t / 10) if t >= 1000 or t % 10 == 0 else "%d,%d" % [t / 10, t % 10]) + ("k" if u == 1000 else "m")
+
+func _pane(pre: int, x: float, y: float, w: float, h: float, cb: Callable) -> Control:
+	var c := Control.new(); c.set_anchors_and_offsets_preset(pre); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(c); c.draw.connect(cb)
+	if pre != Control.PRESET_FULL_RECT: _at(c, x, y, w, h)
+	return c
+
+func _q() -> void:
+	if tw == null or tw.cyc == null: return
+	var t := ""; var ic := "quest"; var g := tw.goal_now()
+	if tw.at == "back":
+		if tw.cyc.phase == DayCycle.P.NIGHT:
+			var n := tw.waves.size() + tw.enemies.size(); t = "Hạ %s!" % Tribe.boss_name() if Tribe.boss_night() else "Giữ Lều trưởng, còn %d quái" % n; ic = "camp"
+		else: t = tw.guide.goal.get("text", "Xuống đất săn đồ"); ic = "hammer" if tw.guide.goal.has("plot") else "boot"
+	elif tw.cyc.phase == DayCycle.P.DUSK: t = "Chạy tới đuôi %s!" % Beast.word(); ic = "warn"
+	elif tw.bag_n() >= Tribe.cap(): t = "Bao đầy! Về %s cất đồ" % Beast.word(); ic = "bag"
+	elif g.is_empty(): t = tw.def.get("after", ""); ic = "check"
+	else:
+		t = String(g.text) + ("  %d/%d" % [int(g.have), int(g.n)] if int(g.n) > 1 else ""); ic = {"kill": "target", "gather": "stone" if g.target == "stone" else "wood", "rescue": "paw", "chest": "chest", "heart": "gem", "trader": "ev_trader", "ruin": "ev_ruin"}[g.type]
+	if t != _quest.text: _quest.text = t; _quest.add_theme_font_size_override("font_size", 36 if t.length() < 22 else 30)
+	_qicon.texture = Data.icon(ic)
+
+func _spot(k: String) -> void:
+	_ad.visible = k == "wait"; _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])
+func _on_act() -> void: open_screen.emit(tw.near_spot)
+
+func _plate() -> StyleBoxFlat:
+	var s := UiKit.box(Color(0.045, 0.08, 0.065, 0.74), 24, 0, UiKit.CREAM, 0); s.content_margin_left = 24; s.content_margin_right = 24; return s
+func _chip(c: Control, r: Rect2, bc: Color = Color("#6f6d70")) -> void:  # nền tối mờ không viền; bc khác mặc định là đang báo gấp
+	c.draw_style_box(_plate(), r)
+	if bc != Color("#6f6d70"): c.draw_style_box(UiKit.box(Color(0, 0, 0, 0), 24, 5, bc), r)
+func _num(c: Control, x: float, y: float, s: String, size_: int, col: Color = UiKit.CREAM) -> void:
+	c.draw_string_outline(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, 9, Color("#18211e")); c.draw_string(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, col)
+
+## Bao đồ nằm giữa mép phải: vòng tròn đầy dần theo số món đang vác, đầy thì vệt sáng xoay quanh và nhịp nảy. Trên làng không vác gì nên ẩn.
+var _bk: float = 0.0
+var _bn: int = 0
+var _bp: float = 0.0
+func _draw_bag() -> void:
+	var dt := get_process_delta_time(); var tm := Time.get_ticks_msec() * 0.001; var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var full := hunt and n >= cap
+	if n > _bn: _bp = 1.0
+	_bn = n; _bp = move_toward(_bp, 0.0, dt * 4.0); _bk = lerpf(_bk, clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0, 1.0 - exp(-12.0 * dt)); var o := Vector2(88, 84); var z := 1.0 + 0.14 * _bp + (0.05 * sin(tm * 9.0) if full else 0.0); var col := Color("#ff8a3c") if full else Color("#ffd35a").lerp(Color("#ff8a3c"), smoothstep(0.6, 1.0, _bk))
+	_bag.draw_circle(o, 78, Color(0.045, 0.08, 0.065, 0.80)); _bag.draw_arc(o, 69, 0, TAU, 56, Color(1, 1, 1, 0.13), 11, true)
+	if _bk > 0.01: _bag.draw_arc(o, 69, -PI / 2, -PI / 2 + TAU * _bk, 56, col, 11, true)
+	if full:
+		for i in 3: var a := tm * 4.2 + i * TAU / 3.0; _bag.draw_arc(o, 69, a, a + 0.62, 12, Color("#fff3c4"), 11, true)
+	_bag.draw_texture_rect(Data.icon("bag"), Rect2(o - Vector2(52, 54) * z, Vector2(104, 104) * z), false)
+	_mid(o + Vector2(0, 116), "Đầy!" if full else "%d/%d" % [n, cap], 42 if full else 38, col if full else UiKit.CREAM)
+func _mid(p: Vector2, s: String, fs: int, c: Color) -> void:
+	_bag.draw_string_outline(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, 12, Color("#18211e")); _bag.draw_string(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, c)
+
+## Ô thời gian một dòng ngay dưới bốn món. Mặt trời hay trăng nằm trong vòng thời gian vơi dần; bên phải là giờ còn lại, ban đêm là số quái còn lại.
+func _foes() -> int: return tw.waves.size() + tw.enemies.size()
+func _draw_clock() -> void:
+	var cy := tw.cyc; var ph := cy.phase; var hot := ph == DayCycle.P.DUSK; var c: Color = [Color("#ffd97a"), Color("#ffc94d"), Color("#ff6a3c"), Color("#9db8ff")][ph]; _chip(_clock, Rect2(0, 0, 424, 64), c if hot else Color("#6f6d70"))
+	var o := Vector2(40, 32); var k := 1.0 if cy.total <= 0.0 else clampf(cy.left / cy.total, 0.0, 1.0)
+	_clock.draw_arc(o, 24, 0, TAU, 40, Color(1, 1, 1, 0.14), 6, true)
+	if k > 0.01: _clock.draw_arc(o, 24, -PI / 2, -PI / 2 + TAU * k, 40, c if k > 0.2 or ph == DayCycle.P.NIGHT else Color("#ff6a3c"), 6, true)
+	if ph == DayCycle.P.NIGHT: _clock.draw_circle(o, 14, c); _clock.draw_circle(o + Vector2(7, -5), 11, Color("#111b17"))
+	else:
+		_clock.draw_circle(o, 8, c)
+		for i in 8: var d := Vector2.from_angle(i * TAU / 8); _clock.draw_line(o + d * 11, o + d * 16, c, 3.5)
+	var left := ceili(cy.left); var a := "Ngày %d" % Tribe.day(); var b := "Sáng"
+	if ph == DayCycle.P.DAY: b = "%d:%02d" % [left / 60, left % 60]
+	elif hot: a = "Hoàng hôn"; b = str(left)
+	elif ph == DayCycle.P.NIGHT: a = "Đêm %d" % Tribe.day(); b = "Trùm" if Tribe.boss_night() else "%d quái" % _foes()
+	_num(_clock, 82, 44, a, 34); _num(_clock, 404 - UiKit.bold.get_string_size(b, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x, 44, b, 34, c)
+
+func _draw_tent() -> void:
+	if tw.tent == null: return
+	var h := tw.tent.health; var k := float(h.hp) / h.max_hp; var w := 430.0 if not tw.fences.is_empty() else 860.0
+	_chip(_tent, Rect2(0, 0, w - 8, 84), UiKit.RED if k < 0.35 else Color("#6f6d70")); _tent.draw_texture_rect(Data.icon("camp"), Rect2(8, 4, 76, 76), false); _hbar(Rect2(92, 26, w - 124, 34), k, Color("#62b22f") if k > 0.35 else Color("#d8432f")); _num(_tent, 104, 54, "Lều %d" % h.hp, 30)
+	if tw.fences.is_empty(): return
+	var f := tw.fences[0].health; _chip(_tent, Rect2(438, 0, 422, 84)); _tent.draw_texture_rect(Data.icon("shield"), Rect2(446, 4, 76, 76), false); _hbar(Rect2(530, 26, 306, 34), float(f.hp) / f.max_hp, Color("#c8923c")); _num(_tent, 542, 54, "Rào %d" % f.hp, 30)
+func _hbar(r: Rect2, k: float, c: Color) -> void:
+	_tent.draw_style_box(UiKit.box(Color("#0b1310"), 14, 0), r)
+	if k > 0.0: _tent.draw_style_box(UiKit.box(c, 14, 0), Rect2(r.position, Vector2(maxf(28, r.size.x * k), r.size.y)))
+
+func _clear_x(v: Vector2, w: float) -> float:  # tâm chữ rộng w: ngang tầm cột nút thì đẩy vào cho khỏi chui xuống dưới, chỗ khác chỉ giữ trong màn
+	var lo := 8.0; var hi := size.x - 8.0
+	for ra in _rails:
+		var b := ra.box()
+		if ra.visible and v.y + 24.0 > b.position.y and v.y - 70.0 < b.end.y:
+			if ra.right: hi = minf(hi, b.position.x - 10.0)
+			else: lo = maxf(lo, b.end.x + 10.0)
+	return clampf(v.x, lo + w * 0.5, hi - w * 0.5) if hi - lo > w else (lo + hi) * 0.5
+func _under(ra: SideRail) -> bool:  # nhân vật hoặc ô đang mở giá nằm dưới cột nút này
+	var k := size / get_viewport_rect().size; var b := ra.box().grow(30.0); var l: Array = tw.open_pads(); l.append(tw.player.global_position + Vector3.UP)
+	return l.any(func(p: Vector3) -> bool: return b.has_point(tw.cam.unproject_position(p) * k))
+func _draw_names() -> void:  # tên và cấp trên đầu từng công trình; sát mép hay dưới cột nút thì nép vào trong
+	var k := _names.size / get_viewport_rect().size; var top := 250.0 + UiKit.safe(self).y; var f := UiKit.bold
+	var l := tw.names(); l.sort_custom(func(a: Array, b: Array) -> bool: return a[0].z > b[0].z); var had: Array[Rect2] = []
+	for q: Array in l:
+		var p: Vector3 = q[0]; var v := tw.cam.unproject_position(p) * k; var g := tw.cam.unproject_position(Vector3(p.x, 0.0, p.z)) * k; var m := absf((tw.cam.unproject_position(p + Vector3.RIGHT) * k).x - v.x)
+		if tw.cam.is_position_behind(p) or m < 44.0 or g.x < -20.0 or g.x > _names.size.x + 20.0 or g.y < top + 30.0 or v.y > _names.size.y - 250.0: continue  # nhà ra ngoài khung hoặc máy quay đang lùi xa
+		var t: String = q[1]; var u: String = "Hỏng" if q[3] else ("Cấp %d" % q[2] if q[2] > 0 else ""); var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x + 12.0
+		v.y = maxf(v.y - 6.0, top + (68.0 if u != "" else 34.0)); v.x = _clear_x(v, w)
+		var box := Rect2(v.x - w * 0.5, v.y - (66.0 if u != "" else 32.0), w, 66.0 if u != "" else 32.0)
+		if had.any(func(r: Rect2) -> bool: return r.intersects(box)): continue  # nhà phía sau bị che tên thì thôi, nhường nhà gần hơn
+		had.append(box); var y := v.y - (34.0 if u != "" else 0.0); var o := Vector2(v.x - 300, y)
+		_names.draw_string_outline(f, o, t, HORIZONTAL_ALIGNMENT_CENTER, 600, 34, 12, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, t, HORIZONTAL_ALIGNMENT_CENTER, 600, 34, UiKit.CREAM)
+		if u != "": o.y += 33.0; _names.draw_string_outline(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, 11, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, Color("#ff9a7a") if q[3] else Color("#ffd35a"))
+func _draw_tags() -> void:  # đứng trong ô: tên việc và thanh góp đồ trên đầu hero
+	if tw.player == null: return
+	var id := tw.pad_id if tw.at == "back" else ""; var lk := tw.lock_id if tw.at == "back" and id == "" else ""; var dt := get_process_delta_time(); _pa = move_toward(_pa, 1.0 if id != "" or lk != "" else 0.0, dt * 7.0); _pl = lk != "" or id == "" and _pl
+	if lk != "": _pn = "%s · %s" % [Tribe.bld(lk).name, String(Tribe.bld(lk).open_short).replace("\n", " ")]
+	if id != "":
+		var all := 0; var left := 0; var n := Tribe.need(id); var l := Tribe.left(id)
+		for r: String in n: all += int(n[r]); left += int(l.get(r, 0))
+		var nm: String = Tribe.bld(id).name; var t := "Sửa " + nm.to_lower() if Tribe.broken(id) else ("Rèn đồ mới" if Tribe.forging(id) else ("Xây " + nm.to_lower() if Tribe.lv(id) == 0 else "%s cấp %d" % [nm, Tribe.lv(id) + 1])); var k := float(all - left) / maxi(1, all)
+		_pk = k if t != _pn else lerpf(_pk, k, 1.0 - exp(-14.0 * dt)); _pn = t
+	if _pa <= 0.0: return
+	var v := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * (2.25 if tw.ham.is_empty() else 3.3)) * (_tags.size / get_viewport_rect().size); var w := 210.0; v.x = _clear_x(v, maxf(w, UiKit.bold.get_string_size(_pn, HORIZONTAL_ALIGNMENT_LEFT, -1, 38).x + 16.0)); var o := v - Vector2(w * 0.5, 17)
+	if not _pl: _tags.draw_style_box(UiKit.box(Color(0.05, 0.08, 0.07, 0.92 * _pa), 17, 4, Color(0.05, 0.08, 0.07, _pa)), Rect2(o, Vector2(w, 34)))
+	if _pk > 0.01 and not _pl: _tags.draw_style_box(UiKit.box(Color(Color("#7ed957"), _pa), 12, 0), Rect2(o + Vector2(5, 5), Vector2(maxf(24, (w - 10) * _pk), 24)))
+	_tags.draw_string_outline(UiKit.bold, Vector2(v.x - 420, o.y - 12), _pn, HORIZONTAL_ALIGNMENT_CENTER, 840, 38, 12, Color(0.09, 0.13, 0.12, _pa)); _tags.draw_string(UiKit.bold, Vector2(v.x - 420, o.y - 12), _pn, HORIZONTAL_ALIGNMENT_CENTER, 840, 38, Color(UiKit.CREAM, _pa))
+
+var _pl: bool = false
+func _draw_combo() -> void:  # chuỗi hạ quái: số to dần, rung theo từng con
+	if tw.combo != _cn: _cn = tw.combo; _cp = 1.0 if _cn > 1 else 0.0
+	_cp = maxf(0.0, _cp - get_process_delta_time() * 5.0)
+	if tw.combo < 2 or tw.combo_t <= 0.0: return
+	var a := clampf(tw.combo_t / 0.5, 0, 1); var fs := int((76 + mini(tw.combo, 12) * 5) * (1.0 + _cp * 0.35)); var c := Color("#ffd35a").lerp(Color("#ff5a3c"), clampf((tw.combo - 2) / 10.0, 0, 1)); var o := Vector2(_edge.size.x - 330, 560)
+	_edge.draw_string_outline(UiKit.title, o, "x%d" % tw.combo, HORIZONTAL_ALIGNMENT_CENTER, 300, fs, 26, Color(0.09, 0.13, 0.12, a)); _edge.draw_string(UiKit.title, o, "x%d" % tw.combo, HORIZONTAL_ALIGNMENT_CENTER, 300, fs, Color(c, a))
+	_edge.draw_style_box(UiKit.box(Color(0.05, 0.08, 0.07, 0.8 * a), 8, 0), Rect2(o + Vector2(80, 22), Vector2(140, 14))); _edge.draw_style_box(UiKit.box(Color(c, a), 6, 0), Rect2(o + Vector2(82, 24), Vector2(136 * clampf(tw.combo_t / 2.6, 0.08, 1), 10)))
+var _cn: int = 0
+var _cp: float = 0.0
+
+func _draw_edge() -> void:  # quái đang leo hoặc ở ngoài khung: tam giác đỏ ở mép, phía nó tới
+	_draw_combo()
+	if not tw._night_view(): return
+	var s := _edge.size; var beat := 0.7 + 0.3 * sin(Time.get_ticks_msec() * 0.012); var k := s / get_viewport_rect().size
+	for e in tw.enemies:
+		if not is_instance_valid(e) or e.health.dead: continue
+		var q := e.global_position + Vector3.UP; var up: bool = e.get("_climb") != null and float(e.get("_climb")) > 0.0; var v := tw.cam.unproject_position(Vector3(q.x, maxf(q.y, 0.6), q.z)) * k; var inn := Rect2(Vector2(50, 480), s - Vector2(100, 800)).has_point(v)
+		if inn and not up: continue
+		var p := v.clamp(Vector2(64, 520), s - Vector2(64, 350)); var o := (v - s * 0.5).normalized() if not inn else Vector2(signf(v.x - s.x * 0.5), 0); var n := Vector2(-o.y, o.x); var c := Color(1.0, 0.29, 0.21, beat)
+		if inn: p = v + Vector2(0, -70)
+		if inn: o = Vector2(0, 1); n = Vector2(1, 0)
+		_edge.draw_colored_polygon(PackedVector2Array([p + o * 44, p - o * 20 + n * 36, p - o * 20 - n * 36]), Color(0.08, 0.05, 0.04, beat)); _edge.draw_colored_polygon(PackedVector2Array([p + o * 32, p - o * 13 + n * 25, p - o * 13 - n * 25]), c)
+
+var _card: Control
+var _new: Control
+var _loot: Array = []
+var _card_t: float = 0.0
+func _on_loot(ic: String, a: String, b: String, c: Color) -> void:
+	_loot.append([ic, a, b, c])
+	if _loot.size() == 1: _card_t = 0.0; Audio.sfx("jingle_mo_khoa", 0.7); Audio.buzz(25)
+
+func _draw_card() -> void:  # thẻ nhặt được đồ: trượt vào, đứng 2 giây, nhường chỗ thẻ sau
+	if _loot.is_empty(): return
+	if _big_t > 0.0: _card_t = 0.0; return  # chờ chữ lớn giữa màn tắt rồi mới hiện thẻ, khỏi đè nhau
+	_card_t += get_process_delta_time(); var q: Array = _loot[0]; var life := 2.4 if _loot.size() < 3 else 1.5; var k := clampf(_card_t / 0.22, 0, 1); var a := clampf((life - _card_t) / 0.25, 0, 1); var s := 1.0 + (0.0 if _rails[0].visible else 0.18) * (1.0 - k)
+	if _card_t >= life:
+		_loot.pop_front(); _card_t = 0.0
+		if not _loot.is_empty(): Audio.sfx("jingle_mo_khoa", 0.7)
+		return
+	var c: Color = q[3]; a *= k; _card.draw_set_transform(Vector2(400, 88) * (1.0 - s), 0.0, Vector2(s, s)); _card.draw_style_box(UiKit.box(Color(0.06, 0.095, 0.08, 0.94 * a), 34, 6, Color(c, a)), Rect2(0, 0, 800, 176))
+	_card.draw_circle(Vector2(98, 88), 74, Color(c, 0.22 * a)); _card.draw_texture_rect(Data.icon(q[0]), Rect2(24, 14, 148, 148), false, Color(1, 1, 1, a)); var fs := 46
+	while fs > 30 and UiKit.title.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 590: fs -= 2
+	_card.draw_string(UiKit.title, Vector2(192, 78), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(c, a)); fs = 32
+	while fs > 22 and UiKit.semi.get_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 590: fs -= 1
+	_card.draw_string(UiKit.semi, Vector2(192, 130), q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(UiKit.CREAM, a))
+
+func _draw_new() -> void:  # chấm đỏ: có đồ mới hoặc còn điểm kỹ năng; Cụ Rùa có đồ gắn được; cửa hàng còn quà miễn phí
+	var n := int(Progress.s.news) + int(Progress.s.sp)
+	for k: Array in [["hero", str(mini(n, 9)) if n > 0 else ""], ["turtle", "!" if Progress.tg_ready() > 0 else ""], ["shop", "!" if Progress.gift_ready() else ""]]:
+		if k[1] != "": var b: Control = _nav.get_node("tab_" + k[0]); _dot(_nav.position + b.position + Vector2(b.size.x - 22, 14), k[1])
+func _dot(p: Vector2, t: String) -> void:
+	var s := 25.0 + 2.0 * sin(Time.get_ticks_msec() * 0.006); _new.draw_circle(p, s + 4, UiKit.CREAM); _new.draw_circle(p, s, UiKit.RED); _new.draw_string(UiKit.bold, p + Vector2(-32, 13), t, HORIZONTAL_ALIGNMENT_CENTER, 64, 36, Color.WHITE)
+
+func _draw_big() -> void:
+	if _big_t <= 0.0: return
+	var a := clampf(_big_t / 0.4, 0, 1); var y := 130.0; var fs := 118
+	var mw := 740.0 if not _rails.is_empty() and _rails[0].visible else 1000.0; var fb := 44  # có hai cột nút thì chữ thu nhỏ cho lọt vào giữa
+	while fs > 48 and UiKit.title.get_string_size(_big_a, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > mw: fs -= 4
+	while fb > 28 and UiKit.bold.get_string_size(_big_b, HORIZONTAL_ALIGNMENT_LEFT, -1, fb).x > mw: fb -= 2
+	_big.draw_string_outline(UiKit.title, Vector2(0, y), _big_a, HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, 30, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.title, Vector2(0, y), _big_a, HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, Color(UiKit.AMBER, a))
+	_big.draw_string_outline(UiKit.bold, Vector2(0, y + 66), _big_b, HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, 16, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.bold, Vector2(0, y + 66), _big_b, HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, Color(UiKit.CREAM, a))
+
+func _process(dt: float) -> void:
+	super(dt); _big_t -= dt; _coach.modulate.a = 0.0 if _big_t > 0.0 and _coach._step > 0 and tw.at == "back" else 1.0; _tent.visible = tw._night_view(); var sy := UiKit.safe(self).y; var cy := (620.0 if _boss.visible else (480.0 if _tent.visible else 380.0)) + sy; _card.offset_top = cy; _card.offset_bottom = cy + 176; _toasts.offset_top = maxf((640.0 if _big_t <= 0.0 or _boss.visible else 760.0) + sy, 0.0 if _loot.is_empty() else cy + 196.0)
+	var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var c := tw.cyc; var move := hunt and n >= cap or _bp > 0.0 or n > _bn or absf(_bk - (clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0)) > 0.002
+	var have: Array = [_sum(0), _sum(1), _sum(2), _sum(3)]; _run_air(dt); _run_rails(dt); _ad.queue_redraw(); _bag.visible = hunt
+	for i in 4:
+		_pp[i] = 0.0 if _pp[i] < 0.01 else _pp[i] * exp(-9.0 * dt)
+		if not _pn2.is_empty() and have[i] > _pn2[i]: _toss(i, have[i] - _pn2[i])
+	_pn2 = have; _drain(dt); _paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
+	_paint(_clock, [c.phase, ceili(c.left), Tribe.day(), roundi(c.left / c.total * 90.0) if c.total > 0.0 else 0, _foes() if c.phase == DayCycle.P.NIGHT else 0])
+	if _tent.visible and tw.tent: _paint(_tent, [tw.tent.health.hp, tw.tent.health.max_hp, tw.fences[0].health.hp if not tw.fences.is_empty() else -1])
+	_live(_names, tw.at == "back" and tw.cyc.phase != DayCycle.P.NIGHT); _live(_tags, _pa > 0.0 or tw.at == "back" and (tw.pad_id != "" or tw.lock_id != "")); _live(_edge, tw._night_view() or tw.combo > 1 and tw.combo_t > 0.0 or tw.combo != _cn); _live(_big, _big_t > 0.0); _live(_card, not _loot.is_empty())
+	_live(_new, int(Progress.s.news) + int(Progress.s.sp) + Progress.tg_ready() > 0 or Progress.gift_ready())
+func _live(c: Control, on: bool) -> void:  # thứ đang chuyển động thì vẽ mỗi khung, tắt rồi thì xoá một lần là thôi
+	if on or _was.get(c, true): c.queue_redraw()
+	_was[c] = on

@@ -1,0 +1,704 @@
+{
+ "shell": {
+  "m": [
+   [
+    "env/cur_shell",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    "#ffc56b"
+   ]
+  ],
+  "yaw": -20,
+  "tilt": 35
+ },
+ "tgem": {
+  "m": [
+   [
+    "env/cur_gem",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 20,
+  "tilt": 15
+ },
+ "shop": {
+  "m": [
+   [
+    "env/cur_stall",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 24,
+  "tilt": 14
+ },
+ "mt_boar": {
+  "m": [
+   [
+    "creatures/mount_boar",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 42,
+  "tilt": 18
+ },
+ "mt_lizard": {
+  "m": [
+   [
+    "creatures/mount_lizard",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 42,
+  "tilt": 18
+ },
+ "mt_rhino": {
+  "m": [
+   [
+    "creatures/mount_rhino",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 42,
+  "tilt": 18
+ },
+ "tg_catapult": {
+  "m": [
+   [
+    "env/tg_catapult",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 40,
+  "tilt": 24
+ },
+ "tg_ballista": {
+  "m": [
+   [
+    "env/tg_ballista",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 40,
+  "tilt": 24
+ },
+ "tg_spike": {
+  "m": [
+   [
+    "env/tg_spike",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 35,
+  "tilt": 24
+ },
+ "tg_plate": {
+  "m": [
+   [
+    "env/tg_plate",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 25,
+  "tilt": 24
+ },
+ "tg_horn": {
+  "m": [
+   [
+    "env/tg_horn",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 0,
+  "tilt": 8
+ },
+ "tg_crown": {
+  "m": [
+   [
+    "env/tg_crown",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 20,
+  "tilt": 24
+ },
+ "tg_cuff_spike": {
+  "m": [
+   [
+    "env/tg_cuff_spike",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 20,
+  "tilt": 24
+ },
+ "tg_cuff_stone": {
+  "m": [
+   [
+    "env/tg_cuff_stone",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 20,
+  "tilt": 24
+ },
+ "turtle": {
+  "m": [
+   [
+    "creatures/turtle_elder",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ],
+   [
+    "env/env_chief_tent",
+    0,
+    5.6,
+    -1,
+    0,
+    1.5,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 35,
+  "tilt": 24
+ },
+ "lk_shell_jade": {
+  "m": [
+   [
+    "creatures/turtle_elder",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "creatures/skins/turtle_shell_jade",
+    ""
+   ]
+  ],
+  "yaw": 35,
+  "tilt": 28
+ },
+ "lk_shell_lava": {
+  "m": [
+   [
+    "creatures/turtle_elder",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "creatures/skins/turtle_shell_lava",
+    ""
+   ]
+  ],
+  "yaw": 35,
+  "tilt": 28
+ },
+ "lk_sad_red": {
+  "m": [
+   [
+    "creatures/mount_boar",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "creatures/skins/mount_boar_sad_red",
+    ""
+   ]
+  ],
+  "yaw": 70,
+  "tilt": 30
+ },
+ "lk_sad_royal": {
+  "m": [
+   [
+    "creatures/mount_boar",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "creatures/skins/mount_boar_sad_royal",
+    ""
+   ]
+  ],
+  "yaw": 70,
+  "tilt": 30
+ },
+ "lk_tent_red": {
+  "m": [
+   [
+    "env/env_chief_tent",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    "#ff8f7a"
+   ]
+  ],
+  "yaw": 25,
+  "tilt": 20
+ },
+ "lk_tent_star": {
+  "m": [
+   [
+    "env/env_chief_tent",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    "#8f9cff"
+   ]
+  ],
+  "yaw": 25,
+  "tilt": 20
+ },
+ "ch_wood": {
+  "m": [
+   [
+    "env/env_chest",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 30,
+  "tilt": 22
+ },
+ "ch_crystal": {
+  "m": [
+   [
+    "env/env_chest",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "",
+    "#a99bff"
+   ],
+   [
+    "env/cur_gem",
+    -0.75,
+    0.0,
+    0.55,
+    10,
+    0.36,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0.8,
+    0,
+    0.5,
+    -20,
+    0.3,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 25,
+  "tilt": 22
+ },
+ "pk_gem1": {
+  "m": [
+   [
+    "env/cur_gem",
+    -0.9,
+    0,
+    0.2,
+    0,
+    0.8,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0.8,
+    0,
+    0.4,
+    30,
+    0.7,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0,
+    0,
+    -0.5,
+    10,
+    1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 10,
+  "tilt": 18
+ },
+ "pk_gem2": {
+  "m": [
+   [
+    "env/cur_gem",
+    -1.5,
+    0,
+    0.3,
+    -75.0,
+    0.8,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -0.5,
+    0,
+    0.9,
+    -25.0,
+    0.75,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0.6,
+    0,
+    0.9,
+    30.0,
+    0.8,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    1.6,
+    0,
+    0.2,
+    80.0,
+    0.75,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -0.8,
+    0.5,
+    -0.3,
+    -40.0,
+    1,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0.7,
+    0.5,
+    -0.3,
+    35.0,
+    1.05,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0,
+    1.3,
+    -0.4,
+    0,
+    1.1,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 10,
+  "tilt": 18
+ },
+ "pk_gem3": {
+  "m": [
+   [
+    "env/env_chest",
+    0,
+    0,
+    0,
+    0,
+    1.5,
+    "",
+    "#ffd98a"
+   ],
+   [
+    "env/cur_gem",
+    -1.5,
+    0,
+    0.9,
+    -75.0,
+    0.55,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -0.5,
+    0,
+    1.35,
+    -25.0,
+    0.5,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    0.6,
+    0,
+    1.3,
+    30.0,
+    0.55,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    1.5,
+    0,
+    0.8,
+    75.0,
+    0.5,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -1.9,
+    0,
+    0.1,
+    -95.0,
+    0.6,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    1.9,
+    0,
+    0,
+    95.0,
+    0.65,
+    "",
+    ""
+   ]
+  ],
+  "yaw": 15,
+  "tilt": 22
+ },
+ "pk_starter": {
+  "m": [
+   [
+    "env/env_chest",
+    0,
+    0,
+    0,
+    0,
+    1.4,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -1.2,
+    0,
+    0.9,
+    0,
+    0.6,
+    "",
+    ""
+   ],
+   [
+    "env/cur_gem",
+    -0.4,
+    0,
+    1.3,
+    30,
+    0.5,
+    "",
+    ""
+   ],
+   [
+    "env/cur_shell",
+    0.75,
+    0.15,
+    1.2,
+    -20,
+    0.45,
+    "",
+    "#ffc56b"
+   ],
+   [
+    "env/cur_shell",
+    1.6,
+    0.15,
+    0.6,
+    -60,
+    0.45,
+    "",
+    "#ffc56b"
+   ]
+  ],
+  "yaw": 15,
+  "tilt": 22
+ },
+ "skin_night": {
+  "m": [
+   [
+    "heroes/hero_roc",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "heroes/skins/roc_night_albedo",
+    ""
+   ]
+  ],
+  "yaw": 12,
+  "view": [
+   0.92,
+   1.5
+  ],
+  "px": 260
+ },
+ "skin_sakura": {
+  "m": [
+   [
+    "heroes/hero_roc",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "heroes/skins/roc_sakura_albedo",
+    ""
+   ]
+  ],
+  "yaw": 12,
+  "view": [
+   0.92,
+   1.5
+  ],
+  "px": 260
+ },
+ "skin_jade": {
+  "m": [
+   [
+    "heroes/hero_roc",
+    0,
+    0,
+    0,
+    0,
+    1,
+    "heroes/skins/roc_jade_albedo",
+    ""
+   ]
+  ],
+  "yaw": 12,
+  "view": [
+   0.92,
+   1.5
+  ],
+  "px": 260
+ }
+}

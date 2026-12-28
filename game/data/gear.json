@@ -1,0 +1,465 @@
+{
+ "version": 1,
+ "items": {
+  "fur_skirt": {
+   "slot": "armor",
+   "tier": 1,
+   "name": "Khố da lông",
+   "icon": "g_d",
+   "rarity": "Thường",
+   "armor": 10,
+   "hp": 20
+  },
+  "stone_mail": {
+   "slot": "armor",
+   "tier": 2,
+   "name": "Giáp sừng đá",
+   "icon": "g_armor",
+   "rarity": "Hiếm",
+   "armor": 25,
+   "hp": 40
+  },
+  "tooth_charm": {
+   "slot": "charm",
+   "tier": 1,
+   "name": "Bùa răng thú",
+   "icon": "g_g",
+   "rarity": "Thường",
+   "crit": 0.1
+  },
+  "rune_charm": {
+   "slot": "charm",
+   "tier": 2,
+   "name": "Bùa ngọc cổ",
+   "icon": "g_amulet",
+   "rarity": "Hiếm",
+   "crit": 0.15,
+   "dmg": 0.1
+  }
+ },
+ "sources": {
+  "chest": [
+   "fur_skirt"
+  ],
+  "stone_rhino": [
+   "tooth_charm"
+  ],
+  "stonehorn_king": [
+   "stone_mail",
+   "rune_charm"
+  ]
+ },
+ "rua": {
+  "hat": {
+   "slot": "hat",
+   "stats": {
+    "crit": [
+     0.05,
+     0.27
+    ],
+    "dmg": [
+     0.0,
+     0.23
+    ]
+   },
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Mũ Lông Chim",
+     "icon": "gr_hat_1",
+     "model": "gr_hat_1"
+    },
+    {
+     "tier": 2,
+     "name": "Mũ Sừng Xương",
+     "icon": "gr_hat_2",
+     "model": "gr_hat_2"
+    },
+    {
+     "tier": 3,
+     "name": "Mũ Pha Lê",
+     "icon": "gr_hat_3",
+     "model": "gr_hat_3"
+    },
+    {
+     "tier": 4,
+     "name": "Mũ Sừng Sét",
+     "icon": "gr_hat_4",
+     "model": "gr_hat_4"
+    },
+    {
+     "tier": 5,
+     "name": "Mũ Than Lửa",
+     "icon": "gr_hat_5",
+     "model": "gr_hat_5"
+    },
+    {
+     "tier": 6,
+     "name": "Mũ Nham Thạch",
+     "icon": "gr_hat_6",
+     "model": "gr_hat_6"
+    },
+    {
+     "tier": 7,
+     "name": "Mũ Ngọc Cổ",
+     "icon": "gr_hat_7",
+     "model": "gr_hat_7"
+    },
+    {
+     "tier": 8,
+     "name": "Mũ Cự Thú",
+     "icon": "gr_hat_8",
+     "model": "gr_hat_8"
+    }
+   ]
+  },
+  "body": {
+   "slot": "body",
+   "stats": {
+    "hp": [
+     20,
+     140
+    ],
+    "armor": [
+     6,
+     52
+    ]
+   },
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Áo Vai Lông",
+     "icon": "gr_armor_1",
+     "model": "gr_armor_1"
+    },
+    {
+     "tier": 2,
+     "name": "Giáp Xương Sườn",
+     "icon": "gr_armor_2",
+     "model": "gr_armor_2"
+    },
+    {
+     "tier": 3,
+     "name": "Giáp Pha Lê",
+     "icon": "gr_armor_3",
+     "model": "gr_armor_3"
+    },
+    {
+     "tier": 4,
+     "name": "Giáp Sừng Sét",
+     "icon": "gr_armor_4",
+     "model": "gr_armor_4"
+    },
+    {
+     "tier": 5,
+     "name": "Giáp Than Lửa",
+     "icon": "gr_armor_5",
+     "model": "gr_armor_5"
+    },
+    {
+     "tier": 6,
+     "name": "Giáp Nham Thạch",
+     "icon": "gr_armor_6",
+     "model": "gr_armor_6"
+    },
+    {
+     "tier": 7,
+     "name": "Giáp Ngọc Cổ",
+     "icon": "gr_armor_7",
+     "model": "gr_armor_7"
+    },
+    {
+     "tier": 8,
+     "name": "Giáp Cự Thú",
+     "icon": "gr_armor_8",
+     "model": "gr_armor_8"
+    }
+   ]
+  },
+  "boots": {
+   "slot": "boots",
+   "stats": {
+    "speed": [
+     0.05,
+     0.27
+    ],
+    "magnet": [
+     0.4,
+     2.7
+    ]
+   },
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Ghệt Lông Thú",
+     "icon": "gr_boots_1",
+     "model": "gr_boots_1"
+    },
+    {
+     "tier": 2,
+     "name": "Ghệt Ống Xương",
+     "icon": "gr_boots_2",
+     "model": "gr_boots_2"
+    },
+    {
+     "tier": 3,
+     "name": "Giày Pha Lê",
+     "icon": "gr_boots_3",
+     "model": "gr_boots_3"
+    },
+    {
+     "tier": 4,
+     "name": "Giày Sừng Sét",
+     "icon": "gr_boots_4",
+     "model": "gr_boots_4"
+    },
+    {
+     "tier": 5,
+     "name": "Giày Than Lửa",
+     "icon": "gr_boots_5",
+     "model": "gr_boots_5"
+    },
+    {
+     "tier": 6,
+     "name": "Giày Nham Thạch",
+     "icon": "gr_boots_6",
+     "model": "gr_boots_6"
+    },
+    {
+     "tier": 7,
+     "name": "Giày Ngọc Cổ",
+     "icon": "gr_boots_7",
+     "model": "gr_boots_7"
+    },
+    {
+     "tier": 8,
+     "name": "Giày Cự Thú",
+     "icon": "gr_boots_8",
+     "model": "gr_boots_8"
+    }
+   ]
+  },
+  "neck": {
+   "slot": "neck",
+   "stats": {
+    "rate": [
+     0.06,
+     0.33
+    ],
+    "dmg": [
+     0.0,
+     0.2
+    ]
+   },
+   "tiers": [
+    {
+     "tier": 1,
+     "name": "Bùa Răng Thú",
+     "icon": "gr_charm_1",
+     "model": "gr_charm_1"
+    },
+    {
+     "tier": 2,
+     "name": "Bùa Xương",
+     "icon": "gr_charm_2",
+     "model": "gr_charm_2"
+    },
+    {
+     "tier": 3,
+     "name": "Bùa Pha Lê",
+     "icon": "gr_charm_3",
+     "model": "gr_charm_3"
+    },
+    {
+     "tier": 4,
+     "name": "Bùa Sừng Sét",
+     "icon": "gr_charm_4",
+     "model": "gr_charm_4"
+    },
+    {
+     "tier": 5,
+     "name": "Bùa Than Lửa",
+     "icon": "gr_charm_5",
+     "model": "gr_charm_5"
+    },
+    {
+     "tier": 6,
+     "name": "Bùa Nham Thạch",
+     "icon": "gr_charm_6",
+     "model": "gr_charm_6"
+    },
+    {
+     "tier": 7,
+     "name": "Bùa Ngọc Cổ",
+     "icon": "gr_charm_7",
+     "model": "gr_charm_7"
+    },
+    {
+     "tier": 8,
+     "name": "Bùa Cự Thú",
+     "icon": "gr_charm_8",
+     "model": "gr_charm_8"
+    }
+   ]
+  }
+ },
+ "slots": {
+  "hat": "Mũ",
+  "body": "Giáp",
+  "boots": "Giày",
+  "neck": "Bùa"
+ },
+ "colors": [
+  "#b9c4b4",
+  "#55d6c8",
+  "#ffc23a",
+  "#ff7a4d"
+ ],
+ "max": 5,
+ "per": 0.2,
+ "kill_p": 0.02,
+ "old": {
+  "hat_1": {
+   "slot": "hat",
+   "tier": 1,
+   "name": "Băng đô lông chim",
+   "icon": "gr_hat_1",
+   "model": "gr_hat_1",
+   "rarity": "Thường",
+   "crit": 0.05
+  },
+  "hat_2": {
+   "slot": "hat",
+   "tier": 2,
+   "name": "Mũ sừng xương",
+   "icon": "gr_hat_2",
+   "model": "gr_hat_2",
+   "rarity": "Hiếm",
+   "crit": 0.09,
+   "dmg": 0.05
+  },
+  "hat_3": {
+   "slot": "hat",
+   "tier": 3,
+   "name": "Vương miện lửa",
+   "icon": "gr_hat_3",
+   "model": "gr_hat_3",
+   "rarity": "Quý",
+   "crit": 0.14,
+   "dmg": 0.12
+  },
+  "body_1": {
+   "slot": "body",
+   "tier": 1,
+   "name": "Áo vai lông",
+   "icon": "gr_armor_1",
+   "model": "gr_armor_1",
+   "rarity": "Thường",
+   "hp": 20,
+   "armor": 6
+  },
+  "body_2": {
+   "slot": "body",
+   "tier": 2,
+   "name": "Giáp xương sườn",
+   "icon": "gr_armor_2",
+   "model": "gr_armor_2",
+   "rarity": "Hiếm",
+   "hp": 40,
+   "armor": 14
+  },
+  "body_3": {
+   "slot": "body",
+   "tier": 3,
+   "name": "Giáp đá tím",
+   "icon": "gr_armor_3",
+   "model": "gr_armor_3",
+   "rarity": "Quý",
+   "hp": 70,
+   "armor": 26
+  },
+  "boots_1": {
+   "slot": "boots",
+   "tier": 1,
+   "name": "Ghệt lông thú",
+   "icon": "gr_boots_1",
+   "model": "gr_boots_1",
+   "rarity": "Thường",
+   "speed": 0.05,
+   "magnet": 0.4
+  },
+  "boots_2": {
+   "slot": "boots",
+   "tier": 2,
+   "name": "Ghệt ống xương",
+   "icon": "gr_boots_2",
+   "model": "gr_boots_2",
+   "rarity": "Hiếm",
+   "speed": 0.09,
+   "magnet": 0.8
+  },
+  "boots_3": {
+   "slot": "boots",
+   "tier": 3,
+   "name": "Ghệt cánh vàng",
+   "icon": "gr_boots_3",
+   "model": "gr_boots_3",
+   "rarity": "Quý",
+   "speed": 0.14,
+   "magnet": 1.4
+  },
+  "neck_1": {
+   "slot": "neck",
+   "tier": 1,
+   "name": "Vòng răng thú",
+   "icon": "gr_charm_1",
+   "model": "gr_charm_1",
+   "rarity": "Thường",
+   "rate": 0.06
+  },
+  "neck_2": {
+   "slot": "neck",
+   "tier": 2,
+   "name": "Vòng ngọc cổ",
+   "icon": "gr_charm_2",
+   "model": "gr_charm_2",
+   "rarity": "Hiếm",
+   "rate": 0.11,
+   "dmg": 0.05
+  },
+  "neck_3": {
+   "slot": "neck",
+   "tier": 3,
+   "name": "Vòng mặt trời",
+   "icon": "gr_charm_3",
+   "model": "gr_charm_3",
+   "rarity": "Quý",
+   "rate": 0.17,
+   "dmg": 0.1
+  }
+ },
+ "old_per": 0.2,
+ "rule": {
+  "cost": [
+   4,
+   5,
+   6,
+   10,
+   12,
+   16,
+   17,
+   17
+  ],
+  "mat": [
+   15,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70
+  ],
+  "hop": 4,
+  "bend": 0.7
+ }
+}

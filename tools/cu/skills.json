@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "max": 5,
+ "per": 0.25,
+ "cd_per": 0.06,
+ "items": {
+  "slam": {
+   "name": "Nứt đất",
+   "icon": "sk_rift",
+   "desc": "Đất nứt một đường lửa chạy thẳng tới quái, hất văng con nào chắn lối",
+   "cooldown": 12.0,
+   "damage": 60,
+   "radius": 1.5,
+   "reach": 7.5,
+   "knock": 2.2,
+   "use": 6.0
+  },
+  "meteor": {
+   "name": "Mưa tên",
+   "icon": "sk_quills",
+   "desc": "Tên rơi như mưa xuống chỗ quái đông nhất, trúng liên tiếp nhiều lần",
+   "cooldown": 13.0,
+   "damage": 16,
+   "radius": 3.2,
+   "count": 6,
+   "use": 6.5
+  },
+  "roll": {
+   "name": "Núi lửa rơi",
+   "icon": "sk_orbit",
+   "desc": "Một tảng núi lửa rơi xuống giữa bầy quái rồi nổ tung",
+   "cooldown": 14.0,
+   "damage": 140,
+   "radius": 3.4,
+   "knock": 2.4,
+   "use": 6.5
+  },
+  "shield": {
+   "name": "Khiên xương",
+   "icon": "sk_bone",
+   "desc": "Lồng xương che quanh mình 6 giây, đỡ một nửa sát thương, quái chạm vào bị đau",
+   "cooldown": 15.0,
+   "damage": 16,
+   "radius": 2.0,
+   "time": 6.0,
+   "use": 3.2
+  },
+  "claws": {
+   "name": "Vuốt thú thần",
+   "icon": "sk_claws",
+   "desc": "Thú thần cào chéo hai nhát trước mặt rồi nổ một tiếng gầm",
+   "cooldown": 11.0,
+   "damage": 38,
+   "radius": 2.9,
+   "knock": 1.8,
+   "use": 4.0
+  },
+  "bombs": {
+   "name": "Cọc sấm",
+   "icon": "sk_nails",
+   "desc": "Cắm năm cọc quanh mình rồi gọi sét đánh xuống cả vòng",
+   "cooldown": 11.0,
+   "damage": 95,
+   "stake": 14,
+   "radius": 3.3,
+   "use": 4.0
+  },
+  "spikes": {
+   "name": "Vòng gai rừng",
+   "icon": "sk_briar",
+   "desc": "Dây gai mọc lên trói chân quái quanh mình, mỗi nhịp gai đâm trúng hồi 1 máu",
+   "cooldown": 10.0,
+   "damage": 16,
+   "radius": 3.1,
+   "count": 6,
+   "use": 3.6
+  }
+ },
+ "heroes": {}
+}

@@ -1,0 +1,1532 @@
+{
+ "version": 1,
+ "plots": [
+  {
+   "id": "bench",
+   "p": [
+    -3.5,
+    -1.7
+   ]
+  },
+  {
+   "id": "store",
+   "p": [
+    3.5,
+    -1.7
+   ]
+  },
+  {
+   "id": "tower",
+   "p": [
+    -3.25,
+    2.7
+   ]
+  },
+  {
+   "id": "fence",
+   "p": [
+    2.7,
+    2.8
+   ]
+  },
+  {
+   "id": "home",
+   "p": [
+    -3.8,
+    4.9
+   ]
+  },
+  {
+   "id": "pen",
+   "p": [
+    3.8,
+    4.9
+   ]
+  },
+  {
+   "id": "lumber",
+   "p": [
+    -4.4,
+    -6.6
+   ]
+  },
+  {
+   "id": "quarry",
+   "p": [
+    4.4,
+    -6.6
+   ]
+  },
+  {
+   "id": "kitchen",
+   "p": [
+    4.6,
+    3.9
+   ]
+  },
+  {
+   "id": "spire",
+   "p": [
+    0,
+    -1.3
+   ]
+  },
+  {
+   "id": "forge",
+   "p": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "brick",
+   "p": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "bronze",
+   "p": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "heart",
+   "p": [
+    0,
+    0
+   ]
+  }
+ ],
+ "items": {
+  "bench": {
+   "name": "Bàn chế tạo",
+   "icon": "hammer",
+   "models": [
+    "env_craft_station",
+    "bld_bench_2",
+    "bld_bench_3",
+    "bld_bench_4",
+    "bld_bench_5"
+   ],
+   "scale": 0.8,
+   "col": 0.95,
+   "stand": [
+    1.8,
+    1.05
+   ],
+   "yaw": 0.35,
+   "cost": {
+    "wood": 10
+   },
+   "desc": [
+    "Mở lao lửa",
+    "Vũ khí +25%",
+    "Vũ khí +50%",
+    "Vũ khí +80%",
+    "Vũ khí +120%"
+   ],
+   "weapon": [
+    0.0,
+    0.25,
+    0.5,
+    0.8,
+    1.2
+   ],
+   "height": 2.9
+  },
+  "store": {
+   "name": "Kho",
+   "icon": "crate",
+   "models": [
+    "env_storage_hut",
+    "bld_storage_2",
+    "bld_storage_3",
+    "bld_storage_4",
+    "bld_storage_5"
+   ],
+   "scale": 0.72,
+   "col": 1.15,
+   "stand": [
+    -1.8,
+    1.35
+   ],
+   "yaw": -0.35,
+   "cost": {
+    "wood": 15,
+    "stone": 10
+   },
+   "desc": [
+    "Mang được 50 món",
+    "Mang được 80 món",
+    "Mang được 120 món",
+    "Mang được 170 món",
+    "Mang được 240 món"
+   ],
+   "cap": [
+    50,
+    80,
+    120,
+    170,
+    240
+   ],
+   "height": 3.0
+  },
+  "tower": {
+   "name": "Chòi ném đá",
+   "icon": "target",
+   "models": [
+    "bld_tower_1",
+    "bld_tower_2",
+    "bld_tower_3",
+    "bld_tower_4",
+    "bld_tower_5"
+   ],
+   "scale": 0.8,
+   "col": 0.9,
+   "stand": [
+    1.65,
+    0.55
+   ],
+   "yaw": 0.0,
+   "cost": {
+    "wood": 10,
+    "stone": 15
+   },
+   "desc": [
+    "10 sát thương mỗi giây",
+    "18 sát thương mỗi giây",
+    "30 sát thương mỗi giây, đá lửa",
+    "46 sát thương mỗi giây, đá lửa",
+    "68 sát thương mỗi giây, bắn hai viên"
+   ],
+   "dps": [
+    10,
+    18,
+    30,
+    46,
+    68
+   ],
+   "deck": [
+    1.95,
+    2.35,
+    2.65,
+    2.65,
+    2.65
+   ],
+   "range": 9.0,
+   "every": 0.9,
+   "height": 3.4
+  },
+  "fence": {
+   "name": "Hàng rào",
+   "icon": "shield",
+   "models": [
+    "env_fence",
+    "bld_fence_2",
+    "bld_fence_3",
+    "bld_fence_4",
+    "bld_fence_5"
+   ],
+   "scale": 1.0,
+   "col": 0.0,
+   "yaw": 0.0,
+   "cost": {
+    "wood": 15
+   },
+   "desc": [
+    "200 máu",
+    "400 máu",
+    "800 máu",
+    "1.500 máu",
+    "2.600 máu, gai đâm lại"
+   ],
+   "hp": [
+    200,
+    400,
+    800,
+    1500,
+    2600
+   ],
+   "height": 1.4
+  },
+  "home": {
+   "name": "Lều dân",
+   "icon": "camp",
+   "models": [
+    "env_chief_tent",
+    "env_chief_tent",
+    "env_chief_tent",
+    "env_chief_tent",
+    "env_chief_tent"
+   ],
+   "scale": 0.5,
+   "col": 1.0,
+   "stand": [
+    1.95,
+    0.4
+   ],
+   "yaw": 0.5,
+   "cost": {
+    "wood": 30,
+    "stone": 20
+   },
+   "desc": [
+    "1 dân đi khai thác, Róc thêm 40 máu",
+    "2 dân, Róc thêm 90 máu",
+    "3 dân, Róc thêm 160 máu",
+    "4 dân, Róc thêm 240 máu",
+    "5 dân, Róc thêm 340 máu"
+   ],
+   "hp": [
+    40,
+    90,
+    160,
+    240,
+    340
+   ],
+   "height": 2.6,
+   "open": "won",
+   "open_short": "Hạ Vua\nSừng Đá",
+   "open_text": "Hạ Vua Sừng Đá để mở ô này",
+   "add": [
+    [
+     2,
+     "env",
+     "env_wood_pile",
+     [
+      2.0,
+      0,
+      0.6
+     ],
+     0.4,
+     0.5
+    ],
+    [
+     2,
+     "env",
+     "env_brazier",
+     [
+      0.2,
+      0,
+      2.4
+     ],
+     0,
+     0.6
+    ],
+    [
+     3,
+     "env",
+     "env_chief_tent",
+     [
+      -1.9,
+      0,
+      1.5
+     ],
+     0.8,
+     0.3
+    ],
+    [
+     3,
+     "env",
+     "env_welcome_sign",
+     [
+      1.7,
+      0,
+      2.0
+     ],
+     -0.3,
+     0.34
+    ],
+    [
+     3,
+     "env",
+     "env_brazier",
+     [
+      1.9,
+      0,
+      -1.2
+     ],
+     0,
+     0.6
+    ],
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      2.2,
+      0,
+      -0.4
+     ],
+     0.4,
+     0.3
+    ],
+    [
+     4,
+     "env",
+     "env_chief_tent",
+     [
+      1.9,
+      0,
+      1.9
+     ],
+     -0.9,
+     0.28
+    ],
+    [
+     5,
+     "env",
+     "env_ley_pillar",
+     [
+      -1.7,
+      0,
+      -0.9
+     ],
+     0,
+     0.34
+    ],
+    [
+     5,
+     "env",
+     "env_crystal_tree",
+     [
+      1.6,
+      0,
+      -1.7
+     ],
+     0.6,
+     0.36
+    ]
+   ],
+   "people": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "pen": {
+   "name": "Chuồng thú",
+   "icon": "paw",
+   "models": [
+    "env_pet_pen",
+    "env_pet_pen",
+    "env_pet_pen",
+    "env_pet_pen",
+    "env_pet_pen"
+   ],
+   "scale": 0.6,
+   "col": 1.05,
+   "stand": [
+    -1.95,
+    0.4
+   ],
+   "yaw": -0.5,
+   "cost": {
+    "wood": 25,
+    "stone": 25
+   },
+   "desc": [
+    "Mỗi sáng thú tha về 1 trang bị",
+    "Mỗi sáng 1 trang bị Hiếm",
+    "Mỗi sáng 2 trang bị Hiếm",
+    "Mỗi sáng 2 trang bị Sử thi",
+    "Mỗi sáng 3 trang bị Sử thi"
+   ],
+   "gift": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "height": 2.2,
+   "open": "won",
+   "open_short": "Hạ Vua\nSừng Đá",
+   "open_text": "Hạ Vua Sừng Đá để mở ô này",
+   "add": [
+    [
+     1,
+     "creatures",
+     "mount_boar",
+     [
+      0.1,
+      0,
+      0.3
+     ],
+     0.9,
+     0.5
+    ],
+    [
+     2,
+     "creatures",
+     "mount_boar",
+     [
+      -0.8,
+      0,
+      -0.4
+     ],
+     -0.9,
+     0.42
+    ],
+    [
+     2,
+     "env",
+     "env_bush_berries",
+     [
+      1.9,
+      0,
+      1.1
+     ],
+     0,
+     0.45
+    ],
+    [
+     3,
+     "creatures",
+     "pet_stone_monkey",
+     [
+      0.9,
+      0,
+      -0.4
+     ],
+     -0.3,
+     0.75
+    ],
+    [
+     3,
+     "env",
+     "env_hollow_log",
+     [
+      -1.9,
+      0,
+      1.2
+     ],
+     0.9,
+     0.42
+    ],
+    [
+     4,
+     "creatures",
+     "enemy_crystal_beetle",
+     [
+      0.1,
+      0,
+      1.0
+     ],
+     0.5,
+     0.5
+    ],
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      -2.0,
+      0,
+      -0.7
+     ],
+     0.4,
+     0.3
+    ],
+    [
+     5,
+     "creatures",
+     "enemy_cave_bat",
+     [
+      0.0,
+      1.6,
+      -0.6
+     ],
+     0.2,
+     0.6
+    ],
+    [
+     5,
+     "env",
+     "env_ley_pillar",
+     [
+      2.0,
+      0,
+      -0.6
+     ],
+     0,
+     0.34
+    ]
+   ]
+  },
+  "lumber": {
+   "name": "Lán gỗ",
+   "icon": "wood",
+   "models": [
+    "bld_lumber_1",
+    "bld_lumber_2",
+    "bld_lumber_3",
+    "bld_lumber_3",
+    "bld_lumber_3"
+   ],
+   "scale": 0.72,
+   "col": 1.05,
+   "stand": [
+    1.75,
+    1.35
+   ],
+   "yaw": 0.35,
+   "cost": {
+    "wood": 25,
+    "stone": 15
+   },
+   "desc": [
+    "Dân chặt cây, mỗi chuyến 3 gỗ",
+    "Dân chặt cây, mỗi chuyến 4 gỗ",
+    "Dân chặt cây, mỗi chuyến 5 gỗ",
+    "Dân chặt cây, mỗi chuyến 6 gỗ",
+    "Dân chặt cây, mỗi chuyến 7 gỗ"
+   ],
+   "height": 2.4,
+   "open": "ch2",
+   "open_short": "Vào Hang\nPha Lê",
+   "open_text": "Vào Hang Pha Lê để mở ô này",
+   "add": [
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      -1.6,
+      0,
+      -0.9
+     ],
+     0.4,
+     0.36
+    ],
+    [
+     4,
+     "env",
+     "env_wood_pile",
+     [
+      0.3,
+      0,
+      1.6
+     ],
+     0.1,
+     0.55
+    ],
+    [
+     5,
+     "env",
+     "env_crystal_tree",
+     [
+      -1.5,
+      0,
+      0.9
+     ],
+     0.4,
+     0.42
+    ],
+    [
+     5,
+     "env",
+     "env_ley_pillar",
+     [
+      1.5,
+      0,
+      -1.0
+     ],
+     0,
+     0.4
+    ]
+   ],
+   "haul": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "quarry": {
+   "name": "Mỏ đá",
+   "icon": "stone",
+   "models": [
+    "bld_quarry_1",
+    "bld_quarry_2",
+    "bld_quarry_3",
+    "bld_quarry_3",
+    "bld_quarry_3"
+   ],
+   "scale": 0.72,
+   "col": 1.05,
+   "stand": [
+    -1.75,
+    1.35
+   ],
+   "yaw": -0.35,
+   "cost": {
+    "wood": 20,
+    "stone": 25
+   },
+   "desc": [
+    "Dân đập đá, mỗi chuyến 3 đá",
+    "Dân đập đá, mỗi chuyến 4 đá",
+    "Dân đập đá, mỗi chuyến 5 đá",
+    "Dân đập đá, mỗi chuyến 6 đá",
+    "Dân đập đá, mỗi chuyến 7 đá"
+   ],
+   "height": 2.4,
+   "open": "ch2",
+   "open_short": "Vào Hang\nPha Lê",
+   "open_text": "Vào Hang Pha Lê để mở ô này",
+   "add": [
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      1.5,
+      0,
+      -0.8
+     ],
+     0.4,
+     0.42
+    ],
+    [
+     4,
+     "env",
+     "env_stone_deposit",
+     [
+      -1.5,
+      0,
+      0.9
+     ],
+     0.1,
+     0.45
+    ],
+    [
+     5,
+     "env",
+     "env_quartz",
+     [
+      0.2,
+      0,
+      -1.7
+     ],
+     1.4,
+     0.55
+    ],
+    [
+     5,
+     "env",
+     "env_ley_pillar",
+     [
+      -1.5,
+      0,
+      -0.9
+     ],
+     0,
+     0.4
+    ]
+   ],
+   "haul": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "kitchen": {
+   "name": "Bếp lửa",
+   "icon": "heart",
+   "models": [
+    "env_brazier",
+    "env_brazier",
+    "env_brazier",
+    "env_brazier",
+    "env_brazier"
+   ],
+   "scale": 1.15,
+   "col": 0.95,
+   "stand": [
+    -1.8,
+    0.4
+   ],
+   "yaw": -0.3,
+   "cost": {
+    "wood": 40,
+    "stone": 30
+   },
+   "desc": [
+    "Xuống đất: mỗi giây hồi 1 máu",
+    "Mỗi giây hồi 2 máu",
+    "Mỗi giây hồi 3 máu",
+    "Mỗi giây hồi 5 máu",
+    "Mỗi giây hồi 7 máu"
+   ],
+   "height": 2.0,
+   "open": "won2",
+   "open_short": "Hạ Thạch\nVương",
+   "open_text": "Hạ Thạch Vương để mở ô này",
+   "add": [
+    [
+     1,
+     "env",
+     "env_wood_pile",
+     [
+      1.1,
+      0,
+      -0.5
+     ],
+     0.5,
+     0.5
+    ],
+    [
+     1,
+     "env",
+     "env_hollow_log",
+     [
+      -1.0,
+      0,
+      0.7
+     ],
+     1.2,
+     0.36
+    ],
+    [
+     2,
+     "env",
+     "env_bush_berries",
+     [
+      -1.1,
+      0,
+      -0.6
+     ],
+     0,
+     0.45
+    ],
+    [
+     2,
+     "env",
+     "env_storage_hut",
+     [
+      0.2,
+      0,
+      -1.5
+     ],
+     0,
+     0.34
+    ],
+    [
+     3,
+     "env",
+     "env_brazier",
+     [
+      1.1,
+      0,
+      0.8
+     ],
+     0,
+     0.7
+    ],
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      1.6,
+      0,
+      -1.3
+     ],
+     0.4,
+     0.36
+    ],
+    [
+     5,
+     "env",
+     "env_crystal_tree",
+     [
+      -1.6,
+      0,
+      -1.3
+     ],
+     0,
+     0.42
+    ]
+   ],
+   "regen": [
+    1,
+    2,
+    3,
+    5,
+    7
+   ]
+  },
+  "spire": {
+   "name": "Đài pha lê",
+   "icon": "bolt",
+   "models": [
+    "env_ley_pillar",
+    "env_ley_pillar",
+    "env_ley_pillar",
+    "env_ley_pillar",
+    "env_ley_pillar"
+   ],
+   "scale": 0.75,
+   "col": 0.75,
+   "stand": [
+    0,
+    1.95
+   ],
+   "yaw": 0,
+   "cost": {
+    "wood": 30,
+    "stone": 45
+   },
+   "desc": [
+    "Đêm: sét đánh 1 quái, 60 sát thương",
+    "Sét 100 sát thương, lan 2 quái",
+    "Sét 150, lan 3 quái",
+    "Sét 220, lan 4 quái",
+    "Sét 320, lan 5 quái"
+   ],
+   "height": 3.2,
+   "open": "won2",
+   "open_short": "Hạ Thạch\nVương",
+   "open_text": "Hạ Thạch Vương để mở ô này",
+   "add": [
+    [
+     2,
+     "env",
+     "env_quartz",
+     [
+      -0.9,
+      0,
+      0.4
+     ],
+     0.4,
+     0.36
+    ],
+    [
+     3,
+     "env",
+     "env_quartz",
+     [
+      0.9,
+      0,
+      0.3
+     ],
+     1.7,
+     0.4
+    ],
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      0.0,
+      0,
+      -0.9
+     ],
+     2.7,
+     0.5
+    ],
+    [
+     5,
+     "env",
+     "env_monolith",
+     [
+      -1.0,
+      0,
+      -0.6
+     ],
+     0.3,
+     0.42
+    ],
+    [
+     5,
+     "env",
+     "env_monolith",
+     [
+      1.0,
+      0,
+      -0.6
+     ],
+     -0.3,
+     0.42
+    ]
+   ],
+   "bolt": [
+    [
+     60,
+     1
+    ],
+    [
+     100,
+     2
+    ],
+    [
+     150,
+     3
+    ],
+    [
+     220,
+     4
+    ],
+    [
+     320,
+     5
+    ]
+   ],
+   "every": 1.8
+  },
+  "forge": {
+   "name": "Lò rèn",
+   "icon": "fire",
+   "models": [
+    "bld_forge",
+    "bld_forge",
+    "bld_forge",
+    "bld_forge",
+    "bld_forge"
+   ],
+   "scale": 1.0,
+   "col": 1.0,
+   "stand": [
+    1.8,
+    0.5
+   ],
+   "yaw": 0.25,
+   "cost": {
+    "wood": 30,
+    "stone": 45
+   },
+   "desc": [
+    "Vũ khí +15%, rèn đồ rẻ hơn 10%",
+    "Vũ khí +30%, rèn đồ rẻ hơn 15%",
+    "Vũ khí +50%, rèn đồ rẻ hơn 20%",
+    "Vũ khí +75%, rèn đồ rẻ hơn 25%",
+    "Vũ khí +100%, rèn đồ rẻ hơn 30%"
+   ],
+   "height": 2.8,
+   "open": "won3",
+   "open_short": "Hạ Gùm",
+   "open_text": "Hạ Gùm để mở ô này",
+   "weapon": [
+    0.15,
+    0.3,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "cheap": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+   ],
+   "add": [
+    [
+     2,
+     "env",
+     "env_wood_pile",
+     [
+      -1.2,
+      0,
+      0.7
+     ],
+     0.5,
+     0.42
+    ],
+    [
+     3,
+     "env",
+     "env_brazier",
+     [
+      1.2,
+      0,
+      0.6
+     ],
+     0,
+     0.42
+    ],
+    [
+     4,
+     "env",
+     "env_stone_deposit",
+     [
+      -1.1,
+      0,
+      -0.8
+     ],
+     0.6,
+     0.36
+    ],
+    [
+     5,
+     "env",
+     "env_brazier",
+     [
+      -0.2,
+      0,
+      1.4
+     ],
+     0,
+     0.42
+    ],
+    [
+     5,
+     "env",
+     "env_monolith",
+     [
+      1.2,
+      0,
+      -0.8
+     ],
+     0.3,
+     0.42
+    ]
+   ]
+  },
+  "brick": {
+   "name": "Lò gạch",
+   "icon": "shield",
+   "models": [
+    "bld_brick",
+    "bld_brick",
+    "bld_brick",
+    "bld_brick",
+    "bld_brick"
+   ],
+   "scale": 1.0,
+   "col": 1.0,
+   "stand": [
+    1.8,
+    0.5
+   ],
+   "yaw": 0.25,
+   "cost": {
+    "wood": 35,
+    "stone": 50
+   },
+   "desc": [
+    "Rào và lều thêm 30% máu",
+    "Rào và lều thêm 55% máu",
+    "Rào và lều thêm 85% máu",
+    "Rào và lều thêm 120% máu",
+    "Rào và lều thêm 160% máu"
+   ],
+   "height": 2.8,
+   "open": "won3",
+   "open_short": "Hạ Gùm",
+   "open_text": "Hạ Gùm để mở ô này",
+   "tough": [
+    0.3,
+    0.55,
+    0.85,
+    1.2,
+    1.6
+   ],
+   "add": [
+    [
+     2,
+     "env",
+     "env_wood_pile",
+     [
+      1.2,
+      0,
+      0.6
+     ],
+     0.2,
+     0.42
+    ],
+    [
+     3,
+     "env",
+     "env_rock_wall",
+     [
+      -1.2,
+      0,
+      -0.5
+     ],
+     0.4,
+     0.32
+    ],
+    [
+     4,
+     "env",
+     "env_brazier",
+     [
+      -1.1,
+      0,
+      0.8
+     ],
+     0,
+     0.4
+    ],
+    [
+     5,
+     "env",
+     "env_rock_wall",
+     [
+      1.2,
+      0,
+      -0.7
+     ],
+     -0.4,
+     0.36
+    ],
+    [
+     5,
+     "env",
+     "env_monolith",
+     [
+      0,
+      0,
+      -1.3
+     ],
+     0,
+     0.4
+    ]
+   ]
+  },
+  "bronze": {
+   "name": "Tháp đồng",
+   "icon": "target",
+   "models": [
+    "bld_bronze",
+    "bld_bronze",
+    "bld_bronze",
+    "bld_bronze",
+    "bld_bronze"
+   ],
+   "scale": 1.0,
+   "col": 1.0,
+   "stand": [
+    1.8,
+    0.5
+   ],
+   "yaw": 0.25,
+   "cost": {
+    "wood": 45,
+    "stone": 60
+   },
+   "desc": [
+    "Phun lửa 3 quái, 90 sát thương",
+    "Phun lửa 3 quái, 150 sát thương",
+    "Phun lửa 4 quái, 230 sát thương",
+    "Phun lửa 5 quái, 330 sát thương",
+    "Phun lửa 6 quái, 460 sát thương"
+   ],
+   "height": 3.6,
+   "open": "won4",
+   "open_short": "Hạ\nHoả Gầm",
+   "open_text": "Hạ Hoả Gầm để mở ô này",
+   "fire": [
+    [
+     90,
+     3
+    ],
+    [
+     150,
+     3
+    ],
+    [
+     230,
+     4
+    ],
+    [
+     330,
+     5
+    ],
+    [
+     460,
+     6
+    ]
+   ],
+   "every": 2.4,
+   "range": 10.0,
+   "add": [
+    [
+     2,
+     "env",
+     "env_brazier",
+     [
+      1.1,
+      0,
+      0.7
+     ],
+     0,
+     0.4
+    ],
+    [
+     3,
+     "env",
+     "env_brazier",
+     [
+      -1.1,
+      0,
+      0.7
+     ],
+     0,
+     0.4
+    ],
+    [
+     4,
+     "env",
+     "env_monolith",
+     [
+      1.1,
+      0,
+      -0.7
+     ],
+     0.3,
+     0.4
+    ],
+    [
+     5,
+     "env",
+     "env_monolith",
+     [
+      -1.1,
+      0,
+      -0.7
+     ],
+     -0.3,
+     0.4
+    ]
+   ]
+  },
+  "heart": {
+   "name": "Tượng Tim",
+   "icon": "heart_stone",
+   "models": [
+    "bld_heart",
+    "bld_heart",
+    "bld_heart",
+    "bld_heart",
+    "bld_heart"
+   ],
+   "scale": 1.0,
+   "col": 1.0,
+   "stand": [
+    1.8,
+    0.5
+   ],
+   "yaw": 0.25,
+   "cost": {
+    "wood": 60,
+    "stone": 60
+   },
+   "desc": [
+    "Mọi công trình và dân mạnh thêm 8%",
+    "Mọi công trình và dân mạnh thêm 14%",
+    "Mọi công trình và dân mạnh thêm 20%",
+    "Mọi công trình và dân mạnh thêm 28%",
+    "Mọi công trình và dân mạnh thêm 36%"
+   ],
+   "height": 3.2,
+   "open": "won4",
+   "open_short": "Hạ\nHoả Gầm",
+   "open_text": "Hạ Hoả Gầm để mở ô này",
+   "all": [
+    0.08,
+    0.14,
+    0.2,
+    0.28,
+    0.36
+   ],
+   "add": [
+    [
+     2,
+     "env",
+     "env_fern_cluster",
+     [
+      1.1,
+      0,
+      0.8
+     ],
+     0,
+     0.45
+    ],
+    [
+     3,
+     "env",
+     "env_fern_cluster",
+     [
+      -1.1,
+      0,
+      0.8
+     ],
+     0,
+     0.45
+    ],
+    [
+     4,
+     "env",
+     "env_quartz",
+     [
+      1.1,
+      0,
+      -0.7
+     ],
+     0.5,
+     0.36
+    ],
+    [
+     5,
+     "env",
+     "env_quartz",
+     [
+      -1.1,
+      0,
+      -0.7
+     ],
+     0.2,
+     0.36
+    ]
+   ]
+  }
+ },
+ "mult": [
+  1,
+  2,
+  4,
+  7,
+  11
+ ],
+ "repair": 0.25,
+ "bag": 30,
+ "tent_hp": 500,
+ "villagers": {
+  "bup": {
+   "name": "Bụp",
+   "best": "tower",
+   "text": "Bụp ném đá khỏe: chòi mạnh thêm 50%"
+  },
+  "meo": {
+   "name": "Mèo",
+   "best": "pen",
+   "text": "Mèo dỗ thú giỏi: chuồng thú thêm 1 món mỗi sáng"
+  },
+  "veo": {
+   "name": "Vèo",
+   "best": "store",
+   "text": "Vèo xếp kho giỏi: mang thêm 20 món"
+  },
+  "gam": {
+   "name": "Gầm",
+   "best": "fence",
+   "text": "Gầm dựng rào giỏi: máu rào thêm 50%"
+  }
+ },
+ "help": {
+  "bench": [
+   0.1,
+   0.1
+  ],
+  "store": [
+   10,
+   20
+  ],
+  "tower": [
+   0.5,
+   0.2
+  ],
+  "fence": [
+   0.5,
+   0.2
+  ],
+  "pen": [
+   1,
+   0
+  ],
+  "lumber": [
+   0.5,
+   0.2
+  ],
+  "quarry": [
+   0.2,
+   0.5
+  ]
+ },
+ "forge": {
+  "wood": 30,
+  "stone": 20,
+  "grow": 0.1,
+  "max": 3.0,
+  "least": 2,
+  "weapon_every": 3
+ },
+ "grow": [
+  0.92,
+  1.0,
+  1.1,
+  1.14,
+  1.2
+ ],
+ "wide": {
+  "k": 1.22,
+  "plots": {
+   "bench": [
+    -4.9,
+    -2.3
+   ],
+   "store": [
+    4.9,
+    -2.3
+   ],
+   "tower": [
+    -4.4,
+    3.9
+   ],
+   "fence": [
+    4.0,
+    1.0
+   ],
+   "home": [
+    -4.3,
+    6.9
+   ],
+   "pen": [
+    4.3,
+    6.9
+   ]
+  }
+ },
+ "order": [
+  "bench",
+  "store",
+  "tower",
+  "fence",
+  "home",
+  "lumber",
+  "quarry",
+  "pen",
+  "kitchen",
+  "spire",
+  "forge",
+  "brick",
+  "bronze",
+  "heart"
+ ]
+}

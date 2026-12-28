@@ -1,0 +1,4371 @@
+{
+ "version": 1,
+ "lane_x": 36,
+ "start_z": 22,
+ "speed_day": 0.25,
+ "speed_dusk": 2.5,
+ "dusk_sec": 15,
+ "late_loss": 0.3,
+ "model_scale": 0.7,
+ "days": [
+  {
+   "sec": 60,
+   "seed": 11,
+   "paths": [
+    [
+     [
+      34,
+      30
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      -6,
+      10
+     ],
+     [
+      -16,
+      4
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      34,
+      2
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      12,
+      -4
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      -6,
+      10
+     ]
+    ],
+    [
+     [
+      34,
+      -20
+     ],
+     [
+      22,
+      -19
+     ],
+     [
+      10,
+      -16
+     ],
+     [
+      0,
+      -18
+     ],
+     [
+      -12,
+      -16
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      12,
+      -4
+     ],
+     [
+      10,
+      -16
+     ]
+    ]
+   ],
+   "name": "Bìa rừng",
+   "clusters": [
+    {
+     "center": [
+      28,
+      25.5
+     ],
+     "radius": 2.2,
+     "enemies": [
+      "baby_lizard",
+      "baby_lizard",
+      "baby_lizard"
+     ]
+    },
+    {
+     "center": [
+      15,
+      19
+     ],
+     "radius": 2.6,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    }
+   ],
+   "nodes": [
+    [
+     "wood",
+     30.5,
+     18,
+     6
+    ],
+    [
+     "wood",
+     22,
+     26.5,
+     6
+    ],
+    [
+     "wood",
+     21,
+     17,
+     6
+    ],
+    [
+     "wood",
+     25,
+     3,
+     8
+    ],
+    [
+     "wood",
+     10,
+     21,
+     9
+    ],
+    [
+     "wood",
+     15,
+     1,
+     9
+    ]
+   ],
+   "goals": [
+    {
+     "type": "kill",
+     "target": "baby_lizard",
+     "n": 3,
+     "text": "Hạ 3 thằn lằn con"
+    },
+    {
+     "type": "gather",
+     "target": "wood",
+     "n": 10,
+     "text": "Gom 10 gỗ"
+    }
+   ],
+   "after": "Gom thêm chút nữa, hay về?",
+   "theme": "forest"
+  },
+  {
+   "sec": 100,
+   "seed": 22,
+   "paths": [
+    [
+     [
+      34,
+      30
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      -6,
+      10
+     ],
+     [
+      -16,
+      4
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      34,
+      2
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      12,
+      -4
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      -6,
+      10
+     ]
+    ],
+    [
+     [
+      34,
+      -20
+     ],
+     [
+      22,
+      -19
+     ],
+     [
+      10,
+      -16
+     ],
+     [
+      0,
+      -18
+     ],
+     [
+      -12,
+      -16
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      12,
+      -4
+     ],
+     [
+      10,
+      -16
+     ]
+    ]
+   ],
+   "name": "Mỏ đá cũ",
+   "clusters": [
+    {
+     "center": [
+      15,
+      19.5
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      1,
+      -1
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      9,
+      -16
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_boar",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      -15,
+      3
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    }
+   ],
+   "nodes": [
+    [
+     "wood",
+     28,
+     20,
+     6
+    ],
+    [
+     "wood",
+     25,
+     -3,
+     6
+    ],
+    [
+     "wood",
+     20,
+     3,
+     8
+    ],
+    [
+     "wood",
+     8,
+     18,
+     9
+    ],
+    [
+     "wood",
+     15,
+     -11,
+     9
+    ],
+    [
+     "wood",
+     -3,
+     -15,
+     12
+    ],
+    [
+     "stone",
+     3,
+     3,
+     6
+    ],
+    [
+     "stone",
+     -7,
+     13,
+     8
+    ],
+    [
+     "stone",
+     -21,
+     -8,
+     12
+    ]
+   ],
+   "goals": [
+    {
+     "type": "gather",
+     "target": "stone",
+     "n": 10,
+     "text": "Tới mỏ đá, gom 10 đá"
+    },
+    {
+     "type": "gather",
+     "target": "wood",
+     "n": 15,
+     "text": "Gom 15 gỗ"
+    }
+   ],
+   "after": "Bao đầy thì về cất rồi xuống tiếp",
+   "theme": "quarry"
+  },
+  {
+   "sec": 100,
+   "seed": 33,
+   "paths": [
+    [
+     [
+      34,
+      30
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      -6,
+      10
+     ],
+     [
+      -16,
+      4
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      34,
+      2
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      12,
+      -4
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      -6,
+      10
+     ]
+    ],
+    [
+     [
+      34,
+      -20
+     ],
+     [
+      22,
+      -19
+     ],
+     [
+      10,
+      -16
+     ],
+     [
+      0,
+      -18
+     ],
+     [
+      -12,
+      -16
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      12,
+      -4
+     ],
+     [
+      10,
+      -16
+     ]
+    ]
+   ],
+   "name": "Lối ven suối",
+   "clusters": [
+    {
+     "center": [
+      15,
+      19.5
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      1,
+      -1
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard",
+      "wild_boar"
+     ]
+    },
+    {
+     "center": [
+      -14,
+      -15
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    }
+   ],
+   "nodes": [
+    [
+     "wood",
+     27,
+     21,
+     6
+    ],
+    [
+     "wood",
+     20,
+     3,
+     8
+    ],
+    [
+     "wood",
+     24,
+     -15,
+     8
+    ],
+    [
+     "wood",
+     6,
+     17,
+     9
+    ],
+    [
+     "wood",
+     14,
+     -10,
+     9
+    ],
+    [
+     "stone",
+     3,
+     3,
+     6
+    ],
+    [
+     "stone",
+     -6,
+     13,
+     7
+    ],
+    [
+     "stone",
+     4,
+     -20,
+     7
+    ],
+    [
+     "wood",
+     -18,
+     -1,
+     12
+    ],
+    [
+     "stone",
+     -21,
+     -8,
+     10
+    ]
+   ],
+   "goals": [
+    {
+     "type": "gather",
+     "target": "any",
+     "n": 25,
+     "text": "Gom 25 món gỗ, đá"
+    }
+   ],
+   "after": "Tham thêm chút nữa, hay về?",
+   "theme": "stream"
+  },
+  {
+   "sec": 100,
+   "seed": 44,
+   "paths": [
+    [
+     [
+      34,
+      28
+     ],
+     [
+      24,
+      26
+     ],
+     [
+      10,
+      24
+     ],
+     [
+      -4,
+      22
+     ],
+     [
+      -16,
+      16
+     ],
+     [
+      -22,
+      4
+     ],
+     [
+      -20,
+      -8
+     ]
+    ],
+    [
+     [
+      34,
+      4
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      -8,
+      2
+     ],
+     [
+      -20,
+      -8
+     ]
+    ],
+    [
+     [
+      34,
+      -16
+     ],
+     [
+      24,
+      -14
+     ],
+     [
+      12,
+      -10
+     ],
+     [
+      2,
+      -14
+     ],
+     [
+      -10,
+      -20
+     ],
+     [
+      -20,
+      -8
+     ]
+    ],
+    [
+     [
+      13,
+      10
+     ],
+     [
+      10,
+      24
+     ]
+    ],
+    [
+     [
+      -8,
+      2
+     ],
+     [
+      2,
+      -14
+     ]
+    ]
+   ],
+   "name": "Trảng Tê Giác",
+   "clusters": [
+    {
+     "center": [
+      12,
+      23.5
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      12,
+      8.5
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_boar",
+      "wild_boar"
+     ]
+    },
+    {
+     "center": [
+      1,
+      -13
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_monkey",
+      "wild_monkey",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      -14,
+      -4
+     ],
+     "radius": 2,
+     "enemies": [
+      "stone_rhino"
+     ]
+    }
+   ],
+   "cage": [
+    -21,
+    -9
+   ],
+   "nodes": [
+    [
+     "wood",
+     27,
+     22,
+     6
+    ],
+    [
+     "wood",
+     22,
+     2,
+     8
+    ],
+    [
+     "wood",
+     24,
+     -11,
+     8
+    ],
+    [
+     "wood",
+     4,
+     25,
+     9
+    ],
+    [
+     "stone",
+     7,
+     6,
+     6
+    ],
+    [
+     "stone",
+     7,
+     -16,
+     7
+    ],
+    [
+     "wood",
+     -10,
+     21,
+     12
+    ],
+    [
+     "stone",
+     -24,
+     6,
+     10
+    ],
+    [
+     "wood",
+     -4,
+     -21,
+     12
+    ],
+    [
+     "stone",
+     -13,
+     -22,
+     10
+    ]
+   ],
+   "goals": [
+    {
+     "type": "rescue",
+     "target": "bup",
+     "n": 1,
+     "text": "Hạ Tê giác, cứu Bụp"
+    },
+    {
+     "type": "gather",
+     "target": "any",
+     "n": 25,
+     "text": "Gom 25 món gỗ, đá"
+    }
+   ],
+   "after": "Tham thêm chút nữa, hay về?",
+   "theme": "savanna"
+  },
+  {
+   "sec": 100,
+   "seed": 55,
+   "paths": [
+    [
+     [
+      34,
+      30
+     ],
+     [
+      25,
+      23
+     ],
+     [
+      14,
+      20
+     ],
+     [
+      4,
+      14
+     ],
+     [
+      -6,
+      10
+     ],
+     [
+      -16,
+      4
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      34,
+      2
+     ],
+     [
+      22,
+      0
+     ],
+     [
+      12,
+      -4
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      -6,
+      10
+     ]
+    ],
+    [
+     [
+      34,
+      -20
+     ],
+     [
+      22,
+      -19
+     ],
+     [
+      10,
+      -16
+     ],
+     [
+      0,
+      -18
+     ],
+     [
+      -12,
+      -16
+     ],
+     [
+      -21,
+      -6
+     ]
+    ],
+    [
+     [
+      12,
+      -4
+     ],
+     [
+      10,
+      -16
+     ]
+    ]
+   ],
+   "name": "Vực Đá Tim",
+   "clusters": [
+    {
+     "center": [
+      15,
+      19.5
+     ],
+     "radius": 3,
+     "enemies": [
+      "rock_lizard",
+      "rock_lizard",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      1,
+      -1
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_boar",
+      "wild_boar",
+      "rock_lizard"
+     ]
+    },
+    {
+     "center": [
+      9,
+      -16
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_monkey",
+      "wild_monkey"
+     ]
+    },
+    {
+     "center": [
+      -19,
+      -6
+     ],
+     "radius": 3,
+     "enemies": [
+      "wild_monkey",
+      "wild_boar",
+      "rock_lizard"
+     ]
+    }
+   ],
+   "heart": [
+    -23.5,
+    -7
+   ],
+   "nodes": [
+    [
+     "wood",
+     27,
+     21,
+     8
+    ],
+    [
+     "wood",
+     20,
+     3,
+     9
+    ],
+    [
+     "wood",
+     24,
+     -15,
+     9
+    ],
+    [
+     "wood",
+     6,
+     17,
+     12
+    ],
+    [
+     "wood",
+     14,
+     -10,
+     12
+    ],
+    [
+     "stone",
+     3,
+     3,
+     8
+    ],
+    [
+     "stone",
+     -6,
+     13,
+     9
+    ],
+    [
+     "stone",
+     4,
+     -20,
+     9
+    ],
+    [
+     "wood",
+     -10,
+     -19,
+     15
+    ],
+    [
+     "stone",
+     -14,
+     8,
+     10
+    ]
+   ],
+   "goals": [
+    {
+     "type": "heart",
+     "target": "heart",
+     "n": 1,
+     "text": "Tìm Đá Tim cho cự thú"
+    },
+    {
+     "type": "gather",
+     "target": "any",
+     "n": 30,
+     "text": "Gom 30 món để chuẩn bị"
+    }
+   ],
+   "after": "Về sửa soạn. Đêm nay trùm tới!",
+   "theme": "heart"
+  }
+ ],
+ "risk": {
+  "foe": 1.35,
+  "loot": 1.5
+ },
+ "danger": {
+  "seed": 37,
+  "paths": [
+   [
+    [
+     34,
+     28
+    ],
+    [
+     24,
+     26
+    ],
+    [
+     10,
+     24
+    ],
+    [
+     -4,
+     22
+    ],
+    [
+     -16,
+     16
+    ],
+    [
+     -22,
+     4
+    ],
+    [
+     -20,
+     -8
+    ]
+   ],
+   [
+    [
+     34,
+     4
+    ],
+    [
+     23,
+     6
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     -8,
+     2
+    ],
+    [
+     -20,
+     -8
+    ]
+   ],
+   [
+    [
+     34,
+     -16
+    ],
+    [
+     24,
+     -14
+    ],
+    [
+     12,
+     -10
+    ],
+    [
+     2,
+     -14
+    ],
+    [
+     -10,
+     -20
+    ],
+    [
+     -20,
+     -8
+    ]
+   ],
+   [
+    [
+     13,
+     10
+    ],
+    [
+     10,
+     24
+    ]
+   ],
+   [
+    [
+     -8,
+     2
+    ],
+    [
+     2,
+     -14
+    ]
+   ]
+  ],
+  "name": "Lối đá lở",
+  "mult": 1.5,
+  "clusters": [
+   {
+    "center": [
+     12,
+     23.5
+    ],
+    "radius": 3,
+    "enemies": [
+     "rock_lizard",
+     "rock_lizard",
+     "wild_boar"
+    ]
+   },
+   {
+    "center": [
+     12,
+     8.5
+    ],
+    "radius": 3,
+    "enemies": [
+     "wild_boar",
+     "wild_boar",
+     "rock_lizard"
+    ]
+   },
+   {
+    "center": [
+     1,
+     -13
+    ],
+    "radius": 3,
+    "enemies": [
+     "wild_monkey",
+     "wild_monkey",
+     "wild_boar"
+    ]
+   },
+   {
+    "center": [
+     -20,
+     2
+    ],
+    "radius": 3,
+    "enemies": [
+     "wild_monkey",
+     "rock_lizard",
+     "rock_lizard"
+    ]
+   }
+  ],
+  "chest": [
+   -22,
+   -10
+  ],
+  "nodes": [
+   [
+    "wood",
+    27,
+    22,
+    6
+   ],
+   [
+    "wood",
+    22,
+    2,
+    8
+   ],
+   [
+    "wood",
+    24,
+    -11,
+    8
+   ],
+   [
+    "wood",
+    4,
+    25,
+    9
+   ],
+   [
+    "stone",
+    7,
+    6,
+    6
+   ],
+   [
+    "stone",
+    7,
+    -16,
+    7
+   ],
+   [
+    "wood",
+    -10,
+    21,
+    12
+   ],
+   [
+    "stone",
+    -24,
+    8,
+    10
+   ],
+   [
+    "wood",
+    -4,
+    -21,
+    12
+   ],
+   [
+    "stone",
+    -13,
+    -22,
+    10
+   ]
+  ],
+  "goals": [
+   {
+    "type": "chest",
+    "target": "chest",
+    "n": 1,
+    "text": "Mở rương ở cuối đường"
+   },
+   {
+    "type": "gather",
+    "target": "any",
+    "n": 30,
+    "text": "Gom 30 món gỗ, đá"
+   }
+  ],
+  "after": "Tham thêm chút nữa, hay về?",
+  "theme": "redrock",
+  "sec": 100
+ },
+ "talk": {
+  "m1": [
+   [
+    "turtle",
+    "Núi lửa thức rồi, Róc à. Ta còn nhớ đường tới Đất Xanh, nhưng ta đói lắm. Phải có Đá Tim ta mới đi xa được."
+   ],
+   [
+    "chief",
+    "Xuống đất nhặt gỗ đi cháu. Nghe chuông là chạy về đuôi rùa ngay nhé!"
+   ]
+  ],
+  "e1": [
+   [
+    "chief",
+    "Quái đêm sắp leo lên! Đứng gần lều, cháu tự đánh. Đừng để lều sập."
+   ]
+  ],
+  "m2": [
+   [
+    "chief",
+    "Giữ được đêm đầu rồi! Đứng vào ô đất bên trái, gỗ tự bay vào. Có bàn chế tạo là có lao lửa."
+   ]
+  ],
+  "m3": [
+   [
+    "chief",
+    "Phía trước có hai lối. Lối dữ có rương và nhiều đồ hơn, nhưng quái cũng đông. Tham hay về, cháu tự liệu."
+   ]
+  ],
+  "m4": [
+   [
+    "chief",
+    "Có tiếng kêu cứu dưới trảng! Một con tê giác canh chiếc lồng gỗ. Cháu xuống xem đi."
+   ]
+  ],
+  "rescue": [
+   [
+    "bup",
+    "Cậu cứu tớ! Tớ là Bụp, ném đá khỏe lắm. Cho tớ về làng với!"
+   ]
+  ],
+  "m5": [
+   [
+    "turtle",
+    "Ta ngửi thấy Đá Tim rồi. Nó ở cuối rừng. Nhưng Vua Sừng Đá cũng muốn nó, đêm nay hắn sẽ leo lên lưng ta."
+   ]
+  ],
+  "noheart": [
+   [
+    "turtle",
+    "Ta vẫn đói... Hôm nay cháu tìm Đá Tim giúp ta nhé. Chưa có nó thì chưa đi được đâu."
+   ]
+  ],
+  "boss": [
+   [
+    "boss",
+    "Trả Đá Tim đây! Cả bầy thú này là của ta!"
+   ]
+  ],
+  "win": [
+   [
+    "turtle",
+    "Cháu giữ được Đá Tim rồi. Nhưng chân ta mỏi, hang phía trước ta không qua nổi."
+   ],
+   [
+    "chief",
+    "Có tiếng bước chân lớn lắm... Một con thú khổng lồ đang chờ ngoài kia!"
+   ]
+  ],
+  "c1": [
+   [
+    "chief",
+    "Hang Pha Lê đây rồi. Lưng rộng hẳn ra, dựng Lán gỗ với Mỏ đá đi, dân làng sẽ tự xuống khai thác."
+   ],
+   [
+    "turtle",
+    "Tối lắm, cháu nhớ bám theo ánh pha lê mà đi. Ta vẫn đi theo sau."
+   ],
+   [
+    "mammoth",
+    "Bám chắc nhé. Quái mà leo lên, ta lắc một cái là rụng hết."
+   ]
+  ],
+  "c2": [
+   [
+    "chief",
+    "Dơi hang bay qua được rào. Đêm nay phải nhờ tới chòi ném đá đấy cháu."
+   ]
+  ],
+  "c3": [
+   [
+    "chief",
+    "Con lợn trong chuồng quen người rồi. Cưỡi nó đi săn đi, nó húc thì quái nào cũng văng!"
+   ]
+  ],
+  "c3no": [
+   [
+    "chief",
+    "Dựng Chuồng thú đi cháu, thuần được lợn rừng là cưỡi đi săn được ngay."
+   ]
+  ],
+  "c4": [
+   [
+    "chief",
+    "Đêm qua ta thấy quái mẹ cõng con nhỏ mà chạy... Chúng cũng đang sợ thứ gì đó."
+   ],
+   [
+    "roc",
+    "Có tiếng người trong tổ bọ! Để cháu xuống xem."
+   ]
+  ],
+  "rescue_meo": [
+   [
+    "meo",
+    "Cuối cùng cũng có người tới! Tớ là Mèo, thú nào tớ cũng dỗ được."
+   ]
+  ],
+  "c6": [
+   [
+    "meo",
+    "Hôm nay để tớ đi săn cho! Cậu muốn đổi người thì chạm vào tớ hoặc Bụp trong làng."
+   ]
+  ],
+  "c6no": [
+   [
+    "chief",
+    "Từ hôm nay ai khoẻ thì người đó đi săn. Chạm vào người trong làng để đổi."
+   ]
+  ],
+  "c8": [
+   [
+    "turtle",
+    "Đá Tim thứ hai ở rất gần. Thạch Vương đang ngồi trên nó. Đêm nay hắn sẽ tới."
+   ],
+   [
+    "chief",
+    "Cháu để ý nhé, dân đi khai thác thấy một ổ quái con bị bỏ lại trong hang."
+   ]
+  ],
+  "noheart2": [
+   [
+    "turtle",
+    "Thạch Vương vẫn giữ Đá Tim. Hôm nay cháu tìm lại giúp ta."
+   ]
+  ],
+  "boss2": [
+   [
+    "thach",
+    "Pha lê này là của ta. Lũ người các ngươi, cút khỏi hang!"
+   ]
+  ],
+  "win2": [
+   [
+    "turtle",
+    "Viên thứ hai... Ta nhớ ra rồi. Ngày xưa quái và người từng sống chung trên lưng bọn ta."
+   ],
+   [
+    "roc",
+    "Sống chung? Chuyện đó để sau đã. Kìa, lại có ai đang chờ mình!"
+   ]
+  ],
+  "d1": [
+   [
+    "chief",
+    "Đồng Tro... Ngày trước nơi này toàn cỏ. Than nóng rơi từ trời, thấy vòng đỏ dưới đất thì tránh ngay nhé."
+   ],
+   [
+    "roc",
+    "Có Bếp lửa với Đài pha lê là cháu yên tâm rồi."
+   ],
+   [
+    "pangolin",
+    "Tro nóng quá... Nhưng vảy ta dày lắm, cả làng cứ yên tâm ngủ."
+   ]
+  ],
+  "d2": [
+   [
+    "chief",
+    "Thằn lằn than chạy nhanh lắm. Nó khom người là sắp lao tới, bước sang ngang mà né."
+   ]
+  ],
+  "d4": [
+   [
+    "meo",
+    "Bọ bazan mai cứng như đá. Dùng cung băng hay lửa cho nhanh, đừng đứng gần nó."
+   ]
+  ],
+  "d6": [
+   [
+    "bup",
+    "Tớ nghe tiếng huýt sáo trong khe đá. Là Vèo! Con đầu đàn đang canh bạn ấy."
+   ]
+  ],
+  "rescue_veo": [
+   [
+    "veo",
+    "Nhanh thật đấy! Tớ là Vèo, kho to mấy tớ cũng xếp gọn được."
+   ]
+  ],
+  "d9": [
+   [
+    "turtle",
+    "Đi cùng nhau thế này, đêm nào bọn ta cũng giúp cháu một tay. Cháu cứ lo giữ lều."
+   ]
+  ],
+  "d12": [
+   [
+    "chief",
+    "Đá Tim thứ ba nằm ngay sân nhà Gùm. Lấy được nó thì đêm nay hắn chắc chắn mò tới."
+   ]
+  ],
+  "noheart3": [
+   [
+    "chief",
+    "Gùm vẫn giữ Đá Tim. Hôm nay cháu tìm lại nhé."
+   ]
+  ],
+  "boss3": [
+   [
+    "gum",
+    "Gùm... GÙM! Đói! Trả đá nóng cho Gùm!"
+   ]
+  ],
+  "win3": [
+   [
+    "gum",
+    "Gùm... thua. Gùm không xấu. Gùm chỉ sợ núi lửa."
+   ],
+   [
+    "roc",
+    "Hắn cũng chạy nạn như mình..."
+   ]
+  ],
+  "gum_keep": [
+   [
+    "gum",
+    "Gùm ở lại? Gùm canh đêm! Gùm vui!"
+   ]
+  ],
+  "gum_chase": [
+   [
+    "chief",
+    "Hắn đi rồi. Dân tị nạn nghe tin, kéo tới xin ở cùng làng ta."
+   ]
+  ],
+  "e1_4": [
+   [
+    "chief",
+    "Tim Núi Lửa. Đất nứt là lửa phun lên, nghe đất rung thì chạy khỏi vệt đỏ ngay."
+   ],
+   [
+    "veo",
+    "Lò rèn với lò gạch dựng được rồi đó. Để tớ khuân đồ cho!"
+   ],
+   [
+    "triceratops",
+    "Đi nhanh lên nào! Ta mong gặp lũ quái lửa từ lâu rồi."
+   ]
+  ],
+  "e2_4": [
+   [
+    "chief",
+    "Đêm nào cũng có bạn canh cùng. Cháu không phải giữ làng một mình nữa đâu."
+   ]
+  ],
+  "e8_4": [
+   [
+    "veo",
+    "Có người đang đập lồng ầm ầm trên miệng núi. Chỉ có Gầm mới khoẻ vậy thôi!"
+   ]
+  ],
+  "rescue_gam": [
+   [
+    "gam",
+    "Tớ là Gầm. Rào nào tớ dựng thì quái khỏi qua."
+   ]
+  ],
+  "e15_4": [
+   [
+    "turtle",
+    "Viên Đá Tim cuối ở ngay trong tim núi. Hoả Gầm chính là kẻ làm núi thức giấc."
+   ]
+  ],
+  "noheart4": [
+   [
+    "chief",
+    "Hoả Gầm vẫn giữ Đá Tim. Hôm nay cháu tìm lại nhé."
+   ]
+  ],
+  "boss4": [
+   [
+    "hoagam",
+    "Lũ tí hon! Núi này, lửa này, đều là của Hoả Gầm!"
+   ]
+  ],
+  "win4": [
+   [
+    "hoagam",
+    "Lửa của ta... tắt rồi sao..."
+   ],
+   [
+    "roc",
+    "Núi im rồi! Nghe kìa, trời đang gầm. Có ai đó đang bay tới!"
+   ]
+  ],
+  "g1": [
+   [
+    "chief",
+    "Đất Xanh... Đúng là Đất Xanh rồi, cháu ơi. Dựng làng mới thôi!"
+   ],
+   [
+    "turtle",
+    "Ta kể chuyện này lâu lắm rồi. Giờ cháu thấy ta không nói dối chứ?"
+   ],
+   [
+    "dragon",
+    "Gió ở đây thơm thật. Ta sẽ canh trời cho làng."
+   ]
+  ],
+  "g3": [
+   [
+    "gam",
+    "Khói đen ở phía núi! Tàn quân Hoả Gầm kéo tới."
+   ],
+   [
+    "chief",
+    "Phải giữ làng ba đêm liền. Sập lều đêm nào là phải giữ lại từ đêm đầu."
+   ]
+  ],
+  "g5": [
+   [
+    "chief",
+    "Đêm cuối cùng. Qua đêm nay là làng ta có nhà."
+   ]
+  ],
+  "boss5": [
+   [
+    "hoagam",
+    "Ta... vẫn còn... một tàn lửa!"
+   ]
+  ],
+  "win5": [
+   [
+    "chief",
+    "Trời sáng rồi! Tàn lửa tắt hẳn, làng ta có nhà rồi cháu ơi!"
+   ]
+  ],
+  "end_all": [
+   [
+    "turtle",
+    "Người và quái, lại sống chung như ngày xưa. Đây mới đúng là Đất Xanh của muôn loài."
+   ]
+  ],
+  "end_ours": [
+   [
+    "turtle",
+    "Đất Xanh của riêng ta, yên bình thật. Chỉ là... ta vẫn nhớ tiếng đàn quái con."
+   ]
+  ],
+  "g9": [
+   [
+    "roc",
+    "Hôm nay đi đâu chơi đây? Cả Đất Xanh là của mình!"
+   ],
+   [
+    "deer",
+    "Rễ của ta đã bám xuống đất này. Các con ở lại bao lâu cũng được."
+   ]
+  ]
+ },
+ "tables": {
+  "baby_lizard": {
+   "xp": 8,
+   "wood": 1,
+   "gold": 1
+  },
+  "rock_lizard": {
+   "xp": 10,
+   "stone": 1,
+   "gold": 1
+  },
+  "wild_boar": {
+   "xp": 14,
+   "wood": 2,
+   "gold": 2
+  },
+  "wild_monkey": {
+   "xp": 14,
+   "stone": 1,
+   "wood": 1,
+   "gold": 2
+  },
+  "stone_rhino": {
+   "xp": 45,
+   "stone": 6,
+   "wood": 6,
+   "gold": 15
+  },
+  "stonehorn_night": {
+   "xp": 100,
+   "gold": 60
+  },
+  "boar_alpha": {
+   "xp": 40,
+   "wood": 7,
+   "stone": 5,
+   "gold": 10
+  },
+  "crystal_beetle": {
+   "xp": 16,
+   "stone": 2,
+   "gold": 2
+  },
+  "baby_beetle": {
+   "xp": 8,
+   "stone": 1,
+   "gold": 1
+  },
+  "cave_bat": {
+   "xp": 14,
+   "wood": 2,
+   "gold": 2
+  },
+  "beetle_queen": {
+   "xp": 80,
+   "stone": 14,
+   "wood": 10,
+   "gold": 25
+  },
+  "thach_night": {
+   "xp": 200,
+   "gold": 120
+  },
+  "ember_raptor": {
+   "xp": 20,
+   "wood": 2,
+   "stone": 1,
+   "gold": 3
+  },
+  "basalt_beetle": {
+   "xp": 24,
+   "stone": 4,
+   "gold": 3
+  },
+  "ember_pup": {
+   "xp": 10,
+   "wood": 1,
+   "gold": 1
+  },
+  "raptor_chief": {
+   "xp": 140,
+   "stone": 18,
+   "wood": 18,
+   "gold": 40
+  },
+  "basalt_king": {
+   "xp": 200,
+   "stone": 24,
+   "wood": 24,
+   "gold": 60
+  },
+  "gum_night": {
+   "xp": 340,
+   "gold": 200
+  },
+  "hoa_gam_night": {
+   "xp": 520,
+   "gold": 320
+  },
+  "hoa_gam_last": {
+   "xp": 700,
+   "gold": 500
+  }
+ },
+ "heart_p": 0.12,
+ "chest": {
+  "wood": 12,
+  "stone": 12
+ },
+ "stages": [
+  {
+   "name": "Rừng Sỏi",
+   "from": 1,
+   "to": 5,
+   "boss": "Vua Sừng Đá",
+   "mid": 4,
+   "save": "Bụp"
+  },
+  {
+   "name": "Hang Pha Lê",
+   "from": 6,
+   "to": 13,
+   "boss": "Thạch Vương",
+   "mid": 9,
+   "save": "Mèo"
+  },
+  {
+   "name": "Đồng Tro",
+   "from": 14,
+   "to": 25,
+   "boss": "Gùm",
+   "mid": 19,
+   "save": "Vèo"
+  },
+  {
+   "name": "Tim Núi Lửa",
+   "from": 26,
+   "to": 40,
+   "boss": "Hoả Gầm",
+   "mid": 33,
+   "save": "Gầm"
+  },
+  {
+   "name": "Đất Xanh",
+   "from": 41,
+   "to": 45,
+   "boss": "Hoả Gầm Tàn Lửa",
+   "mid": 0,
+   "save": ""
+  }
+ ],
+ "pace": {
+  "run": 1.25,
+  "rate": 1.6,
+  "magnet": 1.4,
+  "chop": 0.4,
+  "give": 0.06,
+  "pack_every": 9.0,
+  "pack_near": 6
+ },
+ "packs": [
+  [
+   "baby_lizard",
+   "baby_lizard"
+  ],
+  [
+   "rock_lizard",
+   "rock_lizard"
+  ],
+  [
+   "rock_lizard",
+   "rock_lizard",
+   "wild_boar"
+  ],
+  [
+   "wild_monkey",
+   "rock_lizard",
+   "rock_lizard"
+  ],
+  [
+   "wild_boar",
+   "rock_lizard",
+   "rock_lizard",
+   "wild_monkey"
+  ]
+ ],
+ "alpha": {
+  "from": 2,
+  "at": 0.45,
+  "kind": "boar_alpha"
+ },
+ "more": {"n": 24, "amount": [2, 2], "gap": 1.5},
+  "river": [
+  [
+   -31,
+   13
+  ],
+  [
+   -18,
+   9
+  ],
+  [
+   -6,
+   4.5
+  ],
+  [
+   5,
+   -7
+  ],
+  [
+   11,
+   -20
+  ],
+  [
+   15,
+   -32
+  ]
+ ],
+ "themes": {
+  "forest": {},
+  "quarry": {
+   "g1": "#5a5b40",
+   "g2": "#67664c",
+   "d1": "#65584a",
+   "d2": "#746757",
+   "leaf": [
+    1.0,
+    0.95,
+    0.72
+   ],
+   "rock": [
+    1,
+    0.94,
+    0.86
+   ],
+   "trees": 12,
+   "rocks": 20,
+   "walls": 13,
+   "bush": 12,
+   "logs": 2,
+   "grass": 220,
+   "sun": "#fff2da",
+   "fog": "#c9bb98"
+  },
+  "stream": {
+   "g1": "#2b533b",
+   "g2": "#376043",
+   "d1": "#61523a",
+   "d2": "#6e5f44",
+   "leaf": [
+    0.72,
+    1.0,
+    0.95
+   ],
+   "rock": [
+    0.86,
+    1.0,
+    1.02
+   ],
+   "trees": 36,
+   "rocks": 8,
+   "walls": 3,
+   "bush": 52,
+   "logs": 5,
+   "grass": 620,
+   "sun": "#f4fff0",
+   "fog": "#8fcbb8",
+   "river": true
+  },
+  "savanna": {
+   "g1": "#7f6b33",
+   "g2": "#8c783f",
+   "d1": "#6d4f32",
+   "d2": "#7b5e3d",
+   "leaf": [
+    1.05,
+    0.8,
+    0.42
+   ],
+   "rock": [
+    1,
+    0.86,
+    0.7
+   ],
+   "trees": 14,
+   "rocks": 12,
+   "walls": 4,
+   "bush": 16,
+   "logs": 6,
+   "grass": 900,
+   "sun": "#ffe9b8",
+   "fog": "#e2c680"
+  },
+  "heart": {
+   "g1": "#373d5c",
+   "g2": "#434a6d",
+   "d1": "#453e52",
+   "d2": "#544c62",
+   "leaf": [
+    0.62,
+    0.62,
+    1.1
+   ],
+   "rock": [
+    0.72,
+    0.78,
+    1.05
+   ],
+   "trees": 26,
+   "rocks": 14,
+   "walls": 8,
+   "bush": 30,
+   "logs": 3,
+   "grass": 420,
+   "sun": "#e4dcff",
+   "fog": "#8f8cc4"
+  },
+  "redrock": {
+   "g1": "#774b33",
+   "g2": "#83573c",
+   "d1": "#593729",
+   "d2": "#6a4435",
+   "leaf": [
+    1.08,
+    0.55,
+    0.33
+   ],
+   "rock": [
+    1.05,
+    0.7,
+    0.56
+   ],
+   "trees": 15,
+   "rocks": 22,
+   "walls": 15,
+   "bush": 14,
+   "logs": 3,
+   "grass": 260,
+   "sun": "#ffe2c0",
+   "fog": "#d69468"
+  },
+  "ash": {
+   "g1": "#484543",
+   "g2": "#555150",
+   "d1": "#373231",
+   "d2": "#443e3b",
+   "leaf": [
+    0.7,
+    0.58,
+    0.55
+   ],
+   "rock": [
+    0.7,
+    0.68,
+    0.7
+   ],
+   "trees": 18,
+   "rocks": 18,
+   "walls": 8,
+   "bush": 10,
+   "logs": 9,
+   "grass": 200,
+   "sun": "#ffd2b0",
+   "fog": "#8a7a78",
+   "ember": true
+  },
+  "cave": {
+   "kit": "cave",
+   "g1": "#2a2540",
+   "g2": "#352e50",
+   "d1": "#4a3f5c",
+   "d2": "#5a4d6c",
+   "leaf": [
+    0.62,
+    0.6,
+    1.0
+   ],
+   "rock": [
+    0.52,
+    0.5,
+    0.74
+   ],
+   "trees": 14,
+   "rocks": 20,
+   "walls": 10,
+   "bush": 12,
+   "logs": 0,
+   "grass": 0,
+   "sun": "#8f8ad8",
+   "fog": "#1b1633",
+   "energy": 0.42,
+   "amb": "#6a5fa8",
+   "amb_e": 0.42,
+   "glow": "#a765ff"
+  },
+  "cave_teal": {
+   "kit": "cave",
+   "g1": "#1c3040",
+   "g2": "#263c4c",
+   "d1": "#3b4a55",
+   "d2": "#4a5a63",
+   "leaf": [
+    0.45,
+    0.95,
+    0.95
+   ],
+   "rock": [
+    0.46,
+    0.62,
+    0.7
+   ],
+   "trees": 10,
+   "rocks": 20,
+   "walls": 10,
+   "bush": 26,
+   "logs": 0,
+   "grass": 0,
+   "sun": "#7fc4d8",
+   "fog": "#0f2230",
+   "energy": 0.42,
+   "amb": "#4a8aa0",
+   "amb_e": 0.42,
+   "glow": "#38e0d0"
+  },
+  "cave_deep": {
+   "kit": "cave",
+   "g1": "#2e1f33",
+   "g2": "#3a2740",
+   "d1": "#4d3546",
+   "d2": "#5e4354",
+   "leaf": [
+    0.95,
+    0.5,
+    0.8
+   ],
+   "rock": [
+    0.62,
+    0.46,
+    0.62
+   ],
+   "trees": 18,
+   "rocks": 20,
+   "walls": 10,
+   "bush": 12,
+   "logs": 0,
+   "grass": 0,
+   "sun": "#c48ac0",
+   "fog": "#1c0f1f",
+   "energy": 0.42,
+   "amb": "#94588e",
+   "amb_e": 0.42,
+   "glow": "#ff6fb8"
+  },
+  "ash_field": {
+   "kit": "fire",
+   "g1": "#4b4340",
+   "g2": "#5a504b",
+   "d1": "#38302e",
+   "d2": "#463b37",
+   "leaf": [
+    0.78,
+    0.6,
+    0.52
+   ],
+   "rock": [
+    0.74,
+    0.68,
+    0.68
+   ],
+   "trees": 15,
+   "rocks": 18,
+   "walls": 8,
+   "bush": 10,
+   "logs": 8,
+   "grass": 120,
+   "sun": "#ffd0a8",
+   "fog": "#8d7468",
+   "ember": true
+  },
+  "ash_dusk": {
+   "kit": "fire",
+   "g1": "#5a3f35",
+   "g2": "#6b4b3d",
+   "d1": "#3d2c28",
+   "d2": "#4d3830",
+   "leaf": [
+    0.95,
+    0.52,
+    0.36
+   ],
+   "rock": [
+    0.86,
+    0.62,
+    0.55
+   ],
+   "trees": 14,
+   "rocks": 20,
+   "walls": 12,
+   "bush": 12,
+   "logs": 6,
+   "grass": 100,
+   "sun": "#ffbe8c",
+   "fog": "#a06a50",
+   "ember": true
+  },
+  "ash_grey": {
+   "kit": "fire",
+   "g1": "#4c4d50",
+   "g2": "#5a5b5e",
+   "d1": "#393839",
+   "d2": "#474546",
+   "leaf": [
+    0.62,
+    0.62,
+    0.64
+   ],
+   "rock": [
+    0.72,
+    0.74,
+    0.8
+   ],
+   "trees": 20,
+   "rocks": 14,
+   "walls": 6,
+   "bush": 14,
+   "logs": 12,
+   "grass": 160,
+   "sun": "#f0dccb",
+   "fog": "#85827f",
+   "ember": true
+  },
+  "lava": {
+   "kit": "fire",
+   "g1": "#3a2c2c",
+   "g2": "#463433",
+   "d1": "#2a2020",
+   "d2": "#362827",
+   "leaf": [
+    0.9,
+    0.42,
+    0.3
+   ],
+   "rock": [
+    0.58,
+    0.48,
+    0.5
+   ],
+   "trees": 9,
+   "rocks": 22,
+   "walls": 14,
+   "bush": 9,
+   "logs": 2,
+   "grass": 0,
+   "sun": "#ffb184",
+   "fog": "#6e3a2c",
+   "ember": true,
+   "hot": true
+  },
+  "lava_deep": {
+   "kit": "fire",
+   "g1": "#33262e",
+   "g2": "#3f2f38",
+   "d1": "#271c22",
+   "d2": "#33262b",
+   "leaf": [
+    0.85,
+    0.36,
+    0.42
+   ],
+   "rock": [
+    0.54,
+    0.44,
+    0.54
+   ],
+   "trees": 8,
+   "rocks": 24,
+   "walls": 16,
+   "bush": 8,
+   "logs": 0,
+   "grass": 0,
+   "sun": "#ff9d7c",
+   "fog": "#58283a",
+   "ember": true,
+   "hot": true
+  },
+  "basalt": {
+   "kit": "fire",
+   "g1": "#36373c",
+   "g2": "#424348",
+   "d1": "#282629",
+   "d2": "#343136",
+   "leaf": [
+    0.7,
+    0.5,
+    0.42
+   ],
+   "rock": [
+    0.52,
+    0.53,
+    0.6
+   ],
+   "trees": 10,
+   "rocks": 26,
+   "walls": 14,
+   "bush": 8,
+   "logs": 2,
+   "grass": 0,
+   "sun": "#ffc7a0",
+   "fog": "#5c4a4a",
+   "ember": true,
+   "hot": true
+  },
+  "green": {
+   "g1": "#3f7a3a",
+   "g2": "#4d8b42",
+   "d1": "#7a6340",
+   "d2": "#8a724b",
+   "leaf": [
+    1.0,
+    1.06,
+    0.86
+   ],
+   "rock": [
+    0.92,
+    0.98,
+    0.92
+   ],
+   "trees": 32,
+   "rocks": 7,
+   "walls": 2,
+   "bush": 54,
+   "logs": 4,
+   "grass": 860,
+   "sun": "#fff6dc",
+   "fog": "#a9dba0"
+  },
+  "green_river": {
+   "g1": "#37764a",
+   "g2": "#448756",
+   "d1": "#75643f",
+   "d2": "#84734b",
+   "leaf": [
+    0.9,
+    1.08,
+    0.95
+   ],
+   "rock": [
+    0.9,
+    1.0,
+    1.0
+   ],
+   "trees": 30,
+   "rocks": 7,
+   "walls": 2,
+   "bush": 56,
+   "logs": 4,
+   "grass": 820,
+   "sun": "#f8fff0",
+   "fog": "#9adcc0",
+   "river": true
+  }
+ },
+ "free": {
+  "sec": 100,
+  "themes": [
+   "redrock",
+   "stream",
+   "ash",
+   "savanna",
+   "quarry",
+   "heart",
+   "forest"
+  ],
+  "names": {
+   "forest": "Rừng Sỏi",
+   "quarry": "Bãi đá trắng",
+   "stream": "Suối dương xỉ",
+   "savanna": "Trảng cỏ vàng",
+   "heart": "Thung lũng tím",
+   "redrock": "Hẻm đá đỏ",
+   "ash": "Rừng cháy"
+  },
+  "goals": [
+   {
+    "type": "kill",
+    "target": "any",
+    "n": 15,
+    "text": "Hạ 15 quái"
+   },
+   {
+    "type": "gather",
+    "target": "any",
+    "n": 40,
+    "text": "Gom 40 món gỗ, đá"
+   },
+   {
+    "type": "kill",
+    "target": "wild_boar",
+    "n": 4,
+    "text": "Hạ 4 lợn rừng"
+   }
+  ]
+ },
+ "cave": {
+  "sec": 100,
+  "mult": 1.7,
+  "hard": 2.4,
+  "packs": [
+   [
+    "crystal_beetle",
+    "crystal_beetle"
+   ],
+   [
+    "cave_bat",
+    "cave_bat",
+    "cave_bat"
+   ],
+   [
+    "crystal_beetle",
+    "crystal_beetle",
+    "cave_bat",
+    "cave_bat"
+   ],
+   [
+    "crystal_beetle",
+    "wild_boar",
+    "cave_bat",
+    "cave_bat"
+   ]
+  ],
+  "days": [
+   {
+    "name": "Cửa hang",
+    "base": 1,
+    "flip": false,
+    "theme": "cave",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle"
+     ],
+     [
+      "rock_lizard",
+      "rock_lizard",
+      "crystal_beetle"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "kill",
+      "target": "crystal_beetle",
+      "n": 6,
+      "text": "Hạ 6 bọ pha lê"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 50,
+      "text": "Gom 50 món gỗ, đá"
+     }
+    ],
+    "after": "Mang về xây Lán gỗ, Mỏ đá"
+   },
+   {
+    "name": "Hang dơi",
+    "base": 2,
+    "flip": true,
+    "theme": "cave_teal",
+    "kinds": [
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "cave_bat"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "kill",
+      "target": "cave_bat",
+      "n": 8,
+      "text": "Hạ 8 dơi hang"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 60,
+      "text": "Gom 60 món gỗ, đá"
+     }
+    ],
+    "after": "Tham thêm chút nữa, hay về?"
+   },
+   {
+    "name": "Đường hầm lợn rừng",
+    "base": 0,
+    "flip": false,
+    "theme": "cave_deep",
+    "kinds": [
+     [
+      "wild_boar",
+      "wild_boar",
+      "crystal_beetle"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "wild_boar",
+      "crystal_beetle",
+      "crystal_beetle"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "kill",
+      "target": "any",
+      "n": 16,
+      "text": "Húc và hạ 16 quái"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 70,
+      "text": "Gom 70 món gỗ, đá"
+     }
+    ],
+    "after": "Bao còn chỗ thì gom thêm"
+   },
+   {
+    "name": "Tổ bọ chúa",
+    "base": 3,
+    "flip": true,
+    "theme": "cave",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "cave_bat"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "rescue",
+      "target": "meo",
+      "n": 1,
+      "text": "Cứu người trong lồng"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 60,
+      "text": "Gom 60 món gỗ, đá"
+     }
+    ],
+    "after": "Đưa Mèo về làng thôi"
+   },
+   {
+    "name": "Hồ pha lê",
+    "base": 4,
+    "flip": true,
+    "theme": "cave_teal",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 80,
+      "text": "Gom 80 món gỗ, đá"
+     },
+     {
+      "type": "kill",
+      "target": "any",
+      "n": 18,
+      "text": "Hạ 18 quái"
+     }
+    ],
+    "after": "Tham thêm chút nữa, hay về?"
+   },
+   {
+    "name": "Rừng tinh thể",
+    "base": 1,
+    "flip": true,
+    "theme": "cave",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "wild_boar",
+      "cave_bat"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "kill",
+      "target": "any",
+      "n": 20,
+      "text": "Hạ 20 quái"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 80,
+      "text": "Gom 80 món gỗ, đá"
+     }
+    ],
+    "after": "Tham thêm chút nữa, hay về?"
+   },
+   {
+    "name": "Khe tối",
+    "base": 2,
+    "flip": false,
+    "theme": "cave_deep",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle",
+      "cave_bat"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "wild_monkey"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "kill",
+      "target": "any",
+      "n": 22,
+      "text": "Hạ 22 quái"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 90,
+      "text": "Gom 90 món gỗ, đá"
+     }
+    ],
+    "after": "Đêm mai là trùm. Gom cho đủ!"
+   },
+   {
+    "name": "Ngai Thạch Vương",
+    "base": 4,
+    "flip": false,
+    "theme": "cave",
+    "kinds": [
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "crystal_beetle"
+     ],
+     [
+      "cave_bat",
+      "cave_bat",
+      "cave_bat",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "crystal_beetle",
+      "cave_bat"
+     ],
+     [
+      "crystal_beetle",
+      "cave_bat",
+      "cave_bat"
+     ]
+    ],
+    "goals": [
+     {
+      "type": "heart",
+      "target": "heart",
+      "n": 1,
+      "text": "Tìm Đá Tim thứ hai"
+     },
+     {
+      "type": "gather",
+      "target": "any",
+      "n": 60,
+      "text": "Gom 60 món để chuẩn bị"
+     }
+    ],
+    "after": "Về sửa soạn. Đêm nay trùm tới!"
+   }
+  ],
+  "nest": [
+   -1,
+   8.4
+  ],
+  "gift": {
+   "wood": 75,
+   "stone": 60
+  }
+ },
+ "work": {
+  "trip": 2.6,
+  "chop": 15.0,
+  "gap": 3.4,
+  "x": [
+   28.6,
+   27.0
+  ],
+  "text": "Dân gom được"
+ },
+ "heroes": {
+  "roc": {
+   "name": "Róc",
+   "skill": "",
+   "text": "Hợp với Ná"
+  },
+  "bup": {
+   "name": "Bụp",
+   "skill": "",
+   "text": "Hợp với Lao"
+  },
+  "meo": {
+   "name": "Mèo",
+   "skill": "",
+   "text": "Hợp với Boomerang. Chạy nhanh hơn 12%"
+  },
+  "veo": {
+   "name": "Vèo",
+   "skill": "",
+   "text": "Hợp với Cung. Chạy nhanh hơn 18%"
+  },
+  "gam": {
+   "name": "Gầm",
+   "skill": "",
+   "text": "Hợp với Nỏ. Khoẻ như đá: thêm 30% máu"
+  }
+ },
+ "nest": {
+  "keep": {
+   "wood": 10,
+   "stone": 10,
+   "grow": 1.15
+  },
+  "chase": {
+   "grow": 0.85
+  }
+ },
+ "ads": {
+  "wait": 20,
+  "back": 1.0
+ },
+ "lands": {
+  "3": {
+   "sec": 105,
+   "mult": 1.9,
+   "hard": 2.7,
+   "extra": [
+    [
+     "ember_raptor",
+     "ember_pup"
+    ],
+    [
+     "ember_pup",
+     "ember_pup"
+    ]
+   ],
+   "fill": [
+    "ember_raptor",
+    "basalt_beetle"
+   ],
+   "hazard": {
+    "kind": "ash",
+    "every": 5.0,
+    "first": 8.0,
+    "n": 3,
+    "hit": 9
+   },
+   "gift": {
+    "wood": 60,
+    "stone": 60
+   },
+   "nest": [
+    -1,
+    8.4
+   ],
+   "ground": {
+    "g1": "#4b4340",
+    "g2": "#5a504b",
+    "d1": "#38302e",
+    "d2": "#463b37"
+   },
+   "sides": [
+    "env_burnt_trunk",
+    "env_basalt_spire",
+    "env_ember_fern"
+   ],
+   "tint": [
+    0.8,
+    0.74,
+    0.74
+   ],
+   "fog": "#9a7a6a",
+   "fogn": "#3a2630",
+   "packs": [
+    [
+     "ember_pup",
+     "ember_pup",
+     "ember_pup"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor"
+    ],
+    [
+     "ember_raptor",
+     "wild_boar",
+     "wild_boar"
+    ],
+    [
+     "basalt_beetle",
+     "ember_pup",
+     "ember_pup"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor",
+     "basalt_beetle"
+    ]
+   ],
+   "days": [
+    {
+     "name": "Mép Đồng Tro",
+     "base": 1,
+     "flip": false,
+     "theme": "ash_grey",
+     "kinds": [
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "wild_boar",
+       "wild_boar",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 8,
+       "text": "Hạ 8 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 70,
+       "text": "Gom 70 món gỗ, đá"
+      }
+     ],
+     "after": "Mang về dựng Bếp lửa"
+    },
+    {
+     "name": "Rừng cháy",
+     "base": 2,
+     "flip": true,
+     "theme": "ash_field",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_raptor"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "ember_raptor",
+       "n": 6,
+       "text": "Hạ 6 thằn lằn than"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 80,
+       "text": "Gom 80 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Đồi than hồng",
+     "base": 0,
+     "flip": false,
+     "theme": "ash_dusk",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "ember_pup",
+       "ember_pup"
+      ],
+      [
+       "wild_boar",
+       "wild_boar",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 20,
+       "text": "Hạ 20 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 80,
+       "text": "Gom 80 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Khe bazan",
+     "base": 1,
+     "flip": true,
+     "theme": "ash_field",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "basalt_beetle",
+       "n": 4,
+       "text": "Hạ 4 bọ bazan"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 90,
+       "text": "Gom 90 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Bãi xương cháy",
+     "base": 2,
+     "flip": false,
+     "theme": "ash_grey",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "ember_pup",
+       "ember_pup"
+      ],
+      [
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 24,
+       "text": "Hạ 24 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 90,
+       "text": "Gom 90 món gỗ, đá"
+      }
+     ],
+     "after": "Đêm nay ngủ đủ, mai có người cần cứu"
+    },
+    {
+     "name": "Hang ổ đầu đàn",
+     "base": 3,
+     "flip": true,
+     "theme": "ash_dusk",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "rescue",
+       "target": "veo",
+       "n": 1,
+       "text": "Cứu người trong lồng"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 80,
+       "text": "Gom 80 món gỗ, đá"
+      }
+     ],
+     "after": "Đưa Vèo về làng thôi"
+    },
+    {
+     "name": "Suối đã cạn",
+     "base": 4,
+     "flip": false,
+     "theme": "ash_grey",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "wild_monkey"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 100,
+       "text": "Gom 100 món gỗ, đá"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 24,
+       "text": "Hạ 24 quái"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Sườn đồi khói",
+     "base": 0,
+     "flip": true,
+     "theme": "ash_field",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 26,
+       "text": "Hạ 26 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 100,
+       "text": "Gom 100 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Vết nứt đầu tiên",
+     "base": 1,
+     "flip": false,
+     "theme": "ash_dusk",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "ember_raptor",
+       "n": 8,
+       "text": "Hạ 8 thằn lằn than"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 100,
+       "text": "Gom 100 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Rừng cột đá",
+     "base": 2,
+     "flip": true,
+     "theme": "ash_field",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 28,
+       "text": "Hạ 28 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 110,
+       "text": "Gom 110 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Trước cửa nhà Gùm",
+     "base": 0,
+     "flip": false,
+     "theme": "ash_dusk",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 30,
+       "text": "Hạ 30 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 120,
+       "text": "Gom 120 món gỗ, đá"
+      }
+     ],
+     "after": "Đêm mai là trùm. Gom cho đủ!"
+    },
+    {
+     "name": "Sân nhà Gùm",
+     "base": 4,
+     "flip": true,
+     "theme": "ash_field",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "heart",
+       "target": "heart",
+       "n": 1,
+       "text": "Tìm Đá Tim thứ ba"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 80,
+       "text": "Gom 80 món gỗ, đá"
+      }
+     ],
+     "after": "Về sửa soạn. Đêm nay Gùm tới!"
+    }
+   ]
+  },
+  "4": {
+   "sec": 110,
+   "mult": 2.1,
+   "hard": 3.0,
+   "extra": [
+    [
+     "basalt_beetle",
+     "ember_raptor"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor"
+    ]
+   ],
+   "fill": [
+    "basalt_beetle",
+    "ember_raptor"
+   ],
+   "hazard": {
+    "kind": "lava",
+    "every": 4.4,
+    "first": 7.0,
+    "n": 4,
+    "hit": 12
+   },
+   "gift": {
+    "wood": 80,
+    "stone": 80
+   },
+   "nest": [
+    -1,
+    8.4
+   ],
+   "ground": {
+    "g1": "#3a2c2c",
+    "g2": "#463433",
+    "d1": "#2a2020",
+    "d2": "#362827"
+   },
+   "sides": [
+    "env_basalt_spire",
+    "env_lava_wall",
+    "env_obsidian"
+   ],
+   "tint": [
+    0.74,
+    0.66,
+    0.68
+   ],
+   "fog": "#7c4436",
+   "fogn": "#331a26",
+   "packs": [
+    [
+     "ember_raptor",
+     "ember_raptor"
+    ],
+    [
+     "basalt_beetle",
+     "basalt_beetle"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor",
+     "basalt_beetle"
+    ],
+    [
+     "basalt_beetle",
+     "basalt_beetle",
+     "ember_pup",
+     "ember_pup"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor",
+     "ember_raptor",
+     "basalt_beetle"
+    ]
+   ],
+   "days": [
+    {
+     "name": "Chân núi lửa",
+     "base": 1,
+     "flip": true,
+     "theme": "basalt",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 24,
+       "text": "Hạ 24 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 110,
+       "text": "Gom 110 món gỗ, đá"
+      }
+     ],
+     "after": "Mang về dựng Lò rèn"
+    },
+    {
+     "name": "Đường dung nham",
+     "base": 2,
+     "flip": false,
+     "theme": "lava",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "basalt_beetle",
+       "n": 8,
+       "text": "Hạ 8 bọ bazan"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 110,
+       "text": "Gom 110 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Cầu đá đen",
+     "base": 0,
+     "flip": true,
+     "theme": "basalt",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 28,
+       "text": "Hạ 28 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 120,
+       "text": "Gom 120 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Giếng khói",
+     "base": 1,
+     "flip": false,
+     "theme": "lava",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 130,
+       "text": "Gom 130 món gỗ, đá"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 26,
+       "text": "Hạ 26 quái"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Vách lửa",
+     "base": 2,
+     "flip": true,
+     "theme": "lava_deep",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 30,
+       "text": "Hạ 30 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 130,
+       "text": "Gom 130 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Lòng chảo",
+     "base": 4,
+     "flip": false,
+     "theme": "basalt",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "ember_raptor",
+       "n": 10,
+       "text": "Hạ 10 thằn lằn than"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 130,
+       "text": "Gom 130 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Tiếng gọi dưới đất",
+     "base": 0,
+     "flip": false,
+     "theme": "lava",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 30,
+       "text": "Hạ 30 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 130,
+       "text": "Gom 130 món gỗ, đá"
+      }
+     ],
+     "after": "Mai có người cần cứu"
+    },
+    {
+     "name": "Lồng trên miệng núi",
+     "base": 3,
+     "flip": true,
+     "theme": "lava_deep",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "rescue",
+       "target": "gam",
+       "n": 1,
+       "text": "Cứu người trong lồng"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 110,
+       "text": "Gom 110 món gỗ, đá"
+      }
+     ],
+     "after": "Đưa Gầm về làng thôi"
+    },
+    {
+     "name": "Rừng đá thuỷ tinh",
+     "base": 1,
+     "flip": true,
+     "theme": "basalt",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 150,
+       "text": "Gom 150 món gỗ, đá"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 28,
+       "text": "Hạ 28 quái"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Dòng lửa đôi",
+     "base": 2,
+     "flip": false,
+     "theme": "lava",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 32,
+       "text": "Hạ 32 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 140,
+       "text": "Gom 140 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Hang tro nóng",
+     "base": 4,
+     "flip": true,
+     "theme": "lava_deep",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat",
+       "cave_bat"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 32,
+       "text": "Hạ 32 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 140,
+       "text": "Gom 140 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Bậc thang núi lửa",
+     "base": 0,
+     "flip": true,
+     "theme": "basalt",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 34,
+       "text": "Hạ 34 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 150,
+       "text": "Gom 150 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Mạch dung nham",
+     "base": 1,
+     "flip": false,
+     "theme": "lava_deep",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "basalt_beetle",
+       "n": 12,
+       "text": "Hạ 12 bọ bazan"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 150,
+       "text": "Gom 150 món gỗ, đá"
+      }
+     ],
+     "after": "Tham thêm chút nữa, hay về?"
+    },
+    {
+     "name": "Cổng lửa",
+     "base": 2,
+     "flip": true,
+     "theme": "lava",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 36,
+       "text": "Hạ 36 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 160,
+       "text": "Gom 160 món gỗ, đá"
+      }
+     ],
+     "after": "Đêm mai là Hoả Gầm. Gom cho đủ!"
+    },
+    {
+     "name": "Tim Núi Lửa",
+     "base": 4,
+     "flip": false,
+     "theme": "lava_deep",
+     "kinds": [
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "ember_pup",
+       "ember_pup",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "heart",
+       "target": "heart",
+       "n": 1,
+       "text": "Tìm Đá Tim thứ tư"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 100,
+       "text": "Gom 100 món gỗ, đá"
+      }
+     ],
+     "after": "Về sửa soạn. Đêm nay Hoả Gầm tới!"
+    }
+   ]
+  },
+  "5": {
+   "sec": 110,
+   "mult": 2.2,
+   "hard": 3.0,
+   "extra": [
+    [
+     "wild_boar",
+     "wild_boar"
+    ],
+    [
+     "wild_monkey",
+     "wild_monkey"
+    ]
+   ],
+   "fill": [
+    "wild_boar",
+    "wild_monkey"
+   ],
+   "gift": {
+    "wood": 100,
+    "stone": 100
+   },
+   "nest": [
+    -1,
+    8.4
+   ],
+   "ground": {
+    "g1": "#3f7a3a",
+    "g2": "#4d8b42",
+    "d1": "#7a6340",
+    "d2": "#8a724b"
+   },
+   "sides": [],
+   "tint": [
+    0.82,
+    0.88,
+    0.82
+   ],
+   "fog": "#bfe0a8",
+   "fogn": "#26355c",
+   "packs": [
+    [
+     "wild_boar",
+     "wild_boar"
+    ],
+    [
+     "wild_monkey",
+     "wild_monkey",
+     "ember_raptor"
+    ],
+    [
+     "ember_raptor",
+     "ember_raptor",
+     "wild_boar"
+    ],
+    [
+     "basalt_beetle",
+     "ember_raptor",
+     "ember_raptor"
+    ]
+   ],
+   "days": [
+    {
+     "name": "Đất Xanh",
+     "base": 1,
+     "flip": false,
+     "theme": "green",
+     "kinds": [
+      [
+       "wild_boar",
+       "wild_boar",
+       "wild_boar"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "wild_monkey"
+      ],
+      [
+       "rock_lizard",
+       "rock_lizard",
+       "rock_lizard",
+       "rock_lizard"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 160,
+       "text": "Gom 160 món gỗ, đá"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 16,
+       "text": "Hạ 16 quái"
+      }
+     ],
+     "after": "Đất tốt quá! Mang đồ về dựng làng"
+    },
+    {
+     "name": "Suối trong",
+     "base": 2,
+     "flip": true,
+     "theme": "green_river",
+     "kinds": [
+      [
+       "wild_boar",
+       "wild_boar",
+       "wild_monkey"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "wild_boar"
+      ],
+      [
+       "wild_monkey",
+       "wild_monkey",
+       "wild_monkey"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "wood",
+       "n": 80,
+       "text": "Gom 80 gỗ dựng nhà mới"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 20,
+       "text": "Hạ 20 quái"
+      }
+     ],
+     "after": "Đêm mai tàn quân núi lửa kéo tới"
+    },
+    {
+     "name": "Đồi gió",
+     "base": 0,
+     "flip": false,
+     "theme": "green",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "wild_boar",
+       "wild_boar",
+       "wild_monkey",
+       "wild_monkey"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "stone",
+       "n": 80,
+       "text": "Gom 80 đá đắp tường"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 24,
+       "text": "Hạ 24 quái"
+      }
+     ],
+     "after": "Đêm thứ nhất trong ba đêm!"
+    },
+    {
+     "name": "Rìa rừng cháy",
+     "base": 1,
+     "flip": true,
+     "theme": "green",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor",
+       "ember_pup"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_raptor"
+      ],
+      [
+       "wild_boar",
+       "wild_boar",
+       "ember_raptor",
+       "ember_raptor"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 28,
+       "text": "Hạ 28 quái"
+      },
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 160,
+       "text": "Gom 160 món gỗ, đá"
+      }
+     ],
+     "after": "Đêm thứ hai. Giữ cho vững!"
+    },
+    {
+     "name": "Cây cổ thụ",
+     "base": 4,
+     "flip": false,
+     "theme": "green_river",
+     "kinds": [
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "basalt_beetle"
+      ],
+      [
+       "ember_raptor",
+       "ember_raptor",
+       "ember_raptor"
+      ],
+      [
+       "basalt_beetle",
+       "basalt_beetle",
+       "ember_pup",
+       "ember_pup"
+      ]
+     ],
+     "goals": [
+      {
+       "type": "gather",
+       "target": "any",
+       "n": 170,
+       "text": "Gom 170 món gỗ, đá"
+      },
+      {
+       "type": "kill",
+       "target": "any",
+       "n": 28,
+       "text": "Hạ 28 quái"
+      }
+     ],
+     "after": "Đêm cuối cùng. Cả làng trông vào cháu!"
+    }
+   ]
+  }
+ },
+ "gum": {
+  "keep": {
+   "grow": 1.12
+  },
+  "chase": {
+   "grow": 0.9
+  }
+ },
+ "allies": {
+  "from_": 1,
+  "cub": {
+   "dmg": 70,
+   "every": 1.5
+  },
+  "gum": {
+   "dmg": 260,
+   "every": 2.2
+  },
+  "folk": {
+   "dmg": 80,
+   "every": 1.4
+  }
+ },
+ "events": {
+  "gap": [
+   3,
+   5
+  ],
+  "order": [
+   "trader",
+   "ash",
+   "moon",
+   "ruin"
+  ],
+  "items": {
+   "ash": {
+    "name": "Bão tro",
+    "icon": "ev_ash",
+    "text": "Than hồng rơi dày, khó nhìn xa. Bù lại gỗ đá nhiều gấp rưỡi.",
+    "loot": 1.5,
+    "hazard": {
+     "kind": "ash",
+     "every": 3.4,
+     "first": 6.0,
+     "n": 4,
+     "hit": 9
+    }
+   },
+   "trader": {
+    "name": "Lái buôn",
+    "icon": "ev_trader",
+    "text": "Ông lái buôn dựng quầy dưới đất, bán đồ giá hời đúng một ngày.",
+    "offers": [
+     {
+      "k": "gear",
+      "least": 9,
+      "gold": 60
+     },
+     {
+      "k": "weapon",
+      "gold": 55
+     },
+     {
+      "k": "sp",
+      "gold": 80
+     },
+     {
+      "k": "pack",
+      "n": 60,
+      "gold": 35
+     }
+    ]
+   },
+   "moon": {
+    "name": "Đêm trăng đỏ",
+    "icon": "ev_moon",
+    "text": "Tối nay quái đông hơn hẳn. Giữ được làng thì thưởng gấp đôi.",
+    "foe": 1.4,
+    "gold": 2.0,
+    "gem": 3
+   },
+   "ruin": {
+    "name": "Làng hoang",
+    "icon": "ev_ruin",
+    "text": "Có ngôi làng bỏ không ngoài kia. Hạ quái canh rồi lục rương cổ.",
+    "guards": 3,
+    "gold": 40,
+    "gem": 5
+   }
+  }
+ }
+}

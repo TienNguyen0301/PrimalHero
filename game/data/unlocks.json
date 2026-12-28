@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "route",
+   "day": 3,
+   "name": "Chọn đường",
+   "on": true,
+   "text": "Mỗi sáng chọn lối an toàn ít đồ, hoặc nguy hiểm đồ gấp rưỡi."
+  },
+  {
+   "id": "villager",
+   "day": 4,
+   "name": "Đặt dân làng",
+   "on": true,
+   "text": "Kéo người cứu được vào một công trình."
+  },
+  {
+   "id": "mount",
+   "day": 1,
+   "name": "Cưỡi thú",
+   "on": true,
+   "text": "Có chuồng thú thì cưỡi lợn rừng đi săn: chạy nhanh hơn và húc văng quái."
+  },
+  {
+   "id": "swap",
+   "day": 11,
+   "name": "Đổi hero",
+   "on": true,
+   "text": "Mỗi sáng chọn ai đi săn. Mỗi người hợp một loại vũ khí."
+  },
+  {
+   "id": "evolve",
+   "day": 6,
+   "name": "Tiến hoá vũ khí",
+   "on": true,
+   "text": "Vũ khí đủ cấp 10 thì tiến hoá lên bậc sau: hình mới, hiệu ứng mới. Mỗi con trùm hạ được mở thêm một bậc."
+  },
+  {
+   "id": "event",
+   "day": 18,
+   "name": "Sự kiện bất ngờ",
+   "on": true,
+   "text": "Vài ngày một lần: bão tro, lái buôn, đêm trăng đỏ, làng hoang. Luôn báo trước lúc chọn đường."
+  },
+  {
+   "id": "turtle_fight",
+   "day": 3,
+   "name": "Trang bị cho cự thú",
+   "on": true,
+   "text": "Đồ gắn lên cự thú, giúp giữ làng ban đêm."
+  },
+  {
+   "id": "ally",
+   "day": 26,
+   "name": "Quái về phe mình",
+   "on": true,
+   "text": "Quái và người được làng cưu mang sẽ canh đêm cùng cháu."
+  }
+ ]
+}

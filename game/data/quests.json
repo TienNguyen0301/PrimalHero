@@ -1,0 +1,7 @@
+{"version": 1, "chain": [
+ {"id": "q_kill3", "requires": [], "type": "kill", "target": "any", "count": 3, "text": "Hạ 3 quái", "reward": {"gold": 10}},
+ {"id": "q_stone5", "requires": ["q_kill3"], "type": "collect", "target": "stone", "count": 5, "text": "Nhặt 5 đá", "reward": {"gold": 20}},
+ {"id": "q_upgrade", "requires": ["q_stone5"], "type": "upgrade", "target": "any", "count": 1, "text": "Về lều nâng cấp vũ khí", "reward": {"gold": 20, "wood": 3}},
+ {"id": "q_elite", "requires": ["q_upgrade"], "type": "kill", "target": "stone_rhino", "count": 1, "level": 3, "text": "Hạ Tê giác giáp đá", "reward": {"gold": 20, "stone": 3}},
+ {"id": "q_boss", "requires": ["q_elite"], "type": "kill", "target": "stonehorn_king", "count": 1, "level": 5, "text": "Hạ Vua Sừng Đá", "reward": {"gold": 50}}
+]}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "items": {
+  "burn": {
+   "duration": 3.0,
+   "tick_interval": 1.0,
+   "tick_damage": 5,
+   "slow_pct": 0.0
+  },
+  "oil": {
+   "duration": 5.0,
+   "tick_interval": 0.0,
+   "tick_damage": 0,
+   "slow_pct": 0.2
+  },
+  "ice": {
+   "duration": 2.0,
+   "tick_interval": 0.0,
+   "tick_damage": 0,
+   "slow_pct": 0.45
+  },
+  "freeze": {
+   "duration": 1.4,
+   "tick_interval": 0.0,
+   "tick_damage": 0,
+   "slow_pct": 1.0
+  },
+  "poison": {
+   "duration": 1.6,
+   "tick_interval": 0.5,
+   "tick_damage": 7,
+   "slow_pct": 0.15
+  }
+ },
+ "reactions": {
+  "oil+fire": {
+   "consume": "oil",
+   "damage": 40,
+   "radius": 2.5
+  }
+ },
+ "reaction_lock": 0.5
+}

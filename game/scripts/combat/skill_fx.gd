@@ -1,0 +1,189 @@
+class_name SkillFx
+extends Node3D
+## Kỹ năng của vũ khí ở ô chính. Mỗi kỹ năng dùng đúng vũ khí hoặc đạn của loại đó, đúng hình và hiệu ứng của bậc đang cầm, mạnh theo cấp vũ khí.
+## boulder ná: sỏi khổng lồ bắn thẳng · rain cung: bắn lên rồi mưa tên · volley nỏ: loạt tên xuyên hàng · javelins lao: rừng lao · whirl boomerang: vòng xoáy · darts ống thổi: ba hơi phi tiêu độc.
+## Mỗi lần tung là một node, xong việc tự biến mất.
+var world: World
+var id: String
+var d: Dictionary
+var w: Dictionary        # vũ khí đúng bậc đang có
+var fam: String = ""
+var k: float = 1.0       # nhân sát thương theo cấp kỹ năng, nâng cấp và cấp vũ khí
+var lv: int = 1
+var _fk: float = 1.0
+var _t: float = 0.0
+var _life: float = 0.0
+var _n: int = 0          # đã tới nhịp thứ mấy
+var _dir := Vector3.BACK
+var _bits: Array[Dictionary] = []  # từng mũi tên, viên sỏi, boomerang đang bay
+var _cool: Dictionary = {}         # con nào vừa trúng thì chờ một nhịp
+
+static func sheets(_sid: String) -> Array: return []  # hình dùng thẳng model vũ khí, không cần nạp ảnh riêng
+static func cast(wd: World, sid: String) -> void:
+	var f := SkillFx.new(); f.world = wd; f.id = sid; f.d = Data.skills.items[sid]; f.lv = maxi(1, Progress.skill_lv(sid))
+	for q: String in Data.weapons.fam_order: f.fam = q if Data.weapons.fam[q].skill == sid else f.fam
+	f.w = Data.weapon(f.fam); f._fk = Progress.fam_k(maxi(1, int(Progress.s.weapons.get(f.fam, 1)))); f.k = Progress.skill_mult() * f._fk; wd.add_child(f)
+
+func _ready() -> void:
+	add_to_group("skill_fx"); physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON; var me := _flat(world.player.global_position); var r := float(d.radius)
+	match id:
+		"boulder":  # bắn thẳng từ ná vào giữa bầy, càng bay càng to
+			global_position = _crowd(float(d.use), r); _life = 1.3; Audio.sfx("ban_na", 1.0); Audio.sfx("vut_lon", 0.6); var from := me + (global_position - me).normalized() * 0.6 + Vector3.UP * 1.0
+			_fly(1.2, from, global_position + Vector3.UP * 0.9, clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46))
+		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); world.vfx.ring(global_position, r, _col(), false, 0.5); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
+		"volley": global_position = me; _dir = _best_line(); _life = 0.09 * _count() + 0.75
+		"javelins": global_position = me; _life = 0.10 * _count() + 1.6; _volley_up(3, 2.0); Audio.sfx("nem_vut", 1.0)
+		"whirl":
+			global_position = me; _life = float(d.time) + 0.3 * (lv - 1); Audio.sfx("nem_vut", 1.0)
+			for i in _count(): _bits.append({"o": _model(1.6), "a": TAU * i / _count(), "was": me + Vector3.UP * 0.8})
+		"darts": global_position = me; _life = 0.30 * int(d.count) + 0.75
+
+static func _flat(v: Vector3) -> Vector3: return Vector3(v.x, 0, v.z)
+func _count() -> int: return int(d.count) + int((lv - 1) * float(d.get("more", 0.0)))
+func _col() -> Color: return Color(w.trail)
+func _look() -> String: return Projectile.LOOK[int(w.tier)]
+func _model(sc: float) -> Node3D:
+	var o: Node3D = Data.model("weapons", Progress.weapon_shot(fam)).instantiate(); add_child(o); o.top_level = true; Toon.apply(o, false, 0.9); o.scale = Vector3.ONE * sc; return o
+func _hurt(e: Enemy, n: float) -> void:  # dính luôn hiệu ứng của bậc: chậm, cháy, độc
+	var st := e.health.status; st.power = maxf(st.power, _fk)
+	if w.has("also"): st.apply(w.also)
+	e.health.hit(n, k, 1.0, false, w.element, "skill")
+func _seen_foes(r: float) -> Array[Enemy]: return world.enemies_in(world.player.global_position, r).filter(func(q: Enemy) -> bool: return not q.hidden_now and not q.health.dead)
+func _crowd(reach: float, r: float) -> Vector3:  # chỗ quái đứng dày nhất quanh mình
+	var best := _flat(world.player.global_position); var top := 0
+	for e in _seen_foes(reach + 0.5):
+		var c := Vector3.ZERO; var g := world.enemies_in(e.global_position, r * 0.8)
+		for q in g: c += _flat(q.global_position)
+		if g.size() > top: top = g.size(); best = c / g.size()
+	return best if top > 0 else world.inside(best + _face() * 3.0)
+func _face() -> Vector3: return Vector3(sin(world.player._yaw_to), 0, cos(world.player._yaw_to))
+func _area(p: Vector3, r: float, n: float, knock: float = 0.0) -> void:
+	for e in world.enemies_in(p, r):
+		_hurt(e, n)
+		if knock > 0.0: e.push(p, knock)
+func _ground(p: Vector3, r: float) -> void:  # bậc 6 trở lên để lại đất nóng
+	if w.has("cloud"): Cloud.drop(world, p, r, float(w.cloud), w.gas, _fk)
+
+func _in_line(e: Enemy, dir: Vector3, l: float) -> bool:
+	var v := _flat(e.global_position) - global_position; var x := v.dot(dir); return x > -0.3 and x < l + 0.3 and absf(v.dot(dir.cross(Vector3.UP))) < float(d.radius) + float(e.def.radius)
+func _best_line() -> Vector3:  # hướng trúng nhiều quái nhất: thử từng con và khe giữa hai con
+	var o := _face(); var top := 0; var at := _flat(world.player.global_position); var l := float(d.reach); var g := _seen_foes(l); g.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.flat_dist(at) < b.flat_dist(at)); g = g.slice(0, 10); var c: Array[Vector3] = []
+	for i in g.size():
+		for j in range(i, g.size()): c.append((g[i].global_position + g[j].global_position) * 0.5)
+	for p in c:
+		var dir := _flat(p) - global_position
+		if dir.length() < 0.3: continue
+		dir = dir.normalized(); var n := g.filter(func(e: Enemy) -> bool: return _in_line(e, dir, l)).size()
+		if n > top: top = n; o = dir
+	return o
+
+static func _point(o: Node3D, dir: Vector3) -> void:  # mũi model nằm ở trục Y
+	var y := dir.normalized(); var x := y.cross(Vector3.UP).normalized() if absf(y.y) < 0.98 else Vector3.RIGHT; var s := o.scale; o.global_basis = Basis(x, y, x.cross(y)).scaled_local(s)
+func _fly(sc: float, a: Vector3, b: Vector3, dur: float, arc: float = 0.0) -> Dictionary:  # món bay từ a tới b
+	var o := _model(sc); o.global_position = a; var q := {"o": o, "a": a, "b": b, "t": 0.0, "dur": dur, "arc": arc, "was": a, "done": false}; _point(o, b - a); o.reset_physics_interpolation(); _bits.append(q); return q
+func _step(q: Dictionary, dt: float, spin: float = 0.0) -> bool:  # true đúng lúc tới nơi
+	if q.done: return false
+	var f: Enemy = q.foe if is_instance_valid(q.get("foe")) else null
+	if f != null and not f.health.dead: q.b = _flat(f.global_position) + Vector3.UP * 0.4  # sỏi nhỏ đuổi theo con bị hất đi
+	q.t = float(q.t) + dt / float(q.dur); var u := minf(float(q.t), 1.0); var p: Vector3 = (q.a as Vector3).lerp(q.b, u); p.y += float(q.arc) * 4.0 * u * (1.0 - u); var o: Node3D = q.o; var wd := 0.7 if id == "boulder" else 0.26
+	if spin > 0.0:
+		var ax := ((q.b as Vector3) - (q.a as Vector3)).cross(Vector3.DOWN); o.global_rotate(ax.normalized() if ax.length() > 0.05 else Vector3.RIGHT, spin * dt)  # lăn về phía trước
+	elif p.distance_to(q.was) > 0.01: _point(o, p - (q.was as Vector3))
+	world.vfx.trail(q.was, p, Color(_col(), 0.7), wd); o.global_position = p; q.was = p
+	if u >= 1.0: q.done = true; return true
+	return false
+func _volley_up(n: int, sc: float) -> void:  # bắn hoặc ném lên trời trước, chúng rơi xuống bầy sau
+	var a := _flat(world.player.global_position) + Vector3.UP * 1.2; var to := (_crowd(float(d.use), 2.0) - _flat(a)) * 0.45
+	for i in n: var side := (i - (n - 1) * 0.5) * 0.5; var q := _fly(sc, a, a + to + to.normalized().cross(Vector3.UP) * side + Vector3.UP * 9.0, 0.26 + 0.03 * i); q["up"] = true
+	world.vfx.flash(a, 0.9, _col(), 0.12)
+func _spark(p: Vector3, big: bool = false) -> void:  # chớp và tia theo bậc, không tung bụi đất che mất vũ khí
+	world.vfx.flash(p, 1.0 if big else 0.65, Color(w.hit), 0.13); world.vfx.sparks(p, Color(w.hit), 7 if big else 4, 7.0, 0.09)
+	if _look() != "hit": world.vfx.play(_look(), p, 1.2 if big else (0.42 if id in ["whirl", "volley"] else 0.6), true)
+func _fade(q: Dictionary, wait: float) -> void:  # cắm lại một chút rồi thu nhỏ
+	var o: Node3D = q.o; var tw := o.create_tween(); tw.tween_interval(wait); tw.tween_property(o, "scale", Vector3.ONE * 0.01, 0.16); tw.tween_callback(o.hide)
+
+func _physics_process(dt: float) -> void:
+	_t += dt; _life -= dt; call("_do_" + id, dt)
+	if _life <= 0.0: queue_free()
+
+func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tung, mảnh sỏi bắn ngang vào từng con
+	for i in _bits.size():
+		var q := _bits[i]; var o: Node3D = q.o
+		if i == 0 and not q.done: o.scale = Vector3.ONE * lerpf(1.4, 4.0, minf(float(q.t) * 1.6, 1.0))
+		if not _step(q, dt, 16.0): continue
+		o.hide(); var p := _flat(q.b)
+		if i > 0: _spark(q.b); _area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
+		var r := float(d.radius); _area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _spark(p + Vector3.UP * 0.8, true); world.vfx.crack(p, r * 0.75, _col(), 0.7); world.vfx.ring(p, r, _col(), false, 0.3); world.vfx.dust(p, r * 0.7, 3); world.shake(0.30); Audio.sfx("bom_no_to"); Audio.buzz(50)
+		for j in 14: var a := TAU * (j + randf() * 0.6) / 14.0; world.vfx.line(p + Vector3.UP * 0.4, Vector3(cos(a), 0.06, sin(a)) * randf_range(9.0, 14.0), 0.7, 0.16, randf_range(0.18, 0.28), Color(_col(), 0.9))
+		var g := world.enemies_in(p, 5.5); var n := maxi(_count(), 6)
+		for j in n:
+			var c := _fly(1.5, p + Vector3.UP * 0.6, p + Vector3(cos(TAU * j / n), 0, sin(TAU * j / n)) * 4.2 + Vector3.UP * 0.5, 0.20 + 0.02 * (j % 3))
+			if j < g.size(): c["foe"] = g[j]
+
+func _do_rain(dt: float) -> void:  # bắn một chùm lên trời, rồi mỗi nhịp bốn mũi tên cắm xuống, cả vùng dính đòn
+	var n := _count(); var r := float(d.radius)
+	while _n < n and _t >= 0.30 + 1.05 * _n / n:
+		_n += 1; var g := world.enemies_in(global_position, r)
+		for j in 4:
+			var a := randf() * TAU; var to := global_position + Vector3(cos(a), 0, sin(a)) * r * sqrt(randf())
+			if j == 0 and not g.is_empty(): to = _flat((g.pick_random() as Enemy).global_position)
+			var lean := (_flat(world.player.global_position) - global_position).limit_length(2.6); var q := _fly(1.4, to + lean + Vector3.UP * 8.0, to + Vector3.UP * 0.35, 0.28 + 0.03 * j); q["hit"] = j == 0
+	for q in _bits:
+		if not _step(q, dt): continue
+		if q.has("up"): (q.o as Node3D).hide(); continue
+		_fade(q, 0.55)
+		if q.hit: _area(global_position, r, float(d.damage), 0.12); _spark(q.b); world.shake(0.05); Audio.sfx("da_trung_nguoi", 0.7, 0.15)
+	if _n >= n and not has_meta("dat"): set_meta("dat", true); _ground(global_position, r * 0.7)
+
+func _do_volley(dt: float) -> void:  # bắn liền một loạt, tên to xuyên qua cả hàng
+	var n := _count(); var l := float(d.reach)
+	while _n < n and _t >= 0.09 * _n:
+		var from := _flat(world.player.global_position) + Vector3.UP * 0.9; var dir := _dir.rotated(Vector3.UP, deg_to_rad([0.0, 5.0, -5.0, 9.0, -9.0][_n % 5])); _n += 1; var q := _fly(1.25, from + dir * 0.7, from + dir * l, l / 23.0); q["hit"] = {}; Audio.sfx("ban_no", 0.9, 0.06); world.shake(0.05); world.vfx.flash(from + dir * 0.9, 0.8, _col(), 0.10)
+	for q in _bits:
+		if q.done: continue
+		var end := _step(q, dt); var p: Vector3 = q.was
+		for e in world.enemies_in(p, float(d.radius)):
+			if q.hit.has(e.get_instance_id()): continue
+			q.hit[e.get_instance_id()] = true; _hurt(e, float(d.damage)); e.push(p - _dir, float(d.knock)); _spark(e.global_position + Vector3.UP * e.mid)
+			if q.hit.size() == 1: Audio.sfx("da_trung_nguoi", 0.7, 0.12); _ground(p, 1.3)
+		if end: _fade(q, 0.0)
+
+func _do_javelins(dt: float) -> void:  # ném một bó lên trời, lao cắm xuống từng con, ghim chân lại
+	var n := _count()
+	while _n < n and _t >= 0.28 + 0.10 * _n:
+		var g := _seen_foes(float(d.use)); var at := _flat(world.player.global_position); g.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.flat_dist(at) < b.flat_dist(at)); var to := at + Vector3(cos(TAU * _n / n), 0, sin(TAU * _n / n)) * 2.8
+		if not g.is_empty(): to = _flat(g[_n % g.size()].global_position) + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3))
+		_n += 1; _fly(2.5, to + (at - to).limit_length(2.4) + Vector3.UP * 9.0, to + Vector3.UP * 1.35, 0.30)
+	for q in _bits:
+		if not _step(q, dt): continue
+		if q.has("up"): (q.o as Node3D).hide(); continue
+		var p := _flat(q.b); _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3); _spark(p + Vector3.UP * 0.5); world.shake(0.09); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _ground(p, 1.3)
+		for e in world.enemies_in(p, float(d.radius)):
+			_hurt(e, float(d.damage))
+			if not e.def.get("boss", false): e._stun = maxf(e._stun, 0.5 if e.def.get("elite", false) else float(d.pin))
+
+func _do_whirl(dt: float) -> void:  # boomerang bay vòng quanh mình, hết giờ thì bay về tay
+	var at := _flat(world.player.global_position); global_position = at; var r := float(d.radius) * minf(smoothstep(0.0, 0.35, _t), smoothstep(0.0, 0.35, _life))
+	for i: int in _cool.keys(): _cool[i] = float(_cool[i]) - dt
+	for q in _bits:
+		q.a = float(q.a) + 7.2 * dt; var p := at + Vector3(cos(q.a) * r, 0.8, sin(q.a) * r); var o: Node3D = q.o; o.global_position = p; o.rotation = Vector3(-PI * 0.5, _t * 24.0, 0)
+		if _t < 0.05: o.reset_physics_interpolation()
+		else: world.vfx.trail(q.was, p, Color(_col(), 0.9), 0.46)
+		q.was = p
+		for e in world.enemies_in(p, 0.85):
+			var i := e.get_instance_id()
+			if float(_cool.get(i, 0.0)) > 0.0: continue
+			_cool[i] = 0.34; _hurt(e, float(d.damage)); e.knock(at, 0.5); _spark(e.global_position + Vector3.UP * e.mid); Audio.sfx("da_trung_nguoi", 0.6, 0.15)
+	if fmod(_t, 0.45) < dt: Audio.sfx("nem_vut", 0.35, 0.1)
+	if world.player.health.dead: _life = 0.0
+
+func _do_darts(dt: float) -> void:  # mỗi hơi thổi một chùm phi tiêu xoè quạt, hơi cuối để lại khói độc
+	while _n < int(d.count) and _t >= 0.30 * _n:
+		var from := _flat(world.player.global_position); global_position = from; _dir = _best_line(); _n += 1; var n := int(d.fan) + lv - 1; Audio.sfx("thoi_ten", 1.0, 0.08); world.vfx.toxic(from + _dir * 1.2, 0.6)
+		for j in n: var dir := _dir.rotated(Vector3.UP, deg_to_rad(lerpf(-32.0, 32.0, float(j) / (n - 1)))); _fly(1.2, from + dir * 0.7 + Vector3.UP * 0.8, from + dir * float(d.reach) + Vector3.UP * 0.4, float(d.reach) / 17.0)
+		if _n == int(d.count): Cloud.drop(world, _crowd(float(d.use), 2.0), 2.2, float(d.gas), "poison", _fk); Audio.sfx("no_doc", 0.8)
+	for q in _bits:
+		if q.done: continue
+		var end := _step(q, dt); var g := world.enemies_in(q.was, float(d.radius))
+		if not g.is_empty(): _hurt(g[0], float(d.damage)); world.vfx.flash(q.was, 0.6, Color("#c8f060"), 0.12); world.vfx.sparks(q.was, Color("#a6e83a"), 4, 5.5, 0.08); q.done = true; end = true; Audio.sfx("da_trung_nguoi", 0.45, 0.15)
+		if end: _fade(q, 0.0)

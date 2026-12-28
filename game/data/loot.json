@@ -1,0 +1,8 @@
+{"version": 1, "tables": {
+ "small": {"xp": 10, "drops": [{"id": "gold", "n": 3, "p": 1.0}, {"id": "stone", "n": 1, "p": 0.3}, {"id": "heart", "n": 1, "p": 0.08}]},
+ "elite": {"xp": 35, "drops": [{"id": "gold", "n": 15, "p": 1.0}, {"id": "bone", "n": 2, "p": 1.0}, {"id": "heart", "n": 1, "p": 1.0}]},
+ "boss": {"xp": 100, "drops": [{"id": "gold", "n": 60, "p": 1.0}, {"id": "bone", "n": 5, "p": 1.0}]},
+ "chest": {"xp": 0, "drops": [{"id": "gold", "n": 40, "p": 1.0}, {"id": "stone", "n": 5, "p": 1.0}, {"id": "wood", "n": 5, "p": 1.0}]},
+ "deposit": {"xp": 0, "drops": [{"id": "stone", "n": 5, "p": 1.0}]},
+ "wood": {"xp": 0, "drops": [{"id": "wood", "n": 3, "p": 1.0}]}
+}, "boss_first_clear": {"gold": 100, "gem": 5}, "deposit_respawn": 20, "wood_respawn": 40, "heart_heal": 20}

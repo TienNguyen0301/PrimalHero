@@ -1,0 +1,110 @@
+diff --git a/mcp/render/browser.mjs b/mcp/render/browser.mjs
+index 728b7ec..ca4f2bc 100644
+--- a/mcp/render/browser.mjs
++++ b/mcp/render/browser.mjs
+@@ -134,9 +134,9 @@ export function createRenderer({root,profiles,log=()=>{}}){
+   }
+   // request: {doc?, settings, times, width, height, transparent} -> RGBA frames.
+   // matte and window serve the flipbooks of Roblox, whose frames know their view.
+-  async function draw(s,{doc=null,settings,times,width,height,transparent,actor='off',distance,weapon,scenario,matte,window,writeJpeg}){
++  async function draw(s,{doc=null,settings,times,width,height,transparent,actor='off',distance,weapon,scenario,matte,window,cam,writeJpeg}){
+     try{
+-      const args=[settings,width,height,!!transparent,doc,actor,{distance,weapon,scenario,matte,window}]
++      const args=[settings,width,height,!!transparent,doc,actor,{distance,weapon,scenario,matte,window,cam}]
+       await evaluate(s,'__vfx.begin(...'+JSON.stringify(args)+')')
+       const frames=[]
+       for(const t of times){
+diff --git a/mcp/render/page.js b/mcp/render/page.js
+index 3ca7d31..99e8bb2 100644
+--- a/mcp/render/page.js
++++ b/mcp/render/page.js
+@@ -38,7 +38,7 @@ window.__vfx={
+   begin(settings,width,height,transparent,doc=null,actor='off',options={}){
+     if(batch)this.end()
+     prepare(settings,doc,actor,options)
+-    matted=!!options.matte
++    globalThis.__cam=options.cam||null;matted=!!options.matte
+     batch=stage.beginCapture(width,height,transparent,{window:options.window})
+     tile=document.createElement('canvas')
+     tile.width=width;tile.height=height;size=[width,height]
+diff --git a/src/engine/director.js b/src/engine/director.js
+index c6ced70..c19382e 100644
+--- a/src/engine/director.js
++++ b/src/engine/director.js
+@@ -235,6 +235,7 @@ export function createDirector(camera){
+       look.y+=m.aim||0
+       look.x+=m.pan||0
+       offset.y=max(.12-look.y,offset.y+m.lift)
++      if(globalThis.__cam){camera.position.copy(base);camera.quaternion.copy(rotation);camera.fov=globalThis.__cam.fov??34;camera.updateProjectionMatrix();camera.updateMatrixWorld();return render(m)}
+       camera.position.copy(look).add(offset)
+       camera.lookAt(look)
+       if(m.dolly)camera.translateZ(m.dolly)
+diff --git a/src/engine/stageCapture.js b/src/engine/stageCapture.js
+index 846ab57..d68f716 100644
+--- a/src/engine/stageCapture.js
++++ b/src/engine/stageCapture.js
+@@ -41,6 +41,8 @@ export function createStageCapture({canvas,renderer,scene,camera,controls,resize
+       }
+       camera.updateProjectionMatrix()
+       if(!userOrbit&&!sceneDoc&&previewBinding)reset()
++      const cam=globalThis.__cam
++      if(cam){const p=cam.pitch*Math.PI/180,w=(cam.yaw||0)*Math.PI/180,h=Math.cos(p)*cam.dist;controls.maxDistance=1e3;controls.target.set(0,cam.aim??0,0);camera.fov=cam.fov??34;camera.updateProjectionMatrix();camera.position.set(Math.sin(w)*h,(cam.aim??0)+Math.sin(p)*cam.dist,Math.cos(w)*h);camera.lookAt(controls.target);camera.updateMatrixWorld()}
+       setStageBuffer(renderer,width,height,1)
+       return {profileContext(){
+         if(active!==token)throw Error('Capture has closed')
+diff --git a/src/packs/atlas/impactsKit.js b/src/packs/atlas/impactsKit.js
+index 3423c34..ca41ec4 100644
+--- a/src/packs/atlas/impactsKit.js
++++ b/src/packs/atlas/impactsKit.js
+@@ -100,7 +100,7 @@ export function seal(f,t,x,y,z,r,color=1,alpha=1){
+     const a=t+tau*i/24,b=a+tau/3
+     const d=(i%2?.93:.86)*r
+     f.line(x+d*cos(a),y,z+d*sin(a),x+r*cos(a),y,z+r*sin(a),.009,color,alpha)
+-    if(i%4===0)f.line(x+d*cos(a),y,z+d*sin(a),x+d*cos(b),y,z+d*sin(b),.012,color,.72*alpha)
++    if(i%4===0&&!globalThis.__cam)f.line(x+d*cos(a),y,z+d*sin(a),x+d*cos(b),y,z+d*sin(b),.012,color,.72*alpha)
+   }
+ }
+ 
+diff --git a/src/packs/atlas/impactsRain.js b/src/packs/atlas/impactsRain.js
+index f7dc151..da95fe9 100644
+--- a/src/packs/atlas/impactsRain.js
++++ b/src/packs/atlas/impactsRain.js
+@@ -75,7 +75,7 @@ function arrow(f,x,h,z,s,c){
+ 
+ function quills(f,t,{hit}){
+   seal(f,-t,0,.03,0,2.46,1,.94)
+-  seal(f,t,0,.16,0,1.76,'#9922ff',.72)
++  seal(f,t,0,.16,0,1.76,globalThis.__cam?1:'#9922ff',.72)
+   for(let i=0;i<7;i++){
+     const b=t+i*tau/7
+     f.gem(2.23*cos(b),.14,2.23*sin(b),.23,.052,.11,'#ffb62c',.91,0,-b,0)
+@@ -86,13 +86,13 @@ function quills(f,t,{hit}){
+     const v=(t-hit-.45*d/2-.078*f.rand(i))/.31
+     if(v< -1||v>=1)continue
+     if(v<0){
+-      arrow(f,x,-3.6*v,z,.71,'#ffb631')
++      arrow(f,x,-3.6*v,z,globalThis.__cam?1.05:.71,'#ffb631')
+       f.fog(x,.43-3.6*v,z,.063,.58,.063,1,.84)
+     }
+     else{
+       const y=v*(2.45*f.rand(i)+.9)
+-      star(f,x,.21,z,.39*(1-v),2)
+-      if(v<.62)arrow(f,x,-v*.22,z,.51,'#ffc429')
++      star(f,x,.21,z,(globalThis.__cam?.2:.39)*(1-v),2)
++      if(v<.62)arrow(f,x,-v*.22,z,globalThis.__cam?.8:.51,'#ffc429')
+       f.fog(x,.22,z,.27,.68,.27,'#fdb255',life(v))
+       f.gem(x+.26*cos(a+t*8),y,z+.29*sin(a+t*8),.065,.233,.025,'#ffbf57',life(v),t*4,a,1.24*v)
+     }
+diff --git a/src/packs/atlas/impactsStorm.js b/src/packs/atlas/impactsStorm.js
+index 5bc7dc6..c70e8b2 100644
+--- a/src/packs/atlas/impactsStorm.js
++++ b/src/packs/atlas/impactsStorm.js
+@@ -99,7 +99,7 @@ function nails(f,t,{hit}){
+   for(let i=0;i<5;i++){
+     const v=sat((t-i*.091)/.19),b=i*tau/5,x=1.53*cos(b),z=1.53*sin(b),y=.07+3.6*(1-v*v)
+     if(!v)continue
+-    f.gem(x,y+.61,z,.093,.65,.093,2,1-u,0,t*9,0)
++    const w=globalThis.__cam?.17:.093;f.gem(x,y+.61,z,w,globalThis.__cam?.8:.65,w,2,1-u,0,t*9,0)
+     f.fog(x,y+.41,z,.18,.64,.18,1,.8,2)
+     if(v===1)f.ring(x,.07,z,.36,.013,2,.89)
+     if(!u)continue

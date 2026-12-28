@@ -1,0 +1,19 @@
+{"version": 1, "xp_base": 50, "xp_pow": 1.35, "hp_base": 100, "hp_per_level": 8, "move_speed": 4.0, "pickup_radius": 2.0, "target_range": 6.0,
+ "skill": {"name": "Dậm đất", "cooldown": 12.0, "damage": 45, "radius": 4.0, "knock": 2.5},
+ "unlock_weapon": {"2": "fire_bomb"},
+ "upgrades": {
+  "dmg": {"name": "Tay khỏe", "icon": "hit", "desc": "Sát thương vũ khí +10%", "add": 0.10, "max": 5},
+  "rate": {"name": "Bắn nhanh", "icon": "bolt", "desc": "Tốc độ đánh +8%", "add": 0.08, "max": 5},
+  "hp": {"name": "Da dày", "icon": "heart", "desc": "Máu tối đa +20, hồi 20 máu", "add": 20, "max": 5},
+  "speed": {"name": "Chân gió", "icon": "boot", "desc": "Tốc độ chạy +6%", "add": 0.06, "max": 3},
+  "crit": {"name": "Mắt tinh", "icon": "target", "desc": "Tỷ lệ chí mạng +5%", "add": 0.05, "max": 4},
+  "armor": {"name": "Giáp xương", "icon": "shield", "desc": "Giáp +10", "add": 10, "max": 4},
+  "area": {"name": "Nổ rộng", "icon": "fire", "desc": "Vùng nổ của vũ khí phụ rộng thêm 10%", "add": 0.10, "max": 3, "needs": "fire_bomb"},
+  "skill": {"name": "Địa chấn", "icon": "skill", "desc": "Hồi chiêu kỹ năng −10%", "add": 0.10, "max": 3},
+  "magnet": {"name": "Tay nhặt", "icon": "paw", "desc": "Tầm hút đồ +0,5 m", "add": 0.5, "max": 3}
+ },
+ "recipes": {
+  "oil_flask": {"kind": "weapon", "name": "Bình dầu", "cost": {"gold": 20, "wood": 3}},
+  "bench": {"kind": "bench", "name": "Nâng bàn chế tạo", "cost": {"gold": 100, "wood": 10, "stone": 5}, "desc": "Mở nâng vũ khí lên cấp 5 trở lên"}
+ },
+ "weapon_upgrade": {"gold": 30, "stone": 5}, "bench_cap": [4, 10]}

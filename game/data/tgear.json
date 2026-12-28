@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "max": 5,
+ "per": 0.25,
+ "slots": {
+  "shell": "Mai",
+  "head": "Đầu",
+  "feet": "Chân",
+  "back": "Vũ khí lưng"
+ },
+ "items": {
+  "back_catapult": {
+   "slot": "back",
+   "tier": 1,
+   "name": "Máy bắn đá",
+   "icon": "tg_catapult",
+   "day": 3,
+   "cost": {
+    "gold": 60,
+    "wood": 20
+   },
+   "desc": "Bắn đá tảng vào chỗ đông quái nhất",
+   "dmg": 42,
+   "radius": 2.4,
+   "every": 3.4
+  },
+  "feet_spike": {
+   "slot": "feet",
+   "tier": 1,
+   "name": "Vòng chân gai",
+   "icon": "tg_cuff_spike",
+   "day": 4,
+   "cost": {
+    "gold": 70,
+    "stone": 20
+   },
+   "desc": "Quái leo lên thì mất máu ngay",
+   "part": 0.22
+  },
+  "shell_spike": {
+   "slot": "shell",
+   "tier": 1,
+   "name": "Mai gai",
+   "icon": "tg_spike",
+   "day": 5,
+   "cost": {
+    "gold": 90,
+    "stone": 30
+   },
+   "desc": "Quái đánh lều hay rào thì bị gai đâm lại",
+   "dmg": 16
+  },
+  "head_horn": {
+   "slot": "head",
+   "tier": 2,
+   "name": "Mũ sừng húc",
+   "icon": "tg_horn",
+   "flag": "won",
+   "need": "Hạ Vua Sừng Đá",
+   "cost": {
+    "gold": 150,
+    "stone": 40
+   },
+   "desc": "Cự thú húc vào phía đông quái nhất, quái văng ra",
+   "dmg": 60,
+   "every": 13.0
+  },
+  "shell_plate": {
+   "slot": "shell",
+   "tier": 2,
+   "name": "Mai khiên đá",
+   "icon": "tg_plate",
+   "c2": 2,
+   "need": "Tới ngày 2 trong Hang Pha Lê",
+   "cost": {
+    "gold": 180,
+    "stone": 60
+   },
+   "desc": "Lều thêm máu, quái leo lên chậm hơn",
+   "tent": 0.35,
+   "climb": 1.4
+  },
+  "feet_stone": {
+   "slot": "feet",
+   "tier": 2,
+   "name": "Giày đá nặng",
+   "icon": "tg_cuff_stone",
+   "c2": 3,
+   "need": "Tới ngày 3 trong Hang Pha Lê",
+   "cost": {
+    "gold": 200,
+    "stone": 60
+   },
+   "desc": "Dậm chân: quái đang leo rơi xuống, quái trên lưng bị hất lùi",
+   "dmg": 18,
+   "every": 10.0
+  },
+  "back_ballista": {
+   "slot": "back",
+   "tier": 3,
+   "name": "Nỏ xương lớn",
+   "icon": "tg_ballista",
+   "c2": 5,
+   "need": "Tới ngày 5 trong Hang Pha Lê",
+   "cost": {
+    "gold": 260,
+    "wood": 80
+   },
+   "desc": "Bắn tên xuyên thủng cả hàng quái",
+   "dmg": 46,
+   "every": 1.7
+  },
+  "head_crown": {
+   "slot": "head",
+   "tier": 3,
+   "name": "Vương miện băng",
+   "icon": "tg_crown",
+   "flag": "won2",
+   "need": "Hạ Thạch Vương",
+   "cost": {
+    "gold": 320,
+    "stone": 80
+   },
+   "desc": "Thở khí lạnh, mọi quái trên lưng đóng băng",
+   "dmg": 14,
+   "every": 15.0
+  }
+ }
+}

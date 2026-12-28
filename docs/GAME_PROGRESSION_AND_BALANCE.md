@@ -1,0 +1,656 @@
+# Lộ trình tiến trình và cân bằng chiến đấu, 45 ngày
+
+Ngày lập: 28/12/2026. Trạng thái: kế hoạch B1–B6 **được duyệt có điều kiện**. Bộ đo (B6) và B1 **đã làm xong, chờ kiểm tra**, xem mục 11. B2–B5 chưa làm. Mục 1–10 là khảo sát và thiết kế trước khi sửa.
+
+Dấu ★ là phần tôi tự thêm, không có trong kịch bản gốc hay yêu cầu.
+
+## 1. Tóm tắt hiện trạng
+
+- **Build đúng lộ trình thì quá mạnh.** Cả 5 trùm chết sau 13–22 giây, hero mất không quá 8% máu. Đứng yên không né vẫn thắng cả 5.
+- **Độ khó không dễ đều mà lệch.** Đêm 12 khó hơn đêm trùm 13: bot thường và build yếu đều thua. Vùng 5 lại dễ hơn cuối vùng 4.
+- **Lộ trình cạn sớm.** Đủ 6 loại vũ khí từ ngày 4–5, hết món đồ cự thú mới từ ngày 14, trong khi 4 thứ mạnh nhất chỉ dùng được 5 ngày cuối.
+
+### 1.1 Cách đo
+- Chạy trên bản chép ở ổ SSD, bản lưu riêng, không đụng dự án hay bản lưu thật. Mỗi mốc **1 seed**, nên coi là mức, không phải số chính xác tuyệt đối.
+- *Build chuẩn*: cấp vũ khí theo tài liệu Vũ khí 8 bậc, trang bị kém 4 cấp, công trình hết trần. *Yếu*: kém 10 cấp vũ khí, 3 cấp hero, công trình cấp thấp hơn. *Mạnh nhất*: hết trần mọi thứ.
+- *Bot thường* và *bot tối ưu* tự chơi thật từ ngày 1. Hai bot này **không tiêu điểm kỹ năng**, nên yếu hơn người chơi thật một chút.
+
+### 1.2 Đêm trùm: thời gian từ lúc trùm lên lưng tới lúc chết, máu hero mất
+
+| Đêm trùm | Yếu | Chuẩn | Chuẩn, đứng yên | Mạnh nhất | Chuẩn, bỏ làng | Chỉ làng, hero không đánh |
+|---|---|---|---|---|---|---|
+| 5 | 26 giây, 18% | 13 giây, 0% | 14 giây, 18% | 6 giây, 0% | 16 giây | 76 giây, lều còn 42% |
+| 13 | 33 giây, 12% | 14 giây, 3% | 15 giây, 10% | 7 giây, 0% | 17 giây | 133 giây, lều còn 6% |
+| 25 | 45 giây, 28% | 22 giây, 7% | 23 giây, 6% | 18 giây, 3% | 26 giây | 377 giây, lều còn 67% |
+| 40 | 42 giây, 29% | 17 giây, 5% | 24 giây, 18% | 16 giây, 11% | 18 giây | **Thua** ở giây 229 |
+| 45 | 27 giây, 32% | 15 giây, 8% | 15 giây, 8% | 13 giây, 9% | 14 giây | 258 giây, lều còn 76% |
+
+Mọi ô đều thắng, trừ ô "Chỉ làng" ngày 40. Đọc hai cột cuối: ở đêm trùm, sát thương gần như hoàn toàn đến từ hero.
+
+### 1.3 Đêm thường cuối vùng và đầu vùng: kết quả, lều thấp nhất
+
+| Đêm | Yếu | Chuẩn | Chuẩn, đứng yên | Mạnh nhất | Chuẩn, bỏ làng | Chỉ làng |
+|---|---|---|---|---|---|---|
+| 6 | – | Giữ, 100% | – | – | – | – |
+| 12 | **Thua** | Giữ, 45% | Giữ, 57% | Giữ, 98% | **Thua** | **Thua** |
+| 14 | – | Giữ, 100% | Giữ, 100% | – | – | – |
+| 24 | – | Giữ, 86% | Giữ, 86% | – | **Thua** | Giữ, 2% |
+| 26 | – | Giữ, 100% | Giữ, 80% | – | – | – |
+| 39 | – | Giữ, 94% | Giữ, 83% | – | **Thua** | **Thua** |
+| 41 | – | Giữ, 100% | – | – | – | – |
+
+Ở đêm thường, làng có vai trò thật: bỏ làng là thua. Đây là điểm tốt cần giữ. Ô "–" là chưa đo.
+
+### 1.4 Bot tự chơi
+
+| | Bot thường, lối an toàn | Bot tối ưu, lối dữ |
+|---|---|---|
+| Vùng 1 | Thắng hết, không gục. Đêm trùm 5 kéo dài 25 giây | Thắng hết, không gục. Đêm trùm: 28 giây |
+| Vùng 2 | Thua đêm 12. Đêm trùm 13: 37 giây | Thắng hết, đêm 12 lều còn 161/500. Đêm trùm: 36 giây |
+| Vùng 3 | Thắng các đêm 14–23, hết giờ chạy trước trùm | Thắng hết. Đêm trùm 25: 45 giây |
+| Vùng 4 | Giữ hết đêm 26–34, tôi dừng ở đó | Giữ hết đêm 26–36, rồi hết giờ chạy |
+| Vùng 5 | Thắng hết. Đêm trùm 45: 46 giây | Thắng hết. Đêm trùm 45: 46 giây |
+
+Thời gian ở bảng này là cả đêm, dài hơn thời gian hạ trùm khoảng 7 giây. Vùng 3–5 bắt đầu bằng bản lưu dựng sẵn, không nối tiếp từ vùng 2. Riêng bot "tham", không tiêu một Vỏ Sò nào, vẫn giữ được đêm 1–4 với lều đầy máu.
+
+## 2. Nguyên nhân mất cân bằng
+
+Xếp theo mức độ.
+
+| # | Vấn đề | Loại | Mức | Bằng chứng | Chỗ trong code | Đề xuất |
+|---|---|---|---|---|---|---|
+| 1 | Hai nhóm cộng sát thương nhân nhau, cộng thêm cấp và Tượng Tim | Công thức | Nặng | Hệ số từ ×2,5 (ngày 5) lên ×79 (ngày 45). Riêng hai nhóm tối đa ×7,9 | `progress.gd:99`, `tribe.gd:337` | Gộp một nhóm |
+| 2 | Quái ban ngày không mạnh lên | Công thức | Nặng | Ngày 45 một phát Ná gây khoảng 1.990 lên lợn rừng 100 máu; lợn húc mất 0,6% máu hero | `enemy.gd:53` | Nhân theo vùng |
+| 3 | Đòn trùm lên hero không theo kịp máu và giáp | Cân bằng | Nặng | Một đòn mất 9% máu ở ngày 5, còn 2,3% ở ngày 45. Đứng yên vẫn thắng cả 5 | `enemies.json`, `boss.gd:72` | Tách đòn lên hero, tăng về khoảng 18% |
+| 4 | Trùm chết trước khi kịp dùng cơ chế | Cân bằng | Nặng | Chết sau 13–22 giây, trong khi từ đợt lính thứ hai trở đi mới ra ở giây 34 | `nights.json` (`hard.boss`) | Giáp cứng, thêm máu |
+| 5 | Vũ khí ra không theo lộ trình | Mở khoá | Nặng | Đủ 6 loại ngày 4–5, 8 nguồn đều không xét ngày | `progress.gd:255` | Mốc cố định |
+| 6 | Đêm 12 là bậc gồ | Cân bằng | Nặng | Bot thường và build yếu thua, trong khi trùm đêm 13 lại qua dễ | `nights.json` (`cave[6]`, `hard.hp`) | Bớt quái, giảm mức tăng |
+| 7 | Vùng 5 dễ hơn cuối vùng 4 | Cân bằng | Vừa | Hệ số máu quái giảm từ ×17 (ngày 40) xuống ×14,2 (ngày 41) trong khi hero mạnh thêm 1,8 lần từ ngày 40 tới 45 | `nights.json` (`hard.land`) | Tăng vùng 5 |
+| 8 | Khoảng cách giữa build yếu và mạnh nhất quá rộng | Cân bằng | Vừa | Trùm ngày 13: 33 giây so với 7 giây, gần 5 lần | Hệ quả của #1 | #1 và trần theo vùng |
+| 9 | Trang bị quá rẻ và quá nhiều nguồn miễn phí | Kinh tế | Vừa | Cả 4 ô hết bậc 1 vào ngày 5; chuồng thú lấp đầy một bậc trong 4 ngày | `gear.json`, `buildings.json` (`pen.gift`) | Mục 5.2 |
+| 10 | Công trình không còn nấc chờ từ ngày 6 | Mở khoá | Vừa | Trần 3 rồi 5 ngay | `tribe.gd:48` | Trần 3, 4, 5 |
+| 11 | Hai nguồn sát thương theo % máu cộng dồn | Công thức | Vừa | Rồng 45% cộng chân gai cấp 5 44% lên quái không giáp | `beast_power.gd`, `turtle_arms.gd:67` | Trần 35% |
+| 12 | Gục ban đêm không có giá | Thiết kế | Nhẹ | Dậy sau 6 giây, không giới hạn số lần | `turtle_world.gd:613` | 6, 9, 12 giây |
+
+**Nguồn nào làm nhân vật mạnh:** ở đêm trùm, hero chiếm khoảng 80–93% sát thương lên một mục tiêu (tính theo công thức). Thú cưỡi không ảnh hưởng (chỉ dùng ban ngày). Cự thú và công trình quyết định ở đêm thường, không phải đêm trùm. Vậy gốc vấn đề là **sát thương vũ khí của hero**, không phải làng hay thú.
+
+## 3. Danh mục và vòng đời vật phẩm
+
+Số chi tiết nằm trong cấu hình, ở đây chỉ ghi thứ cần để ra quyết định. "Sáng 6" nghĩa là sáng ngày 6, tức ngay sau đêm trùm ngày 5.
+
+### 3.1 Hệ thống thật sự có trong code
+
+| Hệ thống | Có gì | Nguồn dữ liệu / code |
+|---|---|---|
+| Nhân vật | 5 thợ săn (Róc, Bụp, Mèo, Vèo, Gầm), 9 loại nâng cấp khi lên cấp, 8 máu mỗi cấp | `progression.json`, `progress.gd:60-81` |
+| Vũ khí | 6 loại × 8 bậc × 10 cấp; mang 3 món (1 chính, 2 phụ, món phụ đánh chậm gấp đôi) | `weapons.json` (`fam`), sinh từ `tools/vu_khi.py` |
+| Ghép vũ khí | **Không còn.** Đã thay bằng Tiến hoá ngày 28/12/2026. 6 công thức `mixes` còn trong file nhưng không code nào đọc | `weapons.json` (`mixes`, `mix_cost`, `rua`, `order`) |
+| Kỹ năng | 6 kỹ năng, mỗi loại vũ khí một cái, chỉ kỹ năng của ô chính chạy; 5 cấp | `skills.json`, `skill_fx.gd` |
+| Trang bị | 4 ô × 8 bậc × 10 cấp. **Không có hiệu ứng bộ** | `gear.json`, sinh từ `tools/trang_bi.py` |
+| Thú cưỡi | 21 con, 8 bậc. Chỉ dùng ban ngày: chạy nhanh, húc, thêm giáp | `mounts.json` |
+| Cự thú | 6 con chở làng, mỗi con một nét riêng, chỉ tác dụng ban đêm. Khác hẳn thú cưỡi | `beasts.json`, `beast_power.gd` |
+| Đồ cự thú | 8 món, 4 ô, 5 cấp | `tgear.json`, `turtle_arms.gd` |
+| Công trình | 14 cái, 5 cấp | `buildings.json`, `tribe.gd` |
+| Sự kiện | Lái buôn, Bão tro, Đêm trăng đỏ, Làng hoang, từ ngày 18, cách 3–5 ngày | `turtle.json` (`events`) |
+| Tài nguyên | Vỏ Sò, Ngọc, gỗ, đá, Lõi Thú, điểm kỹ năng | `shop.json`, `loot.json` |
+| Địch | 10 quái thường, 5 đầu đàn, 5 trùm đêm | `enemies.json`, `nights.json`, sinh từ `tools/vung_moi.py` |
+
+### 3.2 Vũ khí
+
+| Loại (ID) | Sát thương / nhịp / tầm nổ | Nội tại | Có được hiện nay | Đề xuất có được | Vai trò đề xuất |
+|---|---|---|---|---|---|
+| Ná (`sling`) | 20 / 0,8 / – | Phát thứ 5 choáng | Đầu game | Ngày 1 | Một mục tiêu, khống chế ngắn |
+| Lao (`spear`) | 30 / 1,6 / 2,0 | +30% với đầu đàn, trùm | Bàn chế tạo cấp 1, ngày 1–2 | Ngày 2 (giữ) | Khắc trùm |
+| Cung (`bow`) | 18 / 0,85 / – | Xuyên thêm 1 con | Ngày 2–3 | Sáng 6 (hạ Vua Sừng Đá) | Hàng quái dài |
+| Boomerang (`rang`) | 17 / 1,6 / 1,6 | Trúng hai lượt | Ngày 3–4 | Ngày 9 (cứu Mèo) | Đám đông áp sát |
+| Ống thổi (`blow`) | 15 / 1,8 / 1,7 | Độc, chết thì lây | Ngày 3–4 | Sáng 14 (hạ Thạch Vương) | Độc bỏ qua giáp |
+| Nỏ (`xbow`) | 36 / 1,5 / 1,2 | Hất văng | Ngày 2–3 | Sáng 26 (hạ Gùm) | Giữ cổng, đẩy lùi |
+
+- **Cấp:** +2,5% mỗi cấp, lên bậc thêm 10%; cấp 80 mạnh 9,9 lần cấp 1. Giá 8–34 Vỏ Sò mỗi cấp; tiến hoá tốn Lõi Thú 2–10.
+- **Cổng bậc 2–8** mở theo sáng ngày 6, 10, 14, 20, 26, 34, 41. Cổng này hợp lý, giữ nguyên.
+- **8 nguồn ra vũ khí mới, không nguồn nào xét ngày hay vùng:** bàn chế tạo lên cấp, lợn đầu đàn mỗi ngày, đầu đàn khác, rương, trùm, lò rèn, cửa hàng 80 Vỏ Sò, lái buôn 55 Vỏ Sò. Tất cả đi qua `Progress.loot_weapon()` (`progress.gd:255`).
+
+### 3.3 Trang bị
+
+| Ô | Chỉ số từ cấp 1 đến 80 | Vai trò |
+|---|---|---|
+| Mũ | Chí mạng 5→27%, sát thương 0→23% | Tấn công |
+| Giáp | Máu 20→140, giáp 6→52 | Sống sót |
+| Giày | Chạy 5→27%, tầm hút | Né, thu thập |
+| Bùa | Tốc đánh 6→33%, sát thương 0→20% | Tấn công |
+
+- **Nguồn:** rương, đầu đàn, 2% mỗi con quái, chuồng thú mỗi sáng, rương gỗ 30 Vỏ Sò, rương pha lê 30 Ngọc, lái buôn, sự kiện, quà ngày 7.
+- Chuồng thú cấp 5 cho 3 món, mỗi món +3 cấp. Mỗi sáng được ít nhất 9 cấp miễn phí, trong khi cả một bậc của 4 ô chỉ cần 36 cấp. **Riêng chuồng thú lấp đầy một bậc trong 4 ngày.**
+
+### 3.4 Thú cưỡi, cự thú, đồ cự thú
+
+| Nhóm | Mở khi | Nhận xét |
+|---|---|---|
+| Thú bậc 1–2 (6 con) | Chuồng thú cấp 1–4, từ ngày 6 | Ổn |
+| Thú bậc 3–7 (12 con) | Sáng 10, 14, 20, 26, 34 theo cổng, một số cần chuồng cấp 3–5 | Ổn |
+| Thú bậc 8 (3 con) | Sáng 41 | Chỉ dùng được 5 ngày |
+| Cụ Rùa → Ma Mút → Tê Tê → Ba Sừng → Rồng | Đầu game, sáng 6, 14, 26, 41 | Ổn, gắn cốt truyện |
+| Hươu Thần | Sau khi hạ trùm cuối | Không có đêm nào để dùng trong 45 ngày. Giữ làm phần thưởng kết, để Endgame dùng |
+| 8 món đồ cự thú | Ngày 3, 4, 5, 6, 7, 8, 10, 14 | Hết món mới từ ngày 14, còn 31 ngày trống |
+
+### 3.5 Công trình
+
+| Công trình | Mở | Tác dụng ở cấp 5 | Nhận xét |
+|---|---|---|---|
+| Bàn chế tạo | Ngày 1 | +120% sát thương vũ khí | Nguồn cộng dồn lớn nhất |
+| Kho, Chòi, Hàng rào | Ngày 2 | Bao 240 / 68 sát thương mỗi giây / 2.600 máu | Ổn |
+| Lều dân, Chuồng thú, Lán gỗ, Mỏ đá | Sáng 6 | +340 máu hero / 3 món mỗi sáng / dân gom 7 mỗi chuyến | Chuồng thú cho quá nhiều |
+| Bếp lửa, Đài pha lê | Sáng 14 | Hồi 7 máu / 320 × 5 con mỗi 1,8 giây | Ổn |
+| Lò rèn, Lò gạch | Sáng 26 | +100% vũ khí / +160% máu rào, lều | Lò rèn chồng lên Bàn chế tạo |
+| Tháp đồng, Tượng Tim | Sáng 41 | 460 × 6 con mỗi 2,4 giây / +36% mọi công trình | Chỉ dùng 5 ngày |
+
+Trần cấp là 3 ở vùng 1, rồi 5 từ vùng 2 (`tribe.gd:48`), nên từ ngày 6 không còn nấc nào phải chờ.
+
+### 3.6 Vật phẩm có vấn đề
+
+| Vấn đề | Món | Bằng chứng |
+|---|---|---|
+| Nhận quá sớm | Cả 6 loại vũ khí có đủ từ sáng ngày 4–5 | Bot thường sáng 4, bot tối ưu sáng 5 |
+| Nhận quá sớm | Trang bị chạm trần bậc 1 từ ngày 3–5 | Bot tối ưu có cả 4 ô cấp 10 vào sáng ngày 5 |
+| Nhận quá muộn | Tháp đồng, Tượng Tim, bậc 8, thú bậc 8 | Đều mở sáng 41, dùng tối đa 5 đêm |
+| Không dùng được trong chiến dịch | Hươu Thần | Mở sau trùm cuối |
+| Có dữ liệu, không bao giờ hiện | Nâng cấp "Nổ rộng" (`area`) | Đòi `fire_bomb`, chế độ này không có món đó |
+| Có dữ liệu, không ai đọc | `mixes`, `mix_cost`, `order` trong `weapons.json` | Không có đường gọi trong `game/scripts` |
+| Tài nguyên không có công dụng | Xương (`bone`) | Ví có ngăn, không có chỗ tiêu |
+| Phần thưởng rỗng | Lên cấp từ cấp 34 | 32 lượt nâng dùng được là hết. `main.gd:60` bỏ qua êm, không kẹt game nhưng cũng không cho gì |
+| Thừa | Điểm kỹ năng | Nâng tối đa cả 6 kỹ năng tốn 24, cả game phát khoảng 45 |
+| Công thức không thể hoàn thành | Không có | Ghép không còn chạy nên không có công thức treo |
+
+## 4. Bảng Progression 45 ngày (đề xuất)
+
+Giữ nguyên 5 vùng, 45 ngày, cốt truyện, bãi săn và người được cứu. Cột "Mở mới" chỉ ghi thứ thay đổi trong ngày đó. Dấu ★ là chỗ tôi đổi so với hiện tại. Ngày không có món mới là ngày để nâng cấp và thử thứ vừa nhận.
+
+**Trần theo vùng ★** (chỉ chặn nâng thêm, không hạ thứ đã có trong bản lưu cũ):
+
+| Vùng | Ngày | Bậc vũ khí, trang bị | Cấp công trình | Cấp kỹ năng | Cấp đồ cự thú |
+|---|---|---|---|---|---|
+| 1 Rừng Sỏi | 1–5 | 1 | 3 | 2 | 2 |
+| 2 Hang Pha Lê | 6–13 | 2, từ ngày 10 là 3 | 4 | 3 | 3 |
+| 3 Đồng Tro | 14–25 | 4, từ ngày 20 là 5 | 5 | 4 | 4 |
+| 4 Tim Núi Lửa | 26–40 | 6, từ ngày 34 là 7 | 5 | 5 | 5 |
+| 5 Đất Xanh | 41–45 | 8 | 5 | 5 | 5 |
+
+| Ngày | Bãi săn, việc chính | Thử thách đêm | Mở mới | Mục tiêu người chơi |
+|---|---|---|---|---|
+| 1 | Bìa rừng: hạ 3 quái, 10 gỗ | 6 thằn lằn, 1 cổng | Ná; Bàn chế tạo | Học đi, đánh, gom |
+| 2 | Mỏ đá cũ: 10 đá, 15 gỗ | 12 con, thêm lợn | Lao; Kho, Chòi, Rào | Dựng phòng thủ đầu tiên |
+| 3 | Lối ven suối, ngã rẽ đầu tiên | 15 con, 2 cổng | Máy bắn đá | Chọn lối an toàn hay lối dữ |
+| 4 | Trảng Tê Giác: cứu Bụp | 20 con, 3 cổng, có khỉ ném | Bụp (hợp Lao); Vòng chân gai | Hạ đầu đàn đầu tiên |
+| 5 | Vực Đá Tim | **Trùm Vua Sừng Đá** | Mai gai | Bàn và Chòi cấp 3 |
+| 6 | Cửa hang | 13 con, bọ có giáp | Cung ★; bậc 2; Ma Mút; Lều dân, Chuồng thú, Lán gỗ, Mỏ đá; Mũ sừng húc | Tiến hoá món đầu tiên |
+| 7 | Hang dơi | 19 con, dơi bay qua rào | Mai khiên đá | Cung chống dơi |
+| 8 | Đường hầm lợn rừng | 28 con | – | Nâng Rào, Chuồng thú |
+| 9 | Tổ bọ chúa: cứu Mèo | 32 con | Mèo; Boomerang ★ (hợp Mèo) | Hạ Bọ chúa |
+| 10 | Hồ pha lê | 40 con | Bậc 3; thú bậc 3 | Đổi đội hình: Boomerang quét đám đông |
+| 11 | Rừng tinh thể | 46 con | – | Đưa công trình lên cấp 4 |
+| 12 | Khe tối | 52 con, đêm khó nhất vùng | – | Giữ lều trên 40% |
+| 13 | Ngai Thạch Vương | **Trùm Thạch Vương** | Ngã rẽ: giữ hay bỏ ổ con | Lao và Ná bậc 3 |
+| 14 | Mép Đồng Tro (tro rơi) | 26 con, thằn lằn than nhanh | Ống thổi ★; bậc 4; Tê Tê; Bếp lửa, Đài pha lê; Giày đá nặng ★; thú bậc 4 | Độc trị bọ bazan giáp dày |
+| 15 | Rừng cháy | 26 con | Trần công trình lên 5 | Dựng Đài pha lê |
+| 16 | Đồi than hồng | 27 con | – | Nâng món phụ |
+| 17 | Khe bazan | 30 con, bọ giáp 70 | – | Thử Ống thổi, Lao |
+| 18 | Bãi xương cháy | 43 con | Sự kiện bắt đầu | Quen sự kiện |
+| 19 | Hang ổ đầu đàn: cứu Vèo | 40 con | Vèo (hợp Cung) | Hạ Thằn lằn than đầu đàn |
+| 20 | Suối đã cạn | 40 con | Bậc 5; Nỏ xương lớn ★; thú bậc 5 | Đổi hero sang Vèo với Cung |
+| 21 | Sườn đồi khói | 50 con | – | Đài pha lê cấp 3 trở lên |
+| 22 | Vết nứt đầu tiên | 55 con | – | Trang bị bậc 5 |
+| 23 | Rừng cột đá | 51 con | – | Dồn Lõi Thú |
+| 24 | Trước cửa nhà Gùm | 55 con, đêm khó nhất vùng | – | Giữ lều trên 40% |
+| 25 | Sân nhà Gùm | **Trùm Gùm** | Ngã rẽ: giữ hay đuổi Gùm | Hai món bậc 5 |
+| 26 | Chân núi lửa (dung nham) | 40 con | Nỏ ★; bậc 6; Ba Sừng; Lò rèn, Lò gạch; Vương miện băng ★; đồng minh canh đêm; thú bậc 6 | Nỏ hất quái khỏi cổng |
+| 27 | Đường dung nham | 40 con | – | Dựng Lò rèn |
+| 28 | Cầu đá đen | 39 con | – | Dựng Lò gạch |
+| 29 | Giếng khói | 46 con | – | Đồ cự thú cấp 5 |
+| 30 | Vách lửa | 46 con | – | Trang bị bậc 6 |
+| 31 | Lòng chảo | 51 con | – | Kỹ năng thứ hai cấp 5 |
+| 32 | Tiếng gọi dưới đất | 51 con | – | Chuẩn bị cứu Gầm |
+| 33 | Lồng trên miệng núi: cứu Gầm | 55 con | Gầm (hợp Nỏ) | Hạ Bọ bazan khổng lồ |
+| 34 | Rừng đá thuỷ tinh | 58 con | Bậc 7; Tháp đồng ★ (sớm hơn 7 ngày); thú bậc 7 | Đội hình Gầm với Nỏ |
+| 35 | Dòng lửa đôi | 62 con | – | Tháp đồng cấp 2 |
+| 36 | Hang tro nóng | 62 con | – | Trang bị bậc 7 |
+| 37 | Bậc thang núi lửa | 62 con | – | Món phụ bậc 7 |
+| 38 | Mạch dung nham | 62 con | – | Tháp đồng cấp 3–4 |
+| 39 | Cổng lửa | 66 con, đêm khó nhất vùng | – | Giữ lều trên 40% |
+| 40 | Tim Núi Lửa | **Trùm Hoả Gầm** | – | Cả đội hình bậc 7 |
+| 41 | Đất Xanh | 39 con, đêm nghỉ có chủ ý | Bậc 8; Rồng; Tượng Tim; thú bậc 8 | Tiến hoá món cuối cùng |
+| 42 | Suối trong | 42 con | – | Tượng Tim cấp 2 |
+| 43 | Đồi gió | 58 con, đêm 1 trong 3 đêm vây | – | Vượt mức của ngày 39 ★ |
+| 44 | Rìa rừng cháy | 66 con, đêm 2 | – | Giữ lều khoẻ cho đêm cuối |
+| 45 | Cây cổ thụ | **Trùm Hoả Gầm Tàn Lửa**, đêm 3 | Hươu Thần sau trận | Kết thúc chiến dịch |
+
+### 4.1 Lộ trình từng hệ thống
+
+**A. Vũ khí**
+- Nhóm đầu: Ná, Lao. Nhóm giữa: Cung, Boomerang, Ống thổi. Nhóm cuối: Nỏ.
+- Mỗi loại đến trước hoặc cùng lúc với người hợp nó, nên lúc cứu được người là có lý do đổi đội hình.
+- Lợn đầu đàn, rương, cửa hàng, lái buôn: khi loại kế chưa tới mốc thì ra Lõi Thú. Người may mắn không vượt lộ trình, người xui vẫn nhận đủ ở mốc cố định.
+- 6 công thức ghép: không sắp xếp lại vì tính năng đã bị thay. Xem quyết định số 1 ở mục 10.
+
+**B. Kỹ năng**
+- Kỹ năng đến cùng vũ khí của nó. Giá mỗi cấp đổi từ 1 điểm thành 1, 2, 3, 4 điểm ★. Tối đa một kỹ năng tốn 10 điểm, cả game khoảng 45 điểm nên đủ cho 4 trong 6 kỹ năng: người chơi phải chọn.
+
+**C. Trang bị**
+- Cổng bậc giữ nguyên. Giảm phần cho không từ chuồng thú và tăng giá mỗi cấp để một bậc mất 3–5 ngày thay vì 1–2 ngày.
+- Chưa làm hiệu ứng bộ. Đó là tính năng mới, ghi vào backlog.
+
+**D. Thú cưỡi, cự thú, đồ cự thú**
+- Thú cưỡi giữ nguyên. Sức mạnh của chúng chỉ ở ban ngày và không cộng vào đêm.
+- Ba món đồ cự thú cuối rải ra ngày 14, 20, 26 để vùng 3 và 4 có thứ mới.
+
+**E. Công trình và kinh tế**
+- Trần công trình lên dần 3, 4, 5. Tháp đồng mở sớm hơn, sáng 34 sau khi cứu Gầm. Tượng Tim giữ ở ngày 41 vì nó nhân mọi thứ khác.
+
+## 5. Thay đổi chỉ số: hiện tại và đề xuất
+
+Các số đề xuất là **điểm xuất phát để đo lại ở B6**, chưa phải số chốt. Thời gian hạ trùm sau khi sửa là **ước lượng**: lấy số đo hiện tại nhân với tỉ lệ thay đổi của máu trùm và sát thương, chưa chạy thử.
+
+### 5.1 Sửa công thức (B1)
+
+Đã triển khai ngày 28/12/2026. Số đo thật ở mục 11.
+
+| Chỗ | Hiện tại | Đề xuất | Lý do |
+|---|---|---|---|
+| Sát thương vũ khí | cấp × (1 + nâng cấp + đồ) × (1 + bàn + lò rèn + dân) × hợp hero | cấp × (1 + nâng cấp + đồ + bàn + lò rèn + dân) × hợp hero | Hai nhóm cộng thêm đang nhân nhau: tối đa ×7,9. Gộp thành một nhóm còn ×5,0. Không món nào bị giảm số in trên thẻ |
+| Tượng Tim | Nhân lên cả bàn chế tạo, lò rèn | Chỉ nhân công trình phòng thủ, lều, rào | Nó đang nhân lần ba vào sát thương hero |
+| Sát thương theo % máu quái | Nét riêng cự thú và Vòng chân gai cộng dồn, không giới hạn | Tổng các nguồn % máu lên một con quái tối đa 35% máu trong 10 giây đầu | Rồng (45%) cộng chân gai cấp 5 (44%) gần như hạ quái ngay lúc vừa đặt chân lên lưng |
+
+Hệ số sát thương của build chuẩn (Ná với Róc):
+
+| Ngày | 5 | 13 | 25 | 40 | 45 |
+|---|---|---|---|---|---|
+| Hiện tại | ×2,5 | ×7,1 | ×14,8 | ×43,8 | ×79,4 |
+| Sau khi gộp nhóm | ×2,3 | ×6,0 | ×11,8 | ×30,7 | ×51,1 |
+| Giảm | 5% | 15% | 20% | 30% | 36% |
+
+Sức mạnh vẫn tăng khoảng 22 lần từ ngày 5 đến 45, nên người chơi vẫn thấy mình mạnh lên rõ.
+
+Đã kiểm và **không cần sửa**: cháy, độc và mây khói áp lại chỉ làm mới thời gian, không chồng (`status_set.gd`, `cloud.gd`). Không thấy vòng lặp vô hạn nào: độc lây chỉ xảy ra khi có con chết nên tự hết.
+
+### 5.2 Nguồn nhận (B2)
+
+| Chỗ | Hiện tại | Đề xuất |
+|---|---|---|
+| `loot_weapon()` | Cho loại kế tiếp chưa có, bất kể ngày | Chỉ cho loại đã tới mốc ở mục 3.2, còn lại ra 1 Lõi Thú |
+| Bàn chế tạo cấp 2 trở lên | Mỗi cấp một vũ khí | Mỗi cấp 1 Lõi Thú |
+| Chuồng thú, quà mỗi sáng (số món, số cấp) | 1×1, 1×2, 2×2, 2×3, 3×3 | 1×1, 1×1, 1×2, 2×1, 2×2 |
+| Giá nâng trang bị theo bậc | 4, 5, 6, 10, 12, 16, 17, 17 | 4, 5, 8, 15, 18, 24, 26, 26 (giữ bậc 1–2 vì vùng 1–2 không dư Vỏ Sò) |
+
+### 5.3 Vũ khí và kỹ năng (B3)
+
+Đo từng loại ở ô chính, Ná ở ô phụ, không có làng, 1 seed:
+
+| Vũ khí chính | Đêm 24 | Hạ trùm ngày 40 | Số hiện tại → đề xuất |
+|---|---|---|---|
+| Lao | Giữ, lều 56% | 20 giây | Sát thương 30 → 28 |
+| Cung | Giữ, lều 8% | 26 giây | 18 → 19 |
+| Nỏ | Thua sau 32 giây | 23 giây | Giữ nguyên |
+| Boomerang | Thua sau 40 giây | 31 giây | 17 → 20 |
+| Ống thổi | Thua sau 26 giây | Thua, lều sập ở giây 27 | 15 → 17, tầm nổ 1,7 → 1,9 |
+| Ná (kèm Lao và Cung) | Thua sau 32 giây | 18 giây | Giữ nguyên. Có thêm 15% vì hợp Róc và hơn một món phụ nên không so ngang được |
+
+Lao đang mạnh nhất ở cả hai bài. Chênh lệch chưa đủ để kết luận bằng 1 seed, nên các số trên chỉ là hướng chỉnh, chốt sau khi đo 3 seed ở B6.
+
+| Kỹ năng | Hiện tại | Đề xuất |
+|---|---|---|
+| Giá lên cấp 2, 3, 4, 5 | 1, 1, 1, 1 điểm | 1, 2, 3, 4 điểm (kỹ năng đã nâng trong bản lưu cũ giữ nguyên) |
+| Trần cấp theo vùng | Không có | 2, 3, 4, 5, 5 |
+
+### 5.4 Công trình, đồ cự thú (B4)
+
+| Chỗ | Hiện tại | Đề xuất |
+|---|---|---|
+| Trần cấp công trình vùng 1 / 2 / 3 trở đi | 3 / 5 / 5 | 3 / 4 / 5 |
+| Tháp đồng mở | Sáng 41 | Sáng 34 |
+| Giày đá nặng, Nỏ xương lớn, Vương miện băng | Ngày 8, 10, 14 | Ngày 14, 20, 26 |
+| Nâng cấp "Nổ rộng" | Không bao giờ hiện | Bỏ điều kiện `fire_bomb`, để nó tăng tầm nổ mọi vũ khí nổ |
+| Lên cấp khi hết lựa chọn | Không cho gì | Cho 20 Vỏ Sò ★ |
+
+### 5.5 Quái và trùm (B5)
+
+| Chỗ | Hiện tại | Đề xuất | Lý do |
+|---|---|---|---|
+| Máu quái ban ngày, vùng 1→5 | ×1 mọi ngày | ×1 / 2,2 / 3,5 / 7 / 12 | Từ vùng 3 một phát chết một con hoặc hơn. Mục tiêu 2–3 phát |
+| Đòn quái ban ngày, vùng 1→5 | ×1 mọi ngày | ×1 / 2,5 / 3,5 / 5 / 6 | Một đòn đang mất 0,6–1,6% máu, mục tiêu 4–6% |
+| Máu quái đêm, mức tăng mỗi ngày tới ngày 13 | +28% | +22% | San bậc gồ ở đêm 12 |
+| Máu quái đêm theo vùng 3 / 4 / 5 | ×0,85 / 1,4 / 1,0 | ×1,2 / 1,65 / 1,7 | Vùng 5 đang yếu hơn cuối vùng 4 |
+| Đòn quái đêm từ vùng 2 | như hiện tại | ×1,6 | Một đòn đang mất 3–4% máu, mục tiêu 5–6% |
+| Máu trùm, hệ số vùng 1→5 | 1 / 1 / 1,8 / 3,2 / 3,7 | 1,4 / 1,6 / 2,35 / 5,3 / 7,0 | Đủ thời gian cho hai đợt lính và giai đoạn 2 |
+| Đòn trùm lên hero | 22 / 32 / 36 / 42 / 44 | 45 / 160 / 215 / 280 / 360 | Một đòn mất 2–9% máu, mục tiêu khoảng 18%. Đòn có báo trước 1–1,5 giây nên né được |
+| Đòn trùm lên lều, rào | 48–110 | Giữ nguyên | Trùm sống lâu hơn thì tự gây nhiều hơn |
+| Hero gục ban đêm | Dậy sau 6 giây, không giới hạn | 6, 9, 12 giây cho lần 1, 2, 3 trở đi | Gục phải có giá, nhưng không loại người chơi khỏi trận |
+
+## 6. Power Budget theo vùng
+
+Mỗi trục một bảng, không gộp thành một số. "Hiện tại" tính từ công thức trong code với build chuẩn, sáng ngày trùm. "Tối thiểu" là mức vẫn qua được nếu né tốt; "tối đa" là mức người tối ưu hết sức được phép có.
+
+**Sát thương duy trì** của hero, 3 vũ khí, một mục tiêu, trước giáp (mỗi giây)
+
+| Vùng, ngày trùm | Hiện tại, chuẩn / mạnh nhất | Tối thiểu | Kỳ vọng | Tối đa |
+|---|---|---|---|---|
+| 1, ngày 5 | 210 / 346 | 120 | 200 | 300 |
+| 2, ngày 13 | 730 / 1.244 | 370 | 620 | 960 |
+| 3, ngày 25 | 1.765 / 2.533 | 850 | 1.410 | 1.920 |
+| 4, ngày 40 | 5.929 / 7.366 | 2.500 | 4.160 | 4.980 |
+| 5, ngày 45 | 10.445 / 13.254 | 4.200 | 6.950 | 8.430 |
+
+**Sát thương dồn** (kỹ năng Sỏi khổng lồ, một lần trúng). Trục này không cộng dồn với công trình nên giữ nguyên.
+
+| Vùng | Hiện tại, chuẩn / mạnh nhất | Tối thiểu | Kỳ vọng | Tối đa |
+|---|---|---|---|---|
+| 1 | 155 / 425 | 130 | 155 | 200 (trần kỹ năng cấp 2) |
+| 2 | 385 / 834 | 300 | 385 | 620 |
+| 3 | 964 / 1.603 | 600 | 960 | 1.400 |
+| 4 | 2.614 / 3.049 | 1.500 | 2.600 | 3.050 |
+| 5 | 3.604 / 4.195 | 2.200 | 3.600 | 4.200 |
+
+**Sống sót** của hero (máu nhân với giáp, tức lượng sát thương thô phải nhận mới gục)
+
+| Vùng | Hiện tại, chuẩn | Tối thiểu | Kỳ vọng | Tối đa | Số đòn trùm để gục: hiện tại → sau |
+|---|---|---|---|---|---|
+| 1 | 246 | 180 | 245 | 300 | 11 → 5 |
+| 2 | 860 | 550 | 860 | 1.050 | 27 → 5 |
+| 3 | 1.140 | 800 | 1.140 | 1.400 | 32 → 5 |
+| 4 | 1.470 | 1.050 | 1.470 | 1.750 | 35 → 5 |
+| 5 | 1.920 | 1.400 | 1.920 | 2.100 | 44 → 5 |
+
+**Khống chế** (thời gian một con quái bị choáng, đóng băng, hất, tính trên thời gian nó sống)
+
+| Vùng | Nguồn đang có | Mức tối đa đề xuất |
+|---|---|---|
+| 1 | Ná choáng phát thứ 5 | 20% |
+| 2 | Thêm bậc 3 làm chậm, Giày đá | 25% |
+| 3 | Thêm Tê Tê đóng băng | 35% |
+| 4 | Thêm Nỏ hất, Vương miện băng | 40% |
+| 5 | Như trên | 40%, trùm miễn đóng băng |
+
+Trục này chưa đo được vì chưa có công cụ ghi thời gian khống chế. Đề xuất thêm bộ đếm ở B6.
+
+**Phòng thủ làng** không có hero (một mục tiêu, mỗi giây; chưa tính lan)
+
+| Vùng | Hiện tại, chuẩn | Tối thiểu | Kỳ vọng | Tối đa | Phần của làng trong tổng sát thương, hiện tại → sau |
+|---|---|---|---|---|---|
+| 1 | 57 | 30 | 55 | 70 | 21% → 22% |
+| 2 | 142 | 90 | 135 | 155 | 16% → 18% |
+| 3 | 320 | 200 | 320 | 340 | 15% → 18% |
+| 4 | 578 | 400 | 650 (có Tháp đồng) | 800 | 9% → 14% |
+| 5 | 785 | 550 | 900 | 1.050 | 7% → 11% |
+
+**Thu thập** (Vỏ Sò mỗi ngày, bot thật)
+
+| Vùng | Hiện tại | Tối thiểu | Kỳ vọng | Tối đa |
+|---|---|---|---|---|
+| 1 | 65–75 | 60 | 75 | 100 |
+| 2 | 135–255 | 150 | 200 | 260 |
+| 3 | 220–440 | 230 | 320 | 440 |
+| 4 | 280–720 | 330 | 480 | 650 |
+| 5 | 280–750 | 400 | 550 | 750 |
+
+## 7. Cân bằng địch, trùm và kinh tế
+
+### 7.1 Đêm thường
+Vấn đề không nằm ở số máu mà ở nhịp: đợt cuối ra ở giây 7–29, quái chết ngay khi vừa leo lên, đêm hết sau 22–40 giây.
+
+| Vùng | Bản sắc áp lực đề xuất (dùng quái đang có) |
+|---|---|
+| 1 | Học cổng: một, hai, rồi ba hướng. Giữ nguyên |
+| 2 | Dơi bay qua rào đánh thẳng lều, bọ giáp chặn cổng. Người chơi phải chọn đứng gần lều hay ra cổng |
+| 3 | Thằn lằn than chạy nhanh, đánh lệch hai cổng cùng lúc; bọ bazan giáp 70 đi sau |
+| 4 | Khỉ ném đá từ xa vào chòi, bọ bazan đỡ đòn phía trước |
+| 5 | Trộn cả bốn kiểu, đêm 41 là đêm nghỉ, 43–45 dồn lên |
+
+Thay đổi chung ★:
+- Chia đêm thành ba nhịp: mở màn (0–15 giây), dồn (15–30), chốt (35–42) có một con đầu đàn. Tổng số con giữ nguyên, chỉ xếp lại thời điểm.
+- Đêm 12 giảm từ 52 xuống 46 con, vì đây là đêm bot thường bị thua.
+
+Chỉ số áp lực (tổng máu quái cả đêm chia hệ số sát thương hero, càng cao càng khó):
+
+| Đêm | 3 | 6 | 12 | 14 | 24 | 26 | 39 | 41 | 44 |
+|---|---|---|---|---|---|---|---|---|---|
+| Hiện tại | 610 | 950 | 4.190 | 2.150 | 3.920 | 4.510 | 4.630 | **860** | **2.320** |
+| Đề xuất (chưa tính việc bớt 6 con ở đêm 12) | 630 | 970 | 4.180 | 3.020 | 6.100 | 6.040 | 7.070 | 1.960 | 5.550 |
+
+Hiện tại độ khó gần như đi ngang từ ngày 12 tới 39 rồi **tụt một nửa** ở vùng cuối. Bản đề xuất tăng dần, chỉ nghỉ ở ngày đầu mỗi vùng.
+
+### 7.2 Trùm
+
+| Trùm | Máu hiện tại → đề xuất | Build chuẩn: đo được → ước lượng | Bot tự chơi: đo được → ước lượng | Cơ chế thêm ★ |
+|---|---|---|---|---|
+| Vua Sừng Đá | 2.900 → 4.060 | 13 giây → khoảng 25 | 18 → khoảng 35 | Húc trúng rào hoặc chòi thì tự choáng 2,5 giây |
+| Thạch Vương | 8.200 → 13.100 | 14 → khoảng 35 | 30 → khoảng 70 | Khoác vỏ pha lê, phải đập vỡ mới gây đủ sát thương |
+| Gùm | 27.900 → 36.400 | 22 → khoảng 45 | 38 → khoảng 80 | Lặn xuống, trồi lên ở cổng khác |
+| Hoả Gầm | 86.400 → 143.100 | 17 → khoảng 50 | chưa đo tới | Để lại vệt lửa trên sàn, đứng yên là cháy |
+| Hoả Gầm Tàn Lửa | 122.100 → 231.000 | 15 → khoảng 55 | 39 → khoảng 125 (bản lưu này chưa có Lò rèn) | Vệt lửa, thêm một lần gọi bầy ở nửa máu |
+
+Cơ chế chung ★ **"Giáp cứng"**: trong lúc tung chuỗi đòn trùm chỉ nhận 60% sát thương, tới lúc nghỉ giữa chuỗi (1,5–2 giây, đã có sẵn trong code) thì nhận đủ. Thời gian ước lượng ở trên đã tính việc này. Không thêm nút nào: người chơi chỉ cần di chuyển để né, đúng nguyên tắc chơi một tay.
+
+Vì sao không chỉ tăng máu: hiện trùm chết trước khi đợt lính thứ hai kịp ra (giây 34), nên phần lớn chuỗi đòn và lính gọi thêm đã làm xong nhưng ít ai thấy.
+
+### 7.3 Ban ngày
+- Quái ban ngày hiện không có hàm nhân nào (`enemy.gd:53` lấy thẳng máu gốc), còn quái đêm thì có. Đây là thiếu sót công thức, không phải ý đồ thiết kế.
+- Đề xuất nhân máu, đòn theo vùng như mục 5.5. Đầu đàn ngày 19 và 33 nhân thêm 1,5.
+
+### 7.4 Kinh tế
+Nhu cầu Vỏ Sò để đưa 3 vũ khí và 4 ô trang bị hết một bậc, chưa tính đồ cự thú và thú cưỡi:
+
+| Bậc | Số ngày của bậc | Hiện tại cần mỗi ngày | Đề xuất cần mỗi ngày |
+|---|---|---|---|
+| 1 | 5 | 94 | 94 |
+| 2 | 4 | 146 | 148 |
+| 3 | 4 | 190 | 213 |
+| 4 | 6 | 194 | 228 |
+| 5 | 6 | 239 | 280 |
+| 6 | 8 | 227 | 267 |
+| 7 | 7 | 272 | 323 |
+| 8 | 5 | 306 | 371 |
+
+- Ở vùng 1–2, Vỏ Sò vừa đủ nhưng **gỗ đá mới là thứ thiếu**: bot thường tới ngày 12 bàn chế tạo vẫn cấp 3. Vì vậy không tăng giá công trình.
+- Từ vùng 3 Vỏ Sò dư, tới vùng 4 thì thu gấp khoảng hai lần nhu cầu. Vì vậy người chơi lên hết bậc ngay ngày cổng mở, sau đó không còn mục tiêu.
+- Lõi Thú: 3 vũ khí tới bậc 8 cần 114, cổng bậc phát sẵn 38. Phần còn lại đến từ đầu đàn, rương, và nay thêm phần thay cho vũ khí mới. Không cần chỉnh.
+- Không đổi giá gói nạp hay Ngọc trong đợt này.
+
+## 8. Kế hoạch B1–B6
+
+Khối lượng: nhỏ là 1–3 file, vừa là 4–7 file, lớn là trên 7 file hoặc cần nhiều vòng đo. Số trong các file sinh tự động phải sửa ở script trong `tools/`, không sửa tay json.
+
+| | B1. Công thức | B2. Nguồn nhận | B3. Vũ khí, kỹ năng |
+|---|---|---|---|
+| File | `progress.gd` (`weapon_mult`), `tribe.gd` (`weapon_bonus`, `heart_k`), `beast_power.gd`, `turtle_arms.gd` | `progress.gd` (`loot_weapon`), `turtle_world.gd:681, 994`, `kit_screen.gd:147`, `trader_screen.gd`, `shop_screen.gd`, `tools/vu_khi.py` | `tools/vu_khi.py`, `skills.json`, `progress.gd` (giá, trần kỹ năng), màn kỹ năng |
+| Thay đổi | Mục 5.1 | Mục 3.2, 5.2 | Mục 5.3 |
+| Phụ thuộc | Không | Không | B1 |
+| Rủi ro | Người đang chơi thấy lực chiến tụt | Câu chữ "còn mấy lần nữa ra vũ khí" sai nếu quên sửa | Vũ khí người chơi đang dùng bị đổi vai trò |
+| Nghiệm thu | Hệ số tối đa ≤ 5,1 (không kể cấp); không quái nào mất quá 35% máu trong 10 giây vì nguồn % | Không có vũ khí nào xuất hiện trước mốc với 20 seed; bản lưu cũ giữ đủ món | Cùng cấp, chênh lệch thời gian giữ đêm giữa 6 loại ≤ 20% |
+| Test | `rules`, `rua` phần vũ khí, thêm 3 test mới | `test_rua.gd:145-147` phải viết lại, test bản lưu | Bộ đo đêm với từng vũ khí |
+| Khối lượng | Vừa | Vừa | Vừa |
+| Model | Sonnet làm, Opus rà lại công thức | Sonnet | Sonnet |
+
+| | B4. Trang bị, thú, cự thú, công trình | B5. Quái, trùm, thưởng | B6. Mô phỏng, regression |
+|---|---|---|---|
+| File | `tools/trang_bi.py`, `tgear.json`, `buildings.json`, `tribe.gd` (`max_lv`), `progression.json` | `nights.json`, `enemies.json`, `tools/vung_moi.py`, `turtle.json`, `night_boss.gd`, `boss.gd`, `enemy.gd`, `turtle_world.gd` (`_night`) | `game/tests/do_dem.gd` (mới), `bot_rua.gd`, `test_rua.gd`, `tools/ph_test.sh` |
+| Thay đổi | Mục 5.2, 5.4 | Mục 5.5, 7.1, 7.2 | Đưa bộ đo đêm vào dự án; sửa bot vùng 2; bộ đếm khống chế |
+| Phụ thuộc | B1 | B1, B3, B4 | Chạy lại sau từng nhóm |
+| Rủi ro | Công trình bản lưu cũ đang cao hơn trần mới | Quá khó cho người mới; cơ chế trùm lỗi khi hero gục | Chạy lâu, bot không giống người thật |
+| Nghiệm thu | Không bản lưu nào bị hạ cấp; một bậc trang bị mất 3–5 ngày | Bảng ở mục 9 | Regression đạt hết; số đo ghi lại vào tài liệu này |
+| Test | `rua` phần công trình, trang bị, tràn chữ | Bộ đo đêm, `ruaplay` 5 vùng, 3 seed | Toàn bộ |
+| Khối lượng | Vừa | Lớn | Vừa |
+| Model | Sonnet | Opus cho cơ chế trùm, Sonnet cho số liệu | Sonnet |
+
+**Thứ tự đề nghị:** B6 phần bộ đo trước (để có thước), rồi B1 → B2 → B4 → B3 → B5 → B6 đầy đủ. Mỗi nhóm đo xong mới sang nhóm sau.
+
+**Backlog, ngoài phạm vi đợt này:** hiệu ứng bộ trang bị; công dụng cho Xương; dọn `mixes`, `mix_cost`, `order`; nơi dùng Hươu Thần (thuộc Endgame).
+
+## 9. Tiêu chí nghiệm thu
+
+Ngưỡng đặt từ baseline ở mục 1. Mỗi mốc chạy ít nhất 3 seed.
+
+| Tiêu chí | Hiện tại đo được | Ngưỡng đạt |
+|---|---|---|
+| Nhận đồ ngoài lộ trình | Đủ 6 vũ khí ngày 4–5 | 0 món trước mốc, trên 20 seed |
+| Vật phẩm bắt buộc nhờ may mắn | Không có món nào bắt buộc | Cả 6 vũ khí có mốc chắc chắn |
+| Hiệu ứng áp trùng | Hai nguồn % máu cộng tới 89% (Rồng 45% và chân gai cấp 5 44%) | Tổng ≤ 35% máu trong 10 giây đầu |
+| Thời gian hạ trùm, build chuẩn | 13 / 14 / 22 / 17 / 15 giây | 20–30 / 28–40 / 38–52 / 42–58 / 46–64 giây; bot tự chơi không quá 90 giây, riêng trùm cuối 120 giây |
+| Build mạnh nhất so với chuẩn | Hạ trùm nhanh hơn khoảng 2 lần ở vùng 1–2, 1,1–1,2 lần sau đó | Hạ trùm nhanh hơn không quá 1,6 lần |
+| AFK qua đêm trùm | Qua cả 5 trùm | Thua từ trùm thứ 2 trở đi, ít nhất 2 trên 3 seed |
+| Máu hero mất ở đêm trùm khi có né | 0–8% | 30–70% |
+| Lều thấp nhất đêm thường cuối vùng | 45% / 86% / 94% (ngày 12, 24, 39) | 40–75% |
+| Người chơi thường hoàn thành | Bot thường thua đêm 12 | Bot thường qua mọi đêm thường ≥ 90%, qua trùm trong tối đa 2 lần thử |
+| Người mới (build yếu) | Qua cả 5 trùm, thua đêm 12 | Không bị kẹt: thua đêm nào cũng đi tiếp hoặc thử lại được |
+| Số phát hạ một quái ban ngày | 2,6 ở ngày 1, còn 0,1–0,4 ở ngày 40–45 | 2–3,5 phát ở mọi vùng |
+| Áp lực giữa các vùng | Đêm 44 bằng một nửa đêm 39 | Đêm cuối vùng sau ≥ 75% đêm cuối vùng trước |
+| Bản lưu cũ | – | Nạp 5 bản lưu mẫu (ngày 5, 13, 25, 40, 45): không mất món, không hạ cấp, không lỗi |
+| Regression | 1645 kiểm tra toàn bộ trước B1, 1681 sau B1 (mục 11.7). Con số 258/258 ghi trước đây không dựng lại được | Đạt hết, tính cả test viết lại |
+
+## 10. Rủi ro và quyết định cần duyệt
+
+### 10.1 Quyết định cần bạn chọn
+
+| # | Câu hỏi | Tôi đề nghị |
+|---|---|---|
+| 1 | Yêu cầu có nhắc "sắp xếp lại 6 công thức ghép". Ghép đã được thay bằng Tiến hoá ngày 28/12. Giữ Tiến hoá hay đưa Ghép trở lại? | Giữ Tiến hoá. Đưa Ghép trở lại là làm lại một hệ thống vừa bỏ |
+| 2 | Gộp hai nhóm cộng thêm sát thương. Người đang chơi sẽ thấy sát thương giảm 5% ở đầu game, 36% ở cuối game | Đồng ý. Đây là gốc của việc quá mạnh. Cách khác là chỉ tăng máu quái, nhưng chênh lệch giữa người tối ưu và người thường vẫn rộng ra |
+| 3 | Vũ khí mới rải ra ngày 1, 2, 6, 9, 14, 26 thay vì có đủ ngày 4–5 | Đồng ý. Nếu thấy Nỏ ngày 26 quá muộn thì đổi chỗ với Ống thổi |
+| 4 | Trùm có "Giáp cứng" và một cơ chế riêng mỗi con | Đồng ý. Nếu muốn nhẹ hơn thì chỉ làm Giáp cứng chung |
+| 5 | Gục ban đêm chờ 6, 9, 12 giây | Đồng ý |
+| 6 | Tháp đồng mở sớm từ ngày 41 về ngày 34 | Đồng ý |
+| 7 | Mức khó mục tiêu: người chơi thường qua trùm trong tối đa 2 lần thử | Đồng ý. Muốn dễ hơn thì đặt là lần đầu |
+
+### 10.2 Rủi ro
+- **Bản lưu cũ:** không đổi cấu trúc lưu. Trần mới chỉ chặn nâng thêm. Người đã có đủ 6 vũ khí từ sớm vẫn giữ.
+- **Người mới gặp game khó hơn:** đêm 1–4 gần như không đổi. Đêm 12 dễ hơn hiện tại.
+- **Cảm giác tụt sức:** số sát thương mỗi phát trên màn trang bị giảm. Số lực chiến **không** đổi, vì nó không đi qua công thức vừa sửa. Nên có một dòng thông báo khi cập nhật ★.
+- **Bot không phải người:** bot né kém nhưng tính toán đều tay. Cần bạn tự chơi các ngày 5, 12, 13, 25, 40 sau B5.
+
+### 10.3 Chưa kiểm chứng được
+- Số đề xuất của B2–B5 chưa chạy thử.
+- Bot chưa đi hết 45 ngày bằng một bản lưu liền mạch. Vùng 3–5 dùng bản lưu dựng sẵn, nên kinh tế các vùng này chỉ là mức tham khảo.
+- Bot tự chơi mới đo vùng 1–2.
+- Chưa đo: thời gian khống chế (chưa có bộ đếm), tác dụng riêng của từng cự thú, thú cưỡi lúc ban ngày.
+
+### 10.4 Quyết định đã nhận (28/12/2026)
+
+| # | Quyết định |
+|---|---|
+| 1 | Giữ Tiến hoá, không đưa Ghép trở lại |
+| 2 | Duyệt gộp hai nhóm cộng sát thương; mức giảm phải đo lại (mục 11.2) |
+| 3 | Tạm duyệt mốc vũ khí ngày 1, 2, 6, 9, 14, 26; ngày 26–45 phải còn mục tiêu từ tiến hoá, kỹ năng, trang bị, thú, cự thú |
+| 4 | Duyệt hướng Giáp cứng và cơ chế riêng; giáp phải nhận ra được, có lúc phản công rõ, không kéo trận máy móc |
+| 5 | **Chưa chốt** gục 6, 9, 12 giây; thử tác động lên trải nghiệm và giữ làng trước |
+| 6 | Tạm duyệt Tháp đồng ngày 34, kiểm lại ở B4 |
+| 7 | "Qua trùm trong tối đa 2 lần thử" là hướng playtest, bot chưa chứng minh được |
+
+## 11. Kết quả bộ đo và B1 (28/12/2026)
+
+### 11.1 Đã sửa
+
+| Chỗ | Công thức cũ | Công thức mới |
+|---|---|---|
+| Sát thương vũ khí (`progress.gd`) | cấp × (1 + nâng cấp + đồ) × (1 + bàn + lò rèn + dân) × hợp hero | cấp × (1 + nâng cấp + đồ + bàn + lò rèn + dân) × hợp hero |
+| Bàn chế tạo, lò rèn (`tribe.gd`) | (bàn + lò rèn) × Tượng Tim | Không nhân Tượng Tim. Chòi, đài, lều, rào, máu từ lều dân, dân gom, kho vẫn nhân như cũ |
+| Sát thương % máu (`beast_power.gd`, `turtle_arms.gd`) | Nét cự thú và Vòng chân gai cộng không giới hạn | Cộng lại tối đa 35% máu tối đa trong một khung 10 giây, tính từ lần đầu trúng nguồn %; hết khung thì tính lại |
+
+- Thẻ Tượng Tim đổi chữ thành "Phòng thủ, lều và dân mạnh thêm …%" (`buildings.json`, `tools/vung_moi.py`), vì câu cũ "mọi công trình" không còn đúng.
+- Rồng giật 45% nay bị trần còn 35%. Ba Sừng bỏng liên tục dừng ở 35% trong khung 10 giây.
+- Bộ đo: `game/tests/do_dem.gd`, `tools/do_can_bang.py`, 16 bản lưu mẫu trong `game/tests/luu_mau` (dựng bằng code cũ), số thô trong `game/tests/ket_qua_do`. Test mới: `game/tests/test_b1.gd`. Sửa lỗi bot vùng 2 trong `bot_rua.gd`.
+
+Chạy lại (chép `game/` và `tools/` sang ổ SSD trước):
+
+```bash
+tools/do_can_bang.py do <tên>                        # 5 đêm trùm, 50 lượt, khoảng 3 phút
+DAYS=12,24,39 tools/do_can_bang.py do <tên>_thuong   # đêm thường cuối vùng, 30 lượt
+tools/do_can_bang.py so <trước> <sau>
+tools/ph_test.sh b1
+```
+
+Cách đo: trước và sau dùng cùng bản lưu, cùng seed 1, 2, 3 (cùng seed cho đúng cùng kết quả). Số là trung vị, trong ngoặc là thấp nhất–cao nhất. *Thường* là build chuẩn, *tối ưu* là hết trần, *AFK* là build chuẩn đứng yên (vũ khí, kỹ năng vẫn tự chạy). Riêng "chỉ làng" (hero không đánh) chạy 1 seed. Bộ đo mới đo tới đúng lúc trùm chết, số nền lệch bảng 1.2 từ 1–5 giây; chỉ so trước và sau trong mục này.
+
+### 11.2 Hệ số sát thương và DPS (vũ khí chính; DPS 3 món, một mục tiêu, trước giáp)
+
+| Ngày | 5 | 13 | 25 | 40 | 45 |
+|---|---|---|---|---|---|
+| Hệ số, thường | 2,44 → 2,33 | 7,09 → 6,04 | 14,79 → 11,84 | 43,73 → 30,71 | 79,39 → 42,85 |
+| Giảm | 4% | 15% | 20% | 30% | **46%** |
+| DPS, thường | 211 → 202 | 730 → 622 | 1.765 → 1.413 | 5.929 → 4.163 | 11.028 → 5.952 |
+| Hệ số, tối ưu | 3,34 → 2,93 | 9,60 → 7,43 | 18,44 → 13,95 | 51,01 → 34,49 | 87,56 → 46,93 |
+| DPS, tối ưu | 346 → 304 | 1.244 → 963 | 2.533 → 1.917 | 7.366 → 4.981 | 12.935 → 6.934 |
+
+**Ngày 45 giảm 46%, không phải 36% như mục 5.1.** Chỉ gộp nhóm thì đúng là ×51,1 (−36%). Phần còn lại là do bỏ Tượng Tim khỏi bàn chế tạo và lò rèn, bảng dự đoán đã không tính khoản này. Nhóm cộng khi hết trần mọi thứ là ×4,13 (ngưỡng ≤ 5,1). Kỹ năng không đổi. Sức mạnh build thường từ ngày 5 tới 45 nay tăng 18 lần (trước 33 lần).
+
+### 11.3 Năm đêm trùm
+
+Thời gian hạ trùm (giây). Thắng 3/3 ở mọi ô, cả trước lẫn sau.
+
+| Trùm, ngày | Thường | Tối ưu | AFK | Máu hero mất, thường / AFK (sau) | Ngưỡng B5 |
+|---|---|---|---|---|---|
+| Vua Sừng Đá, 5 | 15 → 15 | 9 → 10 | 15 → 15 | 0% / 18% | 20–30 |
+| Thạch Vương, 13 | 15 → 16 | 10 → 11 | 14 → 16 | 3% / 13% | 28–40 |
+| Gùm, 25 | 27 → 31 | 20 → 25 | 26 → 32 | 3% / 9% | 38–52 |
+| Hoả Gầm, 40 | 18 → 24 | 16 → 23 | 27 → 31 | 12% / 23% | 42–58 |
+| Tàn Lửa, 45 | 16 → 26 | 14 → 25 | 15 → 26 | 9% / 12% | 46–64 |
+
+- Trùm vẫn chết nhanh hơn ngưỡng ở cả 5 đêm.
+- Tối ưu nhanh hơn thường 1,04–1,5 lần, đã nằm trong ngưỡng 1,6.
+- **AFK vẫn thắng cả 5 trùm.** Máu mất tính theo tổng sát thương nhận chia máu tối đa.
+
+**Sức hỗ trợ của làng** (hero không đánh): kết quả và thời gian không đổi trước và sau (ngày 5: thắng, 76 giây; 25: thắng, 383 giây; 45: thắng, 261 giây; 13 và 40: thua). Chỉ số chòi, đài, lều không đổi.
+
+### 11.4 Đêm thường cuối vùng (đo thêm, lều thấp nhất %)
+
+| Đêm | Thường | AFK | Tối ưu |
+|---|---|---|---|
+| 12 | 66 (48–66) → 63 (11–63) | 47 (37–52) → 33 (24–52) | 86 → 91 |
+| 24 | 89 → 70 (59–78) | 92 → 86 | 92 → 90 |
+| 39 | 100 → 94 (77–98) | 64 (43–77) → 70 (41–76) | 98 → 90 |
+
+Thắng 3/3 ở mọi ô. Chỉ làng thì thua cả ba đêm, trước và sau.
+
+### 11.5 Bot tự chơi vùng 1–2 (kinh tế thật, nối tiếp từ ngày 1)
+
+| Lượt | Đêm 12 trước → sau | Đêm trùm 13, cả đêm (giây) |
+|---|---|---|
+| Thường, seed 7 | Thua → Thua | 45 → 50 |
+| Thường, seed 11 | Giữ → Giữ | 30 → 37 |
+| Thường, seed 23 | Thua → Giữ | 35 → 39 |
+| Tối ưu, seed 7 | Giữ → Thua | 35 → 46 |
+
+- Đêm 12 bấp bênh cả trước và sau. Bốn lượt mỗi bên là quá ít để nói B1 làm nó khó hơn bao nhiêu; bảng 11.4 cho thấy lều thấp nhất có xấu đi.
+- Cả 4 lượt qua trùm 5 và 13 ngay lần đầu.
+
+### 11.6 Bản lưu cũ
+Cấu trúc lưu không đổi. 16 bản lưu dựng bằng code cũ nạp lại giữ đủ vũ khí, trang bị, đồ cự thú, kỹ năng, cấp, công trình. Đây là bản lưu dựng sẵn, chưa thử bản lưu thật của người chơi.
+
+### 11.7 Regression
+| | Trước B1 | Sau B1 |
+|---|---|---|
+| `rules`, `world`, mọi phần `rua` | 1644 đạt, 1 hỏng | 1645 đạt |
+| `b1` (mới) | – | 36 đạt |
+
+Lần hỏng trước B1 là bài đo thời gian tìm đường (122 ms khi máy đang chạy 3 tiến trình), lần sau đạt. Không sửa test cũ nào.
+
+### 11.8 Còn tồn tại
+1. Trùm chết trước khi kịp dùng cơ chế (build thường: 15–31 giây).
+2. Đứng yên vẫn thắng mọi đêm trùm.
+3. Đêm 12 còn bấp bênh.
+4. Ngày 45 giảm mạnh hơn dự tính. Muốn đúng −36% thì trả Tượng Tim về cho bàn chế tạo, lò rèn; tôi đề nghị giữ và bù ở máu trùm.
+5. Trần 35% tính theo khung 10 giây, nên hai khung liền nhau có thể lấy tới 70% quanh ranh giới. Đá rơi (10% máu, `hazard.gd`) không nằm trong trần vì ngoài phạm vi B1.
+6. Chưa đo riêng tác dụng của trần % lên từng cự thú.
+
+### 11.9 Đề xuất chỉnh B2–B5
+- **B2:** giữ nguyên, số đo B1 không ảnh hưởng.
+- **B3:** đo lại 6 loại vũ khí sau B1 trước khi đổi số ở mục 5.3. Kỹ năng không giảm nên nay chiếm phần lớn hơn so với vũ khí, cần để ý khi đổi giá và trần cấp.
+- **B4:** giữ nguyên. Khi mở Tháp đồng ngày 34, đo lại "chỉ làng" ở đêm 39.
+- **B5, đêm 12:** nên làm sớm (máu quái +28% còn +22% mỗi ngày, 52 con còn 46) và không phát hành B1 một mình.
+- **B5, máu trùm:** ước lượng từ số đo mới, giả định Giáp cứng kéo trận thêm khoảng 25% (chưa đo):
+
+| Trùm | Hiện tại | Mục 7.2 đề xuất | Đề xuất mới |
+|---|---|---|---|
+| Vua Sừng Đá | 2.900 | 4.060 | 4.060 |
+| Thạch Vương | 8.200 | 13.100 | 14.000 |
+| Gùm | 27.900 | 36.400 | 32.000 |
+| Hoả Gầm | 86.400 | 143.100 | 143.000 |
+| Tàn Lửa | 122.100 | 231.000 | 205.000 |
+
+- **B5, đòn trùm:** AFK mới mất 9–23% máu nên vẫn cần tăng đòn như mục 5.5.
