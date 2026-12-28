@@ -482,7 +482,7 @@ func morning(first: bool = false) -> void:
 	player.set_mount(false); _set_hunter()
 	if not first: player.global_position = BACK + spot("mid", Vector3(0, 0, 2.2)); player.combat.cancel()  # ngày mới đứng giữa làng, không kẹt sau rào vừa dựng lại
 	Tribe.roll_event(); _met_trader = false
-	Progress.open_gate()
+	Progress.open_gate(); Progress.unlock_weapons()
 	Tribe.d().route = ""; Progress.s.hp = -1; player.health.dead = false; player.health.hp = player.health.max_hp; player.health.changed.emit()
 	if _built.has("fence"): _built.fence.key = "x"
 	Progress.new_skins(); Progress.new_mounts(); Progress.new_tgear()
@@ -536,7 +536,7 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		if player.health.dead: player.health.dead = false; player.revive(player.global_position); player.health.hp = roundi(player.health.max_hp * 0.6)
 		else: player.health.heal(9999)
 		if carry_heart: Tribe.d().flags[Tribe.heart_flag()] = true; carry_heart = false
-		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null
+		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null; Progress.unlock_weapons()
 		for k: String in bag: Progress.s.wallet[k] = Progress.have(k) + int(bag[k])
 		if n > 0: _fly_in(n); Audio.sfx("do_tui", 0.9, 0.03)
 		bag = {"wood": 0, "stone": 0}; Progress.wallet_changed.emit(); bag_changed.emit(); _show_built(); _snap_cam(); _busy = false; zone_changed.emit("back")
@@ -991,7 +991,7 @@ func _raised(q: Dictionary, was: bool) -> void:  # nhà vừa xong: nảy lên, 
 	for m: Node3D in ms:
 		var s := m.scale; m.scale = s * Vector3(1.22, 0.70, 1.22); var tw := create_tween(); tw.tween_property(m, "scale", s * Vector3(0.90, 1.18, 0.90), 0.12).set_trans(Tween.TRANS_SINE); tw.tween_property(m, "scale", s, 0.45).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
 	if id == "pen" and not was: Progress.new_mounts()  # chuồng lên cấp thì nhận thú ngay, không đợi sáng mai
-	if id == "bench" and not was and lv > 1: Progress.loot_weapon()  # bàn chế tạo lên cấp thì làm ra vũ khí mới
+	if id == "bench" and not was and lv > 1: Progress.give_core(1)  # bàn chế tạo lên cấp thì làm ra một Lõi Thú
 	banner.emit(("Đã sửa %s" % String(b.name).to_lower()) if was else ("%s · Cấp %d" % [b.name, lv]), String(b.desc[lv - 1]))
 
 # ---------------- luật thay cho bản cũ ----------------

@@ -533,14 +533,14 @@ func _shots() -> void:
 			await _rich(); tw.dress_turtle(); tw.begin_night(); tw.player.health.immune = true; await wait(6.0)
 			for i in 10: await wait(0.7); await snap("d_%02d" % i)
 		"vk":  # loai=sling|bow|… : cầm và bắn đủ tám bậc
-			var id: String = a.loai; await _go_day(3, {"bench": 1}); Progress.s.rua.route = "danger"; Progress.grant_weapon(id); g.hud._loot.clear(); tw.leave(); await wait(1.4); tw.player.health.immune = true; tw.player.skill_left = 999.0; tw.cyc.left = 999.0; await wait(1.0)
+			var id: String = a.loai; await _go_day(3, {"bench": 1}); Progress.s.rua.route = "danger"; Progress.s.weapons[id] = 1; Progress.carry(id); g.hud._loot.clear(); tw.leave(); await wait(1.4); tw.player.health.immune = true; tw.player.skill_left = 999.0; tw.cyc.left = 999.0; await wait(1.0)
 			for t in range(1, 9):
 				tw._clear_enemies(); tw._clusters.clear(); Progress.s.weapons = {id: t * 10 - 4}; Progress.s.load = {"stone": id, "b1": "", "b2": ""}; Progress._fit(); Projectile._shots[id] = 5; Progress.weapons_changed.emit(); tw.player.global_position = Vector3(12, 0, 24); tw._snap_cam(); g.hud._loot.clear()
 				for i in 6: var e: Enemy = tw.spawn("rock_lizard", Vector3(10.4 + (i % 3) * 1.5, 0, 20.4 - (i / 3) * 1.5)); e._stun = 99.0; e.health.max_hp = 99999; e.health.hp = 99999
 				var c0 := tw.player.combat.shots; for i in 120: if tw.player.combat.shots == c0: await get_tree().process_frame
 				await snap("96_%s_%d_a" % [id, t]); await wait(0.22); await snap("96_%s_%d_b" % [id, t]); await wait(0.22); await snap("96_%s_%d_c" % [id, t])
 		"vkc":  # loai=…: quay chậm một phát đánh thường ở bậc t
-			var id: String = a.loai; var t := int(a.get("t", "1")); await _go_day(3, {"bench": 3}); Progress.s.rua.route = "danger"; Progress.grant_weapon(id); g.hud._loot.clear(); tw.leave(); await wait(1.4); tw.player.health.immune = true; tw.player.skill_left = 999.0; tw.cyc.left = 999.0; await wait(1.0)
+			var id: String = a.loai; var t := int(a.get("t", "1")); await _go_day(3, {"bench": 3}); Progress.s.rua.route = "danger"; Progress.s.weapons[id] = 1; Progress.carry(id); g.hud._loot.clear(); tw.leave(); await wait(1.4); tw.player.health.immune = true; tw.player.skill_left = 999.0; tw.cyc.left = 999.0; await wait(1.0)
 			tw._clear_enemies(); tw._clusters.clear(); Progress.s.weapons = {id: t * 10 - 4}; Progress.s.load = {"stone": id, "b1": "", "b2": ""}; Progress._fit(); Progress.weapons_changed.emit(); tw.player.global_position = Vector3(12, 0, 24); tw._snap_cam(); g.hud._loot.clear()
 			for i in 6: var e: Enemy = tw.spawn("rock_lizard", Vector3(10.4 + (i % 3) * 1.5, 0, 20.4 - (i / 3) * 1.5)); e._stun = 99.0; e.health.max_hp = 99999; e.health.hp = 99999
 			var c0 := tw.player.combat.shots; for i in 120: if tw.player.combat.shots == c0: await get_tree().process_frame

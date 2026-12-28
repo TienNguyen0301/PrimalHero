@@ -17,7 +17,7 @@ func build() -> void:
 		var has: bool = Progress.s.weapons.has(id); var q := tile(Data.icon(Data.weapon(id).icon), UiKit.WP + Progress.tier(id), Progress.sub_lv(id) if has else 0, id == pick, has, Progress.can_up("weapon", id), _choose.bind(id), (w - 60.0) / 6.0); q.name = "loai_" + id; g.add_child(q)
 
 func _act(own: bool, last: bool, lv: int) -> Button:
-	if not own: return block(big_button("Chưa có loại này", Callable()), "Hạ đầu đàn hoặc mở rương ngoài rừng để tìm")
+	if not own: return block(big_button("Chưa có loại này", Callable()), Progress.weapon_need(pick) if not Progress.weapon_open(pick) else "Hạ đầu đàn hoặc mở rương ngoài rừng để tìm")
 	if Progress.at_edge(pick): return evolve_button(pick, _evolve)
 	var c := Progress.up_cost("weapon", pick)
 	return big_button("Đã tới bậc cao nhất" if last else "Cấp tối đa", Callable(), UiKit.MOSS, true) if c.is_empty() else pay_button("Nâng lên cấp %d/%d" % [lv + 1, int(Progress.rule().step)], c, _level)

@@ -1176,6 +1176,29 @@
     "won4",
     "Hoả Gầm"
    ]
-  ]
+  ],
+  "unlock": {
+   "spear": {
+    "day": 2,
+    "sure": 6,
+    "need": "Xây bàn chế tạo, từ ngày 2"
+   },
+   "bow": {
+    "flag": "won",
+    "need": "Hạ Vua Sừng Đá"
+   },
+   "rang": {
+    "flag": "meo",
+    "need": "Cứu Mèo ở Hang Pha Lê"
+   },
+   "blow": {
+    "flag": "won2",
+    "need": "Hạ Thạch Vương"
+   },
+   "xbow": {
+    "flag": "won3",
+    "need": "Hạ Gùm"
+   }
+  }
  }
 }

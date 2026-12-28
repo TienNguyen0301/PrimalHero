@@ -1,6 +1,6 @@
 # Lộ trình tiến trình và cân bằng chiến đấu, 45 ngày
 
-Ngày lập: 28/12/2026. Trạng thái: kế hoạch B1–B6 **được duyệt có điều kiện**. Bộ đo (B6) và B1 **đã làm xong, chờ kiểm tra**, xem mục 11. B2–B5 chưa làm. Mục 1–10 là khảo sát và thiết kế trước khi sửa.
+Ngày lập: 28/12/2026. Trạng thái: kế hoạch B1–B6 **được duyệt có điều kiện**. Bộ đo (B6) và B1 **được duyệt có điều kiện** (mục 11). B2 **đã làm xong, chờ nghiệm thu** (mục 12). B3–B5 chưa làm. Mục 1–10 là khảo sát và thiết kế trước khi sửa. Chưa phát hành B1, B2 ở đâu.
 
 Dấu ★ là phần tôi tự thêm, không có trong kịch bản gốc hay yêu cầu.
 
@@ -645,6 +645,8 @@ Lần hỏng trước B1 là bài đo thời gian tìm đường (122 ms khi má
 - **B5, đêm 12:** nên làm sớm (máu quái +28% còn +22% mỗi ngày, 52 con còn 46) và không phát hành B1 một mình.
 - **B5, máu trùm:** ước lượng từ số đo mới, giả định Giáp cứng kéo trận thêm khoảng 25% (chưa đo):
 
+Máu Gùm 32.000 và Tàn Lửa 205.000 **chưa được duyệt**: chỉ là giả thuyết để đo lại ở B5.
+
 | Trùm | Hiện tại | Mục 7.2 đề xuất | Đề xuất mới |
 |---|---|---|---|
 | Vua Sừng Đá | 2.900 | 4.060 | 4.060 |
@@ -654,3 +656,99 @@ Lần hỏng trước B1 là bài đo thời gian tìm đường (122 ms khi má
 | Tàn Lửa | 122.100 | 231.000 | 205.000 |
 
 - **B5, đòn trùm:** AFK mới mất 9–23% máu nên vẫn cần tăng đòn như mục 5.5.
+
+## 12. B2: nguồn nhận và mở khoá (28/12/2026)
+
+### 12.1 Đã sửa
+| Chỗ | Nội dung |
+|---|---|
+| `weapons.json` → `fam_rule.unlock` (sinh từ `tools/vu_khi.py`) | Mốc mở 6 loại và câu báo điều kiện |
+| `progress.gd` | `grant_weapon()` chặn loại chưa tới mốc (mọi nguồn đều đi qua đây); thêm `weapon_open`, `unlock_weapons`, `next_weapon` |
+| `turtle_world.gd` | Trao vũ khí tới mốc lúc sáng và lúc cứu được người; bàn chế tạo cấp 2 trở lên ra 1 Lõi Thú |
+| `kit_screen.gd`, `evolve_screen.gd`, `trader_screen.gd`, `shop_screen.gd` | Báo điều kiện còn thiếu, mục tiêu kế tiếp, và nói trước "Vũ khí" đang cho gì |
+| `gear.json` (từ `tools/trang_bi.py`) | Giá nâng theo bậc: 4, 5, 8, 15, 18, 24, 26, 26 |
+| `buildings.json` | Quà chuồng thú 1×1, 1×1, 1×2, 2×1, 2×2 và chữ trên thẻ; chữ thẻ bàn cấp 1 |
+
+### 12.2 Nguồn nhận trước và sau
+
+| Nguồn | Trước B2 | Sau B2 |
+|---|---|---|
+| Vào game | Ná | Ná |
+| Bàn chế tạo cấp 1 | Lao ngay ngày 1 | Lao từ sáng ngày 2 |
+| Không xây bàn | Lao qua rơi đồ | Lao từ ngày 2 qua rơi đồ, muộn nhất sáng 6 tự trao ★ |
+| Bàn chế tạo cấp 2–5 | Mỗi cấp một vũ khí | Mỗi cấp 1 Lõi Thú |
+| Lợn đầu đàn mỗi ngày, đầu đàn khác, rương ngoài rừng | Loại kế chưa có, bất kể ngày | Loại đã tới mốc mà chưa có; không có thì 1 Lõi Thú |
+| Hạ trùm | Loại kế chưa có | Loại vừa mở; không có thì 1 Lõi Thú |
+| Lò rèn (mỗi lần thứ ba) | Loại kế chưa có | Như rương |
+| Cửa hàng 80 Vỏ Sò, lái buôn 55 Vỏ Sò | Loại kế chưa có | Như rương; thẻ ghi rõ "1 Lõi Thú" khi chưa tới mốc |
+| Tới mốc | – | Game tự trao (sáng ngày đó, hoặc ngay khi cứu được người) |
+
+| Loại | Điều kiện nhận thêm | Mốc theo lịch chuẩn |
+|---|---|---|
+| Ná | Có từ đầu | Ngày 1 |
+| Lao | Xây bàn chế tạo, từ ngày 2 | Ngày 2 |
+| Cung | Hạ Vua Sừng Đá | Sáng 6 |
+| Boomerang | Cứu Mèo (hạ Bọ chúa cũng tính) | Ngày 9 |
+| Ống thổi | Hạ Thạch Vương | Sáng 14 |
+| Nỏ | Hạ Gùm | Sáng 26 |
+
+Mốc gắn với cờ cốt truyện, trừ Lao. Trùm bị lỡ thì vũ khí tới muộn theo.
+
+Năm loại điều kiện tách riêng:
+
+| Việc | Điều kiện | B2 có đổi không |
+|---|---|---|
+| Nhận thêm vũ khí | Tới mốc | Mới |
+| Giữ, dùng vũ khí đã có | Đang sở hữu; không xét mốc | Không |
+| Chế tạo | Không có công thức vũ khí ở chế độ Lưng Rùa; đồ cự thú theo mốc sẵn có | Không |
+| Mang | Đang sở hữu | Không |
+| Nâng cấp | Sở hữu, đủ Vỏ Sò, tối đa 10 cấp mỗi bậc | Giá trang bị bậc 3–8 |
+| Tiến hoá | Cấp 10, đã mở cổng bậc, đủ Vỏ Sò và Lõi Thú | Không |
+
+Thú cưỡi, đồ cự thú đã có điều kiện từ trước, B2 không đổi.
+
+### 12.3 Bản lưu cũ
+| Trường hợp | Kết quả |
+|---|---|
+| Có vũ khí trước mốc mới (14 món trong 16 bản mẫu) | Giữ nguyên cấp, ô mang; vẫn nâng, tiến hoá |
+| Đã qua mốc mà chưa có | Được trao ngay khi mở game |
+| Đủ cả 6 loại | Không đổi |
+| Trang bị đã nâng | Giữ cấp; chỉ các lần nâng sau đắt hơn |
+| Chuồng thú cấp 2–5 | Quà mỗi sáng ít hơn (cấp 3 từ 2 Hiếm còn 1 Hiếm) |
+
+Không xoá món nào, không đặt lại tiến trình, cấu trúc lưu không đổi. 16 bản mẫu là bản dựng sẵn, **chưa phải bằng chứng cho mọi bản lưu thật**.
+
+### 12.4 Kiểm chứng
+- **`b2` (mới, 59 test):** trước, đúng, sau mốc từng loại; 20 hạt giống gọi loot, lò rèn, cửa hàng, rương ở ngày 1 đều không ra vũ khí sớm; nâng, tiến hoá, mang món chưa có đều bị từ chối; đi đủ 45 ngày nhận đủ 6 loại (có và không có bàn chế tạo); bản lưu cũ; đổi vùng qua game thật; giao diện báo đúng điều kiện.
+- **Regression:** `rules`, `world`, `b1` (36), `b2` và mọi phần `rua`: **1742 đạt, 0 hỏng**. Sửa 3 chỗ trong `test_rua.gd` vốn giả định vũ khí ra ngay, lò rèn luôn ra vũ khí và chuồng cấp 3 cho 2 món; `bot_rua.gd` đổi 2 cảnh chụp sang gán vũ khí trực tiếp.
+- **Đêm trùm ngày 5** (đêm trùm duy nhất mất một vũ khí), 3 hạt giống, đều thắng 3/3:
+
+| Bộ vũ khí | Thường: hạ trùm (giây) | Thường, đứng yên: máu mất | Tối ưu: hạ trùm (giây) |
+|---|---|---|---|
+| Ná + Lao + Cung (trước) | 15 | 18% | 10 |
+| Ná + Lao (sau) | 17 | 18% | 12 |
+| Chỉ Ná, không xây bàn (xấu nhất) | 28 | 45% | 16 |
+
+- **Bot tự chơi vùng 1–2** (thường seed 7, 11, 23; tối ưu seed 7), so với B1: cả hai bản đều giữ mọi đêm vùng 1, qua trùm 5 và 13 ngay lần đầu, thua đêm 12 đúng 2/4 lượt.
+
+| | B1 | B2 |
+|---|---|---|
+| Đêm trùm 5 (giây) | 25–29 | 26–33 |
+| Đêm trùm 13 (giây) | 37–50 | 30–55 |
+| Vỏ Sò còn dư hết vùng 1 | 81–112 | 124–273 |
+| Lõi Thú còn lại hết vùng 2 | 3–4 | 3–10 |
+
+- **Giá trang bị:** nâng kín một món tốn 1.256 Vỏ Sò thay vì 866 (+45%).
+
+**Chưa kiểm chứng:** bot chỉ chơi tới ngày 13. Ảnh hưởng của giá trang bị và quà chuồng thú ở ngày 14–45 chưa đo bằng chơi thật (bộ đo đặt sẵn cấp trang bị). Chưa có người chơi thử.
+
+### 12.5 Nghẽn tiến trình còn lại
+Không thấy điểm nghẽn mới do B2. Còn:
+1. Đêm 12 bấp bênh, có từ trước B2.
+2. Vùng 1 dư Vỏ Sò hơn: ít vũ khí để nâng, trang bị chạm trần bậc 1.
+3. Vùng 2 chỉ có tối đa 4 loại cho tới khi hạ Thạch Vương; đủ cho 3 ô.
+
+### 12.6 Ghi nhận cho giai đoạn sau
+- **B3:** đo lại cả 6 vũ khí trước khi đổi chỉ số; kiểm trần sát thương theo % máu và các nguồn kích hoạt; đánh giá lối chơi, điểm mạnh, điểm yếu từng loại.
+- **B4:** đánh giá lại giá trị Tượng Tim; sửa công thức lực chiến cho đúng sức thật sau B1 (không chỉ đổi số hiển thị); chỗ tiêu Vỏ Sò ở vùng 1; đo kinh tế ngày 14–45 với giá trang bị mới trước khi đổi thêm; dời 3 món cự thú sang ngày 14, 20, 26; Tháp đồng ngày 34 rồi đo lại đêm 39.
+- **B5:** ưu tiên đêm 12; kiểm lại đêm 24, 39; đo lại toàn bộ trùm sau khi xong B2, B4, B3; chặn đứng yên thắng trùm bằng cơ chế và hành vi, không chỉ tăng máu; máu Gùm 32.000, Tàn Lửa 205.000 chưa duyệt.

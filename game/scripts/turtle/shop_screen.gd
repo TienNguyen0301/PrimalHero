@@ -43,7 +43,7 @@ func _day() -> void:
 			"wood", "stone": ic = Data.icon(q.k); nm = "%d %s" % [int(D[q.k].n), Data.RES_NAME[q.k]]; info = "Để xây nhà"
 			"pack": ic = Data.icon("shell"); nm = "%d Vỏ Sò" % int(D.pack.n); info = "Để nâng cấp"; t = 2
 			"sp": ic = Data.icon("levelup"); nm = "1 điểm kỹ năng"; info = "Nâng kỹ năng"; t = 2
-			"weapon": ic = Data.icon("wp_bow_thunder"); nm = "Vũ khí"; info = "Món mới / lên cấp"; t = 2
+			"weapon": var w := Progress.ready_weapon(); ic = Data.icon(Data.weapon(w).icon if w != "" else "core"); nm = Data.weapon(w).name if w != "" else "1 Lõi Thú"; info = "Vũ khí mới" if w != "" else "Chưa tới mốc mở"; t = 2
 			_: var d := Data.gear_item(q.id); var up_n := int(D[q.k].n); var has_: bool = Progress.s.gear.has(q.id); ic = Data.icon(d.icon); nm = d.name; t = UiKit.WP + Progress.tier(q.id); info = "Lên cấp %d" % mini(10, Progress.sub_lv(q.id) + up_n) if has_ else "Món mới, cấp %d" % up_n
 		_good(g, ic, t, nm, info, _off("Đã mua") if Progress.deal_sold(i) else (_off("Đủ cấp 10") if Progress.deal_full(q) else _price(q.cost, func() -> void: _ding(Progress.buy_deal(i)))))
 

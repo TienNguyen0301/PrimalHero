@@ -122,7 +122,7 @@
     "wood": 10
    },
    "desc": [
-    "Mở lao lửa",
+    "Mở Lao (từ ngày 2)",
     "Vũ khí +25%",
     "Vũ khí +50%",
     "Vũ khí +80%",
@@ -432,12 +432,16 @@
    },
    "desc": [
     "Mỗi sáng thú tha về 1 trang bị",
+    "1 trang bị mỗi sáng, thêm thú cưỡi",
     "Mỗi sáng 1 trang bị Hiếm",
-    "Mỗi sáng 2 trang bị Hiếm",
-    "Mỗi sáng 2 trang bị Sử thi",
-    "Mỗi sáng 3 trang bị Sử thi"
+    "Mỗi sáng 2 trang bị",
+    "Mỗi sáng 2 trang bị Hiếm"
    ],
    "gift": [
+    [
+     1,
+     1
+    ],
     [
      1,
      1
@@ -448,15 +452,11 @@
     ],
     [
      2,
-     2
+     1
     ],
     [
      2,
-     3
-    ],
-    [
-     3,
-     3
+     2
     ]
    ],
    "height": 2.2,

@@ -74,6 +74,9 @@ func _weapons() -> void:
 	var g := grid(5)  # sáu loại, món nào cũng lắp được ô chính lẫn ô phụ
 	for id: String in Data.weapons.fam_order:
 		var d := Data.weapon(id); var own: bool = Progress.s.weapons.has(id); var b := tile(Data.icon(d.icon), UiKit.WP + int(d.tier), Progress.sub_lv(id) if own else 0, Progress.s.equipped.has(id), own, Progress.can_up("weapon", id) or _sk_up(id), func() -> void: _info("wp", id), _cs()); b.name = "wp_" + id; _put(g, b)
+	var nx := Progress.next_weapon()
+	if nx != "":  # mục tiêu kế tiếp, lúc nào cũng thấy
+		var l := UiKit.wrap(UiKit.label("Vũ khí kế tiếp: %s. %s" % [Progress.kind_name(nx), Progress.weapon_need(nx)], 30, UiKit.SOFT, null, true)); l.name = "vk_ke"; body.add_child(l)
 
 func _gears() -> void:
 	var g := grid(5)  # bốn ô, mỗi ô một món lớn dần như vũ khí
@@ -144,13 +147,9 @@ func _done(ok: bool) -> void:
 	if ok: Audio.buzz(20)
 	rebuild()
 
-func _weapon_how(id: String) -> String:  # loại mới ra lần lượt theo fam_order, nên đếm được còn mấy lần nữa
-	if id == "spear" and Tribe.lv("bench") == 0: return "xây bàn chế tạo"
-	var n := 0
-	for q: String in Data.weapons.fam_order:
-		if not Progress.s.weapons.has(q): n += 1
-		if q == id: break
-	return "hạ 1 đầu đàn hoặc mở 1 rương ngoài rừng" if n == 1 else "hạ %d đầu đàn, hoặc mở rương ngoài rừng" % n
+func _weapon_how(id: String) -> String:  # điều kiện còn thiếu, lấy từ mốc mở (fam_rule.unlock)
+	if not Progress.weapon_open(id): return Progress.weapon_need(id)
+	return "Xây bàn chế tạo, hoặc hạ đầu đàn, mở rương" if id == "spear" else "Sáng mai dân làng trao, hoặc hạ đầu đàn, mở rương"
 func _skin_how(d: Dictionary) -> String:
 	if d.has("nights"): return "%s (%d/%d)" % [d.need, int(Progress.s.rua.nights), int(d.nights)]
 	if d.has("day"): return "%s (đang ngày %d)" % [d.need, Tribe.day()]

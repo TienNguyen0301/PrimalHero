@@ -40,18 +40,19 @@ func _rules() -> void:
 	Progress.s.wallet.wood = 6; Tribe.give("bench"); Tribe.give("bench"); ok(int(Tribe.st("bench").paid.wood) == 2 and Progress.have("wood") == 4 and Tribe.lv("bench") == 0, "góp dở được giữ lại")
 	Progress.s.wallet.wood = 20
 	while Tribe.give("bench") != "done": pass
-	ok(Tribe.lv("bench") == 1 and Progress.have("wood") == 12 and Progress.s.weapons.has("spear"), "đủ 10 gỗ thì xong, bàn chế tạo cho Lao")
+	ok(Tribe.lv("bench") == 1 and Progress.have("wood") == 12 and not Progress.s.weapons.has("spear"), "đủ 10 gỗ thì xong; ngày 1 chưa mở Lao")
+	Progress.s.rua.day = 2; Progress.unlock_weapons(); ok(Progress.s.weapons.has("spear"), "sáng ngày 2 bàn chế tạo cho Lao"); Progress.s.rua.day = 1
 	Progress.s.rua.build = {"bench": {"lv": 3, "paid": {}, "broken": false}, "store": {"lv": 2, "paid": {}, "broken": false}, "tower": {"lv": 2, "paid": {}, "broken": false}, "fence": {"lv": 3, "paid": {}, "broken": false}}
 	ok(Tribe.cap() == 80 and Tribe.weapon_bonus() == 1.5 and Tribe.tower_dps() == 18.0 and Tribe.fence_hp() == 800, "chỉ số các cấp đúng bảng")
 	ok(Tribe.forging("bench") and not Tribe.full("bench") and Tribe.need("bench") == {"wood": 30, "stone": 20}, "bàn cấp 3 thì ô xây thành lò rèn, giá 30 gỗ 20 đá"); Progress.s.wallet.wood = 30; Progress.s.wallet.stone = 20; var fr := ""
 	while fr != "forged" and fr != "x": fr = Tribe.give("bench"); fr = "x" if fr == "" else fr
 	ok(fr == "forged" and Tribe.lv("bench") == 3 and Progress.have("wood") == 0 and Tribe.need("bench") == {"wood": 33, "stone": 22}, "đủ đồ thì rèn xong một món, lần sau đắt thêm 10%"); Progress.s.rua.forged = 99; ok(Tribe.need("bench") == {"wood": 90, "stone": 60}, "giá rèn dừng ở gấp ba")
-	Progress.s.rua.forged = 1; var gid := Progress.forge(); ok(Data.is_gear(gid) and Progress.sub_lv(gid) >= 2, "rèn ra trang bị từ +2 cấp trở lên: %s" % gid); Progress.s.rua.forged = 3; ok(Data.weapons.fam_order.has(Progress.forge()), "lần thứ ba rèn ra vũ khí")
+	Progress.s.rua.forged = 1; var gid := Progress.forge(); ok(Data.is_gear(gid) and Progress.sub_lv(gid) >= 2, "rèn ra trang bị từ +2 cấp trở lên: %s" % gid); Progress.s.rua.forged = 3; ok(Progress.forge() == "core", "lần thứ ba, chưa tới mốc thì rèn ra Lõi Thú"); Progress.s.rua.flags["won"] = true; ok(Progress.forge() == "bow", "tới mốc thì lần thứ ba rèn ra vũ khí"); Progress.s.rua.flags.erase("won")
 	for q: String in Data.gear.rua: Progress.s.gear[q] = 10
 	for q: String in Data.weapons.fam_order: Progress.s.weapons[q] = 80
 	ok(not Tribe.need("bench").is_empty() and Progress.forge() == "core", "mọi trang bị chờ tiến hoá thì lò rèn ra Lõi Thú"); Progress.s.gear = {}; Progress.s.weapons = {"sling": 1}; Progress._fit()
 	ok(Tribe.locked("home") and Tribe.locked("pen") and not Tribe.shown("home") and Tribe.shown("store") and Tribe.home_hp() == 0 and int(Tribe.gifts()[0]) == 0, "chưa hạ trùm thì hai ô sau còn khoá"); var mh := Progress.max_hp(); Progress.s.rua.flags["won"] = true
-	ok(Tribe.shown("home") and Tribe.shown("pen") and Tribe.need("home") == {"wood": 30, "stone": 20}, "hạ trùm thì mở hai ô"); Progress.s.rua.build["home"] = {"lv": 2, "paid": {}, "broken": false}; Progress.s.rua.build["pen"] = {"lv": 3, "paid": {}, "broken": false}; ok(Progress.max_hp() == mh + 90 and int(Tribe.gifts()[0]) == 2 and int(Tribe.gifts()[1]) == 2, "lều dân thêm máu, chuồng thú cho đồ mỗi sáng"); ok(not Tribe.assign("bup", "home"), "hai công trình này không cần người")
+	ok(Tribe.shown("home") and Tribe.shown("pen") and Tribe.need("home") == {"wood": 30, "stone": 20}, "hạ trùm thì mở hai ô"); Progress.s.rua.build["home"] = {"lv": 2, "paid": {}, "broken": false}; Progress.s.rua.build["pen"] = {"lv": 3, "paid": {}, "broken": false}; ok(Progress.max_hp() == mh + 90 and int(Tribe.gifts()[0]) == 1 and int(Tribe.gifts()[1]) == 2, "lều dân thêm máu, chuồng thú cho đồ mỗi sáng"); ok(not Tribe.assign("bup", "home"), "hai công trình này không cần người")
 	Progress.s.rua.flags.erase("won"); Progress.s.rua.build.erase("home"); Progress.s.rua.build.erase("pen")
 	Tribe.wreck(); ok(Tribe.lv("tower") == 2 and Tribe.cap() == 30 and Tribe.tower_dps() == 0.0 and Tribe.need("tower") == {"wood": 5, "stone": 8}, "thua đêm: hỏng, không tụt cấp, sửa bằng một phần tư giá: %s" % [Tribe.need("tower")])
 	var b := {"wood": 14, "stone": 6}; ok(Tribe.lose(b) == 6 and b.wood + b.stone == 14, "mất 30% của 20 món = 6")
@@ -141,9 +142,11 @@ func _uses(n: Node, model: String) -> bool:  # có dùng đúng file model này 
 	return n.get_children().any(func(q: Node) -> bool: return q.scene_file_path.ends_with("/%s.glb" % model))
 func _do() -> void:  # đá, bom, trang bị, kỹ năng, skin
 	await fresh(3, {"bench": 1}); await shut(); var pl := tw.player; pl.health.immune = true
-	ok(Progress.s.weapons == {"sling": 1} and Progress.main_weapon() == "sling", "vào game có sẵn Ná: %s" % [Progress.s.weapons]); var got: Array = []
-	for i in 5: got.append(Progress.loot_weapon())
-	ok(got == Data.weapons.fam_order.slice(1) and Progress.s.weapons.size() == 6 and Progress.s.equipped.size() == 3, "nhận đủ 6 loại theo thứ tự, mang 3 món: %s" % [Progress.s.equipped])
+	ok(Progress.s.weapons.keys() == ["sling", "spear"] and Progress.main_weapon() == "sling", "ngày 3 có Ná và Lao: %s" % [Progress.s.weapons]); var got: Array = []
+	for k: String in ["won", "meo", "won2", "won3"]: Progress.s.rua.flags[k] = true
+	for i in 4: got.append(Progress.loot_weapon())
+	for k: String in ["won", "meo", "won2", "won3"]: Progress.s.rua.flags.erase(k)
+	ok(got == Data.weapons.fam_order.slice(2) and Progress.s.weapons.size() == 6 and Progress.s.equipped.size() == 3, "nhận đủ 6 loại theo thứ tự, mang 3 món: %s" % [Progress.s.equipped])
 	var co := Progress.have("core"); ok(Progress.loot_weapon() == "core" and Progress.have("core") == co + 1, "có đủ loại rồi thì ra Lõi Thú")
 	for id: String in Data.weapons.fam_order:  # món nào cũng lắp được mọi ô
 		for k: String in Progress.SLOTS: Progress.carry_at(k, id); ok(Progress.s.load[k] == id and Progress.s.load.values().count(id) == 1, "%s lắp được ô %s" % [id, k])
@@ -381,7 +384,7 @@ func _tien() -> void:  # Vỏ Sò, Ngọc Rùa, nâng cấp, cửa hàng
 	Progress.wear("hat"); ok(Progress.worn("hat") == "hat", "mặc lại được"); Progress.unwear("hat"); Progress.best_all(); ok(Progress.worn("hat") == "hat", "Mặc tốt nhất thì mặc lại cả ô đã tháo"); await shut(); ok(not m.get_viewport().disable_3d and m.hud.visible, "đóng màn thì cảnh hiện lại")
 	Progress.s.weapons = {"sling": 1, "bow": 1, "spear": 1}; Progress.best_all(); Progress.carry_at("stone", "bow"); Progress.uncarry("spear"); Progress.s.pick.erase("no:spear"); Progress.carry_at("b1", "spear"); Progress.uncarry("sling"); m.show_screen("hero"); await sec(0.2); ks = m.open; ks._info("wp", "bow"); bt = _nut(ks, "Tháo ra"); ok(bt != null and not bt.disabled, "vũ khí đang mang có nút Tháo ra"); bt.pressed.emit(); await sec(0.1)
 	ok(Progress.s.load.stone == "" and Progress.s.equipped == ["spear"], "tháo vũ khí chính thì ô trống: %s" % [Progress.s.equipped]); Progress.uncarry("spear"); ks.rebuild(); await sec(0.3); ok(Progress.s.equipped.is_empty(), "tháo hết cũng được, màn đồ không lỗi")
-	Progress.grant_weapon("rang"); Progress.grant_weapon("xbow"); ok(Progress.s.equipped.is_empty(), "ô đã tháo thì nhặt món mới không tự mang: %s" % [Progress.s.load]); Progress.s = SaveStore.validate(JSON.parse_string(JSON.stringify(Progress.s))); Progress._fit(); ok(Progress.s.load.stone == "" and Progress.s.load.b1 == "", "lưu rồi mở lại vẫn trống")
+	Progress.s.rua.flags["meo"] = true; Progress.s.rua.flags["won3"] = true; Progress.grant_weapon("rang"); Progress.grant_weapon("xbow"); Progress.s.rua.flags.erase("meo"); Progress.s.rua.flags.erase("won3"); ok(Progress.s.equipped.is_empty(), "ô đã tháo thì nhặt món mới không tự mang: %s" % [Progress.s.load]); Progress.s = SaveStore.validate(JSON.parse_string(JSON.stringify(Progress.s))); Progress._fit(); ok(Progress.s.load.stone == "" and Progress.s.load.b1 == "", "lưu rồi mở lại vẫn trống")
 	await shut(); await sec(0.4); Progress.carry("bow"); ok(Progress.s.load.stone == "bow", "mang lại được"); Progress.uncarry("bow"); Progress.best_all(); ok(Progress.s.load.stone != "" and Progress.s.load.b1 != "" and Progress.s.load.b2 != "", "Mặc tốt nhất thì mang lại đủ ba ô")
 	m.show_screen("settings"); await sec(0.2); ok(_nut(m.open, "Chơi lại từ đầu") != null and _nut(m.open, "Thoát về màn đầu") == null, "chơi lại từ đầu nằm trong Cài đặt"); _nut(m.open, "Chơi lại từ đầu").pressed.emit(); await sec(0.2); ok(_nut(m.open, "Xóa, chơi mới") != null and _nut(m.open, "Giữ lại") != null, "phải hỏi lại rồi mới xóa"); _nut(m.open, "Giữ lại").pressed.emit(); await sec(0.1); ok(m.open is SettingsScreen, "giữ lại thì về Cài đặt"); await _settings(); await shut()
 	Progress.s.tgear = {"shell_x": 1}; var tid: String = Data.tgear.items.keys()[0]; Progress.s.tgear = {tid: 1}; Progress.tg_wear(tid); ok(Progress.tg_on(tid), "gắn đồ cho rùa"); Progress.tg_off(tid); ok(not Progress.tg_on(tid) and Progress.s.tgear.has(tid), "tháo đồ của rùa, món vẫn còn")

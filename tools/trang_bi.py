@@ -28,6 +28,6 @@ for k, (ten, hinh, dau, st) in O.items():
     rua[k] = {"slot": k, "stats": st, "tiers": tiers}
 d["rua"] = rua
 # cost: Vỏ Sò mỗi cấp theo bậc, bằng nửa vũ khí; mat: gỗ và đá để tiến hoá từ bậc i; hop: một lần tiến hoá đáng mấy cấp; bend < 1 thì các bậc đầu lên nhanh hơn
-d["rule"] = {"cost": [4, 5, 6, 10, 12, 16, 17, 17], "mat": [15, 20, 30, 40, 50, 60, 70], "hop": 4, "bend": 0.7}
+d["rule"] = {"cost": [4, 5, 8, 15, 18, 24, 26, 26], "mat": [15, 20, 30, 40, 50, 60, 70], "hop": 4, "bend": 0.7}
 P.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print("gear.json:", len(rua), "ô ×", 8, "bậc")

@@ -177,7 +177,7 @@ func claim_once(tx: String, reward: Dictionary, unlock: Array = []) -> bool:
 
 # --- vũ khí ---
 func grant_weapon(id: String) -> bool:
-	if s.weapons.has(id):
+	if s.weapons.has(id) or (mode == "rua" and Data.is_fam(id) and not weapon_open(id)):  # mọi nguồn đều qua đây, chưa tới mốc thì không trao
 		return false
 	s.weapons[id] = 1
 	if mode == "rua":
@@ -188,6 +188,30 @@ func grant_weapon(id: String) -> bool:
 	toast.emit("Tự trang bị: %s" % Data.weapon(id).name, Data.weapon(id).icon)
 	weapons_changed.emit()
 	return true
+
+# --- mốc nhận vũ khí (B2, fam_rule.unlock): chỉ quyết định được NHẬN THÊM hay chưa, món đang có thì giữ nguyên ---
+func weapon_open(id: String) -> bool:
+	var q: Dictionary = rule().unlock.get(id, {})
+	return s.rua.flags.has(q.flag) if q.has("flag") else int(s.rua.day) >= int(q.get("day", 1))
+func weapon_need(id: String) -> String: return String(rule().unlock.get(id, {}).get("need", ""))
+func kind_name(id: String) -> String: return String(Data.weapons.fam[id].name)  # tên loại, không theo bậc
+func next_weapon() -> String:  # loại kế tiếp chưa có theo thứ tự mốc, "" nếu đủ cả
+	for id: String in rule().unlock:
+		if not s.weapons.has(id): return id
+	return ""
+func ready_weapon() -> String:  # loại đã tới mốc mà chưa có: thứ kế tiếp rương, cửa hàng sẽ cho
+	for id: String in Data.weapons.fam_order:
+		if not s.weapons.has(id) and weapon_open(id): return id
+	return ""
+func weapon_gain_text() -> String:  # cửa hàng, lái buôn, lò: mua "Vũ khí" bây giờ thì được gì
+	var id := ready_weapon(); var nx := next_weapon()
+	if id != "": return "Nhận %s" % kind_name(id)
+	return "Ra 1 Lõi Thú" if nx == "" else "Ra 1 Lõi Thú. %s: %s" % [kind_name(nx), weapon_need(nx)]
+func unlock_weapons() -> void:  # tới mốc là chắc chắn nhận, không trông vào may rủi
+	for id: String in rule().unlock:
+		var q: Dictionary = rule().unlock[id]
+		if q.has("sure") and Tribe.lv("bench") == 0 and int(s.rua.day) < int(q.sure): continue
+		grant_weapon(id)
 
 ## Có vũ khí nào là trang bị vũ khí đó, người chơi không phải xếp ô.
 func _auto_equip() -> void:
@@ -252,7 +276,7 @@ func open_gate() -> void:  # sáng ra thấy có bậc mới mở: báo tên b�
 func give_core(n: int) -> void:
 	add_item("core", n); loot.emit("core", "+%d Lõi Thú" % n, "Vũ khí đủ cấp 10 thì dùng để tiến hoá", Color("#ff9ad0"))
 
-func loot_weapon() -> String:  # loại kế tiếp chưa có; có đủ 6 loại rồi thì ra Lõi Thú
+func loot_weapon() -> String:  # loại đã tới mốc mà chưa có; chưa tới mốc hay đủ cả thì ra Lõi Thú
 	for id: String in Data.weapons.fam_order:
 		if grant_weapon(id): return id
 	give_core(1); return "core"

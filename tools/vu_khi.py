@@ -42,6 +42,15 @@ SHOT = {"sling": "pr_ball", "bow": "pr_arrow", "xbow": "pr_bolt", "blow": "pr_da
 WAY = {"sling": "Bắn sỏi từng con, nhịp nhanh", "spear": "Cắm xuống, đau cả vùng", "bow": "Bắn nhanh, tên bay xa", "xbow": "Chậm mà nặng, hất văng cả đám", "rang": "Bay vòng, trúng cả lúc đi lẫn lúc về", "blow": "Phi tiêu độc, ngấm cả bầy"}
 
 
+# Mốc nhận từng loại (B2), theo thứ tự nhận. Ná có từ đầu. "flag" là cờ cốt truyện; "day" là sớm nhất; "sure" là ngày trao kể cả chưa có bàn chế tạo.
+UNLOCK = {
+    "spear": dict(day=2, sure=6, need="Xây bàn chế tạo, từ ngày 2"),
+    "bow": dict(flag="won", need="Hạ Vua Sừng Đá"),
+    "rang": dict(flag="meo", need="Cứu Mèo ở Hang Pha Lê"),
+    "blow": dict(flag="won2", need="Hạ Thạch Vương"),
+    "xbow": dict(flag="won3", need="Hạ Gùm"),
+}
+
 def build():
     out = {}
     for k, f in FAM.items():
@@ -65,6 +74,6 @@ if __name__ == "__main__":
     d["fam"] = build()
     d["fam_order"] = ["sling", "spear", "bow", "xbow", "rang", "blow"]
     d["fam_set"] = [dict(name=s[0], color=s[1]) for s in SETS]
-    d["fam_rule"] = dict(step=10, per_level=0.025, evolve=1.10, glow=5, side_cd=2.0, love=1.15, cost=COST, core=CORE, gate=GATE)
+    d["fam_rule"] = dict(step=10, per_level=0.025, evolve=1.10, glow=5, side_cd=2.0, love=1.15, cost=COST, core=CORE, gate=GATE, unlock=UNLOCK)
     json.dump(d, open(P, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(sum(len(q["tiers"]) for q in d["fam"].values()), "món")
