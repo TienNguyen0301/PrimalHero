@@ -64,7 +64,10 @@ func _live(all: bool = false) -> Array: return tw.enemies.filter(func(e: Enemy) 
 
 func climbed(e: NightEnemy) -> void:  # vừa lên tới mặt lưng
 	if not Progress.tg_on("feet_spike") or e.def.get("boss", false): return
-	e.health.hit(e.health.max_hp * float(Data.tgear.items.feet_spike.part) * Progress.tg_k("feet_spike"), 1.0, 1.0, false, "", "skill"); tw.vfx.burst(e.global_position + Vector3.UP * 0.4, Color("#f0dcb0"), 8, 4.5); tw.vfx.impact(e.global_position + Vector3.UP * e.mid, false)
+	var h := e.health; var k := (1.35 if h.status.has("freeze") else 1.0) * h.guard / (1.0 + h.armor / 100.0)  # giống cách Health.hit tính giáp, giòn, khiên
+	var base := minf(h.max_hp * float(Data.tgear.items.feet_spike.part) * Progress.tg_k("feet_spike"), BeastPower.pct_room(e, tw.night_t) / k); var before := h.hp
+	if base * k >= 1.0: h.hit(base, 1.0, 1.0, false, "", "skill"); BeastPower.pct_took(e, before - h.hp)
+	tw.vfx.burst(e.global_position + Vector3.UP * 0.4, Color("#f0dcb0"), 8, 4.5); tw.vfx.impact(e.global_position + Vector3.UP * e.mid, false)
 
 func tick(dt: float) -> void:
 	for k: String in _t: _t[k] = float(_t[k]) - dt

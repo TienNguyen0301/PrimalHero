@@ -334,12 +334,12 @@ static func help_word(id: String, h: float) -> String:
 
 # --- chỉ số lấy từ làng ---
 static func cap() -> int: return int(Data.buildings.bag if works("store") == 0 else bld("store").cap[works("store") - 1]) + int(help("store") * heart_k())
-static func weapon_bonus() -> float: return 1.0 + (0.0 if works("bench") == 0 else float(bld("bench").weapon[works("bench") - 1]) * heart_k()) + (0.0 if works("forge") == 0 else float(bld("forge").weapon[works("forge") - 1]) * heart_k()) + help("bench")
+static func weapon_bonus() -> float: return 1.0 + (0.0 if works("bench") == 0 else float(bld("bench").weapon[works("bench") - 1])) + (0.0 if works("forge") == 0 else float(bld("forge").weapon[works("forge") - 1])) + help("bench")  # Tượng Tim không nhân vào sát thương vũ khí
 static func tower_dps() -> float: return 0.0 if works("tower") == 0 else float(bld("tower").dps[works("tower") - 1]) * (1.0 + help("tower")) * heart_k()
 static func home_hp() -> int: return 0 if works("home") == 0 else roundi(int(bld("home").hp[works("home") - 1]) * heart_k())
 static func gifts() -> Array: return [0, 1] if works("pen") == 0 else [int(bld("pen").gift[works("pen") - 1][0]) + int(help("pen")), bld("pen").gift[works("pen") - 1][1]]  # chuồng thú: [số món mỗi sáng, bậc thấp nhất]
 static func fence_hp() -> int: return 0 if works("fence") == 0 else roundi(int(bld("fence").hp[works("fence") - 1]) * (1.0 + help("fence")) * tough() * heart_k())
-static func heart_k() -> float: return 1.0 if works("heart") == 0 else 1.0 + float(bld("heart").all[works("heart") - 1])  # Tượng Tim: mọi công trình và dân mạnh thêm
+static func heart_k() -> float: return 1.0 if works("heart") == 0 else 1.0 + float(bld("heart").all[works("heart") - 1])  # Tượng Tim: công trình phòng thủ, lều, rào và dân mạnh thêm; không tính bàn chế tạo, lò rèn
 static func tough() -> float: return 1.0 if works("brick") == 0 else 1.0 + float(bld("brick").tough[works("brick") - 1])  # gạch nung: rào và lều dày thêm
 static func fire() -> Array: return [0.0, 0] if works("bronze") == 0 else [float(bld("bronze").fire[works("bronze") - 1][0]) * heart_k(), int(bld("bronze").fire[works("bronze") - 1][1])]
 

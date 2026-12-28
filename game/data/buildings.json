@@ -1338,11 +1338,11 @@
     "stone": 60
    },
    "desc": [
-    "Mọi công trình và dân mạnh thêm 8%",
-    "Mọi công trình và dân mạnh thêm 14%",
-    "Mọi công trình và dân mạnh thêm 20%",
-    "Mọi công trình và dân mạnh thêm 28%",
-    "Mọi công trình và dân mạnh thêm 36%"
+    "Phòng thủ, lều và dân mạnh thêm 8%",
+    "Phòng thủ, lều và dân mạnh thêm 14%",
+    "Phòng thủ, lều và dân mạnh thêm 20%",
+    "Phòng thủ, lều và dân mạnh thêm 28%",
+    "Phòng thủ, lều và dân mạnh thêm 36%"
    ],
    "height": 3.2,
    "open": "won4",

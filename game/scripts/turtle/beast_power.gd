@@ -6,11 +6,21 @@ var t: float = 6.0
 var used: bool = false  # Hươu đã dựng lại rào đêm nay
 var n: int = 0          # số lần đã ra tay, để test đếm
 
+const PCT_CAP := 0.35  # mọi nguồn "mất % máu tối đa" (nét riêng cự thú, vòng chân gai) cộng lại không quá mức này
+const PCT_WIN := 10.0  # trong một khung 10 giây, tính từ lần đầu con quái bị trúng nguồn %
+static func pct_room(e: Enemy, now: float) -> int:  # con này còn được mất bao nhiêu máu vì nguồn %
+	if not e.has_meta("pct") or now - float(e.get_meta("pct")[0]) >= PCT_WIN: e.set_meta("pct", [now, 0])
+	return maxi(0, int(e.health.max_hp * PCT_CAP) - int(e.get_meta("pct")[1]))
+static func pct_took(e: Enemy, n: int) -> void:  # ghi lại máu đã mất thật, sau pct_room
+	var q: Array = e.get_meta("pct"); q[1] = int(q[1]) + maxi(0, n)
+
 func ready_night() -> void: t = 5.0; used = false; n = 0
 func _climbers() -> Array: return tw.enemies.filter(func(e: Enemy) -> bool: return e is NightEnemy and not e.health.dead and e.climbing())
 func _live() -> Array: return tw.enemies.filter(func(e: Enemy) -> bool: return is_instance_valid(e) and not e.health.dead and not e.hidden_now)
 func _part(e: Enemy, k: float, el: String = "") -> void:  # mất một phần máu tối đa, không tính giáp
-	e.health.reaction_hit(roundi(e.health.max_hp * k * (1.0 + e.health.armor / 100.0))); if el != "" and not e.health.dead: e.health.status.apply(el)
+	var want := minf(e.health.max_hp * k, pct_room(e, tw.night_t)); var before := e.health.hp
+	if want >= 1.0: e.health.reaction_hit(roundi(want * (1.0 + e.health.armor / 100.0))); pct_took(e, before - e.health.hp)
+	if el != "" and not e.health.dead: e.health.status.apply(el)
 
 func tick(dt: float) -> void:
 	if tw._bd.is_empty(): return

@@ -97,9 +97,9 @@ func evolve_wait(id: String) -> String:  # tên con phải hạ trước khi ti�
 	return "" if tier(id) < tier_open() else String(rule().gate[tier(id) - 1][1])
 func loved(id: String) -> bool: return Data.is_fam(id) and id == main_weapon() and Data.weapon(id).hero == Tribe.hunter()  # hero cầm đúng loại hợp mình ở ô chính
 func weapon_mult(id: String) -> float:
-	var g := 1.0 + up("dmg") + gear_sum("dmg")
-	if not Data.is_fam(id): return CombatMath.weapon_mult(int(s.weapons.get(id, 1)), float(Data.weapons.per_level)) * g * (Tribe.weapon_bonus() if mode == "rua" else 1.0)
-	return fam_k(int(s.weapons.get(id, 1))) * g * Tribe.weapon_bonus() * (float(rule().love) if loved(id) else 1.0)
+	var g := 1.0 + up("dmg") + gear_sum("dmg")  # một nhóm cộng duy nhất: nâng cấp, đồ, rồi cả bàn chế tạo, lò rèn, dân (không nhân hai nhóm với nhau)
+	if not Data.is_fam(id): return CombatMath.weapon_mult(int(s.weapons.get(id, 1)), float(Data.weapons.per_level)) * (g + (Tribe.weapon_bonus() - 1.0 if mode == "rua" else 0.0))
+	return fam_k(int(s.weapons.get(id, 1))) * (g + Tribe.weapon_bonus() - 1.0) * (float(rule().love) if loved(id) else 1.0)
 func weapon_cd(id: String) -> float: return float(Data.weapon(id).cooldown) * (float(rule().side_cd) if Data.is_fam(id) and id != main_weapon() else 1.0) / (1.0 + up("rate") + gear_sum("rate")) / pace("rate")
 func weapon_radius(id: String) -> float: return float(Data.weapon(id).radius) * (1.0 + up("area"))
 func weapon_model(id: String) -> String:

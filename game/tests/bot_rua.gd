@@ -154,6 +154,7 @@ func _screen() -> void:
 	elif s is ChapterScreen and a.get("from", "") == "land":
 		if tw.cyc.phase == DayCycle.P.MORNING and Tribe.last_won() < int(a.n): s._go(); return
 		s.close(); ended = true; var f := FileAccess.open(LAND % [int(a.n), a.get("who", "thuong")], FileAccess.WRITE); f.store_string(JSON.stringify(Progress.s)); f.close(); _end(true, "hết vùng %s" % a.n)
+	elif s is ChapterScreen and a.get("from", "") == "cave" and not Tribe.done2(): s._go()  # màn kết chương 1 lúc chơi tiếp từ hang: đi tiếp, không phải đã xong
 	elif s is ChapterScreen:
 		s.close(); ended = true
 		if not Tribe.done2(): var f := FileAccess.open(KEEP % a.get("who", "thuong"), FileAccess.WRITE); f.store_string(JSON.stringify(Progress.s)); f.close()
