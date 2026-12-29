@@ -13,10 +13,6 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   DAT  [chưa xây được tới cấp này lúc đó] trùm 1, chuồng 4 (chuồng nâng trong ngày trùm): trước 6 con, mở với dấu chân bật còn 6, mất []
   DAT  [chưa xây được tới cấp này lúc đó] trùm 1, chuồng 5 (chuồng nâng trong ngày trùm): trước 6 con, mở với dấu chân bật còn 6, mất []
 MAT_THU trùm 1: 12 ca, 0 ca mất thú
-WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   DAT  trùm 2, chuồng 0 (chuồng có từ sáng): trước 2 con, mở với dấu chân bật còn 2, mất []
@@ -32,10 +28,6 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   DAT  trùm 2, chuồng 4 (chuồng nâng trong ngày trùm): trước 11 con, mở với dấu chân bật còn 11, mất []
   DAT  [chưa xây được tới cấp này lúc đó] trùm 2, chuồng 5 (chuồng nâng trong ngày trùm): trước 11 con, mở với dấu chân bật còn 11, mất []
 MAT_THU trùm 2: 12 ca, 0 ca mất thú
-WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   DAT  trùm 3, chuồng 0 (chuồng có từ sáng): trước 4 con, mở với dấu chân bật còn 4, mất []
@@ -51,10 +43,6 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   DAT  trùm 3, chuồng 4 (chuồng nâng trong ngày trùm): trước 15 con, mở với dấu chân bật còn 15, mất []
   DAT  trùm 3, chuồng 5 (chuồng nâng trong ngày trùm): trước 15 con, mở với dấu chân bật còn 15, mất []
 MAT_THU trùm 3: 12 ca, 0 ca mất thú
-WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   DAT  trùm 4, chuồng 0 (chuồng có từ sáng): trước 6 con, mở với dấu chân bật còn 6, mất []
@@ -70,3 +58,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   DAT  trùm 4, chuồng 4 (chuồng nâng trong ngày trùm): trước 19 con, mở với dấu chân bật còn 19, mất []
   DAT  trùm 4, chuồng 5 (chuồng nâng trong ngày trùm): trước 21 con, mở với dấu chân bật còn 21, mất []
 MAT_THU trùm 4: 12 ca, 0 ca mất thú
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

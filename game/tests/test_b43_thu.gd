@@ -158,7 +158,19 @@ func _herd_xau() -> void:  # herd_new, chuồng, cờ sai kiểu trong bản tam
 		var d := lang(3, ["meo"], {"boar": 1}, 1); d.rua["herd_new"] = x; bat(true); dat(d); ok(dan() == ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"] and bao()[0] == 6, "herd_new là %s: chuyển đủ và báo đủ 6 con (%d con)" % [JSON.stringify(x), dan().size()])
 	for x: Variant in [null, "3", [], {"lv": null}, {"lv": []}]:
 		var d := lang(1, ["meo"], {"boar": 2}, 1); d.rua.build.pen = x; var v := SaveStore.validate(JSON.parse_string(JSON.stringify(d))); ok(int(v.rua.tame_v) == 2 and v.mounts.has("icebear") and int(v.mounts.boar) == 2 and v.mounts.size() == 2, "chuồng là %s: coi như chưa có chuồng, vẫn nhận con cốt truyện" % JSON.stringify(x))
+	for on: bool in [true, false]:  # F-4323A-01: cờ sai kiểu; kiểm cả thứ nằm trên đĩa
+		for x: Variant in [null, "won", 5, ["won", "meo"], true]:
+			_xau_dia("flags", x, on, ["boar", "goat", "leafbird", "lizard"])
+	for q: Array in [[1.0, 1], [0, 0], ["abc", 0], [2, 2], [9, 9]]:  # việc chuyển báo chưa xong: không được nâng tame_v
+		var k := {"tame_v": q[0], "trail": "", "tamed": [], "today": {}, "mount_pick": false}; SaveStore._rua_keys(k, false); ok(k.tame_v is int and k.tame_v == q[1], "chuyển chưa xong, tame_v %s: giữ %d" % [q[0], q[1]])
 	bat(false)
+func _xau_dia(k: String, x: Variant, on: bool, dung: Array) -> void:  # nạp, ghi, đọc lại đĩa, mở lại, khôi phục từ bản đã cất
+	var ten := "%s là %s, dấu chân %s" % [k, JSON.stringify(x), "bật" if on else "tắt"]; var d := lang(3, ["meo"], {"boar": 2}, 1); d.rua[k] = x; bat(on); dat(d); var goc := doc(SV); var a := dan(); var r := Progress.commit(); var dia_: Dictionary = JSON.parse_string(doc(SV)); var m_: Array = dia_.mounts.keys(); m_.sort()
+	ok(a == dung and int(Progress.s.mounts.get("boar", 0)) == 2, "%s: chuyển đủ trong bộ nhớ %s" % [ten, a])
+	ok(r and int(dia_.rua.tame_v) == 2 and m_ == dung and dia_.rua[k] is Dictionary, "%s: trên đĩa tame_v %d, đàn %s, %s %s" % [ten, int(dia_.rua.tame_v), m_, k, JSON.stringify(dia_.rua[k]).left(60)])
+	ok(doc(PRE2) == goc, "%s: bản gốc được cất đúng từng chữ" % ten)
+	mo(); var b1 := bao(); Progress.commit(); mo(); ok(dan() == dung and b1[0] == dung.size() - 1 and bao() == [0, 0], "%s: mở lại không đổi, báo đủ một lần %s" % [ten, b1])
+	ghi(SV, goc); mo(); ok(dan() == dung and Progress.load_source == "main", "%s: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả" % ten)
 
 ## tw.ham = {}: né một lỗi có từ trước (đang gõ búa mà vào đêm trùm, sang cự thú mới thì _hammer cầm nhà đã xoá), xem báo cáo .3-A.
 func _song() -> void:  # chạy game thật với code này: chuồng lên cấp đúng lúc vào đêm trùm, rồi hạ trùm, rồi mở lại

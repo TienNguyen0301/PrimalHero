@@ -610,7 +610,7 @@ Nhật ký khoá đồng hồ thật và tắt tiếng để hai lần chạy so
 - **Regression trên source cuối: 60 phần, 2.632 test, 0 hỏng.** Dòng 700 ở ngày 46+ từ đỏ thành xanh mà không nới.
 - Số thô, script: [phuong_an_a/](do_can_bang/b432/phuong_an_a/).
 
-## 13. B4.3.2.3-A: chuyển bản lưu và nền thuần hoá thú (29/12/2026, chưa commit)
+## 13. B4.3.2.3-A: chuyển bản lưu và nền thuần hoá thú (29/12/2026, `39cf09a` và bản sửa F-4323A-01)
 
 Trên baseline `775b8bc`. `trail` vẫn `false`, chưa có thưởng, chưa có gameplay dấu chân. `schema_version` vẫn 3.
 
@@ -625,12 +625,16 @@ Trên baseline `775b8bc`. `trail` vẫn `false`, chưa có thưởng, chưa có 
 
 Không thêm node nào vào cảnh.
 
-### 13.2 Lựa chọn cần reviewer xem
+### 13.2 Quyết định đã duyệt (chủ dự án, 29/12/2026)
 
-1. **Bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật.** Đang tắt thì vẫn theo bảng cũ. Lý do: áp ngay lúc này là tặng sớm thú cho mọi người chơi (Chuồng 1 có ngay Dê Núi và Đà Điểu Lá, Chuồng 3 có cả bậc 8), tức là đổi kinh tế trước khi có dấu chân.
-2. **Không tìm thấy định nghĩa "Gate A" trong repo.** Tôi hiểu là 9 ca và các luật bất biến ở mục 7.
-3. `pre_tame2` không đè bản đã cất. Gặp một bản lưu cũ khác thì cất thêm `-2`, trùng nội dung thì thôi.
-4. Chế độ cũ (`save.json`) cũng được cất một bản khi nâng `tame_v`, dù không có đàn để chuyển. Giống cách `pre_b43` đang làm.
+- **Bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật.** Đang tắt thì vẫn theo bảng cũ. Lý do: áp ngay lúc này là tặng sớm thú cho mọi người chơi (Chuồng 1 có ngay Dê Núi và Đà Điểu Lá, Chuồng 3 có cả bậc 8), tức là đổi kinh tế trước khi có dấu chân.
+- **Gate A** (nghiệm thu `.3-A`): 9 ca và các luật bất biến ở mục 7, trên bản lưu mẫu và trên game chạy với `trail` tắt. Ca 6 và ca 9 được kiểm bằng fixture (gọi thẳng `Progress.tame`).
+- **Gate B** (nghiệm thu `.3-B`): **bắt buộc** kiểm lại ca 6 và ca 9 bằng gameplay thật. Cách kiểm tôi đề nghị: theo dấu, cứu, dắt về, nhận thưởng, tắt app trước và sau mốc ghi; bản lưu do lượt chơi đó tạo ra phải mở được bằng code `.1`; chưa qua thì chưa bật `trail`.
+
+Cách làm tôi tự chọn, đã nêu trong patch gửi reviewer:
+
+- `pre_tame2` không đè bản đã cất. Gặp một bản lưu cũ khác thì cất thêm `-2`, trùng nội dung thì thôi.
+- Chế độ cũ (`save.json`) cũng được cất một bản khi nâng `tame_v`, dù không có đàn để chuyển. Giống cách `pre_b43` đang làm.
 
 ### 13.3 Gate A
 
@@ -666,9 +670,13 @@ Chỉ hai file, đều do `tame_v` từ 1 lên 2:
 
 Một lượt, chỉ đọc. Không có lỗi cao hay vừa. Một lỗi thấp do thay đổi này: `herd_new` sai kiểu trong bản `tame_v` 1 làm việc chuyển dừng giữa chừng. Đã tái hiện đỏ, đã sửa, có test. Ba lỗ hổng test đã bù, gồm kiểm `poi.json` đang tắt hết.
 
+**Reviewer bên ngoài:** xác minh patch của `39cf09a`, 57/57 file, 29/29 bản lưu mẫu; yêu cầu sửa một lỗi, F-4323A-01 (mục 13.8).
+
 ### 13.6 Regression
 
-**Source cuối: 61 phần, 2.775 test, 0 hỏng** (trước đó 60 phần, 2.632). Phần mới `test_b43_thu` 143 test. Ngoài ra ca 9 chạy riêng 332 kiểm, 0 hỏng. Mã băm source trước và sau khi chạy giống nhau. Cổng 700 node (`test_b43_dinh`) vẫn 12/12.
+**Tại `39cf09a`: 61 phần, 2.775 test, 0 hỏng** (trước đó 60 phần, 2.632). Phần mới `test_b43_thu` 143 test. Ngoài ra ca 9 chạy riêng 332 kiểm, 0 hỏng. Mã băm source trước và sau khi chạy giống nhau. Cổng 700 node (`test_b43_dinh`) vẫn 12/12.
+
+**Sau khi sửa F-4323A-01 (source cuối): 61 phần, 2.830 test, 0 hỏng**, không có `SCRIPT ERROR` trong log nào. Tăng 55 test, đều ở `test_b43_thu` (143 → 198). `test_b43_save` 105, `test_b43_dinh` 12/12. Ca 9 chạy lại đủ ba bước: 17 + 180 + 135 = 332 kiểm, 0 hỏng. Bốn trùm × chuồng 0–5 × hai lúc nâng: 48 ca, 0 ca mất thú. Mã băm source trước và sau khi chạy giống nhau.
 
 Số thô, script: [thu_a/](do_can_bang/b432/thu_a/).
 
@@ -679,3 +687,24 @@ Số thô, script: [thu_a/](do_can_bang/b432/thu_a/).
 - **Chữ "Cách có" trên thẻ thú** vẫn theo chuồng cũ. Đúng khi `trail` tắt, phải đổi cùng lúc bật ở `.3-B`.
 - Hết đĩa thì không cất được bản gốc, nên cũng không lưu được: đúng yêu cầu, người chơi thấy "Chưa ghi được bản lưu, đừng tắt game".
 - Chưa thử trên điện thoại và trên web.
+- **`rua.build` sai kiểu, `trail` tắt** (`null`, chuỗi; hoặc chuồng không phải bảng): việc chuyển đàn vẫn trọn, nhưng `Tribe.lv` báo lỗi script lúc `commit()`, như mọi chỗ khác trong game đọc cấp nhà. Đọc code thì bản lưu kiểu này trước `.3-A` cũng lỗi ngay khi vào làng; chưa sửa vì ngoài F-4323A-01.
+- **`rua.flags` sai kiểu trên bản đã là `tame_v` 2:** không qua bước chuyển nên không được làm sạch, giữ nguyên như trước.
+
+### 13.8 F-4323A-01 (P2): cờ sai kiểu làm việc chuyển đứt giữa chừng, đã sửa
+
+**Lỗi (FACT, tái hiện trên `39cf09a`):** bản `tame_v` 1 có `rua.flags` là `null`, chuỗi, số hoặc `true` thì `_to_herd` lỗi tại `.has()`, `validate` đi tiếp, `tame_v` thành 2 và được ghi xuống đĩa cùng cờ hỏng. Với mảng, ví dụ `["won","meo"]`, `.has()` chạy được nên **không báo lỗi mà tặng nhầm** 3 con.
+
+**Sửa, chỉ trong `save_store.gd`:**
+
+1. Cờ không phải bảng thì thành `{}` trước khi xét con nào. Không còn biết đã hạ trùm nào, nên chỉ nhận các con không cần cờ; con đã có giữ nguyên cấp.
+2. `_to_herd` tính xong cả danh sách rồi mới ghi vào đàn, và trả `true` khi xong trọn. Đứt giữa chừng thì đàn và `herd_new` chưa đổi.
+3. `_rua_keys` chỉ nâng `tame_v` khi nhận `true`; không thì giữ số cũ để lần mở sau chuyển lại.
+
+Cách cất file gốc, `.bak` và thứ tự khôi phục không đổi. Tiến trình trùm trong bản cờ hỏng không khôi phục được từ chính file đó; bản gốc từng chữ vẫn nằm ở `pre_tame2`.
+
+| Kiểm | `39cf09a` | Sau sửa |
+|---|---|---|
+| `_herd_xau`, 5 kiểu cờ hỏng × dấu chân bật/tắt: bộ nhớ, **đĩa**, bản cất, mở lại, khôi phục | 16 kiểm hỏng, nhiều lỗi script | 0, không lỗi script |
+| Cố ý chèn lỗi script vào giữa bước chuyển | – | đĩa giữ `tame_v` 1, đàn không đổi, bản gốc đã cất; mở lại bằng code sạch thì chuyển trọn |
+
+Phép chèn lỗi làm trên bản chép riêng, không nằm trong source. Test thường trực kiểm thêm: khi bước chuyển báo chưa xong, `_rua_keys` không nâng `tame_v`.

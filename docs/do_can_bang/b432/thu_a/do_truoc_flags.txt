@@ -1,0 +1,87 @@
+Chạy _herd_xau (có ca flags) trên save_store.gd của 39cf09a, không dừng ở lỗi script. Dòng lỗi trùng đã gộp (cột đầu là số lần).
+      1   DAT  herd_new là null: chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  herd_new là "abc": chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  herd_new là 5: chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  herd_new là {}: chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  herd_new là [1,null]: chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  herd_new là ["goat",3]: chuyển đủ và báo đủ 6 con (7 con)
+      1   DAT  chuồng là null: coi như chưa có chuồng, vẫn nhận con cốt truyện
+      1   DAT  chuồng là "3": coi như chưa có chuồng, vẫn nhận con cốt truyện
+      1   DAT  chuồng là []: coi như chưa có chuồng, vẫn nhận con cốt truyện
+      1   DAT  chuồng là {"lv":null}: coi như chưa có chuồng, vẫn nhận con cốt truyện
+      1   DAT  chuồng là {"lv":[]}: coi như chưa có chuồng, vẫn nhận con cốt truyện
+      3 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là null, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags null
+      1   DAT  flags là null, dấu chân bật: bản gốc được cất đúng từng chữ
+     35 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      3 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là "won", dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags "won"
+      1   DAT  flags là "won", dấu chân bật: bản gốc được cất đúng từng chữ
+     35 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân bật: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      3 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là 5, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags 5.0
+      1   DAT  flags là 5, dấu chân bật: bản gốc được cất đúng từng chữ
+     35 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      1   HONG flags là ["won","meo"], dấu chân bật: chuyển đủ trong bộ nhớ ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"]
+      1   HONG flags là ["won","meo"], dấu chân bật: trên đĩa tame_v 2, đàn ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"], flags ["won","meo"]
+      1   DAT  flags là ["won","meo"], dấu chân bật: bản gốc được cất đúng từng chữ
+      1   HONG flags là ["won","meo"], dấu chân bật: mở lại không đổi, báo đủ một lần [6, 0]
+      1   HONG flags là ["won","meo"], dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      3 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là true, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags true
+      1   DAT  flags là true, dấu chân bật: bản gốc được cất đúng từng chữ
+     35 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+     12 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là null, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags null
+      1   DAT  flags là null, dấu chân tắt: bản gốc được cất đúng từng chữ
+     28 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+      1   DAT  flags là null, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+     12 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là "won", dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags "won"
+      1   DAT  flags là "won", dấu chân tắt: bản gốc được cất đúng từng chữ
+     28 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'String'.
+      1   DAT  flags là "won", dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+     12 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là 5, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags 5.0
+      1   DAT  flags là 5, dấu chân tắt: bản gốc được cất đúng từng chữ
+     28 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'float'.
+      1   DAT  flags là 5, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      1   HONG flags là ["won","meo"], dấu chân tắt: chuyển đủ trong bộ nhớ ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"]
+      1   HONG flags là ["won","meo"], dấu chân tắt: trên đĩa tame_v 2, đàn ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"], flags ["won","meo"]
+      1   DAT  flags là ["won","meo"], dấu chân tắt: bản gốc được cất đúng từng chữ
+      1   HONG flags là ["won","meo"], dấu chân tắt: mở lại không đổi, báo đủ một lần [6, 0]
+      1   HONG flags là ["won","meo"], dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+     12 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+      1   HONG flags là true, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags true
+      1   DAT  flags là true, dấu chân tắt: bản gốc được cất đúng từng chữ
+     28 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 0]
+      2 SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'bool'.
+      1   DAT  flags là true, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+      1 B43_THU: 61 test, 16 hỏng

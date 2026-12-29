@@ -4,17 +4,17 @@ Cập nhật 29/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/ga
 
 ## Đang ở đâu
 
-- **Vừa xong:** B4.3.2.3-A (chuyển bản lưu, nền thuần hoá thú) trên baseline `775b8bc`. **Chưa commit, chưa push**, nên GitHub chưa có; review theo diff được gửi kèm. Đang **dừng chờ nghiệm thu**.
+- **Vừa xong:** sửa F-4323A-01 của B4.3.2.3-A, commit riêng trên `39cf09a` (baseline `775b8bc`). Cả hai commit **chỉ có ở máy, chưa push**; review theo patch được gửi kèm. Đang **dừng chờ nghiệm thu**.
 - **Chưa làm:** `.3-B` (dấu chân, cứu, dắt về, thưởng), `.4` trở đi. Chưa dựng lại bản web nào.
 - `trail` trong `game/data/poi.json` vẫn `false`. `schema_version` vẫn 3.
 
 ## Cần review gì
 
-1. `game/scripts/save/save_store.gd`: `_look`, `_hold_tame`, `_to_herd`, `validate`. Có đường nào ghi đè file gốc trước khi cất xong không?
+1. **Bản sửa F-4323A-01**, chỉ ở `game/scripts/save/save_store.gd`: `_to_herd` làm sạch cờ, tính xong mới ghi, trả `true` khi trọn; `_rua_keys` chỉ nâng `tame_v` khi trọn. Báo cáo mục 13.8.
 2. `game/scripts/progression/progress.gd`: `_herd_in` trong `commit()`. Thú có được báo đúng một lần, huy hiệu không nhân đôi?
 3. `game/scripts/turtle/tribe.gd` và trường `trail` trong `mounts.json`: đúng 7 thú cốt truyện, 14 thú dấu chân.
-4. **Lựa chọn cần quyết:** bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật. Áp ngay là tặng sớm thú.
-5. "Gate A" không có định nghĩa trong repo; tôi hiểu là 9 ca và luật bất biến ở mục 7 báo cáo.
+
+**Đã duyệt:** bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật. Gate A là 9 ca và luật bất biến ở mục 7, ca 6 và ca 9 dùng fixture; Gate B kiểm lại hai ca đó bằng gameplay thật trước khi bật `trail`.
 
 ## Bằng chứng
 
@@ -22,12 +22,13 @@ Cập nhật 29/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/ga
 |---|---|---|
 | 29 bản lưu do code `775b8bc` ghi, mở lúc dấu chân bật | 16 bản mất thú | 0 |
 | Bốn trùm × chuồng 0–5 × hai lúc nâng (48 ca) | 26 ca mất | 0 |
+| Cờ sai kiểu trên bản `tame_v` 1 (F-4323A-01) | 16 kiểm hỏng, lỗi script | 0 |
 | Ca 9: `.3` → code `.1` → code mới, 45 bản | – | không mất con nào |
-| Regression source cuối | 60 phần, 2.632 test, 0 hỏng | 61 phần, 2.775 test, 0 hỏng |
+| Regression source cuối | 60 phần, 2.632 test, 0 hỏng | 61 phần, 2.830 test, 0 hỏng |
 
 Chi tiết: [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13. Số thô: [thu_a/](docs/do_can_bang/b432/thu_a/).
 
-## Phần chờ tích hợp ở `.3-B`
+## Gate B: phần chờ tích hợp ở `.3-B`
 
 - Ca 6 và ca 9 mới kiểm bằng fixture (gọi thẳng `Progress.tame`), chưa có cứu, dắt về và thưởng thật.
 - Chữ "Cách có" trên thẻ thú phải đổi theo bảng chuồng mới khi bật dấu chân.

@@ -1,0 +1,5 @@
+SCRIPT ERROR: Invalid call. Nonexistent function 'no_' in base 'Nil'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'no_' in base 'Nil'.
+SCRIPT ERROR: Invalid call. Nonexistent function 'no_' in base 'Nil'.
+loi: ghi true, đĩa tame_v 1, đàn ["boar"], herd_new <null>, bản gốc còn nguyên true
+sach: ghi true, đĩa tame_v 2, đàn ["axolotl", "boar", "goat", "hyena", "icebear", "leafbird", "lizard"], herd_new ["goat", "leafbird", "lizard", "hyena", "icebear", "axolotl"], bản gốc còn nguyên true

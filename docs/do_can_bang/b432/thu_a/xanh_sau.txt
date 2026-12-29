@@ -165,6 +165,61 @@ ERROR: Failed to open 'save_rua.pre_tame2.json.part'.
   DAT  chuồng là []: coi như chưa có chuồng, vẫn nhận con cốt truyện
   DAT  chuồng là {"lv":null}: coi như chưa có chuồng, vẫn nhận con cốt truyện
   DAT  chuồng là {"lv":[]}: coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  flags là null, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là null, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là null, dấu chân bật: bản gốc được cất đúng từng chữ
+  DAT  flags là null, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là null, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là "won", dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là "won", dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là "won", dấu chân bật: bản gốc được cất đúng từng chữ
+  DAT  flags là "won", dấu chân bật: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là "won", dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là 5, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là 5, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là 5, dấu chân bật: bản gốc được cất đúng từng chữ
+  DAT  flags là 5, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là 5, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là ["won","meo"], dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là ["won","meo"], dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là ["won","meo"], dấu chân bật: bản gốc được cất đúng từng chữ
+  DAT  flags là ["won","meo"], dấu chân bật: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là ["won","meo"], dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là true, dấu chân bật: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là true, dấu chân bật: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là true, dấu chân bật: bản gốc được cất đúng từng chữ
+  DAT  flags là true, dấu chân bật: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là true, dấu chân bật: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là null, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là null, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là null, dấu chân tắt: bản gốc được cất đúng từng chữ
+  DAT  flags là null, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là null, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là "won", dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là "won", dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là "won", dấu chân tắt: bản gốc được cất đúng từng chữ
+  DAT  flags là "won", dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là "won", dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là 5, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là 5, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là 5, dấu chân tắt: bản gốc được cất đúng từng chữ
+  DAT  flags là 5, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là 5, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là ["won","meo"], dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là ["won","meo"], dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là ["won","meo"], dấu chân tắt: bản gốc được cất đúng từng chữ
+  DAT  flags là ["won","meo"], dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là ["won","meo"], dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  flags là true, dấu chân tắt: chuyển đủ trong bộ nhớ ["boar", "goat", "leafbird", "lizard"]
+  DAT  flags là true, dấu chân tắt: trên đĩa tame_v 2, đàn ["boar", "goat", "leafbird", "lizard"], flags {}
+  DAT  flags là true, dấu chân tắt: bản gốc được cất đúng từng chữ
+  DAT  flags là true, dấu chân tắt: mở lại không đổi, báo đủ một lần [3, 1]
+  DAT  flags là true, dấu chân tắt: khôi phục bản đã cất rồi chuyển lại, ra cùng kết quả
+  DAT  chuyển chưa xong, tame_v 1.0: giữ 1
+  DAT  chuyển chưa xong, tame_v 0: giữ 0
+  DAT  chuyển chưa xong, tame_v abc: giữ 0
+  DAT  chuyển chưa xong, tame_v 2: giữ 2
+  DAT  chuyển chưa xong, tame_v 9: giữ 9
   DAT  ghi đầu tiên là lúc mua yên (930 Ngọc): đã cất bản gốc, đủ đàn
   DAT  ghi đầu tiên là lúc app xuống nền: đã cất bản gốc, đủ đàn
   DAT  ca 7 chạy thật, trùm 2: chuồng vừa lên cấp 2 thì vào đêm: đĩa có cả chuồng lẫn 4 con
@@ -175,4 +230,8 @@ ERROR: Failed to open 'save_rua.pre_tame2.json.part'.
   DAT  ca 1 chạy thật, trùm 4: hạ trùm xong đĩa có đủ 9 con
   DAT  sáng hôm sau báo đủ ["goat", "leafbird", "mammoth"] rồi xoá
   DAT  trùm 4: mở lại với dấu chân bật còn đủ 9 con
-B43_THU: 143 test, 0 hỏng
+B43_THU: 198 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -157,15 +157,18 @@ static func _to_slot(o: Dictionary) -> void:
 ## Bản lưu có rua.tame_v dưới TAME: thú mở theo cấp chuồng và trùm đã hạ, mà mốc ghi giữa ngày chưa chép vào đàn, nên ghi hẳn các con đó. Con vào theo đường này không tính là bắt bằng dấu chân, không có thưởng. Bảng cấp chuồng lúc ấy đóng băng ở đây, không đọc mounts.json.
 const OLD_PEN := {"boar": [1, ""], "goat": [2, ""], "leafbird": [2, ""], "lizard": [3, ""], "hyena": [3, "won"], "skullbird": [4, "won"], "icebear": [0, "meo"], "axolotl": [3, "meo"], "rhino": [0, "won2"], "antelope": [3, "won2"], "zebra": [4, "won2"],
 	"emberfox": [0, "veo"], "phoenix": [4, "veo"], "lavabuffalo": [0, "won3"], "ankylo": [4, "won3"], "nghe": [0, "gam"], "jaguar": [4, "gam"], "peacock": [5, "gam"], "mammoth": [0, "won4"], "deer": [4, "won4"], "tricera": [5, "won4"]}
-static func _to_herd(o: Dictionary) -> void:
+static func _to_herd(o: Dictionary) -> bool:  # true: đã chuyển trọn. Tính xong hết mới ghi vào đàn, nên dừng giữa chừng thì đàn chưa đổi gì
+	if not o.rua.flags is Dictionary: o.rua.flags = {}  # cờ hỏng kiểu: không biết đã hạ trùm nào nên coi như chưa có cờ. File gốc đã cất riêng
 	var pen: Variant = o.rua.build.get("pen", {}) if o.rua.build is Dictionary else {}; var lv := int(pen.lv) if pen is Dictionary and (pen.get("lv") is float or pen.get("lv") is int) else 0
-	if not o.rua.get("herd_new") is Array: o.rua["herd_new"] = []
-	o.rua.herd_new = o.rua.herd_new.filter(func(x: Variant) -> bool: return x is String)  # làm sạch trước khi thêm, kẻo dừng giữa chừng
+	var had: Array = o.rua.herd_new.filter(func(x: Variant) -> bool: return x is String) if o.rua.get("herd_new") is Array else []; var them: Array = []
 	for id: String in OLD_PEN:
-		if lv >= int(OLD_PEN[id][0]) and (OLD_PEN[id][1] == "" or o.rua.flags.has(OLD_PEN[id][1])) and not o.mounts.has(id): o.mounts[id] = 1; o.rua.get_or_add("herd_new", []).append(id)  # sáng đó Progress.new_mounts báo rồi xoá
-	if o.rua.herd_new.is_empty(): o.rua.erase("herd_new")
-static func _rua_keys(r: Dictionary) -> void:  # khoá thêm từ B4.3: JSON đọc về là số thực, sai kiểu thì lấy mặc định
-	r.tame_v = maxi(TAME, _tame(r))
+		if lv >= int(OLD_PEN[id][0]) and (OLD_PEN[id][1] == "" or o.rua.flags.has(OLD_PEN[id][1])) and not o.mounts.has(id): them.append(id)
+	for id: String in them: o.mounts[id] = 1
+	o.rua.erase("herd_new")
+	if not (had + them).is_empty(): o.rua["herd_new"] = had + them  # sáng đó Progress.new_mounts báo rồi xoá
+	return true
+static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm từ B4.3: JSON đọc về là số thực, sai kiểu thì lấy mặc định
+	r.tame_v = maxi(TAME, _tame(r)) if herd else _tame(r)  # đàn chưa chuyển xong thì giữ số cũ, lần mở sau chuyển lại
 	if not r.trail is String or not Data.mounts.items.has(r.trail): r.trail = ""
 	var l: Array = []
 	for id: Variant in (r.tamed if r.tamed is Array else []):
@@ -241,8 +244,7 @@ static func validate(d: Dictionary) -> Dictionary:
 	for k: String in o.mounts.keys():
 		if not Data.mounts.items.has(k): o.mounts.erase(k)
 		else: o.mounts[k] = clampi(int(o.mounts[k]), 1, int(Data.mounts.max))
-	if old_herd: _to_herd(o)
-	_rua_keys(o.rua)
+	_rua_keys(o.rua, not old_herd or _to_herd(o))
 	if no_pick: o.rua.mount_pick = o.mount == "off" or o.mounts.has(o.mount) and had.any(func(k: String) -> bool: return Progress.mount_tier(k) > Progress.mount_tier(o.mount))  # bản cũ tự cưỡi con bậc cao nhất: đang cưỡi con khác tức là đã chọn tay
 	for k: String in o.tgear.keys():
 		if not Data.tgear.items.has(k): o.tgear.erase(k)
