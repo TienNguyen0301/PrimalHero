@@ -19,6 +19,7 @@ var _hit: Dictionary = {}
 var _follow: Enemy
 var bounce: int = 0      # đá nảy sang con khác thêm mấy lần (bàn chế tạo cấp 2, 3)
 var _k: float = 1.0      # đòn nảy yếu hơn đòn chính
+var _goc: bool = true    # phát ném ra từ tay; lần nảy là false, không tính vào "phát thứ 5", "cứ 6 phát"
 var _models: Dictionary = {}
 var _stone: bool = false
 var _def: Dictionary = {}
@@ -45,7 +46,7 @@ func _show(key: String, sc: float) -> void:
 func fire(w: String, model: String, a: Vector3, b: Vector3, speed: float, arc: float, follow: Enemy = null) -> void:
 	id = _next; _next += 1; weapon = w; _a = a; _b = b; _follow = follow; _t = 0.0; _arc = arc; _hit.clear(); active = true; visible = true; _back = false; tint = Color(1.0, 0.95, 0.80, 0.75)
 	_dur = clampf(a.distance_to(b) / speed, 0.12, 1.2); _spin = Vector3(randf_range(6, 11), randf_range(2, 5), 0)
-	_k = 1.0; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85))); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
+	_k = 1.0; _goc = true; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85))); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
 
 func _aim(d: Vector3, dt: float) -> void:  # model vũ khí dựng với mũi ở trục Y
 	match _fly:
@@ -145,7 +146,7 @@ func _land() -> void:
 
 ## Vũ khí 6 loại × 8 bậc: đòn chính, rồi hiệu ứng của bậc, rồi nội tại của loại.
 func _land_fam() -> void:
-	var d := _def; var t := int(d.tier); var hc := Color(d.hit); var mult := Progress.weapon_mult(weapon); var crit := randf() < Progress.crit(); var n := int(_shots.get(weapon, 0)) + 1; _shots[weapon] = n
+	var d := _def; var t := int(d.tier); var hc := Color(d.hit); var mult := Progress.weapon_mult(weapon); var crit := randf() < Progress.crit(); var n := int(_shots.get(weapon, 0)) + (1 if _goc else 0); _shots[weapon] = n
 	var ps: Dictionary = d.passive; var kn := float(d.get("knock", 0.5)) + (float(ps.add) if ps.k == "push" else 0.0) + (0.25 if crit else 0.0); var r := Progress.weapon_radius(weapon) if float(d.radius) > 0.0 else 0.0; var e: Enemy = _follow if _follow != null and is_instance_valid(_follow) and not _follow.health.dead else null; var hits: Array[Enemy] = []
 	if _stone:
 		if e != null and e.flat_dist(_b) < float(e.def.radius) + 0.6: _strike(e, d, mult * _k, crit); e.knock(_a, kn); hits.append(e); world.shake(0.06 if crit else 0.025)
@@ -169,11 +170,11 @@ func _land_fam() -> void:
 		4: Audio.sfx("set_danh", 0.35, 0.1)
 	if d.has("chain") and not hits.is_empty(): _chain(hits[0], mult * _k)
 	if d.has("cloud"): Cloud.drop(world, _b, maxf(1.3, r * 0.8), float(d.cloud), d.gas, Progress.fam_k(int(Progress.s.weapons.get(weapon, 1))))
-	if d.has("jade"): _jade(e, float(d.base_damage) * mult * 0.35)
-	if d.has("spirit") and n % int(d.spirit) == 0: Spirit.rush(world, weapon, world.player.global_position, _b, float(d.base_damage) * mult * 2.5)
+	if d.has("jade"): _jade(e, float(d.base_damage) * mult * _k * 0.35)
+	if d.has("spirit") and _goc and n % int(d.spirit) == 0: Spirit.rush(world, weapon, world.player.global_position, _b, float(d.base_damage) * mult * 2.5)
 	match String(ps.k):
 		"stun":
-			if n % int(ps.every) == 0 and e != null and not e.health.dead and not e.def.get("boss", false): e._stun = maxf(e._stun, float(ps.sec)); world.vfx.flash(e.global_position + Vector3.UP * (e.mid + 0.6), 1.0, Color("#fff3a0"), 0.2)
+			if _goc and n % int(ps.every) == 0 and e != null and not e.health.dead and not e.def.get("boss", false): e._stun = maxf(e._stun, float(ps.sec)); world.vfx.flash(e.global_position + Vector3.UP * (e.mid + 0.6), 1.0, Color("#fff3a0"), 0.2)
 		"pierce":
 			if e != null: _pierce(e, d, mult * _k * float(ps.mult))
 	if weapon == "rang": _go_home()
@@ -220,7 +221,7 @@ func _again(e: Enemy) -> void:  # nảy sang con gần nhất chưa trúng
 	for o in world.enemies_in(_b, 4.5):
 		if o != e and not o.health.dead and not o.hidden_now and not _hit.has(o.get_instance_id()) and o.flat_dist(_b) < bd: bd = o.flat_dist(_b); best = o
 	if best == null: return
-	var left := bounce - 1; var k := _k * 0.65; var old := _hit.duplicate(); fire(weapon, Progress.weapon_shot(weapon), _b, best.global_position + Vector3.UP * best.mid, 20.0, 0.08, best); bounce = left; _k = k; _hit = old
+	var left := bounce - 1; var k := _k * 0.65; var old := _hit.duplicate(); fire(weapon, Progress.weapon_shot(weapon), _b, best.global_position + Vector3.UP * best.mid, 20.0, 0.08, best); bounce = left; _k = k; _goc = false; _hit = old
 
 func _strike(e: Enemy, d: Dictionary, mult: float, crit: bool) -> void:
 	if _hit.has(e.get_instance_id()):
