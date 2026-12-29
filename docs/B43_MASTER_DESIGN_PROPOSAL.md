@@ -1,6 +1,6 @@
 # B4.3.1-R1 — Beastback: thiết kế tổng thể, phương án B+
 
-Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: được duyệt có điều kiện ngày 29/12/2026, chỉ `.0` và `.1`** ([báo cáo triển khai](B432_IMPLEMENTATION_REPORT.md)); `.2` tới `.8` chờ duyệt. Cửa đo đêm có tên: **không đạt**. **MD-27 hoãn tới B4.5** (chủ dự án quyết ngày 29/12/2026): trong B4.3.2 không sửa `nights.json`, không icon hay UI báo đêm. Các hệ thống B+ khác không bị thu hẹp.
+Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: được duyệt có điều kiện ngày 29/12/2026, chỉ `.0` và `.1`** ([báo cáo triển khai](B432_IMPLEMENTATION_REPORT.md)); `.2` và `.3` đã làm, `.3` được chấp thuận có điều kiện; phần MUST còn lại (`.4`, `.6`, `.7`, `.8`) được duyệt làm trong một batch ngày 29/12/2026. Cửa đo đêm có tên: **không đạt**. **MD-27 hoãn tới B4.5** (chủ dự án quyết ngày 29/12/2026): trong B4.3.2 không sửa `nights.json`, không icon hay UI báo đêm. Các hệ thống B+ khác không bị thu hẹp.
 
 Bản này thay bản B đã nghiệm thu về tài liệu ở `c2605b2` (chủ dự án chưa duyệt phương án B nguyên trạng). Chi tiết: [chiều sâu gameplay](b43/GAMEPLAY_DEPTH_BPLUS.md) · [bốn kiểu chơi](b43/PLAYER_STRATEGY_PROFILES.md) · [kinh tế, rủi ro](b43/BPLUS_ECONOMY_AND_RISK.md) · [biên bản phản biện](b43/REVIEW_BPLUS_DESIGN.md). Sáu báo cáo cũ A–F ở [docs/b43/](b43/) còn nguyên; chỗ nào khác nhau thì theo bản này.
 
@@ -206,22 +206,22 @@ Danh sách test mới, đo ngắn, giới hạn: [BPLUS_ECONOMY_AND_RISK](b43/BP
 
 ## 12. Quyết định cần duyệt
 
-Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; còn lại chốt trước mốc dùng tới (mục 10).
+Dòng nào không ghi khác thì vẫn **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; còn lại chốt trước mốc dùng tới (mục 10).
 
 ### 12.1. Quyết định mới
 
 | ID | Đề xuất | Lý do | Phí | Rủi ro | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|---|
 | **MD-27** ⛔ | Cho phép **đo ngắn** (12 lượt, trên bản chép) ở .0; đạt thì làm đêm có tên: 2 kiểu Dơi và Phá Rào, 7 đêm, icon đêm nay và đêm mai. Dù đạt hay không vẫn bỏ ba cặp đêm trùng và thêm câu thoại sáng | đêm hiện nay quá giống nhau nên báo trước vô nghĩa | M | không khác thấy được, khi đó bỏ | – | **DEFERRED TO B4.5** (đo xong, không đạt). Hoãn toàn bộ, kể cả sửa ba cặp đêm trùng và thoại sáng |
-| **MD-28** ⛔ | Thay "lối dữ được nhiều hơn" bằng thưởng theo loại | lối dữ đang thắng mọi mặt | L | bớt 26–28% gỗ đá của người đi lối dữ | MD-04 | PENDING APPROVAL |
-| **MD-29** ⛔ | Đầu đàn lớn cho 2 Lõi, thêm ngoài lợn thường; rương lối cho 2 lượt đồ, không Lõi, không gỗ đá; mạch cho thứ kho thiếu ×2,0; hết dấu chân thì thành mạch, **không bao giờ thành đầu đàn** | mỗi nguồn một vai; tổng Lõi từ lối tối đa 16 + 3 | M | nhịp tiến hoá đổi | MD-28 | PENDING APPROVAL |
+| **MD-28** ⛔ | Thay "lối dữ được nhiều hơn" bằng thưởng theo loại | lối dữ đang thắng mọi mặt | L | bớt 26–28% gỗ đá của người đi lối dữ | MD-04 | **ĐÃ DUYỆT 29/12/2026** (master batch) |
+| **MD-29** ⛔ | Đầu đàn lớn cho 2 Lõi, thêm ngoài lợn thường; rương lối cho 2 lượt đồ, không Lõi, không gỗ đá; mạch cho thứ kho thiếu ×2,0; hết dấu chân thì thành mạch, **không bao giờ thành đầu đàn** | mỗi nguồn một vai; tổng Lõi từ lối tối đa 16 + 3 | M | nhịp tiến hoá đổi | MD-28 | **ĐÃ DUYỆT 29/12/2026** (master batch). Đầu đàn: đúng 2 Lõi, không trang bị; mạch: loại kia ×0,8; rương: 2 lượt vào ô đã ghi + 20 Vỏ Sò |
 | **MD-30** | Mua tối đa 1 rương gỗ mỗi ngày trong game, không đổi giá (thay MD-13) | không giới hạn thì săn đồ vô nghĩa | S | Vỏ Sò dư | – | PENDING APPROVAL |
 | **MD-31** | Cấp thú dùng chung, giá nâng gấp ba | đổi con đang mất 450 Vỏ Sò | S | chỗ tiêu Vỏ Sò giảm từ 9.450 xuống 1.350 | MD-17 | PENDING APPROVAL |
-| **MD-32** | Dê Núi: +1 món mỗi mỏ khi cưỡi, có trần ngày | lợi thế hiện nay vô tác dụng | S–M | thêm vật liệu | MD-02 | PENDING APPROVAL |
-| **MD-33** | Mẻ cuối chuông, lấy từ 24 mỏ nhỏ | chưa có căng thẳng "tham hay về" | M | gây bực | MD-05 | PENDING APPROVAL |
-| **MD-34** | Từ vùng 2 mũi tên vàng thôi ép thứ tự xây, chỉ cả ô vừa mở | bốn công trình không bao giờ được chỉ, đá dư không có chỗ dùng | S | người mới ít được dẫn | – | PENDING APPROVAL |
-| **MD-35** | Ba Sừng bỏng 9% → 5%, **chỉ sau đo ngắn**; Rồng để B5 | một con trội mọi đêm | S + đo | yếu con đang được thích | – | PENDING APPROVAL |
-| **MD-36** | Lái buôn, làng hoang chỉ ở một lối; vùng 4 đặt ngày cố định | sự kiện nay đắp cả hai lối nên không phải lựa chọn | S | ít | MD-10 | PENDING APPROVAL |
+| **MD-32** | Dê Núi: +1 món mỗi mỏ khi cưỡi, có trần ngày | lợi thế hiện nay vô tác dụng | S–M | thêm vật liệu | MD-02 | **ĐÃ DUYỆT 29/12/2026** (master batch): giữ +1 món mỗi mỏ, tối đa 10 mỗi ngày, khi cưỡi |
+| **MD-33** | Mẻ cuối chuông, lấy từ 24 mỏ nhỏ | chưa có căng thẳng "tham hay về" | M | gây bực | MD-05 | **KHÔNG LÀM trong B4.3.2** (29/12/2026) |
+| **MD-34** | Từ vùng 2 mũi tên vàng thôi ép thứ tự xây, chỉ cả ô vừa mở | bốn công trình không bao giờ được chỉ, đá dư không có chỗ dùng | S | người mới ít được dẫn | – | **ĐÃ DUYỆT 29/12/2026** (master batch) |
+| **MD-35** | Ba Sừng bỏng 9% → 5%, **chỉ sau đo ngắn**; Rồng để B5 | một con trội mọi đêm | S + đo | yếu con đang được thích | – | **KHÔNG LÀM trong B4.3.2** (29/12/2026) |
+| **MD-36** | Lái buôn, làng hoang chỉ ở một lối; vùng 4 đặt ngày cố định | sự kiện nay đắp cả hai lối nên không phải lựa chọn | S | ít | MD-10 | **CHƯA LÀM**: giữ sự kiện ở cả hai lối (29/12/2026) |
 | **MD-37** ⛔ | File lưu hỏng thì chép lại trước; file phiên bản mới hơn thì không cho vào chơi | đang bị ghi đè không báo trước | S–M | test cũ | MD-15 | PENDING APPROVAL |
 | **MD-38** ⛔ | Alpha tắt quảng cáo rương miễn phí và nhân đôi đồ dân; giữ ba chỗ chỉ hoàn lại. **Cần chọn:** "mỗi ngày" là ngày trong game hay ngày thật | hai chỗ này tạo tài nguyên, lớn hơn khác biệt giữa các kiểu chơi | S | Alpha khác bản phát hành ở hai nút | MD-26 | PENDING APPROVAL |
 | **MD-39** ⛔ | Trần 40 giờ cho B4.3.2, cắt theo mục 13 | B+ dễ phình | 0 | mất một phần SHOULD | MD-01 | PENDING APPROVAL |
@@ -234,19 +234,19 @@ Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; c
 | **MD-01** ⛔ | B | **B+**, có trần giờ và ranh giới | PENDING APPROVAL |
 | **MD-02** ⛔ | 7 cốt truyện, 14 săn | giữ; đủ bộ không bao giờ bắt buộc | PENDING APPROVAL |
 | MD-03 | chuồng 4–5 hạ còn 3 | **hạ theo bậc:** bậc 1 cần chuồng 1, bậc 2–3 cần 2, từ bậc 4 cần 3 | **ĐÃ DUYỆT 29/12/2026** |
-| **MD-04** ⛔ | thú lối an toàn, rương lối dữ | **luân phiên theo bảng**, một mục tiêu mỗi lối | PENDING APPROVAL |
+| **MD-04** ⛔ | thú lối an toàn, rương lối dữ | **luân phiên theo bảng**, một mục tiêu mỗi lối | **ĐÃ DUYỆT 29/12/2026** (master batch), bảng ở [B4324_PLAN](B4324_PLAN.md) mục 1 |
 | **MD-05** ⛔ | bán ngẫu nhiên, 2 khung mới | giữ; khác cả **hình đường** lẫn **loại thưởng**, có điểm neo từng loại | PENDING APPROVAL |
 | MD-06, 07, 08 | hai nơi khác tên; banner và cảnh; vật có việc mới cho phép | giữ (cảnh quanh lưng là SHOULD) | PENDING APPROVAL |
 | MD-09 | 41–42 một lối | **mở chọn đường, không sự kiện** | PENDING APPROVAL |
-| MD-10 | sự kiện từ ngày 10 | giữ, thêm MD-36 | PENDING APPROVAL |
-| MD-11 | rương ghi ô; biến thể ở B4.6 | giữ, thêm **săn có mục tiêu**: Lõi ở đầu đàn, đồ ở rương, thú theo dấu | PENDING APPROVAL |
+| MD-10 | sự kiện từ ngày 10 | giữ, thêm MD-36 | **CHƯA LÀM**: giữ ngày mở sự kiện hiện tại (29/12/2026) |
+| MD-11 | rương ghi ô; biến thể ở B4.6 | giữ, thêm **săn có mục tiêu**: Lõi ở đầu đàn, đồ ở rương, thú theo dấu | **ĐÃ DUYỆT 29/12/2026** (master batch): thẻ và rương ghi rõ ô; biến thể để B4.6 |
 | MD-12 | viền là bậc | giữ | PENDING APPROVAL |
 | MD-13 | rương gỗ giữ nguyên | **thay bằng MD-30** | PENDING APPROVAL |
 | **MD-14** ⛔ | sửa 3 lỗi chính, còn lại B5 | giữ, thêm bảo vệ giao dịch Ngọc và Tháp đồng Cụ Rùa (phụ lục P7) | PENDING APPROVAL |
 | **MD-15** ⛔ | VERSION 3, chuyển một lần | giữ **có điều kiện**: chép gốc, thử chuyển và quay lại, kèm MD-37 | PENDING APPROVAL |
 | MD-16 | sửa hẹp tụt sức mạnh ở B4.5 | giữ việc xem xét **trước Alpha**, chỉ đo ngắn; đụng file đóng băng nên cần cho phép riêng | PENDING APPROVAL |
 | **MD-17** ⛔ | so tốc độ, bậc | **lựa chọn tay luôn thắng**; luật tốc độ chỉ dùng khi chưa từng chọn | PENDING APPROVAL |
-| MD-18, 19 | dạy không chữ; Endgame tối thiểu | giữ | PENDING APPROVAL |
+| MD-18, 19 | dạy không chữ; Endgame tối thiểu | giữ | **ĐÃ DUYỆT 29/12/2026** (master batch): thoại, icon, bàn tay, mũi tên; không bật lại dải chữ; Endgame tối thiểu |
 | MD-20 | bỏ gói +9 cấp, Ngọc thiên trang trí | giữ, chốt trước khi bán thật | PENDING APPROVAL |
 | **MD-21** ⛔ | thử chép asset | **chép hẳn trên SSD, không symlink**, có tiêu chí đạt; không đạt thì tuần tự | PENDING APPROVAL |
 | MD-22, 23 | ngày 2–3 phút; chủ dự án chỉ định máy đo | giữ | PENDING APPROVAL |
