@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  sling: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  sling: bậc 7 nổ rộng bằng bậc 6 (0.7), bậc khác giữ bán kính gốc
+  DAT  sling: giật lan [0, 0, 0, 3, 2, 0, 0, 0]
+  DAT  sling: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  spear: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  spear: bậc 7 nổ rộng bằng bậc 6 (2.7), bậc khác giữ bán kính gốc
+  DAT  spear: giật lan [0, 0, 0, 3, 0, 0, 0, 0]
+  DAT  spear: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  bow: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  bow: bậc 7 nổ rộng bằng bậc 6 (0.7), bậc khác giữ bán kính gốc
+  DAT  bow: giật lan [0, 0, 0, 3, 2, 0, 0, 0]
+  DAT  bow: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  xbow: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  xbow: bậc 7 nổ rộng bằng bậc 6 (1.9), bậc khác giữ bán kính gốc
+  DAT  xbow: giật lan [0, 0, 0, 3, 0, 0, 0, 0]
+  DAT  xbow: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  rang: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  rang: bậc 7 nổ rộng bằng bậc 6 (2.3), bậc khác giữ bán kính gốc
+  DAT  rang: giật lan [0, 0, 0, 3, 0, 0, 0, 0]
+  DAT  rang: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  blow: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc
+  DAT  blow: bậc 7 nổ rộng bằng bậc 6 (2.4), bậc khác giữ bán kính gốc
+  DAT  blow: giật lan [0, 0, 0, 3, 0, 0, 0, 0]
+  DAT  blow: bậc 7 không kèm đất nóng, cháy của bậc 6
+  DAT  sling bậc 5: trúng con đầu, giật sang đúng 2 con kế [1, 1, 1, 0]
+  DAT  bow bậc 5: trúng con đầu, giật sang đúng 2 con kế [1, 1, 1, 0]
+  DAT  sling: bia cách 0.85 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+  DAT  spear: bia cách 2.85 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+  DAT  bow: bia cách 0.85 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+  DAT  xbow: bia cách 2.05 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+  DAT  rang: bia cách 2.45 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+  DAT  blow: bia cách 2.55 m trúng ở bậc 6 và 7, không ở bậc 8 { 55: true, 61: true, 71: false }
+B32: 32 test, 0 hỏng

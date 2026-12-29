@@ -471,7 +471,8 @@
      "trail": "#ff7a24",
      "desc": "Bắn sỏi từng con, nhịp nhanh. Đốt cháy",
      "shot": "pr_ball_5",
-     "element": "fire"
+     "element": "fire",
+     "chain": 2
     },
     {
      "name": "Ná Miệng Núi",
@@ -496,6 +497,7 @@
      "trail": "#5fe0b8",
      "desc": "Bắn sỏi từng con, nhịp nhanh. Bắn kèm viên ngọc tự tìm quái",
      "shot": "pr_ball_7",
+     "radius": 0.7,
      "jade": 1
     },
     {
@@ -609,6 +611,7 @@
      "trail": "#5fe0b8",
      "desc": "Cắm xuống, đau cả vùng. Bắn kèm viên ngọc tự tìm quái",
      "shot": "wp_spear_7",
+     "radius": 2.7,
      "jade": 1
     },
     {
@@ -698,7 +701,8 @@
      "trail": "#ff7a24",
      "desc": "Bắn nhanh, tên bay xa. Đốt cháy",
      "shot": "pr_arrow_5",
-     "element": "fire"
+     "element": "fire",
+     "chain": 2
     },
     {
      "name": "Cung Lưỡi Dung Nham",
@@ -723,6 +727,7 @@
      "trail": "#5fe0b8",
      "desc": "Bắn nhanh, tên bay xa. Bắn kèm viên ngọc tự tìm quái",
      "shot": "pr_arrow_7",
+     "radius": 0.7,
      "jade": 1
     },
     {
@@ -837,6 +842,7 @@
      "trail": "#5fe0b8",
      "desc": "Chậm mà nặng, hất văng cả đám. Bắn kèm viên ngọc tự tìm quái",
      "shot": "pr_bolt_7",
+     "radius": 1.9,
      "jade": 1
     },
     {
@@ -950,6 +956,7 @@
      "trail": "#5fe0b8",
      "desc": "Bay vòng, trúng cả lúc đi lẫn lúc về. Bắn kèm viên ngọc tự tìm quái",
      "shot": "wp_rang_7",
+     "radius": 2.3,
      "jade": 1
     },
     {
@@ -1063,6 +1070,7 @@
      "trail": "#5fe0b8",
      "desc": "Phi tiêu độc, ngấm cả bầy. Bắn kèm viên ngọc tự tìm quái",
      "shot": "pr_dart_7",
+     "radius": 2.4,
      "jade": 1
     },
     {

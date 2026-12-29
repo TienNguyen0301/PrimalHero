@@ -15,7 +15,7 @@ func _ready() -> void:
 	var phan := ""
 	for q in OS.get_cmdline_user_args(): phan = q.trim_prefix("phan=") if q.begins_with("phan=") else phan
 	await _san()
-	for k: String in ["d2_dem", "d2_khac"]:
+	for k: String in ["d2_dem", "d2_khac", "d3"]:
 		if phan == "" or k.begins_with(phan): await call("_" + k)
 	print("B32: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
@@ -80,3 +80,24 @@ func _d2_khac() -> void:
 	for vk: String in ["spear", "rang", "blow"]:  # loại không nảy: một viên, lực đủ
 		_cam(vk, 61, 5); await _dung(DAY); await _nem(vk, 2.2); var goc := float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk) * 0.35
 		ok(ngoc.size() == 1 and absf(ngoc.values()[0] - goc) < 0.01, "%s bậc 7: một viên ngọc, lực %.0f" % [vk, goc])
+
+# ---------------- D3, D4: tiến hoá không mất phần diện vừa có ----------------
+func _d3() -> void:
+	var goc := {"sling": [20, 0.8, 0.0], "spear": [30, 1.6, 2.0], "bow": [18, 0.85, 0.0], "xbow": [36, 1.5, 1.2], "rang": [17, 1.6, 1.6], "blow": [15, 1.8, 1.7]}
+	for vk: String in Data.weapons.fam_order:
+		var f: Dictionary = Data.weapons.fam[vk]; var b := range(1, 9).map(func(t: int) -> Dictionary: return Data.fam_at(vk, t))
+		ok([int(f.base_damage), float(f.cooldown), float(f.radius)] == [int(goc[vk][0]), float(goc[vk][1]), float(goc[vk][2])] and b.all(func(d: Dictionary) -> bool: return d.base_damage == f.base_damage and d.cooldown == f.cooldown), "%s: sát thương gốc, hồi, bán kính gốc giữ nguyên ở mọi bậc" % vk)
+		ok(is_equal_approx(float(b[6].radius), float(b[5].radius)) and [0, 1, 2, 3, 4, 7].all(func(i: int) -> bool: return is_equal_approx(float(b[i].radius), float(f.radius))), "%s: bậc 7 nổ rộng bằng bậc 6 (%.1f), bậc khác giữ bán kính gốc" % [vk, float(b[6].radius)])
+		ok(b.map(func(d: Dictionary) -> int: return int(d.get("chain", 0))) == [0, 0, 0, 3, 2 if vk in ["sling", "bow"] else 0, 0, 0, 0], "%s: giật lan %s" % [vk, b.map(func(d: Dictionary) -> int: return int(d.get("chain", 0)))])
+		ok(not b[6].has("cloud") and b[6].element == f.element, "%s: bậc 7 không kèm đất nóng, cháy của bậc 6" % vk)
+	for vk: String in ["sling", "bow"]:  # con đầu và 3 con nối đuôi sang ngang, cách nhau 2 m: tên không xuyên được theo hướng đó
+		_cam(vk, 41); await _dung([Vector3(0, 0, -3.6), Vector3(2, 0, -3.6), Vector3(4, 0, -3.6), Vector3(6, 0, -3.6)]); await _nem(vk, 1.0)
+		var tr: Array = range(4).map(func(i: int) -> int: return don.filter(func(q: Array) -> bool: return q[0] == i and q[2] == "hit").size())
+		ok(tr == [1, 1, 1, 0], "%s bậc 5: trúng con đầu, giật sang đúng 2 con kế %s" % [vk, tr])
+	for vk: String in Data.weapons.fam_order:  # bia nằm giữa bán kính gốc và bán kính bậc 6
+		var r := float(Data.weapons.fam[vk].radius); var x := r + float(Data.enemy("rock_lizard").radius) + 0.35; var tr := {}
+		for lv in [55, 61, 71]:
+			_cam(vk, lv); await _dung([Vector3(0, 0, -3.6), Vector3(x, 0, -3.6)]); don.clear(); await _nem(vk, 0.7 if Data.is_stone(vk) else (0.75 if vk == "rang" else 1.0))
+			var luc := float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk) * 0.35  # ngọc bậc 7 bay sang con kế: không tính
+			tr[lv] = don.any(func(q: Array) -> bool: return q[0] == 1 and q[2] == "hit" and not (lv == 61 and absf(q[1] - luc) < 1.5))
+		ok(tr[55] and tr[61] and not tr[71], "%s: bia cách %.2f m trúng ở bậc 6 và 7, không ở bậc 8 %s" % [vk, x, tr])

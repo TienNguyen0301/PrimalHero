@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  sling bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+  DAT  sling nảy 0: mỗi phát vẫn trúng ít nhất 1 lượt (1)
+  HONG sling bậc 8, nảy 1: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 2, 0 hồn", "5 phát: đếm 10, 1 hồn", "6 phát: đếm 12, 2 hồn", "12 phát: đếm 24, 4 hồn"]
+  DAT  sling nảy 1: mỗi phát vẫn trúng ít nhất 2 lượt (2)
+  HONG sling bậc 8, nảy 2: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 3, 0 hồn", "5 phát: đếm 15, 2 hồn", "6 phát: đếm 18, 3 hồn", "12 phát: đếm 36, 6 hồn"]
+  DAT  sling nảy 2: mỗi phát vẫn trúng ít nhất 3 lượt (3)
+  HONG sling bậc 8, nảy 3: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 4, 0 hồn", "5 phát: đếm 20, 3 hồn", "6 phát: đếm 24, 4 hồn", "12 phát: đếm 48, 8 hồn"]
+  DAT  sling nảy 3: mỗi phát vẫn trúng ít nhất 4 lượt (4)
+  HONG sling bậc 8, nảy 4: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 5, 0 hồn", "5 phát: đếm 25, 4 hồn", "6 phát: đếm 30, 5 hồn", "12 phát: đếm 60, 10 hồn"]
+  DAT  sling nảy 4: mỗi phát vẫn trúng ít nhất 5 lượt (5)
+  DAT  bow bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+  DAT  bow nảy 0: mỗi phát vẫn trúng ít nhất 1 lượt (2)
+  HONG bow bậc 8, nảy 1: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 2, 0 hồn", "5 phát: đếm 10, 1 hồn", "6 phát: đếm 12, 2 hồn", "12 phát: đếm 24, 4 hồn"]
+  DAT  bow nảy 1: mỗi phát vẫn trúng ít nhất 2 lượt (3)
+  HONG bow bậc 8, nảy 2: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 3, 0 hồn", "5 phát: đếm 15, 2 hồn", "6 phát: đếm 18, 3 hồn", "12 phát: đếm 36, 6 hồn"]
+  DAT  bow nảy 2: mỗi phát vẫn trúng ít nhất 3 lượt (5)
+  HONG bow bậc 8, nảy 3: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 4, 0 hồn", "5 phát: đếm 20, 3 hồn", "6 phát: đếm 24, 4 hồn", "12 phát: đếm 48, 8 hồn"]
+  DAT  bow nảy 3: mỗi phát vẫn trúng ít nhất 4 lượt (6)
+  HONG bow bậc 8, nảy 4: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 5, 0 hồn", "5 phát: đếm 25, 4 hồn", "6 phát: đếm 30, 5 hồn", "12 phát: đếm 60, 10 hồn"]
+  DAT  bow nảy 4: mỗi phát vẫn trúng ít nhất 5 lượt (8)
+  DAT  xbow bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+  DAT  xbow nảy 0: mỗi phát vẫn trúng ít nhất 1 lượt (4)
+  HONG xbow bậc 8, nảy 1: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 2, 0 hồn", "5 phát: đếm 10, 1 hồn", "6 phát: đếm 12, 2 hồn", "12 phát: đếm 24, 4 hồn"]
+  DAT  xbow nảy 1: mỗi phát vẫn trúng ít nhất 2 lượt (6)
+  HONG xbow bậc 8, nảy 2: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 3, 0 hồn", "5 phát: đếm 15, 2 hồn", "6 phát: đếm 18, 3 hồn", "12 phát: đếm 36, 6 hồn"]
+  DAT  xbow nảy 2: mỗi phát vẫn trúng ít nhất 3 lượt (7)
+  HONG xbow bậc 8, nảy 3: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 4, 0 hồn", "5 phát: đếm 20, 3 hồn", "6 phát: đếm 24, 4 hồn", "12 phát: đếm 48, 8 hồn"]
+  DAT  xbow nảy 3: mỗi phát vẫn trúng ít nhất 4 lượt (8)
+  HONG xbow bậc 8, nảy 4: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn ["1 phát: đếm 4, 0 hồn", "5 phát: đếm 20, 3 hồn", "6 phát: đếm 24, 4 hồn", "12 phát: đếm 48, 8 hồn"]
+  DAT  xbow nảy 4: mỗi phát vẫn trúng ít nhất 5 lượt (8)
+  DAT  spear bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+  DAT  rang bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+  DAT  blow bậc 8, nảy 0: 1, 5, 6, 12 phát ra 0, 0, 1, 2 hồn []
+B32: 33 test, 12 hỏng

@@ -1,6 +1,7 @@
 extends Node
 ## Sân đo vũ khí (B3.1): một vũ khí ở ô chính, bia không chết, chạy đúng code đánh của game. Chỉ đo, không đổi gì trong game.
 ## vk=<loại> out=<file.jsonl> [bac=1,..,8] [sc=don,giap,...] [seed=1,2] [giay=20] [bt=tran|ban3|ban5] [kieu=danh|kn] [knlv=3]
+## lv=40,41: đo đúng các cấp này thay cho bac (bậc tự tính từ cấp)
 ## phu=<loại>,<loại>: mang thêm hai món ở ô phụ; nhanh=1: nâng "Bắn nhanh" tối đa và đeo bùa cùng bậc (để xem ba món có giành nhau nhịp ra đòn)
 ## tran: không bàn, không đồ, không nâng cấp, hero không được thưởng "hợp vũ khí" (đặt trống trong bộ nhớ lúc đo).
 const BIA := 1000000000
@@ -30,10 +31,11 @@ func _ready() -> void:
 	var f := FileAccess.open(a.out, FileAccess.WRITE)
 	var vk: String = a.vk; var kieu: String = a.get("kieu", "danh")
 	for bt: String in String(a.get("bt", "tran")).split(","):
-		for bac: String in String(a.get("bac", "1,2,3,4,5,6,7,8")).split(","):
+		for bac: String in (String(a.lv) if a.has("lv") else String(a.get("bac", "1,2,3,4,5,6,7,8"))).split(","):
 			for sc: String in String(a.get("sc", "don,giap,chay,hang6,nhom5,nhom20,bay50,trum")).split(","):
 				for s: String in String(a.get("seed", "1,2")).split(","):
-					var r: Dictionary = await _luot(vk, int(bac), sc, int(s), bt, kieu)
+					var x := int(bac) - 1; var theo: bool = a.has("lv")
+					var r: Dictionary = await _luot(vk, x / 10 + 1 if theo else x + 1, sc, int(s), bt, kieu, x % 10 + 1 if theo else 5)
 					f.store_line(JSON.stringify(r))
 	f.close(); print("XONG ", vk); get_tree().quit()
 
@@ -88,10 +90,10 @@ func _xep(sc: String) -> void:
 		"bay50":  # vây quanh hero, xoắn ốc từ 1,8 m tới 5,5 m
 			for i in 50: var r := sqrt(lerpf(1.8 * 1.8, 5.5 * 5.5, i / 49.0)); var t := i * 2.39996; _cho_bia(Vector3(cos(t) * r, 0, sin(t) * r))
 
-func _luot(vk: String, bac: int, sc: String, s: int, bt: String, kieu: String) -> Dictionary:
+func _luot(vk: String, bac: int, sc: String, s: int, bt: String, kieu: String, cap: int = 5) -> Dictionary:
 	await _don()
 	var knlv := int(a.get("knlv", "3")); var ban: int = {"tran": 0, "ban3": 3, "ban5": 5}[bt]
-	_luu(bac, 5, vk, knlv, ban); seed(s * 7919 + bac)
+	_luu(bac, cap, vk, knlv, ban); seed(s * 7919 + bac)
 	var pl := tw.player; pl.global_position = goc; pl.health.immune = true; pl.move_input = Vector2.ZERO
 	pl.combat.set_physics_process(kieu == "danh"); pl.skill_left = 1e9 if kieu == "danh" else 0.0
 	_xep(sc); dmg = {}; trung = {}
@@ -107,6 +109,6 @@ func _luot(vk: String, bac: int, sc: String, s: int, bt: String, kieu: String) -
 	if kieu == "danh" and pl.combat.shots == 0: push_error("SÂN ĐO HỎNG: không ném phát nào"); print("SCRIPT ERROR sân đo %s bậc %d %s" % [vk, bac, sc]); get_tree().quit(1)
 	var tong := 0
 	for k: String in dmg: tong += int(dmg[k])
-	return {"vk": vk, "bac": bac, "sc": sc, "seed": s, "bt": bt, "kieu": kieu, "knlv": knlv, "giay": giay, "tong": tong, "loai": dmg.duplicate(), "so_bia": bia.size(), "bia_trung": trung.size(),
+	return {"vk": vk, "bac": bac, "cap": (bac - 1) * 10 + cap, "sc": sc, "seed": s, "bt": bt, "kieu": kieu, "knlv": knlv, "giay": giay, "tong": tong, "loai": dmg.duplicate(), "so_bia": bia.size(), "bia_trung": trung.size(),
 		"cu_trung": trung.values().reduce(func(x: int, y: int) -> int: return x + y, 0), "so_nem": pl.combat.shots, "toi_dich": Projectile._shots.duplicate(), "cd_tung_mon": Progress.s.equipped.reduce(func(d: Dictionary, q: String) -> Dictionary: d[q] = Progress.weapon_cd(q); return d, {}), "moi_phat": float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk), "cd": Progress.weapon_cd(vk),
 		"ct_hero_dps": Progress.hero_dps(), "ct_skill_dps": Progress.skill_dps(), "luc_chien": Progress.power(), "kn_hoi": Progress.skill_cd()}

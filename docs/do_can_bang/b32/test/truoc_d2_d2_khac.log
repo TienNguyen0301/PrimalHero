@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ná, nảy 0: choáng ở phát [5, 10], 0 con khác bị choáng thừa
+  HONG ná, nảy 1: choáng ở phát [3, 8], 2 con khác bị choáng thừa
+  HONG ná, nảy 2: choáng ở phát [4, 9], 5 con khác bị choáng thừa
+  HONG ná, nảy 3: choáng ở phát [2, 7, 12], 6 con khác bị choáng thừa
+  HONG ná, nảy 4: choáng ở phát [], 12 con khác bị choáng thừa
+  HONG sling bậc 7, nảy 4: ngọc [106, 106, 106, 106, 106], đúng phải [106, 69, 45, 29, 19]
+  HONG bow bậc 7, nảy 4: ngọc [83, 83, 83, 83, 83], đúng phải [83, 54, 35, 23, 15]
+  HONG xbow bậc 7, nảy 4: ngọc [166, 166, 166, 166, 166], đúng phải [166, 108, 70, 46, 30]
+  DAT  spear bậc 7: một viên ngọc, lực 138
+  DAT  rang bậc 7: một viên ngọc, lực 78
+  DAT  blow bậc 7: một viên ngọc, lực 69
+B32: 11 test, 7 hỏng

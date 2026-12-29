@@ -12,7 +12,7 @@ SETS = [
     ("Sừng Sét", "#9a55e0", {"chain": 3}, "#fff27a", "#c9a6ff", "Giật lan 3 con"),
     ("Than Lửa", "#f0922e", {"element": "fire"}, "#ff9a3a", "#ff7a24", "Đốt cháy"),
     ("Nham Thạch", "#d8423a", {"element": "fire", "radius_add": 0.7, "cloud": 2.5, "gas": "burn"}, "#ff7a3a", "#ff5a24", "Nổ rộng, để lại đất nóng"),
-    ("Ngọc Cổ", "#25b39a", {"jade": 1}, "#7ff0c8", "#5fe0b8", "Bắn kèm viên ngọc tự tìm quái"),
+    ("Ngọc Cổ", "#25b39a", {"jade": 1, "radius_add": 0.7}, "#7ff0c8", "#5fe0b8", "Bắn kèm viên ngọc tự tìm quái"),
     ("Cự Thú", "#f0a08a", {"spirit": 6}, "#ffe08a", "#ffd35a", "Cứ 6 phát, hồn cự thú lao ra"),
 ]
 # giá Vỏ Sò mỗi cấp và số Lõi Thú để tiến hoá lên bậc kế
@@ -38,6 +38,7 @@ NAMES = {
     "blow": ["Ống Tre", "Ống Xương Rỗng", "Ống Nấm Băng", "Ống Sét Cóc", "Ống Khói Lửa", "Ống Lưu Huỳnh", "Ống Sáo Cổ", "Ống Rồng Sấm"],
     "rang": ["Boomerang Gỗ", "Boomerang Xương", "Boomerang Băng", "Boomerang Rìu Sấm", "Boomerang Cánh Lửa", "Boomerang Lưỡi Núi", "Boomerang Nhật Thực", "Boomerang Tê Tê"],
 }
+GIU = {("sling", 5): {"chain": 2}, ("bow", 5): {"chain": 2}}  # hiệu ứng bậc trước giữ lại một phần (B3.2 D4); bậc 7 giữ bán kính nổ của bậc 6 (D3) nằm ngay trong SETS
 SHOT = {"sling": "pr_ball", "bow": "pr_arrow", "xbow": "pr_bolt", "blow": "pr_dart"}  # lao và boomerang bay chính nó
 WAY = {"sling": "Bắn sỏi từng con, nhịp nhanh", "spear": "Cắm xuống, đau cả vùng", "bow": "Bắn nhanh, tên bay xa", "xbow": "Chậm mà nặng, hất văng cả đám", "rang": "Bay vòng, trúng cả lúc đi lẫn lúc về", "blow": "Phi tiêu độc, ngấm cả bầy"}
 
@@ -58,7 +59,7 @@ def build():
         for i, (sn, _c, fx, hit, trail, say) in enumerate(SETS):
             o = dict(name=NAMES[k][i], icon=f"wp_{k}_{i + 1}", model=f"wp_{k}_{i + 1}", tier=i + 1, hit=hit, trail=trail, desc=WAY[k] + (". " + say if say else ""))
             o["shot"] = f"{SHOT[k]}_{i + 1}" if k in SHOT else o["model"]
-            e = dict(fx)
+            e = dict(fx) | GIU.get((k, i + 1), {})
             if k == "blow" and "element" in e: e["also"] = e.pop("element")  # ống thổi luôn có độc, hiệu ứng của bậc cộng thêm
             r = e.pop("radius_add", 0.0)
             if r: o["radius"] = round(f["radius"] + r, 2)
