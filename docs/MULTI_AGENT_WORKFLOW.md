@@ -13,7 +13,18 @@ Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: quy 
 
 Báo cáo phải ghi đúng agent đã chạy thật. Không có công cụ thì ghi là làm tuần tự.
 
-**Cần chủ dự án chốt trước B4.3.1:** model cho từng agent. Quy định chung hiện tại là ưu tiên Sonnet, mỗi nhiệm vụ tối đa một lượt `architect` và một lượt `advanced-reviewer` (Opus). Nếu giữ quy định đó: A–E dùng Sonnet, F dùng lượt `advanced-reviewer`.
+### Model (chủ dự án chốt 29/12/2026)
+
+| Vai trò | Model |
+|---|---|
+| Lead Agent | Opus |
+| Agent A, B, C, D, E, F | Sonnet |
+| `architect` | Opus |
+| `advanced-reviewer` | Opus |
+| Kiểm kê đơn giản, đọc và phân loại dữ liệu | Haiku (`quick-explorer`), chỉ khi phù hợp |
+
+- Công cụ giao việc nhận tên nhóm model `sonnet`, `opus`, `haiku`; `architect`, `advanced-reviewer` đang đặt `opus`, `quick-explorer` đặt `haiku`. Dùng tên nhóm, **không tự điền model ID**; kiểm lại danh sách ngay trước khi chạy và ghi model đã chạy thật vào báo cáo.
+- Mỗi nhiệm vụ tối đa một lượt `architect` và một lượt `advanced-reviewer`. Ở B4.3.1 ưu tiên dành cho kiến trúc và báo cáo tổng hợp.
 
 ## 2. Lead Agent
 
@@ -50,7 +61,15 @@ Baseline SHA của mọi agent: commit B3.2 được nghiệm thu (điền khi b
 - File trung tâm (`progress.gd`, `tribe.gd`, `turtle_world.gd`, dữ liệu dùng chung) có **một owner duy nhất** mỗi đợt. Agent khác cần đổi thì gửi đề xuất cho owner hoặc Lead.
 - Lead tích hợp từng thay đổi, đọc diff, chạy test, xử lý xung đột. Agent báo PASS chưa đủ để merge.
 
-**Việc cần chuẩn bị trước:** `game/` chỉ có trên `checkpoint/game-source` và asset không nằm trong git, nên worktree mới **không chạy được Godot ngay**. Cần dùng chung asset ở dạng chỉ đọc (liên kết) và mỗi worktree một `.godot` riêng. Cách này chưa thử.
+### Backlog kỹ thuật trước B4.3.2: asset dùng chung cho worktree
+
+`game/` chỉ có trên `checkpoint/game-source` và asset lớn không nằm trong git, nên worktree mới **chưa chạy được Godot**. Chỉ ghi nhận, **chưa triển khai, chưa thử**. Hướng ưu tiên nghiên cứu:
+
+- Một kho asset dùng chung, chỉ đọc; nối vào worktree bằng symbolic link hoặc cách tương đương nếu Godot hỗ trợ an toàn.
+- Asset cần sửa thì tách bản riêng, không sửa trong kho chung.
+- Mỗi worktree có source, branch, `.godot`, save và log riêng.
+- Phải kiểm: đường dẫn `res://`, UID, file `.import`, dependency giữa tài nguyên.
+- Không đưa toàn bộ asset lớn lên Git chỉ để chạy Multi-Agent. Không đổi cấu trúc asset khi B3.2 chưa xong.
 
 ## 6. Giới hạn tài nguyên (i5-7500 4 nhân, RAM 16 GB)
 
@@ -61,6 +80,8 @@ Baseline SHA của mọi agent: commit B3.2 được nghiệm thu (điền khi b
 | Godot headless | 1–2 |
 | Regression toàn bộ | 1 |
 | Build game | 1 |
+
+**Trước mọi batch đo dài** phải đạt đủ: script biên dịch được; chạy thử ít nhất một lượt; số liệu ra hợp lệ; không có lỗi import hoặc lỗi runtime nghiêm trọng; có timeout và cách phát hiện tiến trình lỗi. (Rút ra từ B3.2: một lượt đo chạy 23 phút không ra số vì script không biên dịch được.) Bản đo phải là snapshot source riêng, đối chiếu mã băm với commit trước khi dùng số.
 
 Giảm khi thiếu RAM, CPU, I/O. Đo hiệu năng và thời gian thì không chạy việc nặng khác. Không nhân bản asset lớn nếu có cách cách ly an toàn hơn.
 

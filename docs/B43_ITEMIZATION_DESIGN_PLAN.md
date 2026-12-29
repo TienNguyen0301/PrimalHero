@@ -1,4 +1,4 @@
-# B4.3 — Vật phẩm, săn đồ, sưu tầm: phạm vi nghiên cứu
+# B4.3 — Vật phẩm, săn đồ, sưu tầm, map: phạm vi nghiên cứu
 
 Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: chỉ ghi nhận, chưa bắt đầu.** Chưa có phân tích, số liệu hay lựa chọn nào trong tài liệu này.
 
@@ -61,7 +61,16 @@ Từ "sinh tồn phòng thủ nâng cấp tuyến tính" sang kết hợp: sinh 
 
 Không mặc định phải làm tất cả.
 
-### 4.4. So sánh ít nhất ba phương án
+### 4.4. Map, di cư, farm (bổ sung 29/12/2026)
+
+Định hướng nghiên cứu, **chưa phải thiết kế đã duyệt**:
+
+- Độ lặp của map giữa các ngày trong cùng một vùng; map bán ngẫu nhiên.
+- Tính hợp lý của hành trình di cư; khả năng chọn hướng đi của cự thú.
+- Thời gian farm, mật độ tài nguyên, khác biệt gameplay giữa các vùng.
+- Mối liên hệ giữa map, săn đồ và thuần hoá thú.
+
+### 4.5. So sánh ít nhất ba phương án
 
 1. Cải tiến tối thiểu hệ thống hiện tại.
 2. Thêm độ hiếm và săn đồ ở mức vừa phải.
