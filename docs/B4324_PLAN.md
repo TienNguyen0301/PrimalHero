@@ -1,6 +1,6 @@
 # B4.3.2.4 — Kế hoạch: mục tiêu và thưởng theo loại
 
-Lập trên commit `aafd84a`, 29/12/2026, agent Planning (Sonnet, chỉ đọc); Lead đã đối chiếu các khẳng định chính với source và sửa một chỗ (`_loot`). **Chỉ là kế hoạch: chưa viết code `.4`, chưa chạy Godot, chưa quyết định nào được chốt.** Nhãn: **FACT** đọc từ code, dữ liệu hoặc tính từ dữ liệu · **ESTIMATE** ước tính · **HYPOTHESIS** cần kiểm chứng · **ĐỀ XUẤT** chờ chủ dự án.
+Lập trên commit `aafd84a`, 29/12/2026, agent Planning (Sonnet, chỉ đọc); Lead đã đối chiếu các khẳng định chính với source và sửa một chỗ (`_loot`). **Đã triển khai ngày 29/12/2026: [báo cáo](B432_IMPLEMENTATION_REPORT.md) mục 15; chỗ nào khác nhau thì theo báo cáo.** Phần dưới giữ nguyên lúc lập kế hoạch. Nhãn: **FACT** đọc từ code, dữ liệu hoặc tính từ dữ liệu · **ESTIMATE** ước tính · **HYPOTHESIS** cần kiểm chứng · **ĐỀ XUẤT** chờ chủ dự án.
 
 ## 0. Cần xem trước
 

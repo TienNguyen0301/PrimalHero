@@ -1,4 +1,4 @@
-# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`, `.3`
+# B4.3.2 — Báo cáo triển khai `.0` tới `.8`
 
 Chủ dự án duyệt ngày 29/12/2026: phương án B+ có điều kiện, **chỉ** `.0` và `.1`, dừng sau `.1`. Gốc thiết kế `ad0aafd`, gameplay gốc `65bcf4a`. Thiết kế: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md).
 
@@ -844,3 +844,180 @@ Tối đa hai luồng sửa source cùng lúc: UI & Rewards chỉ bắt đầu s
 - `_hammer` chưa sửa, ngoài phạm vi.
 - **MD-32:** thưởng Dê Núi (+1 món mỗi mỏ, trần 10 mỗi ngày) đã ở trong code từ `618bab4` (`.1`) dù MD-32 còn chờ duyệt. Batch này không đụng tới. Cần chủ dự án duyệt bù hoặc bảo gỡ trước khi bật `trail`, vì khi đó Dê Núi có từ Chuồng 1.
 - ESTIMATE: `.4` thêm khoảng 11 node, chưa có code.
+
+## 15. Batch lớn: Gate A F-4323A-04, `.4`, `.6`, `.7`, `.8` (29/12/2026)
+
+Trên `a4db891`. Source game chốt ở `b53a976`; sau đó chỉ có test và tài liệu. Không push, không merge `main`, không dựng web, không đổi combat, vũ khí, trang bị, lịch đêm. `schema_version` vẫn 3. Bốn công tắc `trail`, `vein`, `alpha`, `chest` trong `poi.json` **đều `false`**; chỉ bật trong bộ nhớ của test và bot. **Dừng chờ reviewer nghiệm thu.**
+
+### 15.1 Commit
+
+| Commit | Nội dung |
+|---|---|
+| `6584e1a` | Gate A: F-4323A-04 |
+| `eb0fdf4` | Khung chung: kế hoạch ngày, dữ liệu mục tiêu, móc trong `turtle_world` |
+| `227c05d` | Quyết định đã duyệt vào Master Design |
+| `236d94d` | `.6` thoại sáng một lần; `.7` thoại kết |
+| `930c9e6` | `.4` mạch, rương, đầu đàn lớn trên bản đồ; dấu chân theo lối D |
+| `a9e4944` | `.6` mũi tên thôi ép xây từ vùng 2, ẩn Nạp, huy hiệu tab Thú |
+| `ce89817` | Test `.4` viết trước khi có luật (đỏ) |
+| `053da63` | `.7` nhãn "Chơi tự do", trần thưởng đêm, test cuối |
+| `228e4f2` | `.4` bảng ngày, luật từng lối, thưởng, thẻ chọn đường |
+| `4148cbf` | `.7` đồ mọc 46+ ngang vùng 5, chặn thưởng đêm khi kinh tế mới bật |
+| `e34d2ac` | Test: `shut()` hết lặp vô hạn |
+| `564b9bd`, `a1b6181` | Bot bốn kiểu chơi |
+| `120269a` | Gate A: bản lưu mất ngày, ví hoặc số sai kiểu; trả lại bản thật khi file chính hỏng một phần |
+| `54b3bbc` | `.4` mỏ nhỏ theo hệ số lối thường |
+| `905e18f`, `5b4deab` | Test quay lui kiểu mới; mục tiêu ở ngày sự kiện và tới ngày 75 |
+| `b88f5bb` | `.6` ẩn Ưu đãi và Nạp trên HUD tới trùm đầu, huy hiệu nút Nhân vật và thẻ đường |
+| `b53a976` | `.4` lối mạch ngày 29 hiện hai việc gom trùng nhau |
+| `4885efd` | Test đếm node nhận tham số rỗng của `ph_test.sh` |
+
+### 15.2 Gate A: F-4323A-04 (FACT)
+
+| Tình huống | Trước | Nay |
+|---|---|---|
+| `tame_v` 2, thiếu `mounts`, `rua.tamed` hoặc `tgear`, `.bak` lành | coi là lành, `save()` đè lên `.bak` | hỏng: đọc `.bak`, cất file hỏng, không đè `.bak` |
+| Bản cũ thật (`tame_v` dưới 2), thiếu các khoá đó | chuyển đổi | vẫn chuyển đổi |
+| `tamed` không phải danh sách, có phần tử sai kiểu, lạ hoặc trùng | đếm sai mốc Lõi | hỏng, xử lý như trên |
+| Hỏng một phần, không có `.bak` lành | vào chơi bằng tiến trình đã mất | **khoá ghi**, không tự vào chơi; giữ nguyên file gốc; người chơi phải tự chọn |
+| Báo "đã cất" | báo cả khi chép lỗi | chỉ báo khi chép xong và đọc lại đúng |
+| Mất `rua.day` hoặc `wallet.gold`, số sai kiểu (`null`, chữ) | coi là lành, hoặc vỡ rồi lặng lẽ về bản mới | hỏng, xử lý như trên |
+
+Hai dòng cuối bảng do `advanced-reviewer` và Lead tìm thêm. Test `test_b43_khoa` đọc lại nội dung file trên đĩa: trước sửa hỏng 173/300, sau sửa 500 kiểm, 0 hỏng.
+
+**Giới hạn còn lại:** `rua.build` có giá trị con sai kiểu chưa được kiểm.
+
+### 15.3 `.4` Mục tiêu và thưởng (FACT)
+
+- **Một nguồn duy nhất:** `Tribe.plan_day` tính, `set_today` chốt vào `rua.today` sau quà sáng; thẻ, bản đồ và thưởng đều đọc từ đó. Mở lại cùng ngày không tính lại. Không dùng RNG chung.
+- **Bảng 1–45** khớp `B4324_PLAN.md` từng ô: 29 ngày hai lối, 20 D, 14 M, 16 R, 8 A. **46–75** theo chu kỳ sáu ngày; hai lối không bao giờ cùng loại.
+- **Dự phòng:** D hết con thì M, lối kia đã M thì R. R hết ô cần nâng thì M; lối kia đã M thì giữ R và đổi hai món thành Vỏ Sò. Không bao giờ chuyển thành A.
+- **Công tắc:** kinh tế mới chỉ chạy khi `vein`, `alpha`, `chest` cùng bật. Tắt một cái: 7.200 bản ghi luật ngày trùng từng byte với bản khung, 254 bản đồ × 14 tổ hợp trùng md5 với `.3`.
+
+| Loại | Gỗ, đá | Trang bị | Lõi | Khác |
+|---|---|---|---|---|
+| D dấu chân | như lối thường | – | theo MD-25 | thú |
+| M mạch | loại thiếu ×2, loại kia ×0,8 | – | – | |
+| R rương | như lối thường | 2 lượt vào ô ghi trên thẻ | – | 20 Vỏ Sò |
+| A đầu đàn lớn | như lối thường | – | +2 | tách khỏi lợn đầu đàn |
+
+Không loại nào hơn loại khác ở mọi cột. Tổng mỏ đo trên bản đồ thật so với lối thường: D 1,00; R 0,996–1,004; A 0,996–1,008; M 0,77–2,09 tuỳ loại gỗ hay đá.
+
+**Tự chọn, ngoài chữ của kế hoạch:** trần quái một bản đồ tăng 24 → 40 để đầu đàn không đẩy mất quái thường (tắt công tắc thì không đổi); gục ở lối R rồi xuống lại vẫn mở được rương một lần nhưng mất chấm chỉ đường.
+
+### 15.4 `.6` Dạy chơi (FACT)
+
+- Thoại sáng một lần cho: chọn đường, từng loại D, M, R, A (vì sao nên chọn), theo dấu thú, điểm kỹ năng, tiến hoá, lò rèn, đổi thú. Cờ ghi cùng mốc sáng nên mở lại không lặp.
+- Từ vùng 2 mũi tên chỉ gợi ý công trình **mới**, không ép thứ tự và không ép nâng cấp (MD-34).
+- Ưu đãi và Nạp ẩn tới khi hạ trùm đầu, cả trong màn lẫn trên HUD. Huy hiệu "!" ở nút Nhân vật, tab Thú, thẻ đường. Không thêm dải chữ.
+- **Cần chủ dự án xác nhận:** các câu dạy hệ thống chung (kỹ năng, tiến hoá, lò rèn, đổi thú) hiện cả khi bốn công tắc tắt, theo MD-18. "!" ở nút Nhân vật chỉ có trên thanh ngoài màn chơi.
+
+### 15.5 `.7` Endgame (FACT)
+
+- Hạ trùm cuối: thoại kết, chuyển sang "Chơi tự do". Không đòi đủ 21 thú.
+- Ngày 46+ vẫn có bản đồ và hai lối; thú chưa bắt vẫn ra trên lối D cho tới khi hết.
+- Khi kinh tế mới bật: đồ mọc sẵn bằng vùng 5; phần Vỏ Sò đêm tăng theo ngày dừng ở mức ngày 45 (`shop.json` `earn.night_cap`). Tắt thì y như `.3`.
+- Không có vùng, trùm hay chế độ mới. **Sổ bộ lạc (SHOULD): hoãn.**
+
+### 15.6 Đỏ trước, xanh sau (FACT)
+
+| Bộ | Trước | Sau |
+|---|---|---|
+| `b43_khoa` (Gate A) | hỏng 173/300; thêm ca ngày, ví, số `null` thì `SCRIPT ERROR` | 500 kiểm, 0 hỏng |
+| `b43_rot` (bảng ngày) | hỏng 77 | 103, 0 hỏng |
+| `b43_reward` (thưởng) | hỏng 97; mỏ nhỏ lệch 5/22 bản đồ | 132, 0 hỏng |
+| `b43_poi4` (mục tiêu trên bản đồ) | hỏng 11/19 | 40, 0 hỏng |
+| `b43_nut` (node) | hỏng 4/7 | 64, 0 hỏng |
+| `b43_day` (dạy chơi) | hỏng 5/10, 2/7, 6/11, 5/14 theo phần | 55, 0 hỏng |
+| `b43_luat` (hai việc gom) | hỏng 1: ngày 29 | 24, 0 hỏng |
+
+### 15.7 Regression, quay lui, node trên source cuối (FACT)
+
+- **Regression `4885efd`: 96 phần, 4.883 kiểm, 0 hỏng, không có `SCRIPT ERROR`.** Mã băm `game/scripts`, `data`, `scenes`, `tests` trước và sau khi chạy giống nhau. Gồm Gate A, Gate B và mọi bộ cũ. Lần `.3`: 87 phần, 3.886 kiểm.
+- Lượt trước trên `b88f5bb`: 95 phần đạt, `b43_nut` vỡ vì `ph_test.sh` truyền tham số rỗng (lỗi test, đã sửa).
+- **Quay lui** `.1` và `.3`: mỗi bản ghi 17, đọc 225, mở lại 225 kiểm, 0 hỏng, trên source cuối. Bản lưu do game chơi thật tạo ra: 38 + 3 + 3 mỗi bản, 0 hỏng, chạy trên `b88f5bb` (bản sửa sau đó không đụng bản lưu).
+- Code cũ bỏ `rua.today`; bản mới mở lại thì tính lại. **Giới hạn:** nhận thưởng mục tiêu, quay về code cũ rồi lên lại trong cùng một ngày thì cờ đã nhận bị mất.
+- **Node:** đỉnh khi bật 582 (Rồng Sấm, Hươu, ngày 57), dưới 700. `.4` thêm nhiều nhất **6** trên một bản đồ, ngân sách 30. Không kể quái.
+
+| Cự thú | Rùa | Voi | Tê Tê | Ba Sừng | Rồng Sấm | Hươu |
+|---|---|---|---|---|---|---|
+| Đỉnh khi bật | 558 | 510 | 538 | 572 | 582 | 582 |
+
+Lỗi engine trong nhật ký, đều có từ trước batch: `Parameter "material" is null` (`harvest.gd:65`, chỉ khi chạy không màn hình) và `Lambda capture at index 0 was freed` (ban đêm; có trong cả 13 nhật ký bot `.3`). Chưa tìm nguồn cái thứ hai.
+
+### 15.8 Bot bốn kiểu chơi, ba seed, ngày 1–55 (FACT)
+
+Không quảng cáo, không cửa hàng, bốn công tắc bật trong bộ nhớ. Chạy trên `5b4deab`, trước commit giao diện `b88f5bb` và bản sửa việc gom ngày 29 (`b53a976`).
+
+**12/12 lượt tới hết ngày 55.** Không lượt nào kẹt, không về trễ, không `SCRIPT ERROR`. Thua liền tại **cùng một đêm** nhiều nhất 1 lần (cho phép 5).
+
+| Kiểu | Đêm thua ngày 1–45 (3 lượt) | Đêm thua ngày 46–55 (3 lượt, 30 đêm) | Lực ngày 45 | Lực ngày 55 | Thú ngày 55 | Phút game mỗi lượt |
+|---|---|---|---|---|---|---|
+| A thám hiểm | 5 | 6 | 9.475 | 7.740 | 21 | 125–128 |
+| B thợ săn | 3 | 19 | 14.470 | 8.787 | 21 | 112–116 |
+| C xây dựng | 9 | 8 | 8.900 | 8.736 | 8 | 117–130 |
+| D thuần thú | 5 | 2 | 9.511 | 9.314 | 21 | 117–122 |
+
+**Vòng xoáy thua sau ngày 45: 35/120 đêm thua, có lượt thua 6 ngày liền** (B seed 23, C seed 23). Mỗi đêm là một đêm khác nhau nên không phạm ngưỡng "năm lần tại một đêm", nhưng người chơi sẽ thấy như bị kẹt.
+- Nguyên nhân đọc được từ nhật ký: thua một đêm thì cả làng hỏng, tiền sửa ăn hết gỗ đá, lực tụt (ví dụ 15.040 → 8.336), đêm sau thua tiếp.
+- **Không do kinh tế mới.** Đối chứng 4 seed, cùng một bản lưu ngày 46 của kiểu B: bật thua 20/40 đêm, tắt thua 24/40. Mẫu nhỏ, chỉ một kiểu chơi, nên chỉ kết luận được là không thấy kinh tế mới làm tệ hơn.
+- Không chỉnh thông số nào.
+
+**Số lần chọn và xong mục tiêu:**
+
+| Kiểu | D | M | R | A |
+|---|---|---|---|---|
+| A | 42/42 | 21/21 | 54/54 | – |
+| B | 42/42 | – | 42/42 | 33/33 |
+| C | 2/2 | **73/111** | – | – |
+| D | 42/42 | – | 54/54 | 21/21 |
+
+Kiểu C xong mạch 73/111: đã soi kỹ seed 7 (9/35), do bot không xây Kho nên bao chỉ 30 món trong khi việc đòi 80–160. Kiểu A có Kho thì xong hết.
+
+**Tăng trung bình mỗi ngày theo loại lối** (bỏ ngày thua; đã trừ phần tiêu nên Lõi âm là do tiêu):
+
+| Loại | Số ngày | Lõi | Cấp trang bị | Thú | Vỏ Sò | Giây game |
+|---|---|---|---|---|---|---|
+| D | 116 | −1,57 | +3,74 | **+1,00** | +15 | 131 |
+| M | 117 | −0,02 | +2,12 | +0,03 | +183 | 141 |
+| R | 132 | **+1,10** | **+5,67** | +0,02 | **+305** | 135 |
+| A | 47 | +0,83 | +3,19 | 0 | +133 | 131 |
+
+Không loại nào thắng mọi cột: R không cho thú và không thêm gỗ đá; thú chỉ có ở D; gỗ đá nhiều nhất ở M (theo luật và số đo mỏ, 15.3). Lưu ý: bảng này lẫn thói quen tiêu của từng kiểu bot, nên **không** dùng để so giá trị Lõi hay Vỏ Sò của từng loại. R đáng theo dõi khi chơi tay vì đứng đầu ba cột.
+
+**Thú sau ngày 45:** kiểu A, B, D đều đủ 21 con; `b43_cuoi` kiểm rằng sau ngày 45 vẫn bắt được đủ 14 con dấu chân, hết con thì lối D chuyển loại.
+
+Số thô: `do_can_bang/b432/thu_b4/` (`bot_12_luot.txt`, `bot_bang.md`, `doi_chung_46_55.txt`, `node_sau_cu_thu.txt`, `regression_cuoi.txt`, `quay_lui_cuoi.txt`).
+
+### 15.9 Kết quả từng agent
+
+| Agent | Việc | Kết quả |
+|---|---|---|
+| Lead (Opus) | bản lưu, khung chung, `turtle_world`, tích hợp, regression, tài liệu | các commit trên |
+| A (Sonnet) | bảng ngày, luật, thưởng, thẻ | `228e4f2`; tự báo mỏ nhỏ ăn theo hệ số bù |
+| B (Sonnet) | mục tiêu trên bản đồ | `930c9e6` |
+| C (Sonnet) | dạy chơi, HUD, huy hiệu | `a9e4944`, `b88f5bb` |
+| D (Sonnet) | Endgame | `053da63` |
+| E (Sonnet) | test viết trước, đối chiếu công tắc tắt | `ce89817` |
+| F (Sonnet) | bot, công cụ đo | `564b9bd`, `a1b6181` |
+| `advanced-reviewer` (Opus, chỉ đọc) | bản lưu và thưởng, một lượt | hai lỗi bản lưu, đã sửa ở `120269a` |
+
+Không dùng `architect`. Tối đa hai luồng sửa source cùng lúc, ba Godot cùng lúc.
+
+### 15.10 MUST, SHOULD
+
+- **MUST xong:** F-4323A-04; `.4`; `.6`; `.7` tối thiểu; `.8` phần tự động.
+- **SHOULD hoãn:** Sổ bộ lạc. **Không làm theo yêu cầu:** MD-27, MD-33, MD-35, MD-10, MD-36, biến thể trang bị.
+
+### 15.11 Chưa kiểm và rủi ro
+
+- **Chưa kiểm:** chơi tay, điện thoại thật, bản web, FPS trên thiết bị. Chưa có ai đánh giá các mục tiêu có vui không. Việc cần làm: [B432_TEST_PLAN](B432_TEST_PLAN.md).
+- Lối mạch đòi gom 80–160 món một loại như số có sẵn của `.3`. Không xây Kho (bao 30) thì không xong được việc ngày, dù vẫn mang về đủ bao.
+- Lỗi có từ trước, chưa sửa: thông báo nhặt trang bị gọi icon `gold` không tồn tại; `_hammer` khi vào đêm trùm giữa lúc gõ búa.
+
+### 15.12 Cần chủ dự án quyết
+
+1. **Vòng xoáy thua sau ngày 45** (15.8): giữ, hay giảm tiền sửa khi thua, hay để làng không hỏng hết?
+2. **Đầu đàn lớn hơi yếu:** hero mẫu bất tử hạ trong 1–10 giây. Đề xuất `goal.A.hp: 2.0` (code đã đọc khoá này). Chưa áp dụng.
+3. Các câu dạy hệ thống chung hiện cả khi công tắc tắt (15.4): giữ hay không?
+

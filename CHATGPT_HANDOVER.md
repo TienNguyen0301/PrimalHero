@@ -4,45 +4,46 @@ Cập nhật 29/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/ga
 
 ## Đang ở đâu
 
-- **Vừa xong:** toàn bộ B4.3.2.3 (Gate A bổ sung, dấu chân, chọn thú, thưởng, Gate B) trên baseline `3e161ab`. Các commit **chỉ có ở máy, chưa push**; review theo patch gửi kèm. Đang **dừng chờ nghiệm thu**.
-- **Chưa làm:** `.4` trở đi, mới có [kế hoạch](docs/B4324_PLAN.md). Chưa dựng lại bản web nào.
-- `trail` trong `game/data/poi.json` vẫn `false`; dấu chân chỉ bật trong bộ nhớ của test. `schema_version` vẫn 3.
+- **Vừa xong:** toàn bộ MUST còn lại của B4.3.2 trên baseline `a4db891`: F-4323A-04, `.4` mục tiêu và thưởng, `.6` dạy chơi, `.7` Endgame, `.8` kiểm thử tự động. Các commit **chỉ có ở máy, chưa push**; review theo patch gửi kèm. Đang **dừng chờ nghiệm thu**.
+- Bốn công tắc `trail`, `vein`, `alpha`, `chest` trong `game/data/poi.json` đều `false`; chỉ bật trong bộ nhớ của test. `schema_version` vẫn 3.
+- **Chưa làm:** chơi tay, điện thoại, web, FPS thiết bị thật. Chưa sang B4.4, B4.5. Chưa dựng bản web.
 
 ## Cần review gì
 
-1. **F-4323A-02, F-4323A-03** (`7b03bf2`, `349f275`), `game/scripts/save/save_store.gd`: `_whole`, `_state`, `_look`, `load_save`, `save`. Có đường nào còn đè `.bak` lành không?
-2. **Vòng dấu chân** (`d914afe`), `game/scripts/turtle/hunt_poi.gd`: về trễ, gục, chuyển ngày có lọt thú không?
-3. **Thưởng MD-25** (`0e48786`), `Progress.tame`, `_tame_pay`: có đường nào thưởng hai lần, hoặc thưởng xuống đĩa trước mốc sáng?
-4. **Lỗi sang sáng** (`35ebf76`), `turtle_main.gd` `_quiet_fade`: lỗi có từ trước, ngoài danh sách yêu cầu, để riêng một commit.
+1. **F-4323A-04** (`6584e1a`, `120269a`), `save_store.gd` `_whole`, `validate`, `put_back`; `turtle_boot.gd`: còn đường nào đè `.bak` lành, hoặc vào chơi bằng tiến trình đã mất không?
+2. **Kế hoạch ngày** (`228e4f2`), `tribe.gd` `plan_day`, `set_today`: thẻ, bản đồ, thưởng có luôn đọc cùng một nguồn không? Mở lại cùng ngày có đổi không?
+3. **Thưởng** (`228e4f2`, `54b3bbc`), `progress.gd` `route_pay`, `gear_roll`; `tribe.gd` `_by_kind`: có đường nào nhận hai lần hoặc sai loại không?
+4. **Công tắc tắt:** hành vi có đúng như `.3` không?
+5. **Endgame** (`053da63`, `4148cbf`): ngày 46+ có cụt không, thưởng đêm có trần không?
 
-## Cần quyết định
+## Cần chủ dự án quyết
 
 | Việc | Đang làm | Vì sao cần hỏi |
 |---|---|---|
-| Bản lưu hỏng một phần, không có `.bak` lành | vẫn vào chơi, cờ trùm trống, file gốc cất riêng, có báo | cách khác là khoá hẳn |
-| Lối nào có dấu chân | lối an toàn của mọi ngày hai lối | MD-04 chưa duyệt |
-| MD-32, thưởng Dê Núi | đã có trong code từ `.1`, chưa duyệt | duyệt bù hoặc gỡ trước khi bật `trail` |
-| Trước khi làm `.4` | – | MD-04, MD-28, MD-29, MD-11 và luật tắt một phần công tắc |
+| Vòng xoáy thua sau ngày 45 | giữ nguyên | bot thua 35/120 đêm, có lượt 6 ngày liền; có sẵn từ trước, không do kinh tế mới |
+| Đầu đàn lớn hơi yếu | giữ nguyên | đề xuất `goal.A.hp: 2.0`, chưa áp dụng |
+| Câu dạy hệ thống chung hiện cả khi công tắc tắt | đang hiện, theo MD-18 | xác nhận giữ hay không |
 
 ## Bằng chứng
 
 | Kiểm | Kết quả |
 |---|---|
-| Gate A bổ sung | đỏ trước 36/63 và 56/213, sau sửa 0 |
-| 9 ca migration | xanh; ca 6 và ca 9 bằng gameplay thật |
-| Gate B | xanh; chơi thật trên cả sáu cự thú |
-| Bot ưu tiên Chuồng 3, 3 seed, bật và tắt dấu chân | Chuồng 3 ngày 7–8, hạ Thạch Vương ngày 13, không kẹt |
-| Đỉnh node | 586, dưới 700; `.3` thêm 18–22 node |
-| Regression source cuối | 87 phần, 3.886 test, 0 hỏng, 0 `SCRIPT ERROR` |
+| Regression source cuối (`4885efd`) | 96 phần, 4.883 kiểm, 0 hỏng, 0 `SCRIPT ERROR` |
+| Gate A | `b43_khoa` đỏ trước 173/300, nay 500 kiểm, 0 hỏng |
+| Bảng mục tiêu | ngày 1–45 khớp từng ô, 46–75 đúng chu kỳ |
+| Quay lui `.1`, `.3` | 0 hỏng, cả bản lưu mẫu lẫn bản chơi thật |
+| Bot bốn kiểu × ba seed, ngày 1–55 | 12/12 tới ngày 55; thua liền tại một đêm nhiều nhất 1 |
+| Node sáu cự thú | đỉnh 582, dưới 700; `.4` thêm nhiều nhất 6 |
 
-Chi tiết: [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 14. Số thô: [thu_b/](docs/do_can_bang/b432/thu_b/).
+Chi tiết: [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15. Số thô: [thu_b4/](docs/do_can_bang/b432/thu_b4/). Việc kiểm tiếp: [kế hoạch kiểm thử](docs/B432_TEST_PLAN.md).
 
 ## Rủi ro còn lại
 
-- Chưa chơi bằng tay, chưa thử trên điện thoại và web.
-- Bầy canh gần như không gây nguy hiểm (máu thấp nhất 92%).
-- Quay về code `.1` chơi tiếp rồi lên thẳng bản bật dấu chân thì có thể thiếu con vừa mở mà chưa sang sáng.
-- Lỗi có từ trước, chưa sửa: đang gõ búa mà vào đêm trùm rồi sang cự thú mới thì `_hammer` báo lỗi script.
+- Chưa ai chơi tay các mục tiêu mới.
+- Bot chạy trên `5b4deab`, trước commit giao diện `b88f5bb` và bản sửa việc gom ngày 29 `b53a976`.
+- Nhận thưởng mục tiêu, quay về code cũ rồi lên lại trong cùng một ngày thì cờ đã nhận bị mất.
+- `rua.build` có giá trị con sai kiểu chưa được kiểm.
+- Lỗi có từ trước, chưa sửa: `_hammer` khi vào đêm trùm giữa lúc gõ búa; `Lambda capture … freed` ban đêm; icon `gold` không tồn tại trong thông báo nhặt trang bị.
 
 ## Luật giữ nguyên
 

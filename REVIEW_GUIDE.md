@@ -30,10 +30,12 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `0f0d1d1` | **B4.3.2.2**: bốn khung bản đồ, rặng chắn, hai lối ngày 41–42, gộp lưới cây đá | `git diff 1d8cb6c 0f0d1d1 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 9 |
 | `493d503` | **Kiểm chứng bổ sung `.2`**: đo node lúc khai thác, sửa lỗi gỡ nhầm vật cản khi cứu người, kế hoạch `.3`. Lúc này cổng 700 chưa đạt từ ngày 46 | `git diff 0f0d1d1 493d503 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 10, 11 |
 | `c39a457` | **Phương án A**: gỡ hẳn mảnh cây, đá, thạch anh đã diễn xong. Đỉnh ngày chơi thật 713 → 585. **Dừng chờ review** | `git diff 493d503 c39a457 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 12, [bàn giao](CHATGPT_HANDOVER.md) |
+| `a4db891` | **B4.3.2.3**: dấu chân, chọn thú, thưởng MD-25, Gate A và B | `git diff c39a457 a4db891 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13, 14 |
+| `4885efd` | **Batch `.4`, `.6`, `.7`** và F-4323A-04. Công tắc vẫn tắt. **Dừng chờ review** | `git diff a4db891 4885efd -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15 |
 
-B+ được duyệt có điều kiện ngày 29/12/2026; đã được phép làm `.0`, `.1`, `.2` của B4.3.2; `.3` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
+B+ được duyệt ngày 29/12/2026; toàn bộ MUST còn lại của B4.3.2 đã làm xong, chờ nghiệm thu. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
-Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
+Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Chưa làm, theo thứ tự ([quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)): B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 
@@ -68,6 +70,10 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 - **`.1`:** `data/shop.json`, `data/mounts.json`, `progression/progress.gd`, `turtle/turtle_world.gd` (`end_night`, `_bronze`, `_chop`), `turtle/tribe.gd` (`ad_ok`, `mine_more`), `turtle/shop_screen.gd`, `ui/kit_screen.gd`, `tests/test_b43_exploit.gd`.
 - **`.2`:** `data/layouts.json`, `turtle/hunt_map.gd`, `turtle/tribe.gd` (`needs_route`, `cave_def`, `free_def`, `_first`), `turtle/zones.gd` (`_more`), `turtle/harvest.gd` (`_whole`, `_open`), `tests/test_b43_tuyen.gd`, `test_b43_ro.gd`, `test_b43_khai.gd`, `test_b43_dinh.gd`, `test_b43_manh.gd` (phương án A).
 - **`.3-A`:** `save/save_store.gd` (`_look`, `_hold_tame`, `_to_herd`), `progression/progress.gd` (`_herd_in`), `turtle/tribe.gd` (`mount_cond`, `by_trail`), `data/mounts.json` (`trail`), `tests/test_b43_thu.gd`, `b43_quay_lui.gd`, `tests/luu_thu/`.
+- **`.4`:** `turtle/tribe.gd` (`plan_day`, `set_today`, `_by_kind`, `_add_foes`, `few_n`), `turtle/hunt_poi.gd`, `turtle/zones.gd`, `progression/progress.gd` (`gear_slot`, `gear_roll`, `route_pay`), `turtle/route_screen.gd`, `data/poi.json`, `tests/test_b43_rot.gd`, `test_b43_reward.gd`, `test_b43_poi4.gd`, `test_b43_luat.gd`, `test_b43_nut.gd`.
+- **`.6`:** `turtle/turtle_world.gd` (`_morning_talk`), `turtle/turtle_guide.gd`, `turtle/turtle_hud.gd`, `ui/kit_screen.gd`, `data/turtle.json`, `tests/test_b43_thoai.gd`, `test_b43_day.gd`.
+- **`.7`:** `turtle/tribe.gd` (`free_def`), `progression/progress.gd` (`night_pay`), `data/shop.json` (`night_cap`), `turtle/journey_screen.gd`, `tests/test_b43_cuoi.gd`.
+- **F-4323A-04:** `save/save_store.gd` (`_whole`, `validate`, `put_back`), `turtle/turtle_boot.gd`, `tests/test_b43_khoa.gd`.
 - Test: `bash tools/ph_test.sh b43_save`, `b43_thu`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)

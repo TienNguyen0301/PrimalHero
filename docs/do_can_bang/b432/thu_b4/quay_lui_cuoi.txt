@@ -1,0 +1,12 @@
+q1d_ql1 rc=0/0
+q1d_ql2 rc=0/0
+q1d_ql3 rc=0/0
+QUAY_LUI ghi: 17 test, 0 hỏng
+QUAY_LUI doc: 225 test, 0 hỏng
+QUAY_LUI lai: 225 test, 0 hỏng
+q3d_ql1 rc=0/0
+q3d_ql2 rc=0/0
+q3d_ql3 rc=0/0
+QUAY_LUI ghi: 17 test, 0 hỏng
+QUAY_LUI doc: 225 test, 0 hỏng
+QUAY_LUI lai: 225 test, 0 hỏng
