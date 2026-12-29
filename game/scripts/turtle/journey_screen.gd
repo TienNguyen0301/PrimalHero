@@ -11,6 +11,7 @@ var _line: PackedVector2Array  # điểm rải đều dọc đường, từ ngà
 var _cut: int = 0  # số điểm đã đi qua
 
 static func locked(k: int) -> bool: return k > RouteMap.stage_of(Tribe.script_day())  # vùng chưa tới thì khóa
+static func here_note() -> String: return "Chơi tự do" if Tribe.stage() == 6 else "Đang ở đây"  # nhãn vùng đang đứng; đi hết hành trình thì không còn "đang đi" đâu nữa
 
 func build() -> void:
 	wallet = false; frame("Bản đồ", "map", true, "journey"); RouteMap.zoom = clampf((body.get_parent() as Control).size.y * SHARE / 1100.0, 1.0, 1.3); var day := Tribe.script_day()
@@ -68,7 +69,7 @@ func _tag(p: Vector2, a: String, b: String, off: bool) -> void:  # nhãn hai dò
 func _plate(k: int, here: int) -> void:  # biển tên chặng ở góc trái trên mỗi khung cảnh
 	if locked(k): _lock(k); return
 	var y := RouteMap.top(k) + 22.0; var nm := String(Data.turtle.stages[k].name); var a := "Chặng %d · ngày %d–%d" % [k + 1, int(Data.turtle.stages[k].from), int(Data.turtle.stages[k].to)]
-	var st := "Đang ở đây" if k == here else "Đã qua"; var w := maxf(UiKit.title.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x, UiKit.bold.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x) + 56.0
+	var st := here_note() if k == here else "Đã qua"; var w := maxf(UiKit.title.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x, UiKit.bold.get_string_size(a, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x) + 56.0
 	_m.draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.86), 24, 0), Rect2(22, y, w, 112)); _m.draw_style_box(UiKit.box(COL[k], 6, 0), Rect2(22, y + 18, 10, 76))
 	_m.draw_string(UiKit.bold, Vector2(50, y + 38), a, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, UiKit.SOFT); _m.draw_string(UiKit.title, Vector2(50, y + 90), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 48, UiKit.CREAM)
 	var sw := UiKit.bold.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 32.0; _m.draw_style_box(UiKit.box(UiKit.AMBER if k == here else Color("#3d6b34"), 18, 0), Rect2(22, y + 122, sw, 44)); _m.draw_string(UiKit.bold, Vector2(38, y + 153), st, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color("#2a1d0c") if k == here else UiKit.CREAM)

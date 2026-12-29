@@ -23,6 +23,7 @@
  "earn": {
   "night": 15,
   "night_day": 3,
+  "night_cap": 45,
   "goal": 8,
   "chest": 20,
   "boss_gem": 20,
