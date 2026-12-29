@@ -18,6 +18,8 @@ func _ready() -> void:
 	_begin(); _open_up()
 	if Progress.load_source == "backup":
 		hud.toast("File lưu bị lỗi, đã dùng bản sao lưu.", "shield")
+	elif Progress.load_source == "partial":
+		hud.toast("Bản lưu hỏng một phần: mất ghi chép trùm đã hạ. Bản gốc đã cất riêng.", "shield")
 	elif Progress.load_source == "reset":
 		hud.toast("File lưu hỏng, đã cất riêng. Bắt đầu tiến trình mới.", "shield")
 	_try_level.call_deferred()

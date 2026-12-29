@@ -40,8 +40,7 @@ func save(d: Dictionary) -> bool:
 	f.close()
 	if not ok or FileAccess.get_file_as_string(tmp) != t:  # đọc lại đủ từng chữ rồi mới đụng tới bản đang có
 		DirAccess.remove_absolute(tmp); return false
-	if FileAccess.file_exists(path) and not _parse(path).is_empty():
-		_copy(path, path + ".bak")
+	if _state(path) == "ok": _copy(path, path + ".bak")  # bản hỏng một phần không bao giờ thay bản sao lưu
 	return DirAccess.rename_absolute(tmp, path) == OK
 
 static func _copy(from: String, to: String) -> bool:  # chép qua file tạm: tắt máy giữa chừng thì không để lại bản cụt mang tên thật
@@ -62,34 +61,31 @@ func put_back(from: String) -> void:  # trả bản lưu thật về chỗ cũ; 
 	if _copy(from, path): DirAccess.remove_absolute(from)
 	_seen = false
 
-## {data, source: new|main|backup|reset|newer}. newer: không được vào chơi, xem locked
+## {data, source: new|main|backup|partial|reset|newer}. newer: không được vào chơi, xem locked. partial: không còn bản nào lành, dùng phần đọc được của bản hỏng một phần
 func load_save() -> Dictionary:
 	_look()
 	if locked: return {"data": fresh(), "source": "newer"}
 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"):
 		return {"data": fresh(), "source": "new"}
-	var d := _parse(path)
-	if not d.is_empty():
-		return {"data": d, "source": "main"}
-	d = _parse(path + ".bak")
-	if not d.is_empty():
-		return {"data": d, "source": "backup"}
+	for q: Array in [[path, "ok", "main"], [path + ".bak", "ok", "backup"], [path, "hurt", "partial"], [path + ".bak", "hurt", "partial"]]:
+		if _state(q[0]) == q[1]: return {"data": _parse(q[0]), "source": q[2]}
 	return {"data": fresh(), "source": "reset"}
 
-func _state(p: String) -> String:  # none | ok | bad | newer
+func _state(p: String) -> String:  # none | ok | bad | newer | hurt: đọc được nhưng cờ trùm, nhà hoặc cả phần làng sai kiểu, tức là đã mất tiến trình mà không suy lại được
 	if not FileAccess.file_exists(p): return "none"
 	var js := JSON.new()
 	if js.parse(FileAccess.get_file_as_string(p)) == OK and js.data is Dictionary:
 		var v: Variant = js.data.get("schema_version")
 		if (v is float or v is int) and int(v) > VERSION: return "newer"
-	return "bad" if _parse(p).is_empty() else "ok"
+	if _parse(p).is_empty(): return "bad"
+	var r: Variant = js.data.get("rua", {}); return "ok" if r is Dictionary and r.get("flags", {}) is Dictionary and r.get("build", {}) is Dictionary else "hurt"
 func _look() -> void:  # xem hai file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
 	_seen = true; _hold = []; var bak := path + ".bak"; var m := _state(path); var b := _state(bak)
 	locked = m == "newer" or m != "ok" and b == "newer"
 	if locked: return
 	for q: Array in [[path, m], [bak, b]]:
-		if q[1] in ["bad", "newer"]: _hold.append([q[0], ""])
-	var src := path if m == "ok" else (bak if b == "ok" else ""); var pre := path.get_basename() + ".pre_b43.json"
+		if q[1] in ["bad", "newer", "hurt"]: _hold.append([q[0], ""])
+	var src := path if m == "ok" else (bak if b == "ok" else (path if m == "hurt" else (bak if b == "hurt" else ""))); var pre := path.get_basename() + ".pre_b43.json"
 	if src == "": return
 	var tv := _tame_at(src)
 	if tv < 0 and not FileAccess.file_exists(pre): _hold.append([src, pre])
@@ -158,8 +154,7 @@ static func _to_slot(o: Dictionary) -> void:
 const OLD_PEN := {"boar": [1, ""], "goat": [2, ""], "leafbird": [2, ""], "lizard": [3, ""], "hyena": [3, "won"], "skullbird": [4, "won"], "icebear": [0, "meo"], "axolotl": [3, "meo"], "rhino": [0, "won2"], "antelope": [3, "won2"], "zebra": [4, "won2"],
 	"emberfox": [0, "veo"], "phoenix": [4, "veo"], "lavabuffalo": [0, "won3"], "ankylo": [4, "won3"], "nghe": [0, "gam"], "jaguar": [4, "gam"], "peacock": [5, "gam"], "mammoth": [0, "won4"], "deer": [4, "won4"], "tricera": [5, "won4"]}
 static func _to_herd(o: Dictionary) -> bool:  # true: đã chuyển trọn. Tính xong hết mới ghi vào đàn, nên dừng giữa chừng thì đàn chưa đổi gì
-	if not o.rua.flags is Dictionary: o.rua.flags = {}  # cờ hỏng kiểu: không biết đã hạ trùm nào nên coi như chưa có cờ. File gốc đã cất riêng
-	var pen: Variant = o.rua.build.get("pen", {}) if o.rua.build is Dictionary else {}; var lv := int(pen.lv) if pen is Dictionary and (pen.get("lv") is float or pen.get("lv") is int) else 0
+	var pen: Variant = o.rua.build.get("pen", {}); var lv := int(pen.lv) if pen is Dictionary and (pen.get("lv") is float or pen.get("lv") is int) else 0
 	var had: Array = o.rua.herd_new.filter(func(x: Variant) -> bool: return x is String) if o.rua.get("herd_new") is Array else []; var them: Array = []
 	for id: String in OLD_PEN:
 		if lv >= int(OLD_PEN[id][0]) and (OLD_PEN[id][1] == "" or o.rua.flags.has(OLD_PEN[id][1])) and not o.mounts.has(id): them.append(id)
@@ -198,8 +193,10 @@ static func validate(d: Dictionary) -> Dictionary:
 			else:
 				o[k] = d[k]
 	o.schema_version = VERSION
+	for k: String in ["flags", "build"]:
+		if not o.rua[k] is Dictionary: o.rua[k] = {}  # chỉ tới đây khi không còn bản nào lành (xem load_save): không đoán đã hạ trùm nào. File gốc được cất riêng trước lần ghi đầu
 	var no_pick: bool = not (d.get("rua") is Dictionary and d.rua.has("mount_pick")); var had: Array = d.mounts.keys() if d.get("mounts") is Dictionary else []
-	var old_herd: bool = not d.get("rua") is Dictionary or _tame(d.rua) < TAME  # chuyển đúng một lần
+	var tv: int = _tame(d.rua) if d.get("rua") is Dictionary else 0; o.rua.tame_v = tv; var old_herd := tv < TAME  # chuyển đúng một lần. Lấy số của chính bản lưu, không lấy số điền sẵn của fresh(): chuyển hỏng thì vẫn là chưa chuyển
 	for k: String in ["level", "xp", "hp", "bench", "tutorial", "sp", "news"]:
 		o[k] = int(o[k])
 	o.settings.quality = clampi(int(o.settings.quality), 1, 2)  # chỉ còn Vừa và Cao

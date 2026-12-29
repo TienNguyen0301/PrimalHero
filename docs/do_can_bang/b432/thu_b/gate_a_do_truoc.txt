@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  poi.json: mọi công tắc, kể cả trail, đang tắt
+  HONG tame_v 1, flags là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, flags là null: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, flags là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, flags là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, flags là null: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, flags là "won", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, flags là "won": mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, flags là "won": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, flags là "won": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, flags là "won": mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, flags là 5, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, flags là 5: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, flags là 5: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, flags là 5: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, flags là 5: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, flags là ["won","meo"], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, flags là ["won","meo"]: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, flags là ["won","meo"]: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, flags là ["won","meo"]: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, flags là ["won","meo"]: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, flags là true, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, flags là true: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, flags là true: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, flags là true: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, flags là true: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, build là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, build là null: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, build là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, build là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, build là null: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, rua là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, rua là null: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, rua là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, rua là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, rua là null: mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 1, rua là "abc", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 1, rua là "abc": mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 1, rua là "abc": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 1, rua là "abc": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  HONG tame_v 1, rua là "abc": mở lại đọc file chính, file hỏng vẫn còn
+  HONG tame_v 2, flags là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn main)
+  DAT  tame_v 2, flags là null: mới mở, chưa ghi thì hai file còn nguyên
+  HONG tame_v 2, flags là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  HONG tame_v 2, flags là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+SCRIPT ERROR: Invalid call. Nonexistent function 'has' in base 'Nil'.
+          at: _bak_tot (res://tests/test_b43_thu.gd:180)
+          GDScript backtrace (most recent call first):
+              [0] _bak_tot (res://tests/test_b43_thu.gd:180)
+              [1] _ready (res://tests/test_b43_thu.gd:15)
+  DAT  dựng được kho lưu có bước chuyển hỏng
+  HONG thiếu tame_v, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 2)
+  DAT  thiếu tame_v: bản gốc còn nguyên
+  HONG thiếu tame_v: mở lại bằng code lành thì chuyển trọn, 1 con
+  DAT  tame_v 1, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 1 (đĩa ghi 1)
+  DAT  tame_v 1: bản gốc còn nguyên
+  DAT  tame_v 1: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v 0, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v 0: bản gốc còn nguyên
+  DAT  tame_v 0: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v là null, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v là null: bản gốc còn nguyên
+  DAT  tame_v là null: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v là chuỗi, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v là chuỗi: bản gốc còn nguyên
+  DAT  tame_v là chuỗi: mở lại bằng code lành thì chuyển trọn, 7 con
+  HONG thiếu cả rua, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 2)
+  DAT  thiếu cả rua: bản gốc còn nguyên
+B43_THU: 63 test, 36 hỏng

@@ -33,7 +33,7 @@ func set_mode(m: String) -> void:
 func load_game() -> void:
 	var r := store.load_save()
 	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true); _wait = {}
-	if load_source in ["backup", "reset"]:
+	if load_source in ["backup", "partial", "reset"]:
 		save_problem.emit(load_source)
 
 func new_game() -> void:
