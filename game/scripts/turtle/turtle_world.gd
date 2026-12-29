@@ -506,11 +506,16 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 		if Tribe.d().flags.get("nest") is String and Tribe.d().flags.nest == "keep":
 			var g: Dictionary = Data.turtle.nest.keep; Progress.s.wallet.wood = Progress.have("wood") + int(g.wood); Progress.s.wallet.stone = Progress.have("stone") + int(g.stone); Progress.loot.emit("paw", "Quái con tha đồ về", "+%d gỗ, +%d đá" % [int(g.wood), int(g.stone)], Color("#a7e06a"))
 	Tribe.set_today()  # sau mọi quà sáng: ô rương và loại mạch tính theo kho thật lúc chốt mốc
+	var talk: Array = [] if prep or quiet else _morning_talk()  # trước mốc ghi: cờ "đã nói" xuống đĩa cùng buổi sáng nên mở lại không nói lại
 	_show_built(); Progress.commit(); cyc.start(DayCycle.P.MORNING); mood("morning"); Audio.music("bgm_trai"); guide.org = BACK; guide.build(); _leave_ok = false; _snap_cam(true); zone_changed.emit("back"); bag_changed.emit()
 	banner.emit("Ngày %d" % Tribe.day(), "Chuẩn bị đánh %s" % Tribe.boss_name() if prep else "Sáng: xây làng, rồi xuống đất")
 	if prep: hint.emit("Đồ chỉ được lưu khi mang về %s. Tới chuông để đánh sớm" % Beast.word())
 	if prep or quiet: return
 	Services.track("day_start", {"day": Tribe.day()})
+	if not talk.is_empty(): say.emit(talk, Callable())
+
+func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày, rồi bài học lần đầu. Mỗi bài đúng một lần (cờ tip:*), không dải chữ hướng dẫn
+	var K: Dictionary = Data.turtle.talk; var f: Dictionary = Tribe.d().flags; var o: Array = []
 	var key := "m%d" % Tribe.day()
 	if Tribe.day() > Tribe.LAST and not Tribe.done(): key = "noheart"
 	if Tribe.stage() == 2:
@@ -521,7 +526,16 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 		var v := Tribe.stage(); key = {3: "d%d", 4: "e%d_4", 5: "g%d", 6: "g%d"}[v] % (Tribe.c() if v < 6 else (9 if not Tribe.d().flags.has("tip:g9") else 0))
 		if v == 6: Tribe.d().flags["tip:g9"] = true
 		elif v < 5 and Tribe.c() > Tribe.span(): key = "noheart%d" % v if Tribe.want_heart() else ""
-	if Data.turtle.talk.has(key): say.emit(Data.turtle.talk[key], Callable())
+	if key == "m3" and Tribe.econ(): key = "m3_loi"  # câu cũ nói lối dữ có rương và nhiều đồ hơn, chỉ đúng với luật cũ
+	if K.has(key) and not (key in ["m3", "m3_loi"] and f.has("tip:duong")): o.append_array(K[key])
+	if key in ["m3", "m3_loi"]: f["tip:duong"] = true
+	var kinds: Array = (Tribe.today().get("kinds", {}) as Dictionary).values() if Tribe.econ() else (["D"] if Tribe.needs_route() and Progress.trail_today() != "" else [])
+	for k: String in ["D", "M", "R", "A"]:  # lần đầu gặp mỗi loại mục tiêu: vì sao nên chọn nó. Cờ giữ số ngày để huy hiệu trên thẻ biết là hôm nay
+		if k in kinds and not f.has("tip:loi_" + k): f["tip:loi_" + k] = Tribe.day(); o.append_array(K["loi_" + k])
+	var bag_: Array = Progress.s.weapons.keys() + Progress.s.gear.keys(); var first := {"sp": int(Progress.s.sp) > 0, "tienhoa": Tribe.works("bench") > 0 and bag_.any(func(q: String) -> bool: return Progress.at_edge(q) and Progress.evolve_wait(q) == ""), "lo": Tribe.forging("bench"), "doi": Data.beasts.items.keys().any(Beast.owned)}
+	for k: String in first:  # hệ khác mở dần: mỗi sáng nhiều nhất một câu, nhường ngày có bài học về đường
+		if o.size() < 3 and first[k] and not f.has("tip:" + k) and Tribe.day() > 3: f["tip:" + k] = true; o.append_array(K["tip_" + k]); break
+	return o
 
 func leave() -> void:  # xuống đất
 	if _busy or cyc.phase not in [DayCycle.P.MORNING, DayCycle.P.DAY]: return

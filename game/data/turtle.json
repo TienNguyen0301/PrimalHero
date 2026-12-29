@@ -1666,17 +1666,79 @@
   "end_ours": [
    [
     "turtle",
-    "Đất Xanh của riêng ta, yên bình thật. Chỉ là... ta vẫn nhớ tiếng đàn quái con."
+    "Đất Xanh của riêng ta, yên bình thật. Chỉ là... ta vẫn nghĩ tới những đứa đã rời đi."
    ]
   ],
   "g9": [
    [
     "roc",
-    "Hôm nay đi đâu chơi đây? Cả Đất Xanh là của mình!"
+    "Tới Đất Xanh rồi! Hành trình của làng mình đã trọn."
    ],
    [
     "deer",
-    "Rễ của ta đã bám xuống đất này. Các con ở lại bao lâu cũng được."
+    "Từ nay các con cứ sống tự do. Mỗi sáng đất lại mở lối mới."
+   ],
+   [
+    "roc",
+    "Còn thú chưa về, còn nhà chưa xây hết. Hôm nay đi lối nào đây?"
+   ]
+  ],
+  "m3_loi": [
+   [
+    "chief",
+    "Từ nay có hai lối, mỗi lối một phần thưởng. Nhìn hình trên thẻ rồi chọn, cháu nhé."
+   ]
+  ],
+  "loi_D": [
+   [
+    "chief",
+    "Có dấu chân thú lạ! Lần theo dấu, đuổi bầy canh, phá lồng là nó theo cháu về."
+   ],
+   [
+    "roc",
+    "Muốn bắt con khác thì vào Nhân vật, mở tab Thú, bấm Theo dấu."
+   ]
+  ],
+  "loi_M": [
+   [
+    "turtle",
+    "Ta ngửi thấy mạch lớn. Kho thiếu gỗ hay đá thì lối đó cho gấp đôi thứ ấy."
+   ]
+  ],
+  "loi_R": [
+   [
+    "chief",
+    "Lối có rương ghi sẵn món đồ trên thẻ. Cần món nào thì đi, nhưng quái đông đấy."
+   ]
+  ],
+  "loi_A": [
+   [
+    "chief",
+    "Đầu đàn lớn mò tới! Quái đông hơn, nhưng hạ được nó là thêm 2 Lõi Thú."
+   ]
+  ],
+  "tip_sp": [
+   [
+    "roc",
+    "Mình có điểm kỹ năng rồi. Mở Nhân vật, chạm vũ khí mà nâng."
+   ]
+  ],
+  "tip_tienhoa": [
+   [
+    "chief",
+    "Có món đủ cấp rồi đấy. Ra bàn chế tạo mà tiến hoá."
+   ]
+  ],
+  "tip_lo": [
+   [
+    "chief",
+    "Bàn hết cấp thì thành lò rèn. Đứng vào ô, gỗ đá đổi ra đồ mới."
+   ]
+  ],
+  "tip_doi": [
+   [
+    "turtle",
+    "Muốn đổi cự thú chở làng thì mở tab Cự thú."
    ]
   ]
  },
