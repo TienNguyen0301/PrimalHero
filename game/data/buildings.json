@@ -123,10 +123,10 @@
    },
    "desc": [
     "Mở Lao (từ ngày 2)",
-    "Vũ khí +25%",
-    "Vũ khí +50%",
-    "Vũ khí +80%",
-    "Vũ khí +120%"
+    "Vũ khí +25%. Ná, Cung, Nỏ nảy thêm 1 con",
+    "Vũ khí +50%. Ná, Cung, Nỏ nảy thêm 2 con",
+    "Vũ khí +80%. Ná, Cung, Nỏ nảy thêm 3 con",
+    "Vũ khí +120%. Ná, Cung, Nỏ nảy thêm 4 con"
    ],
    "weapon": [
     0.0,

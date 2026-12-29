@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  bàn cấp 1: ná nảy thêm 0
+  DAT  bàn cấp 1 không nói nảy: Mở Lao (từ ngày 2)
+  DAT  bàn cấp 2: ná nảy thêm 1
+  HONG bàn cấp 2: 'Vũ khí +25%' phải nói Ná, Cung, Nỏ nảy thêm 1 con
+  DAT  bàn cấp 2: vẫn ghi đúng phần trăm sát thương
+  DAT  bàn cấp 3: ná nảy thêm 2
+  HONG bàn cấp 3: 'Vũ khí +50%' phải nói Ná, Cung, Nỏ nảy thêm 2 con
+  DAT  bàn cấp 3: vẫn ghi đúng phần trăm sát thương
+  DAT  bàn cấp 4: ná nảy thêm 3
+  HONG bàn cấp 4: 'Vũ khí +80%' phải nói Ná, Cung, Nỏ nảy thêm 3 con
+  DAT  bàn cấp 4: vẫn ghi đúng phần trăm sát thương
+  DAT  bàn cấp 5: ná nảy thêm 4
+  HONG bàn cấp 5: 'Vũ khí +120%' phải nói Ná, Cung, Nỏ nảy thêm 4 con
+  DAT  bàn cấp 5: vẫn ghi đúng phần trăm sát thương
+  DAT  đúng 3 loại vũ khí biết nảy
+  DAT  dòng báo xây xong vừa bề ngang màn hình (381)
+  DAT  không tràn chữ {  }
+B32: 17 test, 4 hỏng

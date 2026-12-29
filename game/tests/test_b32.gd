@@ -15,7 +15,7 @@ func _ready() -> void:
 	var phan := ""
 	for q in OS.get_cmdline_user_args(): phan = q.trim_prefix("phan=") if q.begins_with("phan=") else phan
 	await _san()
-	for k: String in ["d2_dem", "d2_khac", "d3", "d1_buff", "d1_nguon"]:
+	for k: String in ["d2_dem", "d2_khac", "d3", "d1_buff", "d1_nguon", "d8"]:
 		if phan == "" or k.begins_with(phan): await call("_" + k)
 	print("B32: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
@@ -166,3 +166,20 @@ func _d1_nguon() -> void:
 	tw.perk._q = {}; Progress.s.mount = ""
 	# quái và hero không bị ảnh hưởng: cháy của hero theo lực 1
 	p.health.immune = false; p.health.status.clear(); var mat: Array = []; p.health.damaged.connect(func(v: int, _c: bool, k: String) -> void: if k == "burn": mat.append(v)); p.health.status.apply("burn"); await _cho_ngoc(1.2); ok(mat == [5], "hero dính cháy: mỗi nhịp %s, không nhận buff của vũ khí mình" % [mat]); p.health.immune = true
+
+# ---------------- D8: mô tả bàn chế tạo nói đúng số lần nảy ----------------
+func _d8() -> void:
+	var ten := ["Ná", "Cung", "Nỏ"]; var d: Array = Data.buildings.items.bench.desc if Data.buildings.has("items") else Tribe.bld("bench").desc; var bad := {}
+	for lv in range(1, 6):
+		_cam("sling", 1, lv); await _dung(DAY); tw.throw_weapon("sling", p.hand_pos(), bia[0]); var nay := 0
+		for q: Projectile in tw._proj: nay = maxi(nay, q.bounce if q.active and q.weapon == "sling" else 0)
+		var chu := String(d[lv - 1]); ok(nay == lv - 1, "bàn cấp %d: ná nảy thêm %d" % [lv, nay])
+		if nay == 0: ok(not "nảy" in chu, "bàn cấp %d không nói nảy: %s" % [lv, chu]); continue
+		ok(ten.all(func(q: String) -> bool: return q in chu) and "nảy thêm %d con" % nay in chu, "bàn cấp %d: '%s' phải nói Ná, Cung, Nỏ nảy thêm %d con" % [lv, chu, nay])
+		ok("+%d%%" % roundi(float(Tribe.bld("bench").weapon[lv - 1]) * 100.0) in chu, "bàn cấp %d: vẫn ghi đúng phần trăm sát thương" % lv)
+	ok(Data.weapons.fam_order.filter(func(q: String) -> bool: return Data.is_stone(q)).map(func(q: String) -> String: return Data.weapons.fam[q].name.split(" ")[0]).size() == 3, "đúng 3 loại vũ khí biết nảy")
+	for lv in [1, 2, 3, 4]:  # thẻ công trình ở làng: đọc cả cấp đang có và cấp kế
+		await fresh(20, {"bench": lv}); await shut(); m.show_screen("village"); await sec(0.2); await _soat("làng, bàn cấp %d" % lv, bad); await shut()
+	var f := UiKit.bold; var rong := 0.0
+	for q: String in d: rong = maxf(rong, f.get_string_size(q, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x)
+	ok(rong < 1080.0 - 60.0, "dòng báo xây xong vừa bề ngang màn hình (%d)" % rong); ok(bad.is_empty(), "không tràn chữ %s" % [bad])
