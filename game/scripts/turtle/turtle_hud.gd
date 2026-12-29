@@ -171,7 +171,7 @@ func _q() -> void:
 	elif tw.bag_n() >= Tribe.cap(): t = "Bao đầy! Về %s cất đồ" % Beast.word(); ic = "bag"
 	elif g.is_empty(): t = tw.def.get("after", ""); ic = "check"
 	else:
-		t = String(g.text) + ("  %d/%d" % [int(g.have), int(g.n)] if int(g.n) > 1 else ""); ic = {"kill": "target", "gather": "stone" if g.target == "stone" else "wood", "rescue": "paw", "chest": "chest", "heart": "gem", "trader": "ev_trader", "ruin": "ev_ruin"}.get(g.type, "map")
+		t = String(g.text) + ("  %d/%d" % [int(g.have), int(g.n)] if int(g.n) > 1 else ""); ic = {"kill": "target", "gather": "stone" if g.target == "stone" else "wood", "rescue": "paw", "chest": "chest", "heart": "gem", "trader": "ev_trader", "ruin": "ev_ruin", "poi": "target" if g.target == "alpha" else "paw"}.get(g.type, "map")
 	if t != _quest.text: _quest.text = t; _quest.add_theme_font_size_override("font_size", 36 if t.length() < 22 else 30)
 	_qicon.texture = Data.icon(ic)
 

@@ -308,6 +308,14 @@ func gear_pick() -> String:  # ô nên nhận đồ kế tiếp: ô chưa có m�
 		if not s.gear.has(id): return id
 		if sub_lv(id) < low: low = sub_lv(id); best = id
 	return best
+func gear_room(id: String) -> bool: return not s.gear.has(id) or sub_lv(id) < int(rule().step)  # ô còn nhận được cấp, không đang chờ tiến hoá
+func gear_slot(day: int) -> String:  # chọn thuần cho rương lối R: ô chưa có món trước, rồi ô thấp cấp nhất trong bậc, hoà thì xoay theo ngày; "" khi hết
+	var l: Array = Data.gear.slots.keys(); var best := ""; var low := 1 << 30
+	for i in l.size():
+		var id: String = l[posmod(day + i, l.size())]
+		var v := 0 if not s.gear.has(id) else sub_lv(id)
+		if gear_room(id) and v < low: low = v; best = id
+	return best
 func gear_add(st: Dictionary, id: String, n: int) -> int:  # cộng n cấp vào bản lưu st, không vượt cấp 10 của bậc; trả số cấp dư
 	var step := int(rule().step); var room := step - 1
 	if st.gear.has(id): room = step - 1 - (int(st.gear[id]) - 1) % step
@@ -331,12 +339,15 @@ func mat_worth(cost: Dictionary) -> int:  # gỗ đá quy ra Vỏ Sò theo chỗ
 	return floori(w)
 
 func loot_gear(least: int = 1, back: bool = true, cap: int = -1) -> String:  # đồ rơi: +1, +2 hay +3 cấp theo may rủi và theo ngày. Cả bốn món đều chờ tiến hoá thì đổi ra Vỏ Sò (back = false: người gọi trả thứ khác thay); cấp dư của món nhận được luôn đổi ra Vỏ Sò, tối đa cap
-	var day := int(s.rua.day); var r := randf(); var t := 3 if r < clampf(0.02 * day - 0.02, 0.0, 0.20) else (2 if r < clampf(0.10 + 0.07 * day, 0.0, 0.60) else 1); t = maxi(t, least)
+	var t := gear_roll(least)
 	var id := gear_pick(); var left := give_gear(id, t) if id != "" else t
 	if left > 0 and (back or id != ""):
 		var n := gear_back_max(id, left, cap); reward({"gold": n})
 		if cap >= 0: last_back = n; toast.emit("Cấp dư đổi ra %d Vỏ Sò" % n, "gold")  # mua hay rèn thì báo rõ; đồ rơi thì như cũ
 	return id
+
+func gear_roll(least: int = 1) -> int:  # một lượt đồ đáng mấy cấp: +1, +2 hay +3 theo may rủi và theo ngày
+	var day := int(s.rua.day); var r := randf(); var t := 3 if r < clampf(0.02 * day - 0.02, 0.0, 0.20) else (2 if r < clampf(0.10 + 0.07 * day, 0.0, 0.60) else 1); return maxi(t, least)
 
 func can_forge() -> bool: return true  # đồ đã tối đa thì rèn ra Lõi Thú, nên lò lúc nào cũng còn việc
 func forge() -> String:  # ra trang bị từ +2 cấp trở lên; cứ ba lần có một lần ra vũ khí
@@ -582,7 +593,23 @@ func _tame_pay(id: String) -> void:  # MD-25: thú chở đồ về, thêm Lõi 
 	var q: Dictionary = Data.mounts.tame; var d: Dictionary = Data.mounts.items[id]; var n: int = s.rua.tamed.size(); var core := int(q.core) if float(n) in q.core_at else 0
 	reward({"wood": int(q.wood), "stone": int(q.stone), "core": core})
 	loot.emit(d.icon, "Thuần được %s" % d.name, "Chở về +%d gỗ, +%d đá" % [int(q.wood), int(q.stone)] + ("" if core == 0 else ", +%d Lõi Thú (đủ %d con)" % [core, n]), UiKit.tier_hue(UiKit.WP + int(d.tier)))
-func route_pay(_kind: String) -> Array: return []  # thưởng lối R, A đúng một lần mỗi ngày; trả danh sách hình cho bay về hero
+func route_pay(kind: String) -> Array:  # thưởng lối R, A đúng một lần mỗi ngày; trả danh sách hình cho bay về hero (chỉ hình, đồ đã cộng ở đây)
+	var t := Tribe.today()
+	if not kind in ["R", "A"] or bool(t.get("paid", false)) or Tribe.kind_of(String(s.rua.route)) != kind: return []  # chỉ lối đang đi
+	s.rua["today"] = t.duplicate(true); s.rua.today["paid"] = true  # ghi cùng ảnh chụp sáng kế, không thêm điểm ghi
+	var G: Dictionary = Data.poi.goal[kind]; var o: Array = []
+	if kind == "A":
+		give_core(int(G.core))
+		for i in int(G.core): o.append("core")
+		return o
+	for i in int(G.gear):  # hai lượt trang bị vào ô đã ghi; ô đầy (mua trong ngày) thì ô khác còn chỗ, hết thì đổi Vỏ Sò
+		var id := String(t.slot); if id == "" or not gear_room(id): id = gear_slot(int(t.day))
+		var n := gear_roll(); var left := give_gear(id, n) if id != "" else n
+		if left > 0:
+			var back := gear_back(id, left); reward({"gold": back}); toast.emit("Cấp dư đổi ra %d Vỏ Sò" % back, Data.RES_ICON.gold)
+		if id != "": o.append(id)
+	reward({"gold": int(G.gold)}); toast.emit("Mở rương: +%d Vỏ Sò" % int(G.gold), "chest")
+	return o
 func trail_set(id: String) -> bool:  # chọn con để theo dấu (phải đủ điều kiện), có hiệu lực từ sáng hôm sau
 	if not Data.mounts.items.has(id) or not Tribe.by_trail(id) or not Tribe.mount_cond(id) or mount_owned(id): return false
 	trail_dawn()  # hôm nay chưa chốt (vừa bật công tắc giữa ngày) thì chốt trước, kẻo đổi ngay hôm nay
