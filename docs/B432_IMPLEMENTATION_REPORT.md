@@ -157,7 +157,7 @@ Chủ dự án xác nhận: hoãn **toàn bộ** MD-27, gồm cả việc sửa 
 
 **Đã xác nhận ngày 29/12/2026:** giữ mục tiêu 700 node; tách hai dòng test (6.3); cho phép nghiên cứu gộp lưới (6.4). **Chưa phê duyệt:** các mức lệch 5%, 10% ở 6.2, vẫn là đề xuất. Chưa sửa code hay test nào; `.2` chưa được bắt đầu.
 
-**Trạng thái lúc viết mục này: CHƯA ĐẠT** (706–728 ở vùng 3, 4, 5). Từ `.2` đã đạt, xem mục 9.4.
+**Trạng thái lúc viết mục này: CHƯA ĐẠT** (706–728 ở vùng 3, 4, 5). Từ `.2`: đạt ở vùng 1–5 kể cả lúc khai thác hết, **chưa đạt từ ngày 46** (mục 10).
 
 ### 6.1 Mốc hiện nay (FACT, đo trên `618bab4`)
 
@@ -212,9 +212,9 @@ Số thô và script: `do_can_bang/b432/ban_do/` (muốn chạy lại thì chép
 
 ## 7. Tiêu chí kiểm thử migration cho `.3`
 
-**Chủ dự án đồng ý 9 ca này ngày 29/12/2026.** Chưa viết test, chưa sửa code; `.3` chưa được bắt đầu.
+**Chủ dự án đồng ý 9 ca này ngày 29/12/2026.** Lỗi ở ca 1 và ca 7 **đã tái hiện đỏ** (mục 11); chưa sửa code, `.3` chưa được bắt đầu.
 
-**Rủi ro đã thấy trong code (đọc code, chưa tái hiện):** lúc hạ trùm, game ghi cờ thắng xuống đĩa ngay nhưng con thú chỉ được ghi vào đàn sáng hôm sau. Nếu bản lưu dừng đúng ở đó rồi mở bằng bản có bật dấu chân, con thú **cần chuồng** mà đã đủ điều kiện sẽ không tự về nữa. Bản lưu như vậy có thể đã được tạo bởi `.1`, nên sửa chỗ ghi lúc hạ trùm là chưa đủ; cần thêm một lần chuyển khi `tame_v` từ 1 lên 2. Bảy con theo cốt truyện không dính vì luôn suy ra từ cờ.
+**Rủi ro đã thấy trong code (nay đã tái hiện, mục 11):** lúc hạ trùm, game ghi cờ thắng xuống đĩa ngay nhưng con thú chỉ được ghi vào đàn sáng hôm sau. Nếu bản lưu dừng đúng ở đó rồi mở bằng bản có bật dấu chân, con thú **cần chuồng** mà đã đủ điều kiện sẽ không tự về nữa. Bản lưu như vậy có thể đã được tạo bởi `.1`, nên sửa chỗ ghi lúc hạ trùm là chưa đủ; cần thêm một lần chuyển khi `tame_v` từ 1 lên 2. Bảy con theo cốt truyện không dính vì luôn suy ra từ cờ.
 
 | # | Lưu ở lúc nào | Mở lại phải thấy |
 |---|---|---|
@@ -335,7 +335,9 @@ Tắt: đặt `on.A/B/C/F` (và `open5`) thành `false` trong `layouts.json` là
 
 Kỳ vọng `test_b43_map` đổi đúng như mục 6.3: một dòng mục tiêu 700, một dòng so mốc từng vùng. Không đổi kỳ vọng test cũ nào khác.
 
-### 9.4 Mục tiêu 700 node: ĐẠT
+### 9.4 Mục tiêu 700 node lúc đầu ngày: ĐẠT
+
+**Đính chính 29/12/2026:** bảng dưới chỉ đúng cho **đầu ngày, làng mẫu, ngày 1–45**. Nó không gồm lúc đang khai thác, làng nâng hết trần, và ngày 46 trở đi. Kết luận đầy đủ ở **mục 10: chưa đạt từ ngày 46**. Câu "năm con kia ít hơn 6" cũng sai: phép đo cũ thay hình cự thú mà không dời làng; đo đúng thì mỗi con lệch nhau tới 72 node.
 
 Bản đồ nhiều node nhất của mỗi vùng, không kể quái (cự thú Rùa; năm con kia ít hơn 6):
 
@@ -402,3 +404,136 @@ Phần +48 KB chưa rõ là gì; nhỏ và có sẵn từ trước.
 - `.3` thêm điểm trên bản đồ: phải tránh rặng (`_open_spot` đã tránh) và chạy lại `test_b43_tuyen`, `test_b43_map`.
 - Lối rặng có thể gây khó chịu nếu người chơi không hiểu là chặt được. Cần góp ý khi chơi thử.
 - Các mức lệch 5%, 10% ở mục 6.2 vẫn chưa được phê duyệt; bản này không dùng chúng để tuyên bố đạt.
+
+## 10. Kiểm chứng bổ sung `.2` (29/12/2026)
+
+Yêu cầu của review trước `.3`. Giữ `open5 = true`, giữ mọi bố cục, không cân bằng, không đụng lịch đêm hay combat.
+
+**Kết luận: cổng 700 CHƯA ĐẠT từ ngày 46.** Vùng 1–5 đạt kể cả khi khai thác hết, nhưng phần dư ở vùng 3, 4, 5 quá mỏng cho `.3`. Không nới ngưỡng; đang chờ quyết định ở 10.4.
+
+### 10.1 Node theo tiến độ khai thác (FACT)
+
+Làng nâng hết trần của vùng, cự thú mặc đủ đồ, cự thú nặng nhất đã mở, bản đồ nặng nhất của vùng, không kể quái. Cột 25–75%: đi mỏ gần trước / đập đá trước.
+
+| Vùng | Cự thú | Đầu ngày | 25% | 50% | 75% | Hết mỏ | Hết mỏ + cây của dân | Stress nhân tạo |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Cụ Rùa | 322 | 340/367 | 377/392 | 404/410 | 426 | 426 | 494 |
+| 2 | Cụ Rùa | 447 | 468/492 | 493/532 | 532/553 | 569 | 602 | 670 |
+| 3 | Cụ Rùa | 526 | 555/571 | 590/605 | 614/623 | 639 | 678 | **744** |
+| 4 | Ba Sừng | 514 | 555/559 | 583/599 | 611/626 | 642 | 682 | **750** |
+| 5 | Rồng Sấm | 538 | 576/583 | 595/608 | 622/626 | 642 | 683 | **751** |
+| Ngày 46+ | Hươu Thần, Rồng Sấm | 564 | 600/609 | 624/642 | 655/660 | 676 | **717** | **785** |
+
+- Vì sao tăng: cây, đá chưa ai chặt là một lưới; bị nhát đầu thì tách mảnh (+4 mỗi cây, +7 mỗi tảng). Đổ xong mảnh chỉ **ẩn đi chứ không gỡ**, nên vẫn còn +2 mỗi cây, +5 mỗi tảng tới hết ngày.
+- Phép tính khớp với chặt thật từng mỏ ở mọi vùng. Đo tới ngày 105: không ngày nào nặng hơn ngày 49.
+
+### 10.2 Người chơi đạt được tới đâu (FACT)
+
+Người máy chơi cả ngày bằng vật lý thật: cưỡi thú nhanh nhất, đi theo đường game chỉ, chặt đúng nhịp, đầy bao thì về cất, sạch mỏ thì đi cùng dân, tới chuông. Tắt quái nên đây là **cận trên** của người chơi thật. **Dọn sạch mọi mỏ là làm được:** hầu hết lượt chạy mất 55–98 giây trong ngày 100–130 giây.
+
+Đỉnh node đo được:
+
+| Cự thú | Vùng 2 | Vùng 3 | Vùng 4 | Vùng 5 | Ngày 46+ |
+|---|---|---|---|---|---|
+| Cụ Rùa | 600 | 681 | 677 | 659 | 693 |
+| Ma Mút | 580 | 635 | 633 | 611 | 634 |
+| Tê Tê | chưa mở | 657 | 658 | 635 | 669 |
+| Ba Sừng | chưa mở | chưa mở | 692 | 673 | **707** |
+| Rồng Sấm | chưa mở | chưa mở | chưa mở | 679 | **713** |
+| Hươu Thần | chưa mở | chưa mở | chưa mở | chưa mở | **710** |
+
+- Vùng 1: 426. Vùng 3, 4 cao hơn phép tính vì có đĩa lửa trên đất (đo được tới 10, mã cho tối đa 14).
+- Chơi kỹ hơn, nhặt hết đồ rồi mới đi tiếp, vẫn vượt ở ngày 49: Ba Sừng 700, Rồng Sấm 702, Hươu Thần 706.
+- Làng mẫu chưa nâng hết: 681 ở ngày 49, chưa vượt. Vượt cần làng gần hết trần.
+- **Stress nhân tạo** là mọi cây đá bị đúng một nhát rồi bỏ. Không có lợi gì cho người chơi và chưa mô phỏng xem có làm kịp trong ngày không, nên không tính vào cổng, chỉ ghi lại.
+
+### 10.3 Dự phòng cho `.3` và `.4`
+
+Số node tối đa được phép là 699. Phần dư tính theo mức cao hơn giữa đo và tính, cộng đủ 14 đĩa lửa ở nơi có lửa.
+
+| Vùng | Dư hiện nay | Dư nếu làm phương án A |
+|---|---|---|
+| 1 | 273 | 411 |
+| 2 | 97 | 253 |
+| 3 | **7** | 150 |
+| 4 | **3** | 161 |
+| 5 | **16** | 145 |
+| Ngày 46+ | **−18** | 126 |
+
+Nhu cầu (ESTIMATE, chưa có code): `.3` khoảng 25 node (con thú 13, dấu chân vẽ chung 2, vòng và dấu chỉ 5–10; bầy canh là quái nên không tính); `.4` khoảng 10–15 (rương 5, mạch dùng mỏ sẵn có, đầu đàn là quái). Đề nghị trần **40 cho `.3`, 30 cho `.4`**. Với mức dư hiện nay, `.3` làm vượt 700 ở cả vùng 3, 4, 5.
+
+### 10.4 Phương án, chờ quyết định
+
+| | Làm gì | Đỉnh sau khi làm | Đổi gì với người chơi | Rủi ro |
+|---|---|---|---|---|
+| **A (đề nghị)** | Mảnh cây, đá đã ẩn thì gỡ luôn thay vì để ẩn: 4 dòng trong `harvest.gd` | ngày 46+: 573; vùng 3: 549; vùng 4: 538; vùng 5: 554 | không | thấp: phải sửa một dòng test đang đòi mảnh còn nằm đó |
+| B | Bớt mỏ, bớt dân hoặc bớt sự kiện từ ngày 46 | chưa đo | có, bớt đồ | trái yêu cầu giữ bố cục |
+| C | Gộp nhà và đồ trên lưng cự thú lúc đi săn | chưa đo | không | lớn hơn A, đụng cả sáu cự thú |
+
+A đã **thử trên bản chép**, cổng xanh cả sáu vùng; **chưa đưa vào code**: [bản vá](do_can_bang/b432/khai_thac/phuong_an_A.patch). Nếu duyệt, còn phải làm: so ảnh sáu bước chặt trùng điểm ảnh, đo thời gian lúc gỡ, chạy lại regression. A không giảm stress nhân tạo.
+
+### 10.5 Mỏ, số món, rặng, tìm đường
+
+| Kiểm | Kết quả |
+|---|---|
+| Số mỏ, 74 lối | 30–34, bằng đúng bố cục cũ từng ngày |
+| Tổng món 45 ngày, mọi lối | gỗ 12.704, đá 9.801, **bằng đúng** bố cục cũ |
+| Đập thật mọi mỏ | số món văng ra đúng số đã ghi |
+| Món người chơi nhận được | nhặt đủ thì gần bằng số ghi (242/243, 137/142); đồ nằm đất 10 giây rồi tan nên chạy ngay sang mỏ khác thì chỉ được khoảng 40–65%. Luật cũ, không đổi |
+| Chặt 230 mỏ trong rặng, 16 bố cục | sau từng mỏ, lưới tìm đường giống hệt dựng lại từ đầu; khối chặn mất thật; đường không bao giờ dài ra; chặt hết thì đi thẳng qua |
+| Ngày 46–61 (trước đây chưa quét) | mọi mỏ tới và về được |
+
+### 10.6 Hai lỗi đã sửa, test đỏ trước
+
+1. **Phép đo coi "không có đường" là 0 m** (`_quang` trong `test_b43_tuyen`, không phải code game). Nay trả vô cực. Đo lại toàn bộ mục 9.2: **mọi số y nguyên**, vì trên các bản đồ thật đường nào cũng có. Trong game, không có đường thì báo khoảng cách chim bay, không bao giờ là 0 m.
+2. **Cứu người gỡ nhầm thêm một vật cản** (`turtle_world.gd`, có từ `ec87d3a`): phá lồng xong, một tường ranh giới góc đông nam cũng bị xoá khỏi danh sách tìm đường. Tường thật vẫn chặn nên không lọt ra ngoài, nhưng mũi tên có thể chỉ xuyên qua góc đó. Bỏ một dòng thừa.
+
+### 10.7 Test
+
+- Mới: `test_b43_khai` (mỏ, món, rặng, tìm đường, cứu người) 15/0; `test_b43_dinh` (cổng 700 lúc khai thác) **11 xanh, 1 đỏ có thật** ở ngày 46+, để đỏ tới khi có quyết định.
+- Regression: **59 phần, 2.576 test, 1 hỏng**, đúng dòng đỏ ở trên ([bảng](do_can_bang/b432/khai_thac/ket_qua.txt), ghi 2.575 vì một ca của `test_b43_khai` thêm sau và chạy riêng, xanh). Không đổi kỳ vọng test cũ nào.
+- Số thô và script: [khai_thac/](do_can_bang/b432/khai_thac/). Chưa đo trên điện thoại; 700 là số node, không phải FPS.
+
+## 11. Kế hoạch `.3` (chưa triển khai)
+
+### 11.1 Đã tái hiện lỗi mất thú (FACT)
+
+Đi đúng luồng game (Đá Tim → đêm trùm → hạ trùm → tắt app ngay), rồi mở file đó với dấu chân bật. Bốn trùm × chuồng 0–5 × hai kiểu, 48 ca: **26 ca mất thú**, trong đó 17 ca có thể gặp thật (các ca còn lại là cấp chuồng chưa xây được lúc đó). [Từng ca](do_can_bang/b432/khai_thac/mat_thu.txt).
+
+| Tình huống | Mất con nào |
+|---|---|
+| Hạ Thạch Vương, chuồng 3 / 4 có từ sáng | antelope / antelope, zebra |
+| Hạ Gùm, chuồng 4 trở lên | ankylo |
+| Hạ Hoả Gầm, chuồng 4 / 5 | deer / deer, tricera |
+| **Mới phát hiện:** nâng chuồng ngay trong ngày trùm | mọi con dấu chân mà cấp chuồng mới vừa mở, ví dụ chuồng 1 → 2 mất goat, leafbird |
+
+Hiện không ai bị: công tắc dấu chân đang tắt. Bảy con cốt truyện không mất ở ca nào. Vua Sừng Đá không dính vì lúc đó chưa xây được chuồng.
+
+Nguyên nhân: mốc trùm ghi cờ và cấp chuồng xuống đĩa giữa chừng, còn đàn chỉ ghi sáng hôm sau.
+
+### 11.2 Cách sửa đề nghị
+
+1. **Bản lưu đã có:** thêm một lần chuyển `tame_v` 1 → 2, ghi vào đàn mọi con đủ điều kiện theo bảng chuồng cũ đã đóng băng (`OLD_PEN`), báo qua `herd_new`. Không tặng thừa: ở `.1`, `.2` người chơi đã có sẵn các con đó. **`VERSION` giữ 3.**
+2. **Bản lưu mới:** khi dấu chân tắt, mọi lần `commit()` ghi luôn đàn đang có, không đợi sáng. Chặn cả ca 5 và ca 7.
+3. **Giữ bản gốc:** bản chép trước khi chuyển hiện chỉ làm khi chưa có `tame_v`, nên phải thêm một bản chép riêng cho lần 1 → 2.
+
+### 11.3 Thứ tự làm và 9 ca
+
+Bước 1: viết `test_b43_thu` đủ 9 ca, chạy đỏ. Bước 2: ba sửa đổi trên, commit riêng, công tắc vẫn tắt. Bước 3: chỉ khi 9 ca xanh mới làm dấu chân, cứu, dắt về. Bước 4: chạy lại cổng 700, tuyến đường, bản đồ. Quay lui: tắt `trail` thì 14 con tự mở như cũ.
+
+| Ca | Kiểm gì | Trạng thái |
+|---|---|---|
+| 1 | bốn trùm × chuồng 0–5, lưu ngay sau khi hạ | **đã đỏ** |
+| 2, 3 | trước và sau khi nhận thú cốt truyện: báo đúng một lần | chưa viết |
+| 4 | tải, lưu lại 5 lần, lần 2–5 giống hệt lần 1 | chưa viết |
+| 5 | dấu chân tắt → bật → tắt → bật | chưa viết, dự đoán đỏ nếu thiếu sửa đổi 2 |
+| 6 | tắt app trước và sau ảnh chụp sáng ngay sau khi bắt | chưa viết, cần code `.3` |
+| 7 | nâng chuồng rồi tắt app | **đã đỏ** (nâng trong ngày trùm) |
+| 8 | bản trước B4.3, `.0`, `.1`, 16 bản mẫu | chưa viết, dùng bản mẫu sẵn có |
+| 9 | bản `.3` ghi, mở bằng code `.1` | chưa viết, dùng `b43_quay_lui.gd` |
+
+### 11.4 Cần duyệt trước `.3`
+
+- Phương án A ở 10.4 (hoặc hướng khác) và trần 40 node.
+- MD-03 (yêu cầu chuồng mới) và MD-25 (thú chở, mốc Lõi 4, 8, 12): trong thiết kế vẫn ghi PENDING.
+- Giới hạn còn lại: mở bản `.3` bằng code `.1`, nâng chuồng, tắt trước sáng rồi quay về `.3` thì con vừa mở đó không được ghi. Chỉ xảy ra khi quay lui code; đề nghị chấp nhận.

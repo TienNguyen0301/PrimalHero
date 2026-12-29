@@ -1,0 +1,28 @@
+Node vùng săn theo tiến độ khai thác, không kể quái (test_b43_dinh.gd có tham số). day = làng hết trần vùng, cự thú mặc đủ; mau = làng mẫu. Cột a/b: mỏ gần trước / đá trước.
+deer_day_6             đầu 564 | 25 596/609 | 50 624/642 | 75 654/660 | 100 676 | +dân 717 | stress 785 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+dragon_day_5           đầu 538 | 25 576/583 | 50 595/608 | 75 622/626 | 100 642 | +dân 683 | stress 751 | ngày 42 safe  | ngày 42 safe : khớp
+dragon_day_6           đầu 564 | 25 596/609 | 50 622/642 | 75 649/660 | 100 676 | +dân 717 | stress 785 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+mammoth_day_2          đầu 427 | 25 448/472 | 50 473/512 | 75 512/533 | 100 549 | +dân 582 | stress 650 | ngày 13   | ngày 13  : khớp
+mammoth_day_3          đầu 478 | 25 507/523 | 50 536/557 | 75 569/575 | 100 591 | +dân 630 | stress 696 | ngày 22 danger ruin | ngày 22 danger ruin: khớp
+mammoth_day_4          đầu 455 | 25 497/500 | 50 521/540 | 75 549/567 | 100 583 | +dân 624 | stress 692 | ngày 28 danger ruin | ngày 28 danger ruin: khớp
+mammoth_day_5          đầu 466 | 25 504/511 | 50 523/536 | 75 550/554 | 100 570 | +dân 611 | stress 679 | ngày 42 safe  | ngày 42 safe : khớp
+mammoth_day_6          đầu 492 | 25 524/537 | 50 552/570 | 75 582/588 | 100 604 | +dân 645 | stress 713 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+pangolin_day_3         đầu 506 | 25 535/551 | 50 570/585 | 75 594/603 | 100 619 | +dân 658 | stress 724 | ngày 22 danger ruin | ngày 22 danger ruin: khớp
+pangolin_day_4         đầu 483 | 25 525/528 | 50 549/568 | 75 577/595 | 100 611 | +dân 652 | stress 720 | ngày 28 danger ruin | ngày 28 danger ruin: khớp
+pangolin_day_5         đầu 494 | 25 532/539 | 50 551/564 | 75 578/582 | 100 598 | +dân 639 | stress 707 | ngày 42 safe  | ngày 42 safe : khớp
+pangolin_day_6         đầu 520 | 25 552/565 | 50 578/598 | 75 605/616 | 100 632 | +dân 673 | stress 741 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+triceratops_day_4      đầu 514 | 25 555/559 | 50 583/599 | 75 611/626 | 100 642 | +dân 682 | stress 750 | ngày 28 danger ruin | ngày 28 danger ruin: khớp
+triceratops_day_5      đầu 528 | 25 566/573 | 50 585/598 | 75 612/616 | 100 632 | +dân 673 | stress 741 | ngày 42 safe  | ngày 42 safe : khớp
+triceratops_day_6      đầu 554 | 25 586/599 | 50 612/632 | 75 639/650 | 100 666 | +dân 707 | stress 775 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+turtle_day_1           đầu 322 | 25 340/367 | 50 377/392 | 75 404/410 | 100 426 | +dân 426 | stress 494 | ngày 5   | ngày 5  : khớp
+turtle_day_2           đầu 447 | 25 468/492 | 50 493/532 | 75 532/553 | 100 569 | +dân 602 | stress 670 | ngày 13   | ngày 13  : khớp
+turtle_day_3           đầu 526 | 25 555/571 | 50 590/605 | 75 614/623 | 100 639 | +dân 678 | stress 744 | ngày 22 danger ruin | ngày 22 danger ruin: khớp
+turtle_day_4           đầu 503 | 25 545/548 | 50 569/588 | 75 597/615 | 100 631 | +dân 672 | stress 740 | ngày 28 danger ruin | ngày 28 danger ruin: khớp
+turtle_day_5           đầu 514 | 25 552/559 | 50 571/584 | 75 598/602 | 100 618 | +dân 659 | stress 727 | ngày 42 safe  | ngày 42 safe : khớp
+turtle_day_6           đầu 540 | 25 572/585 | 50 598/618 | 75 625/636 | 100 652 | +dân 693 | stress 761 | ngày 49 safe ruin | ngày 49 safe ruin: khớp
+turtle_mau_1           đầu 288 | 25 312/333 | 50 349/367 | 75 373/385 | 100 401 | +dân 401 | stress 469 | ngày 4   | ngày 4  : khớp
+turtle_mau_2           đầu 416 | 25 437/461 | 50 462/501 | 75 501/522 | 100 538 | +dân 571 | stress 639 | ngày 13   | ngày 13  : khớp
+turtle_mau_3           đầu 495 | 25 524/540 | 50 559/574 | 75 583/592 | 100 608 | +dân 647 | stress 713 | ngày 22 danger ruin | ngày 22 danger ruin: khớp
+turtle_mau_4           đầu 472 | 25 514/517 | 50 538/557 | 75 566/584 | 100 600 | +dân 641 | stress 709 | ngày 28 danger ruin | ngày 28 danger ruin: khớp
+turtle_mau_5           đầu 483 | 25 521/528 | 50 540/553 | 75 567/571 | 100 587 | +dân 628 | stress 696 | ngày 42 safe  | ngày 42 safe : khớp
+turtle_mau_6           đầu 509 | 25 541/554 | 50 567/587 | 75 594/605 | 100 621 | +dân 662 | stress 730 | ngày 49 safe ruin | ngày 49 safe ruin: khớp

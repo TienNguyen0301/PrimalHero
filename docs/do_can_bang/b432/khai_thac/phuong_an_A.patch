@@ -1,0 +1,29 @@
+--- a/game/scripts/turtle/harvest.gd
++++ b/game/scripts/turtle/harvest.gd
+@@ -123,7 +123,7 @@
+ 	var lay := func(a: float) -> void: _hinge.basis = Basis(ax, a) * b0
+ 	_tw.tween_method(lay, 0.0, 1.52, FALL).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN); _tw.tween_callback(_land.bind(d))
+ 	_tw.tween_method(lay, 1.52, 1.40, 0.09).set_ease(Tween.EASE_OUT); _tw.tween_method(lay, 1.40, 1.54, 0.09).set_ease(Tween.EASE_IN); _tw.tween_interval(0.16)
+-	_tw.tween_property(_hinge, "scale", Vector3(0.05, 0.05, 0.05), 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN); _tw.tween_callback(func() -> void: _hinge.visible = false)
++	_tw.tween_property(_hinge, "scale", Vector3(0.05, 0.05, 0.05), 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN); _tw.tween_callback(_hinge.queue_free)
+ 
+ func _land(d: Vector3) -> void:
+ 	var p := global_position + d * 2.3 * scale.x; world.vfx.dust(p, 1.15 * scale.x, 2); world.vfx.burst(p + Vector3.UP * 0.4, LEAF[0], 12, 4.2); world.vfx.burst(p + Vector3.UP * 0.4, LEAF[1], 8, 3.6); _chips(global_position + Vector3.UP * CUT * scale.x, d, WOOD, 8, 3.8)
+@@ -131,14 +131,14 @@
+ func near() -> bool: return world.player != null and global_position.distance_to(world.player.global_position) < 12.0
+ 
+ func _throw(i: int, d: Vector3, v: float) -> void:  # một mảnh lăn văng ra, xoay rồi thu nhỏ mất
+-	var b := _bits[i]
+-	if not b.visible: return
++	if not is_instance_valid(_bits[i]) or not _bits[i].visible or _bits[i].has_meta("bay"): return
++	var b := _bits[i]; b.set_meta("bay", true)
+ 	var l := _local(d); var o := _mid[i] * Vector3(1, 0, 1); o = (o.normalized() + l * 0.7).normalized() if o.length() > 0.05 else l; var from := b.position; var ax := Vector3(o.z, 0, -o.x); var far := v * randf_range(0.42, 0.62); var life := 0.62; var low := _mid[i].y - 0.24; var c := _mid[i]
+ 	var t := b.create_tween()
+ 	t.tween_method(func(k: float) -> void:
+ 		var h := sin(minf(k / 0.62, 1.0) * PI) * 0.55 * v * 0.35 - low * smoothstep(0.0, 0.62, k) + (sin((k - 0.62) / 0.38 * PI) * 0.12 if k > 0.62 else 0.0); var s := 1.0 - smoothstep(0.72, 1.0, k); var r := Basis(ax, k * 3.4 * far * 0.6).scaled(Vector3.ONE * maxf(s, 0.01))
+ 		b.transform = Transform3D(r, from + c + o * far * k + Vector3.UP * h - r * c), 0.0, 1.0, life)
+-	t.tween_callback(func() -> void: b.visible = false)
++	t.tween_callback(b.queue_free)
+ 
+ func _shatter(d: Vector3) -> void:  # vỡ tung
+ 	gone = true; _dim(); _stop(); var c := Color("#8f8892") if not cave else Color("#8b80b4")
