@@ -88,6 +88,7 @@ func _tinh_chat() -> void:  # từng lối từng ngày so với lối an toàn 
 		else: await _sang(q[0], q[1])
 		Data.poi.on.trail = true; Progress.s.rua.erase("trail_on"); Progress.trail_dawn()
 		_bat(false); var base := Tribe.route_def("safe"); _bat(true)
+		if q[0] == 6: base["mult"] = float(base.mult) * float(Tribe.land(5).mult) / 1.15  # sau ngày 45 đồ mọc ngang vùng 5 (.7): chuẩn so sánh nâng theo
 		if not Tribe.needs_route(): continue
 		for r: String in ["safe", "danger"]:
 			var k := Tribe.kind_of(r); var o := Tribe.route_def(r); var ten := "ngày %d %s %s" % [Tribe.day(), r, k]; so_ += 1

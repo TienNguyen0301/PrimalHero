@@ -15,7 +15,7 @@ func _ready() -> void:
 func _cong(l: Array) -> void:
 	for k: String in Data.poi.on: Data.poi.on[k] = k in l
 func shut() -> void:  # như test_rua, nhưng ghi lại lời thoại trước khi đóng
-	await sec(0.1)
+	Progress.pending_levels = 0; await sec(0.1)  # còn lượt chọn nâng cấp thì màn chọn mở lại mãi
 	while m.open:
 		if m.open is TurtleTalk: for q: Array in (m.open as TurtleTalk).lines: noi.append(String(q[1]))
 		m.open.close(); await get_tree().process_frame; await get_tree().process_frame
@@ -82,9 +82,16 @@ func _c_do_moc() -> void:
 		_cong(DU if on else []); var k := float(Tribe.land(5).mult) if on else 1.15; var sai := ""; var tong := 0.0; var yeu := ""
 		for day in range(46, 76):
 			gon(day); var a := Tribe.free_def("safe"); var b := Tribe.free_def("danger"); tong += moc(a) / 30.0
-			if not is_equal_approx(float(a.mult), k): sai += " %d:%.2f" % [day, a.mult]
-			if moc(b) < moc(a): yeu += " %d" % day
-		ok(sai == "", "công tắc %s: lối an toàn mọc hệ số %.2f%s" % [on, k, sai.left(60)]); ok(yeu == "", "công tắc %s: lối kia không ít đồ hơn lối an toàn%s" % [on, yeu])
+			var goc := Tribe._free("safe", "")  # lối an toàn thường cùng ngày, chưa chia theo loại mục tiêu
+			if not is_equal_approx(float(goc.mult), k): sai += " %d:%.2f" % [day, goc.mult]
+			if on:  # MD-29: trừ lối mạch, hai lối mọc bằng nhau và bằng chuẩn; mạch nhiều loại thiếu hơn chuẩn
+				for r: String in ["safe", "danger"]:
+					var o := a if r == "safe" else b; var ti := float(Tribe.loot_n(o)) / float(Tribe.loot_n(goc)); var mat: String = Tribe.today().mat
+					if Tribe.kind_of(r) == "M":
+						if absf(float(Tribe._sum(o, mat)) / float(Tribe._sum(goc, mat)) - 2.0) > 0.16: yeu += " %d%s:mạch %.2f" % [day, r, float(Tribe._sum(o, mat)) / float(Tribe._sum(goc, mat))]
+					elif absf(ti - 1.0) > 0.03: yeu += " %d%s:%.3f" % [day, r, ti]
+			elif moc(b) < moc(a): yeu += " %d" % day
+		ok(sai == "", "công tắc %s: chuẩn lối thường mọc hệ số %.2f%s" % [on, k, sai.left(60)]); ok(yeu == "", "công tắc %s: hai lối mọc đúng luật của ngày%s" % [on, yeu])
 		if on: ok(absf(tong - vung) <= vung * 0.05, "đồ mọc ngày 46+ ngang vùng 5: %d so với %d" % [tong, vung])
 		else: ok(tong < vung * 0.6, "tắt: giữ mức .3 (%d, vùng 5 là %d)" % [tong, vung])
 

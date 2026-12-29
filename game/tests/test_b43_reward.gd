@@ -89,6 +89,7 @@ func _to_nhat(o: Dictionary) -> float:  # thêm quái thì dư tối đa đúng 
 func chuan() -> Dictionary:  # lối an toàn luật cũ (.3) của đúng ngày, sự kiện đang đặt: mốc ×1,0, như _harder của .3 vẫn lấy để tính ×1,35
 	var giu := [Data.poi.on.vein, Data.poi.on.alpha, Data.poi.on.chest]; Data.poi.on.vein = false; Data.poi.on.alpha = false; Data.poi.on.chest = false
 	var r0: String = Tribe.d().route; Tribe.d().route = "safe"; var o := Tribe.route_def("safe"); Tribe.d().route = r0
+	if Tribe.stage() == 6: o["mult"] = float(o.mult) * float(Tribe.land(5).mult) / 1.15  # sau ngày 45 đồ mọc ngang vùng 5 (.7): chuẩn so sánh nâng theo
 	Data.poi.on.vein = giu[0]; Data.poi.on.alpha = giu[1]; Data.poi.on.chest = giu[2]; return o
 func tong_mo(o: Dictionary) -> Dictionary:  # gỗ, đá mọc sẵn
 	var t := {"wood": 0, "stone": 0}

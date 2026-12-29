@@ -195,7 +195,7 @@ static func _free(route: String, kind: String) -> Dictionary:  # sau chặng 1: 
 	var lane := route == "danger"; var hard := lane if kind == "" else kind in ["R", "A"]; var n := day() * 2 + (1 if lane else 0); var T: Dictionary = Data.turtle; var last := stage() == 6; var th: Array = T.free.themes if not last else ["green", "green_river", "savanna", "stream"]; var key: String = th[n % th.size()]
 	var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]; var o: Dictionary = _lay((src[(n + n / 5) % src.size()] as Dictionary).duplicate(true), route)
 	for k: String in ["cage", "heart", "chest"]: o.erase(k)
-	o["theme"] = key; o["name"] = T.free.names.get(key, "Đất Xanh"); o["seed"] = 100 + n * 7; o["sec"] = int(T.free.sec); o["mult"] = 1.5 if hard and kind == "" else 1.15
+	o["theme"] = key; o["name"] = T.free.names.get(key, "Đất Xanh"); o["seed"] = 100 + n * 7; o["sec"] = int(T.free.sec); o["mult"] = float(land(5).mult) if last and econ() else (1.5 if hard and kind == "" else 1.15)
 	var lead: Array = o.clusters[-1].center
 	if kind == "" or kind == "R": o["chest"] = HuntMap.spot(o, "chest", [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)])
 	for c: Dictionary in o.clusters:

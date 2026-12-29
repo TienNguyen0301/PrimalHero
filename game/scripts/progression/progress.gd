@@ -790,6 +790,6 @@ func buy_pack(q: Dictionary) -> bool:  # nhận gói sau khi cổng thanh toán 
 	return true
 
 func night_pay() -> Dictionary:  # thưởng giữ được một đêm, thêm Ngọc ở các mốc ngày
-	var e: Dictionary = Data.shop.earn; var o := {"gold": int(e.night) + int(e.night_day) * int(s.rua.day)}; var d := int(s.rua.day); var g := int(e.mile.get(str(d), int(e.mile_gem) if d > 13 and d % int(e.mile_every) == 0 else 0)); var k := "mile:%d" % d
+	var e: Dictionary = Data.shop.earn; var d := int(s.rua.day); var o := {"gold": int(e.night) + int(e.night_day) * (mini(d, int(e.night_cap)) if Tribe.econ() else d)}; var g := int(e.mile.get(str(d), int(e.mile_gem) if d > 13 and d % int(e.mile_every) == 0 else 0)); var k := "mile:%d" % d
 	if g > 0 and not s.seen.has(k): s.seen[k] = true; o["gem"] = g
 	reward(o); return o
