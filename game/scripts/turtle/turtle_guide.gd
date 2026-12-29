@@ -39,6 +39,9 @@ func pick() -> Dictionary:
 		return {"p": tw.exit_pos(), "text": "Xuống đất săn đồ"}
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}
+	if tw.poi:  # thú không chiếm chỗ trong bao, nên đi trước cả câu nhắc bao đầy
+		var a := tw.poi.aim()
+		if not a.is_empty(): return a
 	var g := tw.goal_now()
 	if tw.bag_n() >= Tribe.cap() and not (g.get("type", "") in ["heart", "rescue"]):  # Đá Tim và cứu người không cần chỗ trong bao
 		return {"text": "Bao đầy! Về %s cất đồ" % Beast.word()}

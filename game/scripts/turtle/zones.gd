@@ -50,6 +50,10 @@ func hunt(day: Dictionary) -> void:
 	for q: Array in day.nodes: keep(Vector3(q[1], 0, q[2]), 1.6)
 	for k: String in ["cage", "heart", "chest", "nest", "trader", "ruin"]:
 		if day.has(k): keep(v3(day[k]), 4.4 if k == "ruin" else (3.0 if k == "trader" else 2.4)); blobs.append(Vector3(day[k][0], day[k][1], 2.2))
+	var pl := HuntPoi.plan(day, Tribe.day(), String(Tribe.d().route))  # công tắc tắt thì rỗng: bản đồ y như cũ
+	if not pl.is_empty():
+		keep(v3(pl.pos), 2.5)  # chừa chỗ cho lồng và dấu chân, mỏ nhỏ rải thêm không mọc đè lên
+		for q: Array in pl.steps: keep(v3(q), 1.0)
 	ground(62.0, blobs)
 	if th.get("river", false): _river(day)
 	_ns = day.nodes + _more(day)
