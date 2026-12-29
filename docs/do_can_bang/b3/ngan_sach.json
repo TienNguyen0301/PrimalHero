@@ -1,0 +1,216 @@
+{
+ "1": {
+  "ngan_sach": 16,
+  "tong_cap_chuan": 3,
+  "don": {
+   "sling": 3
+  },
+  "chia": {
+   "sling": 3
+  }
+ },
+ "2": {
+  "ngan_sach": 64,
+  "tong_cap_chuan": 5,
+  "don": {
+   "sling": 9,
+   "spear": 9
+  },
+  "chia": {
+   "sling": 5,
+   "spear": 5
+  }
+ },
+ "5": {
+  "ngan_sach": 144,
+  "tong_cap_chuan": 10,
+  "don": {
+   "sling": 15,
+   "spear": 15
+  },
+  "chia": {
+   "sling": 10,
+   "spear": 10
+  }
+ },
+ "6": {
+  "ngan_sach": 336,
+  "tong_cap_chuan": 12,
+  "don": {
+   "sling": 30,
+   "spear": 30,
+   "bow": 30
+  },
+  "chia": {
+   "sling": 12,
+   "spear": 12,
+   "bow": 12
+  }
+ },
+ "9": {
+  "ngan_sach": 516,
+  "tong_cap_chuan": 18,
+  "don": {
+   "sling": 37,
+   "spear": 37,
+   "bow": 37,
+   "rang": 40
+  },
+  "chia": {
+   "sling": 13,
+   "spear": 13,
+   "bow": 13,
+   "rang": 21
+  }
+ },
+ "13": {
+  "ngan_sach": 864,
+  "tong_cap_chuan": 26,
+  "don": {
+   "sling": 50,
+   "spear": 50,
+   "bow": 50,
+   "rang": 51
+  },
+  "chia": {
+   "sling": 20,
+   "spear": 20,
+   "bow": 20,
+   "rang": 28
+  }
+ },
+ "14": {
+  "ngan_sach": 936,
+  "tong_cap_chuan": 28,
+  "don": {
+   "sling": 50,
+   "spear": 50,
+   "bow": 50,
+   "rang": 53,
+   "blow": 57
+  },
+  "chia": {
+   "sling": 19,
+   "spear": 19,
+   "bow": 19,
+   "rang": 26,
+   "blow": 31
+  }
+ },
+ "20": {
+  "ngan_sach": 1608,
+  "tong_cap_chuan": 38,
+  "don": {
+   "sling": 68,
+   "spear": 68,
+   "bow": 68,
+   "rang": 70,
+   "blow": 73
+  },
+  "chia": {
+   "sling": 28,
+   "spear": 28,
+   "bow": 28,
+   "rang": 32,
+   "blow": 38
+  }
+ },
+ "25": {
+  "ngan_sach": 2304,
+  "tong_cap_chuan": 46,
+  "don": {
+   "sling": 80,
+   "spear": 80,
+   "bow": 80,
+   "rang": 80,
+   "blow": 80
+  },
+  "chia": {
+   "sling": 34,
+   "spear": 34,
+   "bow": 34,
+   "rang": 39,
+   "blow": 42
+  }
+ },
+ "26": {
+  "ngan_sach": 2376,
+  "tong_cap_chuan": 47,
+  "don": {
+   "sling": 80,
+   "spear": 80,
+   "bow": 80,
+   "rang": 80,
+   "blow": 80,
+   "xbow": 80
+  },
+  "chia": {
+   "sling": 31,
+   "spear": 31,
+   "bow": 31,
+   "rang": 36,
+   "blow": 40,
+   "xbow": 53
+  }
+ },
+ "34": {
+  "ngan_sach": 3552,
+  "tong_cap_chuan": 58,
+  "don": {
+   "sling": 80,
+   "spear": 80,
+   "bow": 80,
+   "rang": 80,
+   "blow": 80,
+   "xbow": 80
+  },
+  "chia": {
+   "sling": 40,
+   "spear": 40,
+   "bow": 40,
+   "rang": 42,
+   "blow": 48,
+   "xbow": 59
+  }
+ },
+ "40": {
+  "ngan_sach": 4560,
+  "tong_cap_chuan": 66,
+  "don": {
+   "sling": 80,
+   "spear": 80,
+   "bow": 80,
+   "rang": 80,
+   "blow": 80,
+   "xbow": 80
+  },
+  "chia": {
+   "sling": 45,
+   "spear": 45,
+   "bow": 45,
+   "rang": 49,
+   "blow": 51,
+   "xbow": 62
+  }
+ },
+ "45": {
+  "ngan_sach": 5784,
+  "tong_cap_chuan": 76,
+  "don": {
+   "sling": 80,
+   "spear": 80,
+   "bow": 80,
+   "rang": 80,
+   "blow": 80,
+   "xbow": 80
+  },
+  "chia": {
+   "sling": 51,
+   "spear": 51,
+   "bow": 51,
+   "rang": 54,
+   "blow": 58,
+   "xbow": 68
+  }
+ }
+}

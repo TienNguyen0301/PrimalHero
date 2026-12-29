@@ -1,6 +1,6 @@
 # Hướng dẫn review: Beastback (PrimalHero)
 
-Game mobile action RPG, **Godot 4.7.2**, GDScript. Bản đang review là chế độ "Lưng Rùa" (làng trên lưng cự thú, 45 ngày, 5 vùng). Tài liệu trung tâm: [docs/GAME_PROGRESSION_AND_BALANCE.md](docs/GAME_PROGRESSION_AND_BALANCE.md), mục 11 (B1), 12 (B2), 13 (B4), 14 (B4.1), 15 (B4.2).
+Game mobile action RPG, **Godot 4.7.2**, GDScript. Bản đang review là chế độ "Lưng Rùa" (làng trên lưng cự thú, 45 ngày, 5 vùng). Tài liệu trung tâm: [docs/GAME_PROGRESSION_AND_BALANCE.md](docs/GAME_PROGRESSION_AND_BALANCE.md), mục 11 (B1), 12 (B2), 13 (B4), 14 (B4.1), 15 (B4.2). Phân tích vũ khí B3.1: [docs/B3_WEAPON_BALANCE_ANALYSIS.md](docs/B3_WEAPON_BALANCE_ANALYSIS.md).
 
 ## 1. Nhánh và checkpoint
 
@@ -14,9 +14,10 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `de5998e` | B4: trang bị, công trình, cự thú, lực chiến | `git diff e973042 de5998e` |
 | `f5d6e33` | Hướng dẫn này, số đo thô, resource dạng text và font. Không đổi code | |
 | `8e23982` | B4.1: ổn định nền tảng sau review (thua trùm, save, đổi thú/đổi nhà, generator) | `git diff f5d6e33 8e23982 -- game tools` |
-| đầu nhánh | **B4.2: trần hoàn Vỏ Sò, hoàn cấp dư cửa hàng và lò rèn, `sinh.py` trả lại khi ghi lỗi** | `git diff 8e23982 HEAD -- game tools` |
+| `c52068b` | B4.2: trần hoàn Vỏ Sò, hoàn cấp dư cửa hàng và lò rèn, `sinh.py` trả lại khi ghi lỗi | `git diff 8e23982 c52068b -- game tools` |
+| đầu nhánh | **B3.1: đo và phân tích 6 vũ khí. Không đổi gameplay** | `git diff c52068b HEAD --stat` |
 
-B3, B5, B6 (đầy đủ) và Endgame chưa làm.
+B3.2 (chỉnh vũ khí), B5, B6 (đầy đủ) và Endgame chưa làm.
 
 ## 2. Thư mục
 
@@ -29,7 +30,7 @@ B3, B5, B6 (đầy đủ) và Endgame chưa làm.
 | `game/assets/` | Chỉ có shader, font, giấy phép (xem mục 8) |
 | `tools/` | Sinh dữ liệu (Python), chạy test, bộ đo |
 | `docs/` | GDD (`Primal_Hero_GDD_V0.1.docx`, cũ), kịch bản `KICH_BAN_LANG_TREN_LUNG_RUA.md`, kế hoạch `KE_HOACH_*.md`, lộ trình `lo_trinh/` |
-| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1, B4.2 |
+| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1, B4.2; số đo vũ khí B3.1 (`b3/`) |
 
 ### File chính theo giai đoạn
 
@@ -39,7 +40,16 @@ B3, B5, B6 (đầy đủ) và Endgame chưa làm.
 - **B4.1:** `turtle/turtle_world.gd`, `tribe.gd`, `turtle_main.gd`, `night_screen.gd`, `lay_screen.gd`, `turtle_screen.gd`, `progression/progress.gd`, `tests/test_b41.gd`, `test_rua.gd`, `tools/sinh.py`, `tools/test_sinh.py`.
 - **B4.2:** `progression/progress.gd` (`gear_back_max`, `mat_worth`, `open_chest`, `buy_deal`, `forge`), `turtle/tribe.gd` (`forge_price`), `shop_screen.gd`, `trader_screen.gd`, `tests/test_b42.gd`, `tools/sinh.py`.
 
+- **B3.1 (chỉ công cụ đo, không có file gameplay):** `tests/do_vu_khi.gd` (sân đo), `tests/do_vu_khi_dem.gd` (đêm đo), `tools/do_vu_khi.py`, `docs/do_can_bang/b3/`.
+
 (đường dẫn tính từ `game/scripts/` hoặc `game/`)
+
+### Kiểm nhanh B3.1
+
+1. Không đổi gameplay: `git diff --stat c52068b HEAD -- game/data game/scripts game/scenes game/project.godot` phải rỗng.
+2. Đọc báo cáo mục 1, 8, 10. Bốn đề xuất chính: D1 (độc theo buff), D2 (hồn thú đếm cả lần nảy), D3 và D4 (tiến hoá mất hiệu ứng diện).
+3. Dựng lại bảng từ số thô: `python3 tools/do_vu_khi.py bang`. Đo lại: `gia`, `san`, `ba`, `dem` (`dem` mất khoảng 35 phút với 4 tiến trình).
+4. `docs/do_can_bang/b3/script/thu_phuong_an.py` sửa tạm game để đo thử, chỉ chạy trên bản chép.
 
 ## 3. Nguồn dữ liệu chuẩn
 

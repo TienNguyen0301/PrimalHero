@@ -1118,3 +1118,11 @@ Chép sẵn mọi bản mới, ghi sổ bản gốc (`tools/.sinh_dang_ghi`), r�
 
 - Rương Ngọc mở lại được sau khi thoát giữa ngày (mục 14.7, câu 1): chưa sửa.
 - Mua ở cửa hàng gần đủ cấp 10 vẫn là mua lỗ (được hoàn một phần); đổi giá là việc cân bằng.
+
+## 16. B3.1: đo và phân tích 6 vũ khí (29/12/2026)
+
+Chỉ đo và đề xuất, **không đổi gameplay**. Báo cáo: [B3_WEAPON_BALANCE_ANALYSIS.md](B3_WEAPON_BALANCE_ANALYSIS.md), số thô: `do_can_bang/b3/`.
+
+- Đề xuất B3 ở mục 5.3 (Lao 28, Cung 19, Boomerang 20, Ống thổi 17) đo trước B1, 1 seed. Đo thử cho thấy tăng sát thương gốc của Cung, Ống thổi gần như không có tác dụng; Lao 28 chưa đo thử, để sau B3.2.
+- Nguyên nhân chính nằm ở cơ chế: độc không nhận buff (Ống thổi), lần nảy được đếm là phát (hồn thú bậc 8), tiến hoá mất hiệu ứng diện của bậc trước.
+- B3.2 chờ duyệt.
