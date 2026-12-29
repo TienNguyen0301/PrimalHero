@@ -14,7 +14,8 @@ func _ban(co: bool) -> Dictionary:
 	var x := _tinh(); x["k"] = Tribe.kind_of(String(Tribe.d().route)); x["poi"] = String(tw.poi.q.get("kind", "")) if tw.poi else ""; return x
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; var ar := OS.get_cmdline_user_args(); var t0 := Time.get_ticks_msec()
+	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; var ar := OS.get_cmdline_user_args(); if ar.size() > 0 and ar[0] == "": ar.clear()  # ph_test.sh truyền một tham số rỗng
+	var t0 := Time.get_ticks_msec()
 	SV = "user://test_b43_nut_%s.json" % "_".join(ar); Progress.store = SaveStore.new(SV); _xoa()
 	for b: String in [ar[0]] if ar.size() > 0 else DAU_VUNG.keys():
 		var tu := int(ar[1]) if ar.size() > 1 else int(DAU_VUNG[b]); var den := int(ar[2]) if ar.size() > 2 else 6
