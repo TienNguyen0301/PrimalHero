@@ -481,7 +481,7 @@ Khối lượng: nhỏ là 1–3 file, vừa là 4–7 file, lớn là trên 7 f
 
 **Thứ tự đề nghị:** B6 phần bộ đo trước (để có thước), rồi B1 → B2 → B4 → B3 → B5 → B6 đầy đủ. Mỗi nhóm đo xong mới sang nhóm sau.
 
-**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 → review → **B4.3.1** (phân tích và thiết kế vật phẩm, săn đồ, thú; không sửa gameplay) → duyệt thiết kế → **B4.3.2** (triển khai) → B5 → B6 đầy đủ → Endgame. Phạm vi: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md). B4.3 chưa bắt đầu. Từ B4.3 làm theo [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md).
+**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 (nền tảng combat) → review → **B4.3.1** (Multi-Agent phân tích, thiết kế) → duyệt → **B4.3.2** (Multi-Agent triển khai gameplay) → B4.4 (hoàn thiện trải nghiệm) → B4.5 (cân bằng sơ bộ, kiểm hoàn thành chiến dịch) → **ALPHA 1** (leader chơi từ ngày 1 như người chơi chính thức) → FEEDBACK → B4.6 (chỉnh theo góp ý được duyệt) → B5 (cân bằng chuyên sâu) → B6 (Final QA). Endgame chưa xếp chỗ. Tài liệu: [phạm vi B4.3](B43_ITEMIZATION_DESIGN_PLAN.md), [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md), [yêu cầu ALPHA 1](ALPHA_1_REQUIREMENTS.md). Từ B4.3 trở đi chưa bắt đầu.
 
 **Backlog, ngoài phạm vi đợt này:** hiệu ứng bộ trang bị; công dụng cho Xương; dọn `mixes`, `mix_cost`, `order`; nơi dùng Hươu Thần (thuộc Endgame).
 

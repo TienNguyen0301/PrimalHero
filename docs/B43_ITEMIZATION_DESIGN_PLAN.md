@@ -6,12 +6,18 @@ Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái
 
 ## 1. Thứ tự roadmap
 
-1. B3.2: cân bằng chiến đấu 6 vũ khí → ChatGPT review, nghiệm thu.
-2. **B4.3.1: kiểm kê, phân tích, thiết kế hệ thống vật phẩm. Không sửa gameplay** → ChatGPT và chủ dự án duyệt thiết kế.
-3. **B4.3.2: triển khai phần được duyệt.**
-4. B5: kinh tế, phần thưởng, độ khó.
-5. B6: kiểm thử toàn chiến dịch.
-6. Endgame.
+1. B3.2: ổn định nền tảng combat → ChatGPT review, nghiệm thu.
+2. **B4.3.1: Multi-Agent phân tích và thiết kế. Không sửa gameplay** → ChatGPT và chủ dự án duyệt thiết kế.
+3. **B4.3.2: Multi-Agent triển khai phần gameplay được duyệt.**
+4. B4.4: hoàn thiện trải nghiệm sản phẩm.
+5. B4.5: cân bằng sơ bộ, kiểm tra khả năng hoàn thành chiến dịch.
+6. **ALPHA 1:** build gửi leader chơi từ đầu như người chơi chính thức ([yêu cầu](ALPHA_1_REQUIREMENTS.md)).
+7. FEEDBACK: thu thập góp ý thực tế.
+8. B4.6: điều chỉnh gameplay theo góp ý được duyệt.
+9. B5: cân bằng chuyên sâu sau khi gameplay ổn định.
+10. B6: Final QA.
+
+Endgame không có trong danh sách mới ngày 29/12/2026: **chưa xếp chỗ**, chờ chủ dự án quyết định.
 
 Lý do đặt trước B5: không cân bằng kinh tế khi nguồn nhận vật phẩm còn có thể đổi lớn.
 
