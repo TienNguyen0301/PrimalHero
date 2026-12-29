@@ -1,0 +1,130 @@
+# Bot Gate B: code game 349f275, đã né lỗi chuyển ngày (test_b43_gateb_loidem). 6 lượt, uu=1; dau=1 bật dấu chân, dau=0 tắt. kho: g=gỗ, đ=đá.
+## seed=7 dau=1
+BOT bắt đầu seed=7 uu=true dau=true
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=71 vùng 1 chuồng 0 làng be2 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 30, "stone": 0 } tiêu { "wood": 30, "stone": 0 } dấu '' lực 262
+BOT sáng ngày 3 t=160 vùng 1 chuồng 0 làng be2 st0 to1 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 5g 15đ nhận { "wood": 60, "stone": 30 } tiêu { "wood": 55, "stone": 15 } dấu '' lực 309
+BOT sáng ngày 4 t=277 vùng 1 chuồng 0 làng be2 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 19g 5đ nhận { "wood": 110, "stone": 60 } tiêu { "wood": 91, "stone": 55 } dấu '' lực 367
+BOT sáng ngày 5 t=402 vùng 1 chuồng 0 làng be3 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 26g 58đ nhận { "wood": 157, "stone": 113 } tiêu { "wood": 131, "stone": 55 } dấu '' lực 487
+BOT sáng ngày 6 t=530 vùng 2 chuồng 0 làng be3 st2 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 80g 121đ nhận { "wood": 290, "stone": 216 } tiêu { "wood": 210, "stone": 95 } dấu '' lực 586
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=628 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 331, "stone": 255 } tiêu { "wood": 331, "stone": 255 } dấu 'goat' lực 607
+BOT ngày 7: bắt được goat (con thứ 1), Lõi 8
+BOT sáng ngày 8 t=748 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 51đ nhận { "wood": 383, "stone": 321 } tiêu { "wood": 383, "stone": 270 } dấu 'leafbird' lực 720
+BOT ngày 8: bắt được leafbird (con thứ 2), Lõi 6
+BOT ngày 8: Chuồng 3
+BOT sáng ngày 9 t=858 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu1 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 46đ nhận { "wood": 440, "stone": 381 } tiêu { "wood": 440, "stone": 335 } dấu 'lizard' lực 813
+BOT sáng ngày 10 t=991 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 25g 8đ nhận { "wood": 545, "stone": 448 } tiêu { "wood": 520, "stone": 440 } dấu 'lizard' lực 867
+BOT ngày 10: bắt được lizard (con thứ 3), Lõi 6
+BOT sáng ngày 11 t=1086 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 48g 40đ nhận { "wood": 569, "stone": 480 } tiêu { "wood": 521, "stone": 440 } dấu 'hyena' lực 1041
+BOT ngày 11: bắt được hyena (con thứ 4), Lõi 4
+BOT sáng ngày 12 t=1184 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 47g 39đ nhận { "wood": 599, "stone": 509 } tiêu { "wood": 552, "stone": 470 } dấu 'skullbird' lực 1157
+BOT ngày 12: bắt được skullbird (con thứ 5), Lõi 4
+BOT sáng ngày 13 t=1277 vùng 2 chuồng 3 làng be3! st2! to2! fe2! ho2! pe3! lu1! qu1! ki0 sp0 fo0 br0 br0 he0  kho 43g 38đ nhận { "wood": 626, "stone": 538 } tiêu { "wood": 583, "stone": 500 } dấu 'axolotl' lực 926
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":8},"dat":true,"dau":true,"giay_game":1396,"giay_that":161,"guc":0,"kho":"0g 33đ","lang":"be3 st2 to2 fe2 ho2 pe3! lu1 qu1 ki0 sp0 fo0 br0 br0 he0 ","luc":1326,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":592,"wood":652},"seed":"7","thu":[[7,"goat"],[8,"leafbird"],[10,"lizard"],[11,"hyena"],[12,"skullbird"]],"thua":[[12,false]],"thua_dem":1,"tieu":{"stone":559,"wood":652},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}
+## seed=11 dau=1
+BOT bắt đầu seed=11 uu=true dau=true
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=60 vùng 1 chuồng 0 làng be2 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 30, "stone": 0 } tiêu { "wood": 30, "stone": 0 } dấu '' lực 262
+BOT sáng ngày 3 t=148 vùng 1 chuồng 0 làng be2 st0 to1 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 11g 7đ nhận { "wood": 52, "stone": 22 } tiêu { "wood": 41, "stone": 15 } dấu '' lực 315
+BOT sáng ngày 4 t=276 vùng 1 chuồng 0 làng be2 st1 to1 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 27g 31đ nhận { "wood": 98, "stone": 56 } tiêu { "wood": 71, "stone": 25 } dấu '' lực 363
+BOT sáng ngày 5 t=410 vùng 1 chuồng 0 làng be2 st1 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 41g 38đ nhận { "wood": 161, "stone": 93 } tiêu { "wood": 120, "stone": 55 } dấu '' lực 413
+BOT sáng ngày 6 t=538 vùng 2 chuồng 0 làng be3 st1 to3 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 89g 65đ nhận { "wood": 289, "stone": 200 } tiêu { "wood": 200, "stone": 135 } dấu '' lực 583
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=650 vùng 2 chuồng 2 làng be3 st1 to3 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 339, "stone": 250 } tiêu { "wood": 339, "stone": 250 } dấu 'goat' lực 639
+BOT ngày 7: bắt được goat (con thứ 1), Lõi 7
+BOT sáng ngày 8 t=773 vùng 2 chuồng 2 làng be3 st1 to3 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 12g 0đ nhận { "wood": 387, "stone": 294 } tiêu { "wood": 375, "stone": 294 } dấu 'leafbird' lực 738
+BOT ngày 8: bắt được leafbird (con thứ 2), Lõi 5
+BOT ngày 8: Chuồng 3
+BOT sáng ngày 9 t=881 vùng 2 chuồng 3 làng be3 st1 to3 fe2 ho1 pe3 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 30g 10đ nhận { "wood": 435, "stone": 340 } tiêu { "wood": 405, "stone": 330 } dấu 'lizard' lực 820
+BOT sáng ngày 10 t=993 vùng 2 chuồng 3 làng be3 st1 to3 fe2 ho1 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 25g 0đ nhận { "wood": 495, "stone": 380 } tiêu { "wood": 470, "stone": 380 } dấu 'lizard' lực 848
+BOT ngày 10: bắt được lizard (con thứ 3), Lõi 5
+BOT sáng ngày 11 t=1113 vùng 2 chuồng 3 làng be3 st2 to3 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 4g 9đ nhận { "wood": 564, "stone": 449 } tiêu { "wood": 560, "stone": 440 } dấu 'hyena' lực 1077
+BOT ngày 11: bắt được hyena (con thứ 4), Lõi 4
+BOT sáng ngày 12 t=1212 vùng 2 chuồng 3 làng be3 st2 to3 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 31g 43đ nhận { "wood": 592, "stone": 483 } tiêu { "wood": 561, "stone": 440 } dấu 'skullbird' lực 1130
+BOT ngày 12: bắt được skullbird (con thứ 5), Lõi 4
+BOT sáng ngày 13 t=1335 vùng 2 chuồng 3 làng be3! st2! to3! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0  kho 6g 8đ nhận { "wood": 656, "stone": 567 } tiêu { "wood": 650, "stone": 559 } dấu 'axolotl' lực 821
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":8},"dat":true,"dau":true,"giay_game":1450,"giay_that":189,"guc":0,"kho":"0g 0đ","lang":"be3 st2 to3 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","luc":1074,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":597,"wood":686},"seed":"11","thu":[[7,"goat"],[8,"leafbird"],[10,"lizard"],[11,"hyena"],[12,"skullbird"]],"thua":[[12,false]],"thua_dem":1,"tieu":{"stone":597,"wood":686},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}
+## seed=23 dau=1
+BOT bắt đầu seed=23 uu=true dau=true
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=56 vùng 1 chuồng 0 làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 4g 1đ nhận { "wood": 29, "stone": 1 } tiêu { "wood": 25, "stone": 0 } dấu '' lực 239
+BOT sáng ngày 3 t=155 vùng 1 chuồng 0 làng be2 st0 to1 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 2g 17đ nhận { "wood": 58, "stone": 32 } tiêu { "wood": 56, "stone": 15 } dấu '' lực 358
+BOT sáng ngày 4 t=259 vùng 1 chuồng 0 làng be2 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 16g 9đ nhận { "wood": 106, "stone": 64 } tiêu { "wood": 90, "stone": 55 } dấu '' lực 430
+BOT sáng ngày 5 t=391 vùng 1 chuồng 0 làng be3 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 25g 60đ nhận { "wood": 155, "stone": 115 } tiêu { "wood": 130, "stone": 55 } dấu '' lực 523
+BOT sáng ngày 6 t=508 vùng 2 chuồng 0 làng be3 st2 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 75g 125đ nhận { "wood": 285, "stone": 220 } tiêu { "wood": 210, "stone": 95 } dấu '' lực 616
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=639 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 18đ nhận { "wood": 377, "stone": 288 } tiêu { "wood": 377, "stone": 270 } dấu 'goat' lực 651
+BOT ngày 7: bắt được goat (con thứ 1), Lõi 5
+BOT ngày 7: Chuồng 3
+BOT sáng ngày 8 t=765 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu0 qu1 ki0 sp0 fo0 br0 br0 he0  kho 1g 36đ nhận { "wood": 439, "stone": 351 } tiêu { "wood": 438, "stone": 315 } dấu 'leafbird' lực 792
+BOT ngày 8: bắt được leafbird (con thứ 2), Lõi 5
+BOT sáng ngày 9 t=857 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu0 qu1 ki0 sp0 fo0 br0 br0 he0  kho 23g 33đ nhận { "wood": 462, "stone": 378 } tiêu { "wood": 439, "stone": 345 } dấu 'lizard' lực 830
+BOT sáng ngày 10 t=994 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu1 ki0 sp0 fo0 br0 br0 he0  kho 5g 76đ nhận { "wood": 534, "stone": 480 } tiêu { "wood": 529, "stone": 404 } dấu 'lizard' lực 886
+BOT ngày 10: bắt được lizard (con thứ 3), Lõi 8
+BOT sáng ngày 11 t=1089 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu1 ki0 sp0 fo0 br0 br0 he0  kho 31g 54đ nhận { "wood": 561, "stone": 498 } tiêu { "wood": 530, "stone": 444 } dấu 'hyena' lực 921
+BOT ngày 11: bắt được hyena (con thứ 4), Lõi 6
+BOT sáng ngày 12 t=1188 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu1 ki0 sp0 fo0 br0 br0 he0  kho 24g 44đ nhận { "wood": 585, "stone": 518 } tiêu { "wood": 561, "stone": 474 } dấu 'skullbird' lực 1039
+BOT ngày 12: bắt được skullbird (con thứ 5), Lõi 3
+BOT sáng ngày 13 t=1285 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 0g 2đ nhận { "wood": 614, "stone": 541 } tiêu { "wood": 614, "stone": 539 } dấu 'axolotl' lực 1212
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":7},"dat":true,"dau":true,"giay_game":1380,"giay_that":185,"guc":0,"kho":"54g 35đ","lang":"be3 st2 to2 fe2 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 ","luc":1280,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":574,"wood":669},"seed":"23","thu":[[7,"goat"],[8,"leafbird"],[10,"lizard"],[11,"hyena"],[12,"skullbird"]],"thua":[],"thua_dem":0,"tieu":{"stone":539,"wood":615},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}
+## seed=7 dau=0
+BOT bắt đầu seed=7 uu=true dau=false
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=71 vùng 1 chuồng 0 làng be2 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 30, "stone": 0 } tiêu { "wood": 30, "stone": 0 } dấu '' lực 262
+BOT sáng ngày 3 t=173 vùng 1 chuồng 0 làng be2 st0 to1 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 5g 14đ nhận { "wood": 61, "stone": 29 } tiêu { "wood": 56, "stone": 15 } dấu '' lực 304
+BOT sáng ngày 4 t=285 vùng 1 chuồng 0 làng be2 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 13g 12đ nhận { "wood": 103, "stone": 67 } tiêu { "wood": 90, "stone": 55 } dấu '' lực 325
+BOT sáng ngày 5 t=421 vùng 1 chuồng 0 làng be2 st1 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 32g 57đ nhận { "wood": 152, "stone": 112 } tiêu { "wood": 120, "stone": 55 } dấu '' lực 362
+BOT sáng ngày 6 t=527 vùng 2 chuồng 0 làng be3 st2 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 79g 105đ nhận { "wood": 269, "stone": 210 } tiêu { "wood": 190, "stone": 105 } dấu '' lực 556
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=664 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 15đ nhận { "wood": 344, "stone": 295 } tiêu { "wood": 344, "stone": 280 } dấu '' lực 606
+BOT ngày 7: Chuồng 3
+BOT sáng ngày 8 t=758 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho0 pe3 lu0 qu1 ki0 sp0 fo0 br0 br0 he0  kho 3g 26đ nhận { "wood": 388, "stone": 331 } tiêu { "wood": 385, "stone": 305 } dấu '' lực 723
+BOT sáng ngày 9 t=852 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu0 qu1 ki0 sp0 fo0 br0 br0 he0  kho 24g 35đ nhận { "wood": 439, "stone": 360 } tiêu { "wood": 415, "stone": 325 } dấu '' lực 795
+BOT sáng ngày 10 t=971 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu1 ki0 sp0 fo0 br0 br0 he0  kho 4g 57đ nhận { "wood": 514, "stone": 457 } tiêu { "wood": 510, "stone": 400 } dấu '' lực 829
+BOT sáng ngày 11 t=1066 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 9g 10đ nhận { "wood": 559, "stone": 500 } tiêu { "wood": 550, "stone": 490 } dấu '' lực 902
+BOT sáng ngày 12 t=1178 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 52g 59đ nhận { "wood": 602, "stone": 549 } tiêu { "wood": 550, "stone": 490 } dấu '' lực 1054
+BOT sáng ngày 13 t=1277 vùng 2 chuồng 3 làng be3 st2 to2 fe3 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 0g 34đ nhận { "wood": 658, "stone": 581 } tiêu { "wood": 658, "stone": 547 } dấu '' lực 1156
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":7},"dat":true,"dau":false,"giay_game":1411,"giay_that":167,"guc":0,"kho":"43g 41đ","lang":"be3 st2 to2 fe3 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 ","luc":1197,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":648,"wood":761},"seed":"7","thu":[],"thua":[],"thua_dem":0,"tieu":{"stone":607,"wood":718},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}
+## seed=11 dau=0
+BOT bắt đầu seed=11 uu=true dau=false
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=75 vùng 1 chuồng 0 làng be2 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 30, "stone": 0 } tiêu { "wood": 30, "stone": 0 } dấu '' lực 262
+BOT sáng ngày 3 t=179 vùng 1 chuồng 0 làng be2 st0 to1 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 3g 16đ nhận { "wood": 59, "stone": 31 } tiêu { "wood": 56, "stone": 15 } dấu '' lực 309
+BOT sáng ngày 4 t=294 vùng 1 chuồng 0 làng be2 st1 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 17g 7đ nhận { "wood": 108, "stone": 62 } tiêu { "wood": 91, "stone": 55 } dấu '' lực 370
+BOT sáng ngày 5 t=428 vùng 1 chuồng 0 làng be2 st1 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 40g 55đ nhận { "wood": 160, "stone": 110 } tiêu { "wood": 120, "stone": 55 } dấu '' lực 420
+BOT sáng ngày 6 t=554 vùng 2 chuồng 0 làng be3 st2 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 99g 91đ nhận { "wood": 289, "stone": 216 } tiêu { "wood": 190, "stone": 125 } dấu '' lực 556
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=656 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 323, "stone": 262 } tiêu { "wood": 323, "stone": 262 } dấu '' lực 586
+BOT sáng ngày 8 t=788 vùng 2 chuồng 2 làng be3 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 27g 54đ nhận { "wood": 391, "stone": 354 } tiêu { "wood": 364, "stone": 300 } dấu '' lực 671
+BOT ngày 8: Chuồng 3
+BOT sáng ngày 9 t=886 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu1 qu0 ki0 sp0 fo0 br0 br0 he0  kho 8g 61đ nhận { "wood": 429, "stone": 396 } tiêu { "wood": 421, "stone": 335 } dấu '' lực 773
+BOT sáng ngày 10 t=1006 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 21g 35đ nhận { "wood": 522, "stone": 475 } tiêu { "wood": 501, "stone": 440 } dấu '' lực 829
+BOT sáng ngày 11 t=1123 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu1 qu2 ki0 sp0 fo0 br0 br0 he0  kho 37g 88đ nhận { "wood": 599, "stone": 578 } tiêu { "wood": 562, "stone": 490 } dấu '' lực 1027
+BOT sáng ngày 12 t=1223 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 22g 27đ nhận { "wood": 649, "stone": 622 } tiêu { "wood": 627, "stone": 595 } dấu '' lực 1060
+BOT sáng ngày 13 t=1328 vùng 2 chuồng 3 làng be3! st2! to3! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0  kho 14g 2đ nhận { "wood": 703, "stone": 672 } tiêu { "wood": 689, "stone": 670 } dấu '' lực 852
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":8},"dat":true,"dau":false,"giay_game":1466,"giay_that":193,"guc":0,"kho":"0g 7đ","lang":"be3 st2 to3 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","luc":1152,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":753,"wood":732},"seed":"11","thu":[],"thua":[[12,false]],"thua_dem":1,"tieu":{"stone":746,"wood":732},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}
+## seed=23 dau=0
+BOT bắt đầu seed=23 uu=true dau=false
+BOT sáng ngày 1 t=0 vùng 1 chuồng 0 làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 0, "stone": 0 } tiêu { "wood": 0, "stone": 0 } dấu '' lực 173
+BOT sáng ngày 2 t=64 vùng 1 chuồng 0 làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 4g 1đ nhận { "wood": 29, "stone": 1 } tiêu { "wood": 25, "stone": 0 } dấu '' lực 247
+BOT sáng ngày 3 t=145 vùng 1 chuồng 0 làng be2 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 15đ nhận { "wood": 45, "stone": 15 } tiêu { "wood": 45, "stone": 0 } dấu '' lực 325
+BOT sáng ngày 4 t=243 vùng 1 chuồng 0 làng be2 st0 to2 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 75, "stone": 45 } tiêu { "wood": 75, "stone": 45 } dấu '' lực 361
+BOT sáng ngày 5 t=337 vùng 1 chuồng 0 làng be2 st0 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 3g 27đ nhận { "wood": 108, "stone": 72 } tiêu { "wood": 105, "stone": 45 } dấu '' lực 418
+BOT sáng ngày 6 t=444 vùng 2 chuồng 0 làng be2 st2 to2 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 79g 71đ nhận { "wood": 229, "stone": 166 } tiêu { "wood": 150, "stone": 95 } dấu '' lực 524
+BOT ngày 6: Chuồng 1
+BOT ngày 6: Chuồng 2
+BOT sáng ngày 7 t=547 vùng 2 chuồng 2 làng be2 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 269, "stone": 206 } tiêu { "wood": 269, "stone": 206 } dấu '' lực 599
+BOT sáng ngày 8 t=635 vùng 2 chuồng 2 làng be2 st2 to2 fe2 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 0g 0đ nhận { "wood": 313, "stone": 242 } tiêu { "wood": 313, "stone": 242 } dấu '' lực 659
+BOT ngày 8: Chuồng 3
+BOT sáng ngày 9 t=735 vùng 2 chuồng 3 làng be2 st2 to2 fe2 ho0 pe3 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  kho 30g 10đ nhận { "wood": 355, "stone": 280 } tiêu { "wood": 325, "stone": 270 } dấu '' lực 708
+BOT sáng ngày 10 t=873 vùng 2 chuồng 3 làng be2 st2 to2 fe2 ho1 pe3 lu1 qu0 ki0 sp0 fo0 br0 br0 he0  kho 12g 26đ nhận { "wood": 432, "stone": 363 } tiêu { "wood": 420, "stone": 337 } dấu '' lực 745
+BOT sáng ngày 11 t=1012 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  kho 52g 115đ nhận { "wood": 512, "stone": 455 } tiêu { "wood": 460, "stone": 340 } dấu '' lực 1039
+BOT sáng ngày 12 t=1117 vùng 2 chuồng 3 làng be3 st2 to2 fe2 ho1 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  kho 11g 46đ nhận { "wood": 561, "stone": 496 } tiêu { "wood": 550, "stone": 450 } dấu '' lực 1094
+BOT sáng ngày 13 t=1214 vùng 2 chuồng 3 làng be3! st2! to2! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0  kho 3g 6đ nhận { "wood": 613, "stone": 536 } tiêu { "wood": 610, "stone": 530 } dấu '' lực 811
+BOT KẾT QUẢ {"chuong_ngay":{"1":6,"2":6,"3":8},"dat":true,"dau":false,"giay_game":1336,"giay_that":157,"guc":0,"kho":"0g 0đ","lang":"be3 st2 to2 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","luc":1121,"ngay_cuoi":13,"ngay_thang_thach_vuong":13,"nhan":{"stone":568,"wood":641},"seed":"23","thu":[],"thua":[[12,false]],"thua_dem":1,"tieu":{"stone":568,"wood":641},"tre":0,"uu":true,"vi_sao":"hạ Thạch Vương"}

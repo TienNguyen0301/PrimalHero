@@ -17,6 +17,7 @@ var bo_ngay := 0
 var khoa := ""
 var khoa_t := 0.0
 var moc_ngay := 0
+var cho_sang := -1  # ngày của đêm vừa xong, chưa sang sáng: đứng yên, kẻo dính lỗi bước xuống lúc đang chuyển ngày (test_b43_gateb_loidem)
 
 func _ready() -> void:
 	var k := {}
@@ -29,7 +30,9 @@ func _ready() -> void:
 func _process(d: float) -> void:
 	super(d)
 	if finished or tw == null or not is_instance_valid(tw): return
-	if tw.cyc.phase == DayCycle.P.NIGHT: tw.ham = {}  # né lỗi có sẵn (báo cáo 13.7): đang gõ búa mà thắng trùm thì TurtleWorld._hammer cầm nhà đã xoá
+	if tw.cyc.phase == DayCycle.P.NIGHT: tw.ham = {}; cho_sang = Tribe.day()  # né lỗi có sẵn (báo cáo 13.7): đang gõ búa mà thắng trùm thì TurtleWorld._hammer cầm nhà đã xoá
+	if cho_sang >= 0 and Tribe.day() != cho_sang: cho_sang = -1
+	if cho_sang >= 0 and tw.cyc.phase != DayCycle.P.NIGHT: tw._leave_ok = false
 	for m: String in mat:
 		var h := Progress.have(m); var dl: int = h - int(mat[m]); mat[m] = h
 		if dl > 0: nhan[m] += dl
@@ -71,6 +74,7 @@ func _goal(w: World, p: Player) -> Vector3:
 	var goc := super(w, p); var pos := p.global_position
 	if tw.at == "back":
 		var ph := tw.cyc.phase
+		if cho_sang >= 0 and ph != DayCycle.P.NIGHT: return pos
 		if not uu or ph == DayCycle.P.NIGHT or Tribe.lv("bench") == 0 or not Tribe.opened("pen") or Tribe.lv("pen") >= mini(3, Tribe.max_lv()) and not Tribe.broken("pen"): return goc
 		for id: String in Data.buildings.order.filter(func(q: String) -> bool: return Tribe.broken(q)) + ["pen"]:  # sửa nhà hỏng là việc bắt buộc, còn lại dồn cho Chuồng
 			if tw.has_plot(id) and Tribe.shown(id) and Tribe.can_give(id) != "": return _duong_toi(pos, tw.plot_pos(id)) if pos.distance_to(tw.plot_pos(id)) > 0.6 else pos
