@@ -1,0 +1,14 @@
+deer day 6 4 safe ruin bao
+dragon day 6 4 safe ruin bao
+triceratops day 6 4 safe ruin bao
+deer day 6 4 safe ruin vohan
+dragon day 5 2 safe - bao
+dragon day 5 2 safe - vohan
+turtle day 6 4 safe ruin bao
+triceratops day 4 3 safe ruin bao
+pangolin day 3 9 safe ruin bao
+turtle day 2 8 safe - bao
+dragon day 6 1 danger ruin bao nhat
+dragon day 5 2 danger - bao
+deer day 6 1 danger ruin bao nhat
+turtle day 3 9 danger ruin bao
