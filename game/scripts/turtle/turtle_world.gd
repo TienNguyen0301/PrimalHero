@@ -286,6 +286,7 @@ func crew_give(k: String, n: int, p: Vector3) -> void:
 	Progress.s.wallet[k] = Progress.have(k) + n; crew_got[k] = int(crew_got[k]) + n; Progress.wallet_changed.emit()
 	if at == "hunt" and p.distance_to(player.global_position) < 16.0: vfx.number(p + Vector3.UP * 1.9, n, Color("#e9b06a") if k == "wood" else Color("#cfc2f0"), false)
 func crew_double() -> void:  # xem quảng cáo cuối ngày
+	if not Tribe.ad_on("double"): return
 	for k: String in crew_got: Progress.s.wallet[k] = Progress.have(k) + int(crew_got[k])
 	Progress.wallet_changed.emit(); crew_got = {"wood": 0, "stone": 0}
 func _crew(dt: float) -> void:
@@ -652,8 +653,8 @@ func _night(dt: float) -> void:
 
 func _bronze(dt: float) -> void:  # Tháp đồng: đầu thú phun lửa, trúng nhiều con và để lại bỏng
 	var f := Tribe.fire(); _fire_t -= dt
-	if int(f[1]) == 0 or _fire_t > 0.0 or not has_plot("bronze") and _bd.is_empty(): return
-	var src := BACK + Vector3(0, 2.9, 0) + ZoneBuilder.v3(Beast.seat(_bid, "bronze")); var l := enemies.filter(func(e: Enemy) -> bool: return not e.health.dead and not e.hidden_now and e.flat_dist(src) < float(Tribe.bld("bronze").range))
+	if int(f[1]) == 0 or _fire_t > 0.0: return
+	var src := BACK + Vector3(0, 2.9, 0) + (Vector3(0, 0, -1.3) if _bd.is_empty() else ZoneBuilder.v3(Beast.seat(_bid, "bronze"))); var l := enemies.filter(func(e: Enemy) -> bool: return not e.health.dead and not e.hidden_now and e.flat_dist(src) < float(Tribe.bld("bronze").range))
 	if l.is_empty(): _fire_t = 0.3; return
 	_fire_t = float(Tribe.bld("bronze").every); l.sort_custom(func(x: Enemy, y: Enemy) -> bool: return x.flat_dist(tent.global_position) < y.flat_dist(tent.global_position)); var c: Vector3 = l[0].global_position; Audio.sfx("ti_lua", 0.7); vfx.play("lava", c, 2.2)
 	for i in 9: var a := src.lerp(c + Vector3.UP * 0.6, i / 9.0); vfx.trail(a, src.lerp(c + Vector3.UP * 0.6, (i + 1) / 9.0), Color(1.0, 0.55 + 0.04 * i, 0.15, 0.9), 0.25 + 0.10 * i)
@@ -695,7 +696,7 @@ func enemy_impact(p: Vector3, dmg: float, r: float) -> void:
 
 func end_night(win: bool) -> void:
 	if cyc.phase != DayCycle.P.NIGHT: return
-	if _boss_down and Tribe.boss_due(): win = true  # trùm đã gục thì lều sập sau đó không tính thua, kẻo nhận thưởng trùm lần nữa
+	if _boss_down and Tribe.boss_night(): win = true  # trùm đã gục, kể cả trùm cuối, thì lều sập sau đó không tính thua
 	var bn := Tribe.boss_night(); cyc.start(DayCycle.P.MORNING); waves.clear(); _down_t = 0.0; Tribe.d().nights = int(Tribe.d().nights) + (1 if win else 0); Progress.s.sp = int(Progress.s.sp) + (1 if win else 0); Services.track("night_end", {"day": Tribe.day(), "win": win})
 	for e in enemies.duplicate():
 		if is_instance_valid(e) and not e.health.dead:
@@ -818,7 +819,7 @@ func _chop(n: Dictionary) -> void:  # một nhát trúng: mỗi nhát văng ra m
 	n.left = int(n.left) - 1; n.w = -1.0; var last := int(n.left) <= 0; var give := int(n.amount) if last else mini(1, int(n.amount)); n.amount = int(n.amount) - give; var from := player.global_position; var wood: bool = n.kind == "wood"; var d: Vector3 = n.p - from; d.y = 0.0; d = d.normalized() if d.length() > 0.05 else Vector3.FORWARD
 	(n.n as Harvest).hit(from, int(n.left), int(n.hits)); shake(0.05); Audio.buzz(12); Audio.sfx("chat_go" if wood else "dap_da", 0.9)
 	if not last: drop(n.kind, give, n.p - d * 0.3); return
-	_unblock(n.p); Audio.sfx("do_go" if wood else "vo_da", 0.9)
+	give += Tribe.mine_more(); _unblock(n.p); Audio.sfx("do_go" if wood else "vo_da", 0.9)
 	if not wood: _spill(n.kind, give, n.p, Vector3.ZERO); return
 	var tw := (n.n as Node).create_tween(); tw.tween_interval(Harvest.FALL); tw.tween_callback(_spill.bind(n.kind, give, n.p, d * float(n.n.scale.x)))
 

@@ -1,0 +1,102 @@
+  DAT  đêm cuối của ba đêm liền là đêm trùm
+  DAT  trùm cuối đã lên lưng
+  DAT  trùm vừa gục, đêm chưa kết
+  DAT  trùm cuối gục rồi lều sập: vẫn là thắng
+  DAT  không bị tính lại từ đêm thứ nhất
+  DAT  nhận thưởng trùm cuối
+  DAT  không có màn thua, không thưởng lần hai
+  DAT  trùm cuối còn sống mà lều sập thì vẫn thua như cũ
+  DAT  sập lều ở đêm đầu trong ba đêm vẫn làm lại từ đầu
+  DAT  mua yên 40 Ngọc bằng 5 Ngọc có sẵn và 35 vừa nhận
+  DAT  tắt app ngay: về đúng buổi sáng, 5 Ngọc và chưa có yên (đĩa: 5 Ngọc, có yên false)
+  DAT  sang sáng thì yên nằm trong bản lưu
+  DAT  đủ Ngọc từ sáng: mua xong tắt app vẫn còn món, đã trừ Ngọc
+  DAT  mua liền ba món: đĩa chỉ giữ phần trả nổi bằng Ngọc lúc sáng (1 món, 10 Ngọc)
+  DAT  chưa từng chọn: tự cưỡi con chạy nhanh nhất
+  DAT  có Gấu Băng, Kỳ Nhông bậc cao hơn mà chậm hơn: không tự đổi (lizard)
+  DAT  chưa ghi con nào thì lấy con nhanh nhất (lizard)
+  DAT  bấm Cưỡi là ghi nhớ đã chọn tay
+  DAT  đã chọn Dê Núi: thêm 17 con nữa vẫn cưỡi Dê (goat)
+  DAT  lưu, mở lại, có con mới: vẫn cưỡi Dê
+  DAT  đã cho nghỉ: có con mới vẫn đi bộ
+  DAT  Mặc tốt nhất: đổi sang con nhanh nhất (deer)
+  DAT  bản lưu cũ đang cưỡi con không phải bậc cao nhất: coi là đã chọn tay
+  DAT  bản lưu cũ đã cho thú nghỉ: coi là đã chọn tay
+  DAT  bản lưu cũ cưỡi con game tự chọn: vẫn để game chọn, không đổi con đang cưỡi
+  DAT  cưỡi Dê Núi: mỗi mỏ đập xong thêm đúng 1 món (gỗ 1, đá 1)
+  DAT  xuống dê thì không thêm (0)
+  DAT  con khác thì không thêm (0)
+  DAT  có trần trong ngày (10)
+  DAT  còn 1 lượt thì ba mỏ chỉ thêm 1 món (1)
+  DAT  lưu mở lại trong ngày: vẫn hết lượt (0)
+  DAT  sang ngày thì có lại (1)
+  DAT  thẻ Dê Núi không còn hứa điều không xảy ra: Đập xong mỗi mỏ thêm 1 món, tối đa 10 món một ngày
+  DAT  Gói tân thủ: không mua được, không nhận gì
+  DAT  Gỡ quảng cáo: không mua được, không nhận gì
+  DAT  Túi ngọc: không mua được, không nhận gì
+  DAT  Hũ ngọc: không mua được, không nhận gì
+  DAT  Rương ngọc: không mua được, không nhận gì
+  DAT  gọi thẳng hàm nhận gói cũng không ra Ngọc
+  DAT  không tính là đã gỡ quảng cáo
+  DAT  thẻ Ưu đãi không còn gói
+  DAT  cột nút không còn Ưu đãi, Nạp ngọc
+  DAT  Cửa hàng day: không có giá tiền thật
+  DAT  ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  DAT  Cửa hàng chest: không có giá tiền thật
+  DAT  ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  DAT  Cửa hàng decor: không có giá tiền thật
+  DAT  ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  DAT  Cửa hàng pack: không có giá tiền thật
+  DAT  ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  DAT  đổi Ngọc ra Vỏ Sò vẫn dùng được
+  DAT  bản lưu từng bấm mua thử: không mất dòng nào, nhưng không còn nhận quà quảng cáo tức thì
+  DAT  chest: tạo tài nguyên nên tắt
+  DAT  double: tạo tài nguyên nên tắt
+  DAT  lost: cứu nguy vẫn có, một lần
+  DAT  mend: cứu nguy vẫn có, một lần
+  DAT  wait: cứu nguy vẫn có, một lần
+  DAT  ngày sau lại có lượt cứu
+  DAT  gọi thẳng nhân đôi cũng không ra gỗ
+  DAT  bảng kết quả đêm: bỏ Nhân đôi, giữ Nhặt lại
+  DAT  quầy Rương không còn nút xem quảng cáo
+  DAT  luật quảng cáo nằm trong shop.json
+  DAT  bật lại thì có
+  DAT  đi thêm nhiều ngày trong game vẫn hết lượt
+  DAT  lưu mở lại vẫn hết lượt
+  DAT  sang ngày thật UTC thì có lại
+  DAT  vặn lùi đồng hồ không ra thêm lượt
+  DAT  rương gỗ đầu tiên trong ngày: 30 Vỏ Sò
+  DAT  rương gỗ thứ hai: không bán, không trừ tiền
+  DAT  rương thưởng nhiệm vụ không tính vào hạn
+  DAT  lưu, mở lại cùng ngày: vẫn hết
+  DAT  quầy Rương ghi Mai mở tiếp
+  DAT  sang ngày thì mua lại được
+  DAT  rương pha lê không đổi (0)
+  DAT  rương pha lê không đổi (1)
+  DAT  rương pha lê không đổi (2)
+  DAT  wood: 10 món giá 5 Vỏ Sò (+10, còn 95)
+  DAT  mỗi ngày một lần
+  DAT  lưu, mở lại vẫn hết
+  DAT  stone: 10 món giá 6 Vỏ Sò (+10, còn 94)
+  DAT  mỗi ngày một lần
+  DAT  lưu, mở lại vẫn hết
+  DAT  mọi con dùng cấp cao nhất trong đàn: [3, 5] [3, 5]
+  DAT  Thằn Lằn chạy theo cấp chung
+  DAT  không ghi đè cấp riêng
+  DAT  từ cấp 3 lên 4: 405 Vỏ Sò (405)
+  DAT  nâng một lần
+  DAT  cả đàn lên cấp 4
+  DAT  cấp mới ghi vào con đang cưỡi, cấp riêng của con khác còn nguyên
+  DAT  lưu, mở lại vẫn cấp 4
+  DAT  nâng cả đàn tới cấp cao nhất hết 1350 Vỏ Sò
+  DAT  con chưa có thì không nâng được
+  DAT  con mới về dùng ngay cấp chung
+  DAT  thẻ thú ghi cấp chung
+  DAT  mammoth: Tháp đồng cấp 3
+  DAT  mammoth: Tháp đồng cấp 0
+  DAT  Ma Mút: Tháp đồng bắn (715)
+  DAT  turtle: Tháp đồng cấp 3
+  DAT  turtle: Tháp đồng cấp 0
+  DAT  Cụ Rùa: Tháp đồng đã xây vẫn bắn (715, không có tháp 640)
+  DAT  bắn mạnh ngang nhau (715 và 715)
+B43_EXPLOIT: 101 test, 0 hỏng

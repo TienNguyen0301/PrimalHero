@@ -32,10 +32,10 @@ Công cụ debug và mô phỏng giữ lại cho nội bộ, **tách hẳn** kh�
 - `game/scripts` không có menu debug, cheat, tham số dòng lệnh hay nhánh `is_debug_build` (tìm theo từ khoá).
 - Bot, bộ đo, test nằm trong `game/tests/`; preset Web đã loại `tests/*` khỏi bản xuất. Preset nền tảng khác khi thêm phải loại tương tự.
 - Thuần hoá thú và săn đồ theo nghĩa mới **chưa có**, thuộc B4.3.
-- **Mua gói trong cửa hàng là cổng giả**, bấm là nhận và không trừ tiền (`services/services.gd`). Để nguyên thì leader có Ngọc không giới hạn, trái mục 2. Cần tắt trong bản Alpha: MD-26 trong [Master Design](B43_MASTER_DESIGN_PROPOSAL.md), chờ duyệt.
-- **Quảng cáo giả lập** có hai chỗ tạo tài nguyên (rương gỗ miễn phí, nhân đôi đồ dân gom). MD-38 đề xuất tắt hai chỗ này trong Alpha tới khi chốt luật phát hành, chờ duyệt.
-- **Bản lưu hỏng hoặc của phiên bản mới hơn bị ghi đè khi mở game** (đọc code, chưa tái hiện). MD-37 đề xuất sửa trước Alpha, chờ duyệt.
-- **Cửa hàng** bán 40 gỗ, 40 đá mỗi ngày trong game và rương gỗ không giới hạn. MD-30, MD-40 đề xuất giảm, chờ duyệt.
+- Mua gói giả: **đã tắt** ở B4.3.2.1 (`shop.json` `sell`), cả cổng mua lẫn hàm nhận gói (MD-26).
+- Quảng cáo tạo tài nguyên (rương gỗ miễn phí, nhân đôi đồ dân gom): **đã tắt** ở B4.3.2.1. Còn ba chỗ cứu nguy, một lần mỗi ngày trong game. Khi phát hành, hai chỗ kia tính theo ngày thật UTC (MD-38).
+- Bản lưu hỏng hoặc của phiên bản mới hơn: **đã sửa** ở B4.3.2.0, không còn bị ghi đè (MD-37).
+- Cửa hàng: 1 rương gỗ mua, 10 gỗ, 10 đá mỗi ngày trong game từ B4.3.2.1, là **hệ số thử nghiệm** (MD-30, MD-40).
 
 ## 5. Kiểm trước khi gửi (đã duyệt 29/12/2026)
 

@@ -177,6 +177,7 @@ static func validate(d: Dictionary) -> Dictionary:
 			else:
 				o[k] = d[k]
 	o.schema_version = VERSION
+	var no_pick: bool = not (d.get("rua") is Dictionary and d.rua.has("mount_pick")); var had: Array = d.mounts.keys() if d.get("mounts") is Dictionary else []
 	var old_herd: bool = not (d.get("rua") is Dictionary and d.rua.has("tame_v"))  # chuyển đúng một lần
 	for k: String in ["level", "xp", "hp", "bench", "tutorial", "sp", "news"]:
 		o[k] = int(o[k])
@@ -226,6 +227,7 @@ static func validate(d: Dictionary) -> Dictionary:
 		else: o.mounts[k] = clampi(int(o.mounts[k]), 1, int(Data.mounts.max))
 	if old_herd: _to_herd(o)
 	_rua_keys(o.rua)
+	if no_pick: o.rua.mount_pick = o.mount == "off" or o.mounts.has(o.mount) and had.any(func(k: String) -> bool: return Progress.mount_tier(k) > Progress.mount_tier(o.mount))  # bản cũ tự cưỡi con bậc cao nhất: đang cưỡi con khác tức là đã chọn tay
 	for k: String in o.tgear.keys():
 		if not Data.tgear.items.has(k): o.tgear.erase(k)
 		else: o.tgear[k] = clampi(int(o.tgear[k]), 1, int(Data.tgear.max))
@@ -234,6 +236,7 @@ static func validate(d: Dictionary) -> Dictionary:
 	for k: String in o.look.keys():
 		if not o.own.has(o.look[k]): o.look[k] = ""
 	if o.shop.day is float: o.shop.day = int(o.shop.day)
+	if not o.shop.get("box", {}) is Dictionary: o.shop.erase("box")
 	o.shop.got = o.shop.got.map(func(q: Variant) -> int: return int(q))
 	o.equipped = auto_equipped(o.weapons)
 	if not Data.HEROES.has(o.hero):

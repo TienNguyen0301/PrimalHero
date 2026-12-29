@@ -17,7 +17,9 @@ func show_rewarded(_place: String) -> void:  # bản giả lập: hiện khung 3
 	while left > 0.0:
 		n.text = str(ceili(left)); await get_tree().create_timer(minf(1.0, left)).timeout; left -= 1.0
 	_ad.queue_free(); _ad = null; get_tree().paused = was; reward_ready.emit(true)
-func purchase(sku: String) -> bool: track("purchase_test", {"sku": sku}); return true  # mua thử: luôn thành công, không trừ tiền. Nối cổng thanh toán thật thì chỉ thay hàm này
+func purchase(sku: String) -> bool:  # mua thử: không trừ tiền. Alpha tắt hẳn bằng "sell" trong shop.json; nối cổng thanh toán thật thì chỉ thay hàm này
+	if not bool(Data.shop.sell): return false
+	track("purchase_test", {"sku": sku}); return true
 func track(event: String, params: Dictionary = {}) -> void:
 	log_events.append({"event": event, "params": params, "t": Time.get_ticks_msec()})
 	if log_events.size() > 200:

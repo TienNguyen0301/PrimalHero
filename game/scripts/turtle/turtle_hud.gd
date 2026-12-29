@@ -46,8 +46,8 @@ func _run_rails(dt: float) -> void:  # chỉ hiện lúc ở làng ban ngày; đ
 	_rail_t -= dt
 	if not on or _rail_t > 0.0: return
 	_rail_t = 0.4; _rails[0].show_items([["tasks", "quest", "Nhiệm vụ", Tasks.ready()], ["event", "camp", "Sự kiện", Tasks.nights_ready()]]); var l: Array = []
-	if Data.shop.packs.any(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id)): l.append(["offer", "pk_starter", "Ưu đãi", 0])
-	l.append(["topup", "pk_gem2", "Nạp ngọc", 0])
+	if bool(Data.shop.sell) and Data.shop.packs.any(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id)): l.append(["offer", "pk_starter", "Ưu đãi", 0])
+	if bool(Data.shop.sell): l.append(["topup", "pk_gem2", "Nạp ngọc", 0])
 	if Progress.gift_ready(): l.append(["gift", "ch_wood", "Quà ngày", 1])
 	_rails[1].show_items(l)
 const SMALL := 0.74  # cụm kỹ năng thu nhỏ, nép trên góc phải thanh điều hướng

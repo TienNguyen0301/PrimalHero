@@ -17,7 +17,7 @@ func build() -> void:
 	var px := (w - 208.0) * 0.5; panel_at(Rect2(px, 532, 208, 80), UiKit.box(Color(UiKit.INK, 0.86), 26, 0, UiKit.CREAM, 0)); var pi := UiKit.icon("hero", 66); pi.position = Vector2(px + 10, 539); pi.size = Vector2(66, 66); top.add_child(pi); var pl := text_at(Rect2(px + 80, 532, 122, 80), TurtleHud._short(pw), 42, UiKit.AMBER, UiKit.title); pl.name = "power"  # lực chiến: hình hai vũ khí và số
 	if _pw >= 0 and pw != _pw: _float(pw - _pw)
 	_pw = pw
-	var mi := Progress.mount_id(); var mt: Dictionary = Data.mounts.items.get(mi, {}); var m := tile(Data.icon(mt.get("icon", "mt_boar")), (UiKit.WP + int(mt.tier) if mi != "" else 0), int(Progress.s.mounts.get(mi, 0)), pick == "mount", mi != "", mi != "" and Progress.can_up("mount", mi), func() -> void: _tap("mount", mi), S, "" if mi != "" else "Thú cưỡi"); m.position = Vector2(S + 32, 496); m.size = Vector2(S, S); top.add_child(m)
+	var mi := Progress.mount_id(); var mt: Dictionary = Data.mounts.items.get(mi, {}); var m := tile(Data.icon(mt.get("icon", "mt_boar")), (UiKit.WP + int(mt.tier) if mi != "" else 0), Progress.mount_lv() if mi != "" else 0, pick == "mount", mi != "", mi != "" and Progress.can_up("mount", mi), func() -> void: _tap("mount", mi), S, "" if mi != "" else "Thú cưỡi"); m.position = Vector2(S + 32, 496); m.size = Vector2(S, S); top.add_child(m)
 	var best := UiKit.button("Mặc tốt nhất", func() -> void: Progress.best_all(); Audio.sfx("len_do", 0.9, 0.0); rebuild(), UiKit.AMBER); best.name = "best"; best.custom_minimum_size = Vector2.ZERO
 	for k: Array in [["normal", 0.0], ["hover", 0.06], ["pressed", -0.12]]: best.add_theme_stylebox_override(k[0], UiKit.box(Color("#c9822b").lightened(maxf(0.0, k[1])).darkened(maxf(0.0, -k[1])), 26, 0, UiKit.CREAM, 0))  # nút phẳng, gọn, nằm dưới hàng tab
 	best.add_theme_font_size_override("font_size", 34); best.position = Vector2(w - 270.0, 862); best.size = Vector2(270, 80); top.add_child(best)
@@ -86,7 +86,8 @@ func _gears() -> void:
 func _mounts() -> void:
 	var g := grid(5)
 	for id: String in Data.mounts.items:
-		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); _put(g, tile(Data.icon(d.icon), UiKit.WP + int(d.tier), int(Progress.s.mounts.get(id, 0)), Progress.mount_id() == id, own, own and Progress.can_up("mount", id), func() -> void: _info("mount", id), _cs()))
+		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var b := tile(Data.icon(d.icon), UiKit.WP + int(d.tier), Progress.mount_lv() if own else 0, Progress.mount_id() == id, own, own and Progress.can_up("mount", id), func() -> void: _info("mount", id), _cs()); _put(g, b)
+		if own and Progress.s.seen.has("new:" + id): badge(b, "!")  # thú mới về, chưa xem thẻ
 
 func _skins() -> void:
 	var g := grid(4)
@@ -103,9 +104,10 @@ func _info(slot: String, id: String) -> void:
 		elif d.has("gem"): A.append(pay_button("Mua", {"gem": int(d.gem)}, func() -> void: _done(Progress.buy_look(id)); Progress.skin_pick(id); rebuild()))
 		popup(Data.tex("art/skin_" + id), 3 if d.has("gem") else 2, d.name, "Đã có" if own else "Chưa có", "Chỉ đổi vẻ ngoài." if own or d.has("gem") else _skin_how(d), L, A); return
 	if slot == "mount":
-		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var lv := maxi(1, int(Progress.s.mounts.get(id, 1))); var k := 1.0 + float(Data.mounts.dmg_per) * (lv - 1); L = [["Chạy nhanh hơn", "%d%%" % roundi((float(d.speed) + float(Data.mounts.speed_per) * (lv - 1) - 1.0) * 100), UiKit.CREAM], ["Mỗi cú húc", str(roundi((float(d.dmg) + float(d.per) * int(Progress.s.level)) * k)), UiKit.CREAM]]
+		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var lv := Progress.mount_lv(); Progress.s.seen.erase("new:" + id); var k := 1.0 + float(Data.mounts.dmg_per) * (lv - 1); L = [["Chạy nhanh hơn", "%d%%" % roundi((float(d.speed) + float(Data.mounts.speed_per) * (lv - 1) - 1.0) * 100), UiKit.CREAM], ["Mỗi cú húc", str(roundi((float(d.dmg) + float(d.per) * int(Progress.s.level)) * k)), UiKit.CREAM]]
 		if float(d.armor) > 0.0: L.append(["Giáp lúc cưỡi", "+%d" % roundi(float(d.armor) * k), UiKit.CREAM])
-		if own: A.append(big_button("Cho nghỉ" if Progress.mount_id() == id else "Cưỡi", func() -> void: Progress.s.mount = "off" if Progress.mount_id() == id else id; Progress.stats_changed.emit(); Audio.sfx("ui_mua"); rebuild(), UiKit.RED if Progress.mount_id() == id else UiKit.MOSS)); _up(A, "mount", id)
+		if own: L.append(["Cấp thú", "Dùng chung cả đàn", UiKit.CREAM])
+		if own: A.append(big_button("Cho nghỉ" if Progress.mount_id() == id else "Cưỡi", func() -> void: Progress.ride("off" if Progress.mount_id() == id else id); Audio.sfx("ui_mua"); rebuild(), UiKit.RED if Progress.mount_id() == id else UiKit.MOSS)); _up(A, "mount", id)
 		popup(Data.icon(d.icon), UiKit.WP + int(d.tier), d.name, "Bậc %d · Cấp %d/%d" % [int(d.tier), lv, int(Data.mounts.max)] if own else "Bậc %d · Chưa có" % int(d.tier), String(d.desc) + ("" if own else "\nCách có: " + String(d.need)), L, A); return
 	if slot == "wp" or slot in ["stone", "b1", "b2"]:
 		var d := Data.weapon(id); var own: bool = Progress.s.weapons.has(id); var to: String = pick if pick in ["stone", "b1", "b2"] else ""; var cur: String = Progress.s.load.get(to, ""); var dm := float(d.base_damage) * Progress.weapon_mult(id); L.append(["Sát thương mỗi phát", str(roundi(dm)), UiKit.CREAM])

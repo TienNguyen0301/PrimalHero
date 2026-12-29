@@ -7,6 +7,7 @@ var bao: Array = []  # các dòng báo nổi trên màn
 func _ready() -> void:
 	Progress.toast.connect(func(t: String, _i: String) -> void: bao.append(t))
 	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; SV = "user://test_b42.json"; Progress.store = SaveStore.new(SV); _xoa()
+	Data.shop.chests.wood.erase("day_max")  # thử công thức hoàn với nhiều rương liên tiếp; hạn 1 rương mỗi ngày thử ở test_b43_exploit
 	_ruong_go(); _ruong_ngoc(); _cua_hang(); _lo_ren(); _lai_buon()
 	await _su_kien(); await _man_hang()
 	print("B42: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)

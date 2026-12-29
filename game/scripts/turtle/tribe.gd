@@ -377,11 +377,20 @@ static func crew() -> Array:  # mỗi người dân làm nghề gì: chia đều
 	for i in n: o.append(jobs[i % jobs.size()])
 	return o
 static func haul(id: String) -> int: return 0 if works(id) == 0 else roundi(float(bld(id).haul[works(id) - 1]) * (1.0 + help(id)) * heart_k())
-static func no_ads() -> bool: return Progress.pack_done("noads")  # đã mua gỡ quảng cáo: bấm là nhận luôn
-static func ad_ok(place: String) -> bool: return int((d().get("ads", {}) as Dictionary).get(place, 0)) != day()
+static func no_ads() -> bool: return bool(Data.shop.sell) and Progress.pack_done("noads")  # đã mua gỡ quảng cáo: bấm là nhận luôn
+static func ad_on(place: String) -> bool: return bool(Data.shop.ads.get(place, {}).get("on", false))  # Alpha tắt hai chỗ tạo ra tài nguyên (chest, double), giữ ba chỗ cứu nguy
+static func _ad_day(place: String) -> int: return floori(Time.get_unix_time_from_system() / 86400.0) if Data.shop.ads[place].get("utc", false) else day()  # chỗ tạo tài nguyên tính theo ngày thật UTC, chỗ cứu nguy theo lượt chơi trong game
+static func ad_ok(place: String) -> bool:
+	if not ad_on(place): return false
+	var last := int((d().get("ads", {}) as Dictionary).get(place, 0)); return last < _ad_day(place) if Data.shop.ads[place].get("utc", false) else last != day()
 static func ad_used(place: String) -> void:
 	if not d().has("ads"): d()["ads"] = {}
-	d().ads[place] = day()
+	d().ads[place] = _ad_day(place)
+static func mine_more() -> int:  # Dê Núi: mỗi mỏ đập xong lúc đang cưỡi thêm vài món, có trần trong ngày
+	if not Progress.riding or Progress.mount_perk() != "haul": return 0
+	var q: Dictionary = Data.mounts.items[Progress.mount_id()].perk; var h: Variant = d().get("haul")
+	if not h is Dictionary or int(h.get("day", 0)) != day(): h = {"day": day(), "n": 0}
+	var k := clampi(int(q.cap) - int(h.n), 0, int(q.n)); h.n = int(h.n) + k; d()["haul"] = h; return k
 static func mend() -> void:  # sửa sạch mọi công trình
 	for id: String in Data.buildings.items:
 		if lv(id) > 0: st(id).broken = false; st(id).paid = {}

@@ -480,6 +480,8 @@ func reward(q: Dictionary) -> void:
 
 func settle(cost: Dictionary, own: Array = []) -> void:  # việc mua bán bằng Ngọc phải còn nguyên dù tắt máy giữa ngày: chép sang bản lưu buổi sáng
 	if _snap.is_empty(): return
+	for k: String in cost:
+		if int(_snap.wallet.get(k, 0)) < int(cost[k]): return  # trả bằng Ngọc vừa nhận trong ngày: món và Ngọc cùng ghi khi sang sáng, kẻo tắt app là còn món mà lại nhận Ngọc lần nữa
 	for k: String in cost: _snap.wallet[k] = maxi(0, int(_snap.wallet.get(k, 0)) - int(cost[k]))
 	for id: String in own: _snap.own[id] = true
 	save()
@@ -488,7 +490,7 @@ func up_of(kind: String, id: String) -> Array:  # [cấp đang có, cấp cao nh
 	match kind:
 		"weapon": return [sub_lv(id) if s.weapons.has(id) else 0, int(rule().step)] if Data.is_fam(id) else [int(s.weapons.get(id, 0)), int(Data.weapons.max_level)]
 		"gear": return [sub_lv(id) if s.gear.has(id) else 0, int(rule().step)]
-		"mount": return [int(s.mounts.get(id, 0)), int(Data.mounts.max)]
+		"mount": return [mount_lv() if mount_owned(id) else 0, int(Data.mounts.max)]  # cấp chung cả đàn
 		"tgear": return [int(s.tgear.get(id, 0)), tg_max()]
 	return [0, 0]
 func up_cost(kind: String, id: String) -> Dictionary:  # giá lên cấp kế; {} nếu chưa có món hoặc đã tối đa
@@ -506,7 +508,9 @@ func can_up(kind: String, id: String) -> bool:
 func level_item(kind: String, id: String) -> bool:
 	var c := up_cost(kind, id)
 	if c.is_empty() or not pay(c): return false
-	var d: Dictionary = {"weapon": s.weapons, "gear": s.gear, "mount": s.mounts, "tgear": s.tgear}[kind]; d[id] = int(d[id]) + 1
+	var d: Dictionary = {"weapon": s.weapons, "gear": s.gear, "mount": s.mounts, "tgear": s.tgear}[kind]
+	if kind == "mount": var lv := mount_lv() + 1; id = mount_id() if mount_id() != "" else id; d[id] = lv  # ghi vào con đang cưỡi, cấp riêng của các con khác giữ nguyên
+	else: d[id] = int(d[id]) + 1
 	if kind == "weapon": weapons_changed.emit()
 	else: stats_changed.emit()
 	Services.track("upgrade", {"kind": kind, "id": id, "lv": d[id]}); Tasks.add("up", 1)
@@ -518,7 +522,7 @@ func weapon_rank(id: String) -> float:  # sát thương mỗi giây khi ở ô c
 	var d := Data.weapon(id); return float(d.base_damage) / float(d.cooldown) * (1.0 + 0.35 * float(d.radius)) / 25.0 * (fam_k(int(s.weapons.get(id, 1))) if Data.is_fam(id) else weapon_mult(id))
 func best_all() -> void:  # "Mặc tốt nhất": bỏ mọi lựa chọn tay, lấy món mạnh nhất từng ô
 	s.pick = {}; s.load = {"stone": "", "b1": "", "b2": ""}; _fit()
-	if not Tribe.mounts().is_empty(): s.mount = best_mount()
+	if not Tribe.mounts().is_empty(): s.mount = best_mount(); s.rua.mount_pick = false
 	weapons_changed.emit(); stats_changed.emit()
 
 func avatar_id() -> String: return String(s.profile.avatar) if s.profile.avatar != "" else (Tribe.hunter() if mode == "rua" else String(s.hero))  # chưa chọn thì theo người đang đi săn
@@ -572,11 +576,16 @@ func trail_next() -> String:  # con đang theo dấu; chưa chọn thì con đ�
 	return ""
 func mount_id() -> String:
 	if s.mount == "off": return ""  # đã cho thú nghỉ, đi bộ
-	var l := Tribe.mounts(); return String(s.mount) if s.mount in l else ("" if l.is_empty() else String(l[-1]))
+	var l := Tribe.mounts(); return String(s.mount) if s.mount in l else best_mount()
+func mount_lv() -> int:  # cấp thú dùng chung cả đàn: cấp cao nhất đang có. Cấp riêng từng con vẫn nằm nguyên trong bản lưu
+	var l := 1
+	for id: String in s.mounts: l = maxi(l, int(s.mounts[id]))
+	return mini(l, int(Data.mounts.max))
+func ride(id: String) -> void: s.mount = id; s.rua.mount_pick = true; stats_changed.emit()  # người chơi tự chọn, "off" là cho nghỉ: từ đó game không tự đổi nữa
 func mount_stat(k: String) -> float:
 	var id := mount_id()
 	if id == "": return 1.0 if k == "speed" else 0.0
-	var m: Dictionary = Data.mounts.items[id]; var l := maxi(1, int(s.mounts.get(id, 1))) - 1
+	var m: Dictionary = Data.mounts.items[id]; var l := mount_lv() - 1
 	match k:
 		"speed": return float(m.speed) + float(Data.mounts.speed_per) * l + mount_rush
 		"dmg": return (float(m.dmg) + float(m.per) * int(s.level)) * (1.0 + float(Data.mounts.dmg_per) * l)
@@ -585,18 +594,22 @@ func mount_stat(k: String) -> float:
 var mount_rush: float = 0.0  # phần chạy nhanh thêm trong chốc lát do lợi thế của thú, xem MountPerk
 func mount_perk() -> String: var id := mount_id(); return String(Data.mounts.items[id].get("perk", {}).get("k", "")) if id != "" else ""
 func mount_tier(id: String) -> int: return int(Data.mounts.items[id].tier) if Data.mounts.items.has(id) else 0
-func best_mount() -> String:  # con bậc cao nhất, cùng bậc thì con đã nuôi cấp cao hơn
+func _faster(a: String, b: String) -> bool:  # chạy nhanh hơn, bằng nhau thì bậc cao hơn
+	if b == "" or not Data.mounts.items.has(b): return true
+	var x := float(Data.mounts.items[a].speed); var y := float(Data.mounts.items[b].speed); return x > y + 0.0001 or absf(x - y) <= 0.0001 and mount_tier(a) > mount_tier(b)
+func best_mount() -> String:  # con chạy nhanh nhất
 	var b := ""
 	for id: String in Tribe.mounts():
-		if b == "" or mount_tier(id) * 10 + int(s.mounts.get(id, 1)) > mount_tier(b) * 10 + int(s.mounts.get(b, 1)): b = id
+		if _faster(id, b): b = id
 	return b
-func new_mounts() -> void:  # báo thú vừa mở. Con bậc cao hơn thì cưỡi luôn; cùng bậc hoặc thấp hơn thì giữ con đang cưỡi; đã cho thú nghỉ thì vẫn nghỉ
+func new_mounts() -> void:  # báo thú vừa mở. Chưa từng chọn tay thì con chạy nhanh hơn được cưỡi luôn; đã chọn con nào hay cho nghỉ thì giữ nguyên
 	var was: Array = s.rua.get("herd_new", []); s.rua.erase("herd_new")  # con vừa đủ điều kiện đúng lúc chuyển bản lưu cũ
 	var l: Array = Tribe.mounts().filter(func(id: String) -> bool: return not s.mounts.has(id) or id in was)
 	if l.is_empty(): return
 	for id: String in l:
-		s.mounts[id] = 1; s.news = int(s.news) + 1
-		if s.mount != "off" and mount_tier(id) > mount_tier(String(s.mount)): s.mount = id
+		if not s.mounts.has(id): s.mounts[id] = 1
+		s.news = int(s.news) + 1; s.seen["new:" + id] = true
+		if s.mount != "off" and not s.rua.mount_pick and _faster(id, String(s.mount)): s.mount = id
 	var top_: String = l[-1]; var d: Dictionary = Data.mounts.items[top_]; var c := UiKit.tier_hue(UiKit.WP + int(d.tier))
 	if l.size() <= 2:
 		for id: String in l: loot.emit(Data.mounts.items[id].icon, "Thú cưỡi mới: %s" % Data.mounts.items[id].name, Data.mounts.items[id].desc, UiKit.tier_hue(UiKit.WP + mount_tier(id)))
@@ -646,7 +659,7 @@ func deals() -> Array:  # 5 món của ngày, cùng một ngày thì luôn ra c�
 			if D[q.k].has(c): q.cost[c] = int(D[q.k][c])
 	return o
 func _shop() -> Dictionary:
-	if int(s.shop.day) != int(s.rua.day): s.shop.day = int(s.rua.day); s.shop.got = []
+	if int(s.shop.day) != int(s.rua.day): s.shop.day = int(s.rua.day); s.shop.got = []; s.shop.box = {}
 	return s.shop
 func deal_sold(i: int) -> bool: return i in _shop().got
 func deal_full(q: Dictionary) -> bool:  # mua về cũng không dùng được thì không cho mua
@@ -678,10 +691,13 @@ func take_gift() -> Dictionary:
 	if not gift_ready(): return {}
 	var g := gift_now(); s.shop.gift = int(s.rua.day); s.shop.gifts = int(s.shop.get("gifts", 0)) + 1; reward(g); return g
 
+func chest_left(kind: String) -> bool:  # hôm nay còn mua được không; rương thưởng không tính
+	var c: Dictionary = Data.shop.chests[kind]; return not c.has("day_max") or int((_shop().get("box", {}) as Dictionary).get(kind, 0)) < int(c.day_max)
 func open_chest(kind: String, free: bool = false) -> Array:  # trả danh sách món; tỉ lệ đúng như bảng in trên màn
 	var c: Dictionary = Data.shop.chests[kind]; var o: Array = []
 	var cost := {"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}
-	if not free and not pay(cost): return o
+	if not free and (not chest_left(kind) or not pay(cost)): return o
+	if not free: var bx: Dictionary = _shop().get_or_add("box", {}); bx[kind] = int(bx.get(kind, 0)) + 1
 	var cap := -1 if free else paid_worth(cost)  # trần hoàn cho cả lần mở này
 	for i in int(c.n):
 		var r := randf(); var t := 1
@@ -704,7 +720,7 @@ func set_look(kind: String, id: String) -> void:  # "" là kiểu gốc
 
 func pack_done(id: String) -> bool: return id in s.buys
 func buy_pack(q: Dictionary) -> bool:  # nhận gói sau khi cổng thanh toán báo xong: ghi cả vào bản lưu buổi sáng để không mất
-	if q.get("once", false) and pack_done(q.id): return false
+	if not bool(Data.shop.sell) or q.get("once", false) and pack_done(q.id): return false
 	var item := gear_pick() if q.has("gear") else ""
 	for st: Dictionary in ([s, _snap] if not _snap.is_empty() else [s]):
 		for k: String in q.give: st.wallet[k] = int(st.wallet.get(k, 0)) + int(q.give[k])

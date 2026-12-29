@@ -1,0 +1,56 @@
+  HONG trùm cuối gục rồi lều sập: vẫn là thắng
+  HONG không bị tính lại từ đêm thứ nhất
+  HONG nhận thưởng trùm cuối
+  HONG không có màn thua, không thưởng lần hai
+  HONG tắt app ngay: về đúng buổi sáng, 5 Ngọc và chưa có yên (đĩa: 0 Ngọc, có yên true)
+  HONG mua liền ba món: đĩa chỉ giữ phần trả nổi bằng Ngọc lúc sáng (2 món, 0 Ngọc)
+  HONG có Gấu Băng, Kỳ Nhông bậc cao hơn mà chậm hơn: không tự đổi (icebear)
+  HONG chưa ghi con nào thì lấy con nhanh nhất (axolotl)
+  HONG bấm Cưỡi là ghi nhớ đã chọn tay
+  HONG đã chọn Dê Núi: thêm 17 con nữa vẫn cưỡi Dê (mammoth)
+  HONG lưu, mở lại, có con mới: vẫn cưỡi Dê
+  HONG đã cho nghỉ: có con mới vẫn đi bộ
+  HONG Mặc tốt nhất: đổi sang con nhanh nhất (mammoth)
+  HONG bản lưu cũ đang cưỡi con không phải bậc cao nhất: coi là đã chọn tay
+  HONG bản lưu cũ đã cho thú nghỉ: coi là đã chọn tay
+  HONG cưỡi Dê Núi: mỗi mỏ đập xong thêm đúng 1 món (gỗ 0, đá 0)
+  HONG có trần trong ngày (0)
+  HONG chưa có sổ đếm trần ngày
+  HONG thẻ Dê Núi không còn hứa điều không xảy ra: Không bị làm chậm
+  HONG Gói tân thủ: không mua được, không nhận gì
+  HONG Gỡ quảng cáo: không mua được, không nhận gì
+  HONG Túi ngọc: không mua được, không nhận gì
+  HONG Hũ ngọc: không mua được, không nhận gì
+  HONG Rương ngọc: không mua được, không nhận gì
+  HONG gọi thẳng hàm nhận gói cũng không ra Ngọc
+  HONG không tính là đã gỡ quảng cáo
+  HONG cột nút không còn Ưu đãi, Nạp ngọc
+  HONG ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  HONG ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  HONG ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  HONG Cửa hàng pack: không có giá tiền thật
+  HONG ô Ngọc hết dấu cộng, Vỏ Sò vẫn có
+  HONG đổi Ngọc ra Vỏ Sò vẫn dùng được
+  HONG bản lưu từng bấm mua thử: không mất dòng nào, nhưng không còn nhận quà quảng cáo tức thì
+  HONG chest: tạo tài nguyên nên tắt
+  HONG double: tạo tài nguyên nên tắt
+  HONG gọi thẳng nhân đôi cũng không ra gỗ
+  HONG quầy Rương không còn nút xem quảng cáo
+  HONG luật quảng cáo nằm trong shop.json
+  HONG rương gỗ thứ hai: không bán, không trừ tiền
+  HONG lưu, mở lại cùng ngày: vẫn hết
+  HONG quầy Rương ghi Mai mở tiếp
+  HONG wood: 10 món giá 5 Vỏ Sò (+40, còn 82)
+  HONG stone: 10 món giá 6 Vỏ Sò (+40, còn 78)
+  HONG mọi con dùng cấp cao nhất trong đàn: [2, 5] [1, 5]
+  HONG Thằn Lằn chạy theo cấp chung
+  HONG từ cấp 3 lên 4: 405 Vỏ Sò (45)
+  HONG cả đàn lên cấp 4
+  HONG cấp mới ghi vào con đang cưỡi, cấp riêng của con khác còn nguyên
+  HONG lưu, mở lại vẫn cấp 4
+  HONG nâng cả đàn tới cấp cao nhất hết 450 Vỏ Sò
+  HONG con mới về dùng ngay cấp chung
+  HONG thẻ thú ghi cấp chung
+  HONG Cụ Rùa: Tháp đồng đã xây vẫn bắn (0, không có tháp 640)
+  HONG bắn mạnh ngang nhau (715 và 0)
+B43_EXPLOIT: 94 test, 55 hỏng

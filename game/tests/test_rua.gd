@@ -307,7 +307,7 @@ func _dan() -> void:  # dân tự đi khai thác
 	while got < 60.0 and int(tw.crew_got.wood) * int(tw.crew_got.stone) == 0: await sec(1.0); got += 1.0
 	ok(int(tw.crew_got.wood) >= 4 and int(tw.crew_got.stone) >= 4 and Progress.have("wood") == int(tw.crew_got.wood), "dân mang về %s sau %d giây, vào thẳng kho" % [tw.crew_got, got])
 	p.global_position = tw.shell.tail(); await sec(1.2); await shut(); var w0 := Progress.have("wood") + Progress.have("stone"); ok(tw.at == "back", "hero về rùa"); await sec(20.0); ok(Progress.have("wood") + Progress.have("stone") > w0, "hero ở trên rùa thì dân vẫn làm")
-	Services.ad_sec = 0.05; var t0 := Progress.have("wood"); var cg := int(tw.crew_got.wood); m._night(true, false); await sec(0.2); m.ad("double", tw.crew_double); await sec(0.4); ok(Progress.have("wood") == t0 + cg and not Tribe.ad_ok("double"), "xem quảng cáo giả lập: nhân đôi %d gỗ dân gom, mỗi ngày một lần" % cg); await shut()
+	Services.ad_sec = 0.05; Data.shop.ads.double.on = true; var t0 := Progress.have("wood"); var cg := int(tw.crew_got.wood); m._night(true, false); await sec(0.2); m.ad("double", tw.crew_double); await sec(0.4); ok(Progress.have("wood") == t0 + cg and not Tribe.ad_ok("double"), "xem quảng cáo giả lập: nhân đôi %d gỗ dân gom, mỗi ngày một lần" % cg); Data.shop.ads.double.on = false; await shut()
 	var rate := 0.0
 	for id: String in ["home", "lumber", "quarry"]: Tribe.d().build[id].lv = 5
 	rate = Tribe.haul("lumber") * 3 + Tribe.haul("quarry") * 2; ok(Tribe.crew().size() == 5 and rate < Tribe.cap(), "cả đội một lượt (%d món) vẫn ít hơn một bao của hero (%d)" % [rate, Tribe.cap()])
@@ -366,7 +366,7 @@ func _tien() -> void:  # Vỏ Sò, Ngọc Rùa, nâng cấp, cửa hàng
 	for dd in range(1, 46):
 		Progress.s.rua.day = dd; var gi: Array = Progress.deals().filter(func(x: Dictionary) -> bool: return x.has("id")).map(func(x: Dictionary) -> String: return x.id)
 		if gi.size() == 2 and gi[0] == gi[1]: hai.append(dd)
-	Progress.s.rua.day = 3; ok(hai.is_empty(), "một ngày không bán hai lần cùng một món đồ"); Progress.s.wallet.gold = 18; ok(Progress.buy_deal(0) and Progress.have("wood") == 40 and Progress.have("gold") == 0 and not Progress.buy_deal(0), "mua gỗ một lần mỗi ngày"); Progress.s.rua.day = 4; ok(not Progress.deal_sold(0), "sang ngày thì bán lại")
+	Progress.s.rua.day = 3; ok(hai.is_empty(), "một ngày không bán hai lần cùng một món đồ"); Progress.s.wallet.gold = 5; ok(Progress.buy_deal(0) and Progress.have("wood") == 10 and Progress.have("gold") == 0 and not Progress.buy_deal(0), "mua gỗ một lần mỗi ngày"); Progress.s.rua.day = 4; ok(not Progress.deal_sold(0), "sang ngày thì bán lại")
 	ok(Progress.gift_ready() and not Progress.take_gift().is_empty() and not Progress.gift_ready() and Progress.take_gift().is_empty(), "quà miễn phí mỗi ngày một lần")
 	Progress.s.gear = {}; Progress.s.wallet.gem = 30; var o := Progress.open_chest("crystal"); ok(o.size() == 3 and Progress.have("gem") == 0 and o.all(func(q: Dictionary) -> bool: return int(q.tier) >= 2), "rương pha lê ra 3 món, món nào cũng từ +5 cấp"); ok(Progress.open_chest("crystal").is_empty(), "hết Ngọc thì không mở được")
 	var cnt := [0, 0, 0]
@@ -375,9 +375,9 @@ func _tien() -> void:  # Vỏ Sò, Ngọc Rùa, nâng cấp, cửa hàng
 	for q: String in Data.gear.rua: Progress.s.gear[q] = 10
 	Progress.s.wallet.gold = 0; Progress.open_chest("wood", true); ok(Progress.have("gold") > 0, "món nào cũng chờ tiến hoá thì rương đổi ra Vỏ Sò"); Progress.s.gear = {}
 	Progress.commit(); Progress.s.wallet.gem = 100; Progress._snap.wallet.gem = 100; ok(Progress.buy_look("sad_red") and not Progress.buy_look("sad_red") and Progress.have("gem") == 60, "mua yên đỏ 40 Ngọc, không mua hai lần"); var sv := SaveStore.new(SV).load_save().data as Dictionary; ok(sv.own.has("sad_red") and int(sv.wallet.gem) == 60, "tắt máy giữa ngày vẫn còn món đã mua bằng Ngọc")
-	var q: Dictionary = Data.shop.packs[0]; ok(Progress.buy_pack(q) and Progress.have("gem") == 140 and not Progress.buy_pack(q), "gói tân thủ mua một lần"); sv = SaveStore.new(SV).load_save().data; ok(q.id in sv.buys and int(sv.wallet.gem) == 140, "gói đã mua nằm trong bản lưu"); ok(Progress.skin_open("night") == false, "skin cửa hàng chưa mua thì khoá")
+	Data.shop.sell = true; var q: Dictionary = Data.shop.packs[0]; ok(Progress.buy_pack(q) and Progress.have("gem") == 140 and not Progress.buy_pack(q), "gói tân thủ mua một lần"); sv = SaveStore.new(SV).load_save().data; ok(q.id in sv.buys and int(sv.wallet.gem) == 140, "gói đã mua nằm trong bản lưu"); ok(Progress.skin_open("night") == false, "skin cửa hàng chưa mua thì khoá")
 	Progress.s.wallet.gem = 10; Progress.s.wallet.gold = 0; ok(Progress.swap_gem() and Progress.have("gold") == 120 and not Progress.swap_gem(), "đổi 10 Ngọc ra 120 Vỏ Sò, hết Ngọc thì thôi")
-	Progress.s.buys.append("noads"); var hit := [0]; m.ad("lost", func() -> void: hit[0] += 1); ok(hit[0] == 1 and m.open == null, "đã gỡ quảng cáo thì nhận ngay")
+	Progress.s.buys.append("noads"); var hit := [0]; m.ad("lost", func() -> void: hit[0] += 1); ok(hit[0] == 1 and m.open == null, "đã gỡ quảng cáo thì nhận ngay"); Data.shop.sell = false
 	Progress.s.gear = {"hat": 14}; Progress.s.pick = {}; ok(Progress.worn("hat") == "hat" and Progress.worn("body") == "", "có món là tự mặc, ô chưa có thì trống")
 	var hp1 := Progress.power(); m.show_screen("hero"); await sec(0.2); var ks: KitScreen = m.open; ok(m.get_viewport().disable_3d and not m.hud.visible, "màn phủ kín thì thôi vẽ cảnh phía sau"); ks._info("gear", "hat"); var bt := _nut(ks, "Tháo ra"); ok(bt != null and not bt.disabled, "món đang mặc có nút Tháo ra"); bt.pressed.emit(); await sec(0.1)
 	ok(Progress.worn("hat") == "" and Progress.power() < hp1, "tháo ra thì ô trống, lực chiến giảm"); Progress.give_gear("hat"); ok(Progress.worn("hat") == "", "đã tháo thì nhặt thêm không tự mặc lại"); Progress.s = SaveStore.validate(JSON.parse_string(JSON.stringify(Progress.s))); ok(Progress.worn("hat") == "", "tháo rồi lưu, mở lại vẫn trống")
@@ -434,7 +434,7 @@ func _man() -> void:  # bấm thật trên các màn mới
 	(m.open as KitScreen).shut_pop(); await sec(0.1); await _tapb("tab_shop"); ok(m.open is ShopScreen, "tab Cửa hàng"); var w8 := Progress.have("gold"); Progress.s.wallet.gold = 1000; m._switch("shop"); await sec(0.1); Progress.pay({"gold": 400}); m.open.rebuild(); var lb := func() -> int: return int((m.open.find_child("sum_gold", true, false) as Label).text)
 	await sec(0.12); var v1: int = lb.call(); m.open.rebuild(); await sec(0.05); var v2: int = lb.call(); await sec(1.0); ok(v1 < 1000 and v1 > 600 and v2 <= v1 and v2 > 600 and lb.call() == 600, "mua xong số tiền tụt dần: 1000, %d, %d, %d" % [v1, v2, lb.call()]); Progress.s.wallet.gold = w8; m._switch("shop"); await sec(0.1)
 	m.hud._vw[0] = float(w8 + 300); m.hud._drain(0.05); ok(m.hud._vw[0] < w8 + 300 and m.hud._vw[0] > w8, "ô tiền ngoài màn chơi cũng tụt dần")
-	ShopScreen.sub = "day"; m.open.rebuild(); await sec(0.1); await _tapb("Nhận"); ok(not Progress.gift_ready(), "nhận quà ngày"); var g0 := Progress.have("gem"); ok(not _text(m.open, "Kiếm tiền") and not _text(m.open, "Ngọc Rùa: hạ"), "tab Hôm nay không còn mục chỉ chỗ kiếm tiền"); await _tapb("sub_pack"); await _neat(); ok(_btn("25.000đ") != null and not _text(m.open, "Bản mua thử"), "tab Nạp không còn dòng mua thử"); await _tapb("25.000đ"); await sec(0.2); ok(Progress.have("gem") == g0 + 50, "mua thử túi ngọc: +50 Ngọc"); (m.open as ShopScreen).shut_pop(); await sec(0.1)
+	ShopScreen.sub = "day"; m.open.rebuild(); await sec(0.1); await _tapb("Nhận"); ok(not Progress.gift_ready(), "nhận quà ngày"); var g0 := Progress.have("gem"); ok(not _text(m.open, "Kiếm tiền") and not _text(m.open, "Ngọc Rùa: hạ"), "tab Hôm nay không còn mục chỉ chỗ kiếm tiền"); Data.shop.sell = true; await _tapb("sub_pack"); await _neat(); ok(_btn("25.000đ") != null and not _text(m.open, "Bản mua thử"), "tab Nạp không còn dòng mua thử"); await _tapb("25.000đ"); await sec(0.2); ok(Progress.have("gem") == g0 + 50, "mua thử túi ngọc: +50 Ngọc"); Data.shop.sell = false; (m.open as ShopScreen).shut_pop(); await sec(0.1)
 	Progress.s.wallet.stone = 200; Progress.s.wallet.wood = 200; Progress.s.wallet.gold = 900; await _tapb("tab_turtle"); ok(m.open is TurtleScreen, "tab Cụ Rùa"); (m.open as TurtleScreen)._info("back_catapult"); await sec(0.1); await _tapb("Chế và gắn"); ok(Progress.tg_on("back_catapult") and tw.arms.weapon != null, "chế máy bắn đá là lên lưng rùa ngay"); await shut(); tw.begin_night(); await sec(0.2); await shut(); await click((tb.get_node("tab_shop") as Control).get_global_rect().get_center()); await sec(0.3); ok(m.open is ShopScreen and get_tree().paused, "ban đêm vẫn mở được cửa hàng"); await shut()
 
 func _wearall(l: Array) -> void:
@@ -526,7 +526,7 @@ func _bay() -> void:  # nhặt gì thì món đó bay lên đúng ô góc trên,
 	var u: Rect2 = h._purse.get_global_rect(); ok(not u.intersects(h._clock.get_global_rect()) and not h._pause.visible and u.position.x >= 620 and u.end.y < h._clock.get_global_rect().end.y, "bốn món ở góc phải trên, không đè thanh máu và đồng hồ; không còn nút Cài đặt ngoài màn chơi")
 
 func _rails_test() -> void:  # hai cột nút: mở đúng màn, thu vào mở ra, nhiệm vụ và sự kiện nhận đúng một lần
-	var h: TurtleHud = m.hud; await sec(0.6); var L: SideRail = h._rails[0]; var R: SideRail = h._rails[1]; ok(L.visible and R.visible and L._items.size() == 2 and R._items.size() >= 2, "ở làng ban ngày hiện hai cột nút")
+	Data.shop.sell = true; var h: TurtleHud = m.hud; await sec(0.6); var L: SideRail = h._rails[0]; var R: SideRail = h._rails[1]; ok(L.visible and R.visible and L._items.size() == 2 and R._items.size() >= 2, "ở làng ban ngày hiện hai cột nút")
 	for ra: SideRail in h._rails:
 		var g := ra._grip.get_global_rect(); var one := (ra._col.get_child(0) as Control).get_global_rect(); var last := (ra._col.get_child(-1) as Control).get_global_rect(); ok(g.end.y <= one.position.y, "nút thu nằm trên đầu cột"); ok(last.end.y < h._skill.global_position.y and not g.intersects(h._purse.get_global_rect()) and g.position.x >= 0 and g.end.x <= 1080, "cột nút không đè dải tiền và cụm kỹ năng")
 		await click(g.get_center()); await sec(0.4); ok(ra.shut and bool(Progress.s.settings[ra._key()]) and (ra._col.get_child(0) as Control).mouse_filter == Control.MOUSE_FILTER_IGNORE, "bấm tay nắm thì gọn lại và nhớ"); ok(not ra._clip.visible and absf(ra._grip.global_position.y - ra.global_position.y) < 2.0 and absf(ra._grip.global_position.x - g.position.x) < 2.0, "cột cuộn dọc lên trên, tay nắm không chạy ngang"); await click(ra._grip.get_global_rect().get_center()); await sec(0.4); ok(not ra.shut and ra._clip.visible and ra._k == 1.0 and ra._grip.get_global_rect().is_equal_approx(g), "bấm lần nữa thì thả xuống như cũ")
@@ -544,7 +544,7 @@ func _rails_test() -> void:  # hai cột nút: mở đúng màn, thu vào mở r
 	Tribe.d().nights = 9; Tribe.d().erase("eve"); ok(Tasks.nights() == 2 and Tasks.nights_ready() == 2 and Tasks.night_take(3).is_empty(), "sự kiện: đêm chưa giữ thì chưa mở"); Tribe.d().nights = 14; ok(Tasks.nights() == 7, "đủ bảy đêm")
 	for i in 7: ok(not Tasks.night_take(i).is_empty(), "nhận ô đêm %d" % (i + 1))
 	ok(Tasks.nights() == 0 and Tasks.nights_ready() == 0, "nhận hết thì sang vòng mới"); var js: Dictionary = JSON.parse_string(JSON.stringify(Tribe.d().eve)); Tribe.d().eve = js; Tribe.d().nights = 15; Tasks.night_take(0); Tribe.d().eve = JSON.parse_string(JSON.stringify(Tribe.d().eve)); ok(Tasks.night_got(0) and Tasks.night_take(0).is_empty(), "lưu rồi mở lại không nhận lần hai")
-	Progress.s.rua = keep; Progress.s.wallet = wal; Progress.wallet_changed.emit(); await sec(0.2)
+	Progress.s.rua = keep; Progress.s.wallet = wal; Progress.wallet_changed.emit(); Data.shop.sell = false; await sec(0.2)
 
 func _neat() -> void:  # Cửa hàng: chữ không tự xuống hàng ở quầy nào
 	var was: String = ShopScreen.sub; var bad: Array[String] = []; var dl := Progress.gift_ready()
@@ -609,8 +609,8 @@ func _tabs_test() -> void:  # đang mở màn Nhân vật: khung 3D giữ nguyê
 	ok(k._stage == st and k._pivot == pv and st.is_inside_tree() and k.top.is_ancestor_of(st) and KitScreen.sub == "gear", "bấm tab liên tục: nhân vật 3D không bị dựng lại"); Progress.s.gear["hat"] = 11; k.rebuild(); await sec(0.1)
 	ok(k._stage != st and not is_instance_valid(st), "đổi đồ mặc thì hình 3D đổi theo"); ok(k.find_child("power", true, false) != null and not _text(k, "Lực chiến"), "lực chiến dùng hình thay chữ")
 	var nb: Rect2 = k.find_child("best", true, false).get_global_rect(); var nk: Rect2 = k.find_child("slot_neck", true, false).get_global_rect(); var pw_: Rect2 = k.find_child("power", true, false).get_global_rect(); var sk_: Rect2 = k.find_child("sub_skin", true, false).get_global_rect(); ok(nb.position.y >= sk_.end.y and absf(nb.end.x - sk_.end.x) < 2.0 and pw_.end.y < sk_.position.y, "nút Mặc tốt nhất nằm dưới hàng tab, sát phải; lực chiến ở trên bục"); ok(not _text(k, "Tự đánh") and not _text(k, "Đánh tự động"), "không còn chữ ghi chú dưới tab"); ok(not nb.intersects(nk), "nút Mặc tốt nhất không đè lên ô Vòng cổ")
-	KitScreen.sub = "skin"; k.close(); await sec(0.2); m.show_screen("hero"); await sec(0.2); ok(KitScreen.sub == "wp", "tắt rồi mở lại màn Nhân vật thì về tab đầu tiên"); KitScreen.sub = "mount"; m._switch("shop"); await sec(0.1); ok(ShopScreen.sub == "day" and m.open.find_child("plus_gold", true, false) != null and m.open.find_child("plus_gem", true, false) != null, "Cửa hàng mở ở Hôm nay, Vỏ Sò và Ngọc có dấu cộng")
-	await click((m.open.find_child("plus_gem", true, false) as Control).get_global_rect().get_center()); await sec(0.2); ok(m.open is ShopScreen and ShopScreen.sub == "pack", "bấm dấu cộng thì mở quầy Nạp"); m._switch("village"); await sec(0.1); ok(m.open.find_child("plus_*", true, false) == null, "gỗ, đá không có dấu cộng")
+	KitScreen.sub = "skin"; k.close(); await sec(0.2); m.show_screen("hero"); await sec(0.2); ok(KitScreen.sub == "wp", "tắt rồi mở lại màn Nhân vật thì về tab đầu tiên"); KitScreen.sub = "mount"; m._switch("shop"); await sec(0.1); ok(ShopScreen.sub == "day" and m.open.find_child("plus_gold", true, false) != null and m.open.find_child("plus_gem", true, false) == null, "Cửa hàng mở ở Hôm nay, Vỏ Sò có dấu cộng, Ngọc thì không vì Alpha tắt mua gói")
+	await click((m.open.find_child("plus_gold", true, false) as Control).get_global_rect().get_center()); await sec(0.2); ok(m.open is ShopScreen and ShopScreen.sub == "pack", "bấm dấu cộng thì mở quầy Đổi"); m._switch("village"); await sec(0.1); ok(m.open.find_child("plus_*", true, false) == null, "gỗ, đá không có dấu cộng")
 	var f := {0: "0", 9999: "9999", 10000: "10k", 15000: "15k", 15399: "15,3k", 240000: "240k", 999999: "999k", 15000000: "15m", 1250000: "1,2m"}; ok(f.keys().all(func(n: int) -> bool: return TurtleHud._short(n) == f[n]), "số lớn viết gọn: 15k, 15,3k, 15m"); m._switch("hero"); await sec(0.2); ok(m.open is KitScreen and KitScreen.sub == "wp", "chuyển qua màn khác rồi quay lại cũng về tab đầu"); Progress.s.gear = {"hat": 1, "body": 11}; m.open.rebuild(); await sec(0.1)
 
 func _go_can() -> void:  # lấy hết củi, đá thì chỗ đó phải đi qua được; chữ quảng cáo đã thành icon
@@ -966,8 +966,8 @@ func _tran_chu() -> void:  # quét mọi màn, mọi thẻ với tên dài nhấ
 	for id: String in Data.skins.items: k._quiet = true; k._info("skin", id); await _soat("thẻ skin " + id, bad)
 	for q: String in ["mount", "skin"]: k._to(q); await _soat("Nhân vật " + q, bad)
 	await shut(); Progress.s.wallet.merge({"gold": 988888, "gem": 98888}, true); Progress.s.gear = {"hat": 79, "body": 75, "boots": 74, "neck": 73}
-	for q: String in ["day", "chest", "decor", "pack"]:
-		m._first = q; m.show_screen("shop"); await sec(0.1)
+	for q: String in ["alpha", "day", "chest", "decor", "pack"]:  # alpha: tắt mua gói và quảng cáo rương; các quầy còn lại quét với bản đủ nút
+		Data.shop.sell = q != "alpha"; Data.shop.ads.chest.on = q != "alpha"; m._first = "pack" if q == "alpha" else q; m.show_screen("shop"); await sec(0.1)
 		for d in ([3, 5, 12, 21, 33, 44] if q == "day" else [41]): Progress.s.rua.day = d; m.open.rebuild(); await _soat("Cửa hàng %s ngày %d" % [q, d], bad)
 		if q == "chest":
 			for i in 6: Progress.s.gear = {"hat": 70 + i, "body": 69, "boots": 60 + i, "neck": 80}; (m.open as ShopScreen)._open("crystal", true); await sec(0.1); await _soat("mở rương", bad); (m.open as ShopScreen).shut_pop()
@@ -994,6 +994,7 @@ func _tran_chu() -> void:  # quét mọi màn, mọi thẻ với tên dài nhấ
 		await shut()
 	for x: String in bad: print("  TRAN ", x, "  <", bad[x], ">")
 	ok(bad.is_empty(), "quét mọi màn và mọi thẻ: không chữ nào tràn (%d chỗ)" % bad.size())
+	Data.shop.sell = false; Data.shop.ads.chest.on = false
 
 func _co_quai() -> void:  # quái nào nhìn từ trên xuống cũng đủ to để thấy, thanh máu nằm trên đầu
 	var h: Node3D = load("res://assets/models/heroes/hero_roc.glb").instantiate(); add_child(h); var hh := _hop(h).size.y; h.queue_free()
@@ -1043,18 +1044,18 @@ func _thu_du() -> void:  # đủ 21 con: số liệu, hình, model, động tác
 	ok(range(2, 9).all(func(t: int) -> bool: return top_[t] > top_[t - 1]), "con húc mạnh nhất mỗi bậc hơn bậc trước: %s" % [top_.slice(1)])
 
 func _thu_mo() -> void:  # cách mở, thẻ báo, màn Nhân vật, bản lưu cũ
-	await cave(1, L3.merged({"pen": 1})); ok(Tribe.mounts() == ["boar"], "chuồng cấp 1 chỉ có Lợn Gai"); Tribe.d().build["pen"].lv = 2; Progress.new_mounts(); ok(Tribe.mounts() == ["boar", "goat", "leafbird"] and Progress.mount_id() == "boar", "chuồng cấp 2 thêm hai con bậc 1, vẫn cưỡi con cũ")
+	await cave(1, L3.merged({"pen": 1})); ok(Tribe.mounts() == ["boar"], "chuồng cấp 1 chỉ có Lợn Gai"); Tribe.d().build["pen"].lv = 2; Progress.new_mounts(); ok(Tribe.mounts() == ["boar", "goat", "leafbird"] and Progress.mount_id() == "leafbird", "chuồng cấp 2 thêm hai con bậc 1, chưa chọn tay thì cưỡi con nhanh hơn")
 	Tribe.d().build["pen"].lv = 5; var bad := ""
 	for i in GATES.size():
 		Tribe.d().flags[GATES[i]] = true; Progress.new_mounts()
-		if Progress.mount_tier(Progress.mount_id()) != i + 2 or Tribe.mounts().any(func(q: String) -> bool: return Progress.mount_tier(q) > i + 2): bad += " %s" % GATES[i]
-	ok(bad == "" and Tribe.mounts().size() == 21, "mỗi trùm hạ được mở một bậc, tự cưỡi con bậc cao hơn%s" % bad)
-	Progress.s.mount = "goat"; Progress.new_mounts(); ok(Progress.mount_id() == "goat", "đã chọn con nào thì giữ con đó"); Progress.best_all(); ok(Progress.mount_tier(Progress.mount_id()) == 8, "Mặc tốt nhất lấy thú bậc 8")
+		if Progress.mount_id() != Progress.best_mount() or Tribe.mounts().any(func(q: String) -> bool: return Progress.mount_tier(q) > i + 2): bad += " %s" % GATES[i]
+	ok(bad == "" and Tribe.mounts().size() == 21, "mỗi trùm hạ được mở một bậc, tự cưỡi con chạy nhanh nhất%s" % bad)
+	Progress.ride("goat"); Progress.new_mounts(); ok(Progress.mount_id() == "goat", "đã chọn con nào thì giữ con đó"); Progress.best_all(); ok(Progress.mount_tier(Progress.mount_id()) == 8, "Mặc tốt nhất lấy thú bậc 8")
 	KitScreen.sub = "mount"; m.show_screen("hero"); KitScreen.sub = "mount"; (m.open as KitScreen).rebuild(); await sec(0.3); var k := m.open as KitScreen
 	for id: String in Data.mounts.items: k._info("mount", id); await get_tree().process_frame
 	ok(_text(m, "Bậc 8 · Cấp 1/5") and _text(m, "Ba Sừng Con"), "thẻ thú ghi bậc và cấp"); await shut()
 	Tribe.d().flags.erase("won4"); Progress.s.mounts.erase("tricera"); m.show_screen("hero"); await sec(0.2); (m.open as KitScreen)._info("mount", "tricera"); await sec(0.1); ok(_text(m, "Bậc 8 · Chưa có") and _text(m, "Hạ Hoả Gầm, Chuồng thú cấp 5"), "thú chưa có thì ghi rõ cách có"); await shut(); KitScreen.sub = "wp"
-	await cave(3, L3.merged({"pen": 3}), ["won2"]); Progress.s.mounts = {"boar": 3, "lizard": 2, "rhino": 5}; Progress.s.mount = "rhino"; Progress.s = SaveStore.validate(JSON.parse_string(JSON.stringify(Progress.s))); Progress.new_mounts()
+	await cave(3, L3.merged({"pen": 3}), ["won2"]); Progress.s.mounts = {"boar": 3, "lizard": 2, "rhino": 5}; Progress.ride("rhino"); Progress.s = SaveStore.validate(JSON.parse_string(JSON.stringify(Progress.s))); Progress.new_mounts()
 	ok(Progress.mount_id() == "rhino" and int(Progress.s.mounts.rhino) == 5 and int(Progress.s.mounts.boar) == 3 and int(Progress.s.mounts.lizard) == 2 and Progress.s.mounts.has("antelope"), "bản lưu cũ: giữ đủ thú, cấp và con đang cưỡi, nhận thêm con mới")
 	Progress.s.mounts = {"boar": 1}; Progress.s.mount = "off"; Progress.new_mounts(); ok(Progress.mount_id() == "", "đã cho thú nghỉ thì có thú mới vẫn đi bộ"); Tribe.d().route = "safe"; await down(); ok(tw.at == "hunt" and p.mount == null and not Progress.riding, "cho thú nghỉ rồi xuống đất thì đi bộ, không lỗi")
 
@@ -1074,7 +1075,7 @@ func _thu_nang() -> void:  # cưỡi, húc và lợi thế của từng con
 		var l := _on(id, [Vector3(0, 0, 1.0)]); _nhip_thu(5.0); var hit := _mat(l[0]); var one := Progress.mount_stat("dmg") * (1.0 + Progress.up("dmg"))
 		if p.mount == null or hit < one * 0.95 or Progress.move_speed() < 1.1 * float(Data.prog.move_speed) or Toon.anim(p.mount).current_animation == "": bad += " %s(%d/%d)" % [id, hit, one]
 	ok(bad == "", "cả 21 con cưỡi được, chạy nhanh hơn và húc trúng%s" % bad)
-	var e := _on("goat", []); p.health.status.apply("ice"); ok(Progress.mount_perk() == "firm" and p.health.status.slow() < 1.0, "Dê Núi: có đòn làm chậm mà chân vẫn đi đủ sức")
+	var e := _on("goat", []); ok(Progress.mount_perk() == "haul" and Tribe.mine_more() == 1, "Dê Núi: đập xong mỏ được thêm một món (luật đủ nằm ở test_b43_exploit)")
 	e = _on("hyena", [Vector3(0, 0, 1.0)]); _nhip_thu(5.0); var a := _mat(e[0]); tw._ram.clear(); _nhip_thu(5.0); ok(absi(a - 2 * (_mat(e[0]) - a)) <= 2, "Linh Cẩu: cú đầu gấp đôi (%d rồi %d)" % [a, _mat(e[0]) - a])
 	e = _on("skullbird", [Vector3(0, 0, 1.6), Vector3(0, 0, -2.2)]); _nhip_thu(0.0); ok(_mat(e[0]) > 0 and _mat(e[1]) == 0, "Chim Mỏ Sọ: đứng yên vẫn mổ con phía trước"); a = _mat(e[0]); _nhip_thu(0.0, 20); ok(_mat(e[0]) == a, "mổ theo nhịp, không mổ liên tục")
 	e = _on("icebear", [Vector3(0, 0, 1.0)]); _nhip_thu(5.0); ok(e[0].health.status.slow() < 0.7, "Gấu Băng: con bị húc chậm lại")
@@ -1120,7 +1121,7 @@ func _chop_mat() -> void:  # cả 21 thú cưỡi có mí mắt nằm đúng tr�
 func _bam_lien() -> void:  # bấm Nâng cấp dồn dập thì thẻ không được đóng, ở cả bốn loại đồ
 	await land(5, 5); await shut(); Progress.s.wallet.merge({"gold": 988888, "wood": 98888, "stone": 98888, "gem": 98888, "core": 988}, true); Progress.s.level = 44; Progress.s.weapons["sling"] = 1; Progress.s.gear = {"hat": 1}; Progress.s.mounts = {"boar": 1}; Progress.s.tgear = {"back_catapult": 1}
 	for q: Array in [["hero", "wp", "sling", 0], ["hero", "gear", "hat", 0], ["hero", "mount", "boar", 0], ["turtle", "", "back_catapult", 0], ["hero", "wp", "sling", 1], ["hero", "gear", "hat", 2]]:
-		m.show_screen(q[0]); await sec(0.3); var lv := func() -> int: return int({"wp": Progress.s.weapons, "gear": Progress.s.gear, "mount": Progress.s.mounts, "": Progress.s.tgear}[q[1]][q[2]])
+		m.show_screen(q[0]); await sec(0.3); var lv := func() -> int: return Progress.mount_lv() if q[1] == "mount" else int({"wp": Progress.s.weapons, "gear": Progress.s.gear, "": Progress.s.tgear}[q[1]][q[2]])
 		if q[1] == "": m.open.gear = true; m.open.rebuild(); m.open._info(q[2])
 		else: m.open._info(q[1], q[2])
 		await sec(0.3); var b := _nut_the("Nâng cấp"); ok(b != null, "%s: có nút Nâng cấp" % [q])

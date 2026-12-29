@@ -1,7 +1,7 @@
 class_name OfferScreen
 extends Screen
 ## Thẻ Ưu đãi, mở từ cột nút bên phải: gói mua một lần còn chưa mua. Mua qua Services.purchase như quầy Nạp (đang là mua thử, không trừ tiền).
-static func left() -> Array: return Data.shop.packs.filter(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id))
+static func left() -> Array: return [] if not bool(Data.shop.sell) else Data.shop.packs.filter(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id))
 
 func build() -> void:
 	frame("Ưu đãi", "pk_starter", false, "none"); pop_x(close); var l := left()

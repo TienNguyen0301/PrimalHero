@@ -23,7 +23,8 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `65bcf4a` | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 65bcf4a -- game tools` |
 | `c2605b2` | B4.3.1: phân tích và thiết kế phương án B, chỉ có tài liệu | `git diff --stat 65bcf4a c2605b2` |
 | `ad0aafd` | B4.3.1-R1: thiết kế phương án B+, chỉ có tài liệu | `git diff --stat c2605b2 ad0aafd` |
-| sau `ad0aafd` | **B4.3.2.0**: bảo vệ bản lưu, khung chung (công tắc tắt), đo cửa | `git diff ad0aafd HEAD -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) |
+| `f696c18` | **B4.3.2.0**: bảo vệ bản lưu, khung chung (công tắc tắt), đo cửa | `git diff ad0aafd f696c18 -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 1 |
+| sau `f696c18` | **B4.3.2.1**: sửa lỗi, luật Alpha, cấp thú chung, Tháp đồng. **Dừng ở đây chờ review** | `git diff f696c18 HEAD -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 2–4 |
 
 B+ được duyệt có điều kiện ngày 29/12/2026, chỉ cho `.0` và `.1` của B4.3.2; `.2` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
@@ -55,6 +56,12 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 (đường dẫn tính từ `game/scripts/` hoặc `game/`)
 
 - **B3.2:** `combat/` (`projectile.gd`, `status_set.gd`, `health.gd`, `cloud.gd`, `skill_fx.gd`), `turtle/turtle_world.gd`, `mount_perk.gd`, `data/weapons.json`, `data/buildings.json`, `tools/vu_khi.py`, `tests/test_b32.gd`.
+
+### Kiểm nhanh B4.3.2
+
+- **`.0`:** `save/save_store.gd`, `progression/progress.gd`, `turtle/turtle_boot.gd`, `turtle/hunt_map.gd`, `hunt_poi.gd`, `turtle/tribe.gd`, `tests/test_b43_save.gd`, `test_b43_map.gd`, `b43_quay_lui.gd`.
+- **`.1`:** `data/shop.json`, `data/mounts.json`, `progression/progress.gd`, `turtle/turtle_world.gd` (`end_night`, `_bronze`, `_chop`), `turtle/tribe.gd` (`ad_ok`, `mine_more`), `turtle/shop_screen.gd`, `ui/kit_screen.gd`, `tests/test_b43_exploit.gd`.
+- Test: `bash tools/ph_test.sh b43_save`, `b43_exploit`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)
 

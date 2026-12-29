@@ -1134,3 +1134,11 @@ Chỉ đo và đề xuất, **không đổi gameplay**. Báo cáo: [B3_WEAPON_BA
 Đã vào code và qua regression (2.141 test, 0 hỏng): D1 cháy/độc theo buff đúng nguồn, D2 đếm phát ném gốc, D3 bậc 7 giữ bán kính bậc 6, D4 Ná và Cung bậc 5 giật lan 2 con, D8 mô tả bàn chế tạo. Phép đo tổng hợp bị dừng theo quyết định của chủ dự án: **chưa có số đêm sau B3.2**, chưa kết luận gì về độ khó. Chi tiết, số đã đo, tác dụng phụ: [B3_WEAPON_BALANCE_IMPLEMENTATION.md](B3_WEAPON_BALANCE_IMPLEMENTATION.md).
 
 **Backlog B5 nhận từ B3.2:** đo tổng hợp sân và đêm; bậc thang mới ở cấp 50→51 (Ná, Cung) và 70→71 (Ống thổi, Lao); tác động của lửa tháp, chòi, cự thú yếu đi; D5, D6, D7, D9; mô tả bậc 5 và 7.
+
+## 18. B4.3.2.0 và `.1`: bản lưu, lỗi, luật nền (29/12/2026)
+
+Chi tiết và kết quả test: [B432_IMPLEMENTATION_REPORT.md](B432_IMPLEMENTATION_REPORT.md), số thô `do_can_bang/b432/`. Dừng sau `.1` chờ review; `.2` chưa được duyệt.
+
+- Số thay đổi có ảnh hưởng cân bằng, đều là **hệ số thử nghiệm**: rương gỗ mua 1 mỗi ngày; gỗ 10 giá 5, đá 10 giá 6; cấp thú chung, giá `cost.mount` 45 → 135; Dê Núi thêm tối đa 10 món mỗi ngày; tắt quảng cáo `chest`, `double` và mọi gói mua.
+- Đo đêm có tên: không đạt (đêm Dơi lệch 0, đêm Phá Rào lệch 5,7 điểm).
+- **B5 cần xem:** thiếu gỗ hơn, dư Vỏ Sò hơn; chưa chạy batch với các số này.

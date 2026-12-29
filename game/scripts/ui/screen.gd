@@ -86,7 +86,7 @@ func _roll(r: Control, k: String) -> void:  # mua xong thì số chạy dần t�
 	var t := l.create_tween().set_parallel(); t.tween_method(func(v: float) -> void: _seen[k] = v; l.text = TurtleHud._short(roundi(v)), from, float(to), clampf(absf(to - from) * 0.02, 0.45, 0.9)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	l.modulate = Color("#ffb0a2") if to < from else Color("#ffe27a"); t.tween_property(l, "modulate", Color.WHITE, 0.3).set_delay(0.5)
 func _plus(k: String, at_: Vector2) -> void:  # dấu cộng mở quầy Nạp, chỉ có ở Vỏ Sò và Ngọc
-	if k not in ["gold", "gem"]: return
+	if k not in ["gold", "gem"] or k == "gem" and not bool(Data.shop.sell): return  # tắt mua gói thì Ngọc chỉ kiếm bằng chơi
 	var ad := UiKit.icon_button("", func() -> void: go.emit("topup"), 80); ad.name = "plus_" + k; ad.position = at_; ad.size = Vector2(236, 80); panel.add_child(ad); ad.draw.connect(func() -> void: UiKit.plus(ad, Vector2(206, 40), 19.0))
 
 ## Hàng 5 nút điều hướng, nằm trong khung đá nav_slim ở đáy. Màn chơi và các màn mở ra dùng chung nên thanh đứng yên một chỗ.

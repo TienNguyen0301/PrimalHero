@@ -10,7 +10,7 @@ var _back := {}        # ô hàng đổi vừa mua ở màn này: số Vỏ Sò 
 func build() -> void:
 	top_h = 104.0; frame("Cửa hàng", "shop", true, "shop"); var w := top.size.x
 	for i in SUB.size():
-		var q: Array = SUB[i]; var bw := (w - 30.0) / 4.0; var b := UiKit.tab_button(q[0] == sub, func() -> void: sub = q[0]; rebuild()); b.position = Vector2(i * (bw + 10.0), 0); b.size = Vector2(bw, 104); b.text = q[1]; b.add_theme_font_size_override("font_size", 38); b.name = "sub_" + q[0]; top.add_child(b)
+		var q: Array = SUB[i]; var bw := (w - 30.0) / 4.0; var b := UiKit.tab_button(q[0] == sub, func() -> void: sub = q[0]; rebuild()); b.position = Vector2(i * (bw + 10.0), 0); b.size = Vector2(bw, 104); b.text = q[1] if q[0] != "pack" or bool(Data.shop.sell) else "Đổi"; b.add_theme_font_size_override("font_size", 38); b.name = "sub_" + q[0]; top.add_child(b)
 		if q[0] == "day" and Progress.gift_ready(): badge(b, "!")
 	match sub:
 		"day": _day()
@@ -57,8 +57,8 @@ func _chests() -> void:
 		for i in 3:  # tỉ lệ in ngay trên thẻ
 			if float(c.rates[i]) <= 0.0: continue
 			var h := UiKit.row(10); t.add_child(h); h.add_child(UiKit.label("+%d cấp" % int(c.lv[i]), 34, hue(i + 1), UiKit.bold)); h.add_child(UiKit.gap()); h.add_child(UiKit.label("%d%%" % roundi(float(c.rates[i]) * 100), 36, hue(i + 1), UiKit.bold))
-		var b := UiKit.row(16); v.add_child(b); var p := _price({"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}, func() -> void: _open(id, false)); p.custom_minimum_size = Vector2(0, 136); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(p)
-		if c.has("ad"):
+		var b := UiKit.row(16); v.add_child(b); var p := _price({"gold": int(c.gold)} if c.has("gold") else {"gem": int(c.gem)}, func() -> void: _open(id, false)) if Progress.chest_left(id) else _off("Mai mở tiếp"); p.custom_minimum_size = Vector2(0, 136); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(p)
+		if c.has("ad") and Tribe.ad_on("chest"):
 			var ok := Tribe.ad_ok("chest"); var a := ad_button("Miễn phí", func() -> void: watch.call("chest", func() -> void: _open(id, true))) if ok else UiKit.button("Mai mở tiếp", func() -> void: pass); a.disabled = not ok; a.custom_minimum_size = Vector2(0, 136); a.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(a)
 	note("Cấp dư đổi ra Vỏ Sò, không quá giá đã trả.")
 
@@ -90,7 +90,7 @@ func _wear(kind: String, id: String) -> void:
 
 static func vnd(n: int) -> String: return "%d.%03dđ" % [n / 1000, n % 1000]
 func _packs() -> void:
-	for q: Dictionary in Data.shop.packs:
+	for q: Dictionary in (Data.shop.packs if bool(Data.shop.sell) else []):
 		var had: bool = q.get("once", false) and Progress.pack_done(q.id); var c := card(false, 22); body.add_child(c); var r := UiKit.row(22); c.add_child(r); r.add_child(UiKit.icon(q.icon, 160)); var v := UiKit.col(0); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; v.alignment = BoxContainer.ALIGNMENT_CENTER; r.add_child(v); v.add_child(UiKit.label(q.name, 44, UiKit.CREAM, UiKit.title)); v.add_child(UiKit.wrap(UiKit.label(q.text, 31, UiKit.SOFT)))
 		var b := UiKit.button("Đã mua" if had else vnd(int(q.vnd)), func() -> void: _pay(q), UiKit.AMBER); b.disabled = had; b.custom_minimum_size = Vector2(290, 132); b.size_flags_vertical = Control.SIZE_SHRINK_CENTER; r.add_child(b)
 	var c := card(false, 22); body.add_child(c); var r := UiKit.row(22); c.add_child(r); r.add_child(UiKit.icon("shell", 160)); var v := UiKit.col(0); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; v.alignment = BoxContainer.ALIGNMENT_CENTER; r.add_child(v); v.add_child(UiKit.label("Đổi Vỏ Sò", 44, UiKit.CREAM, UiKit.title)); v.add_child(UiKit.label("%d Vỏ Sò" % int(Data.shop.swap.gold), 31, UiKit.SOFT))

@@ -158,7 +158,7 @@ func _physics_process(dt: float) -> void:
 		velocity = Vector3.ZERO
 		return
 	var v := move_input.limit_length(1.0)
-	var spd := Progress.move_speed() * (1.0 if mount != null and Progress.mount_perk() == "firm" else health.status.slow()) * (0.7 if _cast > 0.0 else 1.0)  # kỹ năng tự tung nên không được khóa chân người chơi
+	var spd := Progress.move_speed() * health.status.slow() * (0.7 if _cast > 0.0 else 1.0)  # kỹ năng tự tung nên không được khóa chân người chơi
 	velocity = Vector3(v.x, 0, v.y) * spd
 	move_and_slide(); global_position.y = 0.0
 	var moving := velocity.length() > 0.2

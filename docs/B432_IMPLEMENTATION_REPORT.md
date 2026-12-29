@@ -63,3 +63,82 @@ Vẽ bằng CPU (llvmpipe) trên i5-7500, 540×960. **Không phải FPS điện 
 Một lượt review lớp lưu. Không thấy đường nào mất tiến trình trong điều kiện bình thường. Đã sửa 5 điểm: báo thú mới lúc chuyển bản lưu, bản dự phòng chép dở, đọc lại file tạm, đường `save_rua_that.json`, dữ liệu game hỏng; cùng việc cất trùng file hỏng. Giả thuyết "đĩa đầy làm hỏng cả hai bản" **không tái hiện** được khi ghi thật vào `/dev/full`.
 
 Chưa sửa, có từ trước: khoá cấp một sai kiểu về mặc định (bản gốc còn trong `.bak` và `pre_b43`); bản web mở hai tab có thể đè nhau (HYPOTHESIS); IndexedDB hết hạn mức có thể vẫn báo ghi được (HYPOTHESIS). **Cần nhớ khi bật `trail`:** bản lưu `.0` dừng đúng lúc vừa hạ trùm.
+
+## 2. B4.3.2.1 — lỗi và luật nền
+
+Test tái hiện `test_b43_exploit` viết trước khi sửa: trên code `.0` đỏ **55/94**, sau khi sửa **101/0** (code cũ dừng sớm ở vài nhánh nên ít test hơn).
+
+### 2.1 Lỗi đã sửa
+
+| Lỗi | Trước | Nay | Quyết định |
+|---|---|---|---|
+| Mất chiến thắng cuối | trùm cuối đã gục, lều sập trong 2,6 giây chờ kết đêm: tính thua, làm lại ba đêm | vẫn là thắng, thưởng một lần. Trùm còn sống mà lều sập thì vẫn thua như cũ | MD-14 |
+| Nhân Ngọc | mua trang trí bằng Ngọc vừa nhận rồi tắt app: còn món, nhận lại Ngọc | ảnh chụp buổi sáng không đủ Ngọc thì món đó chưa ghi riêng; sang sáng ghi cả hai | MD-14 |
+| Tự cưỡi sai | có con bậc cao hơn là đổi, kể cả khi chậm hơn hoặc người chơi đã chọn con khác | chọn tay (hoặc Cho nghỉ) luôn thắng; chưa từng chọn thì chỉ đổi sang con **nhanh hơn**; con mới có huy hiệu trong tab Thú tới khi xem thẻ | MD-17 |
+| Dê Núi vô tác dụng | hứa "Không bị làm chậm", không đòn nào làm chậm người chơi | mỗi mỏ đập xong lúc đang cưỡi thêm 1 món, tối đa **10 món mỗi ngày** | MD-32 |
+| Tháp đồng trên Cụ Rùa | đã xây mà về Cụ Rùa thì không bắn | bắn từ giữa làng, mạnh như trên con khác (715 và 715 sát thương trong 6 giây) | MD-14, P7 |
+
+"Mặc tốt nhất" là lệnh tay: lấy con nhanh nhất và trả quyền chọn về cho game.
+
+### 2.2 Luật Alpha
+
+| Thứ | Trước | Nay | Ở đâu |
+|---|---|---|---|
+| Gói mua | bấm là nhận, không trừ tiền | **tắt** ở cả cổng mua lẫn hàm nhận gói; ẩn Ưu đãi, Nạp ngọc, dấu cộng ở ô Ngọc; quầy Nạp còn lại phần đổi Ngọc, tên là "Đổi" | `shop.json` `sell` |
+| Quảng cáo `chest`, `double` | mỗi ngày trong game | **tắt**. Luật phát hành viết sẵn: một lần mỗi **ngày thật UTC**, vặn lùi đồng hồ không được thêm | `shop.json` `ads` |
+| Quảng cáo `lost`, `mend`, `wait` | mỗi ngày trong game | giữ, một lần mỗi lượt chơi trong ngày | như trên |
+| Đã bấm mua thử "Gỡ quảng cáo" | nhận quà tức thì | dòng mua vẫn còn trong bản lưu, tạm không có tác dụng | – |
+| Rương gỗ mua | không giới hạn | 1 mỗi ngày trong game, giá 30 giữ nguyên; rương thưởng không tính | `chests.wood.day_max` |
+| Gỗ, đá cửa hàng | 40 giá 18, 40 giá 22 | 10 giá 5, 10 giá 6 | `deal` |
+| Cấp thú | riêng từng con, 450 Vỏ Sò mỗi con | chung cả đàn = cấp cao nhất đang có; giá gấp ba, tổng 1.350; cấp mới ghi vào con đang cưỡi | MD-31, `cost.mount` |
+
+Ghi chú UTC: đồng hồ máy có thể vặn **tới** để lấy thêm lượt. Chống được cần máy chủ; hiện hai chỗ này tắt nên chưa ảnh hưởng.
+
+### 2.3 Bản lưu cũ
+
+- Không mất cấp nào: cấp riêng từng con nằm nguyên trong file, bỏ tính năng thì vẫn đọc được như cũ.
+- Bản lưu đang cưỡi con không phải bậc cao nhất, hoặc đang cho thú nghỉ: coi là đã chọn tay. Đang cưỡi con bậc cao nhất: coi là game tự chọn, **không** đổi ngay, chỉ đổi khi có con mới nhanh hơn.
+- Người đã nuôi nhiều con không được hoàn Vỏ Sò (thiết kế không nêu, xem mục 4).
+
+### 2.4 Kết quả test
+
+| Phần | Kết quả |
+|---|---|
+| Regression 54 phần | **2.359 test, 0 hỏng** ([bảng](do_can_bang/b432/regression_1/ket_qua.txt)) |
+| `test_b43_exploit` | 101/0 (trên `.0`: đỏ 55/94) |
+| `test_b43_save`, gồm 16 bản lưu mẫu | 105/0 |
+| Quay lui: code gốc `ad0aafd` mở 16 bản do `.1` ghi | 48/0 |
+| Quét tràn chữ mọi màn, cả bản Alpha lẫn bản đủ nút | 0 chỗ |
+
+Lượt đầu có 3 chỗ hỏng, đều là kỳ vọng cũ (thử mua gói giả, đọc cấp riêng của Lợn Gai); sửa test rồi chạy lại đúng hai phần đó. Đã xem ảnh chụp Cửa hàng, tab Thú và thẻ thú.
+
+Không đụng `combat/`, `weapons.json`, `gear.json`, máu trùm, `nights.json`, số thưởng.
+
+Kỳ vọng test cũ đã đổi, đều do luật được duyệt:
+
+| Test | Đổi gì |
+|---|---|
+| `test_rua` thú | tự cưỡi theo tốc độ thay vì theo bậc; chọn tay đi qua `Progress.ride`; lợi thế Dê Núi |
+| `test_rua` cửa hàng | gỗ 10 giá 5; ô Ngọc không có dấu cộng |
+| `test_rua` gói mua, nhân đôi, cột nút, quét tràn chữ | bật công tắc trong lúc thử để luật cũ vẫn được kiểm, xong tắt lại; quét thêm bản Alpha |
+| `test_b42` rương gỗ | bỏ hạn trong lúc thử công thức hoàn với nhiều rương liên tiếp |
+
+### 2.5 Phần tự thêm ngoài doc
+
+Dòng "Cấp thú: Dùng chung cả đàn" trên thẻ thú; tên quầy "Đổi"; chữ "Mai mở tiếp" ở nút rương gỗ khi hết lượt; con số 10 món mỗi ngày của Dê Núi (doc chỉ ghi "có trần").
+
+## 3. Còn là HYPOTHESIS
+
+- Các hệ số thử nghiệm: trần 10 món của Dê Núi, 1 rương gỗ, 10 gỗ và 10 đá, giá cấp thú 135. Chưa chạy batch cân bằng với các số này.
+- Gỗ sẽ thiếu hơn trước ở người từng mua đều cửa hàng (thiết kế ước tính mua đều cho thêm 3.600 vật liệu cả chiến dịch, nay còn khoảng 900). Chưa đo ảnh hưởng tới ngày hoàn thành.
+- Vỏ Sò dư nhiều hơn vì bớt chỗ tiêu (cấp thú 9.450 → 1.350, rương gỗ có hạn).
+- Tự cưỡi theo tốc độ có thể chọn con húc yếu hơn; chưa ai chơi thử.
+- FPS điện thoại, hai tab web, hạn mức IndexedDB: chưa đo.
+
+## 4. Rủi ro và câu hỏi trước `.2`
+
+1. **Đêm có tên không đạt.** Cần quyết: giữ như đêm thường, hay cho chỉnh số riêng cho hai đêm rồi đo lại. `.5` phụ thuộc câu này.
+2. Có hoàn Vỏ Sò cho người đã nuôi nhiều con thú trước khi cấp thành chung không? Bản lưu thật hiện chưa phát hành rộng nên đề xuất **không**.
+3. Bật `trail` ở `.3`: bản lưu dừng đúng lúc vừa hạ trùm có thể thiếu con vừa mở; phải nhận thú trước khi ghi ở chỗ hạ trùm.
+4. Ngưỡng 700 node của thiết kế đã vượt từ bản gốc (728). `.2` thêm cảnh thì phải bớt chỗ khác hoặc đổi ngưỡng sau khi đo trên máy thật.
+5. Rương Ngọc mở xong tắt app vẫn mở lại được kết quả khác. Có từ trước, thiết kế để tới trước khi bán thật.

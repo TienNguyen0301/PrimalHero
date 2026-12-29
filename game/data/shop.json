@@ -1,5 +1,25 @@
 {
  "version": 1,
+ "sell": false,
+ "ads": {
+  "lost": {
+   "on": true
+  },
+  "mend": {
+   "on": true
+  },
+  "wait": {
+   "on": true
+  },
+  "chest": {
+   "on": false,
+   "utc": true
+  },
+  "double": {
+   "on": false,
+   "utc": true
+  }
+ },
  "earn": {
   "night": 15,
   "night_day": 3,
@@ -19,7 +39,7 @@
  },
  "cost": {
   "weapon": 20,
-  "mount": 45,
+  "mount": 135,
   "tgear": 45
  },
  "gift": [
@@ -46,12 +66,12 @@
  "deals": 5,
  "deal": {
   "wood": {
-   "n": 40,
-   "gold": 18
+   "n": 10,
+   "gold": 5
   },
   "stone": {
-   "n": 40,
-   "gold": 22
+   "n": 10,
+   "gold": 6
   },
   "gear1": {
    "n": 3,
@@ -84,6 +104,7 @@
    "icon": "ch_wood",
    "n": 1,
    "gold": 30,
+   "day_max": 1,
    "ad": true,
    "rates": [
     0.7,
