@@ -15,9 +15,14 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `f5d6e33` | Hướng dẫn này, số đo thô, resource dạng text và font. Không đổi code | |
 | `8e23982` | B4.1: ổn định nền tảng sau review (thua trùm, save, đổi thú/đổi nhà, generator) | `git diff f5d6e33 8e23982 -- game tools` |
 | `c52068b` | B4.2: trần hoàn Vỏ Sò, hoàn cấp dư cửa hàng và lò rèn, `sinh.py` trả lại khi ghi lỗi | `git diff 8e23982 c52068b -- game tools` |
-| đầu nhánh | **B3.1: đo và phân tích 6 vũ khí. Không đổi gameplay** | `git diff c52068b HEAD --stat` |
+| `789d5e1` | B3.1: đo và phân tích 6 vũ khí. Không đổi gameplay | `git diff c52068b 789d5e1 --stat` |
+| `abce476` | B3.2 D2: đếm phát ném gốc | `git show abce476` |
+| `b94c88f` | B3.2 D3, D4: bậc 7 giữ bán kính, bậc 5 giữ giật lan | `git show b94c88f -- game tools` |
+| `524ce5a` | B3.2 D1: lực cháy, độc theo từng nguồn | `git show 524ce5a -- game` |
+| `094f660` | B3.2 D8: mô tả bàn chế tạo | `git show 094f660 -- game` |
+| đầu nhánh | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 HEAD -- game tools` |
 
-Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame chưa xếp chỗ.
+Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí do B4.3.1 phân tích. **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 
@@ -30,7 +35,7 @@ Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DE
 | `game/assets/` | Chỉ có shader, font, giấy phép (xem mục 8) |
 | `tools/` | Sinh dữ liệu (Python), chạy test, bộ đo |
 | `docs/` | GDD (`Primal_Hero_GDD_V0.1.docx`, cũ), kịch bản `KICH_BAN_LANG_TREN_LUNG_RUA.md`, kế hoạch `KE_HOACH_*.md`, lộ trình `lo_trinh/` |
-| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1, B4.2; số đo vũ khí B3.1 (`b3/`) |
+| `docs/do_can_bang/` | Số đo thô B1, B2, B4; log và script tái hiện B4.1, B4.2; số đo vũ khí B3.1 (`b3/`), B3.2 dở dang (`b32/`) |
 
 ### File chính theo giai đoạn
 
@@ -44,9 +49,18 @@ Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DE
 
 (đường dẫn tính từ `game/scripts/` hoặc `game/`)
 
+- **B3.2:** `combat/` (`projectile.gd`, `status_set.gd`, `health.gd`, `cloud.gd`, `skill_fx.gd`), `turtle/turtle_world.gd`, `mount_perk.gd`, `data/weapons.json`, `data/buildings.json`, `tools/vu_khi.py`, `tests/test_b32.gd`.
+
+### Kiểm nhanh B3.2
+
+1. Đọc [báo cáo](docs/B3_WEAPON_BALANCE_IMPLEMENTATION.md), nhất là mục 4 (tác dụng phụ) và 5 (chưa đo).
+2. D1: `status_set.gd` `apply`, `step`, `strength`; mọi nơi gọi `status.apply` và `health.hit` có truyền lực đúng nguồn không.
+3. D2: `projectile.gd` `_goc` trong `fire`, `_again`, `_land_fam`.
+4. Test: `bash tools/ph_test.sh b32 d1` (hoặc `d2`, `d3`, `d8`), cần đủ asset. Regression: `docs/do_can_bang/b32/script/reg.sh`.
+
 ### Kiểm nhanh B3.1
 
-1. Không đổi gameplay: `git diff --stat c52068b HEAD -- game/data game/scripts game/scenes game/project.godot` phải rỗng.
+1. Không đổi gameplay: `git diff --stat c52068b 789d5e1 -- game/data game/scripts game/scenes game/project.godot` phải rỗng.
 2. Đọc báo cáo mục 1, 8, 10. Bốn đề xuất chính: D1 (độc theo buff), D2 (hồn thú đếm cả lần nảy), D3 và D4 (tiến hoá mất hiệu ứng diện).
 3. Dựng lại bảng từ số thô: `python3 tools/do_vu_khi.py bang`. Đo lại: `gia`, `san`, `ba`, `dem` (`dem` mất khoảng 35 phút với 4 tiến trình).
 4. `docs/do_can_bang/b3/script/thu_phuong_an.py` sửa tạm game để đo thử, chỉ chạy trên bản chép.

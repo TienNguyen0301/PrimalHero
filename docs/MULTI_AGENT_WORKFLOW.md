@@ -1,6 +1,6 @@
 # Quy trình phát triển Multi-Agent
 
-Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: quy trình đã ghi nhận, chưa chạy agent nào.** Áp dụng từ B4.3.1, sau khi B3.2 được nghiệm thu và chủ dự án cho phép. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
+Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: quy trình đã ghi nhận, chưa chạy agent nào.** Áp dụng từ B4.3.1, sau khi ChatGPT kiểm tra nhanh checkpoint B3.2 (PAUSED / DEFERRED) và chủ dự án cho phép. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
 
 ## 1. Môi trường thực tế (kiểm ngày 29/12/2026)
 
@@ -32,7 +32,7 @@ Phiên Claude chính. Chịu trách nhiệm kiến trúc, dependency, chia việ
 
 ## 3. Agent chuyên môn cho B4.3.1
 
-Baseline SHA của mọi agent: commit B3.2 được nghiệm thu (điền khi bắt đầu). Mọi agent được đọc toàn bộ source, dữ liệu, tài liệu trong repo; **chỉ được ghi đúng một file của mình**.
+Baseline SHA của mọi agent: checkpoint B3.2 được duyệt (điền khi bắt đầu). Mọi agent được đọc toàn bộ source, dữ liệu, tài liệu trong repo; **chỉ được ghi đúng một file của mình**.
 
 | | Nhiệm vụ | File được ghi | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Baseline SHA của mọi agent: commit B3.2 được nghiệm thu (điền khi b
 | B. Gameplay & Farming | Thời gian farm, di chuyển, đánh, thu thập; nhịp sáng/ngày/hoàng hôn/đêm; mật độ quái, tài nguyên; nhiệm vụ ngày; sự kiện; động lực khám phá; khác biệt vùng; nguy cơ nhàm chán | `docs/b43/FARMING_AND_GAMEPLAY_ANALYSIS.md` | – (đối chiếu A) | Chưa bắt đầu |
 | C. Itemization | Vũ khí, trang bị hero và cự thú, độ hiếm, thuộc tính phụ, bộ, biến thể, nguồn rơi, chế tạo, mảnh, món trùng, sưu tầm, tương thích tiến hoá | `docs/b43/ITEMIZATION_ANALYSIS.md` | – | Chưa bắt đầu |
 | D. Mount & Beast | 21 thú cưỡi, 6 cự thú: điều kiện nhận, săn bắt, thuần hoá, độ hiếm, kỹ năng, bộ sưu tập, vai trò ban ngày và di cư, tận dụng model, animation, icon | `docs/b43/MOUNT_AND_BEAST_ANALYSIS.md` | – (đối chiếu A, C) | Chưa bắt đầu |
-| E. Economy & Progression | Nguồn và nơi tiêu, tốc độ mạnh lên, 45 ngày, ba nhóm người chơi, thời gian đạt trần, giá trị thưởng, chơi lại, thương mại hoá, lạm phát, vấn đề đã ghi ở B4.1, B4.2 | `docs/b43/ECONOMY_AND_PROGRESSION_ANALYSIS.md` | Kiểm kê nguồn nhận của C, D | Chưa bắt đầu |
+| E. Economy & Progression | Nguồn và nơi tiêu, tốc độ mạnh lên, 45 ngày, ba nhóm người chơi, thời gian đạt trần, giá trị thưởng, chơi lại, **Endgame (vị trí trong roadmap, phạm vi Alpha)**, thương mại hoá, lạm phát, vấn đề đã ghi ở B4.1, B4.2 | `docs/b43/ECONOMY_AND_PROGRESSION_ANALYSIS.md` | Kiểm kê nguồn nhận của C, D | Chưa bắt đầu |
 | F. QA, Architecture & Exploit | Review độc lập A–E, dependency, save/load, bản lưu cũ, farm vô hạn, reroll map/rương/thưởng, hiệu năng mobile, chi phí, rủi ro regression, tiêu chí nghiệm thu, kiểm thử tự động | `docs/b43/QA_AND_RISK_ANALYSIS.md` | A–E xong | Chưa bắt đầu |
 
 Điều kiện nghiệm thu chung: đủ các mục được giao; mỗi kết luận có dẫn chứng source hoặc số liệu, không thì ghi rõ là giả thuyết; diff chỉ có đúng file được ghi; không tự chốt thiết kế, giá, tỉ lệ rơi, chỉ số.

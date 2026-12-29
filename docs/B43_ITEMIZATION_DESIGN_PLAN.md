@@ -2,11 +2,11 @@
 
 Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: chỉ ghi nhận, chưa bắt đầu.** Chưa có phân tích, số liệu hay lựa chọn nào trong tài liệu này.
 
-Điều kiện bắt đầu B4.3.1: B3.2 được ChatGPT nghiệm thu **và** chủ dự án cho phép.
+Điều kiện bắt đầu B4.3.1: ChatGPT kiểm tra nhanh checkpoint B3.2 **và** chủ dự án cho phép.
 
 ## 1. Thứ tự roadmap
 
-1. B3.2: ổn định nền tảng combat → ChatGPT review, nghiệm thu.
+1. B3.2: ổn định nền tảng combat. **PAUSED / DEFERRED** 29/12/2026: code đã vào, phần đo cân bằng còn lại chuyển B5 → ChatGPT kiểm tra nhanh.
 2. **B4.3.1: Multi-Agent phân tích và thiết kế. Không sửa gameplay** → ChatGPT và chủ dự án duyệt thiết kế.
 3. **B4.3.2: Multi-Agent triển khai phần gameplay được duyệt.**
 4. B4.4: hoàn thiện trải nghiệm sản phẩm.
@@ -17,7 +17,7 @@ Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái
 9. B5: cân bằng chuyên sâu sau khi gameplay ổn định.
 10. B6: Final QA.
 
-Endgame không có trong danh sách mới ngày 29/12/2026: **chưa xếp chỗ**, chờ chủ dự án quyết định.
+**Endgame được giữ lại** (chủ dự án chốt 29/12/2026). B4.3.1 phải phân tích và đề xuất vị trí của Endgame trong roadmap và có vào phạm vi ALPHA 1 hay không.
 
 Lý do đặt trước B5: không cân bằng kinh tế khi nguồn nhận vật phẩm còn có thể đổi lớn.
 
@@ -76,7 +76,14 @@ Không mặc định phải làm tất cả.
 - Thời gian farm, mật độ tài nguyên, khác biệt gameplay giữa các vùng.
 - Mối liên hệ giữa map, săn đồ và thuần hoá thú.
 
-### 4.5. So sánh ít nhất ba phương án
+### 4.5. Endgame (bổ sung 29/12/2026)
+
+- Người chơi làm gì sau ngày 45; mục tiêu nào còn lại sau khi đủ đồ, đủ thú.
+- Endgame đặt ở đâu trong roadmap: trước hay sau ALPHA 1, trước hay sau B5. ALPHA 1 cần tối thiểu phần nào.
+- Liên hệ với săn đồ, thuần hoá, sưu tầm, map; chỗ dùng Hươu Thần (nay chỉ mở sau trùm cuối nên chưa có đêm nào để dùng).
+- Chỉ phân tích và đề xuất, chưa phải thiết kế đã duyệt.
+
+### 4.6. So sánh ít nhất ba phương án
 
 1. Cải tiến tối thiểu hệ thống hiện tại.
 2. Thêm độ hiếm và săn đồ ở mức vừa phải.

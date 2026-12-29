@@ -481,7 +481,7 @@ Khối lượng: nhỏ là 1–3 file, vừa là 4–7 file, lớn là trên 7 f
 
 **Thứ tự đề nghị:** B6 phần bộ đo trước (để có thước), rồi B1 → B2 → B4 → B3 → B5 → B6 đầy đủ. Mỗi nhóm đo xong mới sang nhóm sau.
 
-**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 (nền tảng combat) → review → **B4.3.1** (Multi-Agent phân tích, thiết kế) → duyệt → **B4.3.2** (Multi-Agent triển khai gameplay) → B4.4 (hoàn thiện trải nghiệm) → B4.5 (cân bằng sơ bộ, kiểm hoàn thành chiến dịch) → **ALPHA 1** (leader chơi từ ngày 1 như người chơi chính thức) → FEEDBACK → B4.6 (chỉnh theo góp ý được duyệt) → B5 (cân bằng chuyên sâu) → B6 (Final QA). Endgame chưa xếp chỗ. Tài liệu: [phạm vi B4.3](B43_ITEMIZATION_DESIGN_PLAN.md), [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md), [yêu cầu ALPHA 1](ALPHA_1_REQUIREMENTS.md). Từ B4.3 trở đi chưa bắt đầu.
+**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 (nền tảng combat, **PAUSED / DEFERRED**, mục 17) → review nhanh → **B4.3.1** (Multi-Agent phân tích, thiết kế) → duyệt → **B4.3.2** (Multi-Agent triển khai gameplay) → B4.4 (hoàn thiện trải nghiệm) → B4.5 (cân bằng sơ bộ, kiểm hoàn thành chiến dịch) → **ALPHA 1** (leader chơi từ ngày 1 như người chơi chính thức) → FEEDBACK → B4.6 (chỉnh theo góp ý được duyệt) → B5 (cân bằng chuyên sâu) → B6 (Final QA). Endgame **giữ lại**: B4.3.1 phân tích để xác định vị trí trong roadmap và phạm vi Alpha. Tài liệu: [phạm vi B4.3](B43_ITEMIZATION_DESIGN_PLAN.md), [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md), [yêu cầu ALPHA 1](ALPHA_1_REQUIREMENTS.md). Từ B4.3 trở đi chưa bắt đầu.
 
 **Backlog, ngoài phạm vi đợt này:** hiệu ứng bộ trang bị; công dụng cho Xương; dọn `mixes`, `mix_cost`, `order`; nơi dùng Hươu Thần (thuộc Endgame).
 
@@ -1128,3 +1128,9 @@ Chỉ đo và đề xuất, **không đổi gameplay**. Báo cáo: [B3_WEAPON_BA
 - Đề xuất B3 ở mục 5.3 (Lao 28, Cung 19, Boomerang 20, Ống thổi 17) đo trước B1, 1 seed. Đo thử cho thấy tăng sát thương gốc của Cung, Ống thổi gần như không có tác dụng; Lao 28 chưa đo thử, để sau B3.2.
 - Nguyên nhân chính nằm ở cơ chế: độc không nhận buff (Ống thổi), lần nảy được đếm là phát (hồn thú bậc 8), tiến hoá mất hiệu ứng diện của bậc trước.
 - B3.2 chờ duyệt.
+
+## 17. B3.2: chỉnh 6 vũ khí (29/12/2026) — PAUSED / DEFERRED
+
+Đã vào code và qua regression (2.141 test, 0 hỏng): D1 cháy/độc theo buff đúng nguồn, D2 đếm phát ném gốc, D3 bậc 7 giữ bán kính bậc 6, D4 Ná và Cung bậc 5 giật lan 2 con, D8 mô tả bàn chế tạo. Phép đo tổng hợp bị dừng theo quyết định của chủ dự án: **chưa có số đêm sau B3.2**, chưa kết luận gì về độ khó. Chi tiết, số đã đo, tác dụng phụ: [B3_WEAPON_BALANCE_IMPLEMENTATION.md](B3_WEAPON_BALANCE_IMPLEMENTATION.md).
+
+**Backlog B5 nhận từ B3.2:** đo tổng hợp sân và đêm; bậc thang mới ở cấp 50→51 (Ná, Cung) và 70→71 (Ống thổi, Lao); tác động của lửa tháp, chòi, cự thú yếu đi; D5, D6, D7, D9; mô tả bậc 5 và 7.
