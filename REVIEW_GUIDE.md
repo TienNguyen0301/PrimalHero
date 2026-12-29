@@ -17,7 +17,7 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `c52068b` | B4.2: trần hoàn Vỏ Sò, hoàn cấp dư cửa hàng và lò rèn, `sinh.py` trả lại khi ghi lỗi | `git diff 8e23982 c52068b -- game tools` |
 | đầu nhánh | **B3.1: đo và phân tích 6 vũ khí. Không đổi gameplay** | `git diff c52068b HEAD --stat` |
 
-Chưa làm, theo thứ tự: B4.3 (vật phẩm, săn đồ; [phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md)), B5, B6 (đầy đủ), Endgame.
+Chưa làm, theo thứ tự: B4.3 (vật phẩm, săn đồ; [phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md)), B5, B6 (đầy đủ), Endgame. Từ B4.3 theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md).
 
 ## 2. Thư mục
 
