@@ -1,0 +1,175 @@
+# Regression source cuối (commit 35ebf76), 29/12/2026
+b1 rc=0 5s
+b2 rc=0 7s
+b32_d1_buff rc=0 13s
+b32_d1_nguon rc=0 12s
+b32_d2_dem rc=0 227s
+b32_d2_khac rc=0 21s
+b32_d3 rc=0 11s
+b32_d8 rc=0 7s
+b41 rc=0 51s
+b42 rc=0 18s
+b43_chon rc=0 8s
+b43_dau rc=0 31s
+b43_dinh rc=0 50s
+b43_exploit rc=0 18s
+b43_gateb_loidem rc=0 17s
+b43_ghi rc=0 53s
+b43_khai rc=0 112s
+b43_manh rc=0 35s
+b43_ro rc=0 76s
+b43_save rc=0 3s
+b43_thu rc=0 23s
+b43_tuyen rc=0 27s
+b4 rc=0 16s
+dau_deer rc=0 12s
+dau_dragon rc=0 14s
+dau_mammoth rc=0 11s
+dau_pangolin rc=0 13s
+dau_triceratops rc=0 14s
+dau_turtle rc=0 13s
+gb_ca6 rc=0 21s
+gb_cong rc=0 17s
+gb_duong_deer rc=0 12s
+gb_duong_dragon rc=0 12s
+gb_duong_mammoth rc=0 23s
+gb_duong_pangolin rc=0 20s
+gb_duong_triceratops rc=0 15s
+gb_duong_turtle rc=0 22s
+gb_hong rc=0 42s
+gb_khung rc=0 8s
+gb_moc rc=0 42s
+gb_thu_deer rc=0 18s
+gb_thu_dragon rc=0 35s
+gb_thu_mammoth rc=0 73s
+gb_thu_pangolin rc=0 68s
+gb_thu_triceratops rc=0 48s
+gb_thu_turtle rc=0 72s
+map_deer rc=0 65s
+map_dragon rc=0 64s
+map_mammoth rc=0 58s
+map_pangolin rc=0 68s
+map_triceratops rc=0 64s
+map_turtle rc=0 60s
+rua_10 rc=0 16s
+rua_11 rc=0 14s
+rua_12 rc=0 13s
+rua_13 rc=0 14s
+rua_14 rc=0 5s
+rua_15 rc=0 4s
+rua_16 rc=0 7s
+rua_17 rc=0 6s
+rua_18 rc=0 18s
+rua_19 rc=0 11s
+rua_1 rc=0 11s
+rua_20 rc=0 8s
+rua_21 rc=0 11s
+rua_22 rc=0 6s
+rua_23 rc=0 15s
+rua_24 rc=0 4s
+rua_25 rc=0 15s
+rua_26 rc=0 5s
+rua_2 rc=0 19s
+rua_3 rc=0 10s
+rua_4 rc=0 13s
+rua_5 rc=0 36s
+rua_6 rc=0 19s
+rua_7 rc=0 10s
+rua_8 rc=0 19s
+rua_9 rc=0 11s
+rua_cuoi2 rc=0 8s
+rua_cuoi rc=0 8s
+rua_thu_ba rc=0 19s
+rua_thu_hu rc=0 19s
+rua_thu_ma rc=0 17s
+rua_thu_ro rc=0 17s
+rua_thu_te rc=0 17s
+rules rc=0 5s
+world rc=0 7s
+b1: B1: 36 test, 0 hỏng
+b2: B2: 59 test, 0 hỏng
+b32_d1_buff: B32: 30 test, 0 hỏng
+b32_d1_nguon: B32: 14 test, 0 hỏng
+b32_d2_dem: B32: 33 test, 0 hỏng
+b32_d2_khac: B32: 11 test, 0 hỏng
+b32_d3: B32: 32 test, 0 hỏng
+b32_d8: B32: 17 test, 0 hỏng
+b41: B41: 147 test, 0 hỏng
+b42: B42: 59 test, 0 hỏng
+b43_chon: B43_CHON: 63 test, 0 hỏng
+b43_dau: B43_DAU: 58 test, 0 hỏng (26 giây)
+b43_dinh: B43_DINH: 12 test, 0 hỏng (45 giây)
+b43_exploit: B43_EXPLOIT: 101 test, 0 hỏng
+b43_gateb_loidem: GATEB loidem: 4 test, 0 hỏng
+b43_ghi: B43_GHI: 97 test, 0 hỏng
+b43_khai: B43_KHAI: 15 test, 0 hỏng (107 giây)
+b43_manh: B43_MANH: 56 test, 0 hỏng (31 giây)
+b43_ro: B43_RO: 4 test, 0 hỏng
+b43_save: B43_SAVE: 105 test, 0 hỏng
+b43_thu: B43_THU: 420 test, 0 hỏng
+b43_tuyen: B43_TUYEN: 35 test, 0 hỏng (21 giây)
+b4: B4: 50 test, 0 hỏng
+dau_deer: B43_DAU: 2 test, 0 hỏng (7 giây)
+dau_dragon: B43_DAU: 2 test, 0 hỏng (8 giây)
+dau_mammoth: B43_DAU: 2 test, 0 hỏng (7 giây)
+dau_pangolin: B43_DAU: 2 test, 0 hỏng (8 giây)
+dau_triceratops: B43_DAU: 2 test, 0 hỏng (9 giây)
+dau_turtle: B43_DAU: 2 test, 0 hỏng (8 giây)
+gb_ca6: GATEB ca6 : 37 test, 0 hỏng (18 giây)
+gb_cong: GATEB cong : 31 test, 0 hỏng (12 giây)
+gb_duong_deer: GATEB duong deer: 7 test, 0 hỏng (7 giây)
+gb_duong_dragon: GATEB duong dragon: 9 test, 0 hỏng (8 giây)
+gb_duong_mammoth: GATEB duong mammoth: 15 test, 0 hỏng (18 giây)
+gb_duong_pangolin: GATEB duong pangolin: 13 test, 0 hỏng (15 giây)
+gb_duong_triceratops: GATEB duong triceratops: 11 test, 0 hỏng (11 giây)
+gb_duong_turtle: GATEB duong turtle: 10 test, 0 hỏng (18 giây)
+gb_hong: GATEB hong : 57 test, 0 hỏng (37 giây)
+gb_khung: GATEB khung : 10 test, 0 hỏng (5 giây)
+gb_moc: GATEB moc : 67 test, 0 hỏng (38 giây)
+gb_thu_deer: GATEB thu deer: 22 test, 0 hỏng (13 giây)
+gb_thu_dragon: GATEB thu dragon: 44 test, 0 hỏng (29 giây)
+gb_thu_mammoth: GATEB thu mammoth: 110 test, 0 hỏng (69 giây)
+gb_thu_pangolin: GATEB thu pangolin: 88 test, 0 hỏng (63 giây)
+gb_thu_triceratops: GATEB thu triceratops: 66 test, 0 hỏng (41 giây)
+gb_thu_turtle: GATEB thu turtle: 100 test, 0 hỏng (68 giây)
+map_deer: B43_MAP: 11 test, 0 hỏng (60 giây)
+map_dragon: B43_MAP: 11 test, 0 hỏng (59 giây)
+map_mammoth: B43_MAP: 11 test, 0 hỏng (54 giây)
+map_pangolin: B43_MAP: 11 test, 0 hỏng (64 giây)
+map_triceratops: B43_MAP: 11 test, 0 hỏng (60 giây)
+map_turtle: B43_MAP: 11 test, 0 hỏng (55 giây)
+rua_10: RUA: 101 test, 0 hỏng
+rua_11: RUA: 27 test, 0 hỏng
+rua_12: RUA: 20 test, 0 hỏng
+rua_13: RUA: 13 test, 0 hỏng
+rua_14: RUA: 10 test, 0 hỏng
+rua_15: RUA: 99 test, 0 hỏng
+rua_16: RUA: 165 test, 0 hỏng
+rua_17: RUA: 13 test, 0 hỏng
+rua_18: RUA: 26 test, 0 hỏng
+rua_19: RUA: 20 test, 0 hỏng
+rua_1: RUA: 65 test, 0 hỏng
+rua_20: RUA: 5 test, 0 hỏng
+rua_21: RUA: 8 test, 0 hỏng
+rua_22: RUA: 23 test, 0 hỏng
+rua_23: RUA: 1 test, 0 hỏng
+rua_24: RUA: 36 test, 0 hỏng
+rua_25: RUA: 24 test, 0 hỏng
+rua_26: RUA: 168 test, 0 hỏng
+rua_2: RUA: 32 test, 0 hỏng
+rua_3: RUA: 21 test, 0 hỏng
+rua_4: RUA: 30 test, 0 hỏng
+rua_5: RUA: 138 test, 0 hỏng
+rua_6: RUA: 31 test, 0 hỏng
+rua_7: RUA: 21 test, 0 hỏng
+rua_8: RUA: 35 test, 0 hỏng
+rua_9: RUA: 220 test, 0 hỏng
+rua_cuoi2: RUA: 25 test, 0 hỏng
+rua_cuoi: RUA: 13 test, 0 hỏng
+rua_thu_ba: RUA: 38 test, 0 hỏng
+rua_thu_hu: RUA: 39 test, 0 hỏng
+rua_thu_ma: RUA: 33 test, 0 hỏng
+rua_thu_ro: RUA: 39 test, 0 hỏng
+rua_thu_te: RUA: 35 test, 0 hỏng
+rules: KET QUA 34/34 dat
+world: KET QUA 45/45 dat

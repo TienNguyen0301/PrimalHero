@@ -1,0 +1,15 @@
+# Đỉnh node ngày chơi thật, dấu chân bật (con thú đủ bộ dưới đất cả ngày) so với tắt. Công cụ: do_ngay_long.gd, kéo từ do_ngay.gd. Không kể quái. Code game 5ad1805 (sau đó chỉ đổi kho lưu và lúc sang sáng)
+turtle day 2 2 safe - bao | bật: ĐỈNH 459 | tắt: ĐỈNH 438
+turtle day 3 2 safe - bao | bật: ĐỈNH 531 | tắt: ĐỈNH 512
+turtle day 3 9 safe - bao | bật: ĐỈNH 546 | tắt: ĐỈNH 527
+triceratops day 4 6 safe ruin bao | bật: ĐỈNH 535 | tắt: ĐỈNH 516
+triceratops day 4 3 safe - bao | bật: ĐỈNH 531 | tắt: ĐỈNH 510
+triceratops day 4 9 safe - bao | bật: ĐỈNH 521 | tắt: ĐỈNH 502
+dragon day 5 1 safe - bao | bật: ĐỈNH 586 | tắt: ĐỈNH 567
+dragon day 5 2 safe - bao | bật: ĐỈNH 573 | tắt: ĐỈNH 554
+triceratops day 5 2 safe - bao | bật: ĐỈNH 567 | tắt: ĐỈNH 548
+dragon day 6 1 safe - bao | bật: ĐỈNH 565 | tắt: ĐỈNH 546
+deer day 6 1 safe - bao | bật: ĐỈNH 565 | tắt: ĐỈNH 546
+deer day 6 3 safe - bao | bật: ĐỈNH 569 | tắt: ĐỈNH 551
+deer day 6 5 safe - bao | bật: ĐỈNH 565 | tắt: ĐỈNH 546
+dragon day 6 4 safe trader bao | bật: ĐỈNH 580 | tắt: ĐỈNH 561

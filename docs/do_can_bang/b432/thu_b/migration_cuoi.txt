@@ -1,0 +1,10 @@
+MAT_THU trùm 1: 12 ca, 0 ca mất thú
+MAT_THU trùm 2: 12 ca, 0 ca mất thú
+MAT_THU trùm 3: 12 ca, 0 ca mất thú
+MAT_THU trùm 4: 12 ca, 0 ca mất thú
+QUAY_LUI ghi: 17 test, 0 hỏng
+QUAY_LUI doc: 180 test, 0 hỏng
+QUAY_LUI lai: 135 test, 0 hỏng
+GATEB ca6 ql9: 38 test, 0 hỏng (7 giây)
+GATEB_LUI doc: 3 test, 0 hỏng
+GATEB_LUI lai: 3 test, 0 hỏng

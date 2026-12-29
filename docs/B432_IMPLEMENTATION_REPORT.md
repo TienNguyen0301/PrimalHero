@@ -1,4 +1,4 @@
-# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`, `.3-A`
+# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`, `.3`
 
 Chủ dự án duyệt ngày 29/12/2026: phương án B+ có điều kiện, **chỉ** `.0` và `.1`, dừng sau `.1`. Gốc thiết kế `ad0aafd`, gameplay gốc `65bcf4a`. Thiết kế: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md).
 
@@ -682,6 +682,8 @@ Số thô, script: [thu_a/](do_can_bang/b432/thu_a/).
 
 ### 13.7 Rủi ro còn lại
 
+*Ghi tại `3e161ab`. Chữ "Cách có", `rua.build` sai kiểu và `rua.flags` sai kiểu trên bản `tame_v` 2 đã xử lý ở mục 14.*
+
 - **Quay lui rồi lên lại:** nếu quay về code `.1`, hạ trùm hoặc nâng chuồng, tắt app trước buổi sáng, rồi lên **thẳng** bản bật dấu chân, các con vừa mở lúc đó có thể thiếu, vì bản lưu đã mang `tame_v` 2. Lên bản đang tắt dấu chân thì được bù. Bản gốc vẫn còn ở `pre_tame2`.
 - **Lỗi có từ trước, chưa sửa vì ngoài phạm vi:** đang gõ búa mà vào đêm trùm, thắng và sang cự thú mới, thì `TurtleWorld._hammer` cầm nhà đã xoá và báo lỗi script. Tái hiện được trên code `.1`. Test `.3-A` né bằng `tw.ham = {}`, có ghi chú.
 - **Chữ "Cách có" trên thẻ thú** vẫn theo chuồng cũ. Đúng khi `trail` tắt, phải đổi cùng lúc bật ở `.3-B`.
@@ -708,3 +710,137 @@ Cách cất file gốc, `.bak` và thứ tự khôi phục không đổi. Tiến
 | Cố ý chèn lỗi script vào giữa bước chuyển | – | đĩa giữ `tame_v` 1, đàn không đổi, bản gốc đã cất; mở lại bằng code sạch thì chuyển trọn |
 
 Phép chèn lỗi làm trên bản chép riêng, không nằm trong source. Test thường trực kiểm thêm: khi bước chuyển báo chưa xong, `_rua_keys` không nâng `tame_v`.
+
+## 14. B4.3.2.3 hoàn chỉnh: Gate A bổ sung, thuần hoá thú, Gate B (29/12/2026)
+
+Trên `3e161ab`. `trail` vẫn `false` trong `poi.json`, `schema_version` vẫn 3. Chỉ bật dấu chân trong bộ nhớ của test. Không push, không merge `main`, không dựng web. **Chờ reviewer nghiệm thu.**
+
+### 14.1 Commit
+
+| Commit | Nội dung |
+|---|---|
+| `aafd84a` | Khung chung: chốt con theo dấu mỗi sáng (`rua.trail_on`) |
+| `7b03bf2` | Sửa F-4323A-02, F-4323A-03 |
+| `7e4b7b7` | Kế hoạch `.4`, chỉ tài liệu: [B4324_PLAN.md](B4324_PLAN.md) |
+| `d914afe` | Vòng dấu chân: ba vết, lồng, bầy canh, dắt về |
+| `0e48786`, `5ad1805` | Chọn thú, thẻ chọn đường, chữ "Cách có", thưởng MD-25; bỏ một câu báo trùng |
+| `349f275` | Gate A: thiếu khoá cũng là hỏng (review độc lập tìm ra) |
+| `fdbff43`, `b6484d8`, `e6a4063` | Test và số liệu Gate B, bot |
+| `35ebf76` | Lỗi có từ trước do Gate B tìm ra: sang sáng thì bị đưa xuống đất |
+
+### 14.2 Gate A bổ sung (FACT)
+
+| Phát hiện | Trước | Sau |
+|---|---|---|
+| **F-4323A-02**: `flags` hỏng kiểu, `.bak` lành | `save()` chép bản hỏng đè lên `.bak` | đọc `.bak`; file hỏng được cất nguyên từng chữ sang `.bad-<giờ>`; bản hỏng không bao giờ thành `.bak` |
+| **F-4323A-03**: thiếu `tame_v`, chuyển đàn hỏng | mang `tame_v` 2 do `fresh()` điền sẵn | lấy số từ chính bản lưu, thiếu là 0; chỉ lên 2 khi `_to_herd` xong trọn |
+| **Cùng loại, review tìm ra**: thiếu hẳn `flags`, `build`, `rua`, `wallet`…, hoặc `mounts`, `weapons`, `gear` sai kiểu | coi là lành, đè `.bak` | coi là hỏng một phần, xử lý như trên |
+
+Bản lưu nay có thêm trạng thái "hỏng một phần" (`_whole` trong `save_store.gd`). Khoá thêm sau trong bản 3 (`mounts`, `tgear`, `tamed`) mà thiếu thì vẫn là bản cũ lành; 16 bản lưu mẫu đều được nhận là lành.
+
+**Tự chọn, cần reviewer xem:** không có `.bak` lành thì vẫn vào chơi bằng phần đọc được, cờ trùm để trống, không đoán; mọi file gốc được cất trước lần ghi đầu; người chơi thấy "Bản lưu hỏng một phần, không có bản sao tốt. Bản gốc đã cất riêng." Cách khác là khoá hẳn, như với bản lưu mới hơn.
+
+Đỏ trước, xanh sau, có kiểm file trên đĩa: 36/63 kiểm hỏng rồi 0; lượt hai 56/213 hỏng rồi 0. Log: `thu_b/gate_a_*.txt`.
+
+### 14.3 Thuần hoá thú
+
+Vòng chơi: thấy vết đầu → theo đủ ba vết đúng thứ tự → tới lồng → hạ cụm quái có sẵn gần lồng nhất → chạm lồng thì vỡ → thú chạy theo → **tự** về lưng cự thú (trong ngày hoặc hoàng hôn) thì nhận. Trễ hoặc gục thì hôm đó thôi, sáng mai dấu lại hiện. Cứu dở mà lên lưng rồi xuống lại trong ngày thì làm nốt được.
+
+Không thêm quái, model, cơ chế dụ hay đuổi. Không thêm điểm ghi giữa ngày: trạng thái chỉ nằm trong bộ nhớ, thú, ví, Lõi và `tamed` đổi trong một lượt gọi `Progress.tame` rồi xuống đĩa ở mốc sáng.
+
+| Việc | Cách làm |
+|---|---|
+| Chọn thú | tab Thú: nút "Theo dấu", dải "Đang theo dấu", tách "Hôm nay" và "Ngày mai" khi khác nhau. Con chưa đủ điều kiện vẫn bấm được, báo còn thiếu gì |
+| Mặc định | con đầu tiên đủ điều kiện mà chưa có, theo thứ tự bậc trong `mounts.json` |
+| Đổi con | có hiệu lực từ sáng hôm sau, kể cả khi mở lại game hoặc đổi cự thú buổi sáng |
+| Thẻ xem trước | hỏi đúng hàm `HuntPoi.plan` mà bản đồ dùng |
+| "Cách có" | sinh từ dữ liệu theo `trail`; tắt thì y như cũ |
+| MD-03 | chỉ khi `trail` bật; tắt thì bảng cũ và tự mở như cũ |
+| MD-25 | 12 gỗ, 12 đá mỗi con; 1 Lõi ở con thứ 4, 8, 12. Số nằm trong `mounts.json` khoá `tame` |
+
+**Tự chọn, cần duyệt:**
+
+1. "Lối phù hợp" là **lối an toàn của ngày có hai lối** (29 ngày trong 45). MD-04 chưa duyệt; bảng luân phiên của `.4` sẽ thay luật này.
+2. Còn dấu chân thì mũi tên vàng chỉ dấu trước, rồi mới tới việc ngày và câu "Bao đầy".
+3. Bật dấu chân thì vài mỏ nhỏ rải thêm đổi vị trí để chừa chỗ cho lồng; tổng gỗ đá trên bản đồ không đổi.
+4. Chưa từng chọn thú bằng tay thì con mới bắt nhanh hơn được cưỡi luôn, giống luật thú tự mở.
+5. Chữ thêm ngoài doc: "Dấu chân X! Lần theo tiếp", "X chạy theo bạn. Về rùa kịp giờ!", "Đưa X về rùa", "Thuần được X".
+
+### 14.4 Gate B (FACT)
+
+| Kiểm | Kết quả |
+|---|---|
+| Ca 1–5, 7, 8 | xanh: `test_b43_thu` 420, `test_b43_save` 105, `do_mat_thu` 48 ca, 0 mất thú |
+| **Ca 6, chơi thật** | xanh, 38 kiểm: đi bằng cần, đánh thật, dắt về; tắt app trước và sau mốc sáng, mua bằng Ngọc giữa ngày |
+| **Ca 9, chơi thật** | xanh: bản lưu do chính lượt ca 6 tạo ra → code `.1` mở và ghi → code mới mở lại, không mất thú, không thưởng lại. Kèm 332 kiểm bằng bản mẫu |
+| Mốc 4, 8, 12, chống nhân đôi | 67 kiểm, 0 hỏng |
+| Tắt, bật công tắc | 31 kiểm, 0 hỏng |
+| Về muộn, gục, cứu dở, chuyển ngày | 57 kiểm, 0 hỏng |
+| Đường đi và về, sáu cự thú | 37 bản đồ mỗi con, tới được và về được |
+| Chơi thật cả vòng, sáu cự thú | 430 kiểm, 0 hỏng, không miễn sát thương |
+
+Cả vòng mất 16–28 giây khi cưỡi thú, 21–33 giây khi đi bộ (đồng hồ game); ban ngày 100–130 giây, còn dư ít nhất 67 giây. Bầy canh gần như không gây nguy hiểm: máu thấp nhất còn 92%. Nếu muốn việc bắt thú căng hơn thì đây là chỗ cần chỉnh ở batch cân bằng.
+
+Cố ý phá code để thử test: bỏ kiểm bầy canh, bỏ thứ tự vết, bỏ cả hai lớp chặn về trễ và gục; cả ba đều bị `test_b43_dau` bắt.
+
+**Lỗi P2 có từ trước, đã sửa (`35ebf76`):** đứng ở lối xuống lúc đêm xong, bấm "Sang ngày mới" thì bị đưa thẳng xuống đất, mất buổi sáng ở làng và dấu chân hôm đó, kể cả khi `trail` tắt. Nay giữ yên hero tới khi màn tối hẳn, cùng cách `_next_day` đã dùng. Đỏ 2/4, xanh 4/4. Đây là phần **ngoài danh sách yêu cầu**, để riêng một commit cho dễ bỏ.
+
+### 14.5 Bot ưu tiên Chuồng 3 (FACT, `349f275`)
+
+Từ ngày 1, không quảng cáo, không cửa hàng, dừng khi hạ Thạch Vương. Không chỉnh kinh tế.
+
+| Seed | Dấu chân | Chuồng 1 / 2 / 3 (ngày) | Hạ Thạch Vương | Đêm thua | Thú bắt được |
+|---|---|---|---|---|---|
+| 7 | bật | 6 / 6 / 8 | ngày 13 | 1 (ngày 12) | 5 |
+| 11 | bật | 6 / 6 / 8 | ngày 13 | 1 (ngày 12) | 5 |
+| 23 | bật | 6 / 6 / 7 | ngày 13 | 0 | 5 |
+| 7 | tắt | 6 / 6 / 7 | ngày 13 | 0 | – |
+| 11 | tắt | 6 / 6 / 8 | ngày 13 | 1 (ngày 12) | – |
+| 23 | tắt | 6 / 6 / 8 | ngày 13 | 1 (ngày 12) | – |
+
+- **Cả sáu lượt qua Thạch Vương ngay lần đầu**, không kẹt, không về muộn, không gục.
+- Dồn cho Chuồng làm kho gần cạn: sáng ngày 7 còn 0–18 món; ngày 8–13 có 0–52 gỗ, 0–115 đá.
+- Ba seed không đủ để nói dấu chân giúp hay hại sức mạnh.
+- Bot né hai lỗi có từ trước: lỗi sang sáng (nay đã sửa) và lỗi `_hammer` (mục 13.7, chưa sửa). Lượt đầu chưa né chỉ bắt được 0–1 thú, không dùng số đó.
+- Bot dừng ở ngày 13, nên mốc 8 và 12 thú mới kiểm bằng test, chưa bằng bot.
+
+### 14.6 Node (FACT)
+
+| | Trước `.3` | Dấu chân bật | Giới hạn |
+|---|---|---|---|
+| Đỉnh ngày chơi thật | 585 (ngày 42, lối nguy hiểm) | **586** (Rồng Sấm, ngày 41, lối an toàn) | dưới 700 |
+| Node thêm của `.3` | – | 18–22 | 40 |
+
+Đo 14 ngày có lồng, chọn quanh các lượt nặng nhất đã biết, bật và tắt cùng ngày. Lối nguy hiểm không có dấu chân nên giữ 585. Dư tới 699: 113, còn đủ 30 cho `.4`. Số thô: `thu_b/node_dau_chan.txt`.
+
+### 14.7 Regression source cuối
+
+**87 phần, 3.886 test, 0 hỏng, không có `SCRIPT ERROR`** trong log nào, chạy một lần trên source cuối (`35ebf76`). Mã băm source trước và sau khi chạy giống nhau. Lần trước 61 phần, 2.830 test; phần tăng là `test_b43_dau`, `test_b43_chon`, Gate B, và test Gate A bổ sung (`test_b43_thu` 198 → 420). `test_b43_dinh` 12/12.
+
+Chạy thêm ngoài bộ, cùng source: 48 ca mất thú, 0 ca mất; ca 9 bản mẫu 17 + 180 + 135; ca 9 chơi thật 38 + 3 + 3; đều 0 hỏng.
+
+Test cũ đổi kỳ vọng, một chỗ: `test_b43_thu` `_xau_dia` từng đòi đọc file chính khi nó hỏng cờ mà `.bak` lành đang có. Nay đúng phải là đọc `.bak`; ca không có `.bak` được tách thành một kiểm riêng.
+
+Số thô: `thu_b/regression_cuoi.txt`, `thu_b/migration_cuoi.txt`.
+
+### 14.8 Agent đã chạy
+
+| Agent | Việc | Kết quả |
+|---|---|---|
+| Lead (Opus) | Gate A, khung chung, tích hợp, lỗi sang sáng, đo node, regression | các commit trên |
+| Gameplay (Sonnet, worktree `gp`) | `hunt_poi`, `turtle_guide`, `zones`, `test_b43_dau` | 58 kiểm + sáu cự thú, 0 hỏng |
+| UI & Rewards (Sonnet, worktree `ui`) | tab Thú, thẻ đường, thưởng, `test_b43_chon` | 63 kiểm, 0 hỏng; đỏ trước 20 kiểm |
+| QA (Sonnet, worktree `qa`) | Gate B, bot | tìm ra lỗi sang sáng |
+| Planning (Sonnet, chỉ đọc) | kế hoạch `.4` | [B4324_PLAN.md](B4324_PLAN.md) |
+| `advanced-reviewer` (Opus, chỉ đọc) | bản lưu và thưởng, một lượt | một P2 (thiếu khoá), đã sửa; sáu điểm còn lại đạt |
+
+Tối đa hai luồng sửa source cùng lúc: UI & Rewards chỉ bắt đầu sau khi Lead commit Gate A.
+
+### 14.9 Chưa kiểm và rủi ro
+
+- Chưa chơi bằng tay, chưa thử trên điện thoại và web. Cảm giác vòng bắt thú chưa có ai đánh giá.
+- `test_b43_dau` dịch hero tới từng điểm và hạ quái bằng mã; chơi thật do ca 6, ca 9 và vòng sáu cự thú của QA kiểm.
+- Quay lui về `.1`, mở thêm thú, tắt trước buổi sáng rồi lên thẳng bản bật dấu chân: vẫn có thể thiếu con vừa mở (mục 13.7).
+- `_hammer` chưa sửa, ngoài phạm vi.
+- **MD-32:** thưởng Dê Núi (+1 món mỗi mỏ, trần 10 mỗi ngày) đã ở trong code từ `618bab4` (`.1`) dù MD-32 còn chờ duyệt. Batch này không đụng tới. Cần chủ dự án duyệt bù hoặc bảo gỡ trước khi bật `trail`, vì khi đó Dê Núi có từ Chuồng 1.
+- ESTIMATE: `.4` thêm khoảng 11 node, chưa có code.

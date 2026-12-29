@@ -1,6 +1,6 @@
 # Quy trình phát triển Multi-Agent
 
-Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: đã chạy lần đầu ở B4.3.1 ngày 29/12/2026** (6 agent phân tích và 1 lượt review); lượt R1 cùng ngày thêm 3 agent và 1 lượt review. Chờ duyệt thiết kế. Phần viết code (mục 5) chưa chạy. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
+Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: đã chạy lần đầu ở B4.3.1 ngày 29/12/2026** (6 agent phân tích và 1 lượt review); lượt R1 cùng ngày thêm 3 agent và 1 lượt review. Chờ duyệt thiết kế. **Phần viết code (mục 5) chạy lần đầu ở B4.3.2.3** (mục 8). Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
 
 ## 1. Môi trường thực tế (kiểm ngày 29/12/2026)
 
@@ -111,3 +111,13 @@ Giảm khi thiếu RAM, CPU, I/O. Đo hiệu năng và thời gian thì không c
 ## 7. Nghiệm thu mỗi giai đoạn triển khai
 
 Baseline SHA; phạm vi đã duyệt; agent thực tế tham gia; file thay đổi; test mới; regression; kết quả trước/sau; vấn đề còn lại; quyết định tự thực hiện; giới hạn kiểm thử; backup và thử khôi phục; commit SHA; link compare GitHub. ChatGPT review độc lập qua GitHub.
+
+## 8. Rút ra từ lần viết code đầu tiên (B4.3.2.3, 29/12/2026)
+
+Bốn agent Sonnet (Gameplay, UI & Rewards, QA, Planning) và một lượt `advanced-reviewer`, ba worktree viết code hoặc test, Lead sửa trong cây chính. Không có xung đột khi ghép.
+
+- **Chốt interface và commit khung trước khi giao việc**, kèm một bản hợp đồng chung: ai giữ file nào, chữ ký hàm, luật cứng, cách chạy Godot, dạng báo cáo.
+- **Test của agent phải thử bằng cách cố ý phá code.** Lead phá ba chỗ; một chỗ không bị bắt vì code có hai lớp chặn, phải phá cả hai mới biết test có tác dụng.
+- **QA viết test theo hợp đồng, không theo cách cài đặt**, và chạy lại trên code đã ghép. Nhờ vậy tìm ra một lỗi có từ trước.
+- **Một hàng đợi Godot chung cho mọi agent**, tối đa 3 tiến trình, bản không cửa sổ (nhiều hơn 1–2 ở mục 6). Máy chạy ổn, tải trung bình 5–8; đo thời gian thật thì vẫn phải chạy riêng.
+- **Source chưa chốt thì chưa chạy regression đầy đủ.** Mỗi lần sửa chỉ chạy các phần liên quan.

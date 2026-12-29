@@ -4,40 +4,45 @@ Cập nhật 29/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/ga
 
 ## Đang ở đâu
 
-- **Vừa xong:** sửa F-4323A-01 của B4.3.2.3-A, commit riêng trên `39cf09a` (baseline `775b8bc`). Cả hai commit **chỉ có ở máy, chưa push**; review theo patch được gửi kèm. Đang **dừng chờ nghiệm thu**.
-- **Chưa làm:** `.3-B` (dấu chân, cứu, dắt về, thưởng), `.4` trở đi. Chưa dựng lại bản web nào.
-- `trail` trong `game/data/poi.json` vẫn `false`. `schema_version` vẫn 3.
+- **Vừa xong:** toàn bộ B4.3.2.3 (Gate A bổ sung, dấu chân, chọn thú, thưởng, Gate B) trên baseline `3e161ab`. Các commit **chỉ có ở máy, chưa push**; review theo patch gửi kèm. Đang **dừng chờ nghiệm thu**.
+- **Chưa làm:** `.4` trở đi, mới có [kế hoạch](docs/B4324_PLAN.md). Chưa dựng lại bản web nào.
+- `trail` trong `game/data/poi.json` vẫn `false`; dấu chân chỉ bật trong bộ nhớ của test. `schema_version` vẫn 3.
 
 ## Cần review gì
 
-1. **Bản sửa F-4323A-01**, chỉ ở `game/scripts/save/save_store.gd`: `_to_herd` làm sạch cờ, tính xong mới ghi, trả `true` khi trọn; `_rua_keys` chỉ nâng `tame_v` khi trọn. Báo cáo mục 13.8.
-2. `game/scripts/progression/progress.gd`: `_herd_in` trong `commit()`. Thú có được báo đúng một lần, huy hiệu không nhân đôi?
-3. `game/scripts/turtle/tribe.gd` và trường `trail` trong `mounts.json`: đúng 7 thú cốt truyện, 14 thú dấu chân.
+1. **F-4323A-02, F-4323A-03** (`7b03bf2`, `349f275`), `game/scripts/save/save_store.gd`: `_whole`, `_state`, `_look`, `load_save`, `save`. Có đường nào còn đè `.bak` lành không?
+2. **Vòng dấu chân** (`d914afe`), `game/scripts/turtle/hunt_poi.gd`: về trễ, gục, chuyển ngày có lọt thú không?
+3. **Thưởng MD-25** (`0e48786`), `Progress.tame`, `_tame_pay`: có đường nào thưởng hai lần, hoặc thưởng xuống đĩa trước mốc sáng?
+4. **Lỗi sang sáng** (`35ebf76`), `turtle_main.gd` `_quiet_fade`: lỗi có từ trước, ngoài danh sách yêu cầu, để riêng một commit.
 
-**Đã duyệt:** bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật. Gate A là 9 ca và luật bất biến ở mục 7, ca 6 và ca 9 dùng fixture; Gate B kiểm lại hai ca đó bằng gameplay thật trước khi bật `trail`.
+## Cần quyết định
+
+| Việc | Đang làm | Vì sao cần hỏi |
+|---|---|---|
+| Bản lưu hỏng một phần, không có `.bak` lành | vẫn vào chơi, cờ trùm trống, file gốc cất riêng, có báo | cách khác là khoá hẳn |
+| Lối nào có dấu chân | lối an toàn của mọi ngày hai lối | MD-04 chưa duyệt |
+| MD-32, thưởng Dê Núi | đã có trong code từ `.1`, chưa duyệt | duyệt bù hoặc gỡ trước khi bật `trail` |
+| Trước khi làm `.4` | – | MD-04, MD-28, MD-29, MD-11 và luật tắt một phần công tắc |
 
 ## Bằng chứng
 
-| Kiểm | Trước | Sau |
-|---|---|---|
-| 29 bản lưu do code `775b8bc` ghi, mở lúc dấu chân bật | 16 bản mất thú | 0 |
-| Bốn trùm × chuồng 0–5 × hai lúc nâng (48 ca) | 26 ca mất | 0 |
-| Cờ sai kiểu trên bản `tame_v` 1 (F-4323A-01) | 16 kiểm hỏng, lỗi script | 0 |
-| Ca 9: `.3` → code `.1` → code mới, 45 bản | – | không mất con nào |
-| Regression source cuối | 60 phần, 2.632 test, 0 hỏng | 61 phần, 2.830 test, 0 hỏng |
+| Kiểm | Kết quả |
+|---|---|
+| Gate A bổ sung | đỏ trước 36/63 và 56/213, sau sửa 0 |
+| 9 ca migration | xanh; ca 6 và ca 9 bằng gameplay thật |
+| Gate B | xanh; chơi thật trên cả sáu cự thú |
+| Bot ưu tiên Chuồng 3, 3 seed, bật và tắt dấu chân | Chuồng 3 ngày 7–8, hạ Thạch Vương ngày 13, không kẹt |
+| Đỉnh node | 586, dưới 700; `.3` thêm 18–22 node |
+| Regression source cuối | 87 phần, 3.886 test, 0 hỏng, 0 `SCRIPT ERROR` |
 
-Chi tiết: [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13. Số thô: [thu_a/](docs/do_can_bang/b432/thu_a/).
-
-## Gate B: phần chờ tích hợp ở `.3-B`
-
-- Ca 6 và ca 9 mới kiểm bằng fixture (gọi thẳng `Progress.tame`), chưa có cứu, dắt về và thưởng thật.
-- Chữ "Cách có" trên thẻ thú phải đổi theo bảng chuồng mới khi bật dấu chân.
+Chi tiết: [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 14. Số thô: [thu_b/](docs/do_can_bang/b432/thu_b/).
 
 ## Rủi ro còn lại
 
+- Chưa chơi bằng tay, chưa thử trên điện thoại và web.
+- Bầy canh gần như không gây nguy hiểm (máu thấp nhất 92%).
 - Quay về code `.1` chơi tiếp rồi lên thẳng bản bật dấu chân thì có thể thiếu con vừa mở mà chưa sang sáng.
 - Lỗi có từ trước, chưa sửa: đang gõ búa mà vào đêm trùm rồi sang cự thú mới thì `_hammer` báo lỗi script.
-- Chưa thử trên điện thoại và web.
 
 ## Luật giữ nguyên
 
