@@ -169,11 +169,12 @@ func _herd_xau() -> void:  # herd_new, chuồng, cờ sai kiểu trong bản tam
 func _bak_tot() -> void:  # F-4323A-02: file chính còn đọc được nhưng cờ, nhà hoặc cả phần rua sai kiểu
 	bat(true); var bak := SV + ".bak"
 	for tv: int in [1, 2]:
-		for q: Array in [["flags", null], ["flags", "won"], ["flags", 5], ["flags", ["won", "meo"]], ["flags", true], ["build", null], ["", null], ["", "abc"]]:
+		for q: Array in [["flags", null], ["flags", "won"], ["flags", 5], ["flags", ["won", "meo"]], ["flags", true], ["build", null], ["", null], ["", "abc"], ["flags"], ["build"], [""], ["^mounts", null], ["^mounts", ["boar"]], ["^wallet", "x"], ["^wallet"], ["^weapons", null], ["^gear", []], ["tamed", "goat"]]:  # một phần tử là thiếu hẳn khoá; ^ là khoá ngoài rua
 			var g := lang(3, ["meo"], {"boar": 2, "icebear": 1}, tv); g.wallet.gold = 640; g.rua.day = 29; var tot := JSON.stringify(g, "\t"); var h: Dictionary = JSON.parse_string(tot); h.wallet.gold = 777; h.rua.day = 30
-			if q[0] == "": h.rua = q[1]
-			else: h.rua[q[0]] = q[1]
-			var hong := JSON.stringify(h, "\t"); var ten := "tame_v %d, %s là %s" % [tv, "rua" if q[0] == "" else q[0], JSON.stringify(q[1])]
+			var k: String = "rua" if q[0] == "" else String(q[0]).trim_prefix("^"); var cho: Dictionary = h if q[0] == "" or String(q[0]).begins_with("^") else h.rua; var ten := "tame_v %d, thiếu %s" % [tv, k]
+			if q.size() == 1: cho.erase(k)
+			else: cho[k] = q[1]; ten = "tame_v %d, %s là %s" % [tv, k, JSON.stringify(q[1])]
+			var hong := JSON.stringify(h, "\t")
 			_xoa(); ghi(SV, hong); ghi(bak, tot); mo(); ok(Progress.load_source == "backup" and int(Progress.s.wallet.gold) == 640 and int(Progress.s.rua.day) == 29 and Progress.s.rua.flags.has("meo") and Progress.s.rua.flags.has("won"), "%s, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn %s)" % [ten, Progress.load_source])
 			ok(doc(SV) == hong and doc(bak) == tot, "%s: mới mở, chưa ghi thì hai file còn nguyên" % ten)
 			var r := Progress.commit(); ok(r and doc(bak) == tot and co(hong), "%s: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng" % ten); var d: Dictionary = JSON.parse_string(doc(SV)); ok(d.rua is Dictionary and d.rua.flags is Dictionary and d.rua.flags.has("won") and int(d.rua.tame_v) == 2, "%s: file chính trên đĩa là bản đã khôi phục, còn cờ trùm" % ten)
@@ -187,6 +188,9 @@ func _bak_tot() -> void:  # F-4323A-02: file chính còn đọc được nhưng 
 		ok(doc(SV) == hong and doc(bak) == hong2, "%s: mới mở thì chưa đụng file nào" % b[0])
 		for i in 3: Progress.commit()
 		ok(co(hong) and (hong2 == "" or co(hong2)), "%s: ghi ba lần, mọi file gốc vẫn còn nguyên từng chữ" % b[0]); mo(); ok(Progress.load_source == "main", "%s: lần mở sau bình thường" % b[0])
+	var sai: Array = []; var tep := Array(DirAccess.get_files_at("res://tests/luu_mau")).filter(func(f: String) -> bool: return f.ends_with(".json"))
+	for f: String in tep: if SaveStore.new("")._state("res://tests/luu_mau/" + f) != "ok": sai.append(f)
+	ok(tep.size() >= 16 and sai.is_empty(), "%d bản lưu mẫu thật đều được coi là lành %s" % [tep.size(), sai])
 	var g2 := lang(3); g2.rua.flags = null; var moi_: String = JSON.stringify(g2); _xoa(); ghi(SV, moi_); ghi(bak, mot_ban(9)); var luu_ := SaveStore.new(SV); var r2 := luu_.load_save(); ok(r2.source == "newer" and not luu_.save(r2.data) and doc(SV) == moi_ and doc(bak) == mot_ban(9), "file chính hỏng cờ, .bak do bản game mới hơn ghi: khoá, không đụng file nào")
 	bat(false)
 func _thieu_khoa() -> void:  # F-4323A-03: việc chuyển hỏng thì trên đĩa không được mang tame_v 2, kể cả bản thiếu hẳn khoá này. Kho lưu thử là chính save_store.gd với _to_herd luôn báo chưa xong

@@ -1,0 +1,216 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  poi.json: mọi công tắc, kể cả trail, đang tắt
+  DAT  tame_v 1, flags là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, flags là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, flags là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, flags là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, flags là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, flags là "won", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, flags là "won": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, flags là "won": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, flags là "won": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, flags là "won": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, flags là 5, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, flags là 5: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, flags là 5: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, flags là 5: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, flags là 5: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, flags là ["won","meo"], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, flags là ["won","meo"]: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, flags là ["won","meo"]: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, flags là ["won","meo"]: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, flags là ["won","meo"]: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, flags là true, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, flags là true: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, flags là true: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, flags là true: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, flags là true: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, build là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, build là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, build là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, build là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, build là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, rua là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, rua là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, rua là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, rua là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, rua là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, rua là "abc", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, rua là "abc": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, rua là "abc": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, rua là "abc": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, rua là "abc": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, thiếu flags, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, thiếu flags: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, thiếu flags: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, thiếu flags: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, thiếu flags: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, thiếu build, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, thiếu build: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, thiếu build: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, thiếu build: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, thiếu build: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, thiếu rua, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, thiếu rua: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, thiếu rua: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, thiếu rua: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, thiếu rua: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, mounts là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, mounts là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, mounts là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, mounts là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, mounts là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, mounts là ["boar"], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, mounts là ["boar"]: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, mounts là ["boar"]: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, mounts là ["boar"]: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, mounts là ["boar"]: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, wallet là "x", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, wallet là "x": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, wallet là "x": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, wallet là "x": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, wallet là "x": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, thiếu wallet, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, thiếu wallet: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, thiếu wallet: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, thiếu wallet: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, thiếu wallet: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, weapons là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, weapons là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, weapons là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, weapons là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, weapons là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, gear là [], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, gear là []: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, gear là []: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, gear là []: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, gear là []: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 1, tamed là "goat", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 1, tamed là "goat": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 1, tamed là "goat": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 1, tamed là "goat": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 1, tamed là "goat": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, flags là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, flags là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, flags là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, flags là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, flags là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, flags là "won", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, flags là "won": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, flags là "won": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, flags là "won": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, flags là "won": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, flags là 5, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, flags là 5: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, flags là 5: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, flags là 5: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, flags là 5: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, flags là ["won","meo"], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, flags là ["won","meo"]: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, flags là ["won","meo"]: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, flags là ["won","meo"]: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, flags là ["won","meo"]: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, flags là true, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, flags là true: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, flags là true: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, flags là true: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, flags là true: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, build là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, build là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, build là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, build là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, build là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, rua là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, rua là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, rua là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, rua là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, rua là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, rua là "abc", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, rua là "abc": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, rua là "abc": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, rua là "abc": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, rua là "abc": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, thiếu flags, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, thiếu flags: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, thiếu flags: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, thiếu flags: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, thiếu flags: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, thiếu build, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, thiếu build: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, thiếu build: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, thiếu build: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, thiếu build: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, thiếu rua, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, thiếu rua: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, thiếu rua: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, thiếu rua: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, thiếu rua: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, mounts là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, mounts là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, mounts là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, mounts là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, mounts là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, mounts là ["boar"], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, mounts là ["boar"]: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, mounts là ["boar"]: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, mounts là ["boar"]: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, mounts là ["boar"]: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, wallet là "x", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, wallet là "x": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, wallet là "x": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, wallet là "x": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, wallet là "x": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, thiếu wallet, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, thiếu wallet: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, thiếu wallet: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, thiếu wallet: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, thiếu wallet: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, weapons là null, .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, weapons là null: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, weapons là null: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, weapons là null: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, weapons là null: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, gear là [], .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, gear là []: mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, gear là []: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, gear là []: file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, gear là []: mở lại đọc file chính, file hỏng vẫn còn
+  DAT  tame_v 2, tamed là "goat", .bak tốt: đọc bản sao lưu, đủ cờ trùm (nguồn backup)
+  DAT  tame_v 2, tamed là "goat": mới mở, chưa ghi thì hai file còn nguyên
+  DAT  tame_v 2, tamed là "goat": lần ghi đầu không đè .bak tốt, file hỏng được cất riêng
+  DAT  tame_v 2, tamed là "goat": file chính trên đĩa là bản đã khôi phục, còn cờ trùm
+  DAT  tame_v 2, tamed là "goat": mở lại đọc file chính, file hỏng vẫn còn
+  DAT  không có .bak: báo hỏng một phần, giữ ví và đàn, không đoán cờ trùm (partial)
+  DAT  không có .bak: mới mở thì chưa đụng file nào
+  DAT  không có .bak: ghi ba lần, mọi file gốc vẫn còn nguyên từng chữ
+  DAT  không có .bak: lần mở sau bình thường
+  DAT  .bak ghi dở: báo hỏng một phần, giữ ví và đàn, không đoán cờ trùm (partial)
+  DAT  .bak ghi dở: mới mở thì chưa đụng file nào
+  DAT  .bak ghi dở: ghi ba lần, mọi file gốc vẫn còn nguyên từng chữ
+  DAT  .bak ghi dở: lần mở sau bình thường
+  DAT  .bak cũng hỏng cờ: báo hỏng một phần, giữ ví và đàn, không đoán cờ trùm (partial)
+  DAT  .bak cũng hỏng cờ: mới mở thì chưa đụng file nào
+  DAT  .bak cũng hỏng cờ: ghi ba lần, mọi file gốc vẫn còn nguyên từng chữ
+  DAT  .bak cũng hỏng cờ: lần mở sau bình thường
+  DAT  16 bản lưu mẫu thật đều được coi là lành []
+  DAT  file chính hỏng cờ, .bak do bản game mới hơn ghi: khoá, không đụng file nào
+  DAT  dựng được kho lưu có bước chuyển hỏng
+  DAT  thiếu tame_v, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  thiếu tame_v: bản gốc còn nguyên
+  DAT  thiếu tame_v: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v 1, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 1 (đĩa ghi 1)
+  DAT  tame_v 1: bản gốc còn nguyên
+  DAT  tame_v 1: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v 0, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v 0: bản gốc còn nguyên
+  DAT  tame_v 0: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v là null, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v là null: bản gốc còn nguyên
+  DAT  tame_v là null: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  tame_v là chuỗi, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  tame_v là chuỗi: bản gốc còn nguyên
+  DAT  tame_v là chuỗi: mở lại bằng code lành thì chuyển trọn, 7 con
+  DAT  thiếu cả rua, chuyển hỏng: bộ nhớ và đĩa giữ tame_v 0 (đĩa ghi 0)
+  DAT  thiếu cả rua: bản gốc còn nguyên
+B43_THU: 213 test, 0 hỏng

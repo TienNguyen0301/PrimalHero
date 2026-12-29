@@ -71,14 +71,19 @@ func load_save() -> Dictionary:
 		if _state(q[0]) == q[1]: return {"data": _parse(q[0]), "source": q[2]}
 	return {"data": fresh(), "source": "reset"}
 
-func _state(p: String) -> String:  # none | ok | bad | newer | hurt: đọc được nhưng cờ trùm, nhà hoặc cả phần làng sai kiểu, tức là đã mất tiến trình mà không suy lại được
+func _state(p: String) -> String:  # none | ok | bad | newer | hurt: đọc được nhưng một phần tiến trình đã mất, xem _whole
 	if not FileAccess.file_exists(p): return "none"
 	var js := JSON.new()
 	if js.parse(FileAccess.get_file_as_string(p)) == OK and js.data is Dictionary:
 		var v: Variant = js.data.get("schema_version")
 		if (v is float or v is int) and int(v) > VERSION: return "newer"
 	if _parse(p).is_empty(): return "bad"
-	var r: Variant = js.data.get("rua", {}); return "ok" if r is Dictionary and r.get("flags", {}) is Dictionary and r.get("build", {}) is Dictionary else "hurt"
+	return "ok" if _whole(js.data) else "hurt"
+static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những phần mất rồi là không suy lại được: ví, vũ khí, đồ, đàn thú, làng, cờ trùm, nhà
+	var v3 := int(d.get("schema_version", 0)) >= 3  # bản 3 nào cũng ghi đủ các khoá này. Bản 1, 2 chưa có phần làng thì vẫn lành
+	for k: String in ["wallet", "weapons", "gear", "rua"]: if not d.get(k, null if v3 else {}) is Dictionary: return false
+	for k: String in ["flags", "build"]: if not d.get("rua", {}).get(k, null if v3 else {}) is Dictionary: return false
+	return d.get("mounts", {}) is Dictionary and d.get("tgear", {}) is Dictionary and d.get("rua", {}).get("tamed", []) is Array  # ba khoá thêm sau trong bản 3, thiếu là bản cũ chứ không phải hỏng
 func _look() -> void:  # xem hai file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
 	_seen = true; _hold = []; var bak := path + ".bak"; var m := _state(path); var b := _state(bak)
 	locked = m == "newer" or m != "ok" and b == "newer"
