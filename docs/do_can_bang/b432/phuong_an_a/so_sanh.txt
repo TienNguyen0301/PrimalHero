@@ -1,0 +1,31 @@
+Ảnh từng khung (do_manh hinh <thư mục>), so bằng so.py. b0, b0x = 493d503 chụp hai lần, a2 = phương án A:
+b0 so b0x: 71 ảnh, 0 ảnh khác []
+b0 so a2: 71 ảnh, 0 ảnh khác []
+
+Nhật ký vật lý 3.061 khung (do_manh nhat): lưới đang hiện, VFX, đồ rơi, tiếng, túi, khối chặn, số món của dân. md5:
+b0_1 e33452454ce4f021ac24d7964955b8ab  -
+a2 e33452454ce4f021ac24d7964955b8ab  -
+
+Rò rỉ (do_manh ro):
+b0 RO chặt hết rồi dựng lại, sau lượt 6, 26, 46: [node, mồ côi, vật thể, tài nguyên, KB] [[977.0, 0.0, 4222.0, 652.0, 364389], [977.0, 0.0, 4222.0, 652.0, 364389], [977.0, 0.0, 4222.0, 652.0, 364390]]
+a2 RO chặt hết rồi dựng lại, sau lượt 6, 26, 46: [node, mồ côi, vật thể, tài nguyên, KB] [[977.0, 0.0, 4222.0, 652.0, 364391], [977.0, 0.0, 4222.0, 652.0, 364391], [977.0, 0.0, 4222.0, 652.0, 364392]]
+
+Thời gian khung lúc gỡ (do_manh gio), headless, không gồm phần vẽ:
+b0 GIO lượt 1 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.16 ms, cao nhất 3.00 ms; trung bình mỗi khung 1.26 ms
+b0 GIO lượt 1 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.10 ms, cao nhất 2.72 ms; trung bình mỗi khung 1.21 ms
+b0   node vùng săn sau khi chặt hết: 680
+b0 GIO lượt 2 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.15 ms, cao nhất 2.76 ms; trung bình mỗi khung 1.27 ms
+b0 GIO lượt 2 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.08 ms, cao nhất 2.58 ms; trung bình mỗi khung 1.20 ms
+b0   node vùng săn sau khi chặt hết: 680
+b0 GIO lượt 3 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.08 ms, cao nhất 2.82 ms; trung bình mỗi khung 1.26 ms
+b0 GIO lượt 3 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.22 ms, cao nhất 2.98 ms; trung bình mỗi khung 1.20 ms
+b0   node vùng săn sau khi chặt hết: 680
+a2 GIO lượt 1 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.21 ms, cao nhất 2.53 ms; trung bình mỗi khung 1.28 ms
+a2 GIO lượt 1 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.13 ms, cao nhất 2.51 ms; trung bình mỗi khung 1.20 ms
+a2   node vùng săn sau khi chặt hết: 542
+a2 GIO lượt 2 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.17 ms, cao nhất 2.61 ms; trung bình mỗi khung 1.27 ms
+a2 GIO lượt 2 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.11 ms, cao nhất 2.45 ms; trung bình mỗi khung 1.24 ms
+a2   node vùng săn sau khi chặt hết: 542
+a2 GIO lượt 3 wood: 22 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.17 ms, cao nhất 2.86 ms; trung bình mỗi khung 1.28 ms
+a2 GIO lượt 3 stone: 12 mỏ, khung lâu nhất quanh lúc gỡ: giữa 2.16 ms, cao nhất 2.69 ms; trung bình mỗi khung 1.20 ms
+a2   node vùng săn sau khi chặt hết: 542

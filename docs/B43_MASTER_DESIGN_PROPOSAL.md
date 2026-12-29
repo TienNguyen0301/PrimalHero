@@ -474,7 +474,7 @@ B3.2 vẫn **PAUSED / DEFERRED**. Đánh giá ảnh hưởng tới Alpha:
 
 FACT: có công cụ đo (`tests/perf_rua.gd`) nhưng không có số nào được lưu, và cảnh đo dừng ở ngày 5. Vì vậy mọi nhận định về hiệu năng là HYPOTHESIS tới khi `.0` có mốc.
 
-Chốt chặn khi thêm nội dung: dưới 700 node vùng săn (**giữ nguyên, nay chưa đạt**: vùng 3, 4, 5 có 706–728); không quá 40 mỏ; không thêm cụm quái (điểm đáng tìm dùng cụm có sẵn); tối đa 1 thú động ngoài thú đang cưỡi; làm nóng model và shader mới trước khi xuống đất.
+Chốt chặn khi thêm nội dung: dưới 700 node vùng săn (mục tiêu hiệu năng, không phải giới hạn kỹ thuật tuyệt đối; **nay đạt**: đỉnh ngày chơi thật 585, xem B432 mục 12); không quá 40 mỏ; không thêm cụm quái (điểm đáng tìm dùng cụm có sẵn); tối đa 1 thú động ngoài thú đang cưỡi; làm nóng model và shader mới trước khi xuống đất.
 
 | Yêu cầu ALPHA 1 | Nay | Đóng ở |
 |---|---|---|

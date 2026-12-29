@@ -1,0 +1,88 @@
+Trên 493d503 với test mới (đỏ trước):
+  HONG cây, cách 0 khung: diễn xong thì gỡ hết mảnh (còn 2), 5 node, lúc chưa chặt 1
+  HONG cây, cách 6 khung: diễn xong thì gỡ hết mảnh (còn 2), 5 node, lúc chưa chặt 1
+  HONG cây, cách 34 khung: diễn xong thì gỡ hết mảnh (còn 2), 5 node, lúc chưa chặt 1
+  HONG cây, cách 90 khung: diễn xong thì gỡ hết mảnh (còn 2), 5 node, lúc chưa chặt 1
+  HONG đá, cách 0 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG đá, cách 6 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG đá, cách 34 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG đá, cách 90 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG thạch anh, cách 0 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG thạch anh, cách 6 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG thạch anh, cách 34 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG thạch anh, cách 90 khung: diễn xong thì gỡ hết mảnh (còn 6), 8 node, lúc chưa chặt 1
+  HONG người chơi chặt 6 mỏ đúng nhịp game: mảnh gỡ hết, gốc còn, không chắn đường [["wood", 2, ["env_chop_tree"]], ["wood", 2, ["env_chop_tree"]], ["wood", 2, ["env_chop_tree"]], ["stone", 6, ["env_chop_rock"]], ["stone", 6, ["env_chop_rock"]], ["stone", 6, ["env_chop_rock"]]]
+  HONG cây dân đang chặt mà bị chặt hẳn thì cũng gỡ sạch
+  HONG chặt hết rồi dựng lại 10 lần nữa: node 977 → 977, mồ côi 0 → 0, mảnh sót 116
+B43_MANH: 56 test, 15 hỏng (14 giây)
+
+Sau phương án A:
+XONG
+60 phần, 2632 test, 0 hỏng
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 1 (6 bản đồ, nặng nhất ngày 5  ): { "turtle": 288 }, còn dư 411, ĐẠT
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 2 (13 bản đồ, nặng nhất ngày 13  ): { "turtle": 446, "mammoth": 426 }, còn dư 253, ĐẠT
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 3 (57 bản đồ, nặng nhất ngày 20 safe ruin): { "turtle": 529, "mammoth": 481, "pangolin": 509 }, còn dư 170, ĐẠT
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 4 (99 bản đồ, nặng nhất ngày 28 danger ruin): { "triceratops": 520, "turtle": 510, "mammoth": 462, "pangolin": 490 }, còn dư 179, ĐẠT
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 5 (7 bản đồ, nặng nhất ngày 42 safe ): { "dragon": 545, "turtle": 521, "mammoth": 473, "pangolin": 501, "triceratops": 535 }, còn dư 154, ĐẠT
+  DAT  MỤC TIÊU 700 node khi khai thác hết, vùng 6 (128 bản đồ, nặng nhất ngày 46 danger ruin): { "deer": 571, "turtle": 547, "mammoth": 499, "pangolin": 527, "triceratops": 561, "dragon": 571 }, còn dư 128, ĐẠT
+
+b1 rc=0 5s
+b2 rc=0 9s
+b32_d1_buff rc=0 16s
+b32_d1_nguon rc=0 10s
+b32_d2_dem rc=0 202s
+b32_d2_khac rc=0 30s
+b32_d3 rc=0 11s
+b32_d8 rc=0 6s
+b41 rc=0 50s
+b42 rc=0 14s
+b43_dinh rc=0 29s
+b43_exploit rc=0 12s
+b43_ghi rc=0 32s
+b43_khai rc=0 75s
+b43_manh rc=0 18s
+b43_ro rc=0 36s
+b43_save rc=0 5s
+b43_tuyen rc=0 13s
+b4 rc=0 14s
+map_deer rc=0 67s
+map_dragon rc=0 51s
+map_mammoth rc=0 61s
+map_pangolin rc=0 60s
+map_triceratops rc=0 55s
+map_turtle rc=0 56s
+rua_10 rc=0 18s
+rua_11 rc=0 15s
+rua_12 rc=0 12s
+rua_13 rc=0 19s
+rua_14 rc=0 4s
+rua_15 rc=0 4s
+rua_16 rc=0 5s
+rua_17 rc=0 5s
+rua_18 rc=0 15s
+rua_19 rc=0 8s
+rua_1 rc=0 14s
+rua_20 rc=0 5s
+rua_21 rc=0 8s
+rua_22 rc=0 6s
+rua_23 rc=0 10s
+rua_24 rc=0 5s
+rua_25 rc=0 15s
+rua_26 rc=0 5s
+rua_2 rc=0 21s
+rua_3 rc=0 7s
+rua_4 rc=0 9s
+rua_5 rc=0 29s
+rua_6 rc=0 14s
+rua_7 rc=0 9s
+rua_8 rc=0 18s
+rua_9 rc=0 14s
+rua_cuoi2 rc=0 7s
+rua_cuoi rc=0 6s
+rua_thu_ba rc=0 19s
+rua_thu_hu rc=0 18s
+rua_thu_ma rc=0 19s
+rua_thu_ro rc=0 22s
+rua_thu_te rc=0 21s
+rules rc=0 2s
+world rc=0 11s

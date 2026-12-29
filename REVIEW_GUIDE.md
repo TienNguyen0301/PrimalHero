@@ -28,7 +28,8 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `9828377` | Hoãn MD-27, tiêu chí `.2`, `.3`. Chỉ tài liệu | `git diff --stat 618bab4 9828377` |
 | `1d8cb6c` | **Cổng bản lưu trước `.2`**: ghi hỏng thì không coi là đã chốt, không giao món | `git diff 9828377 1d8cb6c -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 8 |
 | `0f0d1d1` | **B4.3.2.2**: bốn khung bản đồ, rặng chắn, hai lối ngày 41–42, gộp lưới cây đá | `git diff 1d8cb6c 0f0d1d1 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 9 |
-| sau `0f0d1d1` | **Kiểm chứng bổ sung `.2`**: đo node lúc khai thác, sửa lỗi gỡ nhầm vật cản khi cứu người, kế hoạch `.3`. **Cổng 700 chưa đạt từ ngày 46, dừng chờ quyết định** | `git diff 0f0d1d1 HEAD -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 10, 11 |
+| `493d503` | **Kiểm chứng bổ sung `.2`**: đo node lúc khai thác, sửa lỗi gỡ nhầm vật cản khi cứu người, kế hoạch `.3`. Lúc này cổng 700 chưa đạt từ ngày 46 | `git diff 0f0d1d1 493d503 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 10, 11 |
+| `c39a457` | **Phương án A**: gỡ hẳn mảnh cây, đá, thạch anh đã diễn xong. Đỉnh ngày chơi thật 713 → 585. **Dừng chờ review** | `git diff 493d503 c39a457 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 12, [bàn giao](CHATGPT_HANDOVER.md) |
 
 B+ được duyệt có điều kiện ngày 29/12/2026; đã được phép làm `.0`, `.1`, `.2` của B4.3.2; `.3` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
@@ -65,7 +66,7 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 
 - **`.0`:** `save/save_store.gd`, `progression/progress.gd`, `turtle/turtle_boot.gd`, `turtle/hunt_map.gd`, `hunt_poi.gd`, `turtle/tribe.gd`, `tests/test_b43_save.gd`, `test_b43_map.gd`, `b43_quay_lui.gd`.
 - **`.1`:** `data/shop.json`, `data/mounts.json`, `progression/progress.gd`, `turtle/turtle_world.gd` (`end_night`, `_bronze`, `_chop`), `turtle/tribe.gd` (`ad_ok`, `mine_more`), `turtle/shop_screen.gd`, `ui/kit_screen.gd`, `tests/test_b43_exploit.gd`.
-- **`.2`:** `data/layouts.json`, `turtle/hunt_map.gd`, `turtle/tribe.gd` (`needs_route`, `cave_def`, `free_def`, `_first`), `turtle/zones.gd` (`_more`), `turtle/harvest.gd` (`_whole`, `_open`), `tests/test_b43_tuyen.gd`, `test_b43_ro.gd`, `test_b43_khai.gd`, `test_b43_dinh.gd` (đang đỏ một dòng có chủ đích: cổng 700 từ ngày 46).
+- **`.2`:** `data/layouts.json`, `turtle/hunt_map.gd`, `turtle/tribe.gd` (`needs_route`, `cave_def`, `free_def`, `_first`), `turtle/zones.gd` (`_more`), `turtle/harvest.gd` (`_whole`, `_open`), `tests/test_b43_tuyen.gd`, `test_b43_ro.gd`, `test_b43_khai.gd`, `test_b43_dinh.gd`, `test_b43_manh.gd` (phương án A).
 - Test: `bash tools/ph_test.sh b43_save`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)

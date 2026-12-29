@@ -1,0 +1,63 @@
+lượt | ngày | sạch mỏ giây trước→sau | nhát trước→sau | ĐỈNH node trước→sau | cùng số món
+turtle day 1 5 - - bao | 5 | 79→79 | 86→86 | 426→326 | kho và bao 96, ghi trên mỏ 149, dân góp 0 >> kho và bao 100, ghi trên mỏ 149, dân góp 0, tự hái 100
+turtle day 2 8 - - bao | 13 | 64→64 | 88→88 | 600→465 | kho và bao 196, ghi trên mỏ 243, dân góp 96 >> kho và bao 197, ghi trên mỏ 243, dân góp 96, tự hái 101
+mammoth day 2 8 - - bao | 13 | 64→64 | 88→88 | 580→457 | kho và bao 204, ghi trên mỏ 243, dân góp 102 >> kho và bao 206, ghi trên mỏ 243, dân góp 102, tự hái 104
+turtle day 3 9 danger ruin bao | 22 | 65→65 | 108→108 | 681→549 | kho và bao 387, ghi trên mỏ 416, dân góp 147 >> kho và bao 395, ghi trên mỏ 416, dân góp 161, tự hái 234
+mammoth day 3 9 danger ruin bao | 22 | 64→64 | 108→108 | 635→505 | kho và bao 393, ghi trên mỏ 416, dân góp 161 >> kho và bao 395, ghi trên mỏ 416, dân góp 161, tự hái 234
+pangolin day 3 9 danger ruin bao | 22 | 67→67 | 108→108 | 657→530 | kho và bao 381, ghi trên mỏ 416, dân góp 147 >> kho và bao 386, ghi trên mỏ 416, dân góp 147, tự hái 239
+turtle day 4 3 danger ruin bao | 28 | 72→72 | 112→112 | 677→521 | kho và bao 335, ghi trên mỏ 388, dân góp 161 >> kho và bao 334, ghi trên mỏ 388, dân góp 161, tự hái 173
+mammoth day 4 3 danger ruin bao | 28 | 71→71 | 112→112 | 633→486 | kho và bao 360, ghi trên mỏ 388, dân góp 168 >> kho và bao 362, ghi trên mỏ 388, dân góp 168, tự hái 194
+pangolin day 4 3 danger ruin bao | 28 | 72→72 | 112→112 | 658→501 | kho và bao 336, ghi trên mỏ 388, dân góp 168 >> kho và bao 334, ghi trên mỏ 388, dân góp 168, tự hái 166
+triceratops day 4 3 danger ruin bao | 28 | 72→72 | 112→112 | 690→538 | kho và bao 370, ghi trên mỏ 388, dân góp 196 >> kho và bao 375, ghi trên mỏ 388, dân góp 196, tự hái 179
+triceratops day 4 3 danger ash bao | 28 | 95→95 | 136→136 | 669→518 | kho và bao 479, ghi trên mỏ 579, dân góp 196 >> kho và bao 479, ghi trên mỏ 579, dân góp 196, tự hái 283
+turtle day 5 2 safe - bao | 42 | 69→69 | 88→88 | 659→533 | kho và bao 329, ghi trên mỏ 276, dân góp 207 >> kho và bao 329, ghi trên mỏ 276, dân góp 207, tự hái 122
+mammoth day 5 2 safe - bao | 42 | 68→68 | 88→88 | 611→496 | kho và bao 338, ghi trên mỏ 276, dân góp 216 >> kho và bao 334, ghi trên mỏ 276, dân góp 216, tự hái 118
+pangolin day 5 2 safe - bao | 42 | 71→71 | 88→88 | 635→514 | kho và bao 332, ghi trên mỏ 276, dân góp 207 >> kho và bao 325, ghi trên mỏ 276, dân góp 207, tự hái 118
+triceratops day 5 2 safe - bao | 42 | 69→69 | 88→88 | 673→548 | kho và bao 374, ghi trên mỏ 276, dân góp 252 >> kho và bao 365, ghi trên mỏ 276, dân góp 252, tự hái 113
+dragon day 5 2 safe - bao | 42 | 69→69 | 88→88 | 679→554 | kho và bao 357, ghi trên mỏ 276, dân góp 240 >> kho và bao 357, ghi trên mỏ 276, dân góp 240, tự hái 117
+dragon day 5 2 danger - bao | 42 | 82→82 | 112→112 | 669→585 | kho và bao 410, ghi trên mỏ 415, dân góp 210 >> kho và bao 407, ghi trên mỏ 415, dân góp 210, tự hái 197
+turtle day 6 4 safe ruin bao | 49 | 56→56 | 84→84 | 693→549 | kho và bao 266, ghi trên mỏ 142, dân góp 189 >> kho và bao 265, ghi trên mỏ 142, dân góp 189, tự hái 76
+mammoth day 6 4 safe ruin bao | 49 | 58→58 | 84→84 | 634→499 | kho và bao 261, ghi trên mỏ 142, dân góp 189 >> kho và bao 263, ghi trên mỏ 142, dân góp 189, tự hái 74
+pangolin day 6 4 safe ruin bao | 49 | 57→57 | 84→84 | 669→525 | kho và bao 264, ghi trên mỏ 142, dân góp 189 >> kho và bao 260, ghi trên mỏ 142, dân góp 189, tự hái 71
+triceratops day 6 4 safe ruin bao | 49 | 56→56 | 84→84 | 707→563 | kho và bao 310, ghi trên mỏ 142, dân góp 234 >> kho và bao 310, ghi trên mỏ 142, dân góp 234, tự hái 76
+dragon day 6 4 safe ruin bao | 49 | 57→57 | 84→84 | 713→569 | kho và bao 284, ghi trên mỏ 142, dân góp 210 >> kho và bao 283, ghi trên mỏ 142, dân góp 210, tự hái 73
+deer day 6 4 safe ruin bao | 49 | 56→56 | 84→84 | 710→573 | kho và bao 290, ghi trên mỏ 142, dân góp 210 >> kho và bao 289, ghi trên mỏ 142, dân góp 210, tự hái 79
+deer day 6 1 danger ruin bao | 46 | 56→56 | 88→88 | 705→581 | kho và bao 334, ghi trên mỏ 203, dân góp 210 >> kho và bao 330, ghi trên mỏ 203, dân góp 210, tự hái 120
+deer day 6 1 danger ash bao | 46 | 55→56 | 88→88 | 695→566 | kho và bao 387, ghi trên mỏ 292, dân góp 210 >> kho và bao 367, ghi trên mỏ 292, dân góp 210, tự hái 157
+deer mau 6 4 safe ruin bao | 49 | 56→56 | 84→84 | 681→544 | kho và bao 264, ghi trên mỏ 142, dân góp 189 >> kho và bao 263, ghi trên mỏ 142, dân góp 189, tự hái 74
+turtle day 1 5 - - bao nhat | 5 | -1→-1 | 74→74 | 415→326 | có
+turtle day 2 8 - - bao nhat | 13 | 98→96 | 88→88 | 593→473 | kho và bao 338, ghi trên mỏ 243, dân góp 96, tự hái 242 >> kho và bao 313, ghi trên mỏ 243, dân góp 96, tự hái 217
+turtle day 3 9 danger ruin bao nhat | 22 | 97→101 | 108→108 | 681→551 | kho và bao 568, ghi trên mỏ 416, dân góp 147, tự hái 421 >> kho và bao 524, ghi trên mỏ 416, dân góp 147, tự hái 377
+triceratops day 4 3 danger ruin bao nhat | 28 | 102→108 | 112→112 | 692→534 | kho và bao 546, ghi trên mỏ 388, dân góp 196, tự hái 350 >> kho và bao 580, ghi trên mỏ 388, dân góp 196, tự hái 384
+dragon day 5 2 safe - bao nhat | 42 | -1→-1 | 80→80 | 670→556 | kho và bao 450, ghi trên mỏ 276, dân góp 210, tự hái 240 >> kho và bao 440, ghi trên mỏ 276, dân góp 200, tự hái 240
+triceratops day 6 4 safe ruin bao nhat | 49 | 77→77 | 84→84 | 700→563 | kho và bao 371, ghi trên mỏ 142, dân góp 234, tự hái 137 >> kho và bao 375, ghi trên mỏ 142, dân góp 234, tự hái 141
+dragon day 6 4 safe ruin bao nhat | 49 | 80→77 | 84→84 | 702→569 | kho và bao 347, ghi trên mỏ 142, dân góp 210, tự hái 137 >> kho và bao 351, ghi trên mỏ 142, dân góp 210, tự hái 141
+deer day 6 4 safe ruin bao nhat | 49 | 88→85 | 84→84 | 706→573 | kho và bao 356, ghi trên mỏ 142, dân góp 220, tự hái 136 >> kho và bao 362, ghi trên mỏ 142, dân góp 220, tự hái 142
+deer day 6 1 danger ruin bao nhat | 46 | 84→85 | 88→88 | 698→585 | kho và bao 445, ghi trên mỏ 203, dân góp 220, tự hái 225 >> kho và bao 435, ghi trên mỏ 203, dân góp 220, tự hái 215
+dragon day 6 1 danger ruin bao nhat | 46 | 84→85 | 88→88 | 698→585 | kho và bao 407, ghi trên mỏ 203, dân góp 210, tự hái 197 >> kho và bao 431, ghi trên mỏ 203, dân góp 210, tự hái 221
+turtle mau 4 2 safe - bao nhat | 27 | 98→88 | 88→88 | 597→457 | kho và bao 408, ghi trên mỏ 270, dân góp 140, tự hái 268 >> kho và bao 409, ghi trên mỏ 270, dân góp 140, tự hái 269
+Đỉnh theo vùng sau phương án A: {'1': (326, 'turtle day 1 5 - - bao nhat'), '2': (473, 'turtle day 2 8 - - bao nhat'), '3': (551, 'turtle day 3 9 danger ruin bao nhat'), '4': (538, 'triceratops day 4 3 danger ruin bao'), '5': (585, 'dragon day 5 2 danger - bao'), '6': (585, 'dragon day 6 1 danger ruin bao nhat')}
+
+Lặp lượt lệch nhất (turtle day 3 9 danger ruin bao nhat), chạy xen kẽ hai bản cùng tải máy. b0 = 493d503, a2 = phương án A:
+b0 5 sạch lúc giây 94 108 nhát ĐỈNH 681 tự hái 410 
+b0 6 sạch lúc giây 93 108 nhát ĐỈNH 681 tự hái 399 
+b0 7 sạch lúc giây 96 108 nhát ĐỈNH 681 tự hái 421 
+b0 8 sạch lúc giây 94 108 nhát ĐỈNH 681 tự hái 409 
+b0 9 sạch lúc giây 94 108 nhát ĐỈNH 681 tự hái 421 
+b0 10 sạch lúc giây 94 108 nhát ĐỈNH 681 tự hái 411 
+a2 5 sạch lúc giây 93 108 nhát ĐỈNH 551 tự hái 409 
+a2 6 sạch lúc giây 94 108 nhát ĐỈNH 551 tự hái 389 
+a2 7 sạch lúc giây 96 108 nhát ĐỈNH 551 tự hái 433 
+a2 8 sạch lúc giây 97 108 nhát ĐỈNH 551 tự hái 421 
+a2 9 sạch lúc giây 95 108 nhát ĐỈNH 551 tự hái 409 
+a2 10 sạch lúc giây 100 108 nhát ĐỈNH 551 tự hái 377 
+
+Đợt trước đó, bốn lượt b0 rồi bốn lượt a2 (lệch vì tải máy, giữ lại cho đủ):
+b0 1 sạch lúc giây 100 ĐỈNH 672 tự hái 389 
+b0 2 sạch lúc giây 101 ĐỈNH 671 tự hái 377 
+b0 3 sạch lúc giây 101 ĐỈNH 672 tự hái 377 
+b0 4 sạch lúc giây 102 ĐỈNH 672 tự hái 377 
+a2 1 sạch lúc giây 94 ĐỈNH 551 tự hái 409 
+a2 2 sạch lúc giây 92 ĐỈNH 551 tự hái 399 
+a2 3 sạch lúc giây 95 ĐỈNH 551 tự hái 409 
+a2 4 sạch lúc giây 96 ĐỈNH 551 tự hái 421 

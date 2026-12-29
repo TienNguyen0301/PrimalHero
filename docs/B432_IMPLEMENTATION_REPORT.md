@@ -157,7 +157,7 @@ Chủ dự án xác nhận: hoãn **toàn bộ** MD-27, gồm cả việc sửa 
 
 **Đã xác nhận ngày 29/12/2026:** giữ mục tiêu 700 node; tách hai dòng test (6.3); cho phép nghiên cứu gộp lưới (6.4). **Chưa phê duyệt:** các mức lệch 5%, 10% ở 6.2, vẫn là đề xuất. Chưa sửa code hay test nào; `.2` chưa được bắt đầu.
 
-**Trạng thái lúc viết mục này: CHƯA ĐẠT** (706–728 ở vùng 3, 4, 5). Từ `.2`: đạt ở vùng 1–5 kể cả lúc khai thác hết, **chưa đạt từ ngày 46** (mục 10).
+**Trạng thái lúc viết mục này: CHƯA ĐẠT** (706–728 ở vùng 3, 4, 5). Từ `.2`: đạt ở vùng 1–5 kể cả lúc khai thác hết, chưa đạt từ ngày 46 (mục 10). **Sau phương án A: đạt ở mọi vùng** (mục 12).
 
 ### 6.1 Mốc hiện nay (FACT, đo trên `618bab4`)
 
@@ -409,7 +409,9 @@ Phần +48 KB chưa rõ là gì; nhỏ và có sẵn từ trước.
 
 Yêu cầu của review trước `.3`. Giữ `open5 = true`, giữ mọi bố cục, không cân bằng, không đụng lịch đêm hay combat.
 
-**Kết luận: cổng 700 CHƯA ĐẠT từ ngày 46.** Vùng 1–5 đạt kể cả khi khai thác hết, nhưng phần dư ở vùng 3, 4, 5 quá mỏng cho `.3`. Không nới ngưỡng; đang chờ quyết định ở 10.4.
+**Cập nhật: phương án A đã được duyệt và làm xong, xem mục 12.** Mục 10 giữ nguyên số đo tại `493d503`, trước phương án A.
+
+**Kết luận lúc đó: cổng 700 CHƯA ĐẠT từ ngày 46.** Vùng 1–5 đạt kể cả khi khai thác hết, nhưng phần dư ở vùng 3, 4, 5 quá mỏng cho `.3`. Không nới ngưỡng; đang chờ quyết định ở 10.4.
 
 ### 10.1 Node theo tiến độ khai thác (FACT)
 
@@ -534,6 +536,76 @@ Bước 1: viết `test_b43_thu` đủ 9 ca, chạy đỏ. Bước 2: ba sửa �
 
 ### 11.4 Cần duyệt trước `.3`
 
-- Phương án A ở 10.4 (hoặc hướng khác) và trần 40 node.
+- Trần 40 node cho `.3` (phương án A đã duyệt và làm xong, mục 12).
 - MD-03 (yêu cầu chuồng mới) và MD-25 (thú chở, mốc Lõi 4, 8, 12): trong thiết kế vẫn ghi PENDING.
 - Giới hạn còn lại: mở bản `.3` bằng code `.1`, nâng chuồng, tắt trước sáng rồi quay về `.3` thì con vừa mở đó không được ghi. Chỉ xảy ra khi quay lui code; đề nghị chấp nhận.
+
+## 12. Phương án A: gỡ hẳn mảnh đã diễn xong (29/12/2026, `c39a457`)
+
+Chủ dự án duyệt trên baseline `493d503`. Chỉ đổi `game/scripts/turtle/harvest.gd`, bốn chỗ. Không đổi vũ khí, combat, bản lưu, lịch đêm, bố cục hay số món.
+
+**Kết quả: đỉnh ngày chơi thật từ 713 còn 585, dưới mục tiêu 700 ở mọi vùng. Hình trước và sau trùng từng điểm ảnh.** 700 là mục tiêu hiệu năng, không phải giới hạn kỹ thuật; test vẫn giữ nguyên 700.
+
+### 12.1 Đã đổi gì
+
+| Chỗ | Trước | Sau |
+|---|---|---|
+| `_fell()` | cây đổ và thu nhỏ xong thì ẩn `_hinge` | ẩn rồi `queue_free()` cả tán lẫn vết chém |
+| `_throw()` cuối đường bay | ẩn mảnh đá, thạch anh | ẩn rồi `queue_free()` mảnh đó |
+| `_throw()` đầu hàm | bỏ qua mảnh đã ẩn | bỏ qua mảnh đã gỡ hoặc đã ẩn |
+| `hit()` vòng lặp `_bits` | đọc thẳng `visible` | kiểm mảnh còn tồn tại trước |
+
+Gốc cây và đá vụn ở lại. Mỗi mỏ hết còn 2 node (gốc model và lưới gốc), trước là 5 với cây, 8 với đá.
+
+### 12.2 Rà tham chiếu
+
+| Tham chiếu | Vì sao an toàn |
+|---|---|
+| `_hinge`, `_cut` | chỉ dùng trong `_process` (dừng khi `gone`), `_leaves` và `hit` (thoát ngay khi `gone`), và `_tw` của `_fell`; lệnh gỡ là bước cuối của `_tw` |
+| `_land` | chạy ở giữa `_tw`, trước lúc gỡ, và chỉ dùng vị trí của cả cây |
+| `_bits` | `_throw`, vòng lặp trong `hit`; cả hai kiểm `is_instance_valid` trước |
+| Tween của mảnh | tạo bằng `b.create_tween()` nên mảnh bị gỡ thì tween tự dừng |
+| `_paint`, `_fade_blockers` | duyệt con đang có trong cây node, không giữ danh sách cũ |
+| Dân làng | luôn gọi `hit(…, 9, 9)` nên cây của dân không bao giờ hết, không mảnh nào bị gỡ |
+
+**Trường hợp dễ sai:** nhịp chặt 0,56 giây ngắn hơn đường bay 0,62 giây của mảnh đỉnh, nên nhát cuối ném lại đúng mảnh đang bay. Bản nháp ở 10.4 bỏ qua lần ném thứ hai, làm lệch hình vài khung. Bản cuối giữ cả hai lượt như cũ: lượt đầu xong thì gỡ, lượt sau tự dừng.
+
+### 12.3 Đỉnh node ngày chơi thật (FACT)
+
+37 lượt mô phỏng trọn ngày, cùng danh sách với mục 10.2, không kể quái. Làng hết trần, cự thú đủ đồ.
+
+| Vùng | Trước | Sau | Lượt nặng nhất sau khi sửa | Dư tới 699 |
+|---|---|---|---|---|
+| 1 | 426 | 326 | Cụ Rùa, ngày 5 | 373 |
+| 2 | 600 | 473 | Cụ Rùa, ngày 13 | 226 |
+| 3 | 681 | 551 | Cụ Rùa, ngày 22 | 148 |
+| 4 | 692 | 538 | Ba Sừng, ngày 28 | 161 |
+| 5 | 679 | **585** | Rồng Sấm, ngày 42, lối nguy hiểm | 114 |
+| Ngày 46+ | **713** | **585** | Rồng Sấm, Hươu Thần, ngày 46 | 114 |
+
+- Đỉnh nay nằm **giữa lúc khai thác**, vì cây đang đổ và đá đang vỡ còn đủ mảnh. Trước đây nó nằm cuối ngày.
+- `test_b43_dinh` đo trạng thái đã hết mỏ và cho 571. Ngày thật cao hơn (585) vì lý do trên, nên **dự phòng phải tính theo 585**.
+- Vùng 3, 4 có thể thêm vài đĩa lửa so với lượt đo (mã cho tối đa 14).
+- Stress nhân tạo (mọi cây đá bị đúng một nhát rồi bỏ) **không giảm, vẫn 785**, vì khi đó chưa mảnh nào diễn xong. Không tính vào mục tiêu.
+- Dự phòng 114 đủ cho ước tính `.3` (25, trần đề nghị 40) và `.4` (10–15, trần đề nghị 30). Đây là ESTIMATE, chưa có code.
+
+### 12.4 So trước và sau
+
+| Kiểm | Kết quả |
+|---|---|
+| Ảnh cây, đá, thạch anh từ nhát đầu tới lúc yên, 71 ảnh | **0 điểm ảnh khác**; chụp bản cũ hai lần cũng 0, nên phép so tin được |
+| Nhật ký 3.061 khung: người chơi chặt 4 cây, 4 đá đúng nhịp, rồi dân chặt 25 giây | **giống hệt**: lưới đang hiện, VFX, đồ rơi, tiếng được gọi, túi, khối chặn |
+| Thời gian và số nhát, 37 ngày | số nhát bằng nhau ở mọi lượt; thời gian sạch mỏ bằng nhau hoặc lệch 1 giây ở lượt không nhặt đồ |
+| Món nhặt được | dao động giữa các lần chạy ở **cả hai** bản. Chạy xen kẽ 6 lượt mỗi bản: cũ 399–421, mới 377–433 (trung bình 412 và 406) |
+| Va chạm, tìm đường | `test_b43_khai`, `test_b43_tuyen`, `test_rua` xanh |
+| Rò rỉ: chặt hết rồi dựng lại 46 lần | node, node mồ côi, vật thể, tài nguyên không tăng; bộ nhớ +1 KB, bằng bản cũ |
+| Thời gian khung lúc gỡ (headless) | lâu nhất 2,45–2,86 ms, bản cũ 2,58–3,00 ms |
+
+Nhật ký khoá đồng hồ thật và tắt tiếng để hai lần chạy so được với nhau; danh sách tiếng được gọi vẫn ghi đủ. Chưa đo FPS trên điện thoại.
+
+### 12.5 Test
+
+- Mới: `test_b43_manh`, 56 test: ba loại × bốn nhịp chặt, người chơi, dân làng, dọn bản đồ giữa lúc đang diễn, chặt hết rồi dựng lại. Trên `493d503`: 15 đỏ. Sau khi sửa: 0. Dòng "số node còn lại" lúc đầu tôi ghi sai kỳ vọng (quên gốc model), đã sửa thành **đúng bằng** gốc cộng 1.
+- Hai test cũ đổi cách kiểm: `test_b43_tuyen`, `test_rua` trước đòi mảnh đá "đang ẩn", nay đòi "đã gỡ". Mục 10.4 báo một test là thiếu.
+- **Regression trên source cuối: 60 phần, 2.632 test, 0 hỏng.** Dòng 700 ở ngày 46+ từ đỏ thành xanh mà không nới.
+- Số thô, script: [phuong_an_a/](do_can_bang/b432/phuong_an_a/).
