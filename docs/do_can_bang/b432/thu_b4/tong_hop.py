@@ -43,6 +43,14 @@ def tb(ds):
     return sum(ds) / len(ds) if ds else None
 
 
+def lien(ng):  # số ngày liền nhau dài nhất có thua đêm, kể cả đêm khác nhau
+    dai = cur = 0
+    for n in sorted(ng):
+        cur = cur + 1 if ng[n]["thua"] else 0
+        dai = max(dai, cur)
+    return dai
+
+
 def bang(dau, hang):
     print("| " + " | ".join(dau) + " |")
     print("|" + "---|" * len(dau))
@@ -68,10 +76,10 @@ def main():
         t, ng = r["tong"] or {}, r["ngay"]
         cuoi = max(ng) if ng else 0
         kq = r["loi"] or (t.get("vi_sao", "-") if not t.get("dat") else "tới ngày %d" % cuoi)
-        hang.append([k, str(sd), str(cuoi), so(sum(d["thua"] for d in ng.values())), so(t.get("chuoi_thua_dai_nhat")),
+        hang.append([k, str(sd), str(cuoi), so(sum(d["thua"] for d in ng.values())), so(t.get("chuoi_thua_dai_nhat")), so(lien(ng)),
                      so(sum(d["tre"] for d in ng.values())), so(t.get("guc")),
                      so(sum(d["giay"] for d in ng.values()) / 60), so(sum(d["may"] for d in ng.values()) / 60), kq])
-    bang(["Kiểu", "Seed", "Ngày cuối", "Đêm thua", "Chuỗi thua dài nhất", "Trễ", "Gục", "Phút game", "Phút máy", "Kết quả"], hang)
+    bang(["Kiểu", "Seed", "Ngày cuối", "Đêm thua", "Thua liền tại một đêm", "Ngày thua liền nhau", "Trễ", "Gục", "Phút game", "Phút máy", "Kết quả"], hang)
 
     for f, ten in [("go", "Gỗ"), ("da", "Đá"), ("so", "Vỏ Sò"), ("loi", "Lõi Thú"), ("do", "Tổng cấp trang bị"), ("vk_bac", "Bậc vũ khí cao nhất"), ("thu", "Số thú"), ("luc", "Lực chiến")]:
         print("### %s cuối ngày (trung bình các seed có tới mốc)\n" % ten)

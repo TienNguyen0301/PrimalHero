@@ -4,6 +4,7 @@ extends "res://tests/bot_rua.gd"
 ## Tham số: who=A|B|C|D seed=7 from=1 to=55 [ck=<thư mục tuyệt đối>] [on=all|trail|off] [day_real=900] [day_game=2400]
 ## from>1 nạp <ck>/<who>_<seed>_d<from>.json do lượt trước ghi ở sáng ngày đó.
 const THUA_LIEN := 5
+const SUA_TRUOC := ["fence", "tower", "spire", "bronze", "bench"]  # nhà hỏng: phòng thủ sửa trước, kẻo gỗ cạn vào nhà khác rồi đêm sau thua tiếp
 ## loai: thứ tự loại mục tiêu; lui: lối khi ngày chưa có loại (công tắc tắt); xay: [nhà, cấp] dồn trước; vk: vũ khí ưa; thu: thú ưa; cu: cự thú ưa; dan: việc dân làng
 const KIEU := {
 	"A": {"ten": "thám hiểm", "loai": ["R", "D", "M", "A"], "lui": "danger", "xay": [["bench", 1], ["store", 3], ["bench", 3], ["pen", 3]], "vk": ["rang", "bow"], "thu": ["phoenix", "lizard", "zebra"], "cu": ["triceratops"], "dan": {"bup": "tower", "meo": "pen", "veo": "store", "gam": "fence"}},
@@ -198,7 +199,7 @@ func _spend() -> void:  # không quà ngày, không cửa hàng. Vũ khí ưa n�
 	paid += g0 - Progress.have("gold")
 
 func _viec_xay() -> String:  # ô nên bỏ đồ vào: sửa nhà hỏng, rồi danh sách dồn trước của kiểu, rồi thứ tự chung (bot_rua._o_xay)
-	for id: String in Data.buildings.order:
+	for id: String in SUA_TRUOC + Data.buildings.order.filter(func(q: String) -> bool: return not q in SUA_TRUOC):
 		if Tribe.broken(id) and tw.has_plot(id) and Tribe.shown(id) and Tribe.can_give(id) != "": return id
 	for q: Array in cfg.xay:
 		var id: String = q[0]
