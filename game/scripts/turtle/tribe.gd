@@ -130,7 +130,8 @@ static func _by_kind(o: Dictionary, kind: String, base: Dictionary, fill: Array)
 	for i in 41:  # làm tròn từng mỏ lệch vài phần trăm: thử quanh hệ số, giữ số sát chuẩn nhất
 		var m := m0 * (0.95 + 0.0025 * i); o["mult"] = m; var err := absi(loot_n(o) - want); o["mult"] = best
 		if err < absi(loot_n(o) - want): best = m
-	o["mult"] = best
+	o["mult"] = best; var few := float(base.get("mult", 1.0)) / best  # mỏ nhỏ rải thêm lấy hệ số của lối thường, không ăn theo hệ số bù của bố cục này
+	o["few"] = {"wood": few, "stone": few}
 	var last := {"type": "poi", "target": "alpha" if kind == "A" else "trail", "n": 1, "text": "Hạ đầu đàn lớn" if kind == "A" else "Lần dấu chân, đưa thú về"}
 	if kind == "R": last = {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối đường"}
 	var g: Array = (o.goals as Array).filter(func(q: Dictionary) -> bool: return q.type != "chest")
@@ -139,6 +140,7 @@ static func _by_kind(o: Dictionary, kind: String, base: Dictionary, fill: Array)
 		for k: String in ["wood", "stone"]:
 			mats[k] = _sum(base, k) * float(G.more if k == mat else G.less) / maxf(1.0, _sum(o, k, true) * float(o.mult))
 		o["mats"] = mats
+		for k: String in mats: o.few[k] = few * float(G.more if k == mat else G.less) / float(mats[k])
 		for q: Dictionary in base.goals: if q.type == "gather": n = int(q.n)
 		last = {"type": "gather", "target": mat, "n": n, "text": "Gom %d %s ở mạch lớn" % [n, "gỗ" if mat == "wood" else "đá"]}
 		if g.size() == 1 and g[0].type == "gather": g.clear()  # không để hai việc gom trong một ngày
@@ -475,6 +477,7 @@ static func set_today() -> void:  # gọi mỗi sáng sau mọi quà và sau tra
 		t = q
 	d()["today"] = t
 static func node_n(o: Dictionary, kind: String, n: float) -> int: return roundi(n * float(o.get("mult", 1.0)) * float((o.get("mats", {}) as Dictionary).get(kind, 1.0)))  # số món thật của một mỏ: mult chung, mats riêng gỗ và đá (lối mạch)
+static func few_n(o: Dictionary, kind: String, n: float) -> int: return node_n(o, kind, n * float((o.get("few", {}) as Dictionary).get(kind, 1.0)))  # số món của một mỏ nhỏ rải thêm
 static func night_kind(day_: int) -> String:  # "" | bat | fence | boss
 	if day_ == day() and boss_night(): return "boss"
 	return String((Data.nights.get("named", {}) as Dictionary).get(str(script_day() + day_ - day()), ""))

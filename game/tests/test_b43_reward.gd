@@ -6,7 +6,7 @@ const DAU_DAN := {1: "stone_rhino", 2: "beetle_queen", 3: "raptor_chief", 4: "ba
 
 func _ready() -> void:
 	_mo("test_b43_reward_" + _phan()); var t0 := Time.get_ticks_msec(); bat()
-	for q: String in ["cong_tac", "so", "r", "a", "d", "m", "cu", "moc"]:
+	for q: String in ["cong_tac", "so", "nho", "r", "a", "d", "m", "cu", "moc"]:
 		if _phan() in ["", q]: print("-- ", q); bat(); _v = 0; await call("_t_" + q)
 	tat(); print("B43_REWARD: %d test, %d hỏng (%d giây)" % [n, fails, (Time.get_ticks_msec() - t0) / 1000]); get_tree().quit(1 if fails else 0)
 
@@ -214,6 +214,22 @@ func _t_d() -> void:
 		ok(b.gear == a.gear and int(b.gold) - int(a.gold) == 8 and not paid(), "%s: không đồ, chỉ 8 Vỏ Sò việc ngày (+%d), không ăn thưởng R, A" % [ten, int(b.gold) - int(a.gold)])
 
 # ---------------- M ----------------
+func _t_nho() -> void:  # tổng mọi mỏ trên bản đồ dựng thật, gồm cả 24 mỏ nhỏ rải thêm: thẻ nói ×1,0 thì xuống đất cũng phải ×1,0
+	var xau: Array = []; var so_ := 0; var bien := {}
+	for sd: int in [7, 10, 12, 16, 18, 21, 25, 28, 31, 35, 38, 41, 44]:
+		tat(); await sang(sd, 50, 60); su_kien("")  # sự kiện bão tro nhân riêng, không tính ở đây
+		if not Tribe.needs_route(): continue
+		await xuong_("safe"); var goc := _tong_that()
+		for r: String in ["safe", "danger"]:
+			bat(); await sang(sd, 50, 60); su_kien(""); var k := Tribe.kind_of(r); var mat: String = Tribe.today().mat; await xuong_(r); var t := _tong_that(); so_ += 1
+			var kia := "stone" if mat == "wood" else "wood"; var ti := [float(t[mat]) / goc[mat], float(t[kia]) / goc[kia]] if k == "M" else [float(t.wood + t.stone) / (goc.wood + goc.stone)]
+			for x: float in ti: bien[k] = [minf(bien.get(k, [9.0, 0.0])[0], x), maxf(bien.get(k, [9.0, 0.0])[1], x)]
+			if (absf(ti[0] - 2.0) > 0.2 or absf(ti[1] - 0.8) > 0.12) if k == "M" else absf(ti[0] - 1.0) > 0.05: xau.append("%d %s %s %s" % [sd, r, k, ti])
+	print("  SO  tổng mỏ thật so lối thường: %s" % bien); ok(so_ >= 16 and xau.is_empty(), "%d bản đồ dựng thật: D, R, A ×1,0; M ×2,0 và ×0,8, kể cả mỏ nhỏ (%d lệch: %s)" % [so_, xau.size(), xau.slice(0, 8)])
+func _tong_that() -> Dictionary:
+	var t := {"wood": 0, "stone": 0}
+	for m_: Dictionary in tw._nodes: t[m_.kind] += int(m_.amount)
+	return t
 func _t_m() -> void:
 	for q: Array in [[3, 20, 80, "wood"], [8, 80, 20, "stone"], [15, 40, 40, "wood"], [30, 90, 10, "stone"], [46, 10, 90, "wood"]]:
 		var r := "danger"; await sang(q[0], q[1], q[2]); var mat: String = q[3]; var ten := "ngày %d (thiếu %s)" % [q[0], mat]
