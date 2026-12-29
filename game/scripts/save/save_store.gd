@@ -175,6 +175,8 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 		if id is String and Data.mounts.items.has(id) and not id in l: l.append(id)
 	if r.has("herd_new") and not (r.herd_new is Array and r.herd_new.all(func(x: Variant) -> bool: return x is String)): r.erase("herd_new")
 	r.tamed = l; r.mount_pick = r.mount_pick is bool and r.mount_pick
+	var q: Variant = r.get("trail_on"); r.erase("trail_on")  # con của ngày, xem Progress.trail_dawn; hỏng thì sáng đó chốt lại
+	if q is Dictionary and (q.get("day") is float or q.get("day") is int) and q.get("id") is String and (q.id == "" or Data.mounts.items.has(q.id)): r["trail_on"] = {"day": int(q.day), "id": q.id}
 	var t: Variant = r.today; r.today = {}
 	if t is Dictionary and (t.get("day") is float or t.get("day") is int) and t.get("kinds") is Array and t.kinds.all(func(k: Variant) -> bool: return k is String) and t.get("mat") in ["wood", "stone"] and t.get("slot") is String:
 		r.today = {"day": int(t.day), "kinds": t.kinds.duplicate(), "mat": t.mat, "slot": t.slot}

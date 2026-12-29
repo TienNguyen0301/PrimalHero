@@ -586,6 +586,14 @@ func trail_next() -> String:  # con đang theo dấu; chưa chọn thì con đ�
 	for id: String in Data.mounts.items:
 		if Tribe.by_trail(id) and Tribe.mount_cond(id) and not s.mounts.has(id): return id
 	return ""
+func trail_today() -> String:  # con để lại dấu hôm nay, dùng chung cho thẻ chọn đường và bản đồ; "" là hôm nay không có. Đổi con giữa ngày thì sáng mai mới tính
+	if not bool(Data.poi.on.trail): return ""
+	var t: Variant = s.rua.get("trail_on"); var id: String = String(t.id) if t is Dictionary and int(t.get("day", 0)) == Tribe.day() else trail_next()
+	return "" if id == "" or mount_owned(id) else id
+func trail_dawn() -> void:  # gọi mỗi sáng trước khi ghi mốc: chốt con của ngày. Mở lại đúng sáng đó thì giữ con đã chốt
+	if not bool(Data.poi.on.trail): s.rua.erase("trail_on"); return
+	var t: Variant = s.rua.get("trail_on")
+	if not t is Dictionary or int(t.get("day", 0)) != Tribe.day(): s.rua["trail_on"] = {"day": Tribe.day(), "id": trail_next()}
 func mount_id() -> String:
 	if s.mount == "off": return ""  # đã cho thú nghỉ, đi bộ
 	var l := Tribe.mounts(); return String(s.mount) if s.mount in l else best_mount()

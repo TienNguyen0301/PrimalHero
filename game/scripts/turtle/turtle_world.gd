@@ -499,7 +499,7 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 	if not quiet: Progress.open_gate(); Progress.unlock_weapons()  # thưởng mở bậc để dành đúng sáng hôm sau
 	Tribe.d().route = ""; Progress.s.hp = -1; player.health.dead = false; player.health.hp = player.health.max_hp; player.health.changed.emit()
 	if _built.has("fence"): _built.fence.key = "x"
-	Progress.new_skins(); Progress.new_mounts(); Progress.new_tgear()
+	Progress.new_skins(); Progress.new_mounts(); Progress.new_tgear(); Progress.trail_dawn()
 	if Tribe.done() and not Tribe.d().flags.has("plots2"): Tribe.d().flags["plots2"] = true; Progress.loot.emit("village", "Mở thêm 2 ô đất", "Dựng được Lều dân và Chuồng thú", Color("#ffd35a"))
 	if not first:
 		for i in int(Tribe.gifts()[0]): Progress.loot_gear(int(Tribe.gifts()[1]))  # thú tha đồ về
