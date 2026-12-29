@@ -78,11 +78,11 @@ func _decor() -> void:
 		for id: String in Data.shop.decor[kind]:
 			var own: bool = Progress.s.own.has(id); var on: bool = Progress.s.skin == id if kind == "skin" else Progress.s.look[kind] == id; var d: Dictionary = Data.skins.items[id] if kind == "skin" else Data.shop.looks[id]; var a: Control
 			if own: a = UiKit.button("Bỏ ra" if on else "Dùng", func() -> void: _wear(kind, "" if on else id), UiKit.MOSS if on else UiKit.AMBER)
-			else: a = _price({"gem": int(d.gem)}, func() -> void: _buy(kind, id))
+			else: a = _price({"gem": int(d.gem)}, func() -> void: _buy(kind, id)); a.name = "mua_" + id
 			_good(g, Data.tex("art/skin_" + id) if kind == "skin" else Data.icon(d.icon), 3 if int(d.gem) >= 80 else 2, d.name, "Đang dùng" if on else ("Đã có" if own else "Chỉ đổi vẻ ngoài"), a)
 func _buy(kind: String, id: String) -> void:
 	if Progress.buy_look(id): _wear(kind, id)
-	else: _ding(false)
+	else: warn(Progress.NOT_SAVED, find_child("mua_" + id, true, false))  # thiếu Ngọc thì nút đã khoá sẵn
 func _wear(kind: String, id: String) -> void:
 	Progress.set_look(kind, id)
 	if on_look.is_valid(): on_look.call()

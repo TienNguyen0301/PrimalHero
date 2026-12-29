@@ -108,11 +108,11 @@ func _bao_thu() -> void:  # hạ trùm xong tắt game rồi mới lên bản m�
 	ok(the.size() == 1 and "Cáo Than" in String(the[0]) and int(Progress.s.news) == n0 + 1, "chuyển bản lưu: con vừa đủ điều kiện vẫn được báo đúng một lần %s" % [the]); ok(Progress.mount_id() == "emberfox" and int(Progress.s.mounts.boar) == 4, "luật tự cưỡi vẫn chạy cho con mới (%s)" % Progress.mount_id())
 	the.clear(); Progress.new_mounts(); Progress.commit(); mo(); Progress.new_mounts(); ok(the.is_empty(), "mở lại không báo lần hai"); Progress.loot.disconnect(nghe)
 
-func _day(p_: String) -> void: OS.execute("ln", ["-sfn", "/dev/full", ProjectSettings.globalize_path(p_)])  # ghi vào đây lúc nào cũng gặp lỗi hết chỗ
+func _day(p_: String) -> void: OS.execute("ln", ["-sfn", "/dev/full", ProjectSettings.globalize_path(p_)])  # Godot từ chối mở file kiểu này nên đây là lỗi KHÔNG MỞ ĐƯỢC; đĩa đầy thật thử ở test_b43_ghi
 func _dia_day() -> void:
 	_xoa(); var goc := mot_ban(); ghi(SV, goc); mo(); Progress.commit(); Progress.s.wallet.gold = 500; Progress.commit(); var a := doc(SV); var b := doc(SV + ".bak"); _day(SV + ".tmp"); Progress.s.wallet.gold = 7; var duoc := Progress.commit()
-	ok(not duoc and doc(SV) == a and doc(SV + ".bak") == b and a != "", "đĩa đầy lúc ghi: báo không ghi được, bản chính và sao lưu còn nguyên (trả %s, bản chính %d chữ)" % [duoc, doc(SV).length()])
-	DirAccess.remove_absolute(SV + ".tmp"); duoc = Progress.commit(); mo(); ok(duoc and Progress.load_source == "main" and int(Progress.s.wallet.gold) == 7, "có chỗ trở lại thì ghi được")
+	ok(not duoc and doc(SV) == a and doc(SV + ".bak") == b and a != "", "không mở được file tạm: báo không ghi được, bản chính và sao lưu còn nguyên (trả %s, bản chính %d chữ)" % [duoc, doc(SV).length()])
+	DirAccess.remove_absolute(SV + ".tmp"); duoc = Progress.commit(); mo(); ok(duoc and Progress.load_source == "main" and int(Progress.s.wallet.gold) == 7, "hết lỗi thì ghi được")
 
 func _chep_do() -> void:  # tắt máy giữa lúc chép bản dự phòng
 	_xoa(); var goc := mot_ban().replace("\"tame_v\": 1", "\"cu\": 1"); var pre_ := "user://b43/save_rua.pre_b43.json"; ghi(SV, goc); mo(); _day(pre_ + ".part"); ok(not Progress.commit() and doc(SV) == goc and not FileAccess.file_exists(pre_), "chưa chép xong bản dự phòng thì không ghi, không để lại bản cụt mang tên thật")

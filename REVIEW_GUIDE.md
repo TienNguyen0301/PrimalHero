@@ -24,7 +24,9 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `c2605b2` | B4.3.1: phân tích và thiết kế phương án B, chỉ có tài liệu | `git diff --stat 65bcf4a c2605b2` |
 | `ad0aafd` | B4.3.1-R1: thiết kế phương án B+, chỉ có tài liệu | `git diff --stat c2605b2 ad0aafd` |
 | `f696c18` | **B4.3.2.0**: bảo vệ bản lưu, khung chung (công tắc tắt), đo cửa | `git diff ad0aafd f696c18 -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 1 |
-| sau `f696c18` | **B4.3.2.1**: sửa lỗi, luật Alpha, cấp thú chung, Tháp đồng. **Dừng ở đây chờ review** | `git diff f696c18 HEAD -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 2–4 |
+| `618bab4` | **B4.3.2.1**: sửa lỗi, luật Alpha, cấp thú chung, Tháp đồng | `git diff f696c18 618bab4 -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 2–4 |
+| `9828377` | Hoãn MD-27, tiêu chí `.2`, `.3`. Chỉ tài liệu | `git diff --stat 618bab4 9828377` |
+| sau `9828377` | **Cổng bản lưu trước `.2`**: ghi hỏng thì không coi là đã chốt, không giao món. **Dừng ở đây chờ review** | `git diff 9828377 HEAD -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 8 |
 
 B+ được duyệt có điều kiện ngày 29/12/2026, chỉ cho `.0` và `.1` của B4.3.2; `.2` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 

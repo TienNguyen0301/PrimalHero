@@ -1,0 +1,98 @@
+  DAT  [tmp] chốt sáng thất bại: trả false, file cũ nguyên từng chữ
+  DAT  [tmp] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 50 Ngọc, file 50)
+  DAT  [tmp] có báo người chơi
+  DAT  [tmp] đóng app khi đĩa còn lỗi: file cũ nguyên
+  DAT  [tmp] đĩa hết lỗi: ghi bù đúng mốc sáng đã hỏng, không kèm 30 Ngọc nhặt sau đó (150)
+  DAT  [tmp] mở lại từ file: đúng mốc sáng
+  DAT  [tmp] hỏng hai mốc liền: ghi bù mốc sau cùng
+  DAT  [tmp] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả false, có món false, 50 Ngọc)
+  DAT  [tmp] mua thất bại: file và ảnh chụp không đổi
+  DAT  [tmp] thoát, mở lại: vẫn 50 Ngọc, chưa có món
+  DAT  [tmp] thử lại: mua được, trừ đúng một lần
+  DAT  [tmp] mở lại: còn món, không mua được lần hai
+  DAT  [tmp] mua bằng Ngọc vừa nhặt: chưa ghi file, chờ sang sáng
+  DAT  [tmp] thoát ngay: về 5 Ngọc, chưa có món
+  DAT  [tmp] mua bằng Ngọc vừa nhặt, sáng sau ghi thất bại rồi thoát: về đúng file cũ
+  DAT  [tmp] như trên nhưng đĩa hết lỗi trước khi thoát: có món, 0 Ngọc
+  DAT  [tmp] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  DAT  [tmp] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (150)
+  DAT  [tmp] mua giữa ngày chỉ ghi món và Ngọc, không ghi Vỏ Sò, gỗ trong ngày
+  DAT  cài đặt vẫn ghi ngay
+  DAT  [tmp] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  DAT  [tmp] hết lỗi thì làng mới được ghi
+  DAT  [khoa] chốt sáng thất bại: trả false, file cũ nguyên từng chữ
+  DAT  [khoa] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 50 Ngọc, file 50)
+  DAT  [khoa] có báo người chơi
+  DAT  [khoa] đóng app khi đĩa còn lỗi: file cũ nguyên
+  DAT  [khoa] đĩa hết lỗi: ghi bù đúng mốc sáng đã hỏng, không kèm 30 Ngọc nhặt sau đó (150)
+  DAT  [khoa] mở lại từ file: đúng mốc sáng
+  DAT  [khoa] hỏng hai mốc liền: ghi bù mốc sau cùng
+  DAT  [khoa] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả false, có món false, 50 Ngọc)
+  DAT  [khoa] mua thất bại: file và ảnh chụp không đổi
+  DAT  [khoa] thoát, mở lại: vẫn 50 Ngọc, chưa có món
+  DAT  [khoa] thử lại: mua được, trừ đúng một lần
+  DAT  [khoa] mở lại: còn món, không mua được lần hai
+  DAT  [khoa] mua bằng Ngọc vừa nhặt: chưa ghi file, chờ sang sáng
+  DAT  [khoa] thoát ngay: về 5 Ngọc, chưa có món
+  DAT  [khoa] mua bằng Ngọc vừa nhặt, sáng sau ghi thất bại rồi thoát: về đúng file cũ
+  DAT  [khoa] như trên nhưng đĩa hết lỗi trước khi thoát: có món, 0 Ngọc
+  DAT  [khoa] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  DAT  [khoa] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (150)
+  DAT  [khoa] mua giữa ngày chỉ ghi món và Ngọc, không ghi Vỏ Sò, gỗ trong ngày
+  DAT  cài đặt vẫn ghi ngay
+  DAT  [khoa] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  DAT  [khoa] hết lỗi thì làng mới được ghi
+  DAT  dữ liệu game lỗi: không ghi được thì không bán
+  DAT  gói mua, ghi thất bại: người chơi vẫn có hàng, ảnh chụp chưa coi là đã ghi
+  DAT  gói mua, ghi thất bại: có báo
+  DAT  hết lỗi: ghi bù gói đúng một lần
+  DAT  mở lại: còn gói, không nhận lần hai
+  DAT  60 ván × 30 bước ngẫu nhiên: không lúc nào có thêm hay mất Ngọc so với mốc sáng (0 lỗi) { "mua": 165, "tu_choi": 532, "mo_lai": 198 } []
+  DAT  như trên: không lúc nào coi thứ chưa ghi là đã ghi, không bán món phải ghi ngay khi đĩa hỏng (0 lần)
+  DAT  [tmp] tiến trình khác chốt sáng, mua rồi chết: mở lại ở tiến trình mới còn đúng 50 Ngọc, chưa có món
+  DAT  [tmp] hết lỗi, làm lại y vậy: tiến trình mới thấy 110 Ngọc và món (CON 110 1 main)
+  DAT  [khoa] tiến trình khác chốt sáng, mua rồi chết: mở lại ở tiến trình mới còn đúng 50 Ngọc, chưa có món
+  DAT  [khoa] hết lỗi, làm lại y vậy: tiến trình mới thấy 110 Ngọc và món (CON 110 1 main)
+  DAT  [mount] chốt sáng thất bại: trả false, file cũ nguyên từng chữ
+  DAT  [mount] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 50 Ngọc, file 50)
+  DAT  [mount] có báo người chơi
+  DAT  [mount] đóng app khi đĩa còn lỗi: file cũ nguyên
+  DAT  [mount] đĩa hết lỗi: ghi bù đúng mốc sáng đã hỏng, không kèm 30 Ngọc nhặt sau đó (150)
+  DAT  [mount] mở lại từ file: đúng mốc sáng
+  DAT  [mount] hỏng hai mốc liền: ghi bù mốc sau cùng
+  DAT  [mount] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả false, có món false, 50 Ngọc)
+  DAT  [mount] mua thất bại: file và ảnh chụp không đổi
+  DAT  [mount] thoát, mở lại: vẫn 50 Ngọc, chưa có món
+  DAT  [mount] thử lại: mua được, trừ đúng một lần
+  DAT  [mount] mở lại: còn món, không mua được lần hai
+  DAT  [mount] mua bằng Ngọc vừa nhặt: chưa ghi file, chờ sang sáng
+  DAT  [mount] thoát ngay: về 5 Ngọc, chưa có món
+  DAT  [mount] mua bằng Ngọc vừa nhặt, sáng sau ghi thất bại rồi thoát: về đúng file cũ
+  DAT  [mount] như trên nhưng đĩa hết lỗi trước khi thoát: có món, 0 Ngọc
+  DAT  [mount] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  DAT  [mount] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (150)
+  DAT  [mount] mua giữa ngày chỉ ghi món và Ngọc, không ghi Vỏ Sò, gỗ trong ngày
+  DAT  cài đặt vẫn ghi ngay
+  DAT  [mount] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  DAT  [mount] hết lỗi thì làng mới được ghi
+  DAT  [mount] đổi tên hỏng ba lần: bản chính nguyên, .bak vẫn đọc được
+  DAT  [mount] ghi lại được, .bak là bản ngay trước
+  DAT  [mount] bản chính hỏng: quay về .bak
+  DAT  [hết chỗ] bản lưu thử 92 KB
+  DAT  [hết chỗ] file tạm ghi dở: chốt sáng trả false, bản chính và sao lưu nguyên từng chữ
+  DAT  [hết chỗ] chốt sáng thất bại: không coi là đã ghi
+  DAT  [hết chỗ] mua: không nhận món, không mất Ngọc
+  DAT  [hết chỗ] thoát, mở lại: về đúng sáng cũ
+  DAT  [hết chỗ] có chỗ trở lại: mua được, ghi luôn mốc sáng còn nợ
+  DAT  [hết chỗ] mở lại: đúng như vậy
+  DAT  [hết chỗ] đủ chỗ cho bản mới nhưng thiếu cho sao lưu: bản mới ghi được, .bak cũ còn nguyên
+  DAT  [màn shop] có nút mua
+  DAT  [màn shop] bấm mua khi ghi hỏng: báo ngay trên màn, không mất Ngọc, không có món (Chưa ghi được bản lưu nên chưa mua, Ngọc còn nguyên)
+  DAT  [màn shop] nút mua vẫn còn
+  DAT  [màn shop] hết lỗi, bấm lại: mua được, trừ một lần
+  DAT  [màn hero] có nút mua
+  DAT  [màn hero] bấm mua khi ghi hỏng: báo ngay trên màn, không mất Ngọc, không có món (Chưa ghi được bản lưu nên chưa mua, Ngọc còn nguyên)
+  DAT  [màn hero] nút mua vẫn còn
+  DAT  [màn hero] hết lỗi, bấm lại: mua được, trừ một lần
+  DAT  chốt sáng hỏng lúc màn khác đang che: đóng màn vẫn thấy lời báo ["Chưa ghi được bản lưu, đừng tắt game"]
+B43_GHI: 97 test, 0 hỏng

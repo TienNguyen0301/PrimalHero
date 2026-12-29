@@ -1,0 +1,28 @@
+  HONG [tmp] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 150 Ngọc, file 50)
+  HONG [tmp] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả true, có món true, 10 Ngọc)
+  HONG [tmp] mua thất bại: file và ảnh chụp không đổi
+  HONG [tmp] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  HONG [tmp] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (50)
+  HONG [tmp] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  HONG [khoa] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 150 Ngọc, file 50)
+  HONG [khoa] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả true, có món true, 10 Ngọc)
+  HONG [khoa] mua thất bại: file và ảnh chụp không đổi
+  HONG [khoa] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  HONG [khoa] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (50)
+  HONG [khoa] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  HONG dữ liệu game lỗi: không ghi được thì không bán
+  HONG gói mua, ghi thất bại: người chơi vẫn có hàng, ảnh chụp chưa coi là đã ghi
+  HONG gói mua, ghi thất bại: có báo
+  HONG như trên: không lúc nào coi thứ chưa ghi là đã ghi, không bán món phải ghi ngay khi đĩa hỏng (363 lần)
+  HONG [mount] ảnh chụp chưa ghi được không bị coi là đã ghi (coi là 150 Ngọc, file 50)
+  HONG [mount] mua bằng Ngọc sẵn, ghi thất bại: không nhận món, không mất Ngọc (trả true, có món true, 10 Ngọc)
+  HONG [mount] mua thất bại: file và ảnh chụp không đổi
+  HONG [mount] mốc sáng chưa ghi được, mua tiếp: không nhận món
+  HONG [mount] hết lỗi rồi mua: file có cả mốc sáng lẫn món, tổng 150 (50)
+  HONG [mount] chơi lại từ đầu, ghi thất bại: làng cũ còn trên file, không coi làng mới là đã ghi
+  HONG [hết chỗ] chốt sáng thất bại: không coi là đã ghi
+  HONG [hết chỗ] mua: không nhận món, không mất Ngọc
+  HONG [màn shop] có nút mua
+  HONG [màn hero] có nút mua
+  HONG chốt sáng hỏng lúc màn khác đang che: đóng màn vẫn thấy lời báo []
+B43_GHI: 91 test, 27 hỏng

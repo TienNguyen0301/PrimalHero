@@ -1,0 +1,4 @@
+code ad0aafd mở 16 bản do bản vá ghi:
+QUAY_LUI: 48 test, 0 hỏng
+code 9828377 mở 16 bản do bản vá ghi:
+QUAY_LUI: 48 test, 0 hỏng

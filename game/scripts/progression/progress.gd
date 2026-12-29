@@ -20,7 +20,8 @@ var mode: String = "classic":
 	set(v): mode = v; Data.set_mode(v == "rua")
 # "classic": Primal Hero bản cũ, "rua": Làng Trên Lưng Rùa. Mỗi chế độ một file lưu.
 var riding: bool = false  # đang cưỡi lợn đi săn
-var _snap: Dictionary = {}  # chế độ rùa chỉ ghi trạng thái lúc sáng gần nhất
+var _snap: Dictionary = {}  # chế độ rùa chỉ ghi trạng thái lúc sáng gần nhất. Đây là mốc đã nằm trên đĩa (hoặc vừa nạp lên), chỉ _put đổi được
+var _wait: Dictionary = {}  # mốc sáng chưa ghi được, chờ lần ghi sau; trống là không nợ gì
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -31,26 +32,29 @@ func set_mode(m: String) -> void:
 
 func load_game() -> void:
 	var r := store.load_save()
-	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true)
+	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true); _wait = {}
 	if load_source in ["backup", "reset"]:
 		save_problem.emit(load_source)
 
 func new_game() -> void:
 	var keep: Dictionary = s.settings.duplicate(); var who: Dictionary = s.profile.duplicate()  # tên và ảnh là của người chơi, chơi lại vẫn giữ
 	var hero: String = s.hero
-	s = SaveStore.fresh(); s.settings = keep; s.profile = who; s.hero = hero; pending_levels = 0; _snap = s.duplicate(true)
+	s = SaveStore.fresh(); s.settings = keep; s.profile = who; s.hero = hero; pending_levels = 0; _wait = s.duplicate(true)
 	save()
 
 func save() -> bool:
 	if Data.error != "": return false  # file dữ liệu của game hỏng thì bản lưu nạp lên không tin được: không ghi
-	if mode == "rua" and not _snap.is_empty():
-		_snap.settings = s.settings.duplicate(); _snap.profile = s.profile.duplicate()
-		return store.save(_snap)
+	if mode == "rua" and not _mark().is_empty(): return _put(_mark().duplicate())
 	return store.save(s)
+func _mark() -> Dictionary: return _snap if _wait.is_empty() else _wait  # mốc sáng mới nhất, đã ghi hay còn chờ
+func _put(d: Dictionary) -> bool:  # ghi một mốc sáng; ghi xong mới coi là mốc trên đĩa, hỏng thì _snap và _wait giữ nguyên
+	d.settings = s.settings.duplicate(); d.profile = s.profile.duplicate()
+	if Data.error != "" or not store.save(d): return false
+	_snap = d; _wait = {}; return true
 
 func commit() -> bool:  # chốt buổi sáng: từ đây tắt máy mở lại sẽ về đúng lúc này
 	if mode == "rua": s.rua["lv_wait"] = pending_levels  # ghi giữa ngày lúc đang chờ chọn nâng cấp: mở lại vẫn còn lượt
-	_snap = s.duplicate(true)
+	_wait = s.duplicate(true)
 	var ok := save()
 	if not ok: toast.emit("Chưa ghi được bản lưu, đừng tắt game", "warn")  # bản cũ trên đĩa vẫn còn nguyên
 	return ok
@@ -478,13 +482,14 @@ func reward(q: Dictionary) -> void:
 		if s.wallet.has(k): s.wallet[k] = have(k) + int(q[k])
 	wallet_changed.emit()
 
-func settle(cost: Dictionary, own: Array = []) -> void:  # việc mua bán bằng Ngọc phải còn nguyên dù tắt máy giữa ngày: chép sang bản lưu buổi sáng
-	if _snap.is_empty(): return
+func settle(cost: Dictionary, own: Array = []) -> bool:  # việc mua bán bằng Ngọc phải còn nguyên dù tắt máy giữa ngày: ghi thêm vào mốc sáng. false là cần ghi mà không ghi được, khi đó chưa đổi gì
+	if _mark().is_empty(): return true
 	for k: String in cost:
-		if int(_snap.wallet.get(k, 0)) < int(cost[k]): return  # trả bằng Ngọc vừa nhận trong ngày: món và Ngọc cùng ghi khi sang sáng, kẻo tắt app là còn món mà lại nhận Ngọc lần nữa
-	for k: String in cost: _snap.wallet[k] = maxi(0, int(_snap.wallet.get(k, 0)) - int(cost[k]))
-	for id: String in own: _snap.own[id] = true
-	save()
+		if int(_mark().wallet.get(k, 0)) < int(cost[k]): return true  # trả bằng Ngọc vừa nhận trong ngày: món và Ngọc cùng ghi khi sang sáng, kẻo tắt app là còn món mà lại nhận Ngọc lần nữa
+	var d := _mark().duplicate(true)
+	for k: String in cost: d.wallet[k] = int(d.wallet.get(k, 0)) - int(cost[k])
+	for id: String in own: d.own[id] = true
+	return _put(d)
 
 func up_of(kind: String, id: String) -> Array:  # [cấp đang có, cấp cao nhất]
 	match kind:
@@ -709,11 +714,13 @@ func open_chest(kind: String, free: bool = false) -> Array:  # trả danh sách 
 		o.append({"icon": d.icon, "name": d.name, "sub": sub_, "tier": t})
 	s.news = int(s.news) + o.size(); stats_changed.emit(); Services.track("chest", {"kind": kind}); return o
 
+const NOT_SAVED := "Chưa ghi được bản lưu nên chưa mua, Ngọc còn nguyên"
 func look_cost(id: String) -> int: return int(Data.skins.items[id].gem) if Data.skins.items.has(id) else int(Data.shop.looks[id].gem)
 func buy_look(id: String) -> bool:
 	var c := {"gem": look_cost(id)}
-	if s.own.has(id) or not pay(c): return false
-	s.own[id] = true; settle(c, [id]); Services.track("shop", {"item": id}); return true
+	if s.own.has(id) or not can_pay(c): return false
+	if not settle(c, [id]): return false  # đủ Ngọc mà vẫn false là không ghi được bản lưu: màn đang mở báo NOT_SAVED
+	pay(c); s.own[id] = true; Services.track("shop", {"item": id}); return true
 func set_look(kind: String, id: String) -> void:  # "" là kiểu gốc
 	if kind == "skin": skin_pick("base" if id == "" else id); return
 	if id == "" or s.own.has(id): s.look[kind] = id; stats_changed.emit()
@@ -721,14 +728,17 @@ func set_look(kind: String, id: String) -> void:  # "" là kiểu gốc
 func pack_done(id: String) -> bool: return id in s.buys
 func buy_pack(q: Dictionary) -> bool:  # nhận gói sau khi cổng thanh toán báo xong: ghi cả vào bản lưu buổi sáng để không mất
 	if not bool(Data.shop.sell) or q.get("once", false) and pack_done(q.id): return false
-	var item := gear_pick() if q.has("gear") else ""
-	for st: Dictionary in ([s, _snap] if not _snap.is_empty() else [s]):
+	var item := gear_pick() if q.has("gear") else ""; var d := _mark().duplicate(true)
+	for st: Dictionary in ([s, d] if not d.is_empty() else [s]):
 		for k: String in q.give: st.wallet[k] = int(st.wallet.get(k, 0)) + int(q.give[k])
 		st.buys.append(q.id)
 		if item != "": st.wallet["gold"] = int(st.wallet.get("gold", 0)) + gear_back(item, gear_add(st, item, int(q.gear)))
 		elif q.has("gear"): st.wallet["gold"] = int(st.wallet.get("gold", 0)) + gear_back("", int(q.gear))
 	if item != "": loot.emit(Data.gear_item(item).icon, "%s · Cấp %d" % [Data.gear_item(item).name, sub_lv(item)], gear_desc(item), Color(Data.weapons.fam_set[tier(item) - 1].color))
-	wallet_changed.emit(); stats_changed.emit(); save(); return true
+	wallet_changed.emit(); stats_changed.emit()
+	if not (save() if d.is_empty() else _put(d)):  # tiền đã trả thì vẫn giao, giữ mốc này để ghi bù
+		_wait = d; toast.emit("Chưa ghi được bản lưu, đừng tắt game", "warn")
+	return true
 
 func night_pay() -> Dictionary:  # thưởng giữ được một đêm, thêm Ngọc ở các mốc ngày
 	var e: Dictionary = Data.shop.earn; var o := {"gold": int(e.night) + int(e.night_day) * int(s.rua.day)}; var d := int(s.rua.day); var g := int(e.mile.get(str(d), int(e.mile_gem) if d > 13 and d % int(e.mile_every) == 0 else 0)); var k := "mile:%d" % d

@@ -60,7 +60,7 @@ Vẽ bằng CPU (llvmpipe) trên i5-7500, 540×960. **Không phải FPS điện 
 
 ### 1.6 Review độc lập
 
-Một lượt review lớp lưu. Không thấy đường nào mất tiến trình trong điều kiện bình thường. Đã sửa 5 điểm: báo thú mới lúc chuyển bản lưu, bản dự phòng chép dở, đọc lại file tạm, đường `save_rua_that.json`, dữ liệu game hỏng; cùng việc cất trùng file hỏng. Giả thuyết "đĩa đầy làm hỏng cả hai bản" **không tái hiện** được khi ghi thật vào `/dev/full`.
+Một lượt review lớp lưu. Không thấy đường nào mất tiến trình trong điều kiện bình thường. Đã sửa 5 điểm: báo thú mới lúc chuyển bản lưu, bản dự phòng chép dở, đọc lại file tạm, đường `save_rua_that.json`, dữ liệu game hỏng; cùng việc cất trùng file hỏng. Giả thuyết "đĩa đầy làm hỏng cả hai bản" **không tái hiện** được. **Đính chính:** bản trước ghi "đã ghi thật vào `/dev/full`" là sai, vì Godot từ chối mở file đó nên phép thử chỉ là lỗi không mở được file. Đã thử lại trên ổ đĩa 1 MB lấp đầy thật (mục 8): code gốc `ad0aafd` và `9828377` đều giữ nguyên cả hai bản.
 
 Chưa sửa, có từ trước: khoá cấp một sai kiểu về mặc định (bản gốc còn trong `.bak` và `pre_b43`); bản web mở hai tab có thể đè nhau (HYPOTHESIS); IndexedDB hết hạn mức có thể vẫn báo ghi được (HYPOTHESIS). **Cần nhớ khi bật `trail`:** bản lưu `.0` dừng đúng lúc vừa hạ trùm.
 
@@ -84,7 +84,7 @@ Test tái hiện `test_b43_exploit` viết trước khi sửa: trên code `.0` �
 
 | Thứ | Trước | Nay | Ở đâu |
 |---|---|---|---|
-| Gói mua | bấm là nhận, không trừ tiền | **tắt** ở cả cổng mua lẫn hàm nhận gói; ẩn Ưu đãi, Nạp ngọc, dấu cộng ở ô Ngọc; quầy Nạp còn lại phần đổi Ngọc, tên là "Đổi" | `shop.json` `sell` |
+| Gói mua | bấm là nhận, không trừ tiền | **tắt** ở cả cổng mua lẫn hàm nhận gói; ẩn Ưu đãi, Nạp ngọc, dấu cộng ở ô Ngọc trong các màn (**còn sót** dấu cộng ở ô Ngọc ngoài màn chơi, xem 8.4); quầy Nạp còn lại phần đổi Ngọc, tên là "Đổi" | `shop.json` `sell` |
 | Quảng cáo `chest`, `double` | mỗi ngày trong game | **tắt**. Luật phát hành viết sẵn: một lần mỗi **ngày thật UTC**, vặn lùi đồng hồ không được thêm | `shop.json` `ads` |
 | Quảng cáo `lost`, `mend`, `wait` | mỗi ngày trong game | giữ, một lần mỗi lượt chơi trong ngày | như trên |
 | Đã bấm mua thử "Gỡ quảng cáo" | nhận quà tức thì | dòng mua vẫn còn trong bản lưu, tạm không có tác dụng | – |
@@ -236,3 +236,60 @@ Số thô và script: `do_can_bang/b432/ban_do/` (muốn chạy lại thì chép
 - Bản lưu gốc được giữ trước khi chuyển và quay lui được về code cũ.
 
 **Bắt buộc tái hiện trước khi sửa:** ca 1 phải chạy đỏ trên code `.1` có bật công tắc rồi mới được sửa. Không tái hiện được thì ghi lại và không sửa theo suy đoán.
+
+## 8. Cổng bảo vệ bản lưu trước `.2`
+
+Review độc lập ở `9828377`: `.0`, `.1` được chấp thuận có điều kiện, cần bản vá này. Logic chỉ sửa ở `progression/progress.gd`; lời báo lỗi ghi sửa ở `ui/hud.gd`, `ui/kit_screen.gd`, `turtle/shop_screen.gd`. `save_store.gd` không đổi, dạng bản lưu không đổi.
+
+### 8.1 Lỗi xác nhận được (FACT)
+
+| Lỗi trên `9828377` | Hệ quả |
+|---|---|
+| `commit()` đổi `_snap` trước khi biết ghi được hay chưa | game coi mốc sáng chưa nằm trên đĩa là đã chốt; `new_game()` cũng vậy |
+| `settle()` trừ Ngọc và ghi món vào `_snap` rồi bỏ qua kết quả ghi; `buy_look()` vẫn trả `true` | người chơi thấy đã mua, không có báo lỗi; thoát app thì món mất, Ngọc trở lại |
+| `buy_pack()` (đang tắt) bỏ qua kết quả ghi | như trên, không báo |
+| Lời báo "Chưa ghi được bản lưu, đừng tắt game" tự tắt sau 2,4 giây kể cả khi màn khác đang che | người chơi có thể không bao giờ thấy |
+
+**Không thấy cách tạo Ngọc.** 60 ván × 30 bước ngẫu nhiên (nhặt, mua, chốt sáng, đĩa hỏng, hết hỏng, thoát rồi mở lại) trên code cũ: tổng Ngọc cộng giá món đã mua luôn khớp mốc sáng trên đĩa. Món và Ngọc luôn cùng lùi hoặc cùng còn, vì nằm chung một file.
+
+### 8.2 Hành vi mới
+
+- `_snap` chỉ đổi khi file đã ghi xong. Mốc sáng ghi hỏng nằm riêng ở `_wait` và được ghi bù ở lần ghi sau; hỏng nhiều mốc thì chỉ bù mốc mới nhất.
+- **Mua bằng Ngọc có từ sáng:** ghi trước, trừ tiền và giao món sau. Ghi hỏng thì không giao, không trừ, báo "Chưa ghi được bản lưu nên chưa mua, Ngọc còn nguyên". Bấm lại được.
+- **Mua bằng Ngọc vừa nhặt:** như cũ, giao ngay, ghi khi sang sáng; thoát trước đó thì về mốc sáng, không món, không Ngọc vừa nhặt.
+- **Gói mua (đang tắt):** tiền thật đã trả nên vẫn giao, có báo, và ghi bù đúng một lần.
+- **Lời báo:** mua hỏng thì dòng báo hiện ngay trên màn đang mở (dùng lại `warn()` có sẵn). Lời báo chốt sáng hỏng đợi đóng màn che rồi mới bắt đầu tắt dần.
+- Vẫn chỉ lưu buổi sáng: ghi bù là ghi đúng ảnh chụp lúc sáng đó, không kèm thứ kiếm được sau đó. Mua giữa ngày chỉ ghi thêm món và phần Ngọc bị trừ.
+
+### 8.3 Test
+
+`tests/test_b43_ghi.gd`, viết trước khi sửa. Lỗi là lỗi thật của hệ thống file, đọc kết quả từ file, có ca mở lại bằng **một tiến trình game khác**, ca tiến trình bị giết ngay sau khi ghi hỏng, và ca bấm nút mua thật trong Cửa hàng, màn Nhân vật.
+
+| Lỗi dựng | Cách dựng |
+|---|---|
+| Không mở được file tạm | có thư mục chiếm tên file tạm |
+| Không đổi tên được, không chép được `.bak` | khoá thư mục (`chmod 555`) |
+| Không đổi tên được, vẫn chép được `.bak` | gắn file bản lưu lên chính nó, đổi tên báo "resource busy" |
+| Ghi dở rồi hết chỗ | ổ đĩa tmpfs 1 MB lấp đầy, bản lưu 92 KB |
+| Đủ chỗ cho bản mới, thiếu cho `.bak` | như trên |
+
+| Phần | Kết quả |
+|---|---|
+| `test_b43_ghi` trên `9828377` | **đỏ 27/91** ([danh sách](do_can_bang/b432/regression_ghi/do_tren_9828377.txt)) |
+| `test_b43_ghi` sau khi sửa | **97/0** (code cũ chưa có tên nút mua nên bỏ qua 6 test sau đó) |
+| `test_b43_save` | 105/0 |
+| `test_b43_exploit` | 101/0 |
+| Regression 55 phần | **2.456 test, 0 hỏng** ([bảng](do_can_bang/b432/regression_ghi/ket_qua.txt)) |
+| Quay lui: `ad0aafd` và `9828377` mở 16 bản do bản vá ghi | 48/0 và 48/0 |
+
+Không đổi kỳ vọng của test cũ. `test_b43_save` chỉ sửa lời của hai dòng từng gọi nhầm lỗi không mở được file là "đĩa đầy".
+
+### 8.4 Giới hạn chưa kiểm chứng
+
+- **Mất điện** giữa lúc ghi: chưa thử. Game đẩy dữ liệu ra hệ điều hành nhưng không ép xuống đĩa (`fsync`), nên file vừa đổi tên có thể rỗng sau khi mất điện; khi đó dựa vào `.bak`.
+- **Bản web:** trình duyệt ghi xuống IndexedDB sau, hàm ghi có thể trả thành công dù chưa bền. Chưa kiểm. **Windows, Android:** chưa kiểm; test đổi tên và đĩa đầy chỉ chạy trên Linux có `unshare`, máy khác sẽ in "BO QUA".
+- Khi đổi tên hỏng, `.bak` có thể thành bản sao của bản chính, tức là mất thế hệ cũ hơn; bản chính vẫn nguyên và đọc được.
+- Hỏng đĩa kéo dài qua nhiều ngày rồi thoát: mất tiến trình từ mốc cuối cùng ghi được. Có báo mỗi sáng, game không chặn chơi tiếp.
+- Mở rương Ngọc, đổi Ngọc ra Vỏ Sò giữa ngày rồi thoát: cả hai cùng lùi về sáng, như trước. Mở lại được kết quả rương khác vẫn là việc để trước khi bán thật.
+- **Còn sót từ `.1`, chưa sửa vì ngoài phạm vi bản vá:** ô Ngọc ngoài màn chơi (`turtle_hud.gd`) vẫn vẽ dấu cộng. Chạm vào chỉ mở quầy Đổi, không mua được gì.
+- Bản vá này chưa được review độc lập.

@@ -78,6 +78,7 @@ func toast(t: String, ic: String) -> void:
 	var r := UiKit.row(16); p.add_child(r); r.add_child(UiKit.icon(ic, 64)); var l := UiKit.label(t, 36, UiKit.CREAM, UiKit.bold); r.add_child(l)
 	if l.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x > _toast_w:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = _toast_w
+	if ic == "warn": p.process_mode = Node.PROCESS_MODE_PAUSABLE  # lỗi ghi bản lưu: màn khác đang che thì đợi đóng màn mới bắt đầu tắt dần
 	_toasts.add_child(p); var tw := p.create_tween(); tw.tween_interval(2.4); tw.tween_property(p, "modulate:a", 0.0, 0.3); tw.tween_callback(p.queue_free)
 
 func _text(c: Control, p: Vector2, s: String, w: float, size_: int, col: Color = UiKit.CREAM, f: Font = UiKit.bold) -> void:  # chữ giữa, viền tối để đọc trên mọi nền

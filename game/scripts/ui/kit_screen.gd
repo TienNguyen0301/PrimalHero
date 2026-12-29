@@ -101,7 +101,7 @@ func _info(slot: String, id: String) -> void:
 		var d: Dictionary = Data.skins.items[id]; var own := Progress.skin_open(id)
 		var on: bool = Progress.s.skin == id; var bare := on and id == "base"
 		if own: A.append(big_button("Đang mặc" if bare else ("Tháo ra" if on else "Mặc"), func() -> void: Progress.skin_pick("base" if on else id); Audio.sfx("ui_mua"); rebuild(), UiKit.RED if on and not bare else UiKit.MOSS, bare))
-		elif d.has("gem"): A.append(pay_button("Mua", {"gem": int(d.gem)}, func() -> void: _done(Progress.buy_look(id)); Progress.skin_pick(id); rebuild()))
+		elif d.has("gem"): A.append(pay_button("Mua", {"gem": int(d.gem)}, _buy_skin.bind(id))); A[-1].name = "mua_" + id
 		popup(Data.tex("art/skin_" + id), 3 if d.has("gem") else 2, d.name, "Đã có" if own else "Chưa có", "Chỉ đổi vẻ ngoài." if own or d.has("gem") else _skin_how(d), L, A); return
 	if slot == "mount":
 		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var lv := Progress.mount_lv(); Progress.s.seen.erase("new:" + id); var k := 1.0 + float(Data.mounts.dmg_per) * (lv - 1); L = [["Chạy nhanh hơn", "%d%%" % roundi((float(d.speed) + float(Data.mounts.speed_per) * (lv - 1) - 1.0) * 100), UiKit.CREAM], ["Mỗi cú húc", str(roundi((float(d.dmg) + float(d.per) * int(Progress.s.level)) * k)), UiKit.CREAM]]
@@ -144,6 +144,9 @@ func _skill_box(w: String, own: bool) -> Control:  # khối kỹ năng nằm tro
 func _up(A: Array, kind: String, id: String) -> void:
 	if kind in ["weapon", "gear"] and Progress.at_edge(id): A.append(evolve_button(id, func() -> void: _done(Progress.evolve(id)); _info("wp" if kind == "weapon" else kind, id))); return
 	var c := Progress.up_cost(kind, id); A.append(big_button("Cấp tối đa", func() -> void: pass, UiKit.AMBER, true) if c.is_empty() else pay_button("Nâng cấp", c, func() -> void: _done(Progress.level_item(kind, id)); _quiet = true; _info("wp" if kind == "weapon" else kind, id)))
+func _buy_skin(id: String) -> void:
+	if not Progress.buy_look(id): warn(Progress.NOT_SAVED, find_child("mua_" + id, true, false)); return
+	_done(true); Progress.skin_pick(id); rebuild()
 func _done(ok: bool) -> void:
 	Audio.sfx("jingle_mo_khoa" if ok else "ui_khong_duoc", 0.7)
 	if ok: Audio.buzz(20)
