@@ -41,7 +41,7 @@ Nhãn: **FACT** đã đo hoặc đã test · **ESTIMATE** ước tính · **HYPO
 
 Đổi một kỳ vọng test cũ: `test_rua` "thú chưa có thì ghi rõ cách có" gỡ thêm con thú khỏi đàn, vì từ nay đã vào đàn là giữ.
 
-Ngưỡng số node của bản đồ: thiết kế ghi 700, bản gốc đã 728 (không kể quái). Test đặt 730; con số 700 chưa đạt được từ trước B4.3.
+Ngưỡng số node của bản đồ: thiết kế ghi 700, bản gốc đã 728 (không kể quái). **Đính chính:** `test_b43_map` đang đặt ngưỡng 730, tức là đã nới 700 để test xanh. Dòng "đạt" đó chỉ có nghĩa là không nặng hơn bản gốc, **không** phải đạt ngưỡng thiết kế. Cách sửa ở mục 6.3.
 
 ### 1.4 Cửa đo đêm có tên: **KHÔNG ĐẠT** (FACT)
 
@@ -137,8 +137,102 @@ Dòng "Cấp thú: Dùng chung cả đàn" trên thẻ thú; tên quầy "Đổi
 
 ## 4. Rủi ro và câu hỏi trước `.2`
 
-1. **Đêm có tên không đạt.** Cần quyết: giữ như đêm thường, hay cho chỉnh số riêng cho hai đêm rồi đo lại. `.5` phụ thuộc câu này.
-2. Có hoàn Vỏ Sò cho người đã nuôi nhiều con thú trước khi cấp thành chung không? Bản lưu thật hiện chưa phát hành rộng nên đề xuất **không**.
-3. Bật `trail` ở `.3`: bản lưu dừng đúng lúc vừa hạ trùm có thể thiếu con vừa mở; phải nhận thú trước khi ghi ở chỗ hạ trùm.
-4. Ngưỡng 700 node của thiết kế đã vượt từ bản gốc (728). `.2` thêm cảnh thì phải bớt chỗ khác hoặc đổi ngưỡng sau khi đo trên máy thật.
+1. **Đêm có tên không đạt.** Đã quyết: hoãn tới B4.5, xem mục 5.
+2. Có hoàn Vỏ Sò cho người đã nuôi nhiều con thú trước khi cấp thành chung không? Đã quyết: **không hoàn** trong giai đoạn phát triển hiện tại.
+3. Bật `trail` ở `.3`: bản lưu dừng đúng lúc vừa hạ trùm có thể thiếu con vừa mở; ca kiểm và hướng xử lý ở mục 7.
+4. Ngưỡng 700 node của thiết kế đã vượt từ bản gốc (728). Ngưỡng 700 giữ nguyên; cách đánh giá ở mục 6.
 5. Rương Ngọc mở xong tắt app vẫn mở lại được kết quả khác. Có từ trước, thiết kế để tới trước khi bán thật.
+
+## 5. Quyết định của chủ dự án sau `.1` (29/12/2026)
+
+- **MD-27: DEFERRED TO B4.5.** Chấp nhận kết quả không đạt. Không chỉnh hệ số, không đo thêm, không làm lịch bảy đêm, không icon hay UI báo đêm. Giữ nguyên lịch đêm và điều kiện mở khoá cốt truyện. Tài liệu, công cụ, số đo giữ lại (`do_can_bang/b432/dem_co_ten/`).
+- Ở B4.5 xét **cơ chế khắc chế thật** giữa loại quái, vũ khí, cự thú và công trình, không chỉ tăng giảm máu hay sát thương. Vẫn không đạt thì chuyển sang B4.6, sau góp ý Alpha.
+- Hoãn MD-27 không phải lý do thu hẹp hệ thống B+ khác.
+- Không hoàn Vỏ Sò cho cấp thú cũ. Không mở lại B3.2, không đổi combat hay hệ số kinh tế.
+- `.2`, `.3` **chưa được bắt đầu**: chờ ChatGPT review source `.0`, `.1`, rồi chủ dự án cấp quyền.
+
+Chủ dự án xác nhận: hoãn **toàn bộ** MD-27, gồm cả việc sửa ba cặp đêm trùng và câu thoại sáng dự báo đêm.
+
+## 6. Đề xuất đánh giá hiệu năng cho `.2`
+
+**Đã xác nhận ngày 29/12/2026:** giữ mục tiêu 700 node; tách hai dòng test (6.3); cho phép nghiên cứu gộp lưới (6.4). **Chưa phê duyệt:** các mức lệch 5%, 10% ở 6.2, vẫn là đề xuất. Chưa sửa code hay test nào; `.2` chưa được bắt đầu.
+
+**Trạng thái mục tiêu 700 node: CHƯA ĐẠT.** Mốc hiện nay 706–728 ở vùng 3, 4, 5.
+
+### 6.1 Mốc hiện nay (FACT, đo trên `618bab4`)
+
+Bản đồ nhiều node nhất của mỗi vùng, cả 6 cự thú, không kể quái. Chạy headless trên i5-7500: đếm node thì đúng trên mọi máy, còn mili giây **không phải số của điện thoại** và chưa gồm việc nạp lên GPU.
+
+| Vùng | Tổng node | Lưới | Bộ hoạt hình | Node chuyển động | Thân + hình va chạm | Dựng, trung vị (ms) | Gỡ, trung vị (ms) |
+|---|---|---|---|---|---|---|---|
+| 1 | 466–472 | 168–174 | 2 | 0 | 82 | 14,5–15,0 | 2,6–2,7 |
+| 2 | 641–647 | 269–275 | 13 | 12 | 84 | 14,3–14,9 | 3,6–4,2 |
+| 3 | **707–713** | 289–295 | 12 | 15 | 84 | 15,8–16,1 | 4,0–4,6 |
+| 4 | **706–712** | 309–315 | 12 | 15 | 82 | 15,6–16,0 | 4,1–4,7 |
+| 5 | **722–728** | 283–289 | 11 | 15 | 80 | 18,8–19,5 | 3,8–4,3 |
+
+- Quái thêm 107–234 node ở các bản đồ này.
+- Script chạy mỗi khung trong bản đồ: 1 `_process`, 0–1 `_physics_process`. Luật game nằm ở `turtle_world.gd`, xem bằng thời gian luật.
+- Lượt vẽ, ba cảnh săn: 254–296 (`hieu_nang_b4320.txt`).
+- Xuống đất 120 lần liền ở vùng 5: node **0** tăng, node mồ côi **0**. Vật thể không phải node tăng 76, tài nguyên tăng 2, bộ nhớ tăng khoảng 4,5 MB, theo từng nấc. **Vấn đề mở: chưa xác định nguyên nhân**, `.2` phải tìm hiểu.
+- **Chưa đo:** rò rỉ khi chuyển vùng (đổi cảnh quanh lưng), hiệu năng điện thoại. "Node chuyển động" đo lúc tắt vòng lặp luật game nên chưa gồm dân làng đang đi làm.
+
+### 6.2 Tiêu chí đề xuất
+
+| Chỉ số | Đạt khi | Loại |
+|---|---|---|
+| Tổng node, không kể quái | **dưới 700 ở mọi vùng, mọi cự thú** | Ngưỡng thiết kế, giữ nguyên |
+| Node chuyển động, bộ hoạt hình | không quá mốc của vùng đó, trừ tối đa 1 thú động | So mốc |
+| Script chạy mỗi khung | không thêm `_process` cho từng vật; thứ mới dùng chung một nơi cập nhật | So mốc |
+| Va chạm | không quá mốc; cảnh trang trí không có thân va chạm | So mốc |
+| Lượt vẽ | không quá mốc 5% ở cùng cảnh, cùng góc máy | So mốc |
+| Thời gian dựng, gỡ | không quá mốc 10%, trung vị 30 lần | So mốc |
+| Thời gian luật mỗi nhịp | không quá mốc 10% | So mốc |
+| Rò rỉ sau 120 lần xuống đất và sau khi đi qua cả 5 vùng hai lượt | node và node mồ côi tăng đúng 0; vật thể khác không tăng đều | Bắt buộc |
+
+Cách đo thời gian: bản cũ và bản mới chạy **xen kẽ**, mỗi bên 3 lượt, lấy trung vị; lệch dưới mức dao động giữa các lượt cùng bản thì ghi "không kết luận". Các ngưỡng 5%, 10% là HYPOTHESIS, **chưa được phê duyệt**. Không suy ra FPS điện thoại; việc đó cần máy thật (MD-23).
+
+### 6.3 Test
+
+`test_b43_map` đang dùng ngưỡng 730. Việc **đầu tiên** của `.2` là tách thành hai dòng:
+1. **Ngưỡng thiết kế 700:** in ĐẠT hoặc CHƯA ĐẠT kèm số từng vùng, không bao giờ đổi con số.
+2. **Chống regression:** so với mốc từng vùng ở bảng trên, vượt là hỏng. Dòng này xanh **không** được dùng để tuyên bố đạt mục tiêu 700.
+
+`.2` nghiệm thu khi dòng 1 đạt. Không đạt thì báo cáo ghi KHÔNG ĐẠT và chủ dự án quyết, không tự nới.
+
+### 6.4 Hướng bớt node trong phạm vi `.2`
+
+Được phép nghiên cứu gộp lưới cây, đá, **ưu tiên MultiMesh nếu phù hợp**. Điều kiện: không ảnh hưởng khai thác, va chạm, culling hay chất lượng hình ảnh; mỗi điều phải có test hoặc ảnh so trước và sau.
+
+Ở vùng 5, 27 cây và 15 tảng đá dùng chung hai model, nhưng mỗi cây tách 3 lưới, mỗi tảng 7 lưới: **186 trong 289 lưới**. Gộp mỗi model thành một lưới nhiều mặt thì bớt khoảng 144 node, vùng 5 còn khoảng 584 (ESTIMATE). Số lượt vẽ có thể không giảm. Cần kiểm hiệu ứng rung lúc chặt và mờ khi che nhân vật vì có thể đang đụng từng lưới con.
+
+Không làm trong `.2`: viết lại cách dựng bản đồ, giữ sẵn bản đồ trong bộ nhớ, đổi hệ va chạm.
+
+Số thô và script: `do_can_bang/b432/ban_do/` (muốn chạy lại thì chép hai cặp `.gd`, `.tscn` vào `game/tests/`).
+
+## 7. Tiêu chí kiểm thử migration cho `.3`
+
+**Chủ dự án đồng ý 9 ca này ngày 29/12/2026.** Chưa viết test, chưa sửa code; `.3` chưa được bắt đầu.
+
+**Rủi ro đã thấy trong code (đọc code, chưa tái hiện):** lúc hạ trùm, game ghi cờ thắng xuống đĩa ngay nhưng con thú chỉ được ghi vào đàn sáng hôm sau. Nếu bản lưu dừng đúng ở đó rồi mở bằng bản có bật dấu chân, con thú **cần chuồng** mà đã đủ điều kiện sẽ không tự về nữa. Bản lưu như vậy có thể đã được tạo bởi `.1`, nên sửa chỗ ghi lúc hạ trùm là chưa đủ; cần thêm một lần chuyển khi `tame_v` từ 1 lên 2. Bảy con theo cốt truyện không dính vì luôn suy ra từ cờ.
+
+| # | Lưu ở lúc nào | Mở lại phải thấy |
+|---|---|---|
+| 1 | Ngay sau khi hạ trùm, trước màn thưởng; lần lượt từng trùm, chuồng cấp 0 tới 5 | mọi con đã đủ điều kiện lúc lưu |
+| 2 | Trước khi nhận thú cốt truyện | nhận đúng một lần, có báo |
+| 3 | Sau khi nhận thú | còn nguyên, không báo lại |
+| 4 | Các ca 1–3, tải và lưu lại 5 lần | lần 2 tới 5 giống hệt lần 1 |
+| 5 | Dấu chân tắt → bật → tắt → bật, lưu giữa mỗi bước | không con nào mất; con đang theo dấu mà đã có thì tự bỏ theo dấu |
+| 6 | Vừa bắt được bằng dấu chân rồi tắt app trước và sau ảnh chụp buổi sáng | hoặc chưa bắt và chưa có thưởng, hoặc đủ cả hai |
+| 7 | Vừa nâng chuồng lên cấp mở thú rồi tắt app | chuồng và thú cùng lùi hoặc cùng còn |
+| 8 | Bản lưu trước B4.3, `.0` (còn `herd_new`), `.1`; 16 bản mẫu | đàn không nhỏ đi |
+| 9 | Bản do `.3` ghi, mở bằng code `.1` | không mất con nào |
+
+**Điều luôn phải đúng ở mọi ca:**
+- Đàn sau khi mở lại chứa đủ đàn trước đó; cấp thú chung không giảm; con đang cưỡi và quyền chọn tay giữ nguyên.
+- Không nhân đôi: `mounts` là bảng theo mã nên không thể trùng, vì vậy phải kiểm những chỗ **có thể** đếm hai lần: danh sách `tamed`, mốc Lõi 4, 8, 12, quà bù, số huy hiệu mới.
+- Con về do tắt dấu chân không vào `tamed`, không tính mốc Lõi.
+- Chạy lại migration không đổi kết quả: bản đã chuyển, chuyển lần nữa phải giống hệt.
+- Bản lưu gốc được giữ trước khi chuyển và quay lui được về code cũ.
+
+**Bắt buộc tái hiện trước khi sửa:** ca 1 phải chạy đỏ trên code `.1` có bật công tắc rồi mới được sửa. Không tái hiện được thì ghi lại và không sửa theo suy đoán.

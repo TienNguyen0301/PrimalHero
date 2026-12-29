@@ -481,7 +481,7 @@ Khối lượng: nhỏ là 1–3 file, vừa là 4–7 file, lớn là trên 7 f
 
 **Thứ tự đề nghị:** B6 phần bộ đo trước (để có thước), rồi B1 → B2 → B4 → B3 → B5 → B6 đầy đủ. Mỗi nhóm đo xong mới sang nhóm sau.
 
-**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 (nền tảng combat, **PAUSED / DEFERRED**, mục 17) → review nhanh → **B4.3.1** (Multi-Agent phân tích, thiết kế) → duyệt → **B4.3.2** (Multi-Agent triển khai gameplay) → B4.4 (hoàn thiện trải nghiệm) → B4.5 (cân bằng sơ bộ, kiểm hoàn thành chiến dịch) → **ALPHA 1** (leader chơi từ ngày 1 như người chơi chính thức) → FEEDBACK → B4.6 (chỉnh theo góp ý được duyệt) → B5 (cân bằng chuyên sâu) → B6 (Final QA). Endgame **giữ lại**: B4.3.1 phân tích để xác định vị trí trong roadmap và phạm vi Alpha. Tài liệu: [phạm vi B4.3](B43_ITEMIZATION_DESIGN_PLAN.md), [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md), [yêu cầu ALPHA 1](ALPHA_1_REQUIREMENTS.md). **B4.3.1-R1 (29/12/2026):** thiết kế phương án **B+** thay bản B, chờ duyệt: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md). B4.3.2 theo bản mới có 9 mốc `.0`–`.8`. Thứ tự các pha không đổi. Từ B4.3.2 trở đi chưa bắt đầu.
+**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 (nền tảng combat, **PAUSED / DEFERRED**, mục 17) → review nhanh → **B4.3.1** (Multi-Agent phân tích, thiết kế) → duyệt → **B4.3.2** (Multi-Agent triển khai gameplay) → B4.4 (hoàn thiện trải nghiệm) → B4.5 (cân bằng sơ bộ, kiểm hoàn thành chiến dịch) → **ALPHA 1** (leader chơi từ ngày 1 như người chơi chính thức) → FEEDBACK → B4.6 (chỉnh theo góp ý được duyệt) → B5 (cân bằng chuyên sâu) → B6 (Final QA). Endgame **giữ lại**: B4.3.1 phân tích để xác định vị trí trong roadmap và phạm vi Alpha. Tài liệu: [phạm vi B4.3](B43_ITEMIZATION_DESIGN_PLAN.md), [quy trình Multi-Agent](MULTI_AGENT_WORKFLOW.md), [yêu cầu ALPHA 1](ALPHA_1_REQUIREMENTS.md). **B4.3.1-R1 (29/12/2026):** thiết kế phương án **B+** thay bản B, chờ duyệt: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md). B4.3.2 theo bản mới có 9 mốc `.0`–`.8`. Thứ tự các pha không đổi. B4.3.2 xong `.0` và `.1` (mục 18), `.2` trở đi chưa bắt đầu. **MD-27** (chiến thuật theo loại đêm) hoãn tới **B4.5**: xét cơ chế khắc chế thật giữa quái, vũ khí, cự thú, công trình; không đạt nữa thì sang B4.6 sau góp ý Alpha.
 
 **Backlog, ngoài phạm vi đợt này:** hiệu ứng bộ trang bị; công dụng cho Xương; dọn `mixes`, `mix_cost`, `order`; nơi dùng Hươu Thần (thuộc Endgame).
 
@@ -1140,5 +1140,5 @@ Chỉ đo và đề xuất, **không đổi gameplay**. Báo cáo: [B3_WEAPON_BA
 Chi tiết và kết quả test: [B432_IMPLEMENTATION_REPORT.md](B432_IMPLEMENTATION_REPORT.md), số thô `do_can_bang/b432/`. Dừng sau `.1` chờ review; `.2` chưa được duyệt.
 
 - Số thay đổi có ảnh hưởng cân bằng, đều là **hệ số thử nghiệm**: rương gỗ mua 1 mỗi ngày; gỗ 10 giá 5, đá 10 giá 6; cấp thú chung, giá `cost.mount` 45 → 135; Dê Núi thêm tối đa 10 món mỗi ngày; tắt quảng cáo `chest`, `double` và mọi gói mua.
-- Đo đêm có tên: không đạt (đêm Dơi lệch 0, đêm Phá Rào lệch 5,7 điểm).
+- Đo đêm có tên: không đạt (đêm Dơi lệch 0, đêm Phá Rào lệch 5,7 điểm). MD-27 **hoãn tới B4.5**, lịch đêm giữ nguyên.
 - **B5 cần xem:** thiếu gỗ hơn, dư Vỏ Sò hơn; chưa chạy batch với các số này.

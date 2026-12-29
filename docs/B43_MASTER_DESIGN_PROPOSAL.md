@@ -1,6 +1,6 @@
 # B4.3.1-R1 — Beastback: thiết kế tổng thể, phương án B+
 
-Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: được duyệt có điều kiện ngày 29/12/2026, chỉ `.0` và `.1`** ([báo cáo triển khai](B432_IMPLEMENTATION_REPORT.md)); `.2` tới `.8` chờ duyệt. Cửa đo đêm có tên: **không đạt**, nên theo mục đã định không làm icon báo đêm và không coi đó là quyết định chiến lược.
+Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: được duyệt có điều kiện ngày 29/12/2026, chỉ `.0` và `.1`** ([báo cáo triển khai](B432_IMPLEMENTATION_REPORT.md)); `.2` tới `.8` chờ duyệt. Cửa đo đêm có tên: **không đạt**. **MD-27 hoãn tới B4.5** (chủ dự án quyết ngày 29/12/2026): trong B4.3.2 không sửa `nights.json`, không icon hay UI báo đêm. Các hệ thống B+ khác không bị thu hẹp.
 
 Bản này thay bản B đã nghiệm thu về tài liệu ở `c2605b2` (chủ dự án chưa duyệt phương án B nguyên trạng). Chi tiết: [chiều sâu gameplay](b43/GAMEPLAY_DEPTH_BPLUS.md) · [bốn kiểu chơi](b43/PLAYER_STRATEGY_PROFILES.md) · [kinh tế, rủi ro](b43/BPLUS_ECONOMY_AND_RISK.md) · [biên bản phản biện](b43/REVIEW_BPLUS_DESIGN.md). Sáu báo cáo cũ A–F ở [docs/b43/](b43/) còn nguyên; chỗ nào khác nhau thì theo bản này.
 
@@ -43,7 +43,7 @@ Nhãn: **FACT** đọc thấy trong code, dữ liệu · **ESTIMATE** ước tí
 | Đầu đàn | thay lợn giữa ngày | thêm ngoài lợn, cho 2 Lõi | bản cũ trùng thứ đang có |
 | Rương lối | trang bị, Lõi, 12/12 | 2 lượt trang bị, không Lõi, không gỗ đá | mỗi nguồn một vai |
 | Mạch quý | gỗ đá gộp, tổng không đổi | mạch gỗ **hoặc** đá, là thứ kho đang thiếu; ×2,0 | gỗ luôn nghẽn, đá dư về cuối |
-| Đêm | giữ nguyên | 7 đêm có tên (sau cửa đo), sửa 7 đêm, bỏ 3 cặp trùng | đêm quá giống nhau |
+| Đêm | giữ nguyên | **hoãn tới B4.5** (MD-27); B4.3.2 giữ nguyên lịch đêm. Trước đó: 7 đêm có tên, bỏ 3 cặp trùng | đêm quá giống nhau |
 | Bù người săn thú | một món trang bị | 12 gỗ, 12 đá và 3 Lõi mốc | món trang bị chỉ đáng khoảng 13 Vỏ Sò |
 | Tự cưỡi | so tốc độ | tốc độ, nhưng **không bao giờ đè lựa chọn tay** | quyền chọn |
 | Cấp thú | riêng từng con | chung cả đàn | đổi thú không bị phạt |
@@ -136,8 +136,9 @@ S dưới 1 giờ, M 1–3 giờ, L trên 3 giờ (làm và test, ESTIMATE).
 | Hạn rương gỗ, bớt gỗ đá cửa hàng | săn hay mua | S | Vỏ Sò dư cuối game | **MUST** |
 | Mũi tên thôi ép thứ tự, chỉ cả bốn ô bị bỏ quên | xây gì | S | người mới ít được dẫn | **MUST** |
 | 4 hình đường, tên nơi, chọn đường 41–42 | hành trình | M–L | kẹt đường | **MUST** |
-| Đo ngắn đêm; sửa cặp đêm trùng; thoại sáng | – | S–M | – | **MUST** |
-| Đêm có tên, icon | xây món nào, về sớm | M | không khác thấy được | **MUST nếu đạt cửa đo**, không thì bỏ |
+| Đo ngắn đêm | – | S | – | xong ở `.0`, không đạt |
+| Sửa cặp đêm trùng; thoại sáng báo đêm | – | S–M | – | **hoãn B4.5** (MD-27) |
+| Đêm có tên, icon | xây món nào, về sớm | M | không khác thấy được | **hoãn B4.5** (MD-27) |
 | Dạy không chữ, Endgame tối thiểu | – | M | khó dạy | **MUST** |
 | Mẻ cuối chuông | tham hay về | M | gây bực | SHOULD BEFORE ALPHA |
 | Dê Núi | gom hay nhanh | S | thấp | SHOULD |
@@ -160,10 +161,10 @@ Sổ rủi ro 11 dòng: [BPLUS_ECONOMY_AND_RISK](b43/BPLUS_ECONOMY_AND_RISK.md) 
 |---|---|---|---|---|
 | **.0 Nền, đo cửa** | bảo vệ bản lưu; khung `hunt_map`, `hunt_poi`; luật sở hữu thú; **mọi móc trong `turtle_world.gd`**; thử cách ly asset; test 45 ngày trên bản đồ hiện tại; mốc hiệu năng; **đo ngắn đêm có tên trên bản chép** | 16 bản mẫu không mất gì; file hỏng còn nguyên, version lạ không vào chơi được; cửa đo có kết luận | 2,5–4 | gỡ commit, khoá mới vô hại |
 | **.1 Lỗi, luật nền** | thắng khi lều sập sau trùm; Ngọc; tắt gói, hai chỗ quảng cáo; Tháp đồng; hạn rương, gỗ đá cửa hàng; chọn tay, cấp thú chung | test tái hiện đỏ trước, xanh sau; regression xanh | 1,5–2,5 | mỗi việc một commit |
-| **.2 Bản đồ** | 2 khung mới, điểm neo theo loại, tên hai lối, mở 41–42 | mọi điểm tới và về được với 6 cự thú; hai lối khác hình | 2–3,5 | tắt khung bằng dữ liệu |
-| **.3 Thuần hoá** | dấu chân, cứu, dắt về, bù, mốc Lõi, theo dấu, yêu cầu chuồng mới | bản cũ không mất con nào; trễ thì mai còn; thưởng đúng một lần; **bot dồn Chuồng 3 qua được Thạch Vương** | 3–5 | tắt `trail`: 14 con tự mở như cũ |
+| **.2 Bản đồ** | 2 khung mới, điểm neo theo loại, tên hai lối, mở 41–42 | mọi điểm tới và về được với 6 cự thú; hai lối khác hình; [tiêu chí hiệu năng](B432_IMPLEMENTATION_REPORT.md#6-đề-xuất-đánh-giá-hiệu-năng-cho-2) | 2–3,5 | tắt khung bằng dữ liệu |
+| **.3 Thuần hoá** | dấu chân, cứu, dắt về, bù, mốc Lõi, theo dấu, yêu cầu chuồng mới | bản cũ không mất, không nhân đôi con nào ([ma trận migration](B432_IMPLEMENTATION_REPORT.md#7-tiêu-chí-kiểm-thử-migration-cho-3)); trễ thì mai còn; thưởng đúng một lần; **bot dồn Chuồng 3 qua được Thạch Vương** | 3–5 | tắt `trail`: 14 con tự mở như cũ |
 | **.4 Mục tiêu, thưởng** | bảng luân phiên, M/A/R, luật thưởng theo loại, thẻ, việc ngày | bảng 45 ngày đúng; D không bao giờ thành A; không lối nào hơn mọi mặt | 3,5–5,5 | tắt từng loại; luật cũ còn trong git |
-| **.5 Đêm** | sửa 7 đêm (hoặc 3 nếu trượt cửa); thoại sáng; icon nếu đạt; đo Ba Sừng (SHOULD) | không cặp đêm trùng; đúng luật nhận diện | 1–2,5 | trả `nights.json`, ẩn icon |
+| **.5 Đêm** | phần đêm **hoãn tới B4.5** (MD-27); còn đo Ba Sừng (SHOULD, MD-35 chưa duyệt) | `nights.json` không đổi | ít hơn 1–2,5, chưa ước lại | – |
 | **.6 Dạy chơi** | thoại, bàn tay, huy hiệu; mũi tên thôi ép; ẩn Nạp tới sau trùm đầu | một người lạ qua vùng 1 không cần giúp | 1–2 | gỡ commit |
 | **.7 Endgame** | ngày 46+ không cụt, thưởng đêm có trần; Sổ (SHOULD) | 10 ngày sau 45 không lỗi | 1–1,5 | dữ liệu cũ |
 | **.8 Tích hợp** | regression; bot bốn kiểu chơi; đo máy thật | mục 11 | 3–4,5 | quay về mốc gần nhất |
@@ -196,7 +197,7 @@ MUST cộng lại **18,5–31**. SHOULD (4–9 giờ) gắn vào mốc có cùng
 2. Bốn kiểu bot đi từ ngày 1 tới 55, không quảng cáo, không cửa hàng, không thua quá 5 lần liền ở một đêm. Hỏng thì **báo, không tự chỉnh số**.
 3. Bản lưu: không mất tiến trình ở mọi ca hỏng, version lạ, quay về bản cũ.
 4. Không lối nào hơn lối kia ở mọi loại thưởng trong 45 ngày.
-5. Cửa kiểm đêm có tên có kết luận rõ, đạt hay không đều ghi.
+5. Cửa kiểm đêm có tên có kết luận rõ: **đã có, không đạt**; cơ chế xét lại ở B4.5.
 6. Máy tầm thấp từ 30 FPS ở đêm 30, 37, 39, 44 (cần máy: MD-23).
 7. Một người chưa biết game qua vùng 1 và nói được vì sao chọn lối.
 8. Bảy ranh giới "không thành C" còn đúng.
@@ -211,7 +212,7 @@ Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; c
 
 | ID | Đề xuất | Lý do | Phí | Rủi ro | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|---|
-| **MD-27** ⛔ | Cho phép **đo ngắn** (12 lượt, trên bản chép) ở .0; đạt thì làm đêm có tên: 2 kiểu Dơi và Phá Rào, 7 đêm, icon đêm nay và đêm mai. Dù đạt hay không vẫn bỏ ba cặp đêm trùng và thêm câu thoại sáng | đêm hiện nay quá giống nhau nên báo trước vô nghĩa | M | không khác thấy được, khi đó bỏ | – | PENDING APPROVAL |
+| **MD-27** ⛔ | Cho phép **đo ngắn** (12 lượt, trên bản chép) ở .0; đạt thì làm đêm có tên: 2 kiểu Dơi và Phá Rào, 7 đêm, icon đêm nay và đêm mai. Dù đạt hay không vẫn bỏ ba cặp đêm trùng và thêm câu thoại sáng | đêm hiện nay quá giống nhau nên báo trước vô nghĩa | M | không khác thấy được, khi đó bỏ | – | **DEFERRED TO B4.5** (đo xong, không đạt). Hoãn toàn bộ, kể cả sửa ba cặp đêm trùng và thoại sáng |
 | **MD-28** ⛔ | Thay "lối dữ được nhiều hơn" bằng thưởng theo loại | lối dữ đang thắng mọi mặt | L | bớt 26–28% gỗ đá của người đi lối dữ | MD-04 | PENDING APPROVAL |
 | **MD-29** ⛔ | Đầu đàn lớn cho 2 Lõi, thêm ngoài lợn thường; rương lối cho 2 lượt đồ, không Lõi, không gỗ đá; mạch cho thứ kho thiếu ×2,0; hết dấu chân thì thành mạch, **không bao giờ thành đầu đàn** | mỗi nguồn một vai; tổng Lõi từ lối tối đa 16 + 3 | M | nhịp tiến hoá đổi | MD-28 | PENDING APPROVAL |
 | **MD-30** | Mua tối đa 1 rương gỗ mỗi ngày trong game, không đổi giá (thay MD-13) | không giới hạn thì săn đồ vô nghĩa | S | Vỏ Sò dư | – | PENDING APPROVAL |
@@ -249,7 +250,7 @@ Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; c
 | MD-20 | bỏ gói +9 cấp, Ngọc thiên trang trí | giữ, chốt trước khi bán thật | PENDING APPROVAL |
 | **MD-21** ⛔ | thử chép asset | **chép hẳn trên SSD, không symlink**, có tiêu chí đạt; không đạt thì tuần tự | PENDING APPROVAL |
 | MD-22, 23 | ngày 2–3 phút; chủ dự án chỉ định máy đo | giữ | PENDING APPROVAL |
-| MD-24 | vai thú, nét cự thú, luật vùng sau góp ý | **phần tối thiểu trước Alpha** (Dê, Ba Sừng, Tháp đồng, đêm có tên nếu đạt); còn lại sau góp ý | PENDING APPROVAL |
+| MD-24 | vai thú, nét cự thú, luật vùng sau góp ý | **phần tối thiểu trước Alpha** (Dê, Ba Sừng, Tháp đồng; đêm có tên hoãn B4.5); còn lại sau góp ý | PENDING APPROVAL |
 | MD-25 | bù một món trang bị | **thú chở 12/12 và Lõi mốc 4, 8, 12** (chỉ đếm con bắt bằng dấu chân), số chưa chốt | PENDING APPROVAL |
 | **MD-26** ⛔ | tắt gói, giữ quảng cáo giả lập | giữ, thêm MD-38: không cấp tài nguyên đặc biệt | PENDING APPROVAL |
 
@@ -267,7 +268,7 @@ Cắt từ trên xuống, dừng khi đủ:
 6. Mẻ cuối chuông
 7. Sổ bộ lạc
 
-Đêm có tên và icon không nằm trong danh sách này: cửa đo ở `.0` tự quyết, trượt là bỏ và bớt khoảng 1 giờ.
+Đêm có tên và icon không nằm trong danh sách này: cửa đo ở `.0` không đạt, đã hoãn tới B4.5. Việc hoãn không phải lý do để cắt thêm hệ thống B+ khác.
 
 **Không cắt:** bảo vệ bản lưu; lỗi P1; tắt gói giả; thuần hoá 14 con; luân phiên và thưởng theo loại; hạn rương gỗ và gỗ đá cửa hàng; mũi tên thôi ép; 4 hình đường; dạy chơi; Endgame không cụt; bot bốn kiểu chơi trọn chiến dịch.
 
@@ -473,7 +474,7 @@ B3.2 vẫn **PAUSED / DEFERRED**. Đánh giá ảnh hưởng tới Alpha:
 
 FACT: có công cụ đo (`tests/perf_rua.gd`) nhưng không có số nào được lưu, và cảnh đo dừng ở ngày 5. Vì vậy mọi nhận định về hiệu năng là HYPOTHESIS tới khi `.0` có mốc.
 
-Chốt chặn khi thêm nội dung: dưới 700 node vùng săn; không quá 40 mỏ; không thêm cụm quái (điểm đáng tìm dùng cụm có sẵn); tối đa 1 thú động ngoài thú đang cưỡi; làm nóng model và shader mới trước khi xuống đất.
+Chốt chặn khi thêm nội dung: dưới 700 node vùng săn (**giữ nguyên, nay chưa đạt**: vùng 3, 4, 5 có 706–728); không quá 40 mỏ; không thêm cụm quái (điểm đáng tìm dùng cụm có sẵn); tối đa 1 thú động ngoài thú đang cưỡi; làm nóng model và shader mới trước khi xuống đất.
 
 | Yêu cầu ALPHA 1 | Nay | Đóng ở |
 |---|---|---|

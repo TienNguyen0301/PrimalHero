@@ -1,0 +1,9 @@
+NHOM ["Node3D|Node3D@=564", "StaticBody3D|StaticBody3D@=80", "MultiMeshInstance3D|MultiMeshInstance3D@=76", "MeshInstance3D|MeshInstance3D@=2"]
+LUOI ["env_chop_tree.glb::ArrayMesh_lo53t=27", "env_chop_tree.glb::ArrayMesh_jt7eg=27", "env_chop_tree.glb::ArrayMesh_vr6mp=27", "ArrayMesh=21", "env_chop_rock.glb::ArrayMesh_wgck2=15", "env_chop_rock.glb::ArrayMesh_un1tf=15", "env_chop_rock.glb::ArrayMesh_dx7f5=15", "env_chop_rock.glb::ArrayMesh_84mxw=15", "env_chop_rock.glb::ArrayMesh_myluf=15", "env_chop_rock.glb::ArrayMesh_kf531=15", "env_chop_rock.glb::ArrayMesh_cf0ua=15", "env_quartz.glb::ArrayMesh_5gkav=10", "env_brazier.glb::ArrayMesh_8cfye=8", "env_ley_pillar.glb::ArrayMesh_ir5gn=5"]
+LAN 0 vat_the 4066 node 977 tai_nguyen 658 bo_nho_KB 354536
+LAN 20 vat_the 4064 node 977 tai_nguyen 658 bo_nho_KB 354550
+LAN 40 vat_the 4085 node 977 tai_nguyen 658 bo_nho_KB 355172
+LAN 60 vat_the 4099 node 977 tai_nguyen 659 bo_nho_KB 356631
+LAN 80 vat_the 4123 node 977 tai_nguyen 659 bo_nho_KB 358145
+LAN 100 vat_the 4123 node 977 tai_nguyen 659 bo_nho_KB 358145
+LAN 120 vat_the 4142 node 977 tai_nguyen 660 bo_nho_KB 359132
