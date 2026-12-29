@@ -100,14 +100,15 @@ func _xem_truoc() -> void:  # màn chọn đường, luật ngày và bản đ�
 					xau.append("ngày %d %s: mất %d mỏ lớn, hở %d chỗ trong rặng" % [Tribe.day(), r, mat, ho])
 	ok(xau.is_empty(), "%d lối: xem trước khớp bản đồ thật, rặng liền không hở %s" % [so_, xau.slice(0, 8)])
 
-func _quang(a: Vector3, b: Vector3) -> float:
+func _quang(a: Vector3, b: Vector3) -> float:  # INF khi không có đường hoặc đường dừng cách đích quá 2,6 m
 	var r := tw.guide.path(a, b); var t := 0.0
+	if r.is_empty() or _xa(r[-1], b) > 2.6: return INF
 	for i in range(1, r.size()): t += r[i - 1].distance_to(r[i])
 	return t
 func _chuyen(diem: Array, dau: Vector3) -> float:  # đi hết mỏ lớn, mỗi lần tới chỗ gần nhất, rồi về đuôi
 	var con := diem.duplicate(); var o := dau; var t := 0.0
 	while not con.is_empty():
-		var bi := 0; var bd := 1e9
+		var bi := 0; var bd := INF
 		for i in con.size(): var k := _quang(o, con[i]); if k < bd: bd = k; bi = i
 		t += bd; o = con[bi]; con.remove_at(bi)
 	return t + _quang(o, dau)
@@ -128,6 +129,7 @@ func _di_dung() -> void:  # khác biệt đi đứng thật, đo trên bản đ�
 				vong[ma] = xa; var ph := {}
 				for x in range(-30, 34): for z in range(-30, 34): for pl: Array in tw.def.paths: for i in range(1, pl.size()): if Vector2(x, z).distance_to(Geometry2D.get_closest_point_to_segment(Vector2(x, z), Vector2(pl[i - 1][0], pl[i - 1][1]), Vector2(pl[i][0], pl[i][1]))) < 2.0: ph[Vector2i(x, z)] = true
 				o_dat[ma] = ph; print("  DO   khung %-3s tới mục tiêu %5.1f m, đi hết mỏ lớn và về %5.1f m, rặng bắt vòng thêm nhiều nhất %4.1f m, đổi đường %d cặp mỏ" % [ma, toi[ma], chuyen[ma], xa, cap])
+	ok((toi.values() + chuyen.values()).all(func(q: float) -> bool: return is_finite(q)), "mọi quãng đường dùng để so đều có thật")
 	e.clear(); e.merge(cu); var tv := toi.values(); tv.sort(); var cv := chuyen.values(); cv.sort()
 	ok(tv[-1] / tv[0] >= 1.25, "quãng tới mục tiêu khác nhau: %.0f tới %.0f m" % [tv[0], tv[-1]]); ok(cv[-1] / cv[0] >= 1.10, "chuyến đi hết mỏ lớn khác nhau: %.0f tới %.0f m" % [cv[0], cv[-1]])
 	ok(vong.values().all(func(q: float) -> bool: return q >= 6.0), "khung nào cũng có rặng bắt đi vòng từ 6 m trở lên %s" % [vong]); var giong := 0.0; var cap2 := ""; var ds := o_dat.keys()

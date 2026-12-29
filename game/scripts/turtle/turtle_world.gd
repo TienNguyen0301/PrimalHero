@@ -899,7 +899,6 @@ func _bup_follow(dt: float) -> void:
 		bup.rotation.y = lerp_angle(bup.rotation.y, atan2(to.x, to.z), 0.1)
 		if to.length() < 2.6 and (guide as TurtleGuide)._alive(Tribe.guard()) == null:
 			vfx.burst(_cage.global_position + Vector3.UP, Color("#9a6a40"), 24, 6.0); Audio.sfx("bom_no", 0.6); _unblock(_cage.position); _cage.queue_free(); _cage = null; count("rescue", Tribe.captive(), 1); _bup_ap.play("Celebrate"); say.emit(Data.turtle.talk["rescue" if Tribe.captive() == "bup" else "rescue_" + Tribe.captive()], Callable())
-			_hsol.pop_back()
 		return
 	if to.length() > 14.0: bup.global_position = player.global_position + Vector3(1.0, 0, 3.0)
 	if to.length() > 1.9:
