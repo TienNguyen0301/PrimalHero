@@ -86,7 +86,9 @@ func show_screen(n: String) -> void:
 		"tasks": _show(Late.make("turtle/tasks_screen"))
 		"event": var ev: Variant = Late.make("turtle/tasks_screen"); ev.view = "event"; _show(ev)
 		"offer": _show(Late.make("turtle/offer_screen"))
-		"gift", "topup": _first = "day" if n == "gift" else "pack"; show_screen("shop")
+		"gift", "topup":
+			if n == "topup" and bool(Data.shop.sell) and not Tribe.done(): return  # quầy Nạp mở sau trùm đầu; tắt mua gói thì đó là quầy Đổi, mở từ đầu
+			_first = "day" if n == "gift" else "pack"; show_screen("shop")
 		"profile": _show(Late.make("ui/profile_screen"))
 		"turtle":
 			var t: Variant = Late.make("turtle/turtle_screen"); t.on_change = tw.dress_turtle; t.on_beast = tw.swap_beast; t.on_lay = (func() -> void: _switch("lay")); t.can_move = tw.can_rearrange(); _show(t)

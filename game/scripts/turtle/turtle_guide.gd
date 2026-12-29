@@ -30,12 +30,18 @@ func pick() -> Dictionary:
 				if not e.health.dead and e.flat_dist(p) < bd: bd = e.flat_dist(p); best = e
 			var foe := best as NightEnemy; var at := foe.top - foe.out * 1.2 if foe and foe.hidden_now else (best.global_position if best else p)  # đang leo thì đứng đợi ở trong mép, ngoài mép không có lối
 			return {"p": at * Vector3(1, 0, 1), "e": best} if best and bd > 5.5 and not best.def.get("boss", false) else {}
-		if Tribe.stage() >= 2:  # có dân đi làm rồi hẵng tính việc khác
-			for id: String in ["home", "lumber", "quarry"]:
-				if Tribe.lv(id) == 0 and Tribe.affordable(id) and tw.has_plot(id): return {"p": tw.plot_pos(id), "plot": id, "text": "Xây %s" % String(Tribe.bld(id).name).to_lower()}
-		for id: String in ["home", "lumber", "quarry", "tower", "fence", "store", "pen", "kitchen", "spire", "bench"] if Tribe.lv("bench") >= 3 else ["bench", "tower", "fence", "store", "home", "pen", "lumber", "quarry", "kitchen", "spire"]:
-			if tw.has_plot(id) and Tribe.shown(id) and not Tribe.full(id) and Tribe.affordable(id):
-				return {"p": tw.plot_pos(id), "plot": id, "text": "Rèn đồ mới" if Tribe.forging(id) else ("Sửa %s" if Tribe.broken(id) else ("Xây %s" if Tribe.lv(id) == 0 else "Nâng %s")) % String(Tribe.bld(id).name).to_lower()}
+		if Tribe.stage() >= 2:  # từ vùng 2 không ép thứ tự xây: chỉ ô mới mở hoặc đang hỏng gần nhất mà đủ đồ, việc nâng cấp để người chơi tự chọn
+			var near := ""; var md := 1e9
+			for q: Dictionary in tw._plots:
+				var id: String = q.id
+				if (Tribe.lv(id) == 0 or Tribe.broken(id)) and Tribe.affordable(id):
+					var m := tw.plot_pos(id).distance_to(p)
+					if m < md: md = m; near = id
+			if near != "": return {"p": tw.plot_pos(near), "plot": near, "text": ("Sửa %s" if Tribe.broken(near) else "Xây %s") % String(Tribe.bld(near).name).to_lower()}
+		else:
+			for id: String in ["home", "lumber", "quarry", "tower", "fence", "store", "pen", "kitchen", "spire", "bench"] if Tribe.lv("bench") >= 3 else ["bench", "tower", "fence", "store", "home", "pen", "lumber", "quarry", "kitchen", "spire"]:
+				if tw.has_plot(id) and Tribe.shown(id) and not Tribe.full(id) and Tribe.affordable(id):
+					return {"p": tw.plot_pos(id), "plot": id, "text": "Rèn đồ mới" if Tribe.forging(id) else ("Sửa %s" if Tribe.broken(id) else ("Xây %s" if Tribe.lv(id) == 0 else "Nâng %s")) % String(Tribe.bld(id).name).to_lower()}
 		return {"p": tw.exit_pos(), "text": "Xuống đất săn đồ"}
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}
