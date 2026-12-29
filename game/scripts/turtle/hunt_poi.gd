@@ -191,8 +191,8 @@ func on_board(carried: bool) -> void:  # lên lưng; carried = bị chim cõng v
 	if over or q.is_empty(): return
 	if carried: _end(); return
 	if not freed(): return  # chưa cứu xong: xuống lại còn đi tiếp được
-	var id := String(q.id); var name_ := _name(); _end()
-	if Progress.tame(id): done.emit("trail", id); Progress.toast.emit("%s đã về đàn!" % name_, String(q.icon))
+	var id := String(q.id); _end()
+	if Progress.tame(id): done.emit("trail", id)  # tame tự báo bằng thẻ thưởng
 func on_late() -> void:
 	if not over and not q.is_empty(): _end()
 
