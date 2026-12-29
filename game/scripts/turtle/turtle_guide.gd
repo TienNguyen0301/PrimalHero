@@ -39,7 +39,7 @@ func pick() -> Dictionary:
 		return {"p": tw.exit_pos(), "text": "Xuống đất săn đồ"}
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}
-	if tw.poi:  # thú không chiếm chỗ trong bao, nên đi trước cả câu nhắc bao đầy
+	if tw.poi:  # thú, rương, đầu đàn không chiếm chỗ trong bao, nên đi trước cả câu nhắc bao đầy (mạch thì tự nhường)
 		var a := tw.poi.aim()
 		if not a.is_empty(): return a
 	var g := tw.goal_now()
@@ -52,6 +52,7 @@ func pick() -> Dictionary:
 		"gather": return tw.nearest_node(g.target, p)
 		"rescue": return {"p": tw.cage_pos()} if _alive(Tribe.guard()) == null else _enemy(Tribe.guard())
 		"chest", "heart", "trader", "ruin": return {"p": tw.special_pos(g.type)}
+		"poi": return {"text": tw.def.get("after", "")}  # hết mục tiêu để chỉ (đã hỏng hoặc đi mất): chỉ còn lời nhắc
 	return {}
 
 func _enemy(kind: String) -> Dictionary:  # hết quái cần hạ thì chỉ sang gỗ đá gần nhất trong lúc chờ bầy mới, không chỉ vào chính hero
