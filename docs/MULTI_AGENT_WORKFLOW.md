@@ -1,6 +1,6 @@
 # Quy trình phát triển Multi-Agent
 
-Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: đã chạy lần đầu ở B4.3.1 ngày 29/12/2026** (6 agent phân tích và 1 lượt review), chờ duyệt thiết kế. Phần viết code (mục 5) chưa chạy. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
+Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: đã chạy lần đầu ở B4.3.1 ngày 29/12/2026** (6 agent phân tích và 1 lượt review); lượt R1 cùng ngày thêm 3 agent và 1 lượt review. Chờ duyệt thiết kế. Phần viết code (mục 5) chưa chạy. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
 
 ## 1. Môi trường thực tế (kiểm ngày 29/12/2026)
 
@@ -49,10 +49,22 @@ Baseline SHA của mọi agent: `65bcf4a60535d7fd66f05ba711243eef577dba67`. Mọ
 
 **Kinh nghiệm sau lần chạy đầu:**
 
-- Token và thời gian từng agent: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md) mục 13.
+- Token và thời gian từng agent: lượt A–F ở Master Design bản `c2605b2` mục 13; lượt R1 ở [Master Design](B43_MASTER_DESIGN_PROPOSAL.md) phụ lục P9.
 - Agent `general-purpose` có quyền ghi rộng; giao một bản chụp chỉ đọc và một file đầu ra, xong thì Lead kiểm `git diff`.
 - Quyết định cũ của chủ dự án phải nằm trong lời giao việc. Thiếu một dòng (không hiện chữ hướng dẫn) đã làm agent E đề xuất trái.
 - Trước khi agent viết code chạy song song: đặt `XDG_DATA_HOME` riêng cho từng agent, vì mọi worktree dùng chung thư mục save `primal-hero`.
+
+### Lượt R1 (phương án B+), 29/12/2026
+
+Baseline `c2605b2`. Ba agent Sonnet chạy song song, chỉ đọc, báo cáo để ngoài repo; Lead tổng hợp, kiểm lại dẫn chứng, viết tài liệu; một lượt `advanced-reviewer` Opus phản biện.
+
+| | Nhiệm vụ | Kết quả nằm ở |
+|---|---|---|
+| G | Bản đồ, farm, chọn đường, luân phiên | `docs/b43/GAMEPLAY_DEPTH_BPLUS.md` mục 3, 4, 9 |
+| H | 21 thú, 6 cự thú, vật phẩm, làng | cùng file, mục 5–8 |
+| I | Kinh tế, bản lưu, quảng cáo, phạm vi, giờ | `docs/b43/BPLUS_ECONOMY_AND_RISK.md` |
+
+Kinh nghiệm: cho agent **quyền bác khung của Lead kèm căn cứ** đã loại được bốn lựa chọn giả trước khi viết thiết kế. Lượt phản biện vẫn tìm ra bốn lỗi chặn mà cả ba agent và Lead bỏ sót, đều do **không đối chiếu ý tưởng với log bot và dữ liệu cửa hàng**. Lần sau giao rõ việc đó ngay từ lượt phân tích.
 
 ## 4. Quy tắc khi phân tích (B4.3.1)
 

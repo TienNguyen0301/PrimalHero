@@ -21,11 +21,12 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `524ce5a` | B3.2 D1: lực cháy, độc theo từng nguồn | `git show 524ce5a -- game` |
 | `094f660` | B3.2 D8: mô tả bàn chế tạo | `git show 094f660 -- game` |
 | `65bcf4a` | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 65bcf4a -- game tools` |
-| đầu nhánh | **B4.3.1: phân tích và thiết kế, chỉ có tài liệu.** Chờ duyệt | `git diff --stat 65bcf4a HEAD` (không có `game/`, `tools/`) |
+| `c2605b2` | B4.3.1: phân tích và thiết kế phương án B, chỉ có tài liệu | `git diff --stat 65bcf4a c2605b2` |
+| đầu nhánh | **B4.3.1-R1: thiết kế phương án B+, chỉ có tài liệu.** Chờ duyệt | `git diff --stat c2605b2 HEAD` (không có `game/`, `tools/`) |
 
-**Đang chờ duyệt:** thiết kế B4.3.1, xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 8.
+**Đang chờ duyệt:** thiết kế B4.3.1-R1 (B+), xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
-Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19. **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
+Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 
@@ -54,11 +55,20 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 
 - **B3.2:** `combat/` (`projectile.gd`, `status_set.gd`, `health.gd`, `cloud.gd`, `skill_fx.gd`), `turtle/turtle_world.gd`, `mount_perk.gd`, `data/weapons.json`, `data/buildings.json`, `tools/vu_khi.py`, `tests/test_b32.gd`.
 
-### Kiểm nhanh B4.3.1
+### Kiểm nhanh B4.3.1-R1 (phương án B+)
 
 1. Không đổi gameplay: `git diff --stat 65bcf4a HEAD -- game tools` phải rỗng.
-2. Đọc [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md): mục 0 (tóm tắt), 4 (thiết kế), 7 (roadmap), 8 (26 quyết định, duyệt theo mã MD-xx; ⛔ là phải chốt trước khi viết code).
-3. Sáu báo cáo agent và biên bản review: `docs/b43/`. Báo cáo A–F là ý kiến từng agent; chỗ nào khác nhau thì theo Master.
+2. Đọc [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 1 (tóm tắt), 3 (khác bản B), 12 (40 quyết định, ⛔ phải chốt trước khi viết code).
+3. Rồi [chiều sâu gameplay](docs/b43/GAMEPLAY_DEPTH_BPLUS.md) mục 2 (ngày nối đêm) và 3 (luân phiên); [bốn kiểu chơi](docs/b43/PLAYER_STRATEGY_PROFILES.md) mục 2, 3; [kinh tế, rủi ro](docs/b43/BPLUS_ECONOMY_AND_RISK.md) mục 1.5 (cửa hàng), 3 (bản lưu).
+4. Dựng lại số: `python3 docs/b43/mo_hinh_bplus/bon_kieu_choi.py` từ gốc repo (chỉ đọc `game/data`).
+5. Soi kỹ các tiền đề đọc từ code: `turtle_world.gd` `_on_back` (lên lưng lúc hoàng hôn là vào đêm ngay), `night_enemy.gd` (dơi bay qua rào), `tribe.gd` `_harder`, `save_store.gd` `load_save` và `save`, `turtle_world.gd:422-441` (ba cổng chung máu rào), `shop.json` `deal` (bán gỗ, đá mỗi ngày).
+6. Phản biện và cách xử lý: [REVIEW_BPLUS_DESIGN](docs/b43/REVIEW_BPLUS_DESIGN.md). **Phần sửa sau phản biện chưa được review lại**, nên soi kỹ nhất: đêm Phá Rào, mạch theo kho, MD-03, MD-30, MD-40.
+
+### Kiểm nhanh B4.3.1 (bản B, đã thay)
+
+1. Không đổi gameplay: `git diff --stat 65bcf4a HEAD -- game tools` phải rỗng.
+2. Bản B nguyên văn: `git show c2605b2:docs/B43_MASTER_DESIGN_PROPOSAL.md`. Số mục ở các dòng dưới là của bản đó.
+3. Sáu báo cáo agent và biên bản review: `docs/b43/`. Báo cáo A–F là ý kiến từng agent; chỗ nào khác nhau thì theo Master mới.
 4. Nên soi kỹ: lối an toàn có thú và lối dữ có rương (4.2, MD-04, MD-25); chuyển đổi save không tăng `VERSION` (7.4); lỗi nhân Ngọc và mất chiến thắng cuối (8.3), mới đọc code, chưa tái hiện.
 
 ### Kiểm nhanh B3.2

@@ -1,13 +1,13 @@
 # B4.3 — Vật phẩm, săn đồ, sưu tầm, map: phạm vi nghiên cứu
 
-Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: B4.3.1 đã phân tích và thiết kế xong ngày 29/12/2026, chờ duyệt** tại [B43_MASTER_DESIGN_PROPOSAL.md](B43_MASTER_DESIGN_PROPOSAL.md). Tài liệu này giữ nguyên phạm vi nghiên cứu ban đầu.
+Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: B4.3.1-R1 (phương án B+) xong ngày 29/12/2026, chờ duyệt** tại [B43_MASTER_DESIGN_PROPOSAL.md](B43_MASTER_DESIGN_PROPOSAL.md). Tài liệu này giữ nguyên phạm vi nghiên cứu ban đầu.
 
 Điều kiện bắt đầu B4.3.2: chủ dự án và ChatGPT duyệt các quyết định MD-xx trong Master Design.
 
 ## 1. Thứ tự roadmap
 
 1. B3.2: ổn định nền tảng combat. **PAUSED / DEFERRED** 29/12/2026: code đã vào, phần đo cân bằng còn lại chuyển B5 → ChatGPT kiểm tra nhanh.
-2. **B4.3.1: Multi-Agent phân tích và thiết kế. Không sửa gameplay** → ChatGPT và chủ dự án duyệt thiết kế.
+2. **B4.3.1 và R1 (phương án B+): Multi-Agent phân tích và thiết kế. Không sửa gameplay** → ChatGPT và chủ dự án duyệt thiết kế.
 3. **B4.3.2: Multi-Agent triển khai phần gameplay được duyệt.**
 4. B4.4: hoàn thiện trải nghiệm sản phẩm.
 5. B4.5: cân bằng sơ bộ, kiểm tra khả năng hoàn thành chiến dịch.
