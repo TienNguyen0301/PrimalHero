@@ -572,13 +572,19 @@ func village_hp() -> int: return Tribe.fence_hp() + tent_hp()
 
 # --- thú cưỡi ---
 func mount_owned(id: String) -> bool: return s.mounts.has(id) or Tribe.mount_open(id)
-func tame(id: String) -> bool:  # nơi duy nhất nhận thú bắt bằng dấu chân; ghi xuống đĩa cùng ảnh chụp buổi sáng
-	if not Data.mounts.items.has(id) or mount_owned(id): return false
-	s.mounts[id] = 1; s.news = int(s.news) + 1
-	if Tribe.by_trail(id) and not id in s.rua.tamed: s.rua.tamed.append(id)
+func tame(id: String) -> bool:  # nơi duy nhất nhận thú bắt bằng dấu chân. Đàn, dấu đã bắt, ví, huy hiệu đổi trong một lượt nên cùng xuống đĩa ở mốc sáng, không ghi giữa ngày
+	if not bool(Data.poi.on.trail) or not Data.mounts.items.has(id) or not Tribe.by_trail(id) or not Tribe.mount_cond(id) or mount_owned(id): return false
+	var cur := mount_id(); s.mounts[id] = 1; s.news = int(s.news) + 1; s.seen["new:" + id] = true
+	if s.mount != "off" and not s.rua.mount_pick and _faster(id, cur): s.mount = id  # chưa từng chọn tay thì theo luật nhanh hơn, như new_mounts
+	if not id in s.rua.tamed: s.rua.tamed.append(id); _tame_pay(id)  # đã có trong tamed thì đã thưởng rồi
 	stats_changed.emit(); return true
-func trail_set(id: String) -> bool:  # chọn con để theo dấu, có hiệu lực từ sáng hôm sau
-	if not Data.mounts.items.has(id) or not Tribe.by_trail(id) or mount_owned(id): return false
+func _tame_pay(id: String) -> void:  # MD-25: thú chở đồ về, thêm Lõi ở các mốc số con đã bắt bằng dấu chân (số trong mounts.json)
+	var q: Dictionary = Data.mounts.tame; var d: Dictionary = Data.mounts.items[id]; var n: int = s.rua.tamed.size(); var core := int(q.core) if float(n) in q.core_at else 0
+	reward({"wood": int(q.wood), "stone": int(q.stone), "core": core})
+	loot.emit(d.icon, "Thuần được %s" % d.name, "Chở về +%d gỗ, +%d đá" % [int(q.wood), int(q.stone)] + ("" if core == 0 else ", +%d Lõi Thú (đủ %d con)" % [core, n]), UiKit.tier_hue(UiKit.WP + int(d.tier)))
+func trail_set(id: String) -> bool:  # chọn con để theo dấu (phải đủ điều kiện), có hiệu lực từ sáng hôm sau
+	if not Data.mounts.items.has(id) or not Tribe.by_trail(id) or not Tribe.mount_cond(id) or mount_owned(id): return false
+	trail_dawn()  # hôm nay chưa chốt (vừa bật công tắc giữa ngày) thì chốt trước, kẻo đổi ngay hôm nay
 	s.rua.trail = id; return true
 func trail_next() -> String:  # con đang theo dấu; chưa chọn thì con đầu tiên đủ điều kiện mà chưa có; "" khi công tắc tắt hoặc hết con
 	if not bool(Data.poi.on.trail): return ""

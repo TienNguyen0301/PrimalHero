@@ -84,10 +84,23 @@ func _gears() -> void:
 		var d := Data.gear_item(id); var own: bool = Progress.s.gear.has(id); var b := tile(Data.icon(d.icon), UiKit.WP + int(d.tier), Progress.sub_lv(id) if own else 0, Progress.worn(id) == id, own, Progress.can_up("gear", id), func() -> void: _info("gear", id), _cs()); b.name = "gr_" + id; _put(g, b)
 
 func _mounts() -> void:
+	var hn := Progress.trail_today(); var mai := Progress.trail_next()  # công tắc dấu chân tắt thì cả hai đều rỗng
+	if hn != "" or mai != "": _trail_strip(hn, mai)
 	var g := grid(5)
 	for id: String in Data.mounts.items:
 		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var b := tile(Data.icon(d.icon), UiKit.WP + int(d.tier), Progress.mount_lv() if own else 0, Progress.mount_id() == id, own, own and Progress.can_up("mount", id), func() -> void: _info("mount", id), _cs()); _put(g, b)
 		if own and Progress.s.seen.has("new:" + id): badge(b, "!")  # thú mới về, chưa xem thẻ
+		if id == mai or id == hn: _paw(b, id, id == mai)
+
+func _trail_strip(hn: String, mai: String) -> void:  # con đang theo dấu; đổi con thì tách rõ hôm nay và ngày mai
+	var p := PanelContainer.new(); p.name = "theo_dau"; p.add_theme_stylebox_override("panel", UiKit.box(UiKit.INK, 26, 0, UiKit.CREAM, 14)); p.mouse_filter = Control.MOUSE_FILTER_IGNORE; body.add_child(p); var r := UiKit.row(20); p.add_child(r)
+	var l: Array = [["Đang theo dấu", mai]] if hn == mai else [["Hôm nay", hn], ["Ngày mai", mai]].filter(func(q: Array) -> bool: return q[1] != "")
+	for q: Array in l:
+		var h := UiKit.row(12); h.size_flags_horizontal = Control.SIZE_EXPAND_FILL; r.add_child(h); var d: Dictionary = Data.mounts.items[q[1]]; var i := UiKit.icon("lock", 100); i.texture = Data.icon(d.icon); h.add_child(i)
+		var v := UiKit.col(0); v.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_child(v); v.add_child(UiKit.label(q[0], 30, UiKit.SOFT, UiKit.bold)); v.add_child(UiKit.one(d.name, 40, 340.0, UiKit.CREAM, UiKit.bold, false))
+
+func _paw(b: Control, id: String, next: bool) -> void:  # dấu chân trên ô: con theo từ mai rõ, con chỉ còn hôm nay thì mờ
+	var i := UiKit.icon("paw", 58); i.name = "dau_" + id; i.position = Vector2(6, 6); i.size = Vector2(58, 58); i.modulate.a = 1.0 if next else 0.5; b.add_child(i)
 
 func _skins() -> void:
 	var g := grid(4)
@@ -107,8 +120,9 @@ func _info(slot: String, id: String) -> void:
 		var d: Dictionary = Data.mounts.items[id]; var own: bool = id in Tribe.mounts(); var lv := Progress.mount_lv(); Progress.s.seen.erase("new:" + id); var k := 1.0 + float(Data.mounts.dmg_per) * (lv - 1); L = [["Chạy nhanh hơn", "%d%%" % roundi((float(d.speed) + float(Data.mounts.speed_per) * (lv - 1) - 1.0) * 100), UiKit.CREAM], ["Mỗi cú húc", str(roundi((float(d.dmg) + float(d.per) * int(Progress.s.level)) * k)), UiKit.CREAM]]
 		if float(d.armor) > 0.0: L.append(["Giáp lúc cưỡi", "+%d" % roundi(float(d.armor) * k), UiKit.CREAM])
 		if own: L.append(["Cấp thú", "Dùng chung cả đàn", UiKit.CREAM])
+		if not own and Tribe.by_trail(id) and bool(Data.poi.on.trail): _follow(A, id)
 		if own: A.append(big_button("Cho nghỉ" if Progress.mount_id() == id else "Cưỡi", func() -> void: Progress.ride("off" if Progress.mount_id() == id else id); Audio.sfx("ui_mua"); rebuild(), UiKit.RED if Progress.mount_id() == id else UiKit.MOSS)); _up(A, "mount", id)
-		popup(Data.icon(d.icon), UiKit.WP + int(d.tier), d.name, "Bậc %d · Cấp %d/%d" % [int(d.tier), lv, int(Data.mounts.max)] if own else "Bậc %d · Chưa có" % int(d.tier), String(d.desc) + ("" if own else "\nCách có: " + String(d.need)), L, A); return
+		popup(Data.icon(d.icon), UiKit.WP + int(d.tier), d.name, "Bậc %d · Cấp %d/%d" % [int(d.tier), lv, int(Data.mounts.max)] if own else "Bậc %d · Chưa có" % int(d.tier), String(d.desc) + ("" if own else "\nCách có: " + Tribe.mount_how(id)), L, A); return
 	if slot == "wp" or slot in ["stone", "b1", "b2"]:
 		var d := Data.weapon(id); var own: bool = Progress.s.weapons.has(id); var to: String = pick if pick in ["stone", "b1", "b2"] else ""; var cur: String = Progress.s.load.get(to, ""); var dm := float(d.base_damage) * Progress.weapon_mult(id); L.append(["Sát thương mỗi phát", str(roundi(dm)), UiKit.CREAM])
 		if cur != "" and cur != id: var diff := roundi(dm - float(Data.weapon(cur).base_damage) * Progress.weapon_mult(cur)); L[0][1] += "  (%s%d so với %s)" % ["+" if diff >= 0 else "", diff, String(Data.weapon(cur).name).to_lower()]; L[0][2] = good if diff >= 0 else bad
@@ -141,6 +155,9 @@ func _skill_box(w: String, own: bool) -> Control:  # khối kỹ năng nằm tro
 		r.add_child(b)
 		if sp > 0 and lv < top_lv: badge(b, str(sp))
 	v.add_child(UiKit.wrap(UiKit.label(String(d.desc) + (". Đang dùng" if Progress.main_weapon() == w else ". Cầm chính thì tự tung"), 29, UiKit.SOFT))); return p
+func _follow(A: Array, id: String) -> void:  # chưa đủ điều kiện thì nút vẫn bấm được, báo còn thiếu gì
+	if Progress.trail_next() == id: A.append(big_button("Đang theo dấu", func() -> void: pass, UiKit.MOSS, true)); return
+	var b := big_button("Theo dấu", func() -> void: _done(Progress.trail_set(id))); var why := Tribe.mount_lack(id); A.append(b if why == "" else block(b, why))
 func _up(A: Array, kind: String, id: String) -> void:
 	if kind in ["weapon", "gear"] and Progress.at_edge(id): A.append(evolve_button(id, func() -> void: _done(Progress.evolve(id)); _info("wp" if kind == "weapon" else kind, id))); return
 	var c := Progress.up_cost(kind, id); A.append(big_button("Cấp tối đa", func() -> void: pass, UiKit.AMBER, true) if c.is_empty() else pay_button("Nâng cấp", c, func() -> void: _done(Progress.level_item(kind, id)); _quiet = true; _info("wp" if kind == "weapon" else kind, id)))

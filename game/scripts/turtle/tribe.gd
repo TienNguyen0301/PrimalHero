@@ -388,6 +388,18 @@ static func mount_cond(id: String) -> bool:  # đủ điều kiện có con này
 	return on("mount") and lv("pen") >= pen and (not m.has("flag") or d().flags.has(m.flag))
 static func by_trail(id: String) -> bool: return Data.mounts.items[id].has("trail")  # ghi rõ trong mounts.json, không suy từ cấp chuồng. 14 con đi tìm bằng dấu chân; 7 con còn lại đến theo cốt truyện
 static func mount_open(id: String) -> bool: return mount_cond(id) and not (by_trail(id) and bool(Data.poi.on.trail))  # đủ điều kiện là tự về; công tắc dấu chân tắt thì cả 21 con đều vậy
+static func _pen_word(lv_: int) -> String: return "Xây Chuồng thú" if lv_ <= 1 else "Chuồng thú cấp %d" % lv_
+static func _boss_word(id: String) -> String: return String(Data.mounts.items[id].need).get_slice(", Chuồng", 0)  # "Hạ <trùm>" đứng đầu câu need
+static func mount_how(id: String) -> String:  # chữ "Cách có": công tắc tắt hay thú cốt truyện thì đúng câu need, thú dấu chân thì theo bảng chuồng mới
+	var m: Dictionary = Data.mounts.items[id]
+	if not by_trail(id) or not bool(Data.poi.on.trail): return String(m.need)
+	return "%s. Theo dấu chân để bắt" % (_pen_word(int(m.trail)) if not m.has("flag") else "%s, %s" % [_boss_word(id), _pen_word(int(m.trail))])
+static func mount_lack(id: String) -> String:  # thú dấu chân còn thiếu gì mới theo dấu được, "" là đủ
+	var m: Dictionary = Data.mounts.items[id]; var o: Array[String] = []; var pen := int(m.get("trail", 0))
+	if lv("pen") < pen: o.append("xây Chuồng thú" if pen == 1 else _pen_word(pen))
+	if m.has("flag") and not d().flags.has(m.flag): var b := _boss_word(id); o.append(b.left(1).to_lower() + b.substr(1))
+	if o.is_empty(): return "" if mount_cond(id) else "Chưa mở"
+	return "Còn thiếu: " + ", ".join(o)
 static func mounts() -> Array: return Data.mounts.items.keys().filter(Progress.mount_owned)  # thú đang sở hữu
 # --- khung B4.3: ngày này có gì, đêm này kiểu gì. Chưa bật gì thì trả rỗng ---
 static func plan_day(_day: int) -> Dictionary: return {}  # {day, kinds: hai loại mục tiêu, mat: wood|stone, slot: ô rương}; hàm thuần theo ngày, không gọi số ngẫu nhiên chung. Bảng luân phiên thuộc B4.3.2.4
