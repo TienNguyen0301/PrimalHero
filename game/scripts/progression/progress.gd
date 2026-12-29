@@ -582,6 +582,7 @@ func _tame_pay(id: String) -> void:  # MD-25: thú chở đồ về, thêm Lõi 
 	var q: Dictionary = Data.mounts.tame; var d: Dictionary = Data.mounts.items[id]; var n: int = s.rua.tamed.size(); var core := int(q.core) if float(n) in q.core_at else 0
 	reward({"wood": int(q.wood), "stone": int(q.stone), "core": core})
 	loot.emit(d.icon, "Thuần được %s" % d.name, "Chở về +%d gỗ, +%d đá" % [int(q.wood), int(q.stone)] + ("" if core == 0 else ", +%d Lõi Thú (đủ %d con)" % [core, n]), UiKit.tier_hue(UiKit.WP + int(d.tier)))
+func route_pay(_kind: String) -> Array: return []  # thưởng lối R, A đúng một lần mỗi ngày; trả danh sách hình cho bay về hero
 func trail_set(id: String) -> bool:  # chọn con để theo dấu (phải đủ điều kiện), có hiệu lực từ sáng hôm sau
 	if not Data.mounts.items.has(id) or not Tribe.by_trail(id) or not Tribe.mount_cond(id) or mount_owned(id): return false
 	trail_dawn()  # hôm nay chưa chốt (vừa bật công tắc giữa ngày) thì chốt trước, kẻo đổi ngay hôm nay

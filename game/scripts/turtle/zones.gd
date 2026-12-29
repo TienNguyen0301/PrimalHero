@@ -60,7 +60,7 @@ func hunt(day: Dictionary) -> void:
 	for q: Array in _ns:
 		var small := float(q[3]) <= 3.0; var n := Harvest.make(self, q[0], Vector3(q[1], 0, q[2]), rng.randf() * TAU, (rng.randf_range(0.62, 0.80) if small else 0.72 + 0.02 * float(q[3])) if q[0] == "wood" else (rng.randf_range(0.92, 1.06) if small else 1.02 + 0.03 * float(q[3])), 0.45 if q[0] == "wood" else (0.66 if small else 0.88), cave)
 		var lk: Array = th.get("leaf" if q[0] == "wood" else "rock", [0.80, 1.0, 0.74] if q[0] == "wood" else [1, 1, 1]); n.tint = Color.WHITE.lerp(Color(lk[0], lk[1], lk[2]), 0.65 if q[0] == "wood" else 0.25)
-		(w as TurtleWorld).add_node(q[0], n, roundi(float(q[3]) * float(day.get("mult", 1.0))))
+		(w as TurtleWorld).add_node(q[0], n, Tribe.node_n(day, q[0], float(q[3])))
 	_work()
 	if cave: _cave(day); return
 	if th.get("kit", "") == "fire": _fire(day); return

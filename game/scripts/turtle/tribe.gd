@@ -91,7 +91,7 @@ static func foe_hp(o: Dictionary) -> float:  # tổng máu quái của một l�
 	return t
 static func loot_n(o: Dictionary) -> int:  # tổng gỗ đá mọc sẵn, làm tròn từng mỏ đúng như lúc dựng bản đồ
 	var t := 0
-	for z: Array in o.nodes: t += roundi(float(z[3]) * float(o.get("mult", 1.0))) if z[0] in ["wood", "stone"] else 0
+	for z: Array in o.nodes: t += node_n(o, z[0], float(z[3])) if z[0] in ["wood", "stone"] else 0
 	return t
 static func _harder(o: Dictionary, safe: Dictionary, kinds: Array) -> void:  # lối dữ ngày nào cũng hơn lối an toàn: quái khoẻ hơn ít nhất foe lần, gỗ đá gấp loot lần
 	var R: Dictionary = Data.turtle.risk; var need := foe_hp(safe) * float(R.foe); var i := 0
@@ -402,7 +402,16 @@ static func mount_lack(id: String) -> String:  # thú dấu chân còn thiếu g
 	return "Còn thiếu: " + ", ".join(o)
 static func mounts() -> Array: return Data.mounts.items.keys().filter(Progress.mount_owned)  # thú đang sở hữu
 # --- khung B4.3: ngày này có gì, đêm này kiểu gì. Chưa bật gì thì trả rỗng ---
-static func plan_day(_day: int) -> Dictionary: return {}  # {day, kinds: hai loại mục tiêu, mat: wood|stone, slot: ô rương}; hàm thuần theo ngày, không gọi số ngẫu nhiên chung. Bảng luân phiên thuộc B4.3.2.4
+# B4.3.2.4: kế hoạch ngày là nguồn duy nhất cho thẻ chọn đường, bản đồ và phần thưởng. Loại lối: D dấu chân, M mạch, R rương, A đầu đàn lớn.
+static func econ() -> bool: return ["vein", "alpha", "chest"].all(func(k: String) -> bool: return bool(Data.poi.on.get(k, false)))  # thiếu một công tắc là cả ngày theo luật safe/danger cũ; trail độc lập
+static func plan_day(_day: int) -> Dictionary: return {}  # {day, kinds: {safe, danger}, mat: wood|stone, slot: ô rương, "" là không còn ô nào nhận}; ngày một lối thì kinds = {}. Hàm thuần theo ngày và bản lưu, không gọi số ngẫu nhiên chung. {} khi econ() tắt
+static func today() -> Dictionary:  # kế hoạch đã chốt sáng nay; chưa chốt (test, bản cũ) thì tính tại chỗ, không ghi
+	if not econ(): return {}
+	var t: Variant = d().get("today"); return t if t is Dictionary and t.has("kinds") and int(t.get("day", 0)) == day() else plan_day(day())
+static func kind_of(route: String) -> String: return String((today().get("kinds", {}) as Dictionary).get(route, ""))  # "" = không có mục tiêu
+static func set_today() -> void:  # gọi mỗi sáng sau mọi quà và sau trail_dawn. Mở lại cùng ngày giữ kế hoạch cũ, trừ khi công tắc dấu chân vừa tắt làm lối D không còn thú
+	var t := today(); d()["today"] = plan_day(day()) if (t.get("kinds", {}) as Dictionary).values().has("D") and Progress.trail_today() == "" else t
+static func node_n(o: Dictionary, kind: String, n: float) -> int: return roundi(n * float(o.get("mult", 1.0)) * float((o.get("mats", {}) as Dictionary).get(kind, 1.0)))  # số món thật của một mỏ: mult chung, mats riêng gỗ và đá (lối mạch)
 static func night_kind(day_: int) -> String:  # "" | bat | fence | boss
 	if day_ == day() and boss_night(): return "boss"
 	return String((Data.nights.get("named", {}) as Dictionary).get(str(script_day() + day_ - day()), ""))

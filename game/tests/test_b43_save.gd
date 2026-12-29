@@ -75,7 +75,7 @@ func _ban_moi_hon() -> void:
 	_xoa(); var st := SaveStore.new(SV); ghi(SV, v4); ok(not st.save(SaveStore.fresh()) and doc(SV) == v4, "chưa nạp mà ghi thẳng cũng không đè được bản mới hơn")
 
 func _khoa_sai() -> void:
-	var dung := {"tame_v": 1, "trail": "goat", "tamed": ["goat"], "today": {"day": 4, "kinds": ["trail", "vein"], "mat": "wood", "slot": "hat"}, "mount_pick": true}
+	var dung := {"tame_v": 1, "trail": "goat", "tamed": ["goat"], "today": {"day": 4, "kinds": {"safe": "D", "danger": "M"}, "mat": "wood", "slot": "hat"}, "mount_pick": true}
 	var d := SaveStore.fresh(); d.rua.merge(dung, true); var o := SaveStore.validate(JSON.parse_string(JSON.stringify(d)))
 	ok(o.rua.trail == "goat" and o.rua.tamed == ["goat"] and o.rua.mount_pick == true and o.rua.today.get("mat", "") == "wood" and o.rua.today.day is int, "khoá mới đúng kiểu thì giữ nguyên")
 	for sai: Variant in [null, 7, -3.5, "abc", "", [], [1, null, {"a": 1}], {}, {"x": []}, true]:

@@ -495,7 +495,7 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 	_allies(); _settle()
 	player.set_mount(false); _set_hunter()
 	if not first: player.global_position = BACK + spot("mid", Vector3(0, 0, 2.2)); player.combat.cancel()  # ngày mới đứng giữa làng, không kẹt sau rào vừa dựng lại
-	Tribe.roll_event(); _met_trader = false; Tribe.d()["today"] = Tribe.plan_day(Tribe.day())
+	Tribe.roll_event(); _met_trader = false
 	if not quiet: Progress.open_gate(); Progress.unlock_weapons()  # thưởng mở bậc để dành đúng sáng hôm sau
 	Tribe.d().route = ""; Progress.s.hp = -1; player.health.dead = false; player.health.hp = player.health.max_hp; player.health.changed.emit()
 	if _built.has("fence"): _built.fence.key = "x"
@@ -505,6 +505,7 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 		for i in int(Tribe.gifts()[0]): Progress.loot_gear(int(Tribe.gifts()[1]))  # thú tha đồ về
 		if Tribe.d().flags.get("nest") is String and Tribe.d().flags.nest == "keep":
 			var g: Dictionary = Data.turtle.nest.keep; Progress.s.wallet.wood = Progress.have("wood") + int(g.wood); Progress.s.wallet.stone = Progress.have("stone") + int(g.stone); Progress.loot.emit("paw", "Quái con tha đồ về", "+%d gỗ, +%d đá" % [int(g.wood), int(g.stone)], Color("#a7e06a"))
+	Tribe.set_today()  # sau mọi quà sáng: ô rương và loại mạch tính theo kho thật lúc chốt mốc
 	_show_built(); Progress.commit(); cyc.start(DayCycle.P.MORNING); mood("morning"); Audio.music("bgm_trai"); guide.org = BACK; guide.build(); _leave_ok = false; _snap_cam(true); zone_changed.emit("back"); bag_changed.emit()
 	banner.emit("Ngày %d" % Tribe.day(), "Chuẩn bị đánh %s" % Tribe.boss_name() if prep else "Sáng: xây làng, rồi xuống đất")
 	if prep: hint.emit("Đồ chỉ được lưu khi mang về %s. Tới chuông để đánh sớm" % Beast.word())
@@ -884,6 +885,9 @@ func _specials(p: Vector3) -> void:
 		else:
 			for c in n.find_children("*", "Node3D", true, false):
 				if String(c.name).to_lower().contains("lid"): _lid_open(c)
+			if k == "chest" and Tribe.kind_of(String(Tribe.d().route)) == "R":  # rương của lối R: đồ vào ô đã ghi trên thẻ, không gỗ đá, không vũ khí, không Lõi
+				for id: String in Progress.route_pay("R"): drop(id, 1, n.position, 30.0)
+				count("chest", "chest", 1); Audio.sfx("jingle_mo_khoa", 0.8); continue
 			for id: String in Data.turtle.chest:
 				for i in int(Data.turtle.chest[id]): drop(id, 1, n.position, 6.0)
 			if k == "ruin":  # rương cổ: trang bị, Vỏ Sò và Ngọc
@@ -1044,6 +1048,9 @@ func _spread(e: Enemy) -> void:  # nội tại Ống thổi: con dính độc ch
 func on_enemy_died(e: Enemy) -> void:
 	_spread(e)
 	enemies.erase(e); Progress.s.stats.kills += 1; vfx.burst(e.global_position + Vector3.UP * 0.5, Color("#d8c8a0"), 12, 4.5); enemy_died.emit(e.kind); count("kill", e.kind, 1); combo = combo + 1 if combo_t > 0.0 else 1; combo_t = 2.6; Tasks.add("combo", combo, true); vfx.sparks(e.global_position + Vector3.UP * 0.7, Color("#ffe08a"), 10, 8.5, 0.12); shake(0.07 if not e.def.get("elite", false) else 0.3)
+	if poi and poi.on_died(e):  # đầu đàn lớn của lối A: chỉ 2 Lõi và kinh nghiệm, không qua _loot và bảng đồ rơi
+		for id: String in Progress.route_pay("A"): drop(id, 1, e.global_position, 30.0)
+		drop("xp", int(Data.turtle.tables[e.kind].xp), e.global_position); return
 	match e.kind:
 		"boar_alpha": _loot(e.global_position, 1)
 		"stone_rhino", "beetle_queen", "raptor_chief", "basalt_king": _loot(e.global_position, 2)

@@ -1,4 +1,17 @@
 {
 	"version": 1,
-	"on": {"trail": false, "vein": false, "alpha": false, "chest": false}
+	"on": {"trail": false, "vein": false, "alpha": false, "chest": false},
+	"goal": {
+		"D": {"foe": 1.0},
+		"M": {"foe": 1.0, "more": 2.0, "less": 0.8},
+		"R": {"foe": 1.35, "gear": 2, "gold": 20},
+		"A": {"foe": 1.35, "core": 2, "kinds": {"1": "stone_rhino", "2": "beetle_queen", "3": "raptor_chief", "4": "basalt_king", "5": "raptor_chief", "6": "raptor_chief"}}
+	},
+	"days": {
+		"3": "RM", "7": "DR", "8": "DM", "10": "RA", "11": "DA", "12": "DM", "15": "RM", "16": "DR",
+		"17": "DM", "18": "RA", "20": "DA", "21": "DM", "22": "RM", "23": "DR", "24": "DM", "27": "RA",
+		"28": "DA", "29": "DM", "30": "RM", "31": "DR", "32": "DM", "34": "RA", "35": "DA", "36": "DM",
+		"37": "RM", "38": "DR", "39": "DM", "41": "DR", "42": "DR"
+	},
+	"free": ["DR", "DM", "RA", "DA", "DM", "RM"]
 }

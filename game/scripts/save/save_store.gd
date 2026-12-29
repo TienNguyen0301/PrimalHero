@@ -192,8 +192,11 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 	var q: Variant = r.get("trail_on"); r.erase("trail_on")  # con của ngày, xem Progress.trail_dawn; hỏng thì sáng đó chốt lại
 	if q is Dictionary and (q.get("day") is float or q.get("day") is int) and q.get("id") is String and (q.id == "" or Data.mounts.items.has(q.id)): r["trail_on"] = {"day": int(q.day), "id": q.id}
 	var t: Variant = r.today; r.today = {}
-	if t is Dictionary and (t.get("day") is float or t.get("day") is int) and t.get("kinds") is Array and t.kinds.all(func(k: Variant) -> bool: return k is String) and t.get("mat") in ["wood", "stone"] and t.get("slot") is String:
+	if t is Dictionary and (t.get("day") is float or t.get("day") is int) and _kinds_ok(t.get("kinds")) and t.get("mat") in ["wood", "stone"] and t.get("slot") is String and (t.slot == "" or Data.gear.slots.has(t.slot)):  # sai chỗ nào là coi như chưa chốt, sáng đó tính lại
 		r.today = {"day": int(t.day), "kinds": t.kinds.duplicate(), "mat": t.mat, "slot": t.slot}
+		if t.get("paid") is bool and t.paid: r.today["paid"] = true
+static func _kinds_ok(k: Variant) -> bool:  # {} là ngày không có mục tiêu; có thì đủ hai lối, hai loại khác nhau (bản trước .4 ghi mảng: bỏ)
+	return k is Dictionary and (k.is_empty() or k.size() == 2 and k.get("safe") is String and k.get("danger") is String and k.safe in ["D", "M", "R", "A"] and k.danger in ["D", "M", "R", "A"] and k.safe != k.danger)
 
 static func validate(d: Dictionary) -> Dictionary:
 	var v := int(d.get("schema_version", 0))

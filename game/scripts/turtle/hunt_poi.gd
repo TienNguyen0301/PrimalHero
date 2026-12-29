@@ -193,6 +193,7 @@ func on_board(carried: bool) -> void:  # lên lưng; carried = bị chim cõng v
 	if not freed(): return  # chưa cứu xong: xuống lại còn đi tiếp được
 	var id := String(q.id); _end()
 	if Progress.tame(id): done.emit("trail", id)  # tame tự báo bằng thẻ thưởng
+func on_died(_e: Enemy) -> bool: return false  # true: _e là đầu đàn lớn của lối A vừa gục (TurtleWorld trao thưởng, đúng một lần)
 func on_late() -> void:
 	if not over and not q.is_empty(): _end()
 
