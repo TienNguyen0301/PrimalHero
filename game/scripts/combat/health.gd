@@ -22,7 +22,7 @@ func setup(m: int, a: float) -> void:
 	max_hp = m; hp = m; armor = a; dead = false
 	status = StatusSet.new(Data.statuses)
 
-func hit(base: float, upg: float, skill: float, crit: bool, element: String = "", kind: String = "hit") -> void:
+func hit(base: float, upg: float, skill: float, crit: bool, element: String = "", kind: String = "hit", ngam: float = 1.0) -> void:  # ngam: lực cháy, độc của nguồn gây ra
 	if dead or immune:
 		return
 	if ward: ward = false; warded.emit(); return
@@ -32,7 +32,7 @@ func hit(base: float, upg: float, skill: float, crit: bool, element: String = ""
 	_lose(n, crit, kind)
 	if dead:
 		return
-	var r := status.apply("ice" if tough and element == "freeze" else element)
+	var r := status.apply("ice" if tough and element == "freeze" else element, ngam)
 	if not r.is_empty():
 		reacted.emit(r)
 

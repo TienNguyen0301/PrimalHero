@@ -169,7 +169,7 @@ func _land_fam() -> void:
 			Audio.sfx("bang_vo", 0.4 if _stone else 0.8, 0.1)
 		4: Audio.sfx("set_danh", 0.35, 0.1)
 	if d.has("chain") and not hits.is_empty(): _chain(hits[0], mult * _k)
-	if d.has("cloud"): Cloud.drop(world, _b, maxf(1.3, r * 0.8), float(d.cloud), d.gas, Progress.fam_k(int(Progress.s.weapons.get(weapon, 1))))
+	if d.has("cloud"): Cloud.drop(world, _b, maxf(1.3, r * 0.8), float(d.cloud), d.gas, mult)
 	if d.has("jade"): _jade(e, float(d.base_damage) * mult * _k * 0.35)
 	if d.has("spirit") and _goc and n % int(d.spirit) == 0: Spirit.rush(world, weapon, world.player.global_position, _b, float(d.base_damage) * mult * 2.5)
 	match String(ps.k):
@@ -227,10 +227,9 @@ func _strike(e: Enemy, d: Dictionary, mult: float, crit: bool) -> void:
 	if _hit.has(e.get_instance_id()):
 		return
 	_hit[e.get_instance_id()] = true
-	if d.has("fam"):  # cháy, độc ngấm mạnh dần theo cấp vũ khí
-		var st := e.health.status; st.power = maxf(st.power, Progress.fam_k(int(Progress.s.weapons.get(weapon, 1))))
-		if d.has("also"): st.apply(d.also)
-	e.health.hit(float(d.base_damage), mult, 1.0, crit, d.element)
+	var ngam := Progress.weapon_mult(weapon) if d.has("fam") else 1.0  # cháy, độc ngấm theo đúng hệ số sát thương của vũ khí này
+	if d.has("also"): e.health.status.apply(d.also, ngam)
+	e.health.hit(float(d.base_damage), mult, 1.0, crit, d.element, "hit", ngam)
 
 func stop() -> void:
 	active = false; visible = false; scale = Vector3.ONE

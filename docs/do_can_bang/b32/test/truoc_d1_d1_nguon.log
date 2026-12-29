@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  HONG trúng Lao bậc 8 rồi tháp đồng phun lửa: cháy [44], đúng phải 5
+  HONG trúng Lao bậc 8 rồi cự thú đốt: cháy [44], đúng phải 5
+  HONG trúng Lao bậc 8 rồi đạn lửa của chòi canh: cháy [44], đúng phải 5
+  HONG Ống thổi cấp 1 cùng trúng với Lao bậc 8: độc [62, 62], đúng phải 7
+  HONG Ná bậc 5 đốt, Ống thổi cấp 1 bỏ độc: mỗi nhịp [23], độc vẫn 7, cháy 16
+  DAT  khói lực [6.0, 2.0] chồng nhau: [42, 42], lấy nguồn mạnh 42, không cộng
+  HONG khói mạnh tan thì còn [42, 42, 42, 42, 42], đúng phải 14
+  DAT  khói lực [2.0, 6.0] chồng nhau: [42, 42], lấy nguồn mạnh 42, không cộng
+  HONG khói mạnh tan thì còn [42, 42, 42, 42, 42], đúng phải 14
+  DAT  hai đám cùng nguồn vẫn gộp làm một
+  HONG độc lây sang con bên [13, 13], đúng phải 28
+  HONG Phượng Đất húc sau Lao bậc 8: cháy [44], đúng phải 8 theo thú
+  HONG thú húc không làm mạnh độc: [11, 11]
+  DAT  hero dính cháy: mỗi nhịp [5], không nhận buff của vũ khí mình
+B32: 14 test, 10 hỏng

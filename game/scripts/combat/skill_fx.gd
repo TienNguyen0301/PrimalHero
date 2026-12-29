@@ -11,6 +11,7 @@ var fam: String = ""
 var k: float = 1.0       # nhân sát thương theo cấp kỹ năng, nâng cấp và cấp vũ khí
 var lv: int = 1
 var _fk: float = 1.0
+var _ngam: float = 1.0  # cháy, độc của kỹ năng ngấm bằng đòn thường của vũ khí đó, không tính cấp kỹ năng
 var _t: float = 0.0
 var _life: float = 0.0
 var _n: int = 0          # đã tới nhịp thứ mấy
@@ -22,7 +23,7 @@ static func sheets(_sid: String) -> Array: return []  # hình dùng thẳng mode
 static func cast(wd: World, sid: String) -> void:
 	var f := SkillFx.new(); f.world = wd; f.id = sid; f.d = Data.skills.items[sid]; f.lv = maxi(1, Progress.skill_lv(sid))
 	for q: String in Data.weapons.fam_order: f.fam = q if Data.weapons.fam[q].skill == sid else f.fam
-	f.w = Data.weapon(f.fam); f._fk = Progress.fam_k(maxi(1, int(Progress.s.weapons.get(f.fam, 1)))); f.k = Progress.skill_mult() * f._fk; wd.add_child(f)
+	f.w = Data.weapon(f.fam); f._fk = Progress.fam_k(maxi(1, int(Progress.s.weapons.get(f.fam, 1)))); f.k = Progress.skill_mult() * f._fk; f._ngam = Progress.weapon_mult(f.fam); wd.add_child(f)
 
 func _ready() -> void:
 	add_to_group("skill_fx"); physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON; var me := _flat(world.player.global_position); var r := float(d.radius)
@@ -45,9 +46,8 @@ func _look() -> String: return Projectile.LOOK[int(w.tier)]
 func _model(sc: float) -> Node3D:
 	var o: Node3D = Data.model("weapons", Progress.weapon_shot(fam)).instantiate(); add_child(o); o.top_level = true; Toon.apply(o, false, 0.9); o.scale = Vector3.ONE * sc; return o
 func _hurt(e: Enemy, n: float) -> void:  # dính luôn hiệu ứng của bậc: chậm, cháy, độc
-	var st := e.health.status; st.power = maxf(st.power, _fk)
-	if w.has("also"): st.apply(w.also)
-	e.health.hit(n, k, 1.0, false, w.element, "skill")
+	if w.has("also"): e.health.status.apply(w.also, _ngam)
+	e.health.hit(n, k, 1.0, false, w.element, "skill", _ngam)
 func _seen_foes(r: float) -> Array[Enemy]: return world.enemies_in(world.player.global_position, r).filter(func(q: Enemy) -> bool: return not q.hidden_now and not q.health.dead)
 func _crowd(reach: float, r: float) -> Vector3:  # chỗ quái đứng dày nhất quanh mình
 	var best := _flat(world.player.global_position); var top := 0
@@ -62,7 +62,7 @@ func _area(p: Vector3, r: float, n: float, knock: float = 0.0) -> void:
 		_hurt(e, n)
 		if knock > 0.0: e.push(p, knock)
 func _ground(p: Vector3, r: float) -> void:  # bậc 6 trở lên để lại đất nóng
-	if w.has("cloud"): Cloud.drop(world, p, r, float(w.cloud), w.gas, _fk)
+	if w.has("cloud"): Cloud.drop(world, p, r, float(w.cloud), w.gas, _ngam)
 
 func _in_line(e: Enemy, dir: Vector3, l: float) -> bool:
 	var v := _flat(e.global_position) - global_position; var x := v.dot(dir); return x > -0.3 and x < l + 0.3 and absf(v.dot(dir.cross(Vector3.UP))) < float(d.radius) + float(e.def.radius)
@@ -181,7 +181,7 @@ func _do_darts(dt: float) -> void:  # mỗi hơi thổi một chùm phi tiêu xo
 	while _n < int(d.count) and _t >= 0.30 * _n:
 		var from := _flat(world.player.global_position); global_position = from; _dir = _best_line(); _n += 1; var n := int(d.fan) + lv - 1; Audio.sfx("thoi_ten", 1.0, 0.08); world.vfx.toxic(from + _dir * 1.2, 0.6)
 		for j in n: var dir := _dir.rotated(Vector3.UP, deg_to_rad(lerpf(-32.0, 32.0, float(j) / (n - 1)))); _fly(1.2, from + dir * 0.7 + Vector3.UP * 0.8, from + dir * float(d.reach) + Vector3.UP * 0.4, float(d.reach) / 17.0)
-		if _n == int(d.count): Cloud.drop(world, _crowd(float(d.use), 2.0), 2.2, float(d.gas), "poison", _fk); Audio.sfx("no_doc", 0.8)
+		if _n == int(d.count): Cloud.drop(world, _crowd(float(d.use), 2.0), 2.2, float(d.gas), "poison", _ngam); Audio.sfx("no_doc", 0.8)
 	for q in _bits:
 		if q.done: continue
 		var end := _step(q, dt); var g := world.enemies_in(q.was, float(d.radius))

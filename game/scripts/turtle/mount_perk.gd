@@ -15,7 +15,7 @@ func _init(w: TurtleWorld) -> void: tw = w
 
 func kind() -> String: return String(_q.get("k", ""))
 func _dmg() -> float: return Progress.mount_stat("dmg") * float(_q.get("mul", 1.0))
-func _hit(e: Enemy, n: float, el: String = "") -> void: var h := e.health.hp; e.health.hit(n, 1.0 + Progress.up("dmg"), 1.0, false, el, "skill"); dealt += h - e.health.hp
+func _hit(e: Enemy, n: float, el: String = "", ngam: float = 1.0) -> void: var h := e.health.hp; e.health.hit(n, 1.0 + Progress.up("dmg"), 1.0, false, el, "skill", ngam); dealt += h - e.health.hp
 func _foes(p: Vector3, r: float) -> Array: return tw.enemies_in(p, r).filter(func(e: Enemy) -> bool: return not e.hidden_now)
 func _near(p: Vector3, r: float, skip: Array = []) -> Enemy:
 	var best: Enemy = null; var bd := 99.0
@@ -85,11 +85,11 @@ func ram(e: Enemy, p: Vector3, big: bool = true) -> void:  # cú húc: sát thư
 		"first":
 			if not _seen.has(i): _seen[i] = true; n *= float(_q.mul); c = Color("#ffd35a")
 		"ice": el = "ice"; c = Color("#a8ecff")
-		"burn": el = "fire"; e.health.status.power = maxf(e.health.status.power, _burn()); c = Color("#ff9a3c")
+		"burn": el = "fire"; c = Color("#ff9a3c")
 		"rush": n *= 1.0 + float(_q.mul) * charge()
 		"leap": if _leap > 0.0: n *= 1.0 + float(_q.mul); c = JADE
 		"line": kn = float(_q.knock)
-	_hit(e, n, el); e.knock(p, kn); tw.vfx.impact(e.global_position + Vector3.UP * e.mid, true, c)
+	_hit(e, n, el, _burn() if el == "fire" else 1.0); e.knock(p, kn); tw.vfx.impact(e.global_position + Vector3.UP * e.mid, true, c)
 	if not big: return
 	match kind():
 		"spark":

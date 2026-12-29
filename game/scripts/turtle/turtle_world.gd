@@ -1033,7 +1033,7 @@ func _raised(q: Dictionary, was: bool) -> void:  # nhà vừa xong: nảy lên, 
 func _spread(e: Enemy) -> void:  # nội tại Ống thổi: con dính độc chết thì độc lây sang con bên
 	if not e.health.venom or not Progress.s.equipped.has("blow"): return
 	var g := enemies_in(e.global_position, float(Data.weapon("blow").passive.r))
-	for o in g: o.health.status.power = maxf(o.health.status.power, Progress.fam_k(int(Progress.s.weapons.blow))); o.health.status.apply("poison")
+	for o in g: o.health.status.apply("poison", Progress.weapon_mult("blow"))
 	if not g.is_empty(): vfx.toxic(e.global_position, 1.4)
 func on_enemy_died(e: Enemy) -> void:
 	_spread(e)

@@ -15,7 +15,7 @@ func _ready() -> void:
 	var phan := ""
 	for q in OS.get_cmdline_user_args(): phan = q.trim_prefix("phan=") if q.begins_with("phan=") else phan
 	await _san()
-	for k: String in ["d2_dem", "d2_khac", "d3"]:
+	for k: String in ["d2_dem", "d2_khac", "d3", "d1_buff", "d1_nguon"]:
 		if phan == "" or k.begins_with(phan): await call("_" + k)
 	print("B32: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
@@ -101,3 +101,68 @@ func _d3() -> void:
 			var luc := float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk) * 0.35  # ngọc bậc 7 bay sang con kế: không tính
 			tr[lv] = don.any(func(q: Array) -> bool: return q[0] == 1 and q[2] == "hit" and not (lv == 61 and absf(q[1] - luc) < 1.5))
 		ok(tr[55] and tr[61] and not tr[71], "%s: bia cách %.2f m trúng ở bậc 6 và 7, không ở bậc 8 %s" % [vk, x, tr])
+
+# ---------------- D1: cháy, độc nhận buff đúng nguồn ----------------
+func _tick(i: int, tu: int = 0) -> Array: return don.slice(tu).filter(func(q: Array) -> bool: return q[0] == i and q[2] == "burn").map(func(q: Array) -> int: return int(q[1]))
+func _toan(l: Array, v: int) -> bool: return not l.is_empty() and l.all(func(x: int) -> bool: return x == v)
+func _sach() -> void:  # quên đòn cũ và trạng thái cũ, giữ nguyên bia
+	for e: Enemy in bia: e.health.status.clear()
+	don.clear()
+func _buff(ten: String, vk: String) -> float:  # đặt đúng một loại buff, trả về hệ số sát thương mong đợi (tự cộng tay, không gọi weapon_mult)
+	var g := 1.0; var yeu := 1.0; Data.weapons.fam_rule.love = 1.0  # ngày 3 chỉ có Róc, vốn hợp Ná: tắt hệ số hợp, chỉ bật khi thử đúng nó
+	if ten in ["ban", "tat"]: Tribe.d().build["bench"].lv = 5; g += 1.2
+	if ten in ["nang", "tat"]: Progress.s.upgrades = {"dmg": 5}; g += 0.5
+	if ten in ["do", "tat"]:
+		for sl: String in Data.gear.slots.keys(): Progress.s.gear = {sl: 35}; if Progress.gear_sum("dmg") > 0.0: break
+		ok(Progress.gear_sum("dmg") > 0.0, "có món đồ tăng sát thương"); g += Progress.gear_sum("dmg")
+	if ten in ["hop", "tat"] and vk == "sling": Data.weapons.fam_rule.love = 1.15; yeu = 1.15
+	return Progress.fam_k(int(Progress.s.weapons[vk])) * g * yeu
+func _d1_buff() -> void:
+	Data.weapons.crit_chance = -9.0  # bỏ chí mạng, kể cả từ đồ, để so đúng từng đòn
+	for vk: String in ["sling", "blow"]:
+		for ten: String in ["khong", "ban", "nang", "do", "hop", "tat"]:
+			if ten == "hop" and vk == "blow": continue  # chưa có hero nào hợp Ống thổi
+			_cam(vk, 41 if vk == "sling" else 21); await _dung([Vector3(0, 0, -3.6)]); var k := _buff(ten, vk); var nen := 5 if vk == "sling" else 7
+			await _nem(vk, 1.9); var hit: Array = don.filter(func(q: Array) -> bool: return q[2] == "hit").map(func(q: Array) -> int: return int(q[1])); var don1 := float(Data.weapons.fam[vk].base_damage) * k
+			ok(_toan(_tick(0), roundi(nen * k)), "%s, buff %s: mỗi nhịp %s, đúng phải %d" % [vk, ten, _tick(0), roundi(nen * k)])
+			ok(hit.size() == 1 and absf(hit[0] - don1) <= 1.0, "%s, buff %s: đòn trực tiếp %s vẫn là %.0f, không nhân hai lần" % [vk, ten, hit, don1])
+	for vk: String in ["sling", "blow"]:  # đám cháy của bậc 6 và khói độc của kỹ năng: con đi vào sau cũng ngấm đúng lực
+		_cam(vk, 55); await _dung([Vector3(0, 0, -3.6), Vector3(9, 0, 9)]); var k := _buff("ban", vk); await _nem(vk, 0.8); bia[1].global_position = C + Vector3(0.3, 0, -3.6); don.clear(); await _cho_ngoc(1.3)
+		ok(_toan(_tick(1), roundi(5 * k)), "%s bậc 6: đất nóng đốt con đi vào sau %s, đúng phải %d" % [vk, _tick(1), roundi(5 * k)])
+	_cam("blow", 21); Progress.s.skills = {Data.weapons.fam.blow.skill: 5}; await _dung([Vector3(0, 0, -3.6), Vector3(0.8, 0, -3.6), Vector3(9, 0, 9)]); var kd := _buff("ban", "blow")
+	SkillFx.cast(tw, Progress.skill_id()); await _cho_ngoc(3.4); bia[2].global_position = C + Vector3(0.4, 0, -3.6); await _cho_ngoc(1.0)
+	ok(_toan(_tick(0), roundi(7 * kd)) and _toan(_tick(2), roundi(7 * kd)), "kỹ năng Ống thổi cấp 5: độc ngấm %s, khói %s, đúng phải %d (không nhân cấp kỹ năng)" % [_tick(0).slice(0, 4), _tick(2), roundi(7 * kd)])
+	var sk := float(Data.skills.items[Progress.skill_id()].damage) * Progress.skill_mult() * Progress.fam_k(21) if Data.skills.items[Progress.skill_id()].has("damage") else 0.0
+	var dk: Array = don.filter(func(q: Array) -> bool: return q[2] == "skill").map(func(q: Array) -> int: return int(q[1]))
+	ok(sk > 0.0 and not dk.is_empty() and dk.all(func(x: int) -> bool: return absf(x - sk) <= 1.0), "đòn trực tiếp của kỹ năng giữ nguyên %s, đúng phải %.0f" % [dk.slice(0, 3), sk])
+
+func _d1_nguon() -> void:
+	# vũ khí không gây cháy, độc không được làm mạnh nguồn khác
+	_cam("spear", 75); await _dung([Vector3(0, 0, -3.6)]); await _nem("spear", 1.0); don.clear(); bia[0].health.hit(10.0, 1.0, 1.0, false, "fire", "skill"); await _cho_ngoc(1.2)
+	ok(_toan(_tick(0), 5), "trúng Lao bậc 8 rồi tháp đồng phun lửa: cháy %s, đúng phải 5" % [_tick(0)])
+	_sach(); await _nem("spear", 1.0); don.clear(); bia[0].health.status.apply("burn"); await _cho_ngoc(1.2)
+	ok(_toan(_tick(0), 5), "trúng Lao bậc 8 rồi cự thú đốt: cháy %s, đúng phải 5" % [_tick(0)])
+	_sach(); await _nem("spear", 1.0); don.clear(); var q: Projectile = tw._free_proj(); q.from_enemy = false; q.ally = true; q.hot = true; q.power = 20.0; q.fire("", "wp_fire_bomb", C + Vector3(0, 4, 0), bia[0].global_position + Vector3.UP * bia[0].mid, 15.0, 0.8, bia[0]); await _cho_ngoc(2.2)
+	ok(_toan(_tick(0), 5), "trúng Lao bậc 8 rồi đạn lửa của chòi canh: cháy %s, đúng phải 5" % [_tick(0)])
+	Progress.s.weapons = {"blow": 1, "spear": 75}; Progress.s.load = {"stone": "blow", "b1": "spear", "b2": ""}; _sach(); await _nem("spear", 1.0); don.clear(); await _nem("blow", 1.5)
+	ok(_toan(_tick(0), 7), "Ống thổi cấp 1 cùng trúng với Lao bậc 8: độc %s, đúng phải 7" % [_tick(0)])
+	# hai trạng thái khác nhau trên một con: mỗi thứ theo nguồn của nó
+	Progress.s.weapons = {"blow": 1, "sling": 41}; Progress.s.load = {"stone": "blow", "b1": "sling", "b2": ""}; _sach(); await _nem("sling", 0.35); await _nem("blow", 0.75); var kc := roundi(5 * Progress.weapon_mult("sling")); var l := _tick(0)
+	ok(l.all(func(x: int) -> bool: return x in [7, kc, kc + 7]) and l.has(7), "Ná bậc 5 đốt, Ống thổi cấp 1 bỏ độc: mỗi nhịp %s, độc vẫn 7, cháy %d" % [l, kc])
+	# cùng một trạng thái từ hai nguồn: lấy nguồn mạnh, không cộng; nguồn mạnh hết thì trả về nguồn yếu
+	for thu: Array in [[6.0, 2.0], [2.0, 6.0]]:
+		await _dung([Vector3(0, 0, -3.6)]); var o := C + Vector3(0, 0, -3.6); Cloud.drop(tw, o, 1.5, 1.4 if thu[0] > 3.0 else 7.0, "poison", thu[0]); Cloud.drop(tw, o, 1.5, 1.4 if thu[1] > 3.0 else 7.0, "poison", thu[1]); await _cho_ngoc(1.3)
+		var som := _tick(0); await _cho_ngoc(2.0); var tu := don.size(); await _cho_ngoc(2.5); var muon := _tick(0, tu)
+		ok(_toan(som, 42), "khói lực %s chồng nhau: %s, lấy nguồn mạnh 42, không cộng" % [thu, som]); ok(_toan(muon, 14), "khói mạnh tan thì còn %s, đúng phải 14" % [muon])
+	await _dung([Vector3(0, 0, -3.6)]); Cloud.drop(tw, C + Vector3(0, 0, -3.6), 1.5, 1.0, "poison", 2.0); Cloud.drop(tw, C + Vector3(0, 0, -3.6), 1.5, 2.0, "poison", 2.0)
+	ok(get_tree().get_nodes_in_group("cloud").filter(func(c: Node) -> bool: return not c.is_queued_for_deletion()).size() == 1, "hai đám cùng nguồn vẫn gộp làm một")
+	# độc lây khi con mang độc chết
+	_cam("blow", 21, 5); Progress.s.equipped = ["blow"]; await _dung([Vector3(0, 0, -3.6), Vector3(0.9, 0, -3.6)]); Progress.s.equipped = ["blow"]; bia[0].health.venom = true; tw._spread(bia[0]); await _cho_ngoc(1.2)
+	ok(_toan(_tick(1), roundi(7 * Progress.fam_k(21) * 2.2)), "độc lây sang con bên %s, đúng phải %d" % [_tick(1), roundi(7 * Progress.fam_k(21) * 2.2)])
+	# thú cưỡi: lửa theo thú, không theo vũ khí của hero, cũng không làm mạnh độc của hero
+	_cam("spear", 75, 5); await _dung([Vector3(0, 0, -3.6)]); Tribe.d().build["pen"] = {"lv": 5, "paid": {}, "broken": false}; Tribe.d().flags["veo"] = true; Progress.s.mounts = {"phoenix": 1}; Progress.s.mount = "phoenix"; tw.perk._q = Data.mounts.items.phoenix.perk; var kb: float = tw.perk._burn(); await _nem("spear", 1.0); don.clear(); tw.perk.ram(bia[0], C, false); await _cho_ngoc(1.2)
+	ok(kb > 1.0 and _toan(_tick(0), roundi(5 * kb)), "Phượng Đất húc sau Lao bậc 8: cháy %s, đúng phải %d theo thú" % [_tick(0), roundi(5 * kb)])
+	_sach(); tw.perk.ram(bia[0], C, false); await _cho_ngoc(0.1); bia[0].health.status.left.erase("burn"); don.clear(); bia[0].health.status.apply("poison"); await _cho_ngoc(1.2); ok(_toan(_tick(0), 7), "thú húc không làm mạnh độc: %s" % [_tick(0)])
+	tw.perk._q = {}; Progress.s.mount = ""
+	# quái và hero không bị ảnh hưởng: cháy của hero theo lực 1
+	p.health.immune = false; p.health.status.clear(); var mat: Array = []; p.health.damaged.connect(func(v: int, _c: bool, k: String) -> void: if k == "burn": mat.append(v)); p.health.status.apply("burn"); await _cho_ngoc(1.2); ok(mat == [5], "hero dính cháy: mỗi nhịp %s, không nhận buff của vũ khí mình" % [mat]); p.health.immune = true

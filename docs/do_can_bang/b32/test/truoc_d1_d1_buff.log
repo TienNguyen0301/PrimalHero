@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  sling, buff khong: mỗi nhịp [16], đúng phải 16
+  DAT  sling, buff khong: đòn trực tiếp [66] vẫn là 66, không nhân hai lần
+  HONG sling, buff ban: mỗi nhịp [16], đúng phải 36
+  DAT  sling, buff ban: đòn trực tiếp [145] vẫn là 145, không nhân hai lần
+  HONG sling, buff nang: mỗi nhịp [16], đúng phải 25
+  DAT  sling, buff nang: đòn trực tiếp [99] vẫn là 99, không nhân hai lần
+  DAT  có món đồ tăng sát thương
+  HONG sling, buff do: mỗi nhịp [16], đúng phải 19
+  DAT  sling, buff do: đòn trực tiếp [74] vẫn là 74, không nhân hai lần
+  HONG sling, buff hop: mỗi nhịp [16], đúng phải 19
+  DAT  sling, buff hop: đòn trực tiếp [76] vẫn là 76, không nhân hai lần
+  DAT  có món đồ tăng sát thương
+  HONG sling, buff tat: mỗi nhịp [16], đúng phải 54
+  DAT  sling, buff tat: đòn trực tiếp [214] vẫn là 214, không nhân hai lần
+  DAT  blow, buff khong: mỗi nhịp [13, 13, 13], đúng phải 13
+  DAT  blow, buff khong: đòn trực tiếp [27] vẫn là 27, không nhân hai lần
+  HONG blow, buff ban: mỗi nhịp [13, 13, 13], đúng phải 28
+  DAT  blow, buff ban: đòn trực tiếp [60] vẫn là 60, không nhân hai lần
+  HONG blow, buff nang: mỗi nhịp [13, 13, 13], đúng phải 19
+  DAT  blow, buff nang: đòn trực tiếp [41] vẫn là 41, không nhân hai lần
+  DAT  có món đồ tăng sát thương
+  HONG blow, buff do: mỗi nhịp [13, 13, 13], đúng phải 14
+  DAT  blow, buff do: đòn trực tiếp [31] vẫn là 31, không nhân hai lần
+  DAT  có món đồ tăng sát thương
+  HONG blow, buff tat: mỗi nhịp [13, 13, 13], đúng phải 36
+  DAT  blow, buff tat: đòn trực tiếp [77] vẫn là 77, không nhân hai lần
+  HONG sling bậc 6: đất nóng đốt con đi vào sau [24], đúng phải 54
+  HONG blow bậc 6: đất nóng đốt con đi vào sau [24], đúng phải 54
+  HONG kỹ năng Ống thổi cấp 5: độc ngấm [13, 13, 13, 13], khói [13], đúng phải 28 (không nhân cấp kỹ năng)
+  DAT  đòn trực tiếp của kỹ năng giữ nguyên [40, 40, 40], đúng phải 40
+B32: 30 test, 12 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

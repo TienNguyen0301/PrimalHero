@@ -6,7 +6,7 @@ var world: World
 var r: float = 2.0
 var left: float = 4.0
 var gas: String = "poison"
-var k: float = 1.0  # ngấm mạnh theo cấp vũ khí
+var k: float = 1.0  # lực ngấm của nguồn thả ra
 var _t: float = 0.0
 var _p: float = 0.0
 const DECAL := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
@@ -16,10 +16,10 @@ void fragment() { float d = length(lp.xz); float w = atan(lp.x, lp.z); float e =
 static var _sh: Shader
 var _m: ShaderMaterial
 
-static func drop(w: World, p: Vector3, r_: float, sec: float, g: String, k: float = 1.0) -> void:  # chỗ đó đã có đám cùng loại thì chỉ kéo dài thêm, không chồng lên nhau
+static func drop(w: World, p: Vector3, r_: float, sec: float, g: String, k: float = 1.0) -> void:  # chỗ đó đã có đám cùng loại, cùng lực thì chỉ kéo dài thêm; khác nguồn thì mỗi đám giữ lực và thời gian của mình
 	for o: Node in w.get_tree().get_nodes_in_group("cloud"):
 		var c := o as Cloud
-		if c.gas == g and Vector2(c.global_position.x - p.x, c.global_position.z - p.z).length() < c.r * 0.8: c.left = maxf(c.left, sec); c.k = maxf(c.k, k); return
+		if c.gas == g and is_equal_approx(c.k, k) and Vector2(c.global_position.x - p.x, c.global_position.z - p.z).length() < c.r * 0.8: c.left = maxf(c.left, sec); return
 	var c := Cloud.new(); c.world = w; c.r = r_; c.left = sec; c.gas = g; c.k = k; w.add_child(c); c.global_position = Vector3(p.x, 0, p.z)
 
 func _ready() -> void:
@@ -38,4 +38,4 @@ func _physics_process(dt: float) -> void:
 		_p = 0.16; var a := randf() * TAU; var q := global_position + Vector3(cos(a), 0, sin(a)) * r * sqrt(randf()); world.vfx.line(q + Vector3.UP * 0.2, Vector3.UP * randf_range(1.0, 2.0), 0.26, 0.24, 0.7, GAS[gas][3])
 	if left <= 0.0: queue_free()
 func _soak(e: Enemy) -> void:
-	for q: String in GAS[gas][0]: e.health.status.power = maxf(e.health.status.power, k); e.health.status.apply(q)
+	for q: String in GAS[gas][0]: e.health.status.apply(q, k)

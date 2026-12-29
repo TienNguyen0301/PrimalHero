@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  trúng Lao bậc 8 rồi tháp đồng phun lửa: cháy [5], đúng phải 5
+  DAT  trúng Lao bậc 8 rồi cự thú đốt: cháy [5], đúng phải 5
+  DAT  trúng Lao bậc 8 rồi đạn lửa của chòi canh: cháy [5], đúng phải 5
+  DAT  Ống thổi cấp 1 cùng trúng với Lao bậc 8: độc [7, 7], đúng phải 7
+  DAT  Ná bậc 5 đốt, Ống thổi cấp 1 bỏ độc: mỗi nhịp [7], độc vẫn 7, cháy 16
+  DAT  khói lực [6.0, 2.0] chồng nhau: [42, 42], lấy nguồn mạnh 42, không cộng
+  DAT  khói mạnh tan thì còn [14, 14, 14, 14, 14], đúng phải 14
+  DAT  khói lực [2.0, 6.0] chồng nhau: [42, 42], lấy nguồn mạnh 42, không cộng
+  DAT  khói mạnh tan thì còn [14, 14, 14, 14, 14], đúng phải 14
+  DAT  hai đám cùng nguồn vẫn gộp làm một
+  DAT  độc lây sang con bên [28, 28], đúng phải 28
+  DAT  Phượng Đất húc sau Lao bậc 8: cháy [8], đúng phải 8 theo thú
+  DAT  thú húc không làm mạnh độc: [7, 7]
+  DAT  hero dính cháy: mỗi nhịp [5], không nhận buff của vũ khí mình
+B32: 14 test, 0 hỏng
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
