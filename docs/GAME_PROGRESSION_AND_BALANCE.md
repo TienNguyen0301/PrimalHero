@@ -481,6 +481,8 @@ Khối lượng: nhỏ là 1–3 file, vừa là 4–7 file, lớn là trên 7 f
 
 **Thứ tự đề nghị:** B6 phần bộ đo trước (để có thước), rồi B1 → B2 → B4 → B3 → B5 → B6 đầy đủ. Mỗi nhóm đo xong mới sang nhóm sau.
 
+**Thứ tự cập nhật 29/12/2026 (chủ dự án chốt):** B3.2 → review → **B4.3.1** (phân tích và thiết kế vật phẩm, săn đồ, thú; không sửa gameplay) → duyệt thiết kế → **B4.3.2** (triển khai) → B5 → B6 đầy đủ → Endgame. Phạm vi: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md). B4.3 chưa bắt đầu.
+
 **Backlog, ngoài phạm vi đợt này:** hiệu ứng bộ trang bị; công dụng cho Xương; dọn `mixes`, `mix_cost`, `order`; nơi dùng Hươu Thần (thuộc Endgame).
 
 ## 9. Tiêu chí nghiệm thu
