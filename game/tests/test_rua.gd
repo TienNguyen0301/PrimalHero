@@ -17,8 +17,11 @@ func fresh(day: int = 1, b: Dictionary = {}, fl: Array = [], wood: int = 0, ston
 
 var chua: bool = false  # bản lưu còn cự thú chưa gặp
 func shut() -> void:
-	await sec(0.1)
-	while m.open: m.open.close(); await get_tree().process_frame; await get_tree().process_frame
+	await sec(0.1); var k := 0
+	while m.open:
+		k += 1
+		if k > 40: Progress.pending_levels = 0  # màn chọn nâng cấp tự mở lại tới khi chọn xong: nhặt đủ kinh nghiệm lúc đang thử thì đóng mãi không hết
+		m.open.close(); await get_tree().process_frame; await get_tree().process_frame
 
 func down() -> void:  # xuống đất, dọn quái để đo luật
 	tw.leave(); await sec(0.8); await shut(); tw._clear_enemies(); tw._clusters.clear()
