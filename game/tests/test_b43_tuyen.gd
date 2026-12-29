@@ -170,4 +170,4 @@ func _gop() -> void:  # cây đá chưa ai đụng là một lưới gộp; nhá
 	p.global_position = cay.global_position + Vector3(0, 0, 9); tw._fade_blockers(); ok(truoc and trong and mieng == 3 and not _mo(cay) and cay._hinge != null and cay._cut.visible, "nhát đầu vào cây đang mờ: đổi sang ba mảnh, vẫn mờ, đi ra thì rõ lại (%.2f ms)" % lau)
 	da.hit(p.global_position, 4, 5); var bon := da._bits.size(); for i in 4: da.hit(p.global_position, 3 - i, 5)
 	for i in 90: await get_tree().process_frame
-	ok(bon == 6 and da.gone and da._bits.all(func(b: Node3D) -> bool: return not b.visible) and Toon.meshes(da)[0].visible, "tảng đá: sáu mảnh rời, vỡ hết thì chỉ còn đá vụn")
+	ok(bon == 6 and da.gone and da._bits.all(func(b: Variant) -> bool: return not is_instance_valid(b)) and Toon.meshes(da)[0].visible, "tảng đá: sáu mảnh rời, vỡ hết thì chỉ còn đá vụn")

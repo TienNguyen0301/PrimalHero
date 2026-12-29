@@ -632,7 +632,7 @@ func _go_can() -> void:  # lấy hết củi, đá thì chỗ đó phải đi qu
 		while int(n.left) > 1: tw._chop(n)
 		ok(here.call() == 1, "%s chưa hết thì vẫn chắn" % kind); tw._chop(n); ok(hv.gone, "%s: nhát cuối thì đổ hoặc vỡ" % kind); await sec(0.2)
 		if kind == "wood": ok(hv._hinge.basis.y.y < 0.995 and hv._hinge.visible, "cây đang nghiêng đổ"); await sec(0.35); ok(hv._hinge.basis.y.y < 0.35, "cây nằm xuống đất")
-		else: await sec(0.7); ok(hv._bits.all(func(q: Node3D) -> bool: return not q.visible), "mọi mảnh đá đã văng ra và tan hết")
+		else: await sec(0.7); ok(hv._bits.all(func(q: Variant) -> bool: return not is_instance_valid(q)), "mọi mảnh đá đã văng ra, tan hết và được gỡ")
 		await sec(0.1); ok(act.call() - b0 == amt, "%s ra đủ %d món (%d)" % [kind, amt, act.call() - b0]); ok(is_instance_valid(hv) and hv.visible, "%s để lại gốc, đá vụn" % kind)
 		await sec(0.6)
 		ok(here.call() == 0 and tw._hsol.size() == s0 - 1 and not tw.blocked(c + Vector3(1.0, 0, 0), c + Vector3(-1.0, 0, 0)) and not tw.guide._grid.is_point_solid(tw.guide._cell(c)), "%s hết thì gỡ khối chặn, đường và mũi tên đi xuyên qua" % kind)
