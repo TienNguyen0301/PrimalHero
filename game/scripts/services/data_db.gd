@@ -19,6 +19,8 @@ var tgear: Dictionary
 var map: Dictionary
 var shop: Dictionary
 var beasts: Dictionary
+var poi: Dictionary      # mục tiêu trên bản đồ săn, công tắc từng loại (B4.3)
+var layouts: Dictionary  # bố cục bản đồ săn mới (B4.3)
 var error: String = ""
 
 var RES_NAME := {"gold": "Vàng", "stone": "Đá", "wood": "Gỗ", "bone": "Xương", "gem": "Ngọc", "heart": "Tim", "heart_stone": "Đá Tim", "core": "Lõi Thú"}
@@ -36,7 +38,7 @@ func load_all() -> bool:
 	error = ""
 	weapons = _read("weapons"); statuses = _read("statuses"); enemies = _read("enemies"); loot = _read("loot")
 	quests = _read("quests"); prog = _read("progression"); areas = _read("areas"); gear = _read("gear")
-	turtle = _read("turtle"); map = _read("map"); buildings = _read("buildings"); nights = _read("nights"); unlocks = _read("unlocks"); skills = _read("skills"); skins = _read("skins"); mounts = _read("mounts"); tgear = _read("tgear"); shop = _read("shop"); beasts = _read("beasts")
+	turtle = _read("turtle"); map = _read("map"); buildings = _read("buildings"); nights = _read("nights"); unlocks = _read("unlocks"); skills = _read("skills"); skins = _read("skins"); mounts = _read("mounts"); tgear = _read("tgear"); shop = _read("shop"); poi = _read("poi"); layouts = _read("layouts"); beasts = _read("beasts")
 	return error == ""
 
 func _read(n: String) -> Dictionary:

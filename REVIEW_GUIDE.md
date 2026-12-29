@@ -22,9 +22,10 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `094f660` | B3.2 D8: mô tả bàn chế tạo | `git show 094f660 -- game` |
 | `65bcf4a` | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 65bcf4a -- game tools` |
 | `c2605b2` | B4.3.1: phân tích và thiết kế phương án B, chỉ có tài liệu | `git diff --stat 65bcf4a c2605b2` |
-| đầu nhánh | **B4.3.1-R1: thiết kế phương án B+, chỉ có tài liệu.** Chờ duyệt | `git diff --stat c2605b2 HEAD` (không có `game/`, `tools/`) |
+| `ad0aafd` | B4.3.1-R1: thiết kế phương án B+, chỉ có tài liệu | `git diff --stat c2605b2 ad0aafd` |
+| sau `ad0aafd` | **B4.3.2.0**: bảo vệ bản lưu, khung chung (công tắc tắt), đo cửa | `git diff ad0aafd HEAD -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) |
 
-**Đang chờ duyệt:** thiết kế B4.3.1-R1 (B+), xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
+B+ được duyệt có điều kiện ngày 29/12/2026, chỉ cho `.0` và `.1` của B4.3.2; `.2` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
 Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 

@@ -1,0 +1,8 @@
+PERF {"canh":"dem 13","khung_giay":4,"khung_ms":267.58,"khung_p95":389.43,"luat_ms":0.44,"luat_p95":0.81,"luot_ve":281,"node":979,"quai":7,"tam_giac":486735}
+PERF {"canh":"dem 25","khung_giay":4,"khung_ms":290.5,"khung_p95":402.14,"luat_ms":0.98,"luat_p95":1.56,"luot_ve":272,"node":1036,"quai":6,"tam_giac":377076}
+PERF {"canh":"dem 40","khung_giay":3,"khung_ms":364.6,"khung_p95":371.29,"luat_ms":0.69,"luat_p95":0.96,"luot_ve":328,"node":1124,"quai":6,"tam_giac":601216}
+PERF {"canh":"dem 45","khung_giay":3,"khung_ms":493.89,"khung_p95":513.99,"luat_ms":0.8,"luat_p95":0.92,"luot_ve":346,"node":1144,"quai":6,"tam_giac":694633}
+PERF {"canh":"san 12","khung_giay":5,"khung_ms":206.96,"khung_p95":249.06,"luat_ms":0.8,"luat_p95":0.86,"luot_ve":289,"node":888,"quai":0,"tam_giac":326795}
+PERF {"canh":"san 24","khung_giay":5,"khung_ms":203.68,"khung_p95":228.03,"luat_ms":0.71,"luat_p95":0.84,"luot_ve":254,"node":941,"quai":0,"tam_giac":264737}
+PERF {"canh":"san 39","khung_giay":4,"khung_ms":241.81,"khung_p95":255.44,"luat_ms":0.78,"luat_p95":1.15,"luot_ve":296,"node":1025,"quai":0,"tam_giac":316615}
+MAY Intel(R) Core(TM) i5-7500 CPU @ 3.40GHz llvmpipe (LLVM 20.1.2, 256 bits), 4 nhân, (540, 960)

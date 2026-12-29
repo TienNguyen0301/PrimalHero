@@ -19,7 +19,7 @@ func _ready() -> void:
 	if Progress.load_source == "backup":
 		hud.toast("File lưu bị lỗi, đã dùng bản sao lưu.", "shield")
 	elif Progress.load_source == "reset":
-		hud.toast("File lưu hỏng, bắt đầu tiến trình mới.", "shield")
+		hud.toast("File lưu hỏng, đã cất riêng. Bắt đầu tiến trình mới.", "shield")
 	_try_level.call_deferred()
 
 func _open_up() -> void:  # làm nóng xong mới mở màn

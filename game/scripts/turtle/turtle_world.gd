@@ -246,6 +246,9 @@ func _build_hunt() -> void:
 	if not def.has("prep"):
 		for i in Tribe.crew().size(): _hire(i)
 	if not (def.get("hazard", {}) as Dictionary).is_empty(): hazard = Hazard.new(); hazard.tw = self; hazard.d = def.hazard; hunt.add_child(hazard)
+	var pl: Dictionary = {} if def.has("prep") else HuntPoi.plan(def, Tribe.day(), String(Tribe.d().route))  # lượt chuẩn bị đánh trùm không có mục tiêu
+	if not pl.is_empty(): poi = HuntPoi.new(); hunt.add_child(poi); poi.done.connect(func(k: String, _id: String) -> void: count("poi", k, 1)); poi.setup(self, b, pl)
+var poi: HuntPoi  # mục tiêu của ngày trên bản đồ săn, null khi không có
 
 func _person(parent: Node3D, p: Vector3, who: String) -> Dictionary:
 	var o := Node3D.new(); parent.add_child(o); o.position = p; var m: Node3D = Data.model("heroes", "hero_" + who).instantiate(); o.add_child(m); Toon.calm(Toon.apply(m, true)); var ap := Toon.anim(m); Toon.loops(ap, ["Idle", "Run"]); ap.play("Idle"); return {"n": o, "ap": ap}
@@ -491,7 +494,7 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 	_allies(); _settle()
 	player.set_mount(false); _set_hunter()
 	if not first: player.global_position = BACK + spot("mid", Vector3(0, 0, 2.2)); player.combat.cancel()  # ngày mới đứng giữa làng, không kẹt sau rào vừa dựng lại
-	Tribe.roll_event(); _met_trader = false
+	Tribe.roll_event(); _met_trader = false; Tribe.d()["today"] = Tribe.plan_day(Tribe.day())
 	if not quiet: Progress.open_gate(); Progress.unlock_weapons()  # thưởng mở bậc để dành đúng sáng hôm sau
 	Tribe.d().route = ""; Progress.s.hp = -1; player.health.dead = false; player.health.hp = player.health.max_hp; player.health.changed.emit()
 	if _built.has("fence"): _built.fence.key = "x"
@@ -551,6 +554,7 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		else: player.health.heal(9999)
 		if carry_heart: Tribe.d().flags[Tribe.heart_flag()] = true; carry_heart = false
 		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null; Progress.unlock_weapons()
+		if poi: poi.on_board(carried)
 		for k: String in bag: Progress.s.wallet[k] = Progress.have(k) + int(bag[k])
 		if n > 0: _fly_in(n); Audio.sfx("do_tui", 0.9, 0.03)
 		bag = {"wood": 0, "stone": 0}; Progress.wallet_changed.emit(); bag_changed.emit(); _show_built(); _snap_cam(); _busy = false; zone_changed.emit("back")
@@ -577,6 +581,7 @@ func late(why: String) -> void:  # chim cõng về, rơi 30% đồ của chuyế
 	if _busy or at != "hunt": return
 	_busy = true; near_spot = ""; spot_changed.emit(""); var had := bag.duplicate(); var n := Tribe.lose(bag); dropped += n
 	for k: String in had: _drop_of[k] = int(_drop_of.get(k, 0)) + int(had[k]) - int(bag[k])
+	if poi: poi.on_late()
 	Tribe.d().late = int(Tribe.d().late) + 1; lost_items.emit(n, why); Services.track("late", {"day": Tribe.day(), "lost": n}); bag_changed.emit(); player.move_input = Vector2.ZERO; player.health.immune = true
 	var bird := Node3D.new(); add_child(bird); var m: Node3D = Data.model("creatures", "bird_carrier").instantiate(); bird.add_child(m); Toon.apply(m); var ap := Toon.anim(m); Toon.loops(ap, ["fly"]); ap.play("fly"); m.rotation.y = PI
 	var p := player.global_position; bird.global_position = p + Vector3(-7, 7, 6); Audio.sfx("chim", 0.9); player.set_physics_process(false)
@@ -733,7 +738,7 @@ func _clear_enemies() -> void:
 	for t in _tele: t.stop()
 
 func _drop_hunt() -> void:
-	_clear_enemies(); _clusters.clear(); _nodes.clear(); _wk = {}
+	_clear_enemies(); _clusters.clear(); _nodes.clear(); _wk = {}; poi = null
 	for p in _pick: p.active = false; p.visible = false
 	if hunt:
 		if bup and is_instance_valid(bup) and bup.get_parent() == hunt: bup = null
@@ -771,6 +776,7 @@ func _hunting(dt: float) -> void:
 		if _regen_t <= 0.0: _regen_t = 1.0; player.health.heal(Tribe.regen())
 	_work(dt, p)
 	_specials(p)
+	if poi: poi.tick(dt, p)
 	if bup and is_instance_valid(bup) and bup.get_parent() == hunt: _bup_follow(dt)
 
 var _lifting: bool = false

@@ -80,7 +80,11 @@ Kinh nghiệm: cho agent **quyền bác khung của Lead kèm căn cứ** đã l
 - File trung tâm (`progress.gd`, `tribe.gd`, `turtle_world.gd`, dữ liệu dùng chung) có **một owner duy nhất** mỗi đợt. Agent khác cần đổi thì gửi đề xuất cho owner hoặc Lead.
 - Lead tích hợp từng thay đổi, đọc diff, chạy test, xử lý xung đột. Agent báo PASS chưa đủ để merge.
 
-### Backlog kỹ thuật trước B4.3.2: asset dùng chung cho worktree
+### Cách ly đã thử đạt (B4.3.2.0)
+
+Chép hẳn asset sang từng cây trên SSD, không symlink. Mỗi cây có `.godot`, log riêng; `tools/ph_test.sh` tự đặt thư mục lưu riêng trong `.godot/test_data`. Hai lượt import song song không đổi file nào, kết quả test giống lúc chạy một mình. Script: `do_can_bang/b432/script/cach_ly.sh`. Tối đa 2 Godot cùng lúc.
+
+### Backlog kỹ thuật trước B4.3.2: asset dùng chung cho worktree (không cần nữa, giữ để tham khảo)
 
 `game/` chỉ có trên `checkpoint/game-source` và asset lớn không nằm trong git, nên worktree mới **chưa chạy được Godot**. Chỉ ghi nhận, **chưa triển khai, chưa thử**. Hướng ưu tiên nghiên cứu:
 

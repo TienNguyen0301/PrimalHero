@@ -42,6 +42,7 @@ func new_game() -> void:
 	save()
 
 func save() -> bool:
+	if Data.error != "": return false  # file dữ liệu của game hỏng thì bản lưu nạp lên không tin được: không ghi
 	if mode == "rua" and not _snap.is_empty():
 		_snap.settings = s.settings.duplicate(); _snap.profile = s.profile.duplicate()
 		return store.save(_snap)
@@ -554,6 +555,21 @@ func village_dps() -> int:  # chòi, đài, tháp và đồ trên lưng cự th�
 func village_hp() -> int: return Tribe.fence_hp() + tent_hp()
 
 # --- thú cưỡi ---
+func mount_owned(id: String) -> bool: return s.mounts.has(id) or Tribe.mount_open(id)
+func tame(id: String) -> bool:  # nơi duy nhất nhận thú bắt bằng dấu chân; ghi xuống đĩa cùng ảnh chụp buổi sáng
+	if not Data.mounts.items.has(id) or mount_owned(id): return false
+	s.mounts[id] = 1; s.news = int(s.news) + 1
+	if Tribe.by_trail(id) and not id in s.rua.tamed: s.rua.tamed.append(id)
+	stats_changed.emit(); return true
+func trail_set(id: String) -> bool:  # chọn con để theo dấu, có hiệu lực từ sáng hôm sau
+	if not Data.mounts.items.has(id) or not Tribe.by_trail(id) or mount_owned(id): return false
+	s.rua.trail = id; return true
+func trail_next() -> String:  # con đang theo dấu; chưa chọn thì con đầu tiên đủ điều kiện mà chưa có; "" khi công tắc tắt hoặc hết con
+	if not bool(Data.poi.on.trail): return ""
+	if s.rua.trail != "" and not mount_owned(s.rua.trail) and Tribe.mount_cond(s.rua.trail): return s.rua.trail
+	for id: String in Data.mounts.items:
+		if Tribe.by_trail(id) and Tribe.mount_cond(id) and not s.mounts.has(id): return id
+	return ""
 func mount_id() -> String:
 	if s.mount == "off": return ""  # đã cho thú nghỉ, đi bộ
 	var l := Tribe.mounts(); return String(s.mount) if s.mount in l else ("" if l.is_empty() else String(l[-1]))
@@ -575,7 +591,8 @@ func best_mount() -> String:  # con bậc cao nhất, cùng bậc thì con đã 
 		if b == "" or mount_tier(id) * 10 + int(s.mounts.get(id, 1)) > mount_tier(b) * 10 + int(s.mounts.get(b, 1)): b = id
 	return b
 func new_mounts() -> void:  # báo thú vừa mở. Con bậc cao hơn thì cưỡi luôn; cùng bậc hoặc thấp hơn thì giữ con đang cưỡi; đã cho thú nghỉ thì vẫn nghỉ
-	var l: Array = Tribe.mounts().filter(func(id: String) -> bool: return not s.mounts.has(id))
+	var was: Array = s.rua.get("herd_new", []); s.rua.erase("herd_new")  # con vừa đủ điều kiện đúng lúc chuyển bản lưu cũ
+	var l: Array = Tribe.mounts().filter(func(id: String) -> bool: return not s.mounts.has(id) or id in was)
 	if l.is_empty(): return
 	for id: String in l:
 		s.mounts[id] = 1; s.news = int(s.news) + 1

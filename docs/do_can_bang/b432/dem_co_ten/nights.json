@@ -1,0 +1,2256 @@
+{
+ "version": 1,
+ "nights": [
+  [
+   {
+    "t": 1.0,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "W",
+    "gap": 0.66
+   },
+   {
+    "t": 7.3,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "W",
+    "gap": 0.66
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 7.9,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 13.4,
+    "kind": "wild_boar",
+    "n": 2,
+    "dir": "E",
+    "gap": 0.66
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "W",
+    "gap": 0.66
+   },
+   {
+    "t": 5.7,
+    "kind": "wild_boar",
+    "n": 2,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 11.2,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 15.6,
+    "kind": "wild_boar",
+    "n": 3,
+    "dir": "W",
+    "gap": 1.65
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "W",
+    "gap": 0.66
+   },
+   {
+    "t": 5.1,
+    "kind": "wild_monkey",
+    "n": 2,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 7.9,
+    "kind": "wild_boar",
+    "n": 3,
+    "dir": "E",
+    "gap": 1.65
+   },
+   {
+    "t": 13.4,
+    "kind": "rock_lizard",
+    "n": 5,
+    "dir": "S",
+    "gap": 0.66
+   },
+   {
+    "t": 16.7,
+    "kind": "wild_monkey",
+    "n": 3,
+    "dir": "W",
+    "gap": 1.65
+   },
+   {
+    "t": 21.1,
+    "kind": "wild_boar",
+    "n": 2,
+    "dir": "S",
+    "gap": 0.66
+   }
+  ],
+  [
+   {
+    "t": 1.5,
+    "kind": "stonehorn_night",
+    "n": 1,
+    "dir": "S",
+    "gap": 1.2
+   },
+   {
+    "t": 16,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "W",
+    "gap": 1.2
+   },
+   {
+    "t": 34,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "E",
+    "gap": 1.2
+   },
+   {
+    "t": 54,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "W",
+    "gap": 1.2
+   },
+   {
+    "t": 76,
+    "kind": "rock_lizard",
+    "n": 3,
+    "dir": "E",
+    "gap": 1.2
+   }
+  ]
+ ],
+ "free": [
+  {
+   "t": 1.0,
+   "kind": "rock_lizard",
+   "n": 5,
+   "dir": "W",
+   "gap": 0.66
+  },
+  {
+   "t": 5.1,
+   "kind": "wild_monkey",
+   "n": 3,
+   "dir": "E",
+   "gap": 1.65
+  },
+  {
+   "t": 7.9,
+   "kind": "wild_boar",
+   "n": 3,
+   "dir": "E",
+   "gap": 1.65
+  },
+  {
+   "t": 12.3,
+   "kind": "rock_lizard",
+   "n": 6,
+   "dir": "S",
+   "gap": 0.66
+  },
+  {
+   "t": 16.7,
+   "kind": "wild_monkey",
+   "n": 3,
+   "dir": "W",
+   "gap": 1.65
+  },
+  {
+   "t": 20.0,
+   "kind": "wild_boar",
+   "n": 3,
+   "dir": "S",
+   "gap": 1.65
+  }
+ ],
+ "free_grow": 0.15,
+ "hard": {
+  "tier": 1.15,
+  "boss": {
+   "3": 1.8,
+   "4": 3.2,
+   "5": 3.7
+  },
+  "from": 5,
+  "hp": 0.28,
+  "hit": 0.1,
+  "cap": 13,
+  "hp2": 0.075,
+  "hit2": 0.03,
+  "land": {
+   "3": [
+    0.85,
+    0.85
+   ],
+   "4": [
+    1.4,
+    1.35
+   ],
+   "5": [
+    1.0,
+    1.25
+   ],
+   "6": [
+    1.6,
+    1.45
+   ]
+  }
+ },
+ "dawn": 48,
+ "gates": {
+  "W": {
+   "p": [
+    -6.0,
+    0.8
+   ],
+   "fence": [
+    [
+     -4.95,
+     0.8,
+     90
+    ]
+   ]
+  },
+  "E": {
+   "p": [
+    6.0,
+    0.8
+   ],
+   "fence": [
+    [
+     4.95,
+     0.8,
+     -90
+    ]
+   ]
+  },
+  "S": {
+   "p": [
+    0,
+    8.5
+   ],
+   "fence": [
+    [
+     -2.5,
+     7.5,
+     0
+    ],
+    [
+     2.5,
+     7.5,
+     0
+    ]
+   ]
+  }
+ },
+ "cave": [
+  [
+   {
+    "t": 1.0,
+    "kind": "rock_lizard",
+    "n": 4,
+    "dir": "W",
+    "gap": 0.62
+   },
+   {
+    "t": 5.0,
+    "kind": "crystal_beetle",
+    "n": 3,
+    "dir": "E",
+    "gap": 0.62
+   },
+   {
+    "t": 11.0,
+    "kind": "crystal_beetle",
+    "n": 3,
+    "dir": "W",
+    "gap": 0.62
+   },
+   {
+    "t": 16.0,
+    "kind": "cave_bat",
+    "n": 3,
+    "dir": "S",
+    "gap": 0.62
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "cave_bat",
+    "n": 5,
+    "dir": "E",
+    "gap": 0.55
+   },
+   {
+    "t": 6.0,
+    "kind": "crystal_beetle",
+    "n": 5,
+    "dir": "W",
+    "gap": 0.55
+   },
+   {
+    "t": 12.0,
+    "kind": "cave_bat",
+    "n": 5,
+    "dir": "S",
+    "gap": 0.55
+   },
+   {
+    "t": 17.0,
+    "kind": "wild_boar",
+    "n": 4,
+    "dir": "E",
+    "gap": 1.37
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "crystal_beetle",
+    "n": 6,
+    "dir": "W",
+    "gap": 0.52
+   },
+   {
+    "t": 5.0,
+    "kind": "cave_bat",
+    "n": 6,
+    "dir": "E",
+    "gap": 0.52
+   },
+   {
+    "t": 10.0,
+    "kind": "wild_monkey",
+    "n": 4,
+    "dir": "W",
+    "gap": 1.3
+   },
+   {
+    "t": 15.0,
+    "kind": "crystal_beetle",
+    "n": 6,
+    "dir": "S",
+    "gap": 0.52
+   },
+   {
+    "t": 20.0,
+    "kind": "cave_bat",
+    "n": 6,
+    "dir": "W",
+    "gap": 0.52
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "cave_bat",
+    "n": 7,
+    "dir": "S",
+    "gap": 0.52
+   },
+   {
+    "t": 5.0,
+    "kind": "crystal_beetle",
+    "n": 7,
+    "dir": "E",
+    "gap": 0.52
+   },
+   {
+    "t": 11.0,
+    "kind": "wild_boar",
+    "n": 4,
+    "dir": "W",
+    "gap": 1.3
+   },
+   {
+    "t": 15.0,
+    "kind": "cave_bat",
+    "n": 7,
+    "dir": "E",
+    "gap": 0.52
+   },
+   {
+    "t": 20.0,
+    "kind": "crystal_beetle",
+    "n": 7,
+    "dir": "W",
+    "gap": 0.52
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "crystal_beetle",
+    "n": 8,
+    "dir": "W",
+    "gap": 0.5
+   },
+   {
+    "t": 5.0,
+    "kind": "wild_monkey",
+    "n": 4,
+    "dir": "E",
+    "gap": 1.24
+   },
+   {
+    "t": 9.0,
+    "kind": "cave_bat",
+    "n": 8,
+    "dir": "S",
+    "gap": 0.5
+   },
+   {
+    "t": 14.0,
+    "kind": "crystal_beetle",
+    "n": 8,
+    "dir": "E",
+    "gap": 0.5
+   },
+   {
+    "t": 19.0,
+    "kind": "cave_bat",
+    "n": 8,
+    "dir": "W",
+    "gap": 0.5
+   },
+   {
+    "t": 23.0,
+    "kind": "wild_boar",
+    "n": 4,
+    "dir": "S",
+    "gap": 1.24
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "cave_bat",
+    "n": 9,
+    "dir": "E",
+    "gap": 0.49
+   },
+   {
+    "t": 5.0,
+    "kind": "crystal_beetle",
+    "n": 8,
+    "dir": "W",
+    "gap": 0.49
+   },
+   {
+    "t": 10.0,
+    "kind": "crystal_beetle",
+    "n": 8,
+    "dir": "E",
+    "gap": 0.49
+   },
+   {
+    "t": 15.0,
+    "kind": "cave_bat",
+    "n": 9,
+    "dir": "S",
+    "gap": 0.49
+   },
+   {
+    "t": 20.0,
+    "kind": "wild_monkey",
+    "n": 6,
+    "dir": "W",
+    "gap": 1.21
+   },
+   {
+    "t": 24.0,
+    "kind": "crystal_beetle",
+    "n": 6,
+    "dir": "S",
+    "gap": 0.49
+   }
+  ],
+  [
+   {
+    "t": 1.0,
+    "kind": "crystal_beetle",
+    "n": 10,
+    "dir": "W",
+    "gap": 0.47
+   },
+   {
+    "t": 5.0,
+    "kind": "cave_bat",
+    "n": 10,
+    "dir": "E",
+    "gap": 0.47
+   },
+   {
+    "t": 10.0,
+    "kind": "wild_boar",
+    "n": 6,
+    "dir": "S",
+    "gap": 1.19
+   },
+   {
+    "t": 14.0,
+    "kind": "crystal_beetle",
+    "n": 10,
+    "dir": "E",
+    "gap": 0.47
+   },
+   {
+    "t": 19.0,
+    "kind": "cave_bat",
+    "n": 10,
+    "dir": "W",
+    "gap": 0.47
+   },
+   {
+    "t": 24.0,
+    "kind": "wild_monkey",
+    "n": 6,
+    "dir": "E",
+    "gap": 1.19
+   }
+  ],
+  [
+   {
+    "t": 1.5,
+    "kind": "thach_night",
+    "n": 1,
+    "dir": "S",
+    "gap": 1.65
+   },
+   {
+    "t": 16.0,
+    "kind": "baby_beetle",
+    "n": 6,
+    "dir": "W",
+    "gap": 0.66
+   },
+   {
+    "t": 34.0,
+    "kind": "cave_bat",
+    "n": 6,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 54.0,
+    "kind": "baby_beetle",
+    "n": 6,
+    "dir": "E",
+    "gap": 0.66
+   },
+   {
+    "t": 74.0,
+    "kind": "cave_bat",
+    "n": 6,
+    "dir": "W",
+    "gap": 0.66
+   },
+   {
+    "t": 96.0,
+    "kind": "baby_beetle",
+    "n": 6,
+    "dir": "W",
+    "gap": 0.66
+   }
+  ]
+ ],
+ "cave_free": [
+  {
+   "t": 1.0,
+   "kind": "crystal_beetle",
+   "n": 10,
+   "dir": "W",
+   "gap": 0.47
+  },
+  {
+   "t": 5.0,
+   "kind": "cave_bat",
+   "n": 10,
+   "dir": "E",
+   "gap": 0.47
+  },
+  {
+   "t": 9.0,
+   "kind": "wild_boar",
+   "n": 6,
+   "dir": "S",
+   "gap": 1.18
+  },
+  {
+   "t": 13.0,
+   "kind": "crystal_beetle",
+   "n": 10,
+   "dir": "E",
+   "gap": 0.47
+  },
+  {
+   "t": 18.0,
+   "kind": "cave_bat",
+   "n": 10,
+   "dir": "W",
+   "gap": 0.47
+  },
+  {
+   "t": 22.0,
+   "kind": "wild_monkey",
+   "n": 6,
+   "dir": "E",
+   "gap": 1.18
+  },
+  {
+   "t": 26.0,
+   "kind": "crystal_beetle",
+   "n": 8,
+   "dir": "S",
+   "gap": 0.47
+  }
+ ],
+ "lands": {
+  "3": [
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 6.2,
+     "kind": "ember_raptor",
+     "n": 5,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 11.4,
+     "kind": "wild_boar",
+     "n": 3,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 16.6,
+     "kind": "basalt_beetle",
+     "n": 3,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 21.8,
+     "kind": "cave_bat",
+     "n": 5,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 27.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_boar",
+     "n": 3,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 3,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "cave_bat",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 5,
+     "dir": "S",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_boar",
+     "n": 3,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 3,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "cave_bat",
+     "n": 6,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 6,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_raptor",
+     "n": 6,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "wild_boar",
+     "n": 3,
+     "dir": "W",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "cave_bat",
+     "n": 6,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 6,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_raptor",
+     "n": 6,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "E",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_pup",
+     "n": 7,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_raptor",
+     "n": 7,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 7,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_pup",
+     "n": 7,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_raptor",
+     "n": 7,
+     "dir": "S",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 7,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "cave_bat",
+     "n": 7,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 7,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 7,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "W",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "cave_bat",
+     "n": 8,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 8,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "E",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "cave_bat",
+     "n": 14,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_pup",
+     "n": 7,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_raptor",
+     "n": 6,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_boar",
+     "n": 4,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "cave_bat",
+     "n": 13,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_pup",
+     "n": 6,
+     "dir": "W",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "wild_boar",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_boar",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "wild_boar",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_boar",
+     "n": 5,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.5,
+     "kind": "gum_night",
+     "n": 1,
+     "dir": "S",
+     "gap": 1.6
+    },
+    {
+     "t": 16.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 34.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 54.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 74.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 96.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 120.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    }
+   ]
+  ],
+  "4": [
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 6.2,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 11.4,
+     "kind": "ember_pup",
+     "n": 8,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 16.6,
+     "kind": "cave_bat",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 21.8,
+     "kind": "wild_monkey",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 27.0,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 6.2,
+     "kind": "basalt_beetle",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 11.4,
+     "kind": "ember_pup",
+     "n": 8,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 16.6,
+     "kind": "cave_bat",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 21.8,
+     "kind": "wild_monkey",
+     "n": 4,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 27.0,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_pup",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "cave_bat",
+     "n": 8,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_raptor",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "basalt_beetle",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "cave_bat",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "cave_bat",
+     "n": 11,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_raptor",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 11,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "cave_bat",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "cave_bat",
+     "n": 11,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_raptor",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_pup",
+     "n": 11,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "cave_bat",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "ember_raptor",
+     "n": 11,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_pup",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 11,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_raptor",
+     "n": 11,
+     "dir": "W",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 12,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 12,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "cave_bat",
+     "n": 12,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 12,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.5,
+     "kind": "hoa_gam_night",
+     "n": 1,
+     "dir": "S",
+     "gap": 1.6
+    },
+    {
+     "t": 16.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 34.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 54.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 74.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 96.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 120.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    }
+   ]
+  ],
+  "5": [
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "rock_lizard",
+     "n": 8,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "cave_bat",
+     "n": 8,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_boar",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "rock_lizard",
+     "n": 8,
+     "dir": "S",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 5.6,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 10.2,
+     "kind": "wild_boar",
+     "n": 5,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 14.8,
+     "kind": "ember_raptor",
+     "n": 9,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 19.4,
+     "kind": "wild_monkey",
+     "n": 5,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 24.0,
+     "kind": "cave_bat",
+     "n": 9,
+     "dir": "W",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "W",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_boar",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "ember_raptor",
+     "n": 10,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 28.6,
+     "kind": "ember_pup",
+     "n": 10,
+     "dir": "E",
+     "gap": 0.5
+    }
+   ],
+   [
+    {
+     "t": 1.0,
+     "kind": "ember_raptor",
+     "n": 12,
+     "dir": "S",
+     "gap": 0.5
+    },
+    {
+     "t": 5.6,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "E",
+     "gap": 1.05
+    },
+    {
+     "t": 10.2,
+     "kind": "ember_pup",
+     "n": 12,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 14.8,
+     "kind": "wild_monkey",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    },
+    {
+     "t": 19.4,
+     "kind": "cave_bat",
+     "n": 12,
+     "dir": "E",
+     "gap": 0.5
+    },
+    {
+     "t": 24.0,
+     "kind": "ember_raptor",
+     "n": 12,
+     "dir": "W",
+     "gap": 0.5
+    },
+    {
+     "t": 28.6,
+     "kind": "basalt_beetle",
+     "n": 6,
+     "dir": "S",
+     "gap": 1.05
+    }
+   ],
+   [
+    {
+     "t": 1.5,
+     "kind": "hoa_gam_last",
+     "n": 1,
+     "dir": "S",
+     "gap": 1.6
+    },
+    {
+     "t": 16.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 34.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 54.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "E",
+     "gap": 0.66
+    },
+    {
+     "t": 74.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 96.0,
+     "kind": "ember_pup",
+     "n": 5,
+     "dir": "W",
+     "gap": 0.66
+    },
+    {
+     "t": 120.0,
+     "kind": "ember_raptor",
+     "n": 4,
+     "dir": "E",
+     "gap": 0.66
+    }
+   ]
+  ]
+ },
+ "after": [
+  {
+   "t": 1.0,
+   "kind": "ember_raptor",
+   "n": 11,
+   "dir": "S",
+   "gap": 0.5
+  },
+  {
+   "t": 5.6,
+   "kind": "basalt_beetle",
+   "n": 6,
+   "dir": "E",
+   "gap": 1.05
+  },
+  {
+   "t": 10.2,
+   "kind": "wild_boar",
+   "n": 6,
+   "dir": "W",
+   "gap": 1.05
+  },
+  {
+   "t": 14.8,
+   "kind": "cave_bat",
+   "n": 11,
+   "dir": "S",
+   "gap": 0.5
+  },
+  {
+   "t": 19.4,
+   "kind": "wild_monkey",
+   "n": 6,
+   "dir": "E",
+   "gap": 1.05
+  },
+  {
+   "t": 24.0,
+   "kind": "ember_raptor",
+   "n": 11,
+   "dir": "W",
+   "gap": 0.5
+  },
+  {
+   "t": 28.6,
+   "kind": "basalt_beetle",
+   "n": 6,
+   "dir": "S",
+   "gap": 1.05
+  }
+ ]
+}

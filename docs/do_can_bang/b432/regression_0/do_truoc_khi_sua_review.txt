@@ -1,0 +1,10 @@
+  HONG chuyển bản lưu: con vừa đủ điều kiện vẫn được báo đúng một lần []
+  HONG luật tự cưỡi vẫn chạy cho con mới (boar)
+  HONG chưa chép xong bản dự phòng thì không ghi, không để lại bản cụt mang tên thật
+  HONG cùng một file hỏng gặp nhiều lần thì chỉ cất một bản (3)
+  HONG dữ liệu game lỗi thì không ghi bản lưu
+  HONG trả lại bản cất khi bản hiện có là mới hơn: cả hai còn nguyên ["save_rua.json", "save_rua.json.bak"]
+  HONG không đè bản mới hơn
+  HONG trả lại bản cất khi bản hiện có là hỏng: cả hai còn nguyên ["save_rua.json", "save_rua.json.bak"]
+  HONG trả lại bản cất khi bản hiện có là đang chơi: cả hai còn nguyên ["save_rua.json", "save_rua.json.bak"]
+B43_SAVE: 105 test, 9 hỏng

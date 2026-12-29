@@ -42,7 +42,7 @@ func _after_one() -> void:  # chặng 2: nối tiếp đúng đồ và cấp mà
 func _start() -> void:
 	if a.get("thu", "") == "cu": for id: String in Data.mounts.items.keys(): if id not in ["boar", "lizard", "rhino"]: Data.mounts.items.erase(id)  # thu=cu: như trước khi có bộ 8 bậc; thu=off: đi bộ; thu=<id>: ép cưỡi con đó
 	if a.has("thu"):
-		for id: String in Data.mounts.items: Progress.s.mounts[id] = 1
+		for id: String in Data.mounts.items: if Tribe.mount_open(id) or id == a.thu: Progress.s.mounts[id] = maxi(1, int(Progress.s.mounts.get(id, 1)))  # từ B4.3 có tên trong mounts là đang sở hữu, nên chỉ cấp con đã đủ điều kiện
 		Progress.s.mount = "rhino" if a.thu == "cu" else String(a.thu)
 	g = TurtleMain.new(); add_child(g); tw = (g as TurtleMain).tw
 	tw.cyc.changed.connect(func(p: int) -> void:

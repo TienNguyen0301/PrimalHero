@@ -1,6 +1,6 @@
 # B4.3.1-R1 — Beastback: thiết kế tổng thể, phương án B+
 
-Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: PROPOSAL, chờ duyệt. Chưa sửa gameplay, dữ liệu, save hay asset nào. B4.3.2 chưa bắt đầu.**
+Ngày 29/12/2026. Baseline review `c2605b2`, baseline gameplay `65bcf4a60535d7fd66f05ba711243eef577dba67`. **Trạng thái: được duyệt có điều kiện ngày 29/12/2026, chỉ `.0` và `.1`** ([báo cáo triển khai](B432_IMPLEMENTATION_REPORT.md)); `.2` tới `.8` chờ duyệt. Cửa đo đêm có tên: **không đạt**, nên theo mục đã định không làm icon báo đêm và không coi đó là quyết định chiến lược.
 
 Bản này thay bản B đã nghiệm thu về tài liệu ở `c2605b2` (chủ dự án chưa duyệt phương án B nguyên trạng). Chi tiết: [chiều sâu gameplay](b43/GAMEPLAY_DEPTH_BPLUS.md) · [bốn kiểu chơi](b43/PLAYER_STRATEGY_PROFILES.md) · [kinh tế, rủi ro](b43/BPLUS_ECONOMY_AND_RISK.md) · [biên bản phản biện](b43/REVIEW_BPLUS_DESIGN.md). Sáu báo cáo cũ A–F ở [docs/b43/](b43/) còn nguyên; chỗ nào khác nhau thì theo bản này.
 

@@ -1,0 +1,11 @@
+chép đủ 3272 file, link: 0
+a1 import rc=0 lỗi=0
+a2 import rc=0 lỗi=0
+w: asset không đổi sau hai lượt import
+a1: asset không đổi sau hai lượt import
+a2: asset không đổi sau hai lượt import
+a1 B43_SAVE: 90 test, 0 hỏng bản lưu riêng: a1/game/.godot/test_data/primal-hero 
+a2 B43_SAVE: 90 test, 0 hỏng bản lưu riêng: a2/game/.godot/test_data/primal-hero 
+w B43_SAVE: 90 test, 0 hỏng bản lưu riêng: w/game/.godot/test_data/primal-hero 
+ba kết quả giống nhau
+XONG

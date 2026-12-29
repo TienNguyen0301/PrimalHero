@@ -9,7 +9,9 @@ var ids: Array = Data.HEROES.keys()
 var i: int = 0
 
 func _ready() -> void:
-	Progress.set_mode("classic"); Progress.load_game(); Audio.music("bgm_trai"); i = maxi(0, ids.find(Progress.s.hero))
+	Progress.set_mode("classic")
+	if Data.error == "": Progress.load_game()
+	Audio.music("bgm_trai"); i = maxi(0, ids.find(Progress.s.hero))
 	var layer := CanvasLayer.new(); add_child(layer); ui = Control.new(); ui.theme = UiKit.theme(); ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); layer.add_child(ui); _build()
 
 func _build() -> void:
@@ -17,8 +19,10 @@ func _build() -> void:
 		c.queue_free()
 	if Data.error != "":
 		var e := CenterContainer.new(); e.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); ui.add_child(e); var v := UiKit.col(30); e.add_child(v); v.add_child(UiKit.label(Data.error, 42, UiKit.CREAM, null, true)); v.add_child(UiKit.button("Thử lại", func() -> void:
-			Data.load_all(); _build(), UiKit.AMBER))
+			if Data.load_all(): Progress.load_game()
+			_build(), UiKit.AMBER))
 		return
+	if Progress.load_source == "newer": (load("res://scripts/turtle/turtle_boot.gd") as GDScript).call("stop", self); return
 	_stage()
 	var v := UiKit.col(0); v.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); v.offset_top = 150; ui.add_child(v)
 	var t := UiKit.label("PRIMAL HERO", 132, UiKit.AMBER, UiKit.title, true); t.add_theme_constant_override("outline_size", 34); t.add_theme_color_override("font_outline_color", UiKit.BG); v.add_child(t)
