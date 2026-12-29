@@ -1,0 +1,6 @@
+QUANG cũ  một lối: 16 bản đồ, chuyến trọn trung vị 252 m (215 tới 296); tới mục tiêu trung vị 75 m (64 tới 77)
+QUANG mới một lối: 16 bản đồ, chuyến trọn trung vị 251 m (220 tới 318); tới mục tiêu trung vị 69 m (60 tới 75)
+QUANG cũ  an toàn: 29 bản đồ, chuyến trọn trung vị 257 m (219 tới 295); tới mục tiêu không có
+QUANG mới an toàn: 29 bản đồ, chuyến trọn trung vị 249 m (210 tới 304); tới mục tiêu không có
+QUANG cũ  nguy hiểm: 29 bản đồ, chuyến trọn trung vị 272 m (223 tới 297); tới mục tiêu trung vị 74 m (61 tới 82)
+QUANG mới nguy hiểm: 29 bản đồ, chuyến trọn trung vị 250 m (226 tới 318); tới mục tiêu trung vị 77 m (59 tới 90)

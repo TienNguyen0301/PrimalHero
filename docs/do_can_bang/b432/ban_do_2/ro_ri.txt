@@ -1,0 +1,26 @@
+== 1d8cb6c
+  DO   vừa vào vùng, để yên 1800 khung, không dựng gì: { "node": 0, "mo_coi": 0, "vat_the": 149, "tai_nguyen": 7, "KB": 7225 }
+  DO   để yên thêm 1800 khung: { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 5 ngày 45 : 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 4 ngày 35 danger: 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 2 ngày 7 safe: 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  hai lượt qua cả năm vùng, dựng mọi bản đồ: không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 47 } (lượt hai { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 38 })
+B43_RO: 4 test, 0 hỏng
+== bản mới
+  DO   vừa vào vùng, để yên 1800 khung, không dựng gì: { "node": 0, "mo_coi": 0, "vat_the": 149, "tai_nguyen": 7, "KB": 7225 }
+  DO   để yên thêm 1800 khung: { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 5 ngày 45 : 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 4 ngày 35 danger: 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  vùng 2 ngày 7 safe: 120 lần xuống đất không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 0 }
+  DAT  hai lượt qua cả năm vùng, dựng mọi bản đồ: không để lại gì { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 48 } (lượt hai { "node": 0, "mo_coi": 0, "vat_the": 0, "tai_nguyen": 0, "KB": 39 })
+B43_RO: 4 test, 0 hỏng
+
+== bản mới, xuống đất 480 lần liền ngay khi vừa vào vùng: vật thể chững lại ở 4201 rồi đứng yên
+LAN 0 vat_the 4050 node 977 mo_coi 0 tai_nguyen 645 bo_nho_KB 356828
+LAN 80 vat_the 4109 node 977 mo_coi 0 tai_nguyen 646 bo_nho_KB 360423
+LAN 160 vat_the 4165 node 977 mo_coi 0 tai_nguyen 649 bo_nho_KB 363164
+LAN 240 vat_the 4182 node 977 mo_coi 0 tai_nguyen 649 bo_nho_KB 363495
+LAN 320 vat_the 4193 node 977 mo_coi 0 tai_nguyen 650 bo_nho_KB 363690
+LAN 400 vat_the 4200 node 977 mo_coi 0 tai_nguyen 652 bo_nho_KB 363992
+LAN 480 vat_the 4201 node 977 mo_coi 0 tai_nguyen 652 bo_nho_KB 363995
+LAN cho 30 giay vat_the 4201 node 977 mo_coi 0 tai_nguyen 652 bo_nho_KB 363995

@@ -26,9 +26,10 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `f696c18` | **B4.3.2.0**: bảo vệ bản lưu, khung chung (công tắc tắt), đo cửa | `git diff ad0aafd f696c18 -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 1 |
 | `618bab4` | **B4.3.2.1**: sửa lỗi, luật Alpha, cấp thú chung, Tháp đồng | `git diff f696c18 618bab4 -- game tools`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 2–4 |
 | `9828377` | Hoãn MD-27, tiêu chí `.2`, `.3`. Chỉ tài liệu | `git diff --stat 618bab4 9828377` |
-| sau `9828377` | **Cổng bản lưu trước `.2`**: ghi hỏng thì không coi là đã chốt, không giao món. **Dừng ở đây chờ review** | `git diff 9828377 HEAD -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 8 |
+| `1d8cb6c` | **Cổng bản lưu trước `.2`**: ghi hỏng thì không coi là đã chốt, không giao món | `git diff 9828377 1d8cb6c -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 8 |
+| sau `1d8cb6c` | **B4.3.2.2**: bốn khung bản đồ, rặng chắn, hai lối ngày 41–42, gộp lưới cây đá. **Dừng ở đây chờ review** | `git diff 1d8cb6c HEAD -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 9 |
 
-B+ được duyệt có điều kiện ngày 29/12/2026, chỉ cho `.0` và `.1` của B4.3.2; `.2` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
+B+ được duyệt có điều kiện ngày 29/12/2026; đã được phép làm `.0`, `.1`, `.2` của B4.3.2; `.3` trở đi chờ duyệt. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
 Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
@@ -63,7 +64,8 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 
 - **`.0`:** `save/save_store.gd`, `progression/progress.gd`, `turtle/turtle_boot.gd`, `turtle/hunt_map.gd`, `hunt_poi.gd`, `turtle/tribe.gd`, `tests/test_b43_save.gd`, `test_b43_map.gd`, `b43_quay_lui.gd`.
 - **`.1`:** `data/shop.json`, `data/mounts.json`, `progression/progress.gd`, `turtle/turtle_world.gd` (`end_night`, `_bronze`, `_chop`), `turtle/tribe.gd` (`ad_ok`, `mine_more`), `turtle/shop_screen.gd`, `ui/kit_screen.gd`, `tests/test_b43_exploit.gd`.
-- Test: `bash tools/ph_test.sh b43_save`, `b43_exploit`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
+- **`.2`:** `data/layouts.json`, `turtle/hunt_map.gd`, `turtle/tribe.gd` (`needs_route`, `cave_def`, `free_def`, `_first`), `turtle/zones.gd` (`_more`), `turtle/harvest.gd` (`_whole`, `_open`), `tests/test_b43_tuyen.gd`, `test_b43_ro.gd`.
+- Test: `bash tools/ph_test.sh b43_save`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)
 

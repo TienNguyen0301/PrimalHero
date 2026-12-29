@@ -1,0 +1,31 @@
+Trước tối ưu: code 1d8cb6c, test_b43_map mới. Mỗi cự thú 11 test, 3 hỏng.
+  HONG MỤC TIÊU 700 node, deer vùng 3: 708, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, deer vùng 4: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, deer vùng 5: 722, CHƯA ĐẠT
+  SO   deer: ít mỏ nhất 30, nhiều node nhất kể cả quái 1068, từng vùng [466, 643, 708, 714, 722]
+B43_MAP: 11 test, 3 hỏng (36 giây)
+  HONG MỤC TIÊU 700 node, dragon vùng 3: 708, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, dragon vùng 4: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, dragon vùng 5: 722, CHƯA ĐẠT
+  SO   dragon: ít mỏ nhất 30, nhiều node nhất kể cả quái 1068, từng vùng [466, 643, 708, 714, 722]
+B43_MAP: 11 test, 3 hỏng (37 giây)
+  HONG MỤC TIÊU 700 node, mammoth vùng 3: 708, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, mammoth vùng 4: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, mammoth vùng 5: 722, CHƯA ĐẠT
+  SO   mammoth: ít mỏ nhất 30, nhiều node nhất kể cả quái 1068, từng vùng [466, 643, 708, 714, 722]
+B43_MAP: 11 test, 3 hỏng (36 giây)
+  HONG MỤC TIÊU 700 node, pangolin vùng 3: 708, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, pangolin vùng 4: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, pangolin vùng 5: 722, CHƯA ĐẠT
+  SO   pangolin: ít mỏ nhất 30, nhiều node nhất kể cả quái 1068, từng vùng [466, 643, 708, 714, 722]
+B43_MAP: 11 test, 3 hỏng (38 giây)
+  HONG MỤC TIÊU 700 node, triceratops vùng 3: 708, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, triceratops vùng 4: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, triceratops vùng 5: 722, CHƯA ĐẠT
+  SO   triceratops: ít mỏ nhất 30, nhiều node nhất kể cả quái 1068, từng vùng [466, 643, 708, 714, 722]
+B43_MAP: 11 test, 3 hỏng (36 giây)
+  HONG MỤC TIÊU 700 node, turtle vùng 3: 714, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, turtle vùng 4: 720, CHƯA ĐẠT
+  HONG MỤC TIÊU 700 node, turtle vùng 5: 728, CHƯA ĐẠT
+  SO   turtle: ít mỏ nhất 30, nhiều node nhất kể cả quái 1074, từng vùng [472, 649, 714, 720, 728]
+B43_MAP: 11 test, 3 hỏng (37 giây)

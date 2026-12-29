@@ -17,13 +17,16 @@ var _bits: Array[Node3D] = []
 var _home: Array[Vector3] = []
 var _mid: Array[Vector3] = []
 var _body: Node3D
+var _id: String
+var _dull: Color        # màu thường, trả lại khi đã lấy hết
+var _look: Color        # màu đang dùng
 var _sway: Vector2 = Vector2.ZERO  # góc lắc của cây (trục x, z), như lò xo
 var _sv: Vector2 = Vector2.ZERO
 var _tw: Tween
 
 static func make(z: ZoneBuilder, k: String, p: Vector3, yaw: float, sc: float, col: float, is_cave: bool) -> Harvest:
 	var id := "env_chop_tree" if k == "wood" else ("env_chop_quartz" if is_cave else "env_chop_rock"); var h := Harvest.new(); h.kind = k; h.cave = is_cave; h.world = z.w; z.root.add_child(h); h.position = p; h.rotation.y = yaw; h.scale = Vector3.ONE * sc
-	var m: Node3D = Data.model("env", id).instantiate(); h.add_child(m); h._body = m; Toon.apply(m, false, 0.8, true, z._tone(id) * (Color(0.80, 0.74, 0.78) if k == "wood" else Color(0.92, 0.90, 0.90))); h._split(m)
+	h._id = id; var m := MeshInstance3D.new(); m.mesh = _whole(id); h.add_child(m); h._body = m; h._dull = z._tone(id) * (Color(0.80, 0.74, 0.78) if k == "wood" else Color(0.92, 0.90, 0.90)); h._paint(h._dull)
 	if k == "wood": h.set_meta("fz", 2.9); h.set_meta("fx", 1.3); z.fades.append(h)  # đứng sau cây thì tán mờ đi cho thấy người
 	if col > 0.0: z.wall(p, Vector3(col * 2.0, 2.5, 0), 0.0)
 	z.taken.append(Vector3(p.x, p.z, maxf(col, 0.6) + 0.4)); z.w.last_put = h; h.set_process(false); return h
@@ -31,11 +34,9 @@ static func make(z: ZoneBuilder, k: String, p: Vector3, yaw: float, sc: float, c
 const LIT := {"wood": Color(1.10, 1.00, 0.86), "stone": Color(0.98, 1.0, 1.08)}  # sáng hơn nền một chút
 var tint: Color = Color.WHITE  # màu cây đá của vùng: mọi cây đá trong rừng săn đều khai thác được nên không cần khác màu nữa
 var tip: Sprite3D        # icon gỗ hoặc đá, vào khung hình là hiện
-var _dull: Array = []    # vật liệu thường, trả lại khi đã lấy hết
 var _tt: Tween
 func mark() -> Array[ShaderMaterial]:  # người chơi khai thác được: sáng màu, viền nắng; cây đá của dân làng thì để thường
-	for q in Toon.meshes(_body): _dull.append([q, q.get_surface_override_material(0)])
-	var ms := Toon.apply(_body, false, 0.8, true, LIT[kind] * tint)
+	var ms := _paint(LIT[kind] * tint)
 	tip = Sprite3D.new(); tip.texture = Data.icon(kind); tip.billboard = BaseMaterial3D.BILLBOARD_ENABLED; tip.no_depth_test = true; tip.render_priority = 2; tip.top_level = true; tip.visible = false; add_child(tip); tip.pixel_size = 0.90 / maxf(1.0, tip.texture.get_width()); tip.global_position = global_position + Vector3(0, (3.9 if kind == "wood" else 2.0) * scale.x + (0.65 if kind == "wood" else 0.95), 0)
 	return ms
 func hint(on: bool) -> void:
@@ -46,10 +47,26 @@ func hint(on: bool) -> void:
 	if on: tip.visible = true; tip.scale = Vector3.ONE * 0.2; _tt.tween_property(tip, "scale", Vector3.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else: _tt.tween_property(tip, "scale", Vector3.ONE * 0.2, 0.12); _tt.tween_callback(func() -> void: tip.visible = false)
 func _dim() -> void:  # lấy hết rồi: gốc cây, đá vụn về màu thường
-	hint(false)
-	for q: Array in _dull:
-		if bool(get_meta("f", false)): q[0].set_meta("o", q[1])
-		else: q[0].set_surface_override_material(0, q[1])
+	hint(false); _paint(_dull)
+
+# Chưa ai đụng tới thì cả cây hay tảng đá là một lưới liền: đúng từng đỉnh, đúng vật liệu của các mảnh, chỉ bớt node và lượt vẽ. Nhát đầu tiên mới thay bằng model có mảnh rời.
+static var _wholes: Dictionary = {}
+static func _whole(id: String) -> Mesh:
+	if _wholes.has(id): return _wholes[id]
+	var m: Node3D = Data.model("env", id).instantiate(); var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var src: Material
+	for q in Toon.meshes(m):
+		if q.name == "cut": continue  # vết chém chỉ hiện khi đã chặt
+		var x := q.transform; var up := q.get_parent()
+		while up is Node3D: x = (up as Node3D).transform * x; up = up.get_parent()
+		st.append_from(q.mesh, 0, x); src = q.mesh.surface_get_material(0)
+	m.free(); var im := ImporterMesh.new(); im.add_surface(Mesh.PRIMITIVE_TRIANGLES, st.commit_to_arrays(), [], {}, src); im.generate_lods(60.0, 25.0, []); _wholes[id] = im.get_mesh(); return _wholes[id]
+func _open() -> void:
+	if not _body is MeshInstance3D: return
+	var one := _body; var m: Node3D = Data.model("env", _id).instantiate(); add_child(m); _body = m; _split(m); remove_child(one); one.free(); _paint(_look)
+func _paint(k: Color) -> Array[ShaderMaterial]:
+	_look = k; var ms := Toon.apply(_body, false, 0.8, true, k)
+	if bool(get_meta("f", false)): set_meta("f", false); world._fade_blockers()  # đang mờ vì che người thì mờ lại ngay với vật liệu mới
+	return ms
 
 func _split(m: Node3D) -> void:
 	if kind == "wood":
@@ -64,7 +81,7 @@ func _local(d: Vector3) -> Vector3:  # hướng trong thế giới đổi sang h
 
 func hit(from: Vector3, left: int, total: int) -> void:  # một nhát rìu hoặc cuốc từ phía from; left: số nhát còn lại
 	if gone: return
-	var d := global_position - from; d.y = 0.0; d = d.normalized() if d.length() > 0.05 else Vector3.FORWARD; var sc := scale.x; var v := world.vfx
+	_open(); var d := global_position - from; d.y = 0.0; d = d.normalized() if d.length() > 0.05 else Vector3.FORWARD; var sc := scale.x; var v := world.vfx
 	if kind == "wood":
 		var at := global_position - d * 0.34 * sc + Vector3.UP * 0.80 * sc; var l := _local(d); _cut.visible = true; _cut.rotation.y = atan2(-l.x, -l.z); var k := 0.55 + 0.45 * float(total - left) / maxf(1.0, total); _cut.scale = Vector3(k, k, 0.9 + 0.1 * k); _cut.position = Vector3(0, -CUT + 0.82 * (1.0 - k), 0)
 		_chips(at, -d, WOOD, 11, 4.8); _chips(at, -d, BARK, 4, 3.8); v.flash(at, 0.55 * sc, Color("#fff0c8"), 0.10); _leaves(4 if left > 0 else 10)

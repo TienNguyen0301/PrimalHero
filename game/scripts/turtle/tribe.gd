@@ -65,30 +65,23 @@ static func on(feature: String) -> bool:  # tính năng mở theo ngày, tắt �
 # --- ngày ---
 static func needs_route() -> bool:  # ngày có trùm hoặc có người cần cứu thì chỉ có một lối
 	if stage() in [2, 3, 4]: return captive() == "" and c() > 1 and c() < span() and c() != int(SAVED[stage()][1])
-	if stage() == 5: return false
+	if stage() == 5: return bool(Data.layouts.on.get("open5", false)) and c() <= span() - NIGHTS3  # hai ngày đầu ở Đất Xanh có hai lối, ba ngày vây thì một lối
 	return on("route") and (day() == 3 or (day() > LAST and done() and not want_rescue()))
 static func cave_def(route: String) -> Dictionary:  # từ vùng 2: bố cục có sẵn, quái, màu và việc riêng từng ngày; lối dữ thêm quái, đồ và rương
 	var T: Dictionary = Data.turtle; var w := maxi(2, here()); var C: Dictionary = land(w); var q: Dictionary = C.days[clampi(cn(w), 1, C.days.size()) - 1]; var more: Array = C.get("extra", [["crystal_beetle", "cave_bat"], ["cave_bat", "cave_bat"]]); var hard := route == "danger"; var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]
 	var o: Dictionary = _lay((src[(int(q.base) + (2 if hard else 0)) % 3 if hard else int(q.base)] as Dictionary).duplicate(true), route); var had: Variant = o.get("heart"); var cg: Variant = o.get("cage")
 	for k: String in ["cage", "heart", "chest", "talk"]: o.erase(k)
-	o["theme"] = q.theme; o["name"] = String(q.name) + (" · lối sâu" if hard else ""); o["seed"] = 300 + (w - 2) * 200 + cn(w) * 11 + (5 if hard else 0); o["hazard"] = C.get("hazard", {}); o["sec"] = int(C.sec); o["mult"] = float(C.hard if hard else C.mult); o["after"] = q.after; o["goals"] = q.goals.duplicate(true)
+	o["theme"] = q.theme; o["name"] = String(q.name) if not hard else (HuntMap.place(day(), route) if HuntMap.place(day(), route) != "" else String(q.name) + " · lối sâu"); o["seed"] = 300 + (w - 2) * 200 + cn(w) * 11 + (5 if hard else 0); o["hazard"] = C.get("hazard", {}); o["sec"] = int(C.sec); o["mult"] = float(C.hard if hard else C.mult); o["after"] = q.after; o["goals"] = q.goals.duplicate(true)
 	for i in o.clusters.size():
 		o.clusters[i].enemies = (q.kinds[i % q.kinds.size()] as Array).duplicate()
 		if hard: o.clusters[i].enemies.append_array(more[i % 2])
 	if hard:
-		var lead: Array = o.clusters[-1].center; o["chest"] = [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)]; o.goals[-1] = {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối lối sâu"}
-	if captive() != "": o["cage"] = cg if cg != null else [-21, -9]
-	if want_heart(): o["heart"] = had if had != null else [-23.5, -7]
-	if want_nest(): o["nest"] = C.nest.duplicate()
+		var lead: Array = o.clusters[-1].center; o["chest"] = HuntMap.spot(o, "chest", [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)]); o.goals[-1] = {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối lối sâu"}
+	if captive() != "": o["cage"] = HuntMap.spot(o, "cage", cg if cg != null else [-21, -9])
+	if want_heart(): o["heart"] = HuntMap.spot(o, "heart", had if had != null else [-23.5, -7])
+	if want_nest(): o["nest"] = HuntMap.spot(o, "nest", C.nest.duplicate())
 	if captive() != "" and o.goals[0].type != "rescue": o.goals.push_front({"type": "rescue", "target": captive(), "n": 1, "text": "Cứu người trong lồng"})
-	if bool(q.flip):
-		o["flip"] = true
-		for l: Array in o.paths:
-			for z: Array in l: z[1] = -float(z[1])
-		for c: Dictionary in o.clusters: c.center[1] = -float(c.center[1])
-		for z: Array in o.nodes: z[2] = -float(z[2])
-		for k: String in ["cage", "heart", "chest", "nest"]:
-			if o.has(k): o[k] = [o[k][0], -float(o[k][1])]
+	HuntMap.flip(o, bool(q.flip))
 	if hard: _harder(o, cave_def("safe"), C.get("fill", ["cave_bat", "crystal_beetle"]))
 	return o
 static func foe_hp(o: Dictionary) -> float:  # tổng máu quái của một lối
@@ -113,7 +106,7 @@ static func _harder(o: Dictionary, safe: Dictionary, kinds: Array) -> void:  # l
 static func event() -> String: return String(d().event.kind) if d().get("event") is Dictionary and int(d().event.day) == day() else ""
 static func ev() -> Dictionary: return Data.turtle.events.items.get(event(), {})
 static func roll_event() -> void:  # gọi mỗi sáng: khoảng bốn ngày một lần, đủ bốn loại rồi mới lặp lại
-	if event() != "" or not on("event") or not needs_route() or day() < int(d().get("ev_next", 0)): return
+	if event() != "" or not on("event") or not needs_route() or stage() == 5 or day() < int(d().get("ev_next", 0)): return
 	var bag: Array = d().get("ev_bag", [])
 	if bag.is_empty():
 		bag = (Data.turtle.events.order as Array).duplicate()
@@ -134,6 +127,7 @@ static func _open_spot(o: Dictionary) -> Array:  # chỗ trống nhất bên l�
 	var no: Array[Vector2] = []; var best := Vector2(12, 8); var bd := -1.0
 	for c: Dictionary in o.clusters: no.append(Vector2(c.center[0], c.center[1]))
 	for z: Array in o.nodes: no.append(Vector2(z[1], z[2]))
+	for r: Array in o.get("ridges", []): for z: Array in r[1]: no.append(Vector2(z[0], z[1]))
 	for k: String in ["cage", "heart", "chest", "nest"]:
 		if o.has(k): no.append(Vector2(o[k][0], o[k][1]))
 	for l: Array in o.paths:
@@ -150,33 +144,27 @@ static func route_def(route: String) -> Dictionary: return _with_event(_route_de
 static func _day_def() -> Dictionary:
 	if stage() in [2, 3, 4, 5]: return cave_def(String(d().route))
 	if day() > LAST and done() and not want_rescue(): return free_def(String(d().route))
-	if needs_route() and d().route == "danger": return _lay(Data.turtle.danger, "danger")
-	if day() <= LAST: return _lay(Data.turtle.days[maxi(1, day()) - 1], String(d().route))
-	if not done(): return Data.turtle.days[LAST - 1]  # chưa hạ trùm thì ngày nào cũng còn Đá Tim, không bao giờ kẹt
-	return Data.turtle.days[3 if want_rescue() else 2]  # lỡ chưa cứu Bụp thì còn gặp lại lồng gỗ
+	if needs_route() and d().route == "danger": return _first(Data.turtle.danger, "danger")
+	if day() <= LAST: return _first(Data.turtle.days[maxi(1, day()) - 1], String(d().route))
+	if not done(): return _first(Data.turtle.days[LAST - 1], "")  # chưa hạ trùm thì ngày nào cũng còn Đá Tim, không bao giờ kẹt
+	return _first(Data.turtle.days[3 if want_rescue() else 2], "")  # lỡ chưa cứu Bụp thì còn gặp lại lồng gỗ
 static func free_def(route: String) -> Dictionary:  # sau chặng 1: mỗi ngày một vùng khác, ghép từ bố cục có sẵn + màu vùng + lật bản đồ
 	var hard := route == "danger"; var n := day() * 2 + (1 if hard else 0); var T: Dictionary = Data.turtle; var last := stage() == 6; var th: Array = T.free.themes if not last else ["green", "green_river", "savanna", "stream"]; var key: String = th[(day() * 2 + (1 if hard else 0)) % th.size()]
 	var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]; var o: Dictionary = _lay((src[(n + n / 5) % src.size()] as Dictionary).duplicate(true), route)
 	for k: String in ["cage", "heart", "chest"]: o.erase(k)
 	o["theme"] = key; o["name"] = T.free.names.get(key, "Đất Xanh"); o["seed"] = 100 + n * 7; o["sec"] = int(T.free.sec); o["mult"] = 1.5 if hard else 1.15
-	var lead: Array = o.clusters[-1].center; o["chest"] = [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)]
+	var lead: Array = o.clusters[-1].center; o["chest"] = HuntMap.spot(o, "chest", [clampf(float(lead[0]) - 5.0, -26, 40), clampf(float(lead[1]) - 3.5, -26, 26)])
 	for c: Dictionary in o.clusters:
 		if c.enemies.has("stone_rhino") and not hard: c.enemies = ["wild_boar", "wild_boar", "rock_lizard"]
 		elif hard: c.enemies.append("wild_boar" if n % 2 == 0 else "wild_monkey")
 	if last:  # đã đi hết: quái ngang sức vùng cuối
 		var ps: Array = land(5).packs
 		for i in o.clusters.size(): o.clusters[i].enemies = ps[(i + n) % ps.size()].duplicate()
-	if day() % 2 == 0:  # lật bắc nam
-		o["flip"] = true
-		for l: Array in o.paths:
-			for q: Array in l: q[1] = -float(q[1])
-		for c: Dictionary in o.clusters: c.center[1] = -float(c.center[1])
-		for q: Array in o.nodes: q[2] = -float(q[2])
-		o.chest[1] = -float(o.chest[1])
+	HuntMap.flip(o, day() % 2 == 0)
 	var g: Array = T.free.goals; o["goals"] = [g[n % g.size()].duplicate(), {"type": "chest", "target": "chest", "n": 1, "text": "Mở rương ở cuối đường"}]; o["after"] = "Tham thêm chút nữa, hay về?"
 	if hard: _harder(o, free_def("safe"), ["wild_boar", "wild_monkey"])
 	return o
-static func _route_def(route: String) -> Dictionary: return cave_def(route) if stage() in [2, 3, 4, 5] else _lay(Data.turtle.danger if route == "danger" else Data.turtle.days[2], route) if day() <= LAST or not done() else free_def(route)
+static func _route_def(route: String) -> Dictionary: return cave_def(route) if stage() in [2, 3, 4, 5] else _first(Data.turtle.danger if route == "danger" else Data.turtle.days[2], route) if day() <= LAST or not done() else free_def(route)
 static func want_rescue() -> bool: return captive() != ""
 static func heart_flag() -> String: return "heart" if stage() == 1 else "heart%d" % here()
 static func at_end() -> bool: return c() >= span() and stage() < 6 and not beaten(here())  # tới ngày trùm của vùng
@@ -407,9 +395,9 @@ static func night_kind(day_: int) -> String:  # "" | bat | fence | boss
 	if day_ == day() and boss_night(): return "boss"
 	return String((Data.nights.get("named", {}) as Dictionary).get(str(script_day() + day_ - day()), ""))
 static func _lay(o: Dictionary, route: String) -> Dictionary:  # bố cục gốc mới của ngày này, nếu có; rương, lồng, chia quái, lật và thưởng chạy sau trên đó
-	var b := HuntMap.base(day(), route)
-	if b.is_empty(): return o
-	o = o.duplicate(true); o.merge(b, true); return o
+	return HuntMap.lay(o, HuntMap.base(day(), route))
+static func _first(o: Dictionary, route: String) -> Dictionary:  # vùng đầu: bố cục viết tay từng ngày, khung mới (nếu có) rồi lật
+	o = _lay(o, route); HuntMap.flip(o, false); return o
 static func mounted() -> bool: return works("pen") > 0 and Progress.mount_id() != "" and not d().flags.has("walk")  # đã bấm Cho nghỉ thì đi bộ
 static func hunters() -> Array: return ["roc"] + people().filter(func(k: String) -> bool: return Data.turtle.heroes.has(k))
 static func hunter() -> String:

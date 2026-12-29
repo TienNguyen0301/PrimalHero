@@ -68,10 +68,19 @@ func hunt(day: Dictionary) -> void:
 var _ns: Array = []  # mọi mỏ của ngày: [loại, x, z, số món]
 func _more(day: Dictionary) -> Array:  # cây nhỏ, đá nhỏ rải thêm: mỗi chỗ vài món, đỡ phải chạy xa. Ngày chưa có đá thì chỉ thêm cây
 	var R: Dictionary = Data.turtle.more; var o: Array = []; var t := 0; var rocky: bool = day.nodes.any(func(q: Array) -> bool: return q[0] == "stone"); var wood := float(th.get("trees", 34)) / (float(th.get("trees", 34)) + float(th.get("rocks", 8)))
+	var nw := 0  # số cây trong 24 mỏ nhỏ: chia đúng như khi rải ngẫu nhiên, rặng chắn chỉ đổi chỗ đứng
+	for i in int(R.n): nw += int(not rocky or float(i + 0.5) / float(R.n) < clampf(wood, 0.35, 0.65))
+	var ns := int(R.n) - nw
+	for r: Array in day.get("ridges", []):  # rặng cây, dãy đá chắn đường: chặt để mở lối hoặc đi vòng
+		for q: Array in r[1]:
+			var k: String = r[0] if (nw if r[0] == "wood" else ns) > 0 else ("wood" if nw > 0 else "stone")
+			if o.size() >= int(R.n) or not is_free(q[0], q[1], 0.0): continue
+			o.append([k, q[0], q[1], rng.randi_range(int(R.amount[0]), int(R.amount[1]))]); nw -= int(k == "wood"); ns -= int(k == "stone")
+	for q: Array in o: keep(Vector3(q[1], 0, q[2]), 0.6)
 	while o.size() < int(R.n) and t < 900:
 		t += 1; var x := rng.randf_range(-27, 27); var z := rng.randf_range(-27, 27)
 		if path_dist(x, z) < 2.4 or path_dist(x, z) > 9.0 or not is_free(x, z, float(R.gap)): continue
-		var k := "wood" if not rocky or float(o.size() + 0.5) / float(R.n) < clampf(wood, 0.35, 0.65) else "stone"; o.append([k, x, z, rng.randi_range(int(R.amount[0]), int(R.amount[1]))]); keep(Vector3(x, 0, z), 0.6)
+		var k := "wood" if nw > 0 else "stone"; nw -= int(k == "wood"); o.append([k, x, z, rng.randi_range(int(R.amount[0]), int(R.amount[1]))]); keep(Vector3(x, 0, z), 0.6)
 	return o
 
 func mass(id: String, l: Array, shadow: bool = false) -> void:  # nhiều bản của một model vẽ chung một lần, chia ô 24 m để máy quay cắt bớt phần ngoài khung

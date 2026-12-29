@@ -1,4 +1,4 @@
-# B4.3.2 — Báo cáo triển khai `.0` và `.1`
+# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`
 
 Chủ dự án duyệt ngày 29/12/2026: phương án B+ có điều kiện, **chỉ** `.0` và `.1`, dừng sau `.1`. Gốc thiết kế `ad0aafd`, gameplay gốc `65bcf4a`. Thiết kế: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md).
 
@@ -157,7 +157,7 @@ Chủ dự án xác nhận: hoãn **toàn bộ** MD-27, gồm cả việc sửa 
 
 **Đã xác nhận ngày 29/12/2026:** giữ mục tiêu 700 node; tách hai dòng test (6.3); cho phép nghiên cứu gộp lưới (6.4). **Chưa phê duyệt:** các mức lệch 5%, 10% ở 6.2, vẫn là đề xuất. Chưa sửa code hay test nào; `.2` chưa được bắt đầu.
 
-**Trạng thái mục tiêu 700 node: CHƯA ĐẠT.** Mốc hiện nay 706–728 ở vùng 3, 4, 5.
+**Trạng thái lúc viết mục này: CHƯA ĐẠT** (706–728 ở vùng 3, 4, 5). Từ `.2` đã đạt, xem mục 9.4.
 
 ### 6.1 Mốc hiện nay (FACT, đo trên `618bab4`)
 
@@ -292,4 +292,113 @@ Không đổi kỳ vọng của test cũ. `test_b43_save` chỉ sửa lời củ
 - Hỏng đĩa kéo dài qua nhiều ngày rồi thoát: mất tiến trình từ mốc cuối cùng ghi được. Có báo mỗi sáng, game không chặn chơi tiếp.
 - Mở rương Ngọc, đổi Ngọc ra Vỏ Sò giữa ngày rồi thoát: cả hai cùng lùi về sáng, như trước. Mở lại được kết quả rương khác vẫn là việc để trước khi bán thật.
 - **Còn sót từ `.1`, chưa sửa vì ngoài phạm vi bản vá:** ô Ngọc ngoài màn chơi (`turtle_hud.gd`) vẫn vẽ dấu cộng. Chạm vào chỉ mở quầy Đổi, không mua được gì.
-- Bản vá này chưa được review độc lập.
+- Bản vá này đã được review độc lập và chấp thuận (`1d8cb6c`).
+
+## 9. B4.3.2.2 — bản đồ
+
+Chủ dự án duyệt trên `1d8cb6c`, chỉ `.2`. Không đổi combat, vũ khí, trang bị, cửa hàng, quảng cáo, lịch đêm; không bật dấu chân.
+
+### 9.1 Đã làm
+
+| Phần | Nội dung |
+|---|---|
+| Bốn khung | `data/layouts.json`: ba lối tây (A), ba lối chéo (B), **vòng cung (C)**, **bãi giữa (F)**. Trước đây năm bố cục chỉ có hai hình đường |
+| Biến thể | mỗi khung hai biến thể, thêm lật bắc nam: 16 bản đồ mới, cộng bố cục viết tay giữ lại ở ngày 1 và 3 |
+| Điểm neo | mỗi biến thể có chỗ riêng cho: mục tiêu (rương, Đá Tim), lồng, cụm canh; ổ theo khung |
+| Rặng | hai rặng mỗi bản đồ, một gỗ một đá, xếp sít để chắn lối: đi vòng hoặc chặt mở đường. Dùng chính 24 mỏ nhỏ sẵn có, **không thêm mỏ, không thêm món** |
+| Bảng ngày | `HuntMap.base(day, route)` tra bảng 45 ngày; sau ngày 45 xoay tám cặp. Kẹt ở ngày trùm thì hôm sau đổi biến thể |
+| Thứ tự luật | khung gốc → đặt quái, mỏ, rương, Đá Tim, lồng, ổ → lật → chia quái và thưởng → sự kiện |
+| Hai lối | tên nơi riêng cho lối nguy hiểm; mở thêm ở **ngày 41, 42** (không có sự kiện) |
+| Gộp lưới | cây, đá chưa ai chặt là một lưới; nhát đầu mới thay bằng model có mảnh rời (`harvest.gd`) |
+
+Tắt: đặt `on.A/B/C/F` (và `open5`) thành `false` trong `layouts.json` là về đúng bố cục cũ, có test.
+
+### 9.2 Khác biệt khi chơi (FACT)
+
+Đo bằng chính bộ tìm đường của game, trên bản đồ dựng xong:
+
+- Từ chỗ xuống tới mục tiêu: 59–87 m tuỳ bản đồ. Đi hết mỏ lớn rồi về: 216–307 m.
+- Khung nào cũng có rặng bắt đi vòng thêm ít nhất 6,4 m, nhiều nhất 15,8 m giữa hai điểm; 4–16 cặp mỏ phải đổi đường.
+- Hai khung khác nhau chung nhiều nhất 20% mặt đường.
+- **Nhịp ngày gần như giữ nguyên:** trung vị chuyến trọn, cũ → mới: một lối 252 → 251 m, an toàn 257 → 249 m, nguy hiểm 272 → 250 m. Dải khoảng cách cũng gần dải cũ; cái mới là hình đường, chỗ chắn và vị trí mục tiêu, không phải ngày dài hơn.
+- Chưa đo: người chơi có **thấy** khác không. Cần chơi thử.
+
+### 9.3 Test
+
+| Phần | Kết quả |
+|---|---|
+| `test_b43_map`, sáu cự thú × mọi ngày × mọi lối: tới và về được mọi điểm, ít nhất 30 mỏ | 66/0 |
+| `test_b43_tuyen` (mới): luật bảng ngày, thưởng, xem trước khớp bản đồ, kẹt ngày trùm, sập lều, lỡ Bụp, mở lại game, qua vùng, sau ngày 45, tắt công tắc, gộp lưới | 34/0 |
+| `test_b43_ro` (mới): 120 lần xuống đất ở ba vùng, hai lượt qua năm vùng | 4/0 |
+| Regression 57 phần | **2.548 test, 0 hỏng** ([bảng](do_can_bang/b432/ban_do_2/ket_qua.txt)) |
+| Quay lui: `1d8cb6c` mở 16 bản do bản này ghi | 48/0. Dạng bản lưu không đổi |
+
+Kỳ vọng `test_b43_map` đổi đúng như mục 6.3: một dòng mục tiêu 700, một dòng so mốc từng vùng. Không đổi kỳ vọng test cũ nào khác.
+
+### 9.4 Mục tiêu 700 node: ĐẠT
+
+Bản đồ nhiều node nhất của mỗi vùng, không kể quái (cự thú Rùa; năm con kia ít hơn 6):
+
+| Vùng | `1d8cb6c` | Khung mới, chưa gộp lưới | Bản này |
+|---|---|---|---|
+| 1 | 472 | 469 | **288** |
+| 2 | 649 | 654 | **416** |
+| 3 | 714 (chưa đạt) | 718 | **495** |
+| 4 | 720 (chưa đạt) | 727 | **490** |
+| 5 | 728 (chưa đạt) | 748 | **535** |
+
+Trước tối ưu, test mới đỏ 18 dòng, ba dòng mỗi cự thú ([mốc](do_can_bang/b432/ban_do_2/moc_truoc_toi_uu.txt)). Số node tăng dần khi chặt vì cây, đá bị chặt mới tách mảnh; chặt hết cả bản đồ thì về gần mức cũ.
+
+Hình ảnh: chụp sáu bước chặt của cây, đá, thạch anh trên cùng nền, **trùng từng điểm ảnh** với bản cũ. Va chạm, rung, vết chém, đổ, vỡ, mờ khi che người giữ nguyên. Không dùng MultiMesh vì từng cây phải mờ và đổi hình riêng.
+
+### 9.5 Hiệu năng
+
+Máy i5-7500, llvmpipe. **Không suy ra FPS điện thoại.** Số thô: [hieu_nang.txt](do_can_bang/b432/ban_do_2/hieu_nang.txt).
+
+| Chỉ số | Kết quả |
+|---|---|
+| Lượt vẽ, cùng bản đồ cùng góc máy | giảm 18–23% ở cả năm vùng (ví dụ vùng 5: 202 → 165) |
+| Lượt vẽ, bản đồ mới | 151–168, bản cũ 189–202 |
+| Tam giác, cùng bản đồ | tăng 1–4% |
+| Tam giác, bản đồ mới | vùng 1, 4 giảm 7–11%; vùng 2, 3, 5 **tăng 14–37%** ở năm góc đã đo, vì rặng dồn cây đá vào một chỗ |
+| Va chạm | 80–82, không đổi |
+| Node chuyển động lúc luật chạy | không kết luận: dao động theo quái, hai bản chồng lên nhau |
+| Dựng bản đồ | không chậm hơn: bản mới nhanh hơn ở 14/15 cặp đo liền nhau |
+| Gỡ, thời gian luật | không kết luận: lệch nhỏ hơn dao động giữa các lượt |
+| Nhát chặt đầu tiên của mỗi cây | 0,4 ms trên máy này |
+| Tạo lưới gộp | một lần mỗi model mỗi phiên; đã thử trên template web phát hành: tạo LOD chạy được, 25 ms cho một lưới cầu mẫu |
+
+### 9.6 Rò rỉ: đã tìm ra +76 vật thể, 4,5 MB
+
+**Không phải do bản đồ.** Vừa vào vùng rồi để yên 30 giây, không dựng gì, bản cũ và bản mới đều tăng đúng như nhau: 149 vật thể, 7 tài nguyên, 7,2 MB; 30 giây tiếp theo tăng 0. Lần đo ở `.1` chạy đúng lúc đó nên thấy tăng từng nấc. Trong lúc đó game nạp thêm icon trang bị, thú, đồ cự thú (thấy bảy icon mới trong 20 giây đầu); chưa truy hết từng vật thể, nhưng số tăng dừng hẳn và không phụ thuộc số lần dựng bản đồ. Xuống đất 480 lần liền thì chững ở một mức.
+
+Đo sau khi đã yên, cả hai bản:
+
+| Phép thử | Node | Node mồ côi | Vật thể | Tài nguyên | Bộ nhớ |
+|---|---|---|---|---|---|
+| 120 lần xuống đất, vùng 2, 4, 5 | 0 | 0 | 0 | 0 | 0 KB |
+| Hai lượt qua năm vùng, dựng mọi bản đồ | 0 | 0 | 0 | 0 | +48 KB (bản cũ +47) |
+
+Phần +48 KB chưa rõ là gì; nhỏ và có sẵn từ trước.
+
+### 9.7 Tự thêm hoặc hiểu theo cách riêng, cần xem
+
+1. **Ngày 41, 42 có thêm lối nguy hiểm** nên có thể lấy gỗ đá ×1,5 và một rương, theo luật sẵn có của lối nguy hiểm. Công thức không đổi nhưng tổng đồ tối đa của hai ngày đó tăng. Tắt bằng `open5`.
+2. Rặng dùng lại mỏ nhỏ, là cách tôi chọn để có vật chắn mà vẫn giữ luật "cây đá nào cũng khai thác được".
+3. Tên nơi của lối nguy hiểm là tên tôi đặt theo gợi ý trong thiết kế.
+4. Ngày 1 và 3 giữ bố cục viết tay để không đụng phần hướng dẫn.
+5. Nơi có suối, rặng bị suối cắt nên hở một chỗ ở lòng suối; test cho phép điều này chỉ với nền có suối.
+
+### 9.8 Chưa làm
+
+- Điểm neo cho dấu chân, mạch và đầu đàn: đi cùng tính năng ở `.3`, `.4`.
+- Khung thứ năm, sáu; bảng tên nơi khi vào; cảnh quanh lưng; trọng tâm gỗ hay đá theo ngày.
+- Đo trên điện thoại thật (MD-23).
+- Còn từ `.1`: dấu cộng ở ô Ngọc ngoài màn chơi.
+
+### 9.9 Rủi ro trước `.3`
+
+- Tam giác tăng ở vùng 2, 3, 5 cần xem trên máy yếu.
+- `.3` thêm điểm trên bản đồ: phải tránh rặng (`_open_spot` đã tránh) và chạy lại `test_b43_tuyen`, `test_b43_map`.
+- Lối rặng có thể gây khó chịu nếu người chơi không hiểu là chặt được. Cần góp ý khi chơi thử.
+- Các mức lệch 5%, 10% ở mục 6.2 vẫn chưa được phê duyệt; bản này không dùng chúng để tuyên bố đạt.
