@@ -19,9 +19,9 @@ func _ready() -> void:
 	if Progress.load_source == "backup":
 		hud.toast("File lưu bị lỗi, đã dùng bản sao lưu.", "shield")
 	elif Progress.load_source == "partial":
-		hud.toast("Bản lưu hỏng một phần, không có bản sao tốt. Bản gốc đã cất riêng.", "shield")
+		hud.toast("Đã cất riêng bản gốc, chơi tiếp bằng phần còn đọc được.", "shield")
 	elif Progress.load_source == "reset":
-		hud.toast("File lưu hỏng, đã cất riêng. Bắt đầu tiến trình mới.", "shield")
+		hud.toast("File lưu hỏng, đã cất riêng. Bắt đầu tiến trình mới." if Progress.store.kept() else "File lưu hỏng và chưa cất riêng được, nên game chưa ghi gì.", "shield")
 	_try_level.call_deferred()
 
 func _open_up() -> void:  # làm nóng xong mới mở màn

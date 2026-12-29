@@ -6,8 +6,11 @@ const AVATARS := ["roc", "turtle", "chief", "pet", "gam", "veo", "bup", "meo", "
 const VERSION := 3  # 3: thêm phần làng trên lưng rùa
 const TAME := 2  # rua.tame_v: 1 = đàn chỉ ghi buổi sáng, 2 = mọi mốc ghi đều có đủ đàn (B4.3.2.3)
 const NEWER := "Bản lưu này do phiên bản game mới hơn ghi. Hãy cập nhật game rồi mở lại. Tiến trình của bạn vẫn còn nguyên."
+const TORN := "Bản lưu trên máy này hỏng một phần và không còn bản sao lưu tốt. Game chưa ghi gì, các file vẫn còn nguyên."
 var path: String
-var locked: bool = false  # bản lưu trên đĩa mới hơn bản game: không ghi gì nữa
+var locked: bool = false  # bản lưu trên đĩa mới hơn bản game, hoặc hỏng một phần mà không còn bản nào lành: không ghi gì nữa
+var _torn: bool = false   # khoá vì hỏng một phần; chỉ salvage() mở được
+var _free: bool = false   # người chơi đã chọn phục hồi và mọi bản gốc đã cất xong
 var _seen: bool = false   # đã xem file trên đĩa chưa
 var _hold: Array = []     # [từ, sang]: những bản phải chép xong rồi mới được ghi lần đầu
 
@@ -61,10 +64,10 @@ func put_back(from: String) -> void:  # trả bản lưu thật về chỗ cũ; 
 	if _copy(from, path): DirAccess.remove_absolute(from)
 	_seen = false
 
-## {data, source: new|main|backup|partial|reset|newer}. newer: không được vào chơi, xem locked. partial: không còn bản nào lành, dùng phần đọc được của bản hỏng một phần
+## {data, source: new|main|backup|partial|reset|newer}. newer: không được vào chơi, xem locked. partial: không còn bản nào lành, data là phần đọc được của bản hỏng một phần; còn locked thì cũng không được vào chơi
 func load_save() -> Dictionary:
 	_look()
-	if locked: return {"data": fresh(), "source": "newer"}
+	if locked and not _torn: return {"data": fresh(), "source": "newer"}
 	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"):
 		return {"data": fresh(), "source": "new"}
 	for q: Array in [[path, "ok", "main"], [path + ".bak", "ok", "backup"], [path, "hurt", "partial"], [path + ".bak", "hurt", "partial"]]:
@@ -79,15 +82,26 @@ func _state(p: String) -> String:  # none | ok | bad | newer | hurt: đọc đư
 		if (v is float or v is int) and int(v) > VERSION: return "newer"
 	if _parse(p).is_empty(): return "bad"
 	return "ok" if _whole(js.data) else "hurt"
+func kept() -> bool: return _hold.is_empty()  # mọi bản phải cất riêng đã cất xong
+func salvage() -> bool:  # người chơi chọn phục hồi từ phần còn đọc được: cất đủ mọi bản gốc rồi mới mở khoá. Chưa ghi gì, gọi load_save lại sau đó
+	if not _torn or not _keep(): return false
+	_free = true; locked = false; _torn = false; return true
 static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những phần mất rồi là không suy lại được: ví, vũ khí, đồ, đàn thú, làng, cờ trùm, nhà
 	var v3 := int(d.get("schema_version", 0)) >= 3  # bản 3 nào cũng ghi đủ các khoá này. Bản 1, 2 chưa có phần làng thì vẫn lành
 	for k: String in ["wallet", "weapons", "gear", "rua"]: if not d.get(k, null if v3 else {}) is Dictionary: return false
 	for k: String in ["flags", "build"]: if not d.get("rua", {}).get(k, null if v3 else {}) is Dictionary: return false
-	return d.get("mounts", {}) is Dictionary and d.get("tgear", {}) is Dictionary and d.get("rua", {}).get("tamed", []) is Array  # ba khoá thêm sau trong bản 3, thiếu là bản cũ chứ không phải hỏng
+	var x: Variant = null if ["tame_v", "trail", "tamed", "today", "mount_pick"].any(func(k: String) -> bool: return d.get("rua", {}).has(k)) else {}  # có khoá nào của B4.3 là do bản B4.3 trở đi ghi, mà bản nào cũng ghi đủ ba khoá dưới. Không có khoá nào: bản cũ hơn, thiếu là thường
+	return d.get("mounts", x) is Dictionary and d.get("tgear", x) is Dictionary and (x is Dictionary or _tamed_ok(d.rua.get("tamed"), d.mounts))
+static func _tamed_ok(l: Variant, herd: Dictionary) -> bool:  # chỉ thú dấu chân đang có trong đàn, không trùng: thưởng mốc 4, 8, 12 con đếm theo danh sách này
+	if not l is Array: return false
+	for i: int in l.size():
+		if not l[i] is String or not herd.has(l[i]) or not Data.mounts.items.get(l[i], {}).has("trail") or l.find(l[i]) != i: return false
+	return true
 func _look() -> void:  # xem hai file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
 	_seen = true; _hold = []; var bak := path + ".bak"; var m := _state(path); var b := _state(bak)
-	locked = m == "newer" or m != "ok" and b == "newer"
+	locked = m == "newer" or m != "ok" and b == "newer"; _torn = false
 	if locked: return
+	_torn = not _free and m != "ok" and b != "ok" and "hurt" in [m, b]; locked = _torn  # vẫn kê những bản phải cất: salvage dùng
 	for q: Array in [[path, m], [bak, b]]:
 		if q[1] in ["bad", "newer", "hurt"]: _hold.append([q[0], ""])
 	var src := path if m == "ok" else (bak if b == "ok" else (path if m == "hurt" else (bak if b == "hurt" else ""))); var pre := path.get_basename() + ".pre_b43.json"
@@ -199,7 +213,7 @@ static func validate(d: Dictionary) -> Dictionary:
 				o[k] = d[k]
 	o.schema_version = VERSION
 	for k: String in ["flags", "build"]:
-		if not o.rua[k] is Dictionary: o.rua[k] = {}  # chỉ tới đây khi không còn bản nào lành (xem load_save): không đoán đã hạ trùm nào. File gốc được cất riêng trước lần ghi đầu
+		if not o.rua[k] is Dictionary: o.rua[k] = {}  # chỉ tới đây khi không còn bản nào lành (xem load_save): không đoán đã hạ trùm nào. Lúc đó đang khoá, xem _torn
 	var no_pick: bool = not (d.get("rua") is Dictionary and d.rua.has("mount_pick")); var had: Array = d.mounts.keys() if d.get("mounts") is Dictionary else []
 	var tv: int = _tame(d.rua) if d.get("rua") is Dictionary else 0; o.rua.tame_v = tv; var old_herd := tv < TAME  # chuyển đúng một lần. Lấy số của chính bản lưu, không lấy số điền sẵn của fresh(): chuyển hỏng thì vẫn là chưa chuyển
 	for k: String in ["level", "xp", "hp", "bench", "tutorial", "sp", "news"]:

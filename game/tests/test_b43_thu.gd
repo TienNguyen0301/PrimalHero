@@ -179,15 +179,14 @@ func _bak_tot() -> void:  # F-4323A-02: file chính còn đọc được nhưng 
 			ok(doc(SV) == hong and doc(bak) == tot, "%s: mới mở, chưa ghi thì hai file còn nguyên" % ten)
 			var r := Progress.commit(); ok(r and doc(bak) == tot and co(hong), "%s: lần ghi đầu không đè .bak tốt, file hỏng được cất riêng" % ten); var d: Dictionary = JSON.parse_string(doc(SV)); ok(d.rua is Dictionary and d.rua.flags is Dictionary and d.rua.flags.has("won") and int(d.rua.tame_v) == 2, "%s: file chính trên đĩa là bản đã khôi phục, còn cờ trùm" % ten)
 			mo(); Progress.commit(); mo(); ok(Progress.load_source == "main" and Progress.s.rua.flags.has("meo") and co(hong), "%s: mở lại đọc file chính, file hỏng vẫn còn" % ten)
-	for b: Array in [["không có .bak", ""], [".bak ghi dở", HONG], [".bak cũng hỏng cờ", "h"]]:  # không khôi phục được: giữ mọi file gốc, báo rõ, chơi tiếp bằng phần còn đọc được
+	for b: Array in [["không có .bak", ""], [".bak ghi dở", HONG], [".bak cũng hỏng cờ", "h"]]:  # không khôi phục được: khoá, không chơi tiếp bằng tiến trình đã mất (đổi từ F-4323A-04; chi tiết ở test_b43_khoa)
 		var g := lang(1, ["meo"], {"boar": 2, "icebear": 1}, 2); g.wallet.gold = 777; g.rua.flags = null; var hong := JSON.stringify(g, "\t"); g.wallet.gold = 640; var hong2: String = JSON.stringify(g, "\t") if b[1] == "h" else b[1]
 		_xoa(); ghi(SV, hong); if hong2 != "": ghi(bak, hong2)
 		var bao_: Array = []; var nghe := func(k: String) -> void: bao_.append(k)
 		Progress.save_problem.connect(nghe); mo(); Progress.save_problem.disconnect(nghe)
-		ok(Progress.load_source == "partial" and bao_ == ["partial"] and int(Progress.s.wallet.gold) == 777 and dan() == ["boar", "icebear"] and Progress.s.rua.flags == {}, "%s: báo hỏng một phần, giữ ví và đàn, không đoán cờ trùm (%s)" % [b[0], Progress.load_source])
-		ok(doc(SV) == hong and doc(bak) == hong2, "%s: mới mở thì chưa đụng file nào" % b[0])
+		ok(Progress.load_source == "partial" and bao_ == ["partial"] and Progress.store.locked, "%s: báo hỏng một phần và khoá ghi (%s)" % [b[0], Progress.load_source])
 		for i in 3: Progress.commit()
-		ok(co(hong) and (hong2 == "" or co(hong2)), "%s: ghi ba lần, mọi file gốc vẫn còn nguyên từng chữ" % b[0]); mo(); ok(Progress.load_source == "main", "%s: lần mở sau bình thường" % b[0])
+		ok(doc(SV) == hong and doc(bak) == hong2, "%s: ghi ba lần đều bị chặn, mọi file còn nguyên" % b[0])
 	var sai: Array = []; var tep := Array(DirAccess.get_files_at("res://tests/luu_mau")).filter(func(f: String) -> bool: return f.ends_with(".json"))
 	for f: String in tep: if SaveStore.new("")._state("res://tests/luu_mau/" + f) != "ok": sai.append(f)
 	ok(tep.size() >= 16 and sai.is_empty(), "%d bản lưu mẫu thật đều được coi là lành %s" % [tep.size(), sai])
@@ -201,18 +200,18 @@ func _thieu_khoa() -> void:  # F-4323A-03: việc chuyển hỏng thì trên đ�
 		elif ca[1] is String and ca[1] == "rua": d.erase("rua")
 		else: d.rua.tame_v = ca[1]
 		var goc := JSON.stringify(d, "\t"); _xoa(); ghi(SV, goc); var kho: Variant = hong.new(SV); var r: Dictionary = kho.load_save(); var ghi_: bool = kho.save(r.data); var tren: Dictionary = JSON.parse_string(doc(SV))
+		if ca[1] is String and ca[1] == "rua": ok(r.source == "partial" and kho.locked and not ghi_ and doc(SV) == goc, "bản 3 thiếu cả rua: khoá, không ghi (F-4323A-04)"); continue
 		ok(ghi_ and int(r.data.rua.tame_v) == ca[2] and int(tren.rua.tame_v) == ca[2] and tren.mounts.keys() == ["boar"], "%s, chuyển hỏng: bộ nhớ và đĩa giữ tame_v %d (đĩa ghi %d)" % [ca[0], ca[2], int(tren.rua.tame_v)]); ok(co(goc), "%s: bản gốc còn nguyên" % ca[0])
-		if ca[1] is String and ca[1] == "rua": continue
 		mo(); Progress.commit(); var sau: Dictionary = JSON.parse_string(doc(SV)); ok(int(sau.rua.tame_v) == 2 and sau.mounts.size() == 7, "%s: mở lại bằng code lành thì chuyển trọn, %d con" % [ca[0], sau.mounts.size()])
 	bat(false)
 func _xau_dia(k: String, x: Variant, on: bool, dung: Array) -> void:  # nạp, ghi, đọc lại đĩa, mở lại, khôi phục từ bản đã cất
-	var ten := "%s là %s, dấu chân %s" % [k, JSON.stringify(x), "bật" if on else "tắt"]; var d := lang(3, ["meo"], {"boar": 2}, 1); d.rua[k] = x; bat(on); dat(d); var goc := doc(SV); var a := dan(); var r := Progress.commit(); var dia_: Dictionary = JSON.parse_string(doc(SV)); var m_: Array = dia_.mounts.keys(); m_.sort()
+	var ten := "%s là %s, dấu chân %s" % [k, JSON.stringify(x), "bật" if on else "tắt"]; var d := lang(3, ["meo"], {"boar": 2}, 1); d.rua[k] = x; bat(on); dat(d); var goc := doc(SV); ok(Progress.store.locked and Progress.store.salvage(), "%s: không có .bak thì khoá tới khi chọn phục hồi" % ten); Progress.load_game(); var a := dan(); var r := Progress.commit(); var dia_: Dictionary = JSON.parse_string(doc(SV)); var m_: Array = dia_.mounts.keys(); m_.sort()
 	ok(a == dung and int(Progress.s.mounts.get("boar", 0)) == 2, "%s: chuyển đủ trong bộ nhớ %s" % [ten, a])
 	ok(r and int(dia_.rua.tame_v) == 2 and m_ == dung and dia_.rua[k] is Dictionary, "%s: trên đĩa tame_v %d, đàn %s, %s %s" % [ten, int(dia_.rua.tame_v), m_, k, JSON.stringify(dia_.rua[k]).left(60)])
 	ok(doc(PRE2) == goc, "%s: bản gốc được cất đúng từng chữ" % ten)
 	mo(); var b1 := bao(); Progress.commit(); mo(); ok(dan() == dung and b1[0] == dung.size() - 1 and bao() == [0, 0], "%s: mở lại không đổi, báo đủ một lần %s" % [ten, b1])
 	ghi(SV, goc); mo(); ok(dan() == dung and Progress.load_source == "backup", "%s: đặt lại bản hỏng cạnh .bak lành thì đọc .bak (F-4323A-02), đàn không đổi" % ten)
-	DirAccess.remove_absolute(SV + ".bak"); mo(); ok(dan() == dung and Progress.load_source == "partial", "%s: không có .bak thì chuyển lại từ bản đã cất, ra cùng kết quả" % ten)
+	DirAccess.remove_absolute(SV + ".bak"); mo(); ok(Progress.load_source == "partial" and Progress.store.locked and Progress.store.salvage(), "%s: không có .bak thì khoá, người chơi chọn phục hồi mới mở" % ten); Progress.load_game(); ok(dan() == dung, "%s: phục hồi xong ra cùng đàn" % ten)
 
 ## tw.ham = {}: né một lỗi có từ trước (đang gõ búa mà vào đêm trùm, sang cự thú mới thì _hammer cầm nhà đã xoá), xem báo cáo .3-A.
 func _song() -> void:  # chạy game thật với code này: chuồng lên cấp đúng lúc vào đêm trùm, rồi hạ trùm, rồi mở lại

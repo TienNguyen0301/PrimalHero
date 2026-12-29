@@ -22,7 +22,7 @@ func _build() -> void:
 			if Data.load_all(): Progress.load_game()
 			_build(), UiKit.AMBER))
 		return
-	if Progress.load_source == "newer": (load("res://scripts/turtle/turtle_boot.gd") as GDScript).call("stop", self); return
+	if Progress.store.locked: (load("res://scripts/turtle/turtle_boot.gd") as GDScript).call("stop", self); return
 	_stage()
 	var v := UiKit.col(0); v.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); v.offset_top = 150; ui.add_child(v)
 	var t := UiKit.label("PRIMAL HERO", 132, UiKit.AMBER, UiKit.title, true); t.add_theme_constant_override("outline_size", 34); t.add_theme_color_override("font_outline_color", UiKit.BG); v.add_child(t)
@@ -68,3 +68,4 @@ func _show() -> void:
 		f.queue_redraw()
 
 func _play() -> void: Progress.s.hero = ids[i]; Progress.save(); get_tree().change_scene_to_file("res://scenes/world/main.tscn")
+func _go() -> void: _build()  # phục hồi bản lưu hỏng một phần xong, xem turtle_boot.stop
