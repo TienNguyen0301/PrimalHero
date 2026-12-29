@@ -51,6 +51,7 @@ func _cho_ngoc(giay: float) -> void:
 func _so_don(loai: String = "hit") -> int: return don.filter(func(q: Array) -> bool: return q[2] == loai).size()
 
 const DAY := [Vector3(0, 0, -3.6), Vector3(1.3, 0, -3.6), Vector3(-1.3, 0, -3.6), Vector3(0, 0, -4.9), Vector3(1.3, 0, -4.9), Vector3(-1.3, 0, -4.9), Vector3(0, 0, -6.2), Vector3(1.3, 0, -6.2)]
+const THUA := [Vector3(-6.4, 0, -3.6), Vector3(-3.2, 0, -3.6), Vector3(0, 0, -3.6), Vector3(3.2, 0, -3.6), Vector3(6.4, 0, -3.6)]  # thưa hơn bán kính nổ 1,9 m của Nỏ: đứng sát thì một phát nổ trúng hết, không còn con để nảy
 
 # ---------------- D2: chỉ phát ném gốc được đếm ----------------
 func _d2_dem() -> void:
@@ -74,7 +75,7 @@ func _d2_khac() -> void:
 			khac += bia.slice(1).filter(func(e: Enemy) -> bool: return e._stun > 0.5).size()  # 0,7 giây là choáng; khựng nhẹ khi trúng đòn thì ngắn hơn
 		ok(luc == [5, 10] and khac == 0, "ná, nảy %d: choáng ở phát %s, %d con khác bị choáng thừa" % [nay, luc, khac])
 	for vk: String in ["sling", "bow", "xbow"]:  # viên ngọc của lần nảy yếu dần ×0,65 như đòn nảy
-		_cam(vk, 61, 5); await _dung(DAY); await _nem(vk, 2.2); var goc := float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk) * 0.35; var l: Array = ngoc.values(); l.sort(); l.reverse()
+		_cam(vk, 61, 5); await _dung(DAY if vk != "xbow" else THUA); await _nem(vk, 2.2); var goc := float(Data.weapon(vk).base_damage) * Progress.weapon_mult(vk) * 0.35; var l: Array = ngoc.values(); l.sort(); l.reverse()
 		var mong: Array = range(5).map(func(i: int) -> float: return goc * pow(0.65, i))
 		ok(l.size() == 5 and range(5).all(func(i: int) -> bool: return absf(l[i] - mong[i]) < 0.01), "%s bậc 7, nảy 4: ngọc %s, đúng phải %s" % [vk, l.map(func(x: float) -> int: return roundi(x)), mong.map(func(x: float) -> int: return roundi(x))])
 	for vk: String in ["spear", "rang", "blow"]:  # loại không nảy: một viên, lực đủ
