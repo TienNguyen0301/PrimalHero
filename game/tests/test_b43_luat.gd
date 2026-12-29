@@ -101,6 +101,7 @@ func _tinh_chat() -> void:  # từng lối từng ngày so với lối an toàn 
 			if o.has("chest") != (k == "R"): xau.append(ten + " rương sai")
 			var g: Dictionary = o.goals[-1]
 			var dung: bool = g.type == "chest" if k == "R" else (g.type == "gather" and g.target == Tribe.today().mat if k == "M" else g.type == "poi" and g.target == ("alpha" if k == "A" else "trail"))
+			if o.goals.filter(func(x: Dictionary) -> bool: return x.type == "gather").size() > 1: xau.append(ten + " hai việc gom %s" % [o.goals.map(func(x: Dictionary) -> String: return x.text)])
 			if not dung or o.goals.filter(func(x: Dictionary) -> bool: return x.type == "chest").size() != (1 if k == "R" else 0): xau.append(ten + " việc %s" % [o.goals])
 			if k == "M":
 				var mat: String = Tribe.today().mat; var other := "stone" if mat == "wood" else "wood"

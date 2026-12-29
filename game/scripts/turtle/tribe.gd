@@ -143,8 +143,9 @@ static func _by_kind(o: Dictionary, kind: String, base: Dictionary, fill: Array)
 		for k: String in mats: o.few[k] = few * float(G.more if k == mat else G.less) / float(mats[k])
 		for q: Dictionary in base.goals: if q.type == "gather": n = int(q.n)
 		last = {"type": "gather", "target": mat, "n": n, "text": "Gom %d %s ở mạch lớn" % [n, "gỗ" if mat == "wood" else "đá"]}
-		if g.size() == 1 and g[0].type == "gather": g.clear()  # không để hai việc gom trong một ngày
-	if g.size() > 1: g.pop_back()
+	var co := g.size()
+	if kind == "M": g = g.filter(func(q: Dictionary) -> bool: return q.type != "gather")  # việc gom của mạch thay việc gom thường: không để hai việc gom trong một ngày
+	if co > 1 and g.size() == co: g.pop_back()
 	g.append(last); o["goals"] = g
 # --- sự kiện bất ngờ: chỉ rơi vào ngày có chọn đường nên lúc nào cũng báo trước được ---
 static func event() -> String: return String(d().event.kind) if d().get("event") is Dictionary and int(d().event.day) == day() else ""
