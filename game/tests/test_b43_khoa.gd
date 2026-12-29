@@ -5,14 +5,16 @@ extends "res://tests/test_b43_thu.gd"
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; SV = "user://b43/save_rua.json"; DirAccess.make_dir_recursive_absolute("user://b43"); bat(false)
-	_con_bak(); _ban_cu(); _moc_thuong(); _khong_bak(); _mo_khoa(); _cat_hong(); await _man_bao(); await _chep_that()
+	_con_bak(); _ban_cu(); _moc_thuong(); _khong_bak(); _mo_khoa(); _ban_that(); _cat_hong(); await _man_bao(); await _chep_that()
 	_xoa(); print("B43_KHOA: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func _goc(tv: Variant = 2) -> Dictionary:  # bản lành: đã bắt goat, lizard bằng dấu chân
 	var g := lang(3, ["meo"], {"boar": 2, "icebear": 1, "goat": 1, "lizard": 1}, 2); g.wallet.gold = 640; g.rua.day = 29; g.rua.tamed = ["goat", "lizard"]; g.tgear = {}; g.rua.tame_v = tv; return g
 func _sai() -> Array:  # [khoá, có giá trị hay thiếu hẳn, giá trị]; ^ là khoá ngoài rua
 	return [["^mounts"], ["^tgear"], ["tamed"], ["^mounts", null], ["^mounts", ["boar"]], ["^tgear", null], ["^tgear", []], ["tamed", null], ["tamed", "goat"], ["tamed", {"goat": 1}],
-		["tamed", ["goat", 5]], ["tamed", ["goat", null]], ["tamed", ["goat", "goat", "goat", "lizard"]], ["tamed", ["goat", "khong_co"]], ["tamed", ["goat", "boar"]], ["tamed", ["goat", "deer"]]]
+		["tamed", ["goat", 5]], ["tamed", ["goat", null]], ["tamed", ["goat", "goat", "goat", "lizard"]], ["tamed", ["goat", "khong_co"]], ["tamed", ["goat", "boar"]], ["tamed", ["goat", "deer"]],
+		["day"], ["day", null], ["day", []], ["day", 0], ["^wallet", {}], ["^wallet", {"gold": null}],
+		["^wallet", {"gold": 777, "core": null}], ["^gear", {"hat": null}], ["^weapons", {"sling": "x"}], ["^mounts", {"goat": 1, "lizard": 1, "icebear": []}], ["^upgrades", {"dmg": null}]]
 func _pha(g: Dictionary, q: Array) -> Dictionary:
 	var h: Dictionary = JSON.parse_string(JSON.stringify(g)); h.wallet.gold = 777; h.rua.day = 30; var k := String(q[0]).trim_prefix("^"); var cho: Dictionary = h if String(q[0]).begins_with("^") else h.rua
 	if q.size() == 1: cho.erase(k)
@@ -73,6 +75,15 @@ func _mo_khoa() -> void:  # người chơi bấm phục hồi: cất hết bản
 		Progress.load_game(); ok(Progress.load_source == "partial" and not Progress.store.locked and int(Progress.s.wallet.gold) == 777 and Progress.s.mounts.has("icebear"), "phục hồi xong: chơi bằng phần còn đọc được"); ok(Progress.commit() and Progress.commit(), "phục hồi xong thì ghi được")
 		mo(); ok(Progress.load_source == "main" and co(hong) and (b == "" or co(b)), "mở lại bình thường, các bản gốc vẫn còn nguyên từng chữ")
 	_xoa(); ghi(SV, mot_ban(4)); mo(); ok(not Progress.store.call("salvage") and Progress.store.locked and doc(SV) == mot_ban(4), "bản của game mới hơn thì không phục hồi kiểu này được")
+
+func _ban_that() -> void:  # còn bản lưu thật cất riêng từ thời mục chơi thử: bản chính hỏng một phần thì trả bản thật về, không khoá người chơi
+	var that := "user://b43/that.json"; var tot := JSON.stringify(_goc(), "\t")
+	for b: String in ["", HONG]:
+		var hong := JSON.stringify(_pha(_goc(), ["tamed"]), "\t"); _xoa(); ghi(SV, hong); ghi(that, tot)
+		if b != "": ghi(SV + ".bak", b)
+		var st := SaveStore.new(SV); st.put_back(that); ok(doc(SV) == tot and not FileAccess.file_exists(that) and co(hong) and (b == "" or co(b)), "có bản thật cất riêng: trả về chỗ cũ, các bản hỏng cất đủ (.bak %s)" % ("không có" if b == "" else "hỏng"))
+		mo(); ok(Progress.load_source == "main" and not Progress.store.locked and int(Progress.s.wallet.gold) == 640, "mở lên bằng bản thật, không khoá (%s)" % Progress.load_source)
+	_xoa(); ghi(SV, mot_ban(4)); ghi(that, tot); SaveStore.new(SV).put_back(that); ok(doc(SV) == mot_ban(4) and FileAccess.file_exists(that), "bản chính của game mới hơn: không đụng tới"); DirAccess.remove_absolute(that)
 
 func _cat_hong() -> void:  # không cất được bản gốc thì không mở khoá, không nói là đã cất
 	if not Progress.store.has_method("salvage"): return

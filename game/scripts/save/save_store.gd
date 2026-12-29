@@ -60,7 +60,7 @@ func _aside(p: String) -> bool:  # cất riêng sang <tên>.bad-<giờ>; đã c�
 func put_back(from: String) -> void:  # trả bản lưu thật về chỗ cũ; bản đang có thì cất riêng, bản mới hơn thì không đụng tới
 	if not FileAccess.file_exists(from): return
 	_look()
-	if locked or _state(from) != "ok" or not _keep() or FileAccess.file_exists(path) and not _aside(path): return
+	if locked and not _torn or _state(from) != "ok" or not _keep() or FileAccess.file_exists(path) and not _aside(path): return
 	if _copy(from, path): DirAccess.remove_absolute(from)
 	_seen = false
 
@@ -86,12 +86,16 @@ func kept() -> bool: return _hold.is_empty()  # mọi bản phải cất riêng 
 func salvage() -> bool:  # người chơi chọn phục hồi từ phần còn đọc được: cất đủ mọi bản gốc rồi mới mở khoá. Chưa ghi gì, gọi load_save lại sau đó
 	if not _torn or not _keep(): return false
 	_free = true; locked = false; _torn = false; return true
+const NUMS := ["wallet", "weapons", "gear", "mounts", "tgear", "upgrades", "skills"]  # mã món -> số
 static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những phần mất rồi là không suy lại được: ví, vũ khí, đồ, đàn thú, làng, cờ trùm, nhà
 	var v3 := int(d.get("schema_version", 0)) >= 3  # bản 3 nào cũng ghi đủ các khoá này. Bản 1, 2 chưa có phần làng thì vẫn lành
 	for k: String in ["wallet", "weapons", "gear", "rua"]: if not d.get(k, null if v3 else {}) is Dictionary: return false
 	for k: String in ["flags", "build"]: if not d.get("rua", {}).get(k, null if v3 else {}) is Dictionary: return false
+	for k: String in NUMS: if d.get(k) is Dictionary and not (d[k] as Dictionary).values().all(func(q: Variant) -> bool: return q is float or q is int): return false
+	if v3 and not (_so(d.rua.get("day"), 1.0) and _so(d.wallet.get("gold"), 0.0)): return false  # mất số ngày là cả làng về ngày 1, mất ví là về 0
 	var x: Variant = null if ["tame_v", "trail", "tamed", "today", "mount_pick"].any(func(k: String) -> bool: return d.get("rua", {}).has(k)) else {}  # có khoá nào của B4.3 là do bản B4.3 trở đi ghi, mà bản nào cũng ghi đủ ba khoá dưới. Không có khoá nào: bản cũ hơn, thiếu là thường
 	return d.get("mounts", x) is Dictionary and d.get("tgear", x) is Dictionary and (x is Dictionary or _tamed_ok(d.rua.get("tamed"), d.mounts))
+static func _so(x: Variant, least: float) -> bool: return (x is float or x is int) and float(x) >= least
 static func _tamed_ok(l: Variant, herd: Dictionary) -> bool:  # chỉ thú dấu chân đang có trong đàn, không trùng: thưởng mốc 4, 8, 12 con đếm theo danh sách này
 	if not l is Array: return false
 	for i: int in l.size():
@@ -211,9 +215,11 @@ static func validate(d: Dictionary) -> Dictionary:
 			if k in ["weapons", "skills"]: o[k] = (d[k] as Dictionary).duplicate()  # chỉ lấy đúng những gì đang có
 			elif o[k] is Dictionary:
 				for q: String in d[k]:
-					o[k][q] = d[k][q]
+					if not (o[k].get(q) is int or o[k].get(q) is float) or d[k][q] is float or d[k][q] is int: o[k][q] = d[k][q]  # chỗ cần số mà sai kiểu thì giữ mặc định, kẻo cả bản lưu không đọc được
 			else:
 				o[k] = d[k]
+	for k: String in NUMS:
+		for q: String in o[k].keys(): if not (o[k][q] is float or o[k][q] is int): o[k].erase(q)
 	o.schema_version = VERSION
 	for k: String in ["flags", "build"]:
 		if not o.rua[k] is Dictionary: o.rua[k] = {}  # chỉ tới đây khi không còn bản nào lành (xem load_save): không đoán đã hạ trùm nào. Lúc đó đang khoá, xem _torn
@@ -276,7 +282,7 @@ static func validate(d: Dictionary) -> Dictionary:
 		if not o.own.has(o.look[k]): o.look[k] = ""
 	if o.shop.day is float: o.shop.day = int(o.shop.day)
 	if not o.shop.get("box", {}) is Dictionary: o.shop.erase("box")
-	o.shop.got = o.shop.got.map(func(q: Variant) -> int: return int(q))
+	o.shop.got = o.shop.got.filter(func(q: Variant) -> bool: return q is float or q is int).map(func(q: Variant) -> int: return int(q)) if o.shop.get("got") is Array else []
 	o.equipped = auto_equipped(o.weapons)
 	if not Data.HEROES.has(o.hero):
 		o.hero = "roc"
