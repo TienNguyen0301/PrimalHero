@@ -143,7 +143,7 @@ func _t_so() -> void:
 					if k in ["D", "M"]:
 						if absf(co_hp - an) > an * 0.02: L.foe.append("%s máu %.0f cần %.0f (×1,0)" % [ten, co_hp, an])
 					elif co_hp < an * 1.34 or co_hp > an * 1.35 + _to_nhat(o): L.foe.append("%s máu %.0f, mốc %.0f (×1,35)" % [ten, co_hp, an])
-				if e == "":
+				if e in sk_cua_ngay():  # cả ngày có lái buôn, phế tích, bão tro cũng phải còn chỗ đặt mục tiêu
 					var pl := HuntPoi.plan(o, Tribe.day(), r); var can_p: String = {"D": "trail", "M": "vein", "R": "chest", "A": "alpha"}.get(k, "?"); var can_id: String = {"D": Progress.trail_today(), "M": mat, "R": String(ke_hoach().get("slot", "?")), "A": DAU_DAN[6 if sd > 45 else _v]}.get(k, "?")
 					if String(pl.get("kind", "")) != can_p or String(pl.get("id", "")) != can_id or (pl.get("pos", []) as Array).size() != 2 or String(pl.get("icon", "")) == "": L.poi.append("%s: %s/%s cần %s/%s" % [ten, pl.get("kind", ""), pl.get("id", ""), can_p, can_id])
 		if vecs.size() == 2 and (ap_dao(vecs[0], vecs[1]) or ap_dao(vecs[1], vecs[0])): L.apdao.append("%d %s %s" % [sd, loai_hom_nay(), vecs])

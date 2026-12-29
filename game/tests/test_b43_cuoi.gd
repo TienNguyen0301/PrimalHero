@@ -86,7 +86,8 @@ func _c_do_moc() -> void:
 			if not is_equal_approx(float(goc.mult), k): sai += " %d:%.2f" % [day, goc.mult]
 			if on:  # MD-29: trừ lối mạch, hai lối mọc bằng nhau và bằng chuẩn; mạch nhiều loại thiếu hơn chuẩn
 				for r: String in ["safe", "danger"]:
-					var o := a if r == "safe" else b; var ti := float(Tribe.loot_n(o)) / float(Tribe.loot_n(goc)); var mat: String = Tribe.today().mat
+					var o := a if r == "safe" else b; if HuntPoi.plan(o, day, r).is_empty(): yeu += " %d%s:không có chỗ đặt mục tiêu" % [day, r]
+					var ti := float(Tribe.loot_n(o)) / float(Tribe.loot_n(goc)); var mat: String = Tribe.today().mat
 					if Tribe.kind_of(r) == "M":
 						if absf(float(Tribe._sum(o, mat)) / float(Tribe._sum(goc, mat)) - 2.0) > 0.16: yeu += " %d%s:mạch %.2f" % [day, r, float(Tribe._sum(o, mat)) / float(Tribe._sum(goc, mat))]
 					elif absf(ti - 1.0) > 0.03: yeu += " %d%s:%.3f" % [day, r, ti]
