@@ -113,9 +113,14 @@ func _goal(w: World, p: Player) -> Vector3:
 			var r := gd.path(pos, best); return gd.ahead(pos, r) if r.size() > 4 else best
 		if tw.near_spot == "villager" and not Tribe.d().flags.has("seen_job") and Tribe.lv("tower") > 0: g.show_screen("villager")
 		if Tribe.d().flags.has("meo") and Tribe.job_of("meo") == "" and Tribe.lv("pen") > 0: Tribe.assign("meo", "pen")
-		if ph == DayCycle.P.DAY and not gd.goal.has("plot") and tw.cyc.left < 45.0:
+		var o := _o_xay()  # tự chọn ô, không đọc mũi tên vàng (MD-34 sẽ bỏ gợi ý nâng cấp)
+		if ph == DayCycle.P.DAY and o == "" and tw.cyc.left < 45.0:
 			if tw.near_spot == "bell": g.show_screen("bell")
 			return TurtleWorld.BACK + Vector3(1.4, 0, -3.0)
+		if o != "":
+			var q := tw.plot_pos(o)
+			if pos.distance_to(q) <= 1.2: return q
+			var r := gd.path(pos, q); return gd.ahead(pos, r) if r.size() > 2 else q
 		if not gd.goal.has("p"): return pos
 		var tx: String = gd.goal.get("text", "")
 		if tx != said: said = tx; print("  t=%d chỉ dẫn: %s" % [t, tx])
@@ -139,6 +144,14 @@ func _goal(w: World, p: Player) -> Vector3:
 		var r := gd.path(pos, n.p); return gd.ahead(pos, r) if r.size() > 2 else n.p
 	var tx: String = tw.goal_now().get("text", ""); if tx != said: said = tx; print("  t=%d việc: %s (%d m)" % [t, tx, roundi(gd.dist)])
 	return gd.next if gd.dist > 1.2 else gd.goal.p
+
+func _o_xay() -> String:  # ô nên bỏ đồ vào theo thứ tự ưu tiên cũ của turtle_guide.gd, "" nếu chưa đủ đồ cho ô nào
+	if Tribe.stage() >= 2:  # có dân đi làm rồi hẵng tính việc khác
+		for id: String in ["home", "lumber", "quarry"]:
+			if Tribe.lv(id) == 0 and Tribe.affordable(id) and tw.has_plot(id): return id
+	for id: String in ["home", "lumber", "quarry", "tower", "fence", "store", "pen", "kitchen", "spire", "bench"] if Tribe.lv("bench") >= 3 else ["bench", "tower", "fence", "store", "home", "pen", "lumber", "quarry", "kitchen", "spire"]:
+		if tw.has_plot(id) and Tribe.shown(id) and not Tribe.full(id) and Tribe.affordable(id): return id
+	return ""
 
 func _screen() -> void:
 	var s := g.open
