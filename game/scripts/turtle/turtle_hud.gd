@@ -46,10 +46,12 @@ func _run_rails(dt: float) -> void:  # chỉ hiện lúc ở làng ban ngày; đ
 	_rail_t -= dt
 	if not on or _rail_t > 0.0: return
 	_rail_t = 0.4; _rails[0].show_items([["tasks", "quest", "Nhiệm vụ", Tasks.ready()], ["event", "camp", "Sự kiện", Tasks.nights_ready()]]); var l: Array = []
-	if bool(Data.shop.sell) and Data.shop.packs.any(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id)): l.append(["offer", "pk_starter", "Ưu đãi", 0])
-	if bool(Data.shop.sell): l.append(["topup", "pk_gem2", "Nạp ngọc", 0])
+	var nap := bool(Data.shop.sell) and _mo_nap()
+	if nap and Data.shop.packs.any(func(q: Dictionary) -> bool: return q.get("once", false) and not Progress.pack_done(q.id)): l.append(["offer", "pk_starter", "Ưu đãi", 0])
+	if nap: l.append(["topup", "pk_gem2", "Nạp ngọc", 0])
 	if Progress.gift_ready(): l.append(["gift", "ch_wood", "Quà ngày", 1])
 	_rails[1].show_items(l)
+func _mo_nap() -> bool: return Tribe.done() or not bool(Data.shop.sell)  # đang bán gói thì hạ trùm đầu rồi mới mời nạp; tắt mua gói thì dấu cộng chỉ sang Đổi
 const SMALL := 0.74  # cụm kỹ năng thu nhỏ, nép trên góc phải thanh điều hướng
 func _bottom(sa: Vector4) -> void:  # thanh điều hướng như trong các màn, cụm kỹ năng ngồi ngay trên nó
 	_tools = Control.new(); _tools.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT); var vs := get_viewport_rect().size; var w := minf(Screen.MAX_W, vs.x); _at(_tools, (vs.x - w) * 0.5, -Screen.NAV_H - sa.w, w, Screen.NAV_H); _tools.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_tools)
@@ -124,7 +126,7 @@ func _draw_purse() -> void:
 		_purse.draw_texture_rect(Data.icon(Data.RES_ICON[RES[i]]), Rect2(o, Vector2(58, 58)).grow(10.0 * float(_pp[i])), false); var t := _short(ceili(_vw[i])); var fs := 38
 		while UiKit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > (84.0 if i < 2 else 126.0): fs -= 1
 		_num(_purse, o.x + 66, o.y + 42, t, fs, UiKit.CREAM.lerp(Color("#ffe27a"), float(_pp[i])))
-		if i < 2: UiKit.plus(_purse, Vector2(216.0 * (i % 2) + 183.0, o.y + 29), 18.0)  # chỉ Vỏ Sò và Ngọc nạp được
+		if i < 2 and _mo_nap(): UiKit.plus(_purse, Vector2(216.0 * (i % 2) + 183.0, o.y + 29), 18.0)  # chỉ Vỏ Sò và Ngọc nạp được
 
 func _toss(i: int, n: int) -> void:  # n món vừa có: tối đa 5 hình, dồn dập quá thì gộp vào hình đang bay
 	if tw.player == null or not tw.player.is_inside_tree(): _pp[i] = 1.0; return
@@ -317,9 +319,11 @@ func _draw_card() -> void:  # thẻ nhặt được đồ: trượt vào, đứn
 	while fs > 22 and UiKit.semi.get_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 590: fs -= 1
 	_card.draw_string(UiKit.semi, Vector2(192, 130), q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(UiKit.CREAM, a))
 
-func _draw_new() -> void:  # chấm đỏ: có đồ mới hoặc còn điểm kỹ năng; Cụ Rùa có đồ gắn được; cửa hàng còn quà miễn phí
+func _cham() -> Array:  # chấm đỏ trên thanh điều hướng: [tab, chữ], chữ rỗng là không có. Nhân vật đang đếm đồ mới thì giữ số, không chồng thêm "!"
 	var n := int(Progress.s.news) + int(Progress.s.sp)
-	for k: Array in [["hero", str(mini(n, 9)) if n > 0 else ""], ["turtle", "!" if Progress.tg_ready() > 0 else ""], ["shop", "!" if Progress.gift_ready() else ""]]:
+	return [["hero", str(mini(n, 9)) if n > 0 else ("!" if KitScreen.moi_thu() else "")], ["turtle", "!" if Progress.tg_ready() > 0 else ""], ["shop", "!" if Progress.gift_ready() else ""]]
+func _draw_new() -> void:  # chấm đỏ: có đồ mới, còn điểm kỹ năng hay vừa được dạy dấu chân; Cụ Rùa có đồ gắn được; cửa hàng còn quà miễn phí
+	for k: Array in _cham():
 		if k[1] != "": var b: Control = _nav.get_node("tab_" + k[0]); _dot(_nav.position + b.position + Vector2(b.size.x - 22, 14), k[1])
 func _dot(p: Vector2, t: String) -> void:
 	var s := 25.0 + 2.0 * sin(Time.get_ticks_msec() * 0.006); _new.draw_circle(p, s + 4, UiKit.CREAM); _new.draw_circle(p, s, UiKit.RED); _new.draw_string(UiKit.bold, p + Vector2(-32, 13), t, HORIZONTAL_ALIGNMENT_CENTER, 64, 36, Color.WHITE)
@@ -340,11 +344,11 @@ func _process(dt: float) -> void:
 	for i in 4:
 		_pp[i] = 0.0 if _pp[i] < 0.01 else _pp[i] * exp(-9.0 * dt)
 		if not _pn2.is_empty() and have[i] > _pn2[i]: _toss(i, have[i] - _pn2[i])
-	_pn2 = have; _drain(dt); _paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
+	_pn2 = have; _drain(dt); _paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp + [_mo_nap()]); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
 	_paint(_clock, [c.phase, ceili(c.left), Tribe.day(), roundi(c.left / c.total * 90.0) if c.total > 0.0 else 0, _foes() if c.phase == DayCycle.P.NIGHT else 0])
 	if _tent.visible and tw.tent: _paint(_tent, [tw.tent.health.hp, tw.tent.health.max_hp, tw.fences[0].health.hp if not tw.fences.is_empty() else -1])
 	_live(_names, tw.at == "back" and tw.cyc.phase != DayCycle.P.NIGHT); _live(_tags, _pa > 0.0 or tw.at == "back" and (tw.pad_id != "" or tw.lock_id != "")); _live(_edge, tw._night_view() or tw.combo > 1 and tw.combo_t > 0.0 or tw.combo != _cn); _live(_big, _big_t > 0.0); _live(_card, not _loot.is_empty())
-	_live(_new, int(Progress.s.news) + int(Progress.s.sp) + Progress.tg_ready() > 0 or Progress.gift_ready())
+	_live(_new, _cham().any(func(k: Array) -> bool: return k[1] != ""))
 func _live(c: Control, on: bool) -> void:  # thứ đang chuyển động thì vẽ mỗi khung, tắt rồi thì xoá một lần là thôi
 	if on or _was.get(c, true): c.queue_redraw()
 	_was[c] = on

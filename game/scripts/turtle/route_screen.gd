@@ -28,6 +28,11 @@ func _way(h: Control, w: float, id: String, d: Dictionary, nm: String, ic: Strin
 	_line(g, "paw", "Quái", "%d+" % foe); _line(g, "bag", "Gỗ, đá", str(Tribe.loot_n(d))); _line(g, "chest", "Rương", "Có" if d.has("chest") else "Không", d.has("chest"))
 	if tr: _prey(v, w - 48.0, id, plan)
 	_go(b, v, go_c)
+	if _trail(plan) != "": _moi(b, "D")  # luật cũ: chỉ thẻ có dấu chân mới có bài học
+
+func _moi(b: Button, kind: String) -> void:  # loại lối vừa được dạy sáng nay thì thẻ mang "!", nằm gọn trong góc thẻ
+	if int(Tribe.d().flags.get("tip:loi_" + kind, 0)) != Tribe.day(): return
+	badge(b, "!", Vector2(-64, 8)); b.get_child(-1).name = "moi"
 
 func _go(b: Button, v: Control, go_c: Color) -> void:  # nút "Đi" và chiều cao thẻ theo nội dung
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(go_c, 26, 0, UiKit.CREAM, 0)); p.custom_minimum_size.y = 100; p.mouse_filter = Control.MOUSE_FILTER_IGNORE; v.add_child(p); p.add_child(UiKit.outlined(UiKit.label("Đi", 42, UiKit.CREAM, UiKit.bold, true), 10))
@@ -60,7 +65,7 @@ func _goal_way(h: Control, w: float, way: String, d: Dictionary, go_c: Color, pl
 		"A": _prize(r, "core", "×%d" % int(G.core))
 	var g := UiKit.col(6); v.add_child(g)
 	_line(g, "wood", "Gỗ", str(int(Tribe._sum(d, "wood")))); _line(g, "stone", "Đá", str(int(Tribe._sum(d, "stone"))))
-	_go(b, v, go_c)
+	_go(b, v, go_c); _moi(b, k)
 
 func _prize(r: Control, ic: String, n: String) -> void:
 	r.add_child(UiKit.icon(ic, 96)); r.add_child(UiKit.label(n, 38, UiKit.CREAM, UiKit.bold))

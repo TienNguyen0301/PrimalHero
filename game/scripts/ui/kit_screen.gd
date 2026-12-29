@@ -9,6 +9,7 @@ static var sub: String = "wp"
 var pick: String = ""  # ô đang chọn thì túi chỉ hiện loại đó
 var _pw: int = -1
 
+static func moi_thu() -> bool: return int(Tribe.d().flags.get("tip:loi_D", 0)) == Tribe.day() and not Tribe.d().flags.has("tip:theo_xem")  # sáng vừa được dạy dấu chân, chưa mở tab Thú
 func build() -> void:
 	Progress.s.news = 0; wallet = false; top_h = 948.0; frame("Nhân vật", "hero", true, "hero"); var w := top.size.x; panel_at(Rect2(0, 0, w, 662), UiKit.k4("stage_hero")); var rm := Rect2(S + 26, 0, w - S * 2 - 52, 500)
 	_hero(rm)
@@ -25,8 +26,8 @@ func build() -> void:
 	panel_at(Rect2(0, 672, w, 66), UiKit.box(UiKit.INK, 24, 0, UiKit.CREAM, 0))  # một dải chung cho sáu chỉ số
 	for i in st.size():
 		var bw := (w - 50.0) / 6.0; var x := i * (bw + 10.0); var ic := UiKit.icon(st[i][0], 48); ic.position = Vector2(x + 8, 681); ic.size = Vector2(48, 48); top.add_child(ic); text_at(Rect2(x + 52, 672, bw - 70, 66), st[i][1], 29)
-	var f: Dictionary = Tribe.d().flags; var moi := int(f.get("tip:loi_D", 0)) == Tribe.day() and not f.has("tip:theo_xem")  # sáng vừa được dạy dấu chân: chỉ đường tới tab Thú
-	if moi and sub == "mount": f["tip:theo_xem"] = true; moi = false  # xuống đĩa cùng mốc sáng kế, không thêm điểm ghi giữa ngày
+	var moi := moi_thu()
+	if moi and sub == "mount": Tribe.d().flags["tip:theo_xem"] = true; moi = false  # xuống đĩa cùng mốc sáng kế, không thêm điểm ghi giữa ngày
 	for i in SUB.size():
 		var q: Array = SUB[i]; var bw := (w - 30.0) / 4.0; var b := UiKit.tab_button(q[0] == sub, func() -> void: _to(q[0])); b.position = Vector2(i * (bw + 10.0), 748); b.size = Vector2(bw, 100); b.text = q[1]; b.add_theme_font_size_override("font_size", 34); b.name = "sub_" + q[0]; top.add_child(b)
 		if q[0] == "wp" and int(Progress.s.sp) > 0: badge(b, str(int(Progress.s.sp)))
