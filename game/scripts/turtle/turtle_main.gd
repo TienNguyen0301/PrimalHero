@@ -47,7 +47,7 @@ func ad(place: String, cb: Callable) -> void:  # xem quảng cáo nhận thưở
 
 func _night(win: bool, bn: bool) -> void:
 	var s: Variant = Late.make("turtle/night_screen"); s.win = win; s.boss = bn; s.day = Tribe.day(); s.tw = tw; s.watch = ad
-	s.on_next = (func() -> void: _fade(tw.retry_boss if bn and not win else tw.morning)); s.on_prep = (func() -> void: _fade(tw.prepare)); _show(s)
+	s.on_next = (func() -> void: _quiet_fade(tw.retry_boss if bn and not win else tw.morning)); s.on_prep = (func() -> void: _quiet_fade(tw.prepare)); _show(s)
 
 func _chapter() -> void:  # cự thú ăn Đá Tim, trùm nói lời cuối, rồi gặp con mới. Hạ Gùm thì chọn cho ở lại hay không
 	var n := Tribe.last_won(); var K: Dictionary = Data.turtle.talk; tw.mood("morning"); tw.ride.act("eat"); tw.shake(0.4); tw.vfx.ring(TurtleWorld.BACK, 9.0, Color("#37d0c2"))
@@ -64,7 +64,8 @@ func _meet(night: bool) -> void:  # night: vừa qua đêm trùm, gặp xong m�
 		return
 	if not Late.full: WaitScreen.hold(get_tree(), _meet.bind(night)); return
 	_later(func() -> void: var s: Variant = Late.make("turtle/chapter_screen"); s.beast = b; s.last = night and Tribe.last_won() == 5; s.on_next = _met.bind(night); _show(s))
-func _next_day() -> void: tw._busy = true; _fade(func() -> void: tw._busy = false; tw.morning())  # giữ yên tới lúc sang ngày, kẻo làng dọn hai lần
+func _next_day() -> void: _quiet_fade(tw.morning)
+func _quiet_fade(then: Callable) -> void: tw._busy = true; _fade(func() -> void: tw._busy = false; then.call())  # giữ yên tới lúc màn tối hẳn, kẻo làng dọn hai lần, hoặc đang đứng ở lối xuống thì bị đưa xuống đất, mất cả buổi sáng
 func _met(night: bool) -> void:
 	if Beast.pending() != "": _meet(night)
 	elif night: _next_day()
