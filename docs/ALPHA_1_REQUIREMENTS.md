@@ -32,8 +32,9 @@ Công cụ debug và mô phỏng giữ lại cho nội bộ, **tách hẳn** kh�
 - `game/scripts` không có menu debug, cheat, tham số dòng lệnh hay nhánh `is_debug_build` (tìm theo từ khoá).
 - Bot, bộ đo, test nằm trong `game/tests/`; preset Web đã loại `tests/*` khỏi bản xuất. Preset nền tảng khác khi thêm phải loại tương tự.
 - Thuần hoá thú và săn đồ theo nghĩa mới **chưa có**, thuộc B4.3.
+- **Mua gói trong cửa hàng là cổng giả**, bấm là nhận và không trừ tiền (`services/services.gd`). Để nguyên thì leader có Ngọc không giới hạn, trái mục 2. Cần tắt trong bản Alpha: MD-26 trong [Master Design](B43_MASTER_DESIGN_PROPOSAL.md), chờ duyệt.
 
-## 5. Kiểm trước khi gửi (đề xuất, chờ duyệt)
+## 5. Kiểm trước khi gửi (đã duyệt 29/12/2026)
 
 1. Xuất bản phát hành, liệt kê nội dung gói: không có `tests/`, bản lưu mẫu, công cụ đo.
 2. Mở trên máy sạch, chưa có save: vào đúng ngày 1.

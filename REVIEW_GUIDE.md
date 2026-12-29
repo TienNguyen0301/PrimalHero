@@ -20,9 +20,12 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `b94c88f` | B3.2 D3, D4: bậc 7 giữ bán kính, bậc 5 giữ giật lan | `git show b94c88f -- game tools` |
 | `524ce5a` | B3.2 D1: lực cháy, độc theo từng nguồn | `git show 524ce5a -- game` |
 | `094f660` | B3.2 D8: mô tả bàn chế tạo | `git show 094f660 -- game` |
-| đầu nhánh | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 HEAD -- game tools` |
+| `65bcf4a` | **B3.2 PAUSED / DEFERRED**; roadmap, quy trình Multi-Agent, yêu cầu ALPHA 1 | `git diff 789d5e1 65bcf4a -- game tools` |
+| đầu nhánh | **B4.3.1: phân tích và thiết kế, chỉ có tài liệu.** Chờ duyệt | `git diff --stat 65bcf4a HEAD` (không có `game/`, `tools/`) |
 
-Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí do B4.3.1 phân tích. **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
+**Đang chờ duyệt:** thiết kế B4.3.1, xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 8.
+
+Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLAN.md), theo [quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)), B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19. **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 
@@ -50,6 +53,13 @@ Chưa làm, theo thứ tự: B4.3.1, B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DE
 (đường dẫn tính từ `game/scripts/` hoặc `game/`)
 
 - **B3.2:** `combat/` (`projectile.gd`, `status_set.gd`, `health.gd`, `cloud.gd`, `skill_fx.gd`), `turtle/turtle_world.gd`, `mount_perk.gd`, `data/weapons.json`, `data/buildings.json`, `tools/vu_khi.py`, `tests/test_b32.gd`.
+
+### Kiểm nhanh B4.3.1
+
+1. Không đổi gameplay: `git diff --stat 65bcf4a HEAD -- game tools` phải rỗng.
+2. Đọc [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md): mục 0 (tóm tắt), 4 (thiết kế), 7 (roadmap), 8 (26 quyết định, duyệt theo mã MD-xx; ⛔ là phải chốt trước khi viết code).
+3. Sáu báo cáo agent và biên bản review: `docs/b43/`. Báo cáo A–F là ý kiến từng agent; chỗ nào khác nhau thì theo Master.
+4. Nên soi kỹ: lối an toàn có thú và lối dữ có rương (4.2, MD-04, MD-25); chuyển đổi save không tăng `VERSION` (7.4); lỗi nhân Ngọc và mất chiến thắng cuối (8.3), mới đọc code, chưa tái hiện.
 
 ### Kiểm nhanh B3.2
 

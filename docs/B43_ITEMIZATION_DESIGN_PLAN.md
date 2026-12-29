@@ -1,8 +1,8 @@
 # B4.3 — Vật phẩm, săn đồ, sưu tầm, map: phạm vi nghiên cứu
 
-Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: chỉ ghi nhận, chưa bắt đầu.** Chưa có phân tích, số liệu hay lựa chọn nào trong tài liệu này.
+Ghi ngày 29/12/2026 theo định hướng của chủ dự án. **Trạng thái: B4.3.1 đã phân tích và thiết kế xong ngày 29/12/2026, chờ duyệt** tại [B43_MASTER_DESIGN_PROPOSAL.md](B43_MASTER_DESIGN_PROPOSAL.md). Tài liệu này giữ nguyên phạm vi nghiên cứu ban đầu.
 
-Điều kiện bắt đầu B4.3.1: ChatGPT kiểm tra nhanh checkpoint B3.2 **và** chủ dự án cho phép.
+Điều kiện bắt đầu B4.3.2: chủ dự án và ChatGPT duyệt các quyết định MD-xx trong Master Design.
 
 ## 1. Thứ tự roadmap
 

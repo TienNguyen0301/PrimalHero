@@ -1,12 +1,12 @@
 # Quy trình phát triển Multi-Agent
 
-Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: quy trình đã ghi nhận, chưa chạy agent nào.** Áp dụng từ B4.3.1, sau khi ChatGPT kiểm tra nhanh checkpoint B3.2 (PAUSED / DEFERRED) và chủ dự án cho phép. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
+Ghi ngày 29/12/2026 theo yêu cầu của chủ dự án. **Trạng thái: đã chạy lần đầu ở B4.3.1 ngày 29/12/2026** (6 agent phân tích và 1 lượt review), chờ duyệt thiết kế. Phần viết code (mục 5) chưa chạy. Phạm vi nội dung B4.3: [B43_ITEMIZATION_DESIGN_PLAN.md](B43_ITEMIZATION_DESIGN_PLAN.md).
 
 ## 1. Môi trường thực tế (kiểm ngày 29/12/2026)
 
 | Khả năng | Có? | Ghi chú |
 |---|---|---|
-| Subagent chạy nền song song, trả báo cáo về phiên chính | Có công cụ | Chưa thử trong dự án này ở giai đoạn B3.2 |
+| Subagent chạy nền song song, trả báo cáo về phiên chính | Có | Đã chạy thật ở B4.3.1: 4 agent song song, rồi 2 agent tuần tự |
 | Agent chỉ đọc (không có quyền ghi) | Có | Không tự ghi được tài liệu; Lead ghi hộ từ báo cáo trả về |
 | Agent có quyền ghi | Có | Phạm vi file chỉ ràng buộc bằng lời giao việc, Lead phải kiểm diff |
 | Cách ly bằng git worktree | Có công cụ, **cần chuẩn bị** | Xem mục 5 |
@@ -32,20 +32,27 @@ Phiên Claude chính. Chịu trách nhiệm kiến trúc, dependency, chia việ
 
 ## 3. Agent chuyên môn cho B4.3.1
 
-Baseline SHA của mọi agent: checkpoint B3.2 được duyệt (điền khi bắt đầu). Mọi agent được đọc toàn bộ source, dữ liệu, tài liệu trong repo; **chỉ được ghi đúng một file của mình**.
+Baseline SHA của mọi agent: `65bcf4a60535d7fd66f05ba711243eef577dba67`. Mọi agent được đọc toàn bộ source, dữ liệu, tài liệu trong repo; **chỉ được ghi đúng một file của mình**.
 
 | | Nhiệm vụ | File được ghi | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|
-| A. World & Map | Kiểm kê map ngày, độ lặp giữa các ngày, kích thước, địa hình, vật cản, mật độ, di cư, map bán ngẫu nhiên, seed, tìm đường, tính hợp lý, tận dụng asset | `docs/b43/WORLD_MAP_ANALYSIS.md` | – | Chưa bắt đầu |
-| B. Gameplay & Farming | Thời gian farm, di chuyển, đánh, thu thập; nhịp sáng/ngày/hoàng hôn/đêm; mật độ quái, tài nguyên; nhiệm vụ ngày; sự kiện; động lực khám phá; khác biệt vùng; nguy cơ nhàm chán | `docs/b43/FARMING_AND_GAMEPLAY_ANALYSIS.md` | – (đối chiếu A) | Chưa bắt đầu |
-| C. Itemization | Vũ khí, trang bị hero và cự thú, độ hiếm, thuộc tính phụ, bộ, biến thể, nguồn rơi, chế tạo, mảnh, món trùng, sưu tầm, tương thích tiến hoá | `docs/b43/ITEMIZATION_ANALYSIS.md` | – | Chưa bắt đầu |
-| D. Mount & Beast | 21 thú cưỡi, 6 cự thú: điều kiện nhận, săn bắt, thuần hoá, độ hiếm, kỹ năng, bộ sưu tập, vai trò ban ngày và di cư, tận dụng model, animation, icon | `docs/b43/MOUNT_AND_BEAST_ANALYSIS.md` | – (đối chiếu A, C) | Chưa bắt đầu |
-| E. Economy & Progression | Nguồn và nơi tiêu, tốc độ mạnh lên, 45 ngày, ba nhóm người chơi, thời gian đạt trần, giá trị thưởng, chơi lại, **Endgame (vị trí trong roadmap, phạm vi Alpha)**, thương mại hoá, lạm phát, vấn đề đã ghi ở B4.1, B4.2 | `docs/b43/ECONOMY_AND_PROGRESSION_ANALYSIS.md` | Kiểm kê nguồn nhận của C, D | Chưa bắt đầu |
-| F. QA, Architecture & Exploit | Review độc lập A–E, dependency, save/load, bản lưu cũ, farm vô hạn, reroll map/rương/thưởng, hiệu năng mobile, chi phí, rủi ro regression, tiêu chí nghiệm thu, kiểm thử tự động | `docs/b43/QA_AND_RISK_ANALYSIS.md` | A–E xong | Chưa bắt đầu |
+| A. World & Map | Kiểm kê map ngày, độ lặp giữa các ngày, kích thước, địa hình, vật cản, mật độ, di cư, map bán ngẫu nhiên, seed, tìm đường, tính hợp lý, tận dụng asset | `docs/b43/WORLD_MAP_ANALYSIS.md` | – | Xong, Sonnet, 5 phút 57 giây |
+| B. Gameplay & Farming | Thời gian farm, di chuyển, đánh, thu thập; nhịp sáng/ngày/hoàng hôn/đêm; mật độ quái, tài nguyên; nhiệm vụ ngày; sự kiện; động lực khám phá; khác biệt vùng; nguy cơ nhàm chán | `docs/b43/FARMING_AND_GAMEPLAY_ANALYSIS.md` | – (đối chiếu A) | Xong, Sonnet, 4 phút 27 giây |
+| C. Itemization | Vũ khí, trang bị hero và cự thú, độ hiếm, thuộc tính phụ, bộ, biến thể, nguồn rơi, chế tạo, mảnh, món trùng, sưu tầm, tương thích tiến hoá | `docs/b43/ITEMIZATION_ANALYSIS.md` | – | Xong, Sonnet, 4 phút 19 giây |
+| D. Mount & Beast | 21 thú cưỡi, 6 cự thú: điều kiện nhận, săn bắt, thuần hoá, độ hiếm, kỹ năng, bộ sưu tập, vai trò ban ngày và di cư, tận dụng model, animation, icon | `docs/b43/MOUNT_AND_BEAST_ANALYSIS.md` | – (đối chiếu A, C) | Xong, Sonnet, 4 phút 22 giây |
+| E. Economy & Progression | Nguồn và nơi tiêu, tốc độ mạnh lên, 45 ngày, ba nhóm người chơi, thời gian đạt trần, giá trị thưởng, chơi lại, **Endgame (vị trí trong roadmap, phạm vi Alpha)**, thương mại hoá, lạm phát, vấn đề đã ghi ở B4.1, B4.2 | `docs/b43/ECONOMY_AND_PROGRESSION_ANALYSIS.md` | Kiểm kê nguồn nhận của C, D | Xong, Sonnet, 4 phút 56 giây |
+| F. QA, Architecture & Exploit | Review độc lập A–E, dependency, save/load, bản lưu cũ, farm vô hạn, reroll map/rương/thưởng, hiệu năng mobile, chi phí, rủi ro regression, tiêu chí nghiệm thu, kiểm thử tự động | `docs/b43/QA_AND_RISK_ANALYSIS.md` | A–E xong | Xong, Sonnet, 5 phút 34 giây |
 
 Điều kiện nghiệm thu chung: đủ các mục được giao; mỗi kết luận có dẫn chứng source hoặc số liệu, không thì ghi rõ là giả thuyết; diff chỉ có đúng file được ghi; không tự chốt thiết kế, giá, tỉ lệ rơi, chỉ số.
 
 Đợt chạy theo dependency: **đợt 1** A, B, C, D → **đợt 2** E → **đợt 3** F → Lead tổng hợp.
+
+**Kinh nghiệm sau lần chạy đầu:**
+
+- Token và thời gian từng agent: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md) mục 13.
+- Agent `general-purpose` có quyền ghi rộng; giao một bản chụp chỉ đọc và một file đầu ra, xong thì Lead kiểm `git diff`.
+- Quyết định cũ của chủ dự án phải nằm trong lời giao việc. Thiếu một dòng (không hiện chữ hướng dẫn) đã làm agent E đề xuất trái.
+- Trước khi agent viết code chạy song song: đặt `XDG_DATA_HOME` riêng cho từng agent, vì mọi worktree dùng chung thư mục save `primal-hero`.
 
 ## 4. Quy tắc khi phân tích (B4.3.1)
 
