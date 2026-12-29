@@ -384,9 +384,9 @@ static func mend() -> void:  # sửa sạch mọi công trình
 		if lv(id) > 0: st(id).broken = false; st(id).paid = {}
 	Progress.weapons_changed.emit()
 static func mount_cond(id: String) -> bool:  # đủ điều kiện có con này: chỉ theo cấp chuồng hoặc trùm đã hạ, đúng như thẻ thú ghi; không kèm ngày
-	var m: Dictionary = Data.mounts.items[id]
-	return on("mount") and (not m.has("pen") or lv("pen") >= int(m.pen)) and (not m.has("flag") or d().flags.has(m.flag))
-static func by_trail(id: String) -> bool: return int(Data.mounts.items[id].get("pen", 0)) >= 2  # 14 con đi tìm bằng dấu chân; 7 con còn lại đến theo cốt truyện
+	var m: Dictionary = Data.mounts.items[id]; var pen := int(m.trail) if by_trail(id) and bool(Data.poi.on.trail) else int(m.get("pen", 0))  # trail: bảng chuồng của dấu chân; đang tắt thì theo bảng cũ
+	return on("mount") and lv("pen") >= pen and (not m.has("flag") or d().flags.has(m.flag))
+static func by_trail(id: String) -> bool: return Data.mounts.items[id].has("trail")  # ghi rõ trong mounts.json, không suy từ cấp chuồng. 14 con đi tìm bằng dấu chân; 7 con còn lại đến theo cốt truyện
 static func mount_open(id: String) -> bool: return mount_cond(id) and not (by_trail(id) and bool(Data.poi.on.trail))  # đủ điều kiện là tự về; công tắc dấu chân tắt thì cả 21 con đều vậy
 static func mounts() -> Array: return Data.mounts.items.keys().filter(Progress.mount_owned)  # thú đang sở hữu
 # --- khung B4.3: ngày này có gì, đêm này kiểu gì. Chưa bật gì thì trả rỗng ---

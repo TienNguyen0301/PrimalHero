@@ -1,4 +1,4 @@
-# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`
+# B4.3.2 — Báo cáo triển khai `.0`, `.1`, `.2`, `.3-A`
 
 Chủ dự án duyệt ngày 29/12/2026: phương án B+ có điều kiện, **chỉ** `.0` và `.1`, dừng sau `.1`. Gốc thiết kế `ad0aafd`, gameplay gốc `65bcf4a`. Thiết kế: [Master Design](B43_MASTER_DESIGN_PROPOSAL.md).
 
@@ -212,7 +212,7 @@ Số thô và script: `do_can_bang/b432/ban_do/` (muốn chạy lại thì chép
 
 ## 7. Tiêu chí kiểm thử migration cho `.3`
 
-**Chủ dự án đồng ý 9 ca này ngày 29/12/2026.** Lỗi ở ca 1 và ca 7 **đã tái hiện đỏ** (mục 11); chưa sửa code, `.3` chưa được bắt đầu.
+**Chủ dự án đồng ý 9 ca này ngày 29/12/2026.** Ca 1 và ca 7 đã đỏ trên `775b8bc`, nay xanh ở `.3-A` (mục 13), chờ nghiệm thu.
 
 **Rủi ro đã thấy trong code (nay đã tái hiện, mục 11):** lúc hạ trùm, game ghi cờ thắng xuống đĩa ngay nhưng con thú chỉ được ghi vào đàn sáng hôm sau. Nếu bản lưu dừng đúng ở đó rồi mở bằng bản có bật dấu chân, con thú **cần chuồng** mà đã đủ điều kiện sẽ không tự về nữa. Bản lưu như vậy có thể đã được tạo bởi `.1`, nên sửa chỗ ghi lúc hạ trùm là chưa đủ; cần thêm một lần chuyển khi `tame_v` từ 1 lên 2. Bảy con theo cốt truyện không dính vì luôn suy ra từ cờ.
 
@@ -496,7 +496,7 @@ A đã **thử trên bản chép**, cổng xanh cả sáu vùng; **chưa đưa v
 - Regression: **59 phần, 2.576 test, 1 hỏng**, đúng dòng đỏ ở trên ([bảng](do_can_bang/b432/khai_thac/ket_qua.txt), ghi 2.575 vì một ca của `test_b43_khai` thêm sau và chạy riêng, xanh). Không đổi kỳ vọng test cũ nào.
 - Số thô và script: [khai_thac/](do_can_bang/b432/khai_thac/). Chưa đo trên điện thoại; 700 là số node, không phải FPS.
 
-## 11. Kế hoạch `.3` (chưa triển khai)
+## 11. Kế hoạch `.3` (đợt A đã làm, xem mục 13)
 
 ### 11.1 Đã tái hiện lỗi mất thú (FACT)
 
@@ -534,11 +534,11 @@ Bước 1: viết `test_b43_thu` đủ 9 ca, chạy đỏ. Bước 2: ba sửa �
 | 8 | bản trước B4.3, `.0`, `.1`, 16 bản mẫu | chưa viết, dùng bản mẫu sẵn có |
 | 9 | bản `.3` ghi, mở bằng code `.1` | chưa viết, dùng `b43_quay_lui.gd` |
 
-### 11.4 Cần duyệt trước `.3`
+### 11.4 Đã duyệt (29/12/2026)
 
-- Trần 40 node cho `.3` (phương án A đã duyệt và làm xong, mục 12).
-- MD-03 (yêu cầu chuồng mới) và MD-25 (thú chở, mốc Lõi 4, 8, 12): trong thiết kế vẫn ghi PENDING.
-- Giới hạn còn lại: mở bản `.3` bằng code `.1`, nâng chuồng, tắt trước sáng rồi quay về `.3` thì con vừa mở đó không được ghi. Chỉ xảy ra khi quay lui code; đề nghị chấp nhận.
+- Trần 40 node cho cả `.3`.
+- MD-03: Chuồng 1 cho bậc 1, Chuồng 2 cho bậc 2–3, Chuồng 3 từ bậc 4.
+- MD-25: mỗi thú chở 12 gỗ + 12 đá; 1 Lõi ở mốc 4, 8, 12. Chưa trao ở đợt A.
 
 ## 12. Phương án A: gỡ hẳn mảnh đã diễn xong (29/12/2026, `c39a457`)
 
@@ -609,3 +609,73 @@ Nhật ký khoá đồng hồ thật và tắt tiếng để hai lần chạy so
 - Hai test cũ đổi cách kiểm: `test_b43_tuyen`, `test_rua` trước đòi mảnh đá "đang ẩn", nay đòi "đã gỡ". Mục 10.4 báo một test là thiếu.
 - **Regression trên source cuối: 60 phần, 2.632 test, 0 hỏng.** Dòng 700 ở ngày 46+ từ đỏ thành xanh mà không nới.
 - Số thô, script: [phuong_an_a/](do_can_bang/b432/phuong_an_a/).
+
+## 13. B4.3.2.3-A: chuyển bản lưu và nền thuần hoá thú (29/12/2026, chưa commit)
+
+Trên baseline `775b8bc`. `trail` vẫn `false`, chưa có thưởng, chưa có gameplay dấu chân. `schema_version` vẫn 3.
+
+### 13.1 Đã đổi gì
+
+| File | Đổi |
+|---|---|
+| `save/save_store.gd` | `rua.tame_v` lên 2. Bản dưới 2 được ghi đủ đàn theo `OLD_PEN` đóng băng, đúng một lần. Trước lần ghi đầu, cất file gốc sang `save_rua.pre_tame2.json`; cất hỏng thì không ghi |
+| `progression/progress.gd` | `commit()` gọi `_herd_in()`: khi `trail` tắt, con vừa đủ điều kiện vào đàn cùng mốc với cờ trùm và cấp chuồng; ghi tên vào `herd_new` để sáng sau báo một lần. Con đang theo dấu mà đã có thì thôi theo |
+| `turtle/tribe.gd` | phân loại theo trường `trail` trong dữ liệu, không suy từ cấp chuồng |
+| `data/mounts.json` | trường `trail` ở đúng 14 con, giá trị là cấp chuồng MD-03. `pen` giữ nguyên |
+
+Không thêm node nào vào cảnh.
+
+### 13.2 Lựa chọn cần reviewer xem
+
+1. **Bảng chuồng MD-03 chỉ có hiệu lực khi `trail` bật.** Đang tắt thì vẫn theo bảng cũ. Lý do: áp ngay lúc này là tặng sớm thú cho mọi người chơi (Chuồng 1 có ngay Dê Núi và Đà Điểu Lá, Chuồng 3 có cả bậc 8), tức là đổi kinh tế trước khi có dấu chân.
+2. **Không tìm thấy định nghĩa "Gate A" trong repo.** Tôi hiểu là 9 ca và các luật bất biến ở mục 7.
+3. `pre_tame2` không đè bản đã cất. Gặp một bản lưu cũ khác thì cất thêm `-2`, trùng nội dung thì thôi.
+4. Chế độ cũ (`save.json`) cũng được cất một bản khi nâng `tame_v`, dù không có đàn để chuyển. Giống cách `pre_b43` đang làm.
+
+### 13.3 Gate A
+
+Đỏ trước: 29 bản lưu do **chính code `775b8bc`** ghi theo luồng game thật (Đá Tim, đêm trùm, hạ trùm hoặc vừa nâng chuồng, tắt app), mở lúc `trail` bật: **16 bản mất thú** (6 ca 1, 10 ca 7). Các mức chuồng chưa xây được ở thời điểm đó thì không có bản lưu; công cụ `do_mat_thu` ép đủ chuồng 0–5 cho cả bốn trùm: trước 26/48 ca mất, sau 0/48.
+
+| Ca | Kết quả | Kiểm bằng |
+|---|---|---|
+| 1 | xanh | 29 bản lưu trên, `do_mat_thu`, chạy game thật trùm 2 và 4 |
+| 2, 3 | xanh | báo một lần, một huy hiệu, `trail` tắt và bật |
+| 4 | xanh | 45 bản lưu × 5 lần × tắt/bật. So theo giá trị: lần đầu ghi `0`, lần sau ghi `0.0` |
+| 5 | xanh | tắt → bật → tắt → bật |
+| 6 | xanh **phần fixture** | gọi thẳng `Progress.tame`, tắt trước và sau mốc ghi. **Chờ tích hợp:** cứu, dắt về, thưởng đi kèm thú |
+| 7 | xanh | như ca 1, gồm lúc chuồng vừa đủ đồ mà cảnh dựng nhà chưa diễn xong |
+| 8 | xanh | bản trước B4.3, `.0` còn `herd_new`, `.1`, 16 bản mẫu |
+| 9 | xanh **phần fixture** | 45 bản `.3` → code `.1` mở, ghi lại → code mới mở lại. Con bắt được là do gọi `tame`. **Chờ tích hợp:** bản lưu do dấu chân thật tạo ra |
+
+Ngoài 9 ca: 7/14 đúng kể cả khi đổi mọi cấp chuồng thành 0–5 (`goat`, `leafbird` có trong đó); đổi bảng chuồng trong dữ liệu không đổi kết quả chuyển; ví, Lõi, trang bị, `tamed` không đổi; cấp chung, chọn tay, `off`; cất gốc hỏng, ghi hỏng rồi ghi bù; lần ghi đầu đi qua mua bằng Ngọc hoặc app xuống nền.
+
+### 13.4 Test cũ đổi kỳ vọng
+
+Chỉ hai file, đều do `tame_v` từ 1 lên 2:
+
+| Chỗ | Đổi | Vì sao |
+|---|---|---|
+| `test_b43_save` `_luu_truoc`, "làng mới tạo" | `tame_v` 1 → 2 | làng mới vào thẳng bản mới nhất |
+| `test_b43_save` `_chuyen_thu`, "không tính là bắt" | 1 → 2 | bản trước B4.3 đi thẳng lên 2 |
+| `test_b43_save` `_luu_truoc`, `_dia_day` | chuỗi thay thế tìm `"tame_v": 2` | chỉ là cách dựng "bản chưa có `tame_v`"; điều kiểm không đổi |
+| `b43_quay_lui` | viết lại thành ba bước, thêm 29 bản lưu mới | trước chỉ có code mới → code cũ. `trail` không còn cố định là `goat`, vì con đã có thì tự thôi theo dấu |
+
+`test_rua` không phải sửa: thiết kế dự kiến đổi `:824`, `:1046`–`:1058`, nhưng `trail` tắt giữ nguyên bảng cũ.
+
+### 13.5 Review độc lập
+
+Một lượt, chỉ đọc. Không có lỗi cao hay vừa. Một lỗi thấp do thay đổi này: `herd_new` sai kiểu trong bản `tame_v` 1 làm việc chuyển dừng giữa chừng. Đã tái hiện đỏ, đã sửa, có test. Ba lỗ hổng test đã bù, gồm kiểm `poi.json` đang tắt hết.
+
+### 13.6 Regression
+
+**Source cuối: 61 phần, 2.775 test, 0 hỏng** (trước đó 60 phần, 2.632). Phần mới `test_b43_thu` 143 test. Ngoài ra ca 9 chạy riêng 332 kiểm, 0 hỏng. Mã băm source trước và sau khi chạy giống nhau. Cổng 700 node (`test_b43_dinh`) vẫn 12/12.
+
+Số thô, script: [thu_a/](do_can_bang/b432/thu_a/).
+
+### 13.7 Rủi ro còn lại
+
+- **Quay lui rồi lên lại:** nếu quay về code `.1`, hạ trùm hoặc nâng chuồng, tắt app trước buổi sáng, rồi lên **thẳng** bản bật dấu chân, các con vừa mở lúc đó có thể thiếu, vì bản lưu đã mang `tame_v` 2. Lên bản đang tắt dấu chân thì được bù. Bản gốc vẫn còn ở `pre_tame2`.
+- **Lỗi có từ trước, chưa sửa vì ngoài phạm vi:** đang gõ búa mà vào đêm trùm, thắng và sang cự thú mới, thì `TurtleWorld._hammer` cầm nhà đã xoá và báo lỗi script. Tái hiện được trên code `.1`. Test `.3-A` né bằng `tw.ham = {}`, có ghi chú.
+- **Chữ "Cách có" trên thẻ thú** vẫn theo chuồng cũ. Đúng khi `trail` tắt, phải đổi cùng lúc bật ở `.3-B`.
+- Hết đĩa thì không cất được bản gốc, nên cũng không lưu được: đúng yêu cầu, người chơi thấy "Chưa ghi được bản lưu, đừng tắt game".
+- Chưa thử trên điện thoại và trên web.

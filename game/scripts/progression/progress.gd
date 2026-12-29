@@ -54,10 +54,17 @@ func _put(d: Dictionary) -> bool:  # ghi một mốc sáng; ghi xong mới coi l
 
 func commit() -> bool:  # chốt buổi sáng: từ đây tắt máy mở lại sẽ về đúng lúc này
 	if mode == "rua": s.rua["lv_wait"] = pending_levels  # ghi giữa ngày lúc đang chờ chọn nâng cấp: mở lại vẫn còn lượt
-	_wait = s.duplicate(true)
+	_herd_in(); _wait = s.duplicate(true)
 	var ok := save()
 	if not ok: toast.emit("Chưa ghi được bản lưu, đừng tắt game", "warn")  # bản cũ trên đĩa vẫn còn nguyên
 	return ok
+
+func _herd_in() -> void:  # dấu chân tắt: con nào vừa đủ điều kiện thì vào đàn cùng mốc này. herd_new để new_mounts báo đúng một lần
+	if mode != "rua": return
+	if not bool(Data.poi.on.trail):
+		for id: String in Tribe.mounts():
+			if not s.mounts.has(id): s.mounts[id] = 1; s.rua.get_or_add("herd_new", []).append(id)
+	if s.mounts.has(s.rua.trail): s.rua.trail = ""  # con đang theo dấu mà đã có thì thôi theo
 
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_APPLICATION_PAUSED or w == NOTIFICATION_WM_GO_BACK_REQUEST or w == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -608,7 +615,7 @@ func best_mount() -> String:  # con chạy nhanh nhất
 		if _faster(id, b): b = id
 	return b
 func new_mounts() -> void:  # báo thú vừa mở. Chưa từng chọn tay thì con chạy nhanh hơn được cưỡi luôn; đã chọn con nào hay cho nghỉ thì giữ nguyên
-	var was: Array = s.rua.get("herd_new", []); s.rua.erase("herd_new")  # con vừa đủ điều kiện đúng lúc chuyển bản lưu cũ
+	var was: Array = s.rua.get("herd_new", []); s.rua.erase("herd_new")  # con đã vào đàn lúc chuyển bản lưu cũ hay lúc ghi giữa ngày, chưa báo
 	var l: Array = Tribe.mounts().filter(func(id: String) -> bool: return not s.mounts.has(id) or id in was)
 	if l.is_empty(): return
 	for id: String in l:

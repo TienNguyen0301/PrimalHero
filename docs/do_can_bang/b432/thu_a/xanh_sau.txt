@@ -1,0 +1,178 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  poi.json: mọi công tắc, kể cả trail, đang tắt
+  DAT  đủ 29 bản lưu do code cũ ghi (29)
+  DAT  ca 1_trum1_chuong0: trước 0 con, mở lại 0, mất []
+  DAT  ca 1_trum1_chuong0: không được tặng con nào []
+  DAT  ca 1_trum2_chuong0: trước 2 con, mở lại 2, mất []
+  DAT  ca 1_trum2_chuong0: không được tặng con nào []
+  DAT  ca 1_trum2_chuong1: trước 3 con, mở lại 3, mất []
+  DAT  ca 1_trum2_chuong1: không được tặng con nào []
+  DAT  ca 1_trum2_chuong2: trước 5 con, mở lại 5, mất []
+  DAT  ca 1_trum2_chuong2: không được tặng con nào []
+  DAT  ca 1_trum2_chuong3: trước 9 con, mở lại 9, mất []
+  DAT  ca 1_trum2_chuong3: không được tặng con nào []
+  DAT  ca 1_trum2_chuong4: trước 11 con, mở lại 11, mất []
+  DAT  ca 1_trum2_chuong4: không được tặng con nào []
+  DAT  ca 7_trum2_chuong1_2: trước 4 con, mở lại 4, mất []
+  DAT  ca 7_trum2_chuong1_2: không được tặng con nào []
+  DAT  ca 7_trum2_chuong2_3: trước 7 con, mở lại 7, mất []
+  DAT  ca 7_trum2_chuong2_3: không được tặng con nào []
+  DAT  ca 7_trum2_chuong3_4: trước 8 con, mở lại 8, mất []
+  DAT  ca 7_trum2_chuong3_4: không được tặng con nào []
+  DAT  ca 1_trum3_chuong0: trước 4 con, mở lại 4, mất []
+  DAT  ca 1_trum3_chuong0: không được tặng con nào []
+  DAT  ca 1_trum3_chuong1: trước 5 con, mở lại 5, mất []
+  DAT  ca 1_trum3_chuong1: không được tặng con nào []
+  DAT  ca 1_trum3_chuong2: trước 7 con, mở lại 7, mất []
+  DAT  ca 1_trum3_chuong2: không được tặng con nào []
+  DAT  ca 1_trum3_chuong3: trước 11 con, mở lại 11, mất []
+  DAT  ca 1_trum3_chuong3: không được tặng con nào []
+  DAT  ca 1_trum3_chuong4: trước 15 con, mở lại 15, mất []
+  DAT  ca 1_trum3_chuong4: không được tặng con nào []
+  DAT  ca 1_trum3_chuong5: trước 15 con, mở lại 15, mất []
+  DAT  ca 1_trum3_chuong5: không được tặng con nào []
+  DAT  ca 7_trum3_chuong1_2: trước 6 con, mở lại 6, mất []
+  DAT  ca 7_trum3_chuong1_2: không được tặng con nào []
+  DAT  ca 7_trum3_chuong2_3: trước 10 con, mở lại 10, mất []
+  DAT  ca 7_trum3_chuong2_3: không được tặng con nào []
+  DAT  ca 7_trum3_chuong3_4: trước 13 con, mở lại 13, mất []
+  DAT  ca 7_trum3_chuong3_4: không được tặng con nào []
+  DAT  ca 7_trum3_chuong4_5: trước 13 con, mở lại 13, mất []
+  DAT  ca 7_trum3_chuong4_5: không được tặng con nào []
+  DAT  ca 1_trum4_chuong0: trước 6 con, mở lại 6, mất []
+  DAT  ca 1_trum4_chuong0: không được tặng con nào []
+  DAT  ca 1_trum4_chuong1: trước 7 con, mở lại 7, mất []
+  DAT  ca 1_trum4_chuong1: không được tặng con nào []
+  DAT  ca 1_trum4_chuong2: trước 9 con, mở lại 9, mất []
+  DAT  ca 1_trum4_chuong2: không được tặng con nào []
+  DAT  ca 1_trum4_chuong3: trước 13 con, mở lại 13, mất []
+  DAT  ca 1_trum4_chuong3: không được tặng con nào []
+  DAT  ca 1_trum4_chuong4: trước 19 con, mở lại 19, mất []
+  DAT  ca 1_trum4_chuong4: không được tặng con nào []
+  DAT  ca 1_trum4_chuong5: trước 21 con, mở lại 21, mất []
+  DAT  ca 1_trum4_chuong5: không được tặng con nào []
+  DAT  ca 7_trum4_chuong1_2: trước 8 con, mở lại 8, mất []
+  DAT  ca 7_trum4_chuong1_2: không được tặng con nào []
+  DAT  ca 7_trum4_chuong2_3: trước 12 con, mở lại 12, mất []
+  DAT  ca 7_trum4_chuong2_3: không được tặng con nào []
+  DAT  ca 7_trum4_chuong3_4: trước 17 con, mở lại 17, mất []
+  DAT  ca 7_trum4_chuong3_4: không được tặng con nào []
+  DAT  ca 7_trum4_chuong4_5: trước 18 con, mở lại 18, mất []
+  DAT  ca 7_trum4_chuong4_5: không được tặng con nào []
+  DAT  bảng chuồng trong mounts.json hạ hết về 1: chuyển vẫn theo OLD_PEN, đúng từng con []
+  DAT  đúng 14 thú dấu chân, 7 thú cốt truyện (14, 7)
+  DAT  đổi cấp chuồng thành 0 tới 5 thì phân loại không đổi, kể cả goat và leafbird []
+  DAT  chuồng 0 tới 5: bật thì bậc 1 cần 1, bậc 2–3 cần 2, từ bậc 4 cần 3; tắt thì đúng bảng cũ; con cốt truyện không đổi []
+  DAT  tắt, chuồng 1: chưa có goat, leafbird, y như trước
+  DAT  bật, chuồng 1: goat và leafbird có dấu để tìm nhưng không tự về
+  DAT  bật: sang sáng cũng không tự về ["boar"]
+  DAT  ca 2, 3 (ca1_trum2_chuong0, dấu chân tắt): rhino về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ca 2, 3 (ca1_trum3_chuong0, dấu chân tắt): lavabuffalo về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ca 2, 3 (ca1_trum4_chuong0, dấu chân tắt): mammoth về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ca 2, 3 (ca1_trum2_chuong0, dấu chân bật): rhino về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ca 2, 3 (ca1_trum3_chuong0, dấu chân bật): lavabuffalo về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ca 2, 3 (ca1_trum4_chuong0, dấu chân bật): mammoth về, báo [1, 1], mở lại báo [0, 0] rồi [0, 0]
+  DAT  ghi ba lần trước khi sang sáng: vẫn báo đủ 3 con mới, mỗi con một huy hiệu, gộp một thẻ ([3, 1], lần sau [0, 0])
+  DAT  ca 4: 45 bản lưu, tải và ghi 5 lần, dấu chân tắt và bật: lần 2 tới 5 giống hệt lần 1 []
+  DAT  bản đã là tame_v 2 thì không chuyển nữa, không tặng thêm
+  DAT  ca 5: tắt 3 con → bật 3 → tắt 5
+  DAT  ca 5: bật lại còn đủ 5 con, con đang theo dấu mà đã có thì thôi theo, không con nào tính là bắt được
+  DAT  ca 6 (fixture): bắt được goat
+  DAT  ca 6 (fixture): tắt app trước mốc ghi: chưa có thú, chưa có dấu đã bắt
+  DAT  ca 6 (fixture): tắt app sau mốc ghi: có cả thú lẫn dấu đã bắt, thôi theo dấu
+  DAT  ca 6 (fixture): không bắt được lần hai, không báo lần hai
+  DAT  ca 8: 16 bản mẫu, nạp lúc tắt rồi mở lúc bật, đàn không nhỏ đi []
+  DAT  ca 8: bản trước B4.3 đi thẳng lên 2, đủ con ["axolotl", "boar", "deer", "goat", "hyena", "icebear", "leafbird", "lizard"]
+  DAT  ca 8: bản .0 còn herd_new: vẫn báo đúng một lần, không báo lại con cũ [1, 1]
+  DAT  ca 8: herd_new cũ và con mới chuyển gộp lại, không trùng
+  DAT  chuyển bản lưu, tự mở, sang sáng: ví, Lõi, trang bị y nguyên, tamed trống []
+  DAT  dấu chân tắt mà tự mở đủ 21 con: không thưởng gì, không con nào vào tamed
+  DAT  cấp chung vẫn 4, cấp riêng từng con giữ nguyên, con mới vào ở cấp 1
+  DAT  ghi rồi mở lại: cấp chung và giá nâng không đổi
+  DAT  đồng bộ lúc ghi: cấp chung 5 không tụt
+  DAT  đã chọn tay goat: chuyển, ghi, nhận 9 con mới vẫn cưỡi goat (dấu chân tắt)
+  DAT  đã cho thú nghỉ thì vẫn đi bộ (dấu chân tắt)
+  DAT  đã chọn tay goat: chuyển, ghi, nhận 9 con mới vẫn cưỡi goat (dấu chân bật)
+  DAT  đã cho thú nghỉ thì vẫn đi bộ (dấu chân bật)
+  DAT  chưa từng chọn tay: vẫn tự cưỡi con chạy nhanh hơn như cũ
+  DAT  mới mở, chưa ghi: file gốc chưa bị đụng
+  DAT  trước lần ghi đầu: chép đúng từng chữ ra save_rua.pre_tame2.json
+  DAT  các lần ghi sau không đè bản chép
+  DAT  chép tay một bản lưu cũ khác vào rồi chơi tiếp: bản đó cũng được cất riêng, không đè bản đầu
+  DAT  gặp lại đúng bản đó thì không chép thêm
+  DAT  file chính hỏng, chuyển từ .bak: cất cả bản hỏng lẫn bản .bak gốc
+  DAT  đã có pre_b43 từ lần chuyển trước: vẫn chép riêng cho lần này, không đụng bản kia
+  DAT  làng mới tạo: vào thẳng tame_v 2, không cần chép
+  DAT  bản đã là 2: không chép
+  DAT  schema_version vẫn là 3
+  DAT  quay lui bằng bản đã cất rồi lên lại: vẫn đủ đàn
+ERROR: Failed to open 'save_rua.pre_tame2.json.part'.
+   at: copy (core/io/dir_access.cpp:429)
+   GDScript backtrace (most recent call first):
+       [0] _copy (res://scripts/save/save_store.gd:49)
+       [1] _keep (res://scripts/save/save_store.gd:111)
+       [2] save (res://scripts/save/save_store.gd:33)
+       [3] _put (res://scripts/progression/progress.gd:52)
+       [4] save (res://scripts/progression/progress.gd:47)
+       [5] commit (res://scripts/progression/progress.gd:58)
+       [6] _sao_luu_hong (res://tests/test_b43_thu.gd:139)
+       [7] _ready (res://tests/test_b43_thu.gd:14)
+ERROR: Failed to open 'save_rua.pre_tame2.json.part'.
+   at: copy (core/io/dir_access.cpp:429)
+   GDScript backtrace (most recent call first):
+       [0] _copy (res://scripts/save/save_store.gd:49)
+       [1] _keep (res://scripts/save/save_store.gd:111)
+       [2] save (res://scripts/save/save_store.gd:33)
+       [3] _put (res://scripts/progression/progress.gd:52)
+       [4] save (res://scripts/progression/progress.gd:47)
+       [5] _sao_luu_hong (res://tests/test_b43_thu.gd:139)
+       [6] _ready (res://tests/test_b43_thu.gd:14)
+ERROR: Failed to open 'save_rua.pre_tame2.json.part'.
+   at: copy (core/io/dir_access.cpp:429)
+   GDScript backtrace (most recent call first):
+       [0] _copy (res://scripts/save/save_store.gd:49)
+       [1] _keep (res://scripts/save/save_store.gd:111)
+       [2] save (res://scripts/save/save_store.gd:33)
+       [3] _put (res://scripts/progression/progress.gd:52)
+       [4] save (res://scripts/progression/progress.gd:47)
+       [5] _notification (res://scripts/progression/progress.gd:72)
+       [6] _sao_luu_hong (res://tests/test_b43_thu.gd:139)
+       [7] _ready (res://tests/test_b43_thu.gd:14)
+  DAT  cất bản gốc thất bại: không ghi, file gốc còn nguyên từng chữ, không để lại bản cụt
+  DAT  hết lỗi, chưa tắt app: ghi bù được, đàn không đổi
+  DAT  ghi bù xong vẫn báo đủ con mới đúng một lần
+  DAT  ghi hỏng: đĩa vẫn là chuồng 1 và đàn cũ, cùng lùi
+  DAT  ghi bù: chuồng và thú cùng còn, mỗi con một huy hiệu dù đã thử ghi nhiều lần
+  DAT  không báo lại
+  DAT  tame_v là null: chuyển an toàn, không mất con nào
+  DAT  tame_v là "abc": chuyển an toàn, không mất con nào
+  DAT  tame_v là []: chuyển an toàn, không mất con nào
+  DAT  tame_v là {}: chuyển an toàn, không mất con nào
+  DAT  tame_v là true: chuyển an toàn, không mất con nào
+  DAT  tame_v là -3: chuyển an toàn, không mất con nào
+  DAT  tame_v là 0: chuyển an toàn, không mất con nào
+  DAT  tame_v là 1.0: chuyển an toàn, không mất con nào
+  DAT  tame_v lớn hơn bản này biết: để nguyên, không chuyển
+  DAT  herd_new là null: chuyển đủ và báo đủ 6 con (7 con)
+  DAT  herd_new là "abc": chuyển đủ và báo đủ 6 con (7 con)
+  DAT  herd_new là 5: chuyển đủ và báo đủ 6 con (7 con)
+  DAT  herd_new là {}: chuyển đủ và báo đủ 6 con (7 con)
+  DAT  herd_new là [1,null]: chuyển đủ và báo đủ 6 con (7 con)
+  DAT  herd_new là ["goat",3]: chuyển đủ và báo đủ 6 con (7 con)
+  DAT  chuồng là null: coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  chuồng là "3": coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  chuồng là []: coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  chuồng là {"lv":null}: coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  chuồng là {"lv":[]}: coi như chưa có chuồng, vẫn nhận con cốt truyện
+  DAT  ghi đầu tiên là lúc mua yên (930 Ngọc): đã cất bản gốc, đủ đàn
+  DAT  ghi đầu tiên là lúc app xuống nền: đã cất bản gốc, đủ đàn
+  DAT  ca 7 chạy thật, trùm 2: chuồng vừa lên cấp 2 thì vào đêm: đĩa có cả chuồng lẫn 4 con
+  DAT  ca 1 chạy thật, trùm 2: hạ trùm xong đĩa có đủ 5 con
+  DAT  sáng hôm sau báo đủ ["goat", "leafbird", "rhino"] rồi xoá
+  DAT  trùm 2: mở lại với dấu chân bật còn đủ 5 con
+  DAT  ca 7 chạy thật, trùm 4: chuồng vừa lên cấp 2 thì vào đêm: đĩa có cả chuồng lẫn 8 con
+  DAT  ca 1 chạy thật, trùm 4: hạ trùm xong đĩa có đủ 9 con
+  DAT  sáng hôm sau báo đủ ["goat", "leafbird", "mammoth"] rồi xoá
+  DAT  trùm 4: mở lại với dấu chân bật còn đủ 9 con
+B43_THU: 143 test, 0 hỏng

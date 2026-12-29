@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ca1_trum2_chuong1.json: bắt thêm một con
+  DAT  ca1_trum2_chuong2.json: bắt thêm một con
+  DAT  ca1_trum2_chuong3.json: bắt thêm một con
+  DAT  ca1_trum3_chuong1.json: bắt thêm một con
+  DAT  ca1_trum3_chuong2.json: bắt thêm một con
+  DAT  ca1_trum3_chuong3.json: bắt thêm một con
+  DAT  ca1_trum4_chuong1.json: bắt thêm một con
+  DAT  ca1_trum4_chuong2.json: bắt thêm một con
+  DAT  ca1_trum4_chuong3.json: bắt thêm một con
+  DAT  ca1_trum4_chuong4.json: bắt thêm một con
+  DAT  ca7_trum2_chuong1_2.json: bắt thêm một con
+  DAT  ca7_trum2_chuong2_3.json: bắt thêm một con
+  DAT  ca7_trum3_chuong1_2.json: bắt thêm một con
+  DAT  ca7_trum3_chuong2_3.json: bắt thêm một con
+  DAT  ca7_trum4_chuong1_2.json: bắt thêm một con
+  DAT  ca7_trum4_chuong2_3.json: bắt thêm một con
+  DAT  ca7_trum4_chuong3_4.json: bắt thêm một con
+QUAY_LUI ghi: 17 test, 0 hỏng

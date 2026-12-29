@@ -1,0 +1,67 @@
+{
+	"ca1_trum2_chuong0": [
+		"icebear",
+		"rhino"
+	],
+	"ca1_trum2_chuong1": [
+		"boar",
+		"icebear",
+		"rhino"
+	],
+	"ca1_trum2_chuong2": [
+		"boar",
+		"goat",
+		"leafbird",
+		"icebear",
+		"rhino"
+	],
+	"ca1_trum2_chuong3": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope"
+	],
+	"ca1_trum2_chuong4": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"zebra"
+	],
+	"ca7_trum2_chuong1_2": [
+		"boar",
+		"goat",
+		"leafbird",
+		"icebear"
+	],
+	"ca7_trum2_chuong2_3": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"icebear",
+		"axolotl"
+	],
+	"ca7_trum2_chuong3_4": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl"
+	]
+}

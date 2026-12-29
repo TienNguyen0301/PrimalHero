@@ -1,0 +1,121 @@
+{
+	"ca1_trum3_chuong0": [
+		"icebear",
+		"rhino",
+		"emberfox",
+		"lavabuffalo"
+	],
+	"ca1_trum3_chuong1": [
+		"boar",
+		"icebear",
+		"rhino",
+		"emberfox",
+		"lavabuffalo"
+	],
+	"ca1_trum3_chuong2": [
+		"boar",
+		"goat",
+		"leafbird",
+		"icebear",
+		"rhino",
+		"emberfox",
+		"lavabuffalo"
+	],
+	"ca1_trum3_chuong3": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"emberfox",
+		"lavabuffalo"
+	],
+	"ca1_trum3_chuong4": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"zebra",
+		"emberfox",
+		"phoenix",
+		"lavabuffalo",
+		"ankylo"
+	],
+	"ca1_trum3_chuong5": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"zebra",
+		"emberfox",
+		"phoenix",
+		"lavabuffalo",
+		"ankylo"
+	],
+	"ca7_trum3_chuong1_2": [
+		"boar",
+		"goat",
+		"leafbird",
+		"icebear",
+		"rhino",
+		"emberfox"
+	],
+	"ca7_trum3_chuong2_3": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"emberfox"
+	],
+	"ca7_trum3_chuong3_4": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"zebra",
+		"emberfox",
+		"phoenix"
+	],
+	"ca7_trum3_chuong4_5": [
+		"boar",
+		"goat",
+		"leafbird",
+		"lizard",
+		"hyena",
+		"skullbird",
+		"icebear",
+		"axolotl",
+		"rhino",
+		"antelope",
+		"zebra",
+		"emberfox",
+		"phoenix"
+	]
+}

@@ -67,7 +67,8 @@ Chưa làm, theo thứ tự: B4.3.2 ([phạm vi](docs/B43_ITEMIZATION_DESIGN_PLA
 - **`.0`:** `save/save_store.gd`, `progression/progress.gd`, `turtle/turtle_boot.gd`, `turtle/hunt_map.gd`, `hunt_poi.gd`, `turtle/tribe.gd`, `tests/test_b43_save.gd`, `test_b43_map.gd`, `b43_quay_lui.gd`.
 - **`.1`:** `data/shop.json`, `data/mounts.json`, `progression/progress.gd`, `turtle/turtle_world.gd` (`end_night`, `_bronze`, `_chop`), `turtle/tribe.gd` (`ad_ok`, `mine_more`), `turtle/shop_screen.gd`, `ui/kit_screen.gd`, `tests/test_b43_exploit.gd`.
 - **`.2`:** `data/layouts.json`, `turtle/hunt_map.gd`, `turtle/tribe.gd` (`needs_route`, `cave_def`, `free_def`, `_first`), `turtle/zones.gd` (`_more`), `turtle/harvest.gd` (`_whole`, `_open`), `tests/test_b43_tuyen.gd`, `test_b43_ro.gd`, `test_b43_khai.gd`, `test_b43_dinh.gd`, `test_b43_manh.gd` (phương án A).
-- Test: `bash tools/ph_test.sh b43_save`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
+- **`.3-A`:** `save/save_store.gd` (`_look`, `_hold_tame`, `_to_herd`), `progression/progress.gd` (`_herd_in`), `turtle/tribe.gd` (`mount_cond`, `by_trail`), `data/mounts.json` (`trail`), `tests/test_b43_thu.gd`, `b43_quay_lui.gd`, `tests/luu_thu/`.
+- Test: `bash tools/ph_test.sh b43_save`, `b43_thu`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)
 

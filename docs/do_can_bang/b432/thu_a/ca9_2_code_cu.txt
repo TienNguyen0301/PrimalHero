@@ -1,0 +1,183 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  DAT  ca1_trum1_chuong0.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum1_chuong0.json: code cũ mở bản .3, đủ 0 con, mất []
+  DAT  ca1_trum1_chuong0.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum1_chuong0.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum2_chuong0.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum2_chuong0.json: code cũ mở bản .3, đủ 2 con, mất []
+  DAT  ca1_trum2_chuong0.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum2_chuong0.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum2_chuong1.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum2_chuong1.json: code cũ mở bản .3, đủ 4 con, mất []
+  DAT  ca1_trum2_chuong1.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum2_chuong1.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum2_chuong2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum2_chuong2.json: code cũ mở bản .3, đủ 6 con, mất []
+  DAT  ca1_trum2_chuong2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum2_chuong2.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum2_chuong3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum2_chuong3.json: code cũ mở bản .3, đủ 10 con, mất []
+  DAT  ca1_trum2_chuong3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum2_chuong3.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum2_chuong4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum2_chuong4.json: code cũ mở bản .3, đủ 11 con, mất []
+  DAT  ca1_trum2_chuong4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum2_chuong4.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong0.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong0.json: code cũ mở bản .3, đủ 4 con, mất []
+  DAT  ca1_trum3_chuong0.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong0.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong1.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong1.json: code cũ mở bản .3, đủ 6 con, mất []
+  DAT  ca1_trum3_chuong1.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong1.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong2.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ca1_trum3_chuong2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong2.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong3.json: code cũ mở bản .3, đủ 12 con, mất []
+  DAT  ca1_trum3_chuong3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong3.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong4.json: code cũ mở bản .3, đủ 15 con, mất []
+  DAT  ca1_trum3_chuong4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong4.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum3_chuong5.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum3_chuong5.json: code cũ mở bản .3, đủ 15 con, mất []
+  DAT  ca1_trum3_chuong5.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum3_chuong5.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong0.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong0.json: code cũ mở bản .3, đủ 6 con, mất []
+  DAT  ca1_trum4_chuong0.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong0.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong1.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong1.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ca1_trum4_chuong1.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong1.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong2.json: code cũ mở bản .3, đủ 10 con, mất []
+  DAT  ca1_trum4_chuong2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong2.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong3.json: code cũ mở bản .3, đủ 14 con, mất []
+  DAT  ca1_trum4_chuong3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong3.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong4.json: code cũ mở bản .3, đủ 20 con, mất []
+  DAT  ca1_trum4_chuong4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong4.json: bản cất riêng đúng bản gốc
+  DAT  ca1_trum4_chuong5.json: code cũ mở bản .3, không mất gì []
+  DAT  ca1_trum4_chuong5.json: code cũ mở bản .3, đủ 21 con, mất []
+  DAT  ca1_trum4_chuong5.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca1_trum4_chuong5.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum2_chuong1_2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum2_chuong1_2.json: code cũ mở bản .3, đủ 5 con, mất []
+  DAT  ca7_trum2_chuong1_2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum2_chuong1_2.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum2_chuong2_3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum2_chuong2_3.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ca7_trum2_chuong2_3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum2_chuong2_3.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum2_chuong3_4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum2_chuong3_4.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ca7_trum2_chuong3_4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum2_chuong3_4.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum3_chuong1_2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum3_chuong1_2.json: code cũ mở bản .3, đủ 7 con, mất []
+  DAT  ca7_trum3_chuong1_2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum3_chuong1_2.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum3_chuong2_3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum3_chuong2_3.json: code cũ mở bản .3, đủ 11 con, mất []
+  DAT  ca7_trum3_chuong2_3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum3_chuong2_3.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum3_chuong3_4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum3_chuong3_4.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ca7_trum3_chuong3_4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum3_chuong3_4.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum3_chuong4_5.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum3_chuong4_5.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ca7_trum3_chuong4_5.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum3_chuong4_5.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum4_chuong1_2.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum4_chuong1_2.json: code cũ mở bản .3, đủ 9 con, mất []
+  DAT  ca7_trum4_chuong1_2.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum4_chuong1_2.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum4_chuong2_3.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum4_chuong2_3.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ca7_trum4_chuong2_3.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum4_chuong2_3.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum4_chuong3_4.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum4_chuong3_4.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ca7_trum4_chuong3_4.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum4_chuong3_4.json: bản cất riêng đúng bản gốc
+  DAT  ca7_trum4_chuong4_5.json: code cũ mở bản .3, không mất gì []
+  DAT  ca7_trum4_chuong4_5.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ca7_trum4_chuong4_5.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ca7_trum4_chuong4_5.json: bản cất riêng đúng bản gốc
+  DAT  ngay05_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay05_chuan.json: code cũ mở bản .3, đủ 0 con, mất []
+  DAT  ngay05_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay05_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay05_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay05_max.json: code cũ mở bản .3, đủ 0 con, mất []
+  DAT  ngay05_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay05_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay12_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay12_chuan.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ngay12_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay12_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay12_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay12_max.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ngay12_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay12_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay13_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay13_chuan.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ngay13_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay13_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay13_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay13_max.json: code cũ mở bản .3, đủ 8 con, mất []
+  DAT  ngay13_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay13_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay24_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay24_chuan.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ngay24_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay24_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay24_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay24_max.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ngay24_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay24_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay25_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay25_chuan.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ngay25_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay25_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay25_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay25_max.json: code cũ mở bản .3, đủ 13 con, mất []
+  DAT  ngay25_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay25_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay39_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay39_chuan.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ngay39_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay39_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay39_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay39_max.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ngay39_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay39_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay40_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay40_chuan.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ngay40_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay40_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay40_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay40_max.json: code cũ mở bản .3, đủ 18 con, mất []
+  DAT  ngay40_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay40_max.json: bản cất riêng đúng bản gốc
+  DAT  ngay45_chuan.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay45_chuan.json: code cũ mở bản .3, đủ 21 con, mất []
+  DAT  ngay45_chuan.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay45_chuan.json: bản cất riêng đúng bản gốc
+  DAT  ngay45_max.json: code cũ mở bản .3, không mất gì []
+  DAT  ngay45_max.json: code cũ mở bản .3, đủ 21 con, mất []
+  DAT  ngay45_max.json: code cũ mở bản .3, ghi lại, khoá mới vẫn còn
+  DAT  ngay45_max.json: bản cất riêng đúng bản gốc
+QUAY_LUI doc: 180 test, 0 hỏng

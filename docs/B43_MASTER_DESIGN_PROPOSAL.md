@@ -233,7 +233,7 @@ Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; c
 |---|---|---|---|
 | **MD-01** ⛔ | B | **B+**, có trần giờ và ranh giới | PENDING APPROVAL |
 | **MD-02** ⛔ | 7 cốt truyện, 14 săn | giữ; đủ bộ không bao giờ bắt buộc | PENDING APPROVAL |
-| MD-03 | chuồng 4–5 hạ còn 3 | **hạ theo bậc:** bậc 1 cần chuồng 1, bậc 2–3 cần 2, từ bậc 4 cần 3 | PENDING APPROVAL |
+| MD-03 | chuồng 4–5 hạ còn 3 | **hạ theo bậc:** bậc 1 cần chuồng 1, bậc 2–3 cần 2, từ bậc 4 cần 3 | **ĐÃ DUYỆT 29/12/2026** |
 | **MD-04** ⛔ | thú lối an toàn, rương lối dữ | **luân phiên theo bảng**, một mục tiêu mỗi lối | PENDING APPROVAL |
 | **MD-05** ⛔ | bán ngẫu nhiên, 2 khung mới | giữ; khác cả **hình đường** lẫn **loại thưởng**, có điểm neo từng loại | PENDING APPROVAL |
 | MD-06, 07, 08 | hai nơi khác tên; banner và cảnh; vật có việc mới cho phép | giữ (cảnh quanh lưng là SHOULD) | PENDING APPROVAL |
@@ -251,7 +251,7 @@ Mọi dòng: **PENDING APPROVAL**. ⛔ phải chốt trước khi viết code; c
 | **MD-21** ⛔ | thử chép asset | **chép hẳn trên SSD, không symlink**, có tiêu chí đạt; không đạt thì tuần tự | PENDING APPROVAL |
 | MD-22, 23 | ngày 2–3 phút; chủ dự án chỉ định máy đo | giữ | PENDING APPROVAL |
 | MD-24 | vai thú, nét cự thú, luật vùng sau góp ý | **phần tối thiểu trước Alpha** (Dê, Ba Sừng, Tháp đồng; đêm có tên hoãn B4.5); còn lại sau góp ý | PENDING APPROVAL |
-| MD-25 | bù một món trang bị | **thú chở 12/12 và Lõi mốc 4, 8, 12** (chỉ đếm con bắt bằng dấu chân), số chưa chốt | PENDING APPROVAL |
+| MD-25 | bù một món trang bị | **thú chở 12/12 và Lõi mốc 4, 8, 12** (chỉ đếm con bắt bằng dấu chân) | **ĐÃ DUYỆT 29/12/2026** |
 | **MD-26** ⛔ | tắt gói, giữ quảng cáo giả lập | giữ, thêm MD-38: không cấp tài nguyên đặc biệt | PENDING APPROVAL |
 
 Lý do, chi phí, rủi ro của các quyết định không đổi: phụ lục P6.

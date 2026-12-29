@@ -4,6 +4,7 @@ extends RefCounted
 ## File có mà không đọc được, hay do bản game mới hơn ghi, thì không bao giờ bị đè: chép riêng trước lần ghi đầu, hoặc khoá ghi hẳn.
 const AVATARS := ["roc", "turtle", "chief", "pet", "gam", "veo", "bup", "meo", "skin_forest", "skin_fire", "skin_ice", "skin_gold", "skin_night", "skin_sakura", "skin_jade", "boss", "thach", "gum", "hoagam"]  # so theo tên, không hỏi file: lúc đọc bản lưu trên web, gói chứa ảnh chưa về
 const VERSION := 3  # 3: thêm phần làng trên lưng rùa
+const TAME := 2  # rua.tame_v: 1 = đàn chỉ ghi buổi sáng, 2 = mọi mốc ghi đều có đủ đàn (B4.3.2.3)
 const NEWER := "Bản lưu này do phiên bản game mới hơn ghi. Hãy cập nhật game rồi mở lại. Tiến trình của bạn vẫn còn nguyên."
 var path: String
 var locked: bool = false  # bản lưu trên đĩa mới hơn bản game: không ghi gì nữa
@@ -19,7 +20,7 @@ static func fresh() -> Dictionary:
 		"weapons": {w: 1}, "equipped": [w], "upgrades": {}, "gear": {}, "bench": 0, "quests": {"index": 0, "count": 0}, "claimed": {},
 		"unlocks": {"village": false, "pet": false}, "checkpoint": "forest", "tutorial": 0,
 		"rua": {"day": 1, "build": {}, "jobs": {}, "flags": {}, "route": "", "lost": 0, "late": 0, "nights": 0,
-			"tame_v": 1, "trail": "", "tamed": [], "today": {}, "mount_pick": false},
+			"tame_v": TAME, "trail": "", "tamed": [], "today": {}, "mount_pick": false},
 		"load": {"stone": w, "b1": "", "b2": ""}, "skills": {} if Data.rua else {"slam": 1}, "skill": "slam", "sp": 0, "skin": "base", "seen": {}, "news": 0,
 		"pick": {}, "own": {}, "look": {"shell": "", "saddle": "", "tent": ""}, "mount": "", "mounts": {}, "tgear": {}, "tworn": {"shell": "", "head": "", "feet": "", "back": ""}, "shop": {"day": 0, "got": [], "gift": 0, "gifts": 0}, "buys": [],
 		"settings": {"music": 0.7, "sfx": 0.9, "vibrate": true, "quality": 1, "lang": "vi"}, "stats": {"kills": 0, "deaths": 0, "time": 0.0}, "profile": {"name": "Tù trưởng", "avatar": ""}}
@@ -89,9 +90,21 @@ func _look() -> void:  # xem hai file trên đĩa một lần, ghi sẵn những
 	for q: Array in [[path, m], [bak, b]]:
 		if q[1] in ["bad", "newer"]: _hold.append([q[0], ""])
 	var src := path if m == "ok" else (bak if b == "ok" else ""); var pre := path.get_basename() + ".pre_b43.json"
-	if src != "" and not FileAccess.file_exists(pre) and not _is_b43(src): _hold.append([src, pre])
-func _is_b43(p: String) -> bool:
-	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(p)); return d is Dictionary and d.get("rua") is Dictionary and d.rua.has("tame_v")
+	if src == "": return
+	var tv := _tame_at(src)
+	if tv < 0 and not FileAccess.file_exists(pre): _hold.append([src, pre])
+	elif tv < TAME: _hold_tame(src, pre)
+func _hold_tame(src: String, pre: String) -> void:  # sắp chuyển đàn thú: cất bản gốc sang <tên>.pre_tame2.json, không đè bản đã cất; đã có bản y hệt thì thôi
+	var md := FileAccess.get_md5(src); var base := path.get_basename() + ".pre_tame2"; var to := base + ".json"; var i := 1
+	if FileAccess.file_exists(pre) and FileAccess.get_md5(pre) == md: return
+	while FileAccess.file_exists(to):
+		if FileAccess.get_md5(to) == md: return
+		i += 1; to = "%s-%d.json" % [base, i]
+	_hold.append([src, to])
+func _tame_at(p: String) -> int:  # -1: bản trước B4.3, chưa có khoá này
+	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(p)); return _tame(d.rua) if d is Dictionary and d.get("rua") is Dictionary and d.rua.has("tame_v") else -1
+static func _tame(r: Dictionary) -> int:  # thiếu hoặc sai kiểu thì coi như chưa chuyển
+	var x: Variant = r.get("tame_v"); return maxi(0, int(x)) if x is float or x is int else 0
 func _keep() -> bool:  # chưa chép xong thì chưa cho ghi: thà không lưu còn hơn mất bản gốc
 	while not _hold.is_empty():
 		var q: Array = _hold[0]; var to: String = q[1]
@@ -141,15 +154,18 @@ static func _to_slot(o: Dictionary) -> void:
 	for id: String in Data.gear.slots:
 		if o.pick.get(id, "") != "": o.pick.erase(id)  # chọn tay một món cũ thì coi như đang mặc
 
-## Bản lưu trước B4.3 (chưa có rua.tame_v): thú mở theo cấp chuồng và trùm đã hạ, nên ghi hẳn các con đó vào đàn. Bảng cấp chuồng lúc ấy đóng băng ở đây, không đọc mounts.json.
+## Bản lưu có rua.tame_v dưới TAME: thú mở theo cấp chuồng và trùm đã hạ, mà mốc ghi giữa ngày chưa chép vào đàn, nên ghi hẳn các con đó. Con vào theo đường này không tính là bắt bằng dấu chân, không có thưởng. Bảng cấp chuồng lúc ấy đóng băng ở đây, không đọc mounts.json.
 const OLD_PEN := {"boar": [1, ""], "goat": [2, ""], "leafbird": [2, ""], "lizard": [3, ""], "hyena": [3, "won"], "skullbird": [4, "won"], "icebear": [0, "meo"], "axolotl": [3, "meo"], "rhino": [0, "won2"], "antelope": [3, "won2"], "zebra": [4, "won2"],
 	"emberfox": [0, "veo"], "phoenix": [4, "veo"], "lavabuffalo": [0, "won3"], "ankylo": [4, "won3"], "nghe": [0, "gam"], "jaguar": [4, "gam"], "peacock": [5, "gam"], "mammoth": [0, "won4"], "deer": [4, "won4"], "tricera": [5, "won4"]}
 static func _to_herd(o: Dictionary) -> void:
-	var pen: Variant = o.rua.build.get("pen", {}) if o.rua.build is Dictionary else {}; var lv := int(pen.get("lv", 0)) if pen is Dictionary else 0
+	var pen: Variant = o.rua.build.get("pen", {}) if o.rua.build is Dictionary else {}; var lv := int(pen.lv) if pen is Dictionary and (pen.get("lv") is float or pen.get("lv") is int) else 0
+	if not o.rua.get("herd_new") is Array: o.rua["herd_new"] = []
+	o.rua.herd_new = o.rua.herd_new.filter(func(x: Variant) -> bool: return x is String)  # làm sạch trước khi thêm, kẻo dừng giữa chừng
 	for id: String in OLD_PEN:
 		if lv >= int(OLD_PEN[id][0]) and (OLD_PEN[id][1] == "" or o.rua.flags.has(OLD_PEN[id][1])) and not o.mounts.has(id): o.mounts[id] = 1; o.rua.get_or_add("herd_new", []).append(id)  # sáng đó Progress.new_mounts báo rồi xoá
+	if o.rua.herd_new.is_empty(): o.rua.erase("herd_new")
 static func _rua_keys(r: Dictionary) -> void:  # khoá thêm từ B4.3: JSON đọc về là số thực, sai kiểu thì lấy mặc định
-	r.tame_v = maxi(1, int(r.tame_v)) if r.tame_v is float or r.tame_v is int else 1
+	r.tame_v = maxi(TAME, _tame(r))
 	if not r.trail is String or not Data.mounts.items.has(r.trail): r.trail = ""
 	var l: Array = []
 	for id: Variant in (r.tamed if r.tamed is Array else []):
@@ -178,7 +194,7 @@ static func validate(d: Dictionary) -> Dictionary:
 				o[k] = d[k]
 	o.schema_version = VERSION
 	var no_pick: bool = not (d.get("rua") is Dictionary and d.rua.has("mount_pick")); var had: Array = d.mounts.keys() if d.get("mounts") is Dictionary else []
-	var old_herd: bool = not (d.get("rua") is Dictionary and d.rua.has("tame_v"))  # chuyển đúng một lần
+	var old_herd: bool = not d.get("rua") is Dictionary or _tame(d.rua) < TAME  # chuyển đúng một lần
 	for k: String in ["level", "xp", "hp", "bench", "tutorial", "sp", "news"]:
 		o[k] = int(o[k])
 	o.settings.quality = clampi(int(o.settings.quality), 1, 2)  # chỉ còn Vừa và Cao

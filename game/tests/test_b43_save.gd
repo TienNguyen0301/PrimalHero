@@ -42,10 +42,10 @@ func _mau() -> void:
 		ok(co(goc), "%s: bản gốc trước khi chuyển còn nguyên từng chữ" % f)
 
 func _luu_truoc() -> void:
-	_xoa(); var goc := mot_ban().replace("\"tame_v\": 1", "\"cu\": 1"); ghi(SV, goc); mo(); Progress.commit(); var pre_ := "user://b43/save_rua.pre_b43.json"
+	_xoa(); var goc := mot_ban().replace("\"tame_v\": 2", "\"cu\": 1"); ghi(SV, goc); mo(); Progress.commit(); var pre_ := "user://b43/save_rua.pre_b43.json"
 	ok(doc(pre_) == goc, "trước lần ghi đầu có chép save_rua.pre_b43.json"); Progress.s.wallet.gold = 1; Progress.commit(); mo(); Progress.commit(); ok(doc(pre_) == goc, "các lần ghi sau không đè bản chép đó")
 	ghi(SV, goc.replace("905", "777")); mo(); Progress.commit(); ok(doc(pre_) == goc, "đã có bản chép thì không đè bằng bản khác")
-	_xoa(); mo(); ok(Progress.load_source == "new", "máy mới: nguồn là new"); Progress.commit(); ok(not FileAccess.file_exists(pre_) and int(Progress.s.rua.get("tame_v", 0)) == 1, "làng mới tạo thì không cần chép, coi như đã chuyển")
+	_xoa(); mo(); ok(Progress.load_source == "new", "máy mới: nguồn là new"); Progress.commit(); ok(not FileAccess.file_exists(pre_) and int(Progress.s.rua.get("tame_v", 0)) == 2, "làng mới tạo thì không cần chép, coi như đã chuyển")
 
 func _hong_mot() -> void:
 	_xoa(); var tot := mot_ban(); ghi(SV, HONG); ghi(SV + ".bak", tot); mo(); ok(Progress.load_source == "backup" and int(Progress.s.wallet.gold) == 905, "file chính hỏng: dùng bản sao lưu")
@@ -87,7 +87,7 @@ func _chuyen_thu() -> void:  # bản lưu cũ chưa có tame_v
 	var d := SaveStore.fresh(); d.rua.erase("tame_v"); d.rua.build["pen"] = {"lv": 3, "paid": {}, "broken": true}; d.rua.flags = {"won": true, "meo": true}; d.mounts = {"boar": 4, "deer": 2}; d.mount = "boar"
 	var o := SaveStore.validate(JSON.parse_string(JSON.stringify(d))); var co_: Array = o.mounts.keys(); co_.sort()
 	ok(co_ == ["axolotl", "boar", "deer", "goat", "hyena", "icebear", "leafbird", "lizard"] and int(o.mounts.boar) == 4 and int(o.mounts.deer) == 2, "chuyển thú: đủ con theo chuồng 3 và cờ, giữ cấp, giữ cả con đang có mà chưa đủ điều kiện %s" % [co_])
-	ok(o.rua.get("tamed") == [] and int(o.rua.get("tame_v", 0)) == 1, "con có từ bản cũ không tính là bắt bằng dấu chân")
+	ok(o.rua.get("tamed") == [] and int(o.rua.get("tame_v", 0)) == 2, "con có từ bản cũ không tính là bắt bằng dấu chân")
 	o.mounts.erase("goat"); o = SaveStore.validate(JSON.parse_string(JSON.stringify(o))); ok(not o.mounts.has("goat"), "chuyển đúng một lần")
 
 func _khoi_dong() -> void:  # mở game thật: bản mới hơn thì dừng ở màn báo, không vào làng
@@ -115,7 +115,7 @@ func _dia_day() -> void:
 	DirAccess.remove_absolute(SV + ".tmp"); duoc = Progress.commit(); mo(); ok(duoc and Progress.load_source == "main" and int(Progress.s.wallet.gold) == 7, "hết lỗi thì ghi được")
 
 func _chep_do() -> void:  # tắt máy giữa lúc chép bản dự phòng
-	_xoa(); var goc := mot_ban().replace("\"tame_v\": 1", "\"cu\": 1"); var pre_ := "user://b43/save_rua.pre_b43.json"; ghi(SV, goc); mo(); _day(pre_ + ".part"); ok(not Progress.commit() and doc(SV) == goc and not FileAccess.file_exists(pre_), "chưa chép xong bản dự phòng thì không ghi, không để lại bản cụt mang tên thật")
+	_xoa(); var goc := mot_ban().replace("\"tame_v\": 2", "\"cu\": 1"); var pre_ := "user://b43/save_rua.pre_b43.json"; ghi(SV, goc); mo(); _day(pre_ + ".part"); ok(not Progress.commit() and doc(SV) == goc and not FileAccess.file_exists(pre_), "chưa chép xong bản dự phòng thì không ghi, không để lại bản cụt mang tên thật")
 	DirAccess.remove_absolute(pre_ + ".part"); mo(); ok(Progress.commit() and doc(pre_) == goc, "lần sau chép lại đủ từng chữ")
 	_xoa(); for i in 3: ghi(SV, HONG); mo(); Progress.commit()
 	ok(cat_giu() == 1, "cùng một file hỏng gặp nhiều lần thì chỉ cất một bản (%d)" % cat_giu())
