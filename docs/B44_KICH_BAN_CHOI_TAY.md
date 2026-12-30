@@ -86,7 +86,7 @@ Ghi đêm: 46__ 47__ 48__ 49__ 50__ 51__ 52__ 53__ 54__ 55__
 | 4.2 | Bấm "Thử lại" | Vẫn khoá, không mất gì | ☐ | ☐ | |
 | 4.3 | "Phục hồi phần còn đọc được" rồi "Không, giữ nguyên" | Quay lại màn khoá | ☐ | ☐ | |
 | 4.4 | "Phục hồi..." rồi "Cất bản gốc rồi chơi tiếp" | Vào làng ngày 34, ví mất Vỏ Sò: người chơi có được báo đủ rõ? | ☐ | ☐ | |
-| 4.5 | Mở `?nap=tmp` | KHÔNG được lặng lẽ về ngày 1. Trên `1c2bdc0` là về ngày 1 (lỗi đã biết); sau gói A phải đề nghị/phục hồi ngày 34 | ☐ | ☐ | |
+| 4.5 | Mở `?nap=tmp` | Phải vào ngày 34, không được lặng lẽ về ngày 1. Đừng đóng tab trong phút đầu sau khi nạp mẫu | ☐ | ☐ | |
 
 ## Kết luận
 

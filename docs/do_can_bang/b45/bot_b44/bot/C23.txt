@@ -1,0 +1,203 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=C (xây dựng) seed=23 từ=1 tới=15 công tắc=all econ_today=true
+-- Ngày 1 xuống đất, kho 0g 0đ, làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=0 việc: Hạ 3 thằn lằn con (12 m)
+  t=5 việc: Gom 10 gỗ (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  t=12 việc:  (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 1 bắt đầu t=44 kho 0g 1đ làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 1
+   đêm 1 GIỮ ĐƯỢC sau 18s, lều 500/500, gục 0 lần
+NGAY {"cap":2,"cap_loai":{},"chon":"một lối","da":1,"dem":1,"do":1,"giay":64,"go":0,"kb":1,"lang":"be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":0,"luc":193,"may":6.3,"ngay":1,"so":47,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.1","vung":1,"xong":false}
+-- Ngày 2 xuống đất, kho 0g 1đ, làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=65 việc: Tới mỏ đá, gom 10 đá (22 m)
+  t=77 việc: Gom 15 gỗ (13 m)
+  t=112 việc:  (30 m)
+   đêm 2 bắt đầu t=140 kho 0g 36đ làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 3
+   đêm 2 GIỮ ĐƯỢC sau 22s, lều 500/500, gục 0 lần
+NGAY {"cap":3,"cap_loai":{},"chon":"một lối","da":36,"dem":1,"do":3,"giay":99,"go":0,"kb":2,"lang":"be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":0,"luc":293,"may":7.3,"ngay":2,"so":65,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.8","vung":1,"xong":false}
+-- Ngày 3 xuống đất, kho 0g 36đ, làng be1 st0 to0 fe1 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 3 bắt đầu t=231 kho 0g 44đ làng be1 st0 to0 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 3
+   đêm 3 GIỮ ĐƯỢC sau 26s, lều 500/500, gục 0 lần
+NGAY {"cap":3,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":44,"dem":1,"do":24,"giay":96,"go":0,"kb":3,"lang":"be1 st0 to0 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":1,"luc":346,"may":7.2,"ngay":3,"so":79,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":true}
+-- Ngày 4 xuống đất, kho 0g 24đ, làng be1 st0 to0 fe2 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=260 việc: Hạ Tê giác, cứu Bụp (71 m)
+  t=282 việc: Gom 25 món gỗ, đá (3 m)
+  t=285 việc:  (2 m)
+   đêm 4 bắt đầu t=327 kho 3g 52đ làng be2 st0 to0 fe3 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 4
+   đêm 4 GIỮ ĐƯỢC sau 28s, lều 500/500, gục 0 lần
+NGAY {"cap":4,"cap_loai":{},"chon":"một lối","da":52,"dem":1,"do":36,"giay":97,"go":3,"kb":4,"lang":"be2 st0 to0 fe3 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":3,"luc":420,"may":13.4,"ngay":4,"so":100,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":false}
+-- Ngày 5 xuống đất, kho 3g 22đ, làng be2 st0 to0 fe3 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=358 việc: Tìm Đá Tim cho cự thú (55 m)
+  t=373 việc: Gom 30 món để chuẩn bị (0 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 5 bắt đầu t=425 kho 10g 0đ làng be2 st0 to2 fe3 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 5
+   HẠ BOSS sau 35s, lều 404/500, gục 0 lần
+NGAY {"cap":5,"cap_loai":{},"chon":"một lối","da":0,"dem":0,"do":40,"giay":102,"go":10,"kb":5,"lang":"be2 st0 to2 fe3 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":5,"luc":500,"may":18.3,"ngay":5,"so":74,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":false}
+-- Ngày 6 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho1 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=469 việc: Hạ 6 bọ pha lê (21 m)
+  t=485 việc: Gom 50 món gỗ, đá (5 m)
+  t=524 việc:  (19 m)
+   đêm 6 bắt đầu t=536 kho 0g 0đ làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 5
+   đêm 6 GIỮ ĐƯỢC sau 24s, lều 500/500, gục 0 lần
+NGAY {"cap":5,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":101,"go":0,"kb":6,"lang":"be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":6,"luc":623,"may":9.3,"ngay":6,"so":105,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"sling 2.7","vung":2,"xong":false}
+-- Ngày 7 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 7 bắt đầu t=634 kho 0g 0đ làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 6
+   đêm 7 GIỮ ĐƯỢC sau 29s, lều 500/500, gục 0 lần
+NGAY {"cap":6,"cap_loai":{"danger":"R","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":102,"go":0,"kb":7,"lang":"be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":6,"luc":704,"may":21.9,"ngay":7,"so":107,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"sling 2.10","vung":2,"xong":false}
+-- Ngày 8 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 8 bắt đầu t=726 kho 0g 0đ làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 6
+   đêm 8 GIỮ ĐƯỢC sau 31s, lều 420/500, gục 0 lần
+NGAY {"cap":6,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":94,"go":0,"kb":8,"lang":"be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":5,"luc":738,"may":18.2,"ngay":8,"so":143,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"sling 2.10","vung":2,"xong":true}
+-- Ngày 9 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=760 việc: Cứu người trong lồng (62 m)
+  t=821 việc: Gom 60 món gỗ, đá (4 m)
+   đêm 9 bắt đầu t=848 kho 0g 0đ làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 7
+   đêm 9 GIỮ ĐƯỢC sau 34s, lều 500/500, gục 0 lần
+NGAY {"cap":7,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":125,"go":0,"kb":9,"lang":"be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":5,"luc":815,"may":12.1,"ngay":9,"so":219,"thang":true,"thu":1,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"sling 2.10","vung":2,"xong":false}
+-- Ngày 10 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho2 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=944 việc:  (28 m)
+   đêm 10 bắt đầu t=969 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 8
+   đêm 10 GIỮ ĐƯỢC sau 35s, lều 248/500, gục 0 lần
+NGAY {"cap":8,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":121,"go":0,"kb":10,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":2,"luc":1071,"may":25.0,"ngay":10,"so":180,"thang":true,"thu":1,"thua":0,"tre":0,"vk_bac":3,"vk_chinh":"sling 3.10","vung":2,"xong":true}
+-- Ngày 11 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 11 bắt đầu t=1086 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 8
+   đêm 11 GIỮ ĐƯỢC sau 38s, lều 26/500, gục 0 lần
+NGAY {"cap":9,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":120,"go":0,"kb":11,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":3,"luc":1142,"may":14.1,"ngay":11,"so":235,"thang":true,"thu":1,"thua":0,"tre":0,"vk_bac":3,"vk_chinh":"sling 3.10","vung":2,"xong":false}
+-- Ngày 12 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 12 bắt đầu t=1190 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 9
+   đêm 12 THUA sau 32s, lều 0/500, gục 0 lần
+NGAY {"cap":9,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":98,"go":0,"kb":12,"lang":"be2! st0 to2! fe3! ho3! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":1,"luc":923,"may":11.0,"ngay":12,"so":243,"thang":false,"thu":1,"thua":1,"tre":0,"vk_bac":3,"vk_chinh":"sling 3.10","vung":2,"xong":false}
+-- Ngày 13 xuống đất, kho 0g 0đ, làng be2! st0 to2! fe3! ho3! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=1225 việc: Tìm Đá Tim thứ hai (71 m)
+  t=1240 việc: Gom 60 món để chuẩn bị (0 m)
+   đêm 13 bắt đầu t=1300 kho 0g 0đ làng be2 st0 to2 fe3 ho3! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 10
+   HẠ BOSS sau 49s, lều 148/500, gục 0 lần
+NGAY {"cap":10,"cap_loai":{},"chon":"một lối","da":0,"dem":0,"do":40,"giay":124,"go":0,"kb":13,"lang":"be2 st0 to2 fe3 ho3! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":3,"luc":1084,"may":28.5,"ngay":13,"so":249,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":3,"vk_chinh":"sling 3.10","vung":2,"xong":false}
+-- Ngày 14 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=1362 việc: Hạ 8 quái (23 m)
+  t=1377 việc: Gom 70 món gỗ, đá (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   đêm 14 bắt đầu t=1468 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 10
+   đêm 14 GIỮ ĐƯỢC sau 36s, lều 500/500, gục 0 lần
+NGAY {"cap":10,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":157,"go":0,"kb":14,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":4,"luc":1375,"may":25.7,"ngay":14,"so":224,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+-- Ngày 15 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 15 bắt đầu t=1619 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 10
+   đêm 15 GIỮ ĐƯỢC sau 35s, lều 329/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":150,"go":0,"kb":15,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":0,"luc":1482,"may":25.0,"ngay":15,"so":159,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+TONG {"chon":{"M":7},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1656,"giay_may":244,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"23","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+BOT KẾT THÚC ĐẠT: tới hết ngày 15
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=C (xây dựng) seed=23 từ=16 tới=30 công tắc=all econ_today=true
+-- Ngày 16 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 16 bắt đầu t=70 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 11
+   đêm 16 GIỮ ĐƯỢC sau 34s, lều 367/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{"danger":"R","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":106,"go":0,"kb":16,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":1,"luc":1482,"may":21.8,"ngay":16,"so":348,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+-- Ngày 17 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 17 bắt đầu t=190 kho 0g 0đ làng be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 11
+   đêm 17 GIỮ ĐƯỢC sau 37s, lều 440/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":122,"go":0,"kb":17,"lang":"be2 st0 to2 fe3 ho3 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":2,"luc":1482,"may":38.6,"ngay":17,"so":553,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+-- Ngày 18 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 18 bắt đầu t=299 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 11
+   đêm 18 GIỮ ĐƯỢC sau 39s, lều 340/500, gục 0 lần
+NGAY {"cap":12,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":111,"go":0,"kb":18,"lang":"be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":3,"luc":1545,"may":17.2,"ngay":18,"so":445,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+-- Ngày 19 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=348 việc: Cứu người trong lồng (65 m)
+  t=400 việc: Gom 80 món gỗ, đá (4 m)
+   đêm 19 bắt đầu t=453 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 12
+   đêm 19 THUA sau 30s, lều 0/500, gục 0 lần
+NGAY {"cap":12,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":145,"go":0,"kb":19,"lang":"be2! st0 to2! fe3! ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":5,"luc":1185,"may":21.9,"ngay":19,"so":664,"thang":false,"thu":3,"thua":1,"tre":0,"vk_bac":4,"vk_chinh":"sling 4.10","vung":3,"xong":false}
+-- Ngày 20 xuống đất, kho 0g 0đ, làng be2! st0 to2! fe3! ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 20 bắt đầu t=602 kho 0g 0đ làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 12
+   đêm 20 GIỮ ĐƯỢC sau 45s, lều 500/500, gục 0 lần
+NGAY {"cap":13,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":162,"go":0,"kb":20,"lang":"be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":1,"luc":1703,"may":39.3,"ngay":20,"so":364,"thang":true,"thu":3,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 21 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 21 bắt đầu t=727 kho 0g 0đ làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 13
+   đêm 21 GIỮ ĐƯỢC sau 45s, lều 391/500, gục 0 lần
+NGAY {"cap":14,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":125,"go":0,"kb":21,"lang":"be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":2,"luc":1739,"may":19.9,"ngay":21,"so":689,"thang":true,"thu":3,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 22 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 22 bắt đầu t=889 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 14
+   đêm 22 GIỮ ĐƯỢC sau 41s, lều 248/500, gục 0 lần
+NGAY {"cap":14,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":157,"go":0,"kb":22,"lang":"be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":3,"luc":1911,"may":13.8,"ngay":22,"so":504,"thang":true,"thu":3,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 23 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 23 bắt đầu t=1003 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 14
+   đêm 23 GIỮ ĐƯỢC sau 41s, lều 291/500, gục 0 lần
+NGAY {"cap":15,"cap_loai":{"danger":"R","safe":"M"},"chon":"safe","da":0,"dem":1,"do":40,"giay":113,"go":0,"kb":23,"lang":"be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":4,"luc":1947,"may":14.9,"ngay":23,"so":809,"thang":true,"thu":3,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 24 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 24 bắt đầu t=1159 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 24 THUA sau 21s, lều 0/500, gục 0 lần
+NGAY {"cap":15,"cap_loai":{"danger":"M","safe":"R"},"chon":"danger","da":0,"dem":1,"do":40,"giay":136,"go":0,"kb":24,"lang":"be2! st0 to2! fe3! ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":5,"luc":1517,"may":29.7,"ngay":24,"so":933,"thang":false,"thu":3,"thua":1,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be2! st0 to2! fe3! ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=1193 việc: Tìm Đá Tim thứ ba (65 m)
+  t=1206 việc: Gom 80 món gỗ, đá (0 m)
+   đêm 25 bắt đầu t=1298 kho 0g 0đ làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 55s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=1355 kho 0g 0đ làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 51s, lều 0/500, gục 0 lần
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4! pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=1516 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 39s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=1557 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 50s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=1609 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 53s, lều 0/500, gục 0 lần
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=1772 kho 0g 0đ làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 43s, lều 0/500, gục 0 lần
+BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 907, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2070
+NGAY {"cap":15,"cap_loai":{},"chon":"một lối","da":0,"dem":6,"do":40,"giay":632,"go":0,"kb":25,"lang":"be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":2,"luc":2070,"may":106.1,"ngay":25,"so":907,"thang":false,"thu":3,"thua":6,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+TONG {"chon":{"M":8},"chuoi_thua_dai_nhat":6,"dat":false,"giay_game":1814,"giay_may":324,"guc":0.0,"kieu":"C","ngay_cuoi":25,"seed":"23","thua_tong":8,"tre":0,"vi_sao":"thua hơn 5 lần liền ở boss3","vung":3}
+BOT KẾT THÚC HỎNG: thua hơn 5 lần liền ở boss3

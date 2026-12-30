@@ -1,0 +1,372 @@
+v3-44-chuan-choi-mon=blow_cap=blow:70-1-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 588, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-1.7, 0.0, 195.8)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 727, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(4.0, 0.0, 207.0)
+DEM {"beast_dmg":21849,"cach":"choi","cap":30,"caps":["blow:70"],"chi_mang":0.5,"dem_s":43.1,"do":"file","dps":792,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":29.26,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":81,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":439},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+v3-44-chuan-choi-mon=blow_cap=blow:70-2-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 658, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(1.7, 0.0, 198.5)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 792, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-4.9, 0.0, 207.3)
+DEM {"beast_dmg":20927,"cach":"choi","cap":30,"caps":["blow:70"],"chi_mang":0.5,"dem_s":42.9,"do":"file","dps":792,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":29.26,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":100,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":439},"ngay":44,"seed":2,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-chuan-choi-mon=blow_cap=blow:70-3-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 580, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(2.6, 0.0, 200.2)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 703, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-4.9, 0.0, 207.5)
+DEM {"beast_dmg":21828,"cach":"choi","cap":30,"caps":["blow:70"],"chi_mang":0.5,"dem_s":42.2,"do":"file","dps":792,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":29.26,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":100,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":439},"ngay":44,"seed":3,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-chuan-choi-mon=blow_cap=blow:70-1-2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 621, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-0.6, 0.0, 193.7)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 745, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(4.9, 0.0, 207.5)
+DEM {"beast_dmg":19273,"cach":"choi","cap":30,"caps":["blow:70"],"chi_mang":0.5,"dem_s":43.2,"do":"file","dps":792,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":29.26,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":95,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":439},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-chuan-choi-mon=blow_cap=blow:71-1-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 564, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(2.3, 0.0, 191.8)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 673, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-2.5, 0.0, 205.2)
+DEM {"beast_dmg":19633,"cach":"choi","cap":30,"caps":["blow:71"],"chi_mang":0.5,"dem_s":41.9,"do":"file","dps":872,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":32.19,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":100,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":483},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-chuan-choi-mon=blow_cap=blow:71-2-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 577, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-3.2, 0.0, 190.4)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 675, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-3.1, 0.0, 206.6)
+DEM {"beast_dmg":20991,"cach":"choi","cap":30,"caps":["blow:71"],"chi_mang":0.5,"dem_s":41.6,"do":"file","dps":872,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":32.19,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":90,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":483},"ngay":44,"seed":2,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+v3-44-chuan-choi-mon=blow_cap=blow:71-3-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 598, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(0.6, 0.0, 193.7)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 727, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-4.9, 0.0, 207.4)
+DEM {"beast_dmg":21596,"cach":"choi","cap":30,"caps":["blow:71"],"chi_mang":0.5,"dem_s":43.1,"do":"file","dps":872,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":32.19,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":91,"mat_mau":0,"mau":975,"mau_min":100,"moi_phat":{"blow":483},"ngay":44,"seed":3,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-chuan-choi-mon=blow_cap=blow:71-1-2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 570, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-3.4, 0.0, 200.9)
+t=40 vung=back cap=30 hp=975 nv=0/0 vi={ "gold": 704, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(4.9, 0.0, 207.0)
+DEM {"beast_dmg":20475,"cach":"choi","cap":30,"caps":["blow:71"],"chi_mang":0.5,"dem_s":42.4,"do":"file","dps":872,"giap":88,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":32.19,"lang_choi":87,"lang_dai_don":410,"leu":2392,"leu_min":81,"mat_mau":25,"mau":975,"mau_min":97,"moi_phat":{"blow":483},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:70-1-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 570, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-3.7, 0.0, 198.1)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 717, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-1.7, 0.0, 203.5)
+DEM {"beast_dmg":16472,"cach":"choi","cap":27,"caps":["blow:70"],"chi_mang":0.43,"dem_s":44.8,"do":"file","dps":626,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":24.19,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":53,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":363},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+v3-44-yeu-choi-mon=blow_cap=blow:70-2-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 545, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-5.0, 0.0, 206.5)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 675, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(1.8, 0.0, 193.3)
+DEM {"beast_dmg":15752,"cach":"choi","cap":27,"caps":["blow:70"],"chi_mang":0.43,"dem_s":53.4,"do":"file","dps":626,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":24.19,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":21,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":363},"ngay":44,"seed":2,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:70-3-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 615, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-1.9, 0.0, 192.7)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 713, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(5.1, 0.0, 204.9)
+DEM {"beast_dmg":15692,"cach":"choi","cap":27,"caps":["blow:70"],"chi_mang":0.43,"dem_s":53.2,"do":"file","dps":626,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":24.19,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":77,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":363},"ngay":44,"seed":3,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+v3-44-yeu-choi-mon=blow_cap=blow:70-1-2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 545, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(2.4, 0.0, 208.4)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 680, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-4.8, 0.0, 198.5)
+DEM {"beast_dmg":16876,"cach":"choi","cap":27,"caps":["blow:70"],"chi_mang":0.43,"dem_s":51.5,"do":"file","dps":626,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":24.19,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":94,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":363},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":70}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:71-1-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 563, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-5.2, 0.0, 198.9)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 702, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-0.9, 0.0, 205.2)
+DEM {"beast_dmg":15555,"cach":"choi","cap":27,"caps":["blow:71"],"chi_mang":0.43,"dem_s":46.2,"do":"file","dps":689,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":26.61,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":80,"mat_mau":20,"mau":792,"mau_min":97,"moi_phat":{"blow":399},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:71-2-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 579, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-1.1, 0.0, 193.5)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 701, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(-2.5, 0.0, 205.3)
+DEM {"beast_dmg":16410,"cach":"choi","cap":27,"caps":["blow:71"],"chi_mang":0.43,"dem_s":45.0,"do":"file","dps":689,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":26.61,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":50,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":399},"ngay":44,"seed":2,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:71-3-1
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 560, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(1.7, 0.0, 197.2)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 717, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(4.8, 0.0, 207.5)
+DEM {"beast_dmg":16384,"cach":"choi","cap":27,"caps":["blow:71"],"chi_mang":0.43,"dem_s":42.4,"do":"file","dps":689,"giap":73,"giu":false,"guc":0,"ha_trum_s":-1.0,"he_so":26.61,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":3,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":399},"ngay":44,"seed":3,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+
+v3-44-yeu-choi-mon=blow_cap=blow:71-1-2
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+t=20 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 545, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(4.9, 0.0, 207.5)
+t=40 vung=back cap=27 hp=792 nv=0/0 vi={ "gold": 688, "stone": 200, "wood": 200, "bone": 0, "gem": 20, "core": 0 } vt=(2.3, 0.0, 205.3)
+DEM {"beast_dmg":15995,"cach":"choi","cap":27,"caps":["blow:71"],"chi_mang":0.43,"dem_s":48.0,"do":"file","dps":689,"giap":73,"giu":true,"guc":0,"ha_trum_s":-1.0,"he_so":26.61,"lang_choi":59,"lang_dai_don":282,"leu":1408,"leu_min":21,"mat_mau":0,"mau":792,"mau_min":100,"moi_phat":{"blow":399},"ngay":44,"seed":1,"thu":"dragon","trum_mau":0,"tuong_tim":1.28,"vk":71}
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+SCRIPT ERROR: Invalid access to property or key 'blow' on a base object of type 'Dictionary'.
+          at: Held._slack (res://scripts/actors/held.gd:130)
+          GDScript backtrace (most recent call first):
+              [0] _slack (res://scripts/actors/held.gd:130)
+              [1] _process (res://scripts/actors/held.gd:125)
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+

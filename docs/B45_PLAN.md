@@ -2,6 +2,19 @@
 
 Agent E (Planning), 30/12/2026. **Được phép chuẩn bị và đo song song với B4.4 từ ngày 30/12/2026, trong cây riêng.** Số chỉ được **chốt trên baseline B4.4 cuối**; chưa thông số mới nào được vào source chính. Kế hoạch đọc trên cây `w` (`a01ac32`). Nhãn: **FACT** · **ESTIMATE** · **HYPOTHESIS** · **TỰ THÊM**. Đường dẫn source tính từ `game/`. **Tài liệu này không chốt số cân bằng nào**: số ghi dưới đây là số đã đo hoặc số đã được đề xuất trước đó, chờ duyệt.
 
+**Kết quả đo 30/12/2026** (source B4.4 cuối, chưa áp số nào): [báo cáo chung](B44_B45_BAO_CAO.md) · [kinh tế](B45_KINH_TE.md) · [chiến đấu](B45_CHIEN_DAU.md)
+
+| Gói | Trạng thái |
+|---|---|
+| C0 | Đo xong. Bot 11/12, **cổng 12/12 chưa đạt** (C seed 23, trùm ngày 25) |
+| C2 | Xong: không đêm thường nào đổi rõ, không sửa trước Alpha |
+| C3, C4 | Đo xong, **chưa phương án nào đạt**. Gần nhất là P1b (0/41 lượt kẹt, nhưng thua Endgame không giảm). Chờ chủ dự án |
+| C7 (MD-27) | Một vòng: **không đạt**. Đề xuất chuyển B4.6 |
+| C8 | Đo xong. Chờ duyệt: đầu đàn 2,0; giữ Ba Sừng 9%; vũ khí |
+| C5 | Chưa làm, cần người chơi |
+
+Bảng và số bên dưới là kế hoạch lập trước khi đo.
+
 Mục tiêu (Alpha mục 3): chơi hết chiến dịch 45 ngày theo tiến trình tự nhiên, không rào cản bất hợp lý. Chưa cần cân bằng chuyên sâu (B5).
 
 ## 1. Đầu vào (FACT)

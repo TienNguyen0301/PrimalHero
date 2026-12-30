@@ -32,11 +32,12 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `c39a457` | **Phương án A**: gỡ hẳn mảnh cây, đá, thạch anh đã diễn xong. Đỉnh ngày chơi thật 713 → 585. **Dừng chờ review** | `git diff 493d503 c39a457 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 12, [bàn giao](CHATGPT_HANDOVER.md) |
 | `a4db891` | **B4.3.2.3**: dấu chân, chọn thú, thưởng MD-25, Gate A và B | `git diff c39a457 a4db891 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13, 14 |
 | `4885efd` | **Batch `.4`, `.6`, `.7`** và F-4323A-04. Công tắc vẫn tắt | `git diff a4db891 4885efd -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15 |
-| `69a0b18` | **Ổn định cuối**: F-4323A-05, F-4323A-06, F-4324-01, test QA độc lập. Kèm số đo Endgame, kế hoạch B4.4 và B4.5. **Dừng chờ review** | `git diff a01ac32 69a0b18 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 16 |
+| `69a0b18` | **Ổn định cuối**: F-4323A-05, F-4323A-06, F-4324-01, test QA độc lập. Kèm số đo Endgame, kế hoạch B4.4 và B4.5. Đã nghiệm thu source tới `1c2bdc0` | `git diff a01ac32 69a0b18 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 16 |
+| `6892036` | **B4.4 và chuẩn bị B4.5**: phục hồi `.tmp`, búa, icon, lambda, UI màn nhỏ, bản thử nội bộ. Source game chốt ở `96524d4`, sau đó chỉ test, công cụ, tài liệu. **Dừng chờ review** | `git diff 1c2bdc0 96524d4 -- game`, [báo cáo](docs/B44_B45_BAO_CAO.md) |
 
-B+ được duyệt ngày 29/12/2026; toàn bộ MUST còn lại của B4.3.2 đã làm xong, chờ nghiệm thu. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
+B+ được duyệt ngày 29/12/2026; toàn bộ MUST còn lại của B4.3.2 đã làm xong, source đã nghiệm thu, cổng bot chuyển sang B4.5. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
-Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Chưa làm, theo thứ tự ([quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)): B4.4 ([kế hoạch](docs/B44_PLAN.md)), B4.5 ([kế hoạch](docs/B45_PLAN.md)), [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
+Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Theo thứ tự ([quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)): B4.4 ([kế hoạch](docs/B44_PLAN.md), xong phần code, chờ kiểm tay và thiết bị), B4.5 ([kế hoạch](docs/B45_PLAN.md)), [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 

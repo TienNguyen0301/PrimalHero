@@ -1,0 +1,76 @@
+diff --git a/game/scripts/combat/status_set.gd b/game/scripts/combat/status_set.gd
+index 0078be2..581cbde 100644
+--- a/game/scripts/combat/status_set.gd
++++ b/game/scripts/combat/status_set.gd
+@@ -1,6 +1,7 @@
+ class_name StatusSet
+ extends RefCounted
+ ## Trạng thái nguyên tố trên một mục tiêu. Thứ tự: hit → kiểm tra trạng thái cũ → phản ứng → áp trạng thái mới.
++static var lua_cu := false
+ var defs: Dictionary
+ var left: Dictionary = {}
+ var _tick: Dictionary = {}
+@@ -19,6 +20,7 @@ func strength(id: String) -> float: return float(_luc[id].keys().max()) if _luc.
+ ## Trả về phản ứng {id, damage, radius} hoặc {} nếu không có.
+ func apply(element: String, k: float = 1.0) -> Dictionary:
+ 	var out: Dictionary = {}
++	if lua_cu and k == 1.0 and element == "fire": k = Progress.weapon_mult(Progress.main_weapon())  # CHỈ ĐO: trước D1, lửa công trình ăn theo lực hero
+ 	if element == "":
+ 		return out
+ 	for q: String in defs.reactions:
+diff --git a/game/scripts/turtle/beast.gd b/game/scripts/turtle/beast.gd
+index a7871c6..60bdf40 100644
+--- a/game/scripts/turtle/beast.gd
++++ b/game/scripts/turtle/beast.gd
+@@ -6,7 +6,9 @@ const OPEN := {"mammoth": "won", "pangolin": "won2", "triceratops": "won3", "dra
+ const BOSS := {"mammoth": 1, "pangolin": 2, "triceratops": 3, "dragon": 4, "deer": 5}
+ const LAY_COST := 50  # Vỏ Sò cho một lần đổi chỗ nhà, sáng đầu trên lưng con mới thì miễn phí
+ 
++static var force := ""  # CHỈ ĐO (b45): ép cự thú
+ static func id() -> String:
++	if force != "": return force
+ 	var b := String(Tribe.d().get("beast", "turtle"))
+ 	return b if b != "turtle" and owned(b) and Late.full else "turtle"
+ static func owned(b: String) -> bool: return b == "turtle" or Data.beasts.items.has(b) and Tribe.d().flags.has(OPEN[b])
+diff --git a/game/scripts/turtle/beast_power.gd b/game/scripts/turtle/beast_power.gd
+index 0f565c6..86dcf92 100644
+--- a/game/scripts/turtle/beast_power.gd
++++ b/game/scripts/turtle/beast_power.gd
+@@ -6,6 +6,8 @@ var t: float = 6.0
+ var used: bool = false  # Hươu đã dựng lại rào đêm nay
+ var n: int = 0          # số lần đã ra tay, để test đếm
+ 
++static var heat_k := 0.09  # CHỈ ĐO (b45)
++static var dealt := 0  # CHỈ ĐO: máu quái mất vì nét riêng cự thú
+ const PCT_CAP := 0.35  # mọi nguồn "mất % máu tối đa" (nét riêng cự thú, vòng chân gai) cộng lại không quá mức này
+ const PCT_WIN := 10.0  # trong một khung 10 giây, tính từ lần đầu con quái bị trúng nguồn %
+ static func pct_room(e: Enemy, now: float) -> int:  # con này còn được mất bao nhiêu máu vì nguồn %
+@@ -20,6 +22,7 @@ func _live() -> Array: return tw.enemies.filter(func(e: Enemy) -> bool: return i
+ func _part(e: Enemy, k: float, el: String = "") -> void:  # mất một phần máu tối đa, không tính giáp
+ 	var want := minf(e.health.max_hp * k, pct_room(e, tw.night_t)); var before := e.health.hp
+ 	if want >= 1.0: e.health.reaction_hit(roundi(want * (1.0 + e.health.armor / 100.0))); pct_took(e, before - e.health.hp)
++	dealt += maxi(0, before - e.health.hp)
+ 	if el != "" and not e.health.dead: e.health.status.apply(el)
+ 
+ func tick(dt: float) -> void:
+@@ -53,7 +56,7 @@ func _wall() -> bool:  # cổng đông nhất: vảy pha lê mọc lên, quái 
+ 
+ func _heat() -> void:  # sườn nóng: đang leo thì bỏng liên tục
+ 	for e: NightEnemy in _climbers():
+-		n += 1; _part(e, 0.09); tw.vfx.ember(e.global_position + Vector3.UP * 0.8)
++		n += 1; _part(e, heat_k); tw.vfx.ember(e.global_position + Vector3.UP * 0.8)
+ 		if not e.health.dead: e.health.status.apply("burn")
+ 
+ func _thunder() -> bool:  # gai lưng hút sét rồi giật ba con đang leo
+diff --git a/game/tests/do_vu_khi.gd b/game/tests/do_vu_khi.gd
+index 5f98f0b..bc2b126 100644
+--- a/game/tests/do_vu_khi.gd
++++ b/game/tests/do_vu_khi.gd
+@@ -19,6 +19,7 @@ func _ready() -> void:
+ 	for q in OS.get_cmdline_user_args():
+ 		var k := q.split("="); a[k[0]] = k[1]
+ 	Progress.mode = "rua"; Progress.store = SaveStore.new("user://dovk_%d.json" % OS.get_process_id())
++	if a.has("sua"): load("res://tests/do_e.gd").patch(a.sua)  # CHỈ ĐO (b45)
+ 	for f: String in Data.weapons.fam: Data.weapons.fam[f].hero = ""  # bỏ thưởng hợp hero để 6 loại so ngang nhau
+ 	Data._fam.clear()
+ 	_luu(1, 1, "sling", 1, 0)

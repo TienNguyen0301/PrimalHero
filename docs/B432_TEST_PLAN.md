@@ -1,6 +1,6 @@
-# B4.3.2 — Kế hoạch kiểm thử
+# B4.3.2 và B4.4 — Kế hoạch kiểm thử
 
-Lập 29/12/2026 cho batch `.4`, `.6`, `.7`, `.8`. Cập nhật 30/12/2026. Kết quả: [báo cáo](B432_IMPLEMENTATION_REPORT.md) mục 15, 16.
+Lập 29/12/2026 cho batch `.4`, `.6`, `.7`, `.8`. Cập nhật 30/12/2026. Kết quả: [báo cáo B4.3.2](B432_IMPLEMENTATION_REPORT.md) mục 15, 16; [báo cáo B4.4](B44_B45_BAO_CAO.md).
 
 ## 1. Tự động (đã có script)
 
@@ -21,12 +21,17 @@ Cần Godot 4.7.2 và đủ asset. Mỗi bộ: `bash tools/ph_test.sh <tên> [ph
 | `b43_cuoi` | hết ngày 45, chơi tự do, trần thưởng đêm |
 | `b43_nut [cự thú]` | số node, dưới 700, `.4` thêm không quá 30 |
 | `b43_quay_lui`, `b43_gateb_lui`, `b43_lui_thuong`, `b43_qa5_cu` | code `.1`, `.3` mở bản lưu mới rồi mở ngược lại (cần hai cây code) |
+| `b44_tmp` | bản lưu chỉ còn `.tmp`: phục hồi, version, cất bản gốc, lỗi ghi, tắt máy giữa chừng |
+| `b44_loi` | búa khi vào đêm trùm, icon, đá trên mai, nhặt đồ đúng lúc lên lưng |
+| `b44_ui <cỡ> <man\|tran\|boot>` | tràn chữ, nút, màn phục hồi ở từng cỡ màn |
+| `node tools/thu_trang_tai.js` | trang tải web |
+| `tools/kiem_goi.sh <thư mục web> --may-sach` | nội dung gói, công tắc, khớp commit, máy sạch vào ngày 1 |
 
 Bot bốn kiểu, ngày 1–55: `docs/do_can_bang/b432/thu_b4/chay_12.sh`, gộp bằng `tong_hop.py`.
 
 ## 2. Chơi tay (CHƯA làm)
 
-Dùng bản dựng riêng có bật bốn công tắc; không dùng bản lưu đang chơi thật.
+Dùng bản thử nội bộ theo [kịch bản chơi tay](B44_KICH_BAN_CHOI_TAY.md); không dùng bản lưu đang chơi thật.
 
 | # | Việc | Đạt khi |
 |---|---|---|
@@ -41,13 +46,16 @@ Dùng bản dựng riêng có bật bốn công tắc; không dùng bản lưu �
 
 ## 3. Thiết bị thật (CHƯA làm)
 
+Biểu mẫu: [checklist thiết bị](B44_CHECKLIST_THIET_BI.md).
+
 - Android tầm thấp và tầm trung, iOS Safari, web: FPS ngày 41–45 trên Rồng Sấm và Hươu, 30 phút liền.
 - Chữ không tràn, nút bấm vừa ngón ở 360 × 640 và máy có tai thỏ.
 - Bản lưu trên web (bộ nhớ trình duyệt): đóng tab giữa ngày, hết dung lượng.
 
 ## 4. Cổng trước khi bật công tắc
 
-1. Reviewer nghiệm thu mục 15, 16.
+1. Reviewer nghiệm thu [báo cáo B4.4](B44_B45_BAO_CAO.md).
 2. Chơi tay mục 2 đạt, nhất là việc 4, 5, 8.
 3. FPS mục 3 đạt.
-4. Bật `vein`, `alpha`, `chest` **cùng lúc**; `trail` bật riêng được.
+4. Chủ dự án quyết định bật.
+5. Bật `vein`, `alpha`, `chest` **cùng lúc**; `trail` bật riêng được.

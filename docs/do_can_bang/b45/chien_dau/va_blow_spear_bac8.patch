@@ -1,0 +1,31 @@
+diff -ru a/game/data/weapons.json b/game/data/weapons.json
+--- a/game/data/weapons.json	2026-12-30 15:30:34.551480426 +0700
++++ b/game/data/weapons.json	2026-12-30 15:30:34.838035277 +0700
+@@ -623,6 +623,7 @@
+      "trail": "#ffd35a",
+      "desc": "Cắm xuống, đau cả vùng. Cứ 6 phát, hồn cự thú lao ra",
+      "shot": "wp_spear_8",
++     "radius": 2.35,
+      "spirit": 6
+     }
+    ]
+@@ -1082,6 +1083,7 @@
+      "trail": "#ffd35a",
+      "desc": "Phi tiêu độc, ngấm cả bầy. Cứ 6 phát, hồn cự thú lao ra",
+      "shot": "pr_dart_8",
++     "radius": 2.2,
+      "spirit": 6
+     }
+    ]
+diff -ru a/tools/vu_khi.py b/tools/vu_khi.py
+--- a/tools/vu_khi.py	2026-12-30 15:30:34.547024166 +0700
++++ b/tools/vu_khi.py	2026-12-30 15:30:34.621133355 +0700
+@@ -38,7 +38,7 @@
+     "blow": ["Ống Tre", "Ống Xương Rỗng", "Ống Nấm Băng", "Ống Sét Cóc", "Ống Khói Lửa", "Ống Lưu Huỳnh", "Ống Sáo Cổ", "Ống Rồng Sấm"],
+     "rang": ["Boomerang Gỗ", "Boomerang Xương", "Boomerang Băng", "Boomerang Rìu Sấm", "Boomerang Cánh Lửa", "Boomerang Lưỡi Núi", "Boomerang Nhật Thực", "Boomerang Tê Tê"],
+ }
+-GIU = {("sling", 5): {"chain": 2}, ("bow", 5): {"chain": 2}}  # hiệu ứng bậc trước giữ lại một phần (B3.2 D4); bậc 7 giữ bán kính nổ của bậc 6 (D3) nằm ngay trong SETS
++GIU = {("sling", 5): {"chain": 2}, ("bow", 5): {"chain": 2}, ("blow", 8): {"radius_add": 0.5}, ("spear", 8): {"radius_add": 0.35}}  # hiệu ứng bậc trước giữ lại một phần (B3.2 D4); bậc 7 giữ bán kính nổ của bậc 6 (D3) nằm ngay trong SETS
+ SHOT = {"sling": "pr_ball", "bow": "pr_arrow", "xbow": "pr_bolt", "blow": "pr_dart"}  # lao và boomerang bay chính nó
+ WAY = {"sling": "Bắn sỏi từng con, nhịp nhanh", "spear": "Cắm xuống, đau cả vùng", "bow": "Bắn nhanh, tên bay xa", "xbow": "Chậm mà nặng, hất văng cả đám", "rang": "Bay vòng, trúng cả lúc đi lẫn lúc về", "blow": "Phi tiêu độc, ngấm cả bầy"}
+ 

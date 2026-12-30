@@ -1,0 +1,6 @@
+Máy: Linux | GenericDevice | GPU Mesa Intel(R) HD Graphics 630 (KBL GT2) | CPU Intel(R) Core(TM) i5-7500 CPU @ 3.40GHz | cửa sổ (540, 960) | tần số màn 60
+vòng 1, đêm 30: FPS TB 23.0 | 1% thấp 4.8 | khung chậm nhất 272.8 ms | lượt vẽ 410 | tam giác 619481 | node 1320 | quái 25 | 30 giây, 692 khung, đóng 0 bảng
+vòng 1, đêm 37: FPS TB 16.2 | 1% thấp 4.7 | khung chậm nhất 233.8 ms | lượt vẽ 472 | tam giác 705560 | node 1628 | quái 39 | 30 giây, 485 khung, đóng 0 bảng
+vòng 1, đêm 39: FPS TB 19.8 | 1% thấp 6.9 | khung chậm nhất 156.1 ms | lượt vẽ 492 | tam giác 718734 | node 1488 | quái 36 | 30 giây, 594 khung, đóng 0 bảng
+vòng 1, đêm 44: FPS TB 23.3 | 1% thấp 4.1 | khung chậm nhất 536.8 ms | lượt vẽ 491 | tam giác 711194 | node 1549 | quái 43 | 30 giây, 703 khung, đóng 0 bảng
+PERF_B44: 4 test, 0 hỏng

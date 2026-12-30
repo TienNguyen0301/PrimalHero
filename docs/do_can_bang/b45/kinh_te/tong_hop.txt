@@ -1,0 +1,142 @@
+
+== end   (thu nhập P0 291 gỗ+đá/ngày)
+P0    S0  lượt 14 đêm 140 thắng 80% [30-100, sd 22] chuỗi max 6 phân bố {0: 5, 1: 4, 2: 1, 3: 1, 5: 2, 6: 1} thua/1đêm max 1 dừng 0 lực 10005 thu 171/120 chi 172/136 tồn 104/150 ngày còn hỏng 20%
+      đợt 12: lực tụt 40% [34%..49%] sửa 721 = 2.48 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 33%(6) chưa 10; lực>=90%<=3 33%(6) chưa 7
+P1b   S0  lượt 14 đêm 140 thắng 81% [50-100, sd 16] chuỗi max 3 phân bố {0: 3, 1: 6, 2: 1, 3: 4} thua/1đêm max 1 dừng 0 lực 10057 thu 178/129 chi 174/140 tồn 118/159 ngày còn hỏng 22%
+      đợt 17: lực tụt 42% [38%..50%] sửa 267 = 0.92 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 54%(11) chưa 9; lực>=90%<=3 81%(11) chưa 4
+      so P0: giảm thua +1.4 điểm, p một phía 0.4576
+P2nua S0  lượt 14 đêm 140 thắng 89% [70-100, sd 10] chuỗi max 2 phân bố {0: 4, 1: 7, 2: 3} thua/1đêm max 1 dừng 0 lực 10658 thu 184/135 chi 183/147 tồn 100/149 ngày còn hỏng 14%
+      đợt 12: lực tụt 25% [0%..48%] sửa 352 = 1.21 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 60%(5) chưa 9; lực>=90%<=3 100%(5) chưa 3
+      so P0: giảm thua +9.3 điểm, p một phía 0.1067
+P3    S0  lượt 14 đêm 140 thắng 83% [50-100, sd 14] chuỗi max 4 phân bố {0: 3, 1: 5, 2: 4, 3: 1, 4: 1} thua/1đêm max 1 dừng 0 lực 10315 thu 183/132 chi 183/145 tồn 104/154 ngày còn hỏng 15%
+      đợt 14: lực tụt 42% [38%..49%] sửa 260 = 0.89 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 66%(6) chưa 7; lực>=90%<=3 66%(6) chưa 5
+      so P0: giảm thua +2.9 điểm, p một phía 0.3724
+P4b   S0  lượt 14 đêm 140 thắng 90% [60-100, sd 14] chuỗi max 4 phân bố {0: 8, 1: 3, 2: 2, 4: 1} thua/1đêm max 1 dừng 0 lực 10572 thu 178/128 chi 179/138 tồn 101/152 ngày còn hỏng 14%
+      đợt 8: lực tụt 2% [1%..3%] sửa 552 = 1.89 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 42%(7) chưa 3; lực>=90%<=3 100%(7) chưa 0
+      so P0: giảm thua +10.0 điểm, p một phía 0.0767
+P5    S0  lượt 14 đêm 140 thắng 76% [30-100, sd 21] chuỗi max 6 phân bố {0: 3, 1: 4, 2: 1, 3: 2, 4: 2, 5: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 9646 thu 169/120 chi 172/137 tồn 100/140 ngày còn hỏng 25%
+      đợt 13: lực tụt 43% [38%..49%] sửa 671 = 2.30 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(7) chưa 13; lực>=90%<=3 28%(7) chưa 6
+      so P0: giảm thua -3.6 điểm, p một phía 0.7060
+P0    S1  lượt 14 đêm 140 thắng 77% [40-100, sd 22] chuỗi max 6 phân bố {0: 5, 1: 2, 2: 1, 3: 2, 4: 2, 5: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 9802 thu 162/113 chi 164/125 tồn 85/147 ngày còn hỏng 24%
+      đợt 12: lực tụt 44% [38%..49%] sửa 625 = 2.14 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(6) chưa 12; lực>=90%<=3 33%(6) chưa 5
+      so P0: giảm thua -2.9 điểm, p một phía 0.6881
+P0    S2  lượt 14 đêm 140 thắng 81% [30-100, sd 21] chuỗi max 6 phân bố {0: 4, 1: 7, 3: 1, 5: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 9875 thu 181/131 chi 181/144 tồn 97/132 ngày còn hỏng 29%
+      đợt 14: lực tụt 42% [37%..49%] sửa 635 = 2.18 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 50%(10) chưa 9; lực>=90%<=3 60%(10) chưa 5
+      so P0: giảm thua +1.4 điểm, p một phía 0.4551
+P0    S12 lượt 14 đêm 140 thắng 82% [40-100, sd 20] chuỗi max 6 phân bố {0: 6, 1: 3, 2: 1, 4: 2, 5: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 10170 thu 182/133 chi 184/146 tồn 107/167 ngày còn hỏng 15%
+      đợt 9: lực tụt 44% [37%..49%] sửa 666 = 2.29 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 20%(5) chưa 8; lực>=90%<=3 40%(5) chưa 5
+      so P0: giảm thua +2.1 điểm, p một phía 0.4205
+
+== v4   (thu nhập P0 326 gỗ+đá/ngày)
+P0    S0  lượt  7 đêm  73 thắng 86% [40-100, sd 20] chuỗi max 6 phân bố {0: 4, 2: 2, 6: 1} thua/1đêm max 2 dừng 0 lực 6855 thu 157/169 chi 145/146 tồn 43/134 ngày còn hỏng 10%
+      đợt 2: lực tụt 42% [37%..48%] sửa 473 = 1.45 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(1) chưa 2; lực>=90%<=3 0%(1) chưa 2
+P1b   S0  lượt  7 đêm  71 thắng 93% [80-100, sd 9] chuỗi max 1 phân bố {0: 4, 1: 3} thua/1đêm max 1 dừng 0 lực 7224 thu 167/172 chi 152/143 tồn 61/154 ngày còn hỏng 17%
+      đợt 4: lực tụt 44% [41%..48%] sửa 137 = 0.42 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(2) chưa 4; lực>=90%<=3 100%(2) chưa 0
+      so P0: giảm thua +6.5 điểm, p một phía 0.2498
+P2nua S0  lượt  7 đêm  72 thắng 92% [80-100, sd 8] chuỗi max 1 phân bố {0: 3, 1: 4} thua/1đêm max 1 dừng 0 lực 7287 thu 165/166 chi 149/140 tồn 52/144 ngày còn hỏng 13%
+      đợt 4: lực tụt 23% [0%..48%] sửa 167 = 0.51 ngày; đợt đạt một trong hai 50%; hết hỏng<=3 66%(3) chưa 2; lực>=90%<=3 100%(3) chưa 0
+      so P0: giảm thua +5.4 điểm, p một phía 0.3107
+P3    S0  lượt  7 đêm  71 thắng 80% [40-100, sd 23] chuỗi max 6 phân bố {0: 2, 1: 3, 4: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 6472 thu 153/162 chi 143/144 tồn 40/111 ngày còn hỏng 26%
+      đợt 5: lực tụt 44% [40%..48%] sửa 260 = 0.80 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 40%(5) chưa 3; lực>=90%<=3 60%(5) chưa 1
+      so P0: giảm thua -6.3 điểm, p một phía 0.6893
+P4b   S0  lượt  7 đêm  75 thắng 85% [47-100, sd 18] chuỗi max 6 phân bố {0: 3, 1: 3, 6: 1} thua/1đêm max 6 dừng 1 lực 7107 thu 164/162 chi 151/141 tồn 45/123 ngày còn hỏng 19%
+      đợt 6: lực tụt 2% [-3%..4%] sửa 349 = 1.07 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 80%(5) chưa 0; lực>=90%<=3 100%(5) chưa 0
+      so P0: giảm thua -1.2 điểm, p một phía 0.5622
+P5    S0  lượt  7 đêm  75 thắng 76% [10-100, sd 32] chuỗi max 9 phân bố {0: 4, 2: 1, 6: 1, 9: 1} thua/1đêm max 6 dừng 1 lực 6496 thu 148/156 chi 139/134 tồn 43/123 ngày còn hỏng 21%
+      đợt 3: lực tụt 32% [0%..48%] sửa 298 = 0.91 ngày; đợt đạt một trong hai 67%; hết hỏng<=3 0%(3) chưa 3; lực>=90%<=3 33%(3) chưa 0
+      so P0: giảm thua -10.7 điểm, p một phía 0.7498
+P0    S1  lượt  7 đêm  74 thắng 93% [71-100, sd 10] chuỗi max 4 phân bố {0: 4, 1: 2, 4: 1} thua/1đêm max 4 dừng 0 lực 7095 thu 163/165 chi 149/140 tồn 51/132 ngày còn hỏng 19%
+      đợt 2: lực tụt 47% [46%..48%] sửa 326 = 1.00 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(2) chưa 2; lực>=90%<=3 100%(2) chưa 0
+      so P0: giảm thua +6.6 điểm, p một phía 0.3123
+P0    S2  lượt  7 đêm  70 thắng 96% [80-100, sd 7] chuỗi max 1 phân bố {0: 5, 1: 2} thua/1đêm max 1 dừng 0 lực 7196 thu 176/182 chi 166/156 tồn 53/143 ngày còn hỏng 17%
+      đợt 3: lực tụt 45% [39%..48%] sửa 335 = 1.03 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(2) chưa 3; lực>=90%<=3 100%(2) chưa 0
+      so P0: giảm thua +9.3 điểm, p một phía 0.1265
+P0    S12 lượt  7 đêm  74 thắng 92% [64-100, sd 13] chuỗi max 4 phân bố {0: 5, 2: 1, 4: 1} thua/1đêm max 4 dừng 0 lực 7298 thu 171/176 chi 158/149 tồn 50/138 ngày còn hỏng 11%
+      đợt 2: lực tụt 44% [44%..45%] sửa 460 = 1.41 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 50%(2) chưa 1; lực>=90%<=3 100%(2) chưa 0
+      so P0: giảm thua +5.6 điểm, p một phía 0.4391
+
+== c11   (thu nhập P0 313 gỗ+đá/ngày)
+P0    S0  lượt  4 đêm  38 thắng 48% [8-100, sd 40] chuỗi max 11 phân bố {0: 1, 1: 1, 10: 1, 11: 1} thua/1đêm max 6 dừng 1 lực 5250 thu 146/167 chi 167/156 tồn 80/2 ngày còn hỏng 54%
+      đợt 3: lực tụt 44% [43%..44%] sửa 576 = 1.84 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(3) chưa 2; lực>=90%<=3 66%(3) chưa 1
+P1b   S0  lượt  4 đêm  34 thắng 61% [43-78, sd 12] chuỗi max 4 phân bố {2: 2, 3: 1, 4: 1} thua/1đêm max 3 dừng 0 lực 5444 thu 171/186 chi 159/170 tồn 120/2 ngày còn hỏng 36%
+      đợt 3: lực tụt 44% [44%..44%] sửa 231 = 0.74 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 66%(3) chưa 0; lực>=90%<=3 100%(3) chưa 0
+      so P0: giảm thua +12.7 điểm, p một phía 0.3441
+P2nua S0  lượt  4 đêm  37 thắng 47% [22-67, sd 17] chuỗi max 7 phân bố {1: 1, 3: 1, 6: 1, 7: 1} thua/1đêm max 6 dừng 1 lực 5852 thu 164/213 chi 175/198 tồn 116/6 ngày còn hỏng 39%
+      đợt 6: lực tụt 15% [0%..39%] sửa 302 = 0.96 ngày; đợt đạt một trong hai 83%; hết hỏng<=3 75%(4) chưa 3; lực>=90%<=3 100%(4) chưa 1
+      so P0: giảm thua -1.2 điểm, p một phía 0.5420
+P3    S0  lượt  4 đêm  37 thắng 67% [42-78, sd 15] chuỗi max 6 phân bố {1: 1, 2: 2, 6: 1} thua/1đêm max 6 dừng 1 lực 6023 thu 193/247 chi 199/232 tồn 140/14 ngày còn hỏng 14%
+      đợt 3: lực tụt 43% [43%..44%] sửa 260 = 0.83 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(3) chưa 0; lực>=90%<=3 100%(3) chưa 0
+      so P0: giảm thua +19.1 điểm, p một phía 0.1820
+P4b   S0  lượt  4 đêm  41 thắng 53% [25-78, sd 24] chuỗi max 7 phân bố {1: 1, 2: 1, 6: 1, 7: 1} thua/1đêm max 6 dừng 2 lực 5715 thu 184/193 chi 194/186 tồn 114/3 ngày còn hỏng 29%
+      đợt 4: lực tụt 5% [4%..5%] sửa 540 = 1.72 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 66%(3) chưa 1; lực>=90%<=3 100%(3) chưa 0
+      so P0: giảm thua +4.7 điểm, p một phía 0.4277
+P5    S0  lượt  4 đêm  43 thắng 28% [8-50, sd 15] chuỗi max 11 phân bố {5: 1, 6: 2, 11: 1} thua/1đêm max 6 dừng 3 lực 4876 thu 145/163 chi 160/160 tồn 101/3 ngày còn hỏng 57%
+      đợt 3: lực tụt 44% [43%..44%] sửa 576 = 1.84 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 0%(3) chưa 2; lực>=90%<=3 33%(3) chưa 0
+      so P0: giảm thua -20.1 điểm, p một phía 0.8141
+
+== c11b   (thu nhập P0 532 gỗ+đá/ngày)
+P0    S0  lượt  4 đêm  21 thắng 12% [0-33, sd 14] chuỗi max 6 phân bố {2: 1, 5: 1, 6: 2} thua/1đêm max 6 dừng 2 lực 6840 thu 272/261 chi 226/216 tồn 0/0 ngày còn hỏng 100%
+P1b   S0  lượt  4 đêm  11 thắng 51% [20-100, sd 30] chuỗi max 4 phân bố {0: 1, 1: 1, 2: 1, 4: 1} thua/1đêm max 4 dừng 0 lực 6765 thu 218/236 chi 118/136 tồn 0/0 ngày còn hỏng 100%
+P2nua S0  lượt  4 đêm  22 thắng 14% [0-20, sd 8] chuỗi max 6 phân bố {4: 2, 5: 1, 6: 1} thua/1đêm max 6 dừng 1 lực 6765 thu 288/252 chi 216/180 tồn 0/0 ngày còn hỏng 100%
+P3    S0  lượt  4 đêm  15 thắng 28% [20-33, sd 6] chuỗi max 4 phân bố {2: 2, 3: 1, 4: 1} thua/1đêm max 4 dừng 0 lực 6614 thu 238/232 chi 138/132 tồn 0/0 ngày còn hỏng 100%
+P4b   S0  lượt  4 đêm  22 thắng 10% [0-25, sd 11] chuỗi max 6 phân bố {3: 1, 5: 1, 6: 2} thua/1đêm max 6 dừng 2 lực 6840 thu 260/240 chi 214/196 tồn 0/0 ngày còn hỏng 100%
+P5    S0  lượt  4 đêm  18 thắng 24% [17-33, sd 6] chuỗi max 5 phân bố {2: 1, 3: 1, 4: 1, 5: 1} thua/1đêm max 5 dừng 0 lực 6690 thu 271/252 chi 171/152 tồn 0/0 ngày còn hỏng 100%
+
+== c37   (thu nhập P0 229 gỗ+đá/ngày)
+P0    S0  lượt  4 đêm  36 thắng 78% [70-88, sd 6] chuỗi max 3 phân bố {1: 1, 2: 2, 3: 1} thua/1đêm max 3 dừng 0 lực 3964 thu 157/73 chi 141/73 tồn 36/0 ngày còn hỏng 29%
+P1b   S0  lượt  4 đêm  35 thắng 84% [58-100, sd 17] chuỗi max 5 phân bố {0: 2, 2: 1, 5: 1} thua/1đêm max 5 dừng 0 lực 4168 thu 166/83 chi 151/83 tồn 58/0 ngày còn hỏng 21%
+P2nua S0  lượt  4 đêm  34 thắng 85% [64-100, sd 13] chuỗi max 4 phân bố {0: 1, 1: 2, 4: 1} thua/1đêm max 4 dừng 0 lực 4048 thu 154/69 chi 141/69 tồn 31/0 ngày còn hỏng 29%
+P3    S0  lượt  4 đêm  35 thắng 82% [70-100, sd 13] chuỗi max 3 phân bố {0: 1, 1: 1, 3: 2} thua/1đêm max 3 dừng 0 lực 3963 thu 163/73 chi 148/73 tồn 40/0 ngày còn hỏng 29%
+P4b   S0  lượt  4 đêm  35 thắng 57% [0-100, sd 36] chuỗi max 6 phân bố {0: 1, 4: 2, 6: 1} thua/1đêm max 6 dừng 1 lực 3692 thu 169/63 chi 148/65 tồn 58/0 ngày còn hỏng 18%
+P5    S0  lượt  4 đêm  36 thắng 54% [0-88, sd 32] chuỗi max 6 phân bố {1: 1, 4: 2, 6: 1} thua/1đêm max 6 dừng 1 lực 3594 thu 153/68 chi 149/71 tồn 23/0 ngày còn hỏng 32%
+P0    S1  lượt  4 đêm  36 thắng 82% [64-100, sd 18] chuỗi max 4 phân bố {0: 2, 4: 2} thua/1đêm max 4 dừng 0 lực 3945 thu 160/80 chi 147/80 tồn 33/0 ngày còn hỏng 29%
+P0    S12 lượt  4 đêm  32 thắng 89% [70-100, sd 12] chuỗi max 3 phân bố {0: 2, 1: 1, 3: 1} thua/1đêm max 3 dừng 0 lực 3749 thu 231/170 chi 220/170 tồn 22/5 ngày còn hỏng 32%
+
+== c37b   (thu nhập P0 128 gỗ+đá/ngày)
+P0    S0  lượt  4 đêm  39 thắng 53% [30-88, sd 24] chuỗi max 7 phân bố {1: 1, 4: 1, 7: 2} thua/1đêm max 6 dừng 2 lực 2442 thu 83/45 chi 80/46 tồn 17/0 ngày còn hỏng 23%
+      đợt 4: lực tụt 31% [29%..37%] sửa 216 = 1.68 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(2) chưa 2; lực>=90%<=3 100%(2) chưa 2
+P1b   S0  lượt  4 đêm  43 thắng 70% [58-100, sd 17] chuỗi max 5 phân bố {0: 1, 4: 1, 5: 2} thua/1đêm max 4 dừng 0 lực 2796 thu 101/60 chi 99/60 tồn 13/0 ngày còn hỏng 9%
+      đợt 3: lực tụt 30% [29%..31%] sửa 86 = 0.67 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(3) chưa 0; lực>=90%<=3 100%(3) chưa 0
+P2nua S0  lượt  4 đêm  42 thắng 55% [30-67, sd 15] chuỗi max 7 phân bố {2: 1, 4: 1, 5: 1, 7: 1} thua/1đêm max 6 dừng 1 lực 2693 thu 100/48 chi 97/48 tồn 23/0 ngày còn hỏng 31%
+      đợt 5: lực tụt 12% [3%..30%] sửa 151 = 1.18 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(4) chưa 1; lực>=90%<=3 100%(4) chưa 1
+P3    S0  lượt  4 đêm  42 thắng 59% [30-73, sd 17] chuỗi max 7 phân bố {3: 2, 4: 1, 7: 1} thua/1đêm max 6 dừng 1 lực 2677 thu 100/52 chi 98/52 tồn 14/0 ngày còn hỏng 17%
+      đợt 3: lực tụt 32% [29%..37%] sửa 217 = 1.69 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(2) chưa 1; lực>=90%<=3 100%(2) chưa 1
+P4b   S0  lượt  4 đêm  42 thắng 63% [30-89, sd 21] chuỗi max 7 phân bố {1: 1, 3: 1, 5: 1, 7: 1} thua/1đêm max 6 dừng 1 lực 2696 thu 103/51 chi 95/51 tồn 28/0 ngày còn hỏng 7%
+      đợt 2: lực tụt 11% [10%..12%] sửa 191 = 1.49 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(1) chưa 1; lực>=90%<=3 100%(1) chưa 1
+P5    S0  lượt  4 đêm  39 thắng 78% [67-88, sd 7] chuỗi max 4 phân bố {1: 1, 2: 2, 4: 1} thua/1đêm max 4 dừng 0 lực 3001 thu 115/49 chi 102/49 tồn 29/0 ngày còn hỏng 12%
+      đợt 2: lực tụt 30% [29%..31%] sửa 214 = 1.67 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(2) chưa 0; lực>=90%<=3 100%(2) chưa 0
+P0    S1  lượt  4 đêm  38 thắng 64% [30-78, sd 20] chuỗi max 7 phân bố {2: 2, 3: 1, 7: 1} thua/1đêm max 6 dừng 1 lực 2486 thu 92/53 chi 89/54 tồn 22/0 ngày còn hỏng 24%
+      đợt 4: lực tụt 30% [29%..30%] sửa 219 = 1.71 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(3) chưa 1; lực>=90%<=3 100%(3) chưa 0
+P0    S12 lượt  4 đêm  32 thắng 88% [88-88, sd 0] chuỗi max 1 phân bố {1: 4} thua/1đêm max 1 dừng 0 lực 2797 thu 186/123 chi 182/123 tồn 18/17 ngày còn hỏng 25%
+      đợt 4: lực tụt 31% [28%..37%] sửa 264 = 2.05 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(4) chưa 0; lực>=90%<=3 100%(4) chưa 0
+
+== v3   (thu nhập P0 208 gỗ+đá/ngày)
+P0    S0  lượt  4 đêm  33 thắng 76% [62-88, sd 9] chuỗi max 2 phân bố {1: 2, 2: 2} thua/1đêm max 1 dừng 0 lực 2393 thu 135/73 chi 135/73 tồn 7/2 ngày còn hỏng 31%
+      đợt 6: lực tụt 24% [20%..36%] sửa 300 = 1.44 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(3) chưa 3; lực>=90%<=3 100%(3) chưa 1
+P1b   S0  lượt  4 đêm  34 thắng 84% [50-100, sd 20] chuỗi max 3 phân bố {0: 2, 1: 1, 3: 1} thua/1đêm max 2 dừng 0 lực 2553 thu 150/87 chi 144/87 tồn 13/2 ngày còn hỏng 9%
+      đợt 3: lực tụt 30% [20%..46%] sửa 134 = 0.64 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(1) chưa 2; lực>=90%<=3 100%(1) chưa 1
+      so P0: giảm thua +8.7 điểm, p một phía 0.3143
+P2nua S0  lượt  4 đêm  32 thắng 88% [75-100, sd 9] chuỗi max 1 phân bố {0: 1, 1: 3} thua/1đêm max 1 dừng 0 lực 2564 thu 142/89 chi 139/89 tồn 13/3 ngày còn hỏng 16%
+      đợt 4: lực tụt 17% [11%..23%] sửa 162 = 0.78 ngày; đợt đạt một trong hai 50%; hết hỏng<=3 100%(3) chưa 1; lực>=90%<=3 100%(3) chưa 0
+      so P0: giảm thua +11.8 điểm, p một phía 0.1446
+P3    S0  lượt  4 đêm  34 thắng 86% [67-100, sd 12] chuỗi max 2 phân bố {0: 1, 1: 2, 2: 1} thua/1đêm max 1 dừng 0 lực 2633 thu 145/80 chi 138/79 tồn 12/2 ngày còn hỏng 16%
+      đợt 3: lực tụt 22% [20%..23%] sửa 250 = 1.20 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 100%(2) chưa 1; lực>=90%<=3 100%(2) chưa 0
+      so P0: giảm thua +10.1 điểm, p một phía 0.1294
+
+== kho   (thu nhập P0 161 gỗ+đá/ngày)
+P0    S0  lượt  7 đêm  70 thắng 50% [0-100, sd 37] chuỗi max 10 phân bố {0: 2, 3: 1, 5: 2, 7: 1, 10: 1} thua/1đêm max 1 dừng 0 lực 7844 thu 107/54 chi 99/77 tồn 65/33 ngày còn hỏng 79%
+      đợt 9: lực tụt 18% [0%..41%] sửa 549 = 3.40 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 12%(8) chưa 6; lực>=90%<=3 75%(8) chưa 2
+P0    S1  lượt  7 đêm  70 thắng 63% [20-100, sd 30] chuỗi max 6 phân bố {0: 1, 1: 3, 3: 1, 5: 1, 6: 1} thua/1đêm max 1 dừng 0 lực 8667 thu 115/63 chi 112/83 tồn 49/68 ngày còn hỏng 77%
+      đợt 12: lực tụt 39% [36%..41%] sửa 563 = 3.49 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 14%(7) chưa 11; lực>=90%<=3 100%(7) chưa 2
+P0    S12 lượt  7 đêm  70 thắng 63% [20-100, sd 26] chuỗi max 5 phân bố {0: 1, 1: 2, 2: 2, 3: 1, 5: 1} thua/1đêm max 1 dừng 0 lực 8757 thu 148/96 chi 147/115 tồn 47/50 ngày còn hỏng 69%
+      đợt 15: lực tụt 41% [38%..46%] sửa 531 = 3.29 ngày; đợt đạt một trong hai 100%; hết hỏng<=3 30%(10) chưa 11; lực>=90%<=3 100%(10) chưa 1
+
+== CỬA (end đủ 16 lượt, v4 đủ 8 mới kết luận)
+P1b   n_end 14 n_v4 7 | 1: +1.4 điểm p=0.4585 v4 +6.5 -> KHÔNG | 2: 100% -> ĐẠT | 3: max 3 -> ĐẠT | 4: tụt 42% sửa 0.92 ngày -> ĐẠT | 5: chưa đo
+P2nua n_end 14 n_v4 7 | 1: +9.3 điểm p=0.1067 v4 +5.4 -> KHÔNG | 2: 100% -> ĐẠT | 3: max 6 -> KHÔNG | 4: tụt 25% sửa 1.21 ngày -> ĐẠT | 5: chưa đo
+P3    n_end 14 n_v4 7 | 1: +2.9 điểm p=0.3706 v4 -6.3 -> KHÔNG | 2: 86% -> KHÔNG | 3: max 6 -> KHÔNG | 4: tụt 42% sửa 0.89 ngày -> ĐẠT | 5: chưa đo
+P4b   n_end 14 n_v4 7 | 1: +10.0 điểm p=0.0761 v4 -1.2 -> KHÔNG | 2: 90% -> ĐẠT | 3: max 6 -> KHÔNG | 4: tụt 2% sửa 1.89 ngày -> ĐẠT | 5: chưa đo
+P5    n_end 14 n_v4 7 | 1: -3.6 điểm p=0.7073 v4 -10.7 -> KHÔNG | 2: 71% -> KHÔNG | 3: max 6 -> KHÔNG | 4: tụt 43% sửa 2.30 ngày -> ĐẠT | 5: chưa đo
+P0    n_end 14 n_v4 7 | 1: +0.0 điểm p=1.0000 v4 +0.0 -> KHÔNG | 2: 81% -> KHÔNG | 3: max 6 -> KHÔNG | 4: tụt 40% sửa 2.48 ngày -> ĐẠT | 5: chưa đo
+
+== lượt hỏng/treo/lỗi/chưa xong: []

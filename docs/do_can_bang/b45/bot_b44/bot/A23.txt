@@ -1,0 +1,1405 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=A (thám hiểm) seed=23 từ=1 tới=15 công tắc=all econ_today=true
+-- Ngày 1 xuống đất, kho 0g 0đ, làng be0 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=0 việc: Hạ 3 thằn lằn con (12 m)
+  t=5 việc: Gom 10 gỗ (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=15 việc:  (9 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 1 bắt đầu t=55 kho 0g 0đ làng be1 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 2
+   đêm 1 GIỮ ĐƯỢC sau 18s, lều 500/500, gục 0 lần
+NGAY {"cap":2,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":1,"giay":74,"go":0,"kb":1,"lang":"be1 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":0,"luc":185,"may":3.6,"ngay":1,"so":48,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.1","vung":1,"xong":false}
+-- Ngày 2 xuống đất, kho 0g 0đ, làng be1 st0 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=75 việc: Tới mỏ đá, gom 10 đá (22 m)
+  t=92 việc: Gom 15 gỗ (11 m)
+   đêm 2 bắt đầu t=133 kho 0g 0đ làng be1 st1 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 3
+   đêm 2 GIỮ ĐƯỢC sau 22s, lều 500/500, gục 0 lần
+NGAY {"cap":3,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":2,"giay":81,"go":0,"kb":2,"lang":"be1 st1 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":0,"luc":271,"may":3.7,"ngay":2,"so":53,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.8","vung":1,"xong":false}
+-- Ngày 3 xuống đất, kho 0g 0đ, làng be1 st1 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=179 việc: Gom 25 món gỗ, đá (2 m)
+  t=189 việc:  (1 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 3 bắt đầu t=223 kho 0g 0đ làng be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 3
+   đêm 3 GIỮ ĐƯỢC sau 27s, lều 500/500, gục 0 lần
+NGAY {"cap":3,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":0,"dem":1,"do":13,"giay":95,"go":0,"kb":3,"lang":"be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"R","loi":0,"luc":309,"may":4.8,"ngay":3,"so":97,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":true}
+-- Ngày 4 xuống đất, kho 0g 0đ, làng be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=253 việc: Hạ Tê giác, cứu Bụp (71 m)
+  t=275 việc: Gom 25 món gỗ, đá (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=284 việc:  (1 m)
+   đêm 4 bắt đầu t=316 kho 0g 22đ làng be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 4
+   đêm 4 GIỮ ĐƯỢC sau 30s, lều 490/500, gục 0 lần
+NGAY {"cap":4,"cap_loai":{},"chon":"một lối","da":22,"dem":1,"do":24,"giay":96,"go":0,"kb":4,"lang":"be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":2,"luc":365,"may":5.8,"ngay":4,"so":140,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":false}
+-- Ngày 5 xuống đất, kho 0g 2đ, làng be1 st2 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=349 việc: Tìm Đá Tim cho cự thú (55 m)
+  t=364 việc: Gom 30 món để chuẩn bị (0 m)
+  t=374 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 5 bắt đầu t=429 kho 0g 44đ làng be2 st3 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 4
+   HẠ BOSS sau 38s, lều 404/500, gục 0 lần
+NGAY {"cap":4,"cap_loai":{},"chon":"một lối","da":44,"dem":0,"do":40,"giay":118,"go":0,"kb":5,"lang":"be2 st3 to0 fe0 ho0 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":4,"luc":495,"may":6.9,"ngay":5,"so":114,"thang":true,"thu":0,"thua":0,"tre":0,"vk_bac":1,"vk_chinh":"sling 1.10","vung":1,"xong":false}
+-- Ngày 6 xuống đất, kho 0g 29đ, làng be3 st3 to0 fe0 ho0 pe1 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+  t=477 việc: Hạ 6 bọ pha lê (21 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=492 việc: Gom 50 món gỗ, đá (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  t=501 việc:  (20 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 6 bắt đầu t=543 kho 0g 0đ làng be3 st3 to0 fe0 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 5
+   đêm 6 GIỮ ĐƯỢC sau 25s, lều 500/500, gục 0 lần
+NGAY {"cap":5,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":103,"go":0,"kb":6,"lang":"be3 st3 to0 fe0 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":6,"luc":556,"may":8.4,"ngay":6,"so":119,"thang":true,"thu":1,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"bow 2.4","vung":2,"xong":false}
+-- Ngày 7 xuống đất, kho 0g 0đ, làng be3 st3 to0 fe0 ho0 pe2 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=599 việc: Hạ 8 dơi hang (16 m)
+  t=600 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 7 bắt đầu t=657 kho 7g 61đ làng be3 st3 to0 fe0 ho0 pe3 lu0 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 5
+   đêm 7 GIỮ ĐƯỢC sau 29s, lều 469/500, gục 0 lần
+NGAY {"cap":6,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":61,"dem":1,"do":40,"giay":118,"go":7,"kb":7,"lang":"be3 st3 to0 fe0 ho0 pe3 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"D","loi":5,"luc":628,"may":11.3,"ngay":7,"so":151,"thang":true,"thu":2,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"bow 2.10","vung":2,"xong":true}
+-- Ngày 8 xuống đất, kho 7g 31đ, làng be3 st3 to0 fe0 ho0 pe3 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 8 bắt đầu t=781 kho 5g 42đ làng be3 st3 to1 fe0 ho1 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 6
+   đêm 8 GIỮ ĐƯỢC sau 33s, lều 357/500, gục 0 lần
+NGAY {"cap":7,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":42,"dem":1,"do":40,"giay":127,"go":5,"kb":8,"lang":"be3 st3 to1 fe0 ho1 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":695,"may":11.6,"ngay":8,"so":171,"thang":true,"thu":3,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"bow 2.10","vung":2,"xong":true}
+-- Ngày 9 xuống đất, kho 5g 2đ, làng be3 st3 to1 fe0 ho1 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=817 việc: Cứu người trong lồng (62 m)
+  t=841 việc: Gom 60 món gỗ, đá (5 m)
+  t=846 việc:  (16 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 9 bắt đầu t=883 kho 11g 25đ làng be3 st3 to1 fe0 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 7
+   đêm 9 GIỮ ĐƯỢC sau 35s, lều 326/500, gục 0 lần
+NGAY {"cap":8,"cap_loai":{},"chon":"một lối","da":25,"dem":1,"do":40,"giay":104,"go":11,"kb":9,"lang":"be3 st3 to1 fe0 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":6,"luc":756,"may":9.5,"ngay":9,"so":208,"thang":true,"thu":4,"thua":0,"tre":0,"vk_bac":2,"vk_chinh":"bow 2.10","vung":2,"xong":false}
+-- Ngày 10 xuống đất, kho 11g 25đ, làng be3 st3 to1 fe0 ho2 pe3 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 10 bắt đầu t=1026 kho 89g 94đ làng be3 st3 to1 fe2 ho2 pe3 lu2 qu1 ki0 sp0 fo0 br0 br0 he0  cấp 8
+   đêm 10 THUA sau 29s, lều 0/500, gục 0 lần
+NGAY {"cap":9,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":94,"dem":1,"do":40,"giay":136,"go":89,"kb":10,"lang":"be3! st3! to1! fe2! ho2! pe3! lu2! qu1! ki0 sp0 fo0 br0 br0 he0 ","loai":"M","loi":6,"luc":547,"may":13.0,"ngay":10,"so":134,"thang":false,"thu":4,"thua":1,"tre":0,"vk_bac":3,"vk_chinh":"rang 3.10","vung":2,"xong":true}
+-- Ngày 11 xuống đất, kho 0g 30đ, làng be3 st3 to1 fe2 ho2 pe3! lu2 qu1 ki0 sp0 fo0 br0 br0 he0 
+  t=1104 việc: Hạ 20 quái (19 m)
+  t=1115 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 11 bắt đầu t=1167 kho 33g 51đ làng be3 st3 to2 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 9
+   đêm 11 THUA sau 42s, lều 0/500, gục 0 lần
+NGAY {"cap":10,"cap_loai":{"danger":"A","safe":"D"},"chon":"safe","da":51,"dem":1,"do":40,"giay":154,"go":33,"kb":11,"lang":"be3! st3! to2! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":604,"may":13.6,"ngay":11,"so":158,"thang":false,"thu":5,"thua":1,"tre":0,"vk_bac":3,"vk_chinh":"rang 3.10","vung":2,"xong":true}
+-- Ngày 12 xuống đất, kho 0g 0đ, làng be3 st3! to2 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 
+  t=1264 việc: Hạ 22 quái (17 m)
+  t=1278 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 12 bắt đầu t=1324 kho 5g 63đ làng be3 st3 to2 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 10
+   đêm 12 THUA sau 33s, lều 0/500, gục 0 lần
+NGAY {"cap":10,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":63,"dem":1,"do":40,"giay":148,"go":5,"kb":12,"lang":"be3! st3! to2! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","loai":"D","loi":3,"luc":634,"may":11.9,"ngay":12,"so":164,"thang":false,"thu":6,"thua":1,"tre":0,"vk_bac":3,"vk_chinh":"rang 3.10","vung":2,"xong":true}
+-- Ngày 13 xuống đất, kho 0g 0đ, làng be3! st3! to2! fe2! ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 
+  t=1371 việc: Tìm Đá Tim thứ hai (71 m)
+  t=1387 việc: Gom 60 món để chuẩn bị (0 m)
+   đêm 13 bắt đầu t=1437 kho 0g 22đ làng be3 st3! to2 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0  cấp 10
+   HẠ BOSS sau 49s, lều 150/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{},"chon":"một lối","da":22,"dem":0,"do":40,"giay":127,"go":0,"kb":13,"lang":"be3 st3! to2 fe2 ho2! pe3! lu2! qu2! ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":4,"luc":857,"may":10.5,"ngay":13,"so":307,"thang":true,"thu":7,"thua":0,"tre":0,"vk_bac":3,"vk_chinh":"rang 3.10","vung":2,"xong":false}
+-- Ngày 14 xuống đất, kho 0g 22đ, làng be3 st3 to2 fe2 ho2 pe3! lu2 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=1504 việc: Hạ 8 quái (23 m)
+  t=1520 việc: Gom 70 món gỗ, đá (4 m)
+  t=1547 việc:  (17 m)
+   đêm 14 bắt đầu t=1580 kho 21g 36đ làng be3 st3 to3 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 11
+   đêm 14 GIỮ ĐƯỢC sau 37s, lều 675/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{},"chon":"một lối","da":36,"dem":1,"do":40,"giay":132,"go":21,"kb":14,"lang":"be3 st3 to3 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":5,"luc":981,"may":15.1,"ngay":14,"so":196,"thang":true,"thu":7,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.5","vung":3,"xong":false}
+-- Ngày 15 xuống đất, kho 1g 16đ, làng be3 st3 to3 fe2 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=1632 việc: Hạ 6 thằn lằn than (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+  t=1639 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 15 bắt đầu t=1695 kho 18g 83đ làng be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0  cấp 11
+   đêm 15 GIỮ ĐƯỢC sau 37s, lều 453/500, gục 0 lần
+NGAY {"cap":11,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":83,"dem":1,"do":40,"giay":115,"go":18,"kb":15,"lang":"be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 ","loai":"R","loi":6,"luc":1018,"may":11.2,"ngay":15,"so":226,"thang":true,"thu":7,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.10","vung":3,"xong":true}
+TONG {"chon":{"D":4,"M":1,"R":2},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1734,"giay_may":141,"guc":0,"kieu":"A","ngay_cuoi":16,"seed":"23","thua_tong":3,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+BOT KẾT THÚC ĐẠT: tới hết ngày 15
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=A (thám hiểm) seed=23 từ=16 tới=30 công tắc=all econ_today=true
+-- Ngày 16 xuống đất, kho 3g 8đ, làng be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki0 sp0 fo0 br0 br0 he0 
+  t=21 việc: Hạ 20 quái (27 m)
+  t=35 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 16 bắt đầu t=107 kho 33g 23đ làng be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki1 sp1 fo0 br0 br0 he0  cấp 12
+   đêm 16 GIỮ ĐƯỢC sau 37s, lều 491/500, gục 0 lần
+NGAY {"cap":12,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":23,"dem":1,"do":50,"giay":146,"go":33,"kb":16,"lang":"be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki1 sp1 fo0 br0 br0 he0 ","loai":"D","loi":7,"luc":1075,"may":24.4,"ngay":16,"so":230,"thang":true,"thu":8,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.10","vung":3,"xong":true}
+-- Ngày 17 xuống đất, kho 18g 8đ, làng be3 st3 to3 fe3 ho2 pe3 lu2 qu2 ki1 sp1 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=173 việc: Hạ 4 bọ bazan (16 m)
+  t=176 việc:  (6 m)
+   đêm 17 bắt đầu t=254 kho 17g 32đ làng be3 st3 to3 fe3 ho2 pe3 lu2 qu3 ki1 sp1 fo0 br0 br0 he0  cấp 12
+   đêm 17 GIỮ ĐƯỢC sau 42s, lều 699/500, gục 0 lần
+NGAY {"cap":12,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":32,"dem":1,"do":60,"giay":151,"go":17,"kb":17,"lang":"be3 st3 to3 fe3 ho2 pe3 lu2 qu3 ki1 sp1 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":1184,"may":16.3,"ngay":17,"so":230,"thang":true,"thu":9,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.10","vung":3,"xong":true}
+-- Ngày 18 xuống đất, kho 2g 7đ, làng be3 st3 to3 fe3 ho2 pe3 lu2 qu3 ki1 sp1 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=319 việc: Ghé quầy lái buôn (1 m)
+  t=322 việc: Hạ 24 quái (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=357 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 18 bắt đầu t=405 kho 12g 17đ làng be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki1 sp1 fo0 br0 br0 he0  cấp 13
+   đêm 18 GIỮ ĐƯỢC sau 43s, lều 399/500, gục 0 lần
+NGAY {"cap":13,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":17,"dem":1,"do":70,"giay":152,"go":12,"kb":18,"lang":"be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki1 sp1 fo0 br0 br0 he0 ","loai":"M","loi":1,"luc":1272,"may":14.1,"ngay":18,"so":288,"thang":true,"thu":9,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.10","vung":3,"xong":true}
+-- Ngày 19 xuống đất, kho 12g 7đ, làng be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki1 sp1 fo0 br0 br0 he0 
+  t=452 việc: Cứu người trong lồng (65 m)
+  t=472 việc: Gom 80 món gỗ, đá (4 m)
+  t=478 việc:  (1 m)
+   đêm 19 bắt đầu t=557 kho 21g 28đ làng be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0  cấp 13
+   đêm 19 GIỮ ĐƯỢC sau 43s, lều 319/500, gục 0 lần
+NGAY {"cap":13,"cap_loai":{},"chon":"một lối","da":28,"dem":1,"do":70,"giay":152,"go":21,"kb":19,"lang":"be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 ","loai":"","loi":3,"luc":1292,"may":18.1,"ngay":19,"so":497,"thang":true,"thu":10,"thua":0,"tre":0,"vk_bac":4,"vk_chinh":"rang 4.10","vung":3,"xong":false}
+-- Ngày 20 xuống đất, kho 6g 13đ, làng be3 st3 to3 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=628 việc: Gom 100 món gỗ, đá (32 m)
+  t=653 việc:  (12 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 20 bắt đầu t=690 kho 48g 21đ làng be3 st3 to4 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0  cấp 14
+   đêm 20 GIỮ ĐƯỢC sau 47s, lều 719/500, gục 0 lần
+NGAY {"cap":14,"cap_loai":{"danger":"A","safe":"D"},"chon":"safe","da":21,"dem":1,"do":80,"giay":136,"go":48,"kb":20,"lang":"be3 st3 to4 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":1523,"may":13.8,"ngay":20,"so":478,"thang":true,"thu":11,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":true}
+-- Ngày 21 xuống đất, kho 28g 1đ, làng be3 st3 to4 fe4 ho2 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=767 việc: Hạ 26 quái (19 m)
+  t=783 việc:  (5 m)
+   đêm 21 bắt đầu t=846 kho 57g 24đ làng be3 st3 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0  cấp 14
+   đêm 21 GIỮ ĐƯỢC sau 44s, lều 635/500, gục 0 lần
+NGAY {"cap":14,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":24,"dem":1,"do":90,"giay":153,"go":57,"kb":21,"lang":"be3 st3 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 ","loai":"D","loi":6,"luc":1626,"may":14.4,"ngay":21,"so":484,"thang":true,"thu":12,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":true}
+-- Ngày 22 xuống đất, kho 37g 4đ, làng be3 st3 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 
+  t=903 việc: Hạ 8 thằn lằn than (4 m)
+  t=909 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 22 bắt đầu t=992 kho 17g 83đ làng be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0  cấp 15
+   đêm 22 GIỮ ĐƯỢC sau 44s, lều 236/500, gục 0 lần
+NGAY {"cap":15,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":83,"dem":1,"do":100,"giay":145,"go":17,"kb":22,"lang":"be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 ","loai":"R","loi":3,"luc":2066,"may":15.8,"ngay":22,"so":608,"thang":true,"thu":12,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":true}
+-- Ngày 23 xuống đất, kho 17g 3đ, làng be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 
+  t=1060 việc: Hạ 28 quái (28 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=1092 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] tick (res://scripts/turtle/worker.gd:68)
+       [3] _crew (res://scripts/turtle/turtle_world.gd:297)
+       [4] _physics_process (res://scripts/turtle/turtle_world.gd:771)
+   đêm 23 bắt đầu t=1145 kho 150g 162đ làng be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0  cấp 15
+   đêm 23 GIỮ ĐƯỢC sau 40s, lều 763/500, gục 0 lần
+NGAY {"cap":16,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":162,"dem":1,"do":100,"giay":149,"go":150,"kb":23,"lang":"be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp1 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":2074,"may":13.3,"ngay":23,"so":587,"thang":true,"thu":13,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":true}
+-- Ngày 24 xuống đất, kho 10g 12đ, làng be4 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=1206 việc: Hạ 30 quái (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 24 bắt đầu t=1284 kho 10g 102đ làng be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0  cấp 16
+   đêm 24 GIỮ ĐƯỢC sau 44s, lều 454/500, gục 0 lần
+NGAY {"cap":16,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":102,"dem":1,"do":100,"giay":142,"go":10,"kb":24,"lang":"be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0 ","loai":"R","loi":7,"luc":2387,"may":14.4,"ngay":24,"so":671,"thang":true,"thu":13,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":true}
+-- Ngày 25 xuống đất, kho 10g 12đ, làng be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=1332 việc: Tìm Đá Tim thứ ba (65 m)
+  t=1342 việc: Gom 80 món gỗ, đá (0 m)
+  t=1366 việc:  (18 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 25 bắt đầu t=1414 kho 10g 12đ làng be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0  cấp 17
+   HẠ BOSS sau 51s, lều 702/500, gục 0 lần
+NGAY {"cap":17,"cap_loai":{},"chon":"một lối","da":12,"dem":0,"do":100,"giay":134,"go":10,"kb":25,"lang":"be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0 ","loai":"","loi":8,"luc":2665,"may":12.0,"ngay":25,"so":281,"thang":true,"thu":14,"thua":0,"tre":0,"vk_bac":5,"vk_chinh":"rang 5.10","vung":3,"xong":false}
+-- Ngày 26 xuống đất, kho 45g 62đ, làng be5 st4 to4 fe4 ho3 pe3 lu3 qu3 ki2 sp2 fo0 br0 br0 he0 
+  t=1471 việc: Hạ 24 quái (24 m)
+  t=1531 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 26 bắt đầu t=1570 kho 19g 28đ làng be5 st4 to4 fe4 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 17
+   đêm 26 GIỮ ĐƯỢC sau 39s, lều 806/500, gục 0 lần
+NGAY {"cap":17,"cap_loai":{},"chon":"một lối","da":28,"dem":1,"do":100,"giay":146,"go":19,"kb":26,"lang":"be5 st4 to4 fe4 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"","loi":10,"luc":3106,"may":11.7,"ngay":26,"so":283,"thang":true,"thu":14,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.9","vung":4,"xong":false}
+-- Ngày 27 xuống đất, kho 19g 28đ, làng be5 st4 to4 fe4 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=1641 việc: Hạ 8 bọ bazan (5 m)
+  t=1645 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 27 bắt đầu t=1713 kho 29g 141đ làng be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 17
+   đêm 27 GIỮ ĐƯỢC sau 39s, lều 806/500, gục 0 lần
+NGAY {"cap":17,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":141,"dem":1,"do":100,"giay":142,"go":29,"kb":27,"lang":"be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"M","loi":5,"luc":3479,"may":13.2,"ngay":27,"so":309,"thang":true,"thu":14,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+-- Ngày 28 xuống đất, kho 9g 41đ, làng be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=1801 việc: Lục rương trong làng hoang (53 m)
+  t=1808 việc: Hạ 28 quái (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 28 bắt đầu t=1868 kho 0g 118đ làng be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 18
+   đêm 28 GIỮ ĐƯỢC sau 37s, lều 806/500, gục 0 lần
+NGAY {"cap":18,"cap_loai":{"danger":"A","safe":"D"},"chon":"safe","da":118,"dem":1,"do":110,"giay":152,"go":0,"kb":28,"lang":"be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"D","loi":9,"luc":3521,"may":15.4,"ngay":28,"so":389,"thang":true,"thu":15,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+-- Ngày 29 xuống đất, kho 0g 88đ, làng be5 st4 to4 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=1914 việc: Gom 130 món gỗ, đá (5 m)
+  t=1935 việc:  (13 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 29 bắt đầu t=2016 kho 5g 57đ làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 18
+   đêm 29 GIỮ ĐƯỢC sau 39s, lều 806/500, gục 0 lần
+NGAY {"cap":18,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":57,"dem":1,"do":110,"giay":150,"go":5,"kb":29,"lang":"be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"R","loi":11,"luc":3732,"may":15.1,"ngay":29,"so":426,"thang":true,"thu":15,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+-- Ngày 30 xuống đất, kho 5g 57đ, làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=2066 việc: Hạ 30 quái (19 m)
+  t=2099 việc:  (5 m)
+   đêm 30 bắt đầu t=2162 kho 36g 140đ làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 19
+   đêm 30 GIỮ ĐƯỢC sau 36s, lều 732/500, gục 0 lần
+NGAY {"cap":19,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":140,"dem":1,"do":110,"giay":144,"go":36,"kb":30,"lang":"be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"R","loi":8,"luc":4293,"may":12.4,"ngay":30,"so":504,"thang":true,"thu":15,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+TONG {"chon":{"D":6,"M":2,"R":4},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2201,"giay_may":226,"guc":0.0,"kieu":"A","ngay_cuoi":31,"seed":"23","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+BOT KẾT THÚC ĐẠT: tới hết ngày 30
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=A (thám hiểm) seed=23 từ=31 tới=45 công tắc=all econ_today=true
+-- Ngày 31 xuống đất, kho 16g 10đ, làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=8 việc: Hạ 10 thằn lằn than (3 m)
+  t=17 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 31 bắt đầu t=115 kho 18g 23đ làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 19
+   đêm 31 GIỮ ĐƯỢC sau 41s, lều 850/500, gục 0 lần
+NGAY {"cap":19,"cap_loai":{"danger":"R","safe":"M"},"chon":"danger","da":23,"dem":1,"do":120,"giay":157,"go":18,"kb":31,"lang":"be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"R","loi":11,"luc":4451,"may":15.2,"ngay":31,"so":436,"thang":true,"thu":15,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+-- Ngày 32 xuống đất, kho 18g 23đ, làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=166 việc: Hạ 30 quái (4 m)
+  t=200 việc:  (6 m)
+   đêm 32 bắt đầu t=264 kho 15g 126đ làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 19
+   đêm 32 GIỮ ĐƯỢC sau 39s, lều 850/500, gục 0 lần
+NGAY {"cap":20,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":126,"dem":1,"do":120,"giay":147,"go":15,"kb":32,"lang":"be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"R","loi":14,"luc":4624,"may":12.7,"ngay":32,"so":601,"thang":true,"thu":15,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":true}
+-- Ngày 33 xuống đất, kho 15g 46đ, làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=306 việc: Cứu người trong lồng (58 m)
+  t=320 việc: Gom 110 món gỗ, đá (15 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=346 việc:  (4 m)
+   đêm 33 bắt đầu t=393 kho 43g 132đ làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 20
+   đêm 33 GIỮ ĐƯỢC sau 43s, lều 850/500, gục 0 lần
+NGAY {"cap":20,"cap_loai":{},"chon":"một lối","da":132,"dem":1,"do":120,"giay":133,"go":43,"kb":33,"lang":"be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"","loi":17,"luc":4624,"may":14.1,"ngay":33,"so":762,"thang":true,"thu":16,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"rang 6.10","vung":4,"xong":false}
+-- Ngày 34 xuống đất, kho 13g 102đ, làng be5 st4 to5 fe5 ho3 pe3 lu3 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=466 việc: Lục rương trong làng hoang (3 m)
+  t=494 việc: Hạ 28 quái (3 m)
+  t=497 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 34 bắt đầu t=548 kho 53g 98đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 20
+   đêm 34 GIỮ ĐƯỢC sau 43s, lều 784/500, gục 0 lần
+NGAY {"cap":21,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":98,"dem":1,"do":130,"giay":155,"go":53,"kb":34,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"M","loi":10,"luc":5635,"may":17.0,"ngay":34,"so":476,"thang":true,"thu":16,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 35 xuống đất, kho 23g 68đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 35 bắt đầu t=688 kho 3g 59đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 21
+   đêm 35 GIỮ ĐƯỢC sau 41s, lều 850/500, gục 0 lần
+NGAY {"cap":21,"cap_loai":{"danger":"A","safe":"D"},"chon":"safe","da":59,"dem":1,"do":140,"giay":137,"go":3,"kb":35,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"D","loi":3,"luc":6155,"may":13.9,"ngay":35,"so":337,"thang":true,"thu":17,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 36 xuống đất, kho 3g 59đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 
+   đêm 36 bắt đầu t=819 kho 84g 127đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0  cấp 21
+   đêm 36 GIỮ ĐƯỢC sau 40s, lều 650/500, gục 0 lần
+NGAY {"cap":21,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":127,"dem":1,"do":140,"giay":129,"go":84,"kb":36,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 ","loai":"D","loi":4,"luc":6312,"may":12.3,"ngay":36,"so":722,"thang":true,"thu":18,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 37 xuống đất, kho 24g 67đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp2 fo0 br0 br0 he0 
+  t=871 việc: Hạ 34 quái (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=904 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 37 bắt đầu t=980 kho 26g 10đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 22
+   đêm 37 GIỮ ĐƯỢC sau 43s, lều 686/500, gục 0 lần
+NGAY {"cap":22,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":10,"dem":1,"do":160,"giay":164,"go":26,"kb":37,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"R","loi":6,"luc":6775,"may":15.4,"ngay":37,"so":1108,"thang":true,"thu":18,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 38 xuống đất, kho 26g 10đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1035 việc: Hạ 12 bọ bazan (4 m)
+  t=1041 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 38 bắt đầu t=1131 kho 11g 79đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 22
+   đêm 38 GIỮ ĐƯỢC sau 44s, lều 850/500, gục 0 lần
+NGAY {"cap":22,"cap_loai":{"danger":"R","safe":"M"},"chon":"danger","da":79,"dem":1,"do":160,"giay":151,"go":11,"kb":38,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"R","loi":9,"luc":6775,"may":15.9,"ngay":38,"so":1558,"thang":true,"thu":18,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 39 xuống đất, kho 11g 79đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1186 việc: Hạ 36 quái (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=1237 việc:  (5 m)
+   đêm 39 bắt đầu t=1265 kho 56g 146đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+   đêm 39 GIỮ ĐƯỢC sau 44s, lều 850/500, gục 0 lần
+NGAY {"cap":23,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":146,"dem":1,"do":160,"giay":134,"go":56,"kb":39,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"R","loi":11,"luc":6802,"may":11.2,"ngay":39,"so":2111,"thang":true,"thu":18,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":true}
+-- Ngày 40 xuống đất, kho 16g 106đ, làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1312 việc: Tìm Đá Tim thứ tư (62 m)
+  t=1320 việc: Gom 100 món gỗ, đá (0 m)
+  t=1344 việc:  (13 m)
+   đêm 40 bắt đầu t=1406 kho 70g 223đ làng be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+   HẠ BOSS sau 63s, lều 60/500, gục 0 lần
+NGAY {"cap":23,"cap_loai":{},"chon":"một lối","da":223,"dem":0,"do":170,"giay":158,"go":70,"kb":40,"lang":"be5 st4 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"","loi":15,"luc":6921,"may":13.8,"ngay":40,"so":2752,"thang":true,"thu":19,"thua":0,"tre":0,"vk_bac":7,"vk_chinh":"rang 7.10","vung":4,"xong":false}
+-- Ngày 41 xuống đất, kho 5g 213đ, làng be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+   đêm 41 bắt đầu t=1549 kho 64g 252đ làng be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+   đêm 41 GIỮ ĐƯỢC sau 35s, lều 850/500, gục 0 lần
+NGAY {"cap":23,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":252,"dem":1,"do":170,"giay":116,"go":64,"kb":41,"lang":"be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"D","loi":5,"luc":7559,"may":11.4,"ngay":41,"so":2333,"thang":true,"thu":20,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":5,"xong":true}
+-- Ngày 42 xuống đất, kho 24g 212đ, làng be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 42 bắt đầu t=1674 kho 6g 193đ làng be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 23
+   đêm 42 GIỮ ĐƯỢC sau 35s, lều 810/500, gục 0 lần
+NGAY {"cap":23,"cap_loai":{"danger":"M","safe":"D"},"chon":"safe","da":193,"dem":1,"do":180,"giay":124,"go":6,"kb":42,"lang":"be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"D","loi":6,"luc":7593,"may":13.0,"ngay":42,"so":2508,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":5,"xong":true}
+-- Ngày 43 xuống đất, kho 6g 193đ, làng be5 st5 to5 fe5 ho3 pe3 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1711 việc: Gom 80 đá đắp tường (26 m)
+  t=1743 việc: Hạ 24 quái (26 m)
+  t=1753 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 43 bắt đầu t=1803 kho 31g 150đ làng be5 st5 to5 fe5 ho3 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 24
+   đêm 43 GIỮ ĐƯỢC sau 41s, lều 850/500, gục 0 lần
+NGAY {"cap":24,"cap_loai":{},"chon":"một lối","da":150,"dem":1,"do":180,"giay":135,"go":31,"kb":43,"lang":"be5 st5 to5 fe5 ho3 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"","loi":7,"luc":7626,"may":14.8,"ngay":43,"so":2996,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":5,"xong":false}
+-- Ngày 44 xuống đất, kho 31g 150đ, làng be5 st5 to5 fe5 ho3 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1847 việc: Hạ 28 quái (31 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=1889 việc: Gom 160 món gỗ, đá (7 m)
+  t=1892 việc:  (4 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 44 bắt đầu t=1942 kho 17g 146đ làng be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0  cấp 24
+   đêm 44 GIỮ ĐƯỢC sau 45s, lều 850/500, gục 0 lần
+NGAY {"cap":24,"cap_loai":{},"chon":"một lối","da":146,"dem":1,"do":180,"giay":142,"go":17,"kb":44,"lang":"be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 ","loai":"","loi":7,"luc":7719,"may":12.9,"ngay":44,"so":3499,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":5,"xong":false}
+-- Ngày 45 xuống đất, kho 17g 146đ, làng be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki2 sp3 fo0 br0 br0 he0 
+  t=1990 việc: Gom 170 món gỗ, đá (33 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=2027 việc: Hạ 28 quái (1 m)
+  t=2035 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   đêm 45 bắt đầu t=2089 kho 34g 219đ làng be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki3 sp3 fo0 br0 br0 he0  cấp 24
+   HẠ BOSS sau 69s, lều 190/500, gục 0 lần
+NGAY {"cap":24,"cap_loai":{},"chon":"một lối","da":219,"dem":0,"do":180,"giay":168,"go":34,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki3 sp3 fo0 br0 br0 he0 ","loai":"","loi":9,"luc":7719,"may":16.2,"ngay":45,"so":3898,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":5,"xong":false}
+TONG {"chon":{"D":4,"M":1,"R":5},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2157,"giay_may":211,"guc":0.0,"kieu":"A","ngay_cuoi":46,"seed":"23","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 45","vung":6}
+BOT KẾT THÚC ĐẠT: tới hết ngày 45
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BOT bắt đầu kiểu=A (thám hiểm) seed=23 từ=46 tới=55 công tắc=all econ_today=true
+-- Ngày 46 xuống đất, kho 34g 219đ, làng be5 st5 to5 fe5 ho4 pe4 lu4 qu4 ki3 sp3 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 46 bắt đầu t=101 kho 37g 73đ làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 25
+   đêm 46 GIỮ ĐƯỢC sau 56s, lều 317/500, gục 0 lần
+NGAY {"cap":25,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":73,"dem":1,"do":180,"giay":159,"go":37,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":10,"luc":7751,"may":16.7,"ngay":46,"so":4466,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 47 xuống đất, kho 37g 73đ, làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=166 việc: Hạ 4 lợn rừng (2 m)
+  t=176 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 47 bắt đầu t=258 kho 42g 108đ làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 25
+   đêm 47 GIỮ ĐƯỢC sau 43s, lều 850/500, gục 0 lần
+NGAY {"cap":25,"cap_loai":{"danger":"R","safe":"M"},"chon":"danger","da":108,"dem":1,"do":180,"giay":143,"go":42,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":3,"luc":7999,"may":12.9,"ngay":47,"so":4699,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 48 xuống đất, kho 2g 68đ, làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=311 việc: Hạ 15 quái (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=318 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 48 bắt đầu t=391 kho 71g 146đ làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 25
+   đêm 48 GIỮ ĐƯỢC sau 44s, lều 706/500, gục 0 lần
+NGAY {"cap":26,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":146,"dem":1,"do":190,"giay":134,"go":71,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":5,"luc":8481,"may":13.6,"ngay":48,"so":5247,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 49 xuống đất, kho 31g 106đ, làng be5 st5 to5 fe5 ho4 pe4 lu4 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=447 việc: Hạ 4 lợn rừng (18 m)
+  t=453 việc:  (7 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 49 bắt đầu t=558 kho 17g 105đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 26
+   đêm 49 GIỮ ĐƯỢC sau 47s, lều 850/500, gục 0 lần
+NGAY {"cap":26,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":105,"dem":1,"do":200,"giay":169,"go":17,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"M","loi":6,"luc":8714,"may":16.2,"ngay":49,"so":5599,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 50 xuống đất, kho 11g 45đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=622 việc: Ghé quầy lái buôn (18 m)
+  t=627 việc:  (3 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 50 bắt đầu t=724 kho 180g 42đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 26
+   đêm 50 GIỮ ĐƯỢC sau 46s, lều 850/500, gục 0 lần
+NGAY {"cap":26,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":42,"dem":1,"do":200,"giay":165,"go":180,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"M","loi":10,"luc":8714,"may":15.5,"ngay":50,"so":6240,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 51 xuống đất, kho 180g 42đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=779 việc: Hạ 15 quái (4 m)
+  t=791 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 51 bắt đầu t=876 kho 121g 18đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 26
+   đêm 51 GIỮ ĐƯỢC sau 49s, lều 338/500, gục 0 lần
+NGAY {"cap":27,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":18,"dem":1,"do":200,"giay":154,"go":121,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":14,"luc":9020,"may":15.5,"ngay":51,"so":6902,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 52 xuống đất, kho 121g 18đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=935 việc: Hạ 4 lợn rừng (3 m)
+  t=936 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 52 bắt đầu t=1023 kho 44g 17đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 27
+   đêm 52 GIỮ ĐƯỢC sau 50s, lều 242/500, gục 0 lần
+NGAY {"cap":27,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":17,"dem":1,"do":200,"giay":149,"go":44,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":18,"luc":9020,"may":14.9,"ngay":52,"so":7577,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 53 xuống đất, kho 44g 17đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=1086 việc: Hạ 4 lợn rừng (4 m)
+  t=1088 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 53 bắt đầu t=1178 kho 83g 49đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 27
+   đêm 53 GIỮ ĐƯỢC sau 52s, lều 458/500, gục 0 lần
+NGAY {"cap":28,"cap_loai":{"danger":"R","safe":"M"},"chon":"danger","da":49,"dem":1,"do":200,"giay":156,"go":83,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":21,"luc":9069,"may":15.3,"ngay":53,"so":8220,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 54 xuống đất, kho 83g 49đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=1241 việc: Hạ 15 quái (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+  t=1247 việc:  (5 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 54 bắt đầu t=1325 kho 31g 16đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 28
+   đêm 54 GIỮ ĐƯỢC sau 50s, lều 346/500, gục 0 lần
+NGAY {"cap":28,"cap_loai":{"danger":"M","safe":"R"},"chon":"safe","da":16,"dem":1,"do":200,"giay":145,"go":31,"kb":45,"lang":"be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 ","loai":"R","loi":24,"luc":9069,"may":24.5,"ngay":54,"so":8876,"thang":true,"thu":21,"thua":0,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+-- Ngày 55 xuống đất, kho 31g 16đ, làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0 
+  t=1387 việc: Ghé quầy lái buôn (1 m)
+  t=1392 việc: Hạ 4 lợn rừng (3 m)
+  t=1400 việc:  (8 m)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _open (res://scripts/turtle/harvest.gd:65)
+       [1] hit (res://scripts/turtle/harvest.gd:84)
+       [2] _chop (res://scripts/turtle/turtle_world.gd:837)
+       [3] _work (res://scripts/turtle/turtle_world.gd:832)
+       [4] _hunting (res://scripts/turtle/turtle_world.gd:795)
+       [5] _physics_process (res://scripts/turtle/turtle_world.gd:773)
+   đêm 55 bắt đầu t=1457 kho 70g 178đ làng be5 st5 to5 fe5 ho4 pe4 lu5 qu5 ki3 sp3 fo0 br0 br0 he0  cấp 28
+   đêm 55 THUA sau 52s, lều 0/500, gục 0 lần
+NGAY {"cap":28,"cap_loai":{"danger":"A","safe":"M"},"chon":"safe","da":178,"dem":1,"do":200,"giay":133,"go":70,"kb":45,"lang":"be5! st5! to5! fe5! ho4! pe4! lu5! qu5! ki3! sp3! fo0 br0 br0 he0 ","loai":"M","loi":26,"luc":5372,"may":25.1,"ngay":55,"so":9362,"thang":false,"thu":21,"thua":1,"tre":0,"vk_bac":8,"vk_chinh":"rang 8.10","vung":6,"xong":true}
+TONG {"chon":{"M":3,"R":7},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1510,"giay_may":171,"guc":0.0,"kieu":"A","ngay_cuoi":56,"seed":"23","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 55","vung":6}
+BOT KẾT THÚC ĐẠT: tới hết ngày 55

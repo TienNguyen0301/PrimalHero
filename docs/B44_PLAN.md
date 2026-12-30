@@ -6,6 +6,24 @@ Roadmap đã chốt: B4.3 → **B4.4** → B4.5 → ALPHA 1 → góp ý → B4.6
 
 **Điều kiện vào:** batch ổn định B4.3.2 (F-4323A-05, F-4323A-06, F-4324-01) được reviewer nghiệm thu. **Đã đạt ngày 30/12/2026** (source được chấp thuận; tiêu chí bot 12/12 chuyển sang cổng B4.5).
 
+## 0. Trạng thái (30/12/2026)
+
+Chi tiết: [báo cáo B4.4 + B4.5](B44_B45_BAO_CAO.md).
+
+| Gói | Trạng thái |
+|---|---|
+| G1 | **Xong**, gồm cả `Lambda … freed` và phục hồi `.tmp` |
+| G2 | Kịch bản và bản thử nội bộ xong ([kịch bản](B44_KICH_BAN_CHOI_TAY.md)). **Chờ người chơi** |
+| G3 | Chờ kết quả G2 |
+| G4 | Phần máy quét được: **xong** ở 6 cỡ màn. Cỡ nút, màu nút, tai thỏ iOS: chờ người chơi và thiết bị |
+| G5 | Script đo xong, đã thử trên máy bàn (44–67 FPS). **CHƯA KIỂM** trên máy thật (D3 chưa chọn máy) |
+| G6 | Chờ file âm thanh ([danh sách](AM_THANH_CON_THIEU.md)), không chặn việc khác |
+| G7 | **Chưa làm**, chờ G2, G5 và chủ dự án |
+| G8 | Công cụ kiểm gói xong, chạy đạt với công tắc tắt. Làm lại sau G7 |
+| G9 | Lần 1 xong (công tắc tắt). Lần 2 sau G7 |
+
+Bảng dưới là hiện trạng lúc lập kế hoạch, trước khi sửa.
+
 ## 1. Hiện trạng liên quan (FACT)
 
 | Việc | Hiện trạng | Dẫn chứng |

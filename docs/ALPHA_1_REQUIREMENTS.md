@@ -36,7 +36,7 @@ Công cụ debug và mô phỏng giữ lại cho nội bộ, **tách hẳn** kh�
 - Quảng cáo tạo tài nguyên (rương gỗ miễn phí, nhân đôi đồ dân gom): **đã tắt** ở B4.3.2.1. Giữ ba chỗ cứu nguy giả lập, một lần mỗi ngày trong game. Khi triển khai thật, hai chỗ kia tính theo ngày UTC (MD-38, duyệt 30/12/2026).
 - Bản lưu hỏng hoặc của phiên bản mới hơn: **đã sửa** ở B4.3.2.0, không còn bị ghi đè (MD-37).
 - Cửa hàng: 1 rương gỗ mua, 10 gỗ, 10 đá mỗi ngày trong game từ B4.3.2.1, là **thông số thử nghiệm Alpha** (MD-30, MD-40, duyệt 30/12/2026).
-- **Cổng cân bằng chưa đạt:** bot bốn kiểu × ba seed phải 12/12 tới ngày 55 và không quá 5 lần thua tại một đêm; hiện 11/12. Đây là cổng của [B4.5](B45_PLAN.md).
+- **Cổng cân bằng chưa đạt:** bot bốn kiểu × ba seed phải 12/12 tới ngày 55 và không quá 5 lần thua tại một đêm; đo lại trên source B4.4 cuối (30/12/2026) vẫn 11/12, C seed 23 thua 6 lần liền ở trùm ngày 25 ([báo cáo](B44_B45_BAO_CAO.md) mục 8). Đây là cổng của [B4.5](B45_PLAN.md).
 - Bản thử nội bộ của B4.4 (bật bốn công tắc) **không phải** bản Alpha, không gửi leader.
 
 ## 5. Kiểm trước khi gửi (đã duyệt 29/12/2026)

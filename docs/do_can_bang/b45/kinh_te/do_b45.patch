@@ -1,0 +1,296 @@
+diff --git a/game/scripts/turtle/tribe.gd b/game/scripts/turtle/tribe.gd
+index 589ff22..612f5cc 100644
+--- a/game/scripts/turtle/tribe.gd
++++ b/game/scripts/turtle/tribe.gd
+@@ -302,7 +302,7 @@ static func need(id: String) -> Dictionary:  # giá của việc kế tiếp ở
+ 	if broken(id):
+ 		var o := price(id, lv(id))
+ 		for k: String in o:
+-			o[k] = ceili(int(o[k]) * float(Data.buildings.repair))
++			o[k] = ceili(int(o[k]) * (0.10 if pa == "P1b" else float(Data.buildings.repair)))
+ 		return o
+ 	if forging(id): return forge_price()
+ 	return {} if lv(id) >= max_lv() else price(id, lv(id) + 1)
+@@ -344,12 +344,52 @@ static func give(id: String) -> String:  # góp một món từ kho; trả "done
+ 	Progress.weapons_changed.emit(); Progress.stats_changed.emit()
+ 	return "done"
+ 
++# B45 ĐO (chỉ cây b45/kinh_te): phương án giảm gánh sửa. "P0" = luật hiện tại
++static var pa := "P0"
++const TRAN_SUA := {"wood": 150, "stone": 110}  # P3
++const DAN_SUA := ["bench", "forge", "tower", "fence", "home", "spire", "bronze", "lumber", "quarry", "store", "pen", "kitchen", "brick", "heart"]  # P4b
++
+ static func wreck() -> void:  # thua đêm: mọi công trình hỏng, không tụt cấp
+-	for id: String in Data.buildings.items:
+-		if lv(id) > 0:
+-			st(id).broken = true; st(id).paid = {}
++	if pa == "P2nua": _hong_nua()
++	else:
++		for id: String in Data.buildings.items:
++			if lv(id) > 0 and not (pa == "P5" and broken(id)):  # P5: nhà đang sửa dở giữ phần đã góp
++				st(id).broken = true; st(id).paid = {}
++	if pa == "P3": _tran_gia()
+ 	Progress.weapons_changed.emit()
+ 
++static func _hong_nua() -> void:  # P2nửa: một nửa (làm tròn lên) số nhà đang lành; nhà đang hỏng mất phần góp dở như cũ
++	var moi: Array = []
++	for id: String in Data.buildings.items:
++		if broken(id): st(id).paid = {}
++		elif lv(id) > 0: moi.append(id)
++	var r := RandomNumberGenerator.new(); r.seed = hash([day(), int(Progress.s.stats.kills)])
++	for i in ceili(moi.size() / 2.0):
++		var id: String = moi.pop_at(r.randi_range(0, moi.size() - 1)); st(id).broken = true; st(id).paid = {}
++
++static func _tran_gia() -> void:  # P3: cả làng sửa không quá trần; phần vượt coi như dân góp sẵn (dùng trường paid có sẵn, không thêm trường lưu)
++	var tong := {}; var ds: Array = Data.buildings.items.keys().filter(func(q: String) -> bool: return broken(q))
++	for id: String in ds:
++		st(id).paid = {}
++		var n := need(id)
++		for k: String in n: tong[k] = int(tong.get(k, 0)) + int(n[k])
++	var cong := {}
++	for id: String in ds:  # chia theo số cộng dồn để tổng còn phải trả đúng bằng trần
++		var n := need(id); var p := {}
++		for k: String in n:
++			var t := int(tong[k]); var c := int(TRAN_SUA.get(k, t)); var truoc := int(cong.get(k, 0)); cong[k] = truoc + int(n[k])
++			if t > c:
++				var bot := int(n[k]) - (int(cong[k]) * c / t - truoc * c / t)
++				if bot > 0: p[k] = bot
++		st(id).paid = p
++		if left(id).is_empty(): st(id).broken = false; st(id).paid = {}
++
++static func dan_sua() -> void:  # P4b: mỗi sáng dân tự sửa hai nhà
++	var n := 0
++	for id: String in DAN_SUA:
++		if n < 2 and lv(id) > 0 and broken(id): st(id).broken = false; st(id).paid = {}; n += 1
++	if n > 0: Progress.weapons_changed.emit()
++
+ # --- dân làng: mỗi người một công trình, đúng nghề thì giúp nhiều hơn ---
+ static func people() -> Array: return Data.buildings.villagers.keys().filter(func(k: String) -> bool: return d().flags.has(k))
+ static func job_of(who: String) -> String: return d().jobs.get(who, "")
+diff --git a/game/scripts/turtle/turtle_world.gd b/game/scripts/turtle/turtle_world.gd
+index 4717350..47d1242 100644
+--- a/game/scripts/turtle/turtle_world.gd
++++ b/game/scripts/turtle/turtle_world.gd
+@@ -484,6 +484,7 @@ func fence_at(g: String, p: Vector3) -> Struct:
+ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở lại sau khi hạ trùm, chưa sang ngày
+ 	at = "back"; zone = "back"; _drop_hunt(); root = back; _doze(false); solids = _bsol; _fades = _bfade; tent.health.dead = false; tent.health.hp = tent.health.max_hp; tent.health.changed.emit()
+ 	if not first: Tasks.close_day(); Tribe.d().day = Tribe.day() + 1; Tribe.d().erase("prep")
++	if not first and Tribe.pa == "P4b": Tribe.dan_sua()
+ 	var prep := Tribe.prepping()
+ 	if prep: Tribe.set_prep("prep")
+ 	if not first: Data.trim()
+diff --git a/game/tests/bot_b4.gd b/game/tests/bot_b4.gd
+index 7f95e32..27a67cd 100644
+--- a/game/tests/bot_b4.gd
++++ b/game/tests/bot_b4.gd
+@@ -41,6 +41,26 @@ var _r_at := 0
+ var co_today := false
+ var co_kind := false
+ var doi_con := 0
++# ---- B45 ĐO: pa=P0|P1b|P2nua|P3|P4b|P5 (luật, trong tribe.gd), cl=S0|S1|S2|S12 (thói quen bot), kho=1 (ép Kho cấp 1, làng hỏng hết lúc nạp) ----
++var cl := "S0"
++var xay_khoa := ""
++var xay_t := 0.0
++var xay_tr := 0.0
++var xay_p := Vector3.ZERO
++var vi_cu := {"wood": 0, "stone": 0}  # mọi lần kho tăng là thu, giảm là chi
++var thu_vao := {"wood": 0, "stone": 0}
++var chi := {"wood": 0, "stone": 0}
++func _do_thu() -> void:
++	for k: String in vi_cu:
++		var c := Progress.have(k); chi[k] = int(chi[k]) + maxi(0, int(vi_cu[k]) - c); thu_vao[k] = int(thu_vao[k]) + maxi(0, c - int(vi_cu[k])); vi_cu[k] = c
++func _xay_roi() -> Array: return Data.buildings.order.filter(func(q: String) -> bool: return Tribe.lv(q) > 0)
++func _lang_so(duoi: String) -> void:  # số nhà hỏng, giá sửa còn lại, lực chiến
++	var o := {"wood": 0, "stone": 0}; var n := 0
++	for id: String in _xay_roi():
++		if Tribe.broken(id):
++			n += 1; var l := Tribe.left(id)
++			for k: String in l: o[k] = int(o.get(k, 0)) + int(l[k])
++	rec["hong" + duoi] = n; rec["sua_g" + duoi] = o.wood; rec["sua_d" + duoi] = o.stone; rec["luc" + duoi] = Progress.power()
+ 
+ func _ready() -> void:
+ 	process_mode = Node.PROCESS_MODE_ALWAYS
+@@ -63,10 +83,16 @@ func _ready() -> void:
+ 		Progress.s = SaveStore.validate(d.s); Progress._auto_equip(); streak = d.streak; dai_nhat = int(d.dai)
+ 	else:
+ 		Progress.s = SaveStore.fresh(); Progress.s.hero = "roc"
+-	Progress.s.settings.music = 0.0; Progress.s.settings.sfx = 0.0; seed(int(a.get("seed", "7")) * 1000 + tu)
++	Progress.s.settings.music = 0.0; Progress.s.settings.sfx = 0.0; seed(int(a.get("rng", a.get("seed", "7"))) * 1000 + tu)
++	Tribe.pa = String(a.get("pa", "P0")); cl = String(a.get("cl", "S0"))
++	if a.get("kho", "") == "1":
++		var p0 := Tribe.pa; Tribe.pa = "P0"; Tribe.wreck(); Tribe.pa = p0
++		if Tribe.lv("store") > 1: Tribe.st("store").lv = 1
++	for k: String in vi_cu: vi_cu[k] = Progress.have(k)
+ 	ms0 = Time.get_ticks_msec(); day_ms = ms0
+ 	print("BOT bắt đầu kiểu=%s (%s) seed=%s từ=%d tới=%d công tắc=%s econ_today=%s" % [kieu, cfg.ten, a.get("seed", "7"), tu, den, sw, co_today])
+ 	_start(); set_physics_process(true)
++	get_tree().physics_frame.connect(_do_thu)
+ 	tw.night_done.connect(_on_night)
+ 	tw.chapter_done.connect(func() -> void: streak.clear(); _chup(true))
+ 	_new_day()
+@@ -90,7 +116,8 @@ func _chon_loi() -> String:
+ # ---------------- sổ từng ngày ----------------
+ func _new_day() -> void:
+ 	cur_day = Tribe.day(); day_t0 = t; day_ms = Time.get_ticks_msec()
+-	rec = {"ngay": cur_day, "kb": Tribe.script_day(), "vung": Tribe.stage(), "cap_loai": {}, "chon": "", "loai": "", "xong": false, "thua": 0, "dem": 0, "tre": 0}
++	rec = {"ngay": cur_day, "kb": Tribe.script_day(), "vung": Tribe.stage(), "cap_loai": {}, "chon": "", "loai": "", "xong": false, "thua": 0, "dem": 0, "tre": 0, "kq": ""}
++	_lang_so("_s")  # sáng: sau mọi sửa tự động
+ 	rec["late0"] = late_n; had_chest = false; bo_ngay = 0; dich_cu = Vector3.INF
+ 	_sang()
+ 
+@@ -112,6 +139,8 @@ func _chup(win: bool) -> void:
+ 
+ func _on_night(win: bool, bn: bool) -> void:
+ 	_chup(win); rec.dem += 1
++	rec.kq += "1" if win else "0"; _lang_so("1")
++	if not win and not bn and not tw.siege_lost: rec["vo"] = true  # đêm thua làm hỏng làng
+ 	var key := "siege" if tw.siege_lost else ("boss%d" % Tribe.stage() if bn else "day%d" % Tribe.day())
+ 	if win: streak.clear(); return
+ 	rec.thua += 1; streak[key] = int(streak.get(key, 0)) + 1; dai_nhat = maxi(dai_nhat, int(streak[key]))
+@@ -120,6 +149,9 @@ func _on_night(win: bool, bn: bool) -> void:
+ 		xong_bot(false, "thua hơn %d lần liền ở %s" % [THUA_LIEN, key])
+ 
+ func _ghi_ngay() -> void:
++	rec["thu_g"] = int(thu_vao.wood); rec["thu_d"] = int(thu_vao.stone); thu_vao = {"wood": 0, "stone": 0}
++	rec["chi_g"] = int(chi.wood); rec["chi_d"] = int(chi.stone); chi = {"wood": 0, "stone": 0}
++	rec["kho"] = Tribe.cap(); rec["kho_lv"] = Tribe.lv("store")
+ 	rec["giay"] = int(t - day_t0); rec["may"] = snappedf((Time.get_ticks_msec() - day_ms) / 1000.0, 0.1); rec.tre = late_n - int(rec.late0); rec.erase("late0")
+ 	if not rec.has("go"): _chup(true)
+ 	if rec.loai != "": chon_n[rec.loai] = int(chon_n.get(rec.loai, 0)) + 1
+@@ -143,6 +175,7 @@ func xong_bot(win: bool, why: String) -> void:
+ func _process(d: float) -> void:
+ 	super(d)
+ 	if finished or tw == null or not is_instance_valid(tw): return
++	if tw.cyc.phase == DayCycle.P.NIGHT and not rec.has("luc0"): _lang_so("0")
+ 	if tw.cyc.phase == DayCycle.P.NIGHT: cho_sang = Tribe.day()
+ 	if cho_sang >= 0 and (Tribe.day() != cho_sang or tw.cyc.phase == DayCycle.P.NIGHT): cho_sang = -1 if Tribe.day() != cho_sang else cho_sang
+ 	if cho_sang >= 0 and Tribe.prep_state() == "prep": cho_sang = -1  # thua trùm rồi chọn chuẩn bị thêm: về sáng CÙNG ngày, không có ngày mới để chờ
+@@ -158,6 +191,10 @@ func _process(d: float) -> void:
+ 	if (Time.get_ticks_msec() - day_ms) / 1000.0 > float(a.get("day_real", "900")): _treo("một ngày quá %s giây máy" % a.get("day_real", "900"))
+ 
+ func _treo(why: String) -> void:
++	var vv := _viec_xay(); var pp := tw.player.global_position
++	if not is_inside_tree(): return
++	print("CHAN DOAN2 time_scale=%s cho=%d duong=%s goal=%s vel=%s mid_loose=%s solid_o=%s gan=%s r=%s rat=%d tick=%d" % [Engine.time_scale, g._wait.size(), str(tw.guide.path(pp, tw.plot_pos(vv))).left(200) if vv != "" else "-", _di(pp, tw.plot_pos(vv)) if vv != "" else pp, tw.player.velocity, tw.loose(pp), tw.guide._grid.is_point_solid(tw.guide._cell(pp)), str(tw.folk.keys().map(func(k: String) -> String: return "%s:%.1f" % [k, tw.folk[k].n.global_position.distance_to(pp)])), str(_r).left(120), _r_at, tw._tick])
++	print("CHAN DOAN busy=%s in_t=%.2f give_t=%.2f aside=%s ham=%s paused=%s left=%.1f cho_sang=%d cur=%d viec=%s cach=%.2f nv_pp=%s dead=%s inp=%s prep=%s trong_ngay=%s beast=%s/%s fade=%s" % [tw._busy, tw._in_t, tw._give_t, tw._aside, str(tw.ham.get("id", "-")), get_tree().paused, tw.cyc.left, cho_sang, cur_day, _viec_xay(), tw.player.global_position.distance_to(tw.plot_pos(_viec_xay())) if _viec_xay() != "" else -1.0, tw.player.is_physics_processing(), tw.player.health.dead, tw.player.move_input, Tribe.prep_state(), JSON.stringify(Tribe.d().today).left(80), tw._bid, Beast.id(), str(g.get("_fading"))])
+ 	print("BOT TREO %s: ngày %d pha %d ở %s, màn %s, vị trí %s, chỉ dẫn %s, kho %s, làng %s" % [why, Tribe.day(), tw.cyc.phase, tw.at, g.open.get_script().resource_path if g.open else "-", tw.player.global_position.snappedf(0.1), tw.guide.goal.get("text", ""), _vi(), _lang()])
+ 	xong_bot(false, why)
+ 
+@@ -200,7 +237,12 @@ func _spend() -> void:  # không quà ngày, không cửa hàng. Vũ khí ưa n
+ 	paid += g0 - Progress.have("gold")
+ 
+ func _viec_xay() -> String:  # ô nên bỏ đồ vào: sửa nhà hỏng, rồi danh sách dồn trước của kiểu, rồi thứ tự chung (bot_rua._o_xay)
+-	for id: String in SUA_TRUOC + Data.buildings.order.filter(func(q: String) -> bool: return not q in SUA_TRUOC):
++	var truoc: Array = SUA_TRUOC
++	if cl in ["S1", "S12"]:  # bàn chế tạo trước hết
++		truoc = ["bench", "fence", "tower", "spire", "bronze"]
++		if Tribe.broken("bench") and tw.has_plot("bench") and Tribe.shown("bench") and Tribe.can_give("bench") != "": return "bench"
++	if cl in ["S2", "S12"] and tw.has_plot("store") and Tribe.shown("store") and (Tribe.broken("store") or Tribe.lv("store") < mini(3, Tribe.max_lv())) and Tribe.can_give("store") != "": return "store"
++	for id: String in truoc + Data.buildings.order.filter(func(q: String) -> bool: return not q in truoc):
+ 		if Tribe.broken(id) and tw.has_plot(id) and Tribe.shown(id) and Tribe.can_give(id) != "": return id
+ 	for q: Array in cfg.xay:
+ 		var id: String = q[0]
+@@ -239,7 +281,12 @@ func _goal(w: World, p: Player) -> Vector3:
+ 					if Beast.id() != b and tw.can_rearrange(): doi_con = cur_day; tw.swap_beast(b); return pos
+ 					break
+ 		var id := _viec_xay()
+-		if id != "": return _di(pos, tw.plot_pos(id)) if pos.distance_to(tw.plot_pos(id)) > 0.6 else pos
++		if id != "":  # đứng nguyên một chỗ 120 giây trên lưng, kho không đổi: ghi chẩn đoán rồi bỏ ô đó trong ngày
++			var kx := "%d %s %d %d" % [cur_day, id, Progress.have("wood"), Progress.have("stone")]
++			if kx != xay_khoa or pos.distance_to(xay_p) > 0.5 or t - xay_tr > 1.0: xay_khoa = kx; xay_p = pos; xay_t = t
++			xay_tr = t
++			if t - xay_t >= 120.0 and a.has("chan"): _treo("đứng 120 giây một chỗ"); return pos
++			if t - xay_t < 120.0: return _di(pos, tw.plot_pos(id)) if pos.distance_to(tw.plot_pos(id)) > 0.6 else pos
+ 		if ph == DayCycle.P.DAY and tw.cyc.left < 45.0:
+ 			if tw.near_spot == "bell": g.show_screen("bell")
+ 			return _di(pos, TurtleWorld.BACK + Vector3(1.4, 0, -3.0))
+diff --git a/game/tests/test_b45.gd b/game/tests/test_b45.gd
+new file mode 100644
+index 0000000..c1d6da2
+--- /dev/null
++++ b/game/tests/test_b45.gd
+@@ -0,0 +1,72 @@
++extends Node
++## B45 đo: mỗi phương án sửa chữa làm đúng điều nó nói; P0 trùng từng số với luật gốc (tests/_tribe_goc.gd).
++var n := 0
++var fails := 0
++var goc: GDScript
++
++func ok(c: bool, t: String) -> void:
++	n += 1
++	if not c: fails += 1; print("HONG ", t)
++
++func _lang_ngau(r: RandomNumberGenerator) -> Dictionary:  # làng ngẫu nhiên: cấp, hỏng, phần góp dở
++	var b := {}
++	for id: String in Data.buildings.items:
++		var lv := r.randi_range(0, 5)
++		var q := {"lv": lv, "paid": {}, "broken": lv > 0 and r.randf() < 0.35}
++		if lv > 0 and r.randf() < 0.4: q.paid = {"wood": r.randi_range(1, 6)}
++		b[id] = q
++	return b
++func _dat(b: Dictionary) -> void: Progress.s.rua.build = b.duplicate(true)
++func _chup() -> String:
++	var o := []
++	for id: String in Data.buildings.items: o.append([id, Tribe.lv(id), Tribe.broken(id), Tribe.st(id).paid, Tribe.need(id), Tribe.left(id)])
++	return JSON.stringify(o)
++func _chup_goc() -> String:
++	var o := []
++	for id: String in Data.buildings.items: o.append([id, goc.call("lv", id), goc.call("broken", id), goc.call("st", id).paid, goc.call("need", id), goc.call("left", id)])
++	return JSON.stringify(o)
++func _con() -> Dictionary:
++	var o := {"wood": 0, "stone": 0}
++	for id: String in Data.buildings.items:
++		if Tribe.broken(id):
++			var l := Tribe.left(id)
++			for k: String in l: o[k] += int(l[k])
++	return o
++func _hong() -> Array: return Data.buildings.items.keys().filter(func(q: String) -> bool: return Tribe.broken(q))
++
++func _ready() -> void:
++	Progress.mode = "rua"; Progress.store = SaveStore.new("user://test_b45.json"); Progress.s = SaveStore.fresh()
++	goc = load("res://tests/_tribe_goc.gd")
++	var r := RandomNumberGenerator.new(); r.seed = 45
++	var so := {"p0": 0, "p1b": 0, "nua": 0, "p3": 0, "p3cham": 0, "p4b": 0, "p5": 0}
++	for lan in 300:
++		var b := _lang_ngau(r); Progress.s.rua.day = r.randi_range(2, 55); Progress.s.stats.kills = r.randi_range(0, 9999)
++		# P0: trước và sau đêm thua đều y hệt bản gốc
++		Tribe.pa = "P0"; _dat(b); var a0 := _chup(); var a1 := _chup_goc(); Tribe.wreck(); var s0 := _chup()
++		_dat(b); goc.call("wreck"); var s1 := _chup_goc()
++		ok(a0 == a1 and s0 == s1, "lượt %d: P0 khác bản gốc" % lan); so.p0 += 1
++		var hong0 := _con(); var nha0 := _hong()
++		# P1b: cùng nhà hỏng, giá = 10% giá cấp hiện tại
++		Tribe.pa = "P1b"; _dat(b); Tribe.wreck(); var dung := _hong() == nha0
++		for id: String in _hong():
++			var p := Tribe.price(id, Tribe.lv(id))
++			for k: String in p: dung = dung and int(Tribe.need(id)[k]) == ceili(int(p[k]) * 0.10)
++		ok(dung, "lượt %d: P1b sai giá" % lan); so.p1b += 1
++		# P2nửa: hỏng thêm đúng nửa (làm tròn lên) số nhà đang lành
++		Tribe.pa = "P2nua"; _dat(b); var cu := _hong(); var lanh: Array = Data.buildings.items.keys().filter(func(q: String) -> bool: return Tribe.lv(q) > 0 and not Tribe.broken(q)); Tribe.wreck()
++		var moi: Array = _hong().filter(func(q: String) -> bool: return not q in cu)
++		ok(moi.size() == ceili(lanh.size() / 2.0) and cu.all(func(q: String) -> bool: return Tribe.broken(q) and Tribe.st(q).paid.is_empty()), "lượt %d: P2nửa hỏng %d/%d" % [lan, moi.size(), lanh.size()]); so.nua += 1
++		# P3: còn phải trả = min(giá đầy đủ, trần)
++		Tribe.pa = "P3"; _dat(b); Tribe.wreck(); var c := _con()
++		ok(c.wood == mini(hong0.wood, 150) and c.stone == mini(hong0.stone, 110), "lượt %d: P3 còn %s, đầy đủ %s" % [lan, c, hong0]); so.p3 += 1
++		if hong0.wood > 150: so.p3cham += 1
++		# P4b: thua như P0, sáng ra dân sửa đúng hai nhà theo thứ tự
++		Tribe.pa = "P4b"; _dat(b); Tribe.wreck(); var w := _chup() == s0; var ds: Array = Tribe.DAN_SUA.filter(func(q: String) -> bool: return Tribe.broken(q)); Tribe.dan_sua()
++		ok(w and _hong().size() == ds.size() - mini(2, ds.size()) and ds.slice(0, 2).all(func(q: String) -> bool: return not Tribe.broken(q)), "lượt %d: P4b" % lan); so.p4b += 1
++		# P5: nhà đang hỏng giữ phần góp; nhà lành hỏng như P0
++		Tribe.pa = "P5"; _dat(b); Tribe.wreck(); var d5 := _hong() == nha0
++		for id: String in _hong(): d5 = d5 and Tribe.st(id).paid == (b[id].paid if b[id].broken else {})
++		ok(d5, "lượt %d: P5" % lan); so.p5 += 1
++	Tribe.pa = "P0"
++	print("B45 số ca: %s" % so)
++	print("B45: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
+diff --git a/game/tests/test_b45.tscn b/game/tests/test_b45.tscn
+new file mode 100644
+index 0000000..8b768d4
+--- /dev/null
++++ b/game/tests/test_b45.tscn
+@@ -0,0 +1,6 @@
++[gd_scene load_steps=2 format=3]
++
++[ext_resource type="Script" path="res://tests/test_b45.gd" id="1"]
++
++[node name="TestB45" type="Node"]
++script = ExtResource("1")

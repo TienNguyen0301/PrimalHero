@@ -1,0 +1,55 @@
+diff -ru a/game/data/weapons.json b/game/data/weapons.json
+--- a/game/data/weapons.json	2026-12-30 15:30:34.566518720 +0700
++++ b/game/data/weapons.json	2026-12-30 15:30:34.935482985 +0700
+@@ -486,7 +486,8 @@
+      "radius": 0.7,
+      "element": "fire",
+      "cloud": 2.5,
+-     "gas": "burn"
++     "gas": "burn",
++     "chain": 2
+     },
+     {
+      "name": "Ná Mặt Nạ",
+@@ -498,7 +499,8 @@
+      "desc": "Bắn sỏi từng con, nhịp nhanh. Bắn kèm viên ngọc tự tìm quái",
+      "shot": "pr_ball_7",
+      "radius": 0.7,
+-     "jade": 1
++     "jade": 1,
++     "chain": 2
+     },
+     {
+      "name": "Ná Cụ Rùa",
+@@ -716,7 +718,8 @@
+      "radius": 0.7,
+      "element": "fire",
+      "cloud": 2.5,
+-     "gas": "burn"
++     "gas": "burn",
++     "chain": 2
+     },
+     {
+      "name": "Cung Trăng Ngọc",
+@@ -728,7 +731,8 @@
+      "desc": "Bắn nhanh, tên bay xa. Bắn kèm viên ngọc tự tìm quái",
+      "shot": "pr_arrow_7",
+      "radius": 0.7,
+-     "jade": 1
++     "jade": 1,
++     "chain": 2
+     },
+     {
+      "name": "Cung Hươu Thần",
+diff -ru a/tools/vu_khi.py b/tools/vu_khi.py
+--- a/tools/vu_khi.py	2026-12-30 15:30:34.563774954 +0700
++++ b/tools/vu_khi.py	2026-12-30 15:30:34.621344653 +0700
+@@ -38,7 +38,7 @@
+     "blow": ["Ống Tre", "Ống Xương Rỗng", "Ống Nấm Băng", "Ống Sét Cóc", "Ống Khói Lửa", "Ống Lưu Huỳnh", "Ống Sáo Cổ", "Ống Rồng Sấm"],
+     "rang": ["Boomerang Gỗ", "Boomerang Xương", "Boomerang Băng", "Boomerang Rìu Sấm", "Boomerang Cánh Lửa", "Boomerang Lưỡi Núi", "Boomerang Nhật Thực", "Boomerang Tê Tê"],
+ }
+-GIU = {("sling", 5): {"chain": 2}, ("bow", 5): {"chain": 2}}  # hiệu ứng bậc trước giữ lại một phần (B3.2 D4); bậc 7 giữ bán kính nổ của bậc 6 (D3) nằm ngay trong SETS
++GIU = {("sling", 5): {"chain": 2}, ("bow", 5): {"chain": 2}, ("sling", 6): {"chain": 2}, ("bow", 6): {"chain": 2}, ("sling", 7): {"chain": 2}, ("bow", 7): {"chain": 2}}  # hiệu ứng bậc trước giữ lại một phần (B3.2 D4); bậc 7 giữ bán kính nổ của bậc 6 (D3) nằm ngay trong SETS
+ SHOT = {"sling": "pr_ball", "bow": "pr_arrow", "xbow": "pr_bolt", "blow": "pr_dart"}  # lao và boomerang bay chính nó
+ WAY = {"sling": "Bắn sỏi từng con, nhịp nhanh", "spear": "Cắm xuống, đau cả vùng", "bow": "Bắn nhanh, tên bay xa", "xbow": "Chậm mà nặng, hất văng cả đám", "rang": "Bay vòng, trúng cả lúc đi lẫn lúc về", "blow": "Phi tiêu độc, ngấm cả bầy"}
+ 
