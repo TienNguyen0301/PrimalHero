@@ -1,0 +1,110 @@
+== bảng theo đoạn (moi = gộp v3+v4+end seed mới)
+v3   N1 lượt  12 đêm  120 kẹt  2 [5-45%] thắng  85.8% [10-100] chuỗi max  7 <=3:  83% thua/1đêm max 6 lực   3545 thu 136/117 chi 136/114 tồn  32/ 54 ngày còn hỏng 8%
+v3   N2 lượt  12 đêm  125 kẹt  0 [0-24%] thắng  91.1% [33-100] chuỗi max  6 <=3:  92% thua/1đêm max 5 lực   3668 thu 149/133 chi 150/127 tồn  33/ 65 ngày còn hỏng 9%
+v3   N3 lượt  12 đêm  120 kẹt  2 [5-45%] thắng  88.3% [30-100] chuỗi max  7 <=3:  83% thua/1đêm max 6 lực   3604 thu 138/125 chi 139/123 tồn  29/ 57 ngày còn hỏng 3%
+v3   N4 lượt  12 đêm  125 kẹt  0 [0-24%] thắng  91.4% [38-100] chuỗi max  4 <=3:  92% thua/1đêm max 3 lực   3683 thu 150/133 chi 150/129 tồn  31/ 60 ngày còn hỏng 9%
+v4   N1 lượt  10 đêm  107 kẹt  0 [0-28%] thắng  85.9% [53-100] chuỗi max  5 <=3:  80% thua/1đêm max 5 lực   7161 thu 162/167 chi 152/139 tồn  42/188 ngày còn hỏng 22%
+v4   N2 lượt  10 đêm  104 kẹt  0 [0-28%] thắng  87.3% [60-100] chuỗi max  4 <=3:  90% thua/1đêm max 3 lực   7183 thu 165/171 chi 153/140 tồn  46/199 ngày còn hỏng 22%
+v4   N3 lượt  10 đêm  106 kẹt  0 [0-28%] thắng  91.3% [70-100] chuỗi max  4 <=3:  90% thua/1đêm max 4 lực   7301 thu 163/180 chi 153/148 tồn  55/199 ngày còn hỏng 13%
+v4   N4 lượt  10 đêm  100 kẹt  0 [0-28%] thắng  90.0% [30-100] chuỗi max  4 <=3:  90% thua/1đêm max 1 lực   7190 thu 169/179 chi 156/147 tồn  51/196 ngày còn hỏng 16%
+end  N1 lượt  20 đêm  200 kẹt  0 [0-16%] thắng  74.5% [10-100] chuỗi max  8 <=3:  80% thua/1đêm max 1 lực   9632 thu 164/117 chi 166/136 tồn  41/173 ngày còn hỏng 30%
+end  N2 lượt  20 đêm  200 kẹt  0 [0-16%] thắng  73.0% [10-100] chuỗi max  6 <=3:  80% thua/1đêm max 1 lực   9647 thu 176/126 chi 175/146 tồn  48/177 ngày còn hỏng 33%
+end  N3 lượt  10 đêm  100 kẹt  0 [0-28%] thắng  72.0% [20-100] chuỗi max  6 <=3:  80% thua/1đêm max 1 lực   9661 thu 179/134 chi 178/143 tồn  56/211 ngày còn hỏng 32%
+end  N4 lượt  20 đêm  200 kẹt  0 [0-16%] thắng  74.5% [10-100] chuỗi max  7 <=3:  80% thua/1đêm max 1 lực   9696 thu 184/138 chi 182/143 tồn  57/234 ngày còn hỏng 28%
+c11  N1 lượt   6 đêm   54 kẹt  1 [3-56%] thắng  67.6% [0-88] chuỗi max 12 <=3:  83% thua/1đêm max 6 lực   5821 thu 169/224 chi 186/209 tồn 148/ 12 ngày còn hỏng 26%
+c11  N2 lượt   6 đêm   53 kẹt  1 [3-56%] thắng  65.2% [50-78] chuỗi max  6 <=3:  67% thua/1đêm max 6 lực   5921 thu 213/224 chi 215/211 tồn 134/  7 ngày còn hỏng 38%
+c11  N3 lượt   6 đêm   55 kẹt  0 [0-39%] thắng  64.0% [25-100] chuỗi max  6 <=3:  50% thua/1đêm max 5 lực   5681 thu 176/203 chi 185/188 tồn 126/  6 ngày còn hỏng 31%
+c11  N4 lượt   6 đêm   54 kẹt  2 [10-70%] thắng  67.1% [25-100] chuỗi max  7 <=3:  67% thua/1đêm max 6 lực   5894 thu 196/239 chi 203/229 tồn 163/  6 ngày còn hỏng 26%
+c23  N1 lượt   6 đêm   60 kẹt  6 [61-100%] thắng  26.7% [20-30] chuỗi max  7 <=3:   0% thua/1đêm max 6 lực   1774 thu  83/ 22 chi  85/ 24 tồn   0/  0 ngày còn hỏng 73%
+c23  N2 lượt   6 đêm   50 kẹt  0 [0-39%] thắng  62.5% [50-75] chuỗi max  3 <=3: 100% thua/1đêm max 2 lực   2128 thu 148/ 94 chi 147/ 92 tồn  11/ 18 ngày còn hỏng 77%
+c23  N3 lượt   6 đêm   60 kẹt  6 [61-100%] thắng  30.0% [20-40] chuỗi max  7 <=3:   0% thua/1đêm max 6 lực   1873 thu  77/ 22 chi  79/ 24 tồn   0/  0 ngày còn hỏng 43%
+c23  N4 lượt   6 đêm   52 kẹt  0 [0-39%] thắng  63.1% [33-88] chuỗi max  4 <=3:  83% thua/1đêm max 3 lực   2178 thu 150/ 99 chi 150/ 96 tồn  13/ 17 ngày còn hỏng 62%
+moi  N1 lượt  42 đêm  427 kẹt  2 [1-16%] thắng  80.4% [10-100] chuỗi max  8 <=3:  81% thua/1đêm max 6 lực   7304 thu 156/129 chi 154/131 tồn  39/143 ngày còn hỏng 22%
+moi  N2 lượt  42 đêm  429 kẹt  0 [0-8%] thắng  81.6% [10-100] chuỗi max  6 <=3:  86% thua/1đêm max 5 lực   7352 thu 166/138 chi 163/139 tồn  43/150 ngày còn hỏng 24%
+moi  N3 lượt  32 đêm  326 kẹt  2 [2-20%] thắng  84.2% [20-100] chuỗi max  7 <=3:  84% thua/1đêm max 6 lực   6652 thu 159/145 chi 156/137 tồn  45/150 ngày còn hỏng 15%
+moi  N4 lượt  42 đêm  425 kẹt  0 [0-8%] thắng  83.0% [10-100] chuỗi max  7 <=3:  86% thua/1đêm max 3 lực   7382 thu 171/146 chi 167/140 tồn  48/175 ngày còn hỏng 20%
+
+== câu hỏi chính (seed mới, tầng có đủ bốn nhóm; dương = giảm; p một phía; KTC 95% bootstrap theo chuỗi; ngưỡng p<0,025)
+-- kẹt: 32 tầng, 128 lượt (đơn vị điểm %)
+   ô: N1=6.25  N2=0.00  N3=6.25  N4=0.00
+   luật P1b        +0.00 KTC [+0.00; +0.00] p=0.7491 (nhạy: trộn trong cùng yếu tố kia p=1.0000)
+   chiến lược S12  +6.25 KTC [+0.00; +19.23] p=0.0268 (nhạy: trộn trong cùng yếu tố kia p=0.0609)
+   tương tác (N4-N3)-(N2-N1) +0.00 KTC [+0.00; +0.00]
+-- tỷ lệ thua: 32 tầng, 128 lượt (đơn vị điểm %)
+   ô: N1=17.54  N2=15.73  N3=15.84  N4=14.48
+   luật P1b        +1.48 KTC [-1.70; +4.32] p=0.2088 (nhạy: trộn trong cùng yếu tố kia p=0.1937)
+   chiến lược S12  +1.59 KTC [-1.72; +6.15] p=0.1942 (nhạy: trộn trong cùng yếu tố kia p=0.1875)
+   tương tác (N4-N3)-(N2-N1) +0.45 KTC [-5.69; +6.81]
+-- chuỗi thua: 32 tầng, 128 lượt
+   ô: N1=1.47  N2=1.22  N3=1.38  N4=0.91
+   luật P1b        +0.20 KTC [-0.13; +0.53] p=0.1458 (nhạy: trộn trong cùng yếu tố kia p=0.1187)
+   chiến lược S12  +0.36 KTC [+0.04; +0.86] p=0.0263 (nhạy: trộn trong cùng yếu tố kia p=0.0251)
+   tương tác (N4-N3)-(N2-N1) -0.22 KTC [-0.86; +0.42]
+
+== năm cửa
+N1
+   cửa 1: - | đối chiếu
+   cửa 2: KHÔNG | 80% (30 lượt Endgame+v4); kể cả v3: 81%
+   cửa 3: KHÔNG | 9 lượt kẹt / 54 (kể cả C11, C23); thua tại một đêm tối đa 6
+   cửa 4: ĐẠT | lực tụt 42%, tiền sửa 2.37 ngày thu nhập (25 đợt)
+   cửa 5: - | đối chiếu
+N2
+   cửa 1: KHÔNG | Endgame giảm -1.5 điểm p=0.6954; v4 +1.5; v3 +5.3
+   cửa 2: KHÔNG | 83% (30 lượt Endgame+v4); kể cả v3: 86%
+   cửa 3: KHÔNG | 1 lượt kẹt / 54 (kể cả C11, C23); thua tại một đêm tối đa 6
+   cửa 4: ĐẠT | lực tụt 42%, tiền sửa 2.34 ngày thu nhập (23 đợt)
+   cửa 5: - | chưa đo (không chạy đợt 4 cho nhóm này)
+N3
+   cửa 1: KHÔNG | Endgame giảm -3.0 điểm p=0.7808; v4 +5.4; v3 +2.5
+   cửa 2: KHÔNG | 85% (20 lượt Endgame+v4); kể cả v3: 84%
+   cửa 3: KHÔNG | 8 lượt kẹt / 44 (kể cả C11, C23); thua tại một đêm tối đa 6
+   cửa 4: ĐẠT | lực tụt 41%, tiền sửa 0.96 ngày thu nhập (14 đợt)
+   cửa 5: - | chưa đo (không chạy đợt 4 cho nhóm này)
+N4
+   cửa 1: KHÔNG | Endgame giảm +0.0 điểm p=0.5462; v4 +4.1; v3 +5.6
+   cửa 2: KHÔNG | 83% (30 lượt Endgame+v4); kể cả v3: 86%
+   cửa 3: KHÔNG | 2 lượt kẹt / 54 (kể cả C11, C23); thua tại một đêm tối đa 6
+   cửa 4: ĐẠT | lực tụt 42%, tiền sửa 0.93 ngày thu nhập (26 đợt)
+   cửa 5: - | chưa đo (không chạy đợt 4 cho nhóm này)
+
+== xay N1 (chuỗi dựng ngày 1-45)
+   A_43: tới ngày 46 ĐẠT; đêm thua 1/45, chuỗi max 1
+   A_47: tới ngày 46 ĐẠT; đêm thua 3/45, chuỗi max 3
+   A_53: tới ngày 46 ĐẠT; đêm thua 1/45, chuỗi max 1
+   B_43: tới ngày 46 ĐẠT; đêm thua 2/45, chuỗi max 1
+   B_47: tới ngày 46 ĐẠT; đêm thua 3/45, chuỗi max 1
+   B_53: tới ngày 46 ĐẠT; đêm thua 1/45, chuỗi max 1
+   C_43: tới ngày 25 thua hơn 5 lần liền ở boss3; đêm thua 9/30, chuỗi max 6
+   C_47: tới ngày 25 thua hơn 5 lần liền ở boss3; đêm thua 8/30, chuỗi max 7
+   C_53: tới ngày 46 ĐẠT; đêm thua 3/47, chuỗi max 2
+   D_43: tới ngày 46 ĐẠT; đêm thua 2/46, chuỗi max 1
+   D_47: tới ngày 46 ĐẠT; đêm thua 1/45, chuỗi max 1
+   D_53: tới ngày 46 ĐẠT; đêm thua 0/45, chuỗi max 0
+   tới đích 10/12; thua 34/513 đêm; thắng ngày 1-30 92.5% (12 chuỗi)
+
+== lượt kẹt
+   c11-N1-C_11-r102: BOT DỪNG thua 6 lần liền ở boss4: ngày 40 (kịch bản 40, vùng 4), kho 0g 0đ, Vỏ Sò 4286, Lõi 3, làng be5 st1 to2 fe5 ho5 pe0 lu5 qu5! ki0 sp3 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 70, "spear": 60, "xbow": 60 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 22, lực 6701
+   c11-N2-C_11-r106: BOT DỪNG thua 6 lần liền ở boss4: ngày 40 (kịch bản 40, vùng 4), kho 20g 38đ, Vỏ Sò 5862, Lõi 7, làng be5 st5 to5 fe5 ho5 pe3 lu5 qu5 ki3 sp5 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 70, "spear": 70, "xbow": 60 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 23, lực 6803
+   c11-N4-C_11-r104: BOT DỪNG thua 6 lần liền ở boss4: ngày 40 (kịch bản 40, vùng 4), kho 0g 0đ, Vỏ Sò 4857, Lõi 4, làng be5 st3 to2 fe5 ho5 pe0 lu5 qu5 ki0 sp4 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 70, "spear": 60, "xbow": 60 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 23, lực 6863
+   c11-N4-C_11-r105: BOT DỪNG thua 6 lần liền ở boss4: ngày 40 (kịch bản 40, vùng 4), kho 9g 14đ, Vỏ Sò 4853, Lõi 0, làng be5 st4 to5 fe5 ho5 pe3 lu5 qu5 ki2 sp5 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 70, "spear": 70, "xbow": 60 }, trang bị { "body": 10, "boots": 10, "hat": 20, "neck": 10 }, cấp 23, lực 7004
+   c23-N1-C_23-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 963, Lõi 3, làng be2 st0 to2 fe4 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 16, lực 2109
+   c23-N1-C_23-r102: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 875, Lõi 3, làng be2 st0 to2 fe4 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2141
+   c23-N1-C_23-r103: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 811, Lõi 3, làng be2 st0 to2 fe4 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2044
+   c23-N1-C_23-r104: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 909, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2046
+   c23-N1-C_23-r105: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 929, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2052
+   c23-N1-C_23-r106: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 859, Lõi 0, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 16, lực 2063
+   c23-N3-C_23-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 926, Lõi 1, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2058
+   c23-N3-C_23-r102: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 759, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2036
+   c23-N3-C_23-r103: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 1053, Lõi 5, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 40 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2008
+   c23-N3-C_23-r104: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 728, Lõi 1, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2152
+   c23-N3-C_23-r105: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 1037, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 16, lực 2188
+   c23-N3-C_23-r106: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 992, Lõi 2, làng be2 st0 to2 fe3 ho4 pe0 lu0 qu0 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2094
+   v3-N1-C_43-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 842, Lõi 5, làng be2 st0 to1 fe3 ho4 pe0 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 40 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 1996
+   v3-N1-C_47-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 840, Lõi 4, làng be2 st0 to1 fe3 ho5 pe0 lu3! qu1! ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 1865
+   v3-N3-C_43-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 703, Lõi 1, làng be2 st0 to1 fe3 ho4 pe0 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2110
+   v3-N3-C_47-r101: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 755, Lõi 3, làng be2 st0 to1 fe3 ho5 pe0 lu3 qu1 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 1826
+   xay-C_43-d16: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 836, Lõi 2, làng be2 st0 to1 fe3 ho4 pe0 lu1 qu1 ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 2052
+   xay-C_47-d16: BOT DỪNG thua 6 lần liền ở boss3: ngày 25 (kịch bản 25, vùng 3), kho 0g 0đ, Vỏ Sò 708, Lõi 3, làng be2 st0 to1 fe3 ho5! pe0 lu3! qu1! ki0 sp0 fo0 br0 br0 he0 , vũ khí { "blow": 21, "bow": 40, "rang": 11, "sling": 50, "spear": 50 }, trang bị { "body": 10, "boots": 10, "hat": 10, "neck": 10 }, cấp 15, lực 1536
+
+== hỏng/treo lần 1: []
+== hỏng/treo cả hai lần hoặc chưa xong: []
