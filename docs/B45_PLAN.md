@@ -6,11 +6,11 @@ Agent E (Planning), 30/12/2026. **Được phép chuẩn bị và đo song song 
 
 | Gói | Trạng thái |
 |---|---|
-| C0 | Đo xong. Bot 11/12, **cổng 12/12 chưa đạt** (C seed 23, trùm ngày 25) |
+| C0 | Đo xong. Bot 11/12, **cổng 12/12 chưa đạt** (C seed 23, trùm ngày 25). Đợt xác nhận 31/12: xem [báo cáo cuối](B45_BAO_CAO_CUOI.md) |
 | C2 | Xong: không đêm thường nào đổi rõ, không sửa trước Alpha |
-| C3, C4 | Đo xong, **chưa phương án nào đạt**. Gần nhất là P1b (0/41 lượt kẹt, nhưng thua Endgame không giảm). Chờ chủ dự án |
-| C7 (MD-27) | Một vòng: **không đạt**. Đề xuất chuyển B4.6 |
-| C8 | Đo xong. Chờ duyệt: đầu đàn 2,0; giữ Ba Sừng 9%; vũ khí |
+| C3, C4 | Đo xác nhận xong, **chưa phương án nào đạt**. Từ giữa trận P1b không giảm kẹt. Chơi từ ngày 1, kiểu C sập ở cả hai luật khi bàn chế tạo còn cấp 1–2 lúc vào vùng 4. Khuyến nghị giữ 0,25 và đo tiếp từ ngày 1. Gợi ý theo ngữ cảnh đã vào source |
+| C7 (MD-27) | **Đóng**: không đạt, chủ dự án chốt chuyển B4.6 (30/12/2026) |
+| C8 | Ba Sừng: chốt giữ 9%. Tiến hoá vũ khí: hoãn B5. Đầu đàn ×2: đã đo trong ngày chơi thật, [đủ bốn cửa](do_can_bang/b45/dau_dan/DAU_DAN_X2.md), chờ duyệt |
 | C5 | Chưa làm, cần người chơi |
 
 Bảng và số bên dưới là kế hoạch lập trước khi đo.

@@ -2,6 +2,8 @@
 
 Agent D đo và viết, Lead kiểm lại số thô và sửa những chỗ ghi **[Lead]**. Không luật nào ở đây có trong source chính. Số thô: `do_can_bang/b45/kinh_te/`.
 
+> **Đợt xác nhận 31/12/2026 ([báo cáo cuối](B45_BAO_CAO_CUOI.md)) thay kết luận về P1b bên dưới:** đo từ giữa trận, P1b không giảm số lượt kẹt; chơi từ ngày 1 thì có dấu hiệu giúp kiểu C nhưng mẫu quá nhỏ. Chưa phương án nào đạt. Giữ phần dưới làm hồ sơ đợt thăm dò.
+
 ## Kết luận (một trang)
 
 **Chưa có phương án đạt.** Không phương án nào qua đủ cửa 1–4, nên cửa 5 không chạy. Không nới cửa.

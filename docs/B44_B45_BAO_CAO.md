@@ -161,6 +161,8 @@ Rồng Sấm bị ép vào đêm 34 và 39 thì hero chuẩn thua 6/6. Rồng th
 
 ## 12. Quyết định cần chủ dự án
 
+> Bảng này là của ngày 30/12/2026. Bảng khuyến nghị hiện hành: [báo cáo cuối B4.5](B45_BAO_CAO_CUOI.md) mục 7.
+
 | # | Câu hỏi | Khuyến nghị |
 |---|---|---|
 | 1 | Giảm gánh nặng sửa chữa | Chưa chọn phương án. Cho đo xác nhận **P1b kèm nhắc nâng Kho, sửa bàn trước** trên seed mới, tiêu chí là số lượt kẹt; P1b chỉ đổi một số |

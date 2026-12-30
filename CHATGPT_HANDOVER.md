@@ -1,46 +1,45 @@
 # Bàn giao cho ChatGPT review
 
-Cập nhật 30/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/game-source`.
+Cập nhật 31/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/game-source`.
 
 ## Đang ở đâu
 
-- **Vừa xong:** B4.4 (phần code và phần tự động) và B4.5 (chuẩn bị, chỉ đo) trên baseline `1c2bdc0`. Các commit **chỉ có ở máy, chưa push**; review theo patch gửi kèm. Đang **dừng chờ nghiệm thu**.
-- Bốn công tắc `trail`, `vein`, `alpha`, `chest` trong `game/data/poi.json` đều `false`. `schema_version` vẫn 3. Không đổi combat, lịch đêm, kinh tế trong source.
-- **Chưa làm:** chơi tay, FPS và giao diện trên điện thoại, web, iOS Safari. Tất cả ghi CHƯA KIỂM.
+- **Vừa xong:** B4.5 cuối trên baseline `b09c4a0`: đo xác nhận P0/P1b, gợi ý theo ngữ cảnh, đo đầu đàn máu ×2, kiểm mức sẵn sàng Alpha. Source cuối `d6993f8`. Các commit **chỉ có ở máy, chưa push**; review theo patch gửi kèm. Đang **dừng chờ nghiệm thu và quyết định thông số**.
+- Bốn công tắc vẫn `false`, `schema_version` vẫn 3. Không số cân bằng nào đổi.
+- **Chưa làm:** chơi tay, FPS và giao diện trên điện thoại thật, iPhone. Tất cả ghi CHƯA KIỂM.
 
-Đọc trước: [báo cáo B4.4 + B4.5](docs/B44_B45_BAO_CAO.md).
+Đọc trước: [báo cáo cuối B4.5](docs/B45_BAO_CAO_CUOI.md).
 
 ## Cần review gì
 
-1. **Phục hồi `.tmp`** (`1f49572`, sửa thêm ở `96524d4`), `save_store.gd`: còn đường nào ghi đè file `.tmp` duy nhất không? Có lúc nào `.tmp` chưa commit thay main hoặc `.bak` lành không? Bản của version mới hơn xử lý đúng không?
-2. **Búa, lambda, icon** (`2fdfe7f`): `_make_back` buông búa có làm mất vật liệu đã góp không?
-3. **UI** (`eddd90c`, `96524d4`): vùng chạm nút, thứ tự nút phục hồi.
-4. **Bản thử và kiểm gói** (`267a677`, `552aef5`): có đường nào đụng bản lưu thật, hoặc để lọt gói cũ, gói bật công tắc không?
-5. **Cân bằng**, [B45_KINH_TE](docs/B45_KINH_TE.md) và [B45_CHIEN_DAU](docs/B45_CHIEN_DAU.md): cách đo, mức kết luận, đề xuất.
+1. **Đo xác nhận**, [XAC_NHAN_B45](docs/do_can_bang/b45/xac_nhan/XAC_NHAN_B45.md): cách so luật với chiến lược, mức kết luận, và phần thăm dò chơi từ ngày 1, [THAM_DO](docs/do_can_bang/b45/tham_do/THAM_DO.md): dấu hiệu "cấp bàn chế tạo" có đủ để làm đợt đo tiếp không?
+2. **Gợi ý** (`87ded01`, `ef407e9`, `d6993f8`), `tribe.gd` khối `goi_*`, `turtle_world.gd` `_morning_talk`, `_goi_talk`: điều kiện, nhịp nhắc, có phiền không, có trái MD-18, MD-34 không? Mũi tên ưu tiên bàn trong ngày được nhắc là phần tự thêm.
+3. **Đầu đàn ×2**, [DAU_DAN_X2](docs/do_can_bang/b45/dau_dan/DAU_DAN_X2.md): cửa đêm thắng nằm đúng mép, có đủ để duyệt không?
+4. **Công cụ kiểm gói** (`dcd1819`, `d6993f8`): `web.sh`, `ban_thu.sh`, `kiem_goi.py`, `ph_test.sh`.
+5. **Mức sẵn sàng Alpha**, [ALPHA_READINESS](docs/ALPHA_READINESS.md).
 
 ## Cần chủ dự án quyết
 
-Bảng tám câu hỏi kèm khuyến nghị: [báo cáo mục 12](docs/B44_B45_BAO_CAO.md).
+Bảng tám khuyến nghị: [báo cáo mục 7](docs/B45_BAO_CAO_CUOI.md).
 
 ## Bằng chứng
 
 | Kiểm | Kết quả |
 |---|---|
-| Regression source cuối | 119 phần, 7.038 kiểm, 0 hỏng, 0 `SCRIPT ERROR` |
-| `.tmp` lành bị ghi đè, đỏ trước | 41/58 hỏng; nay 72/72 |
-| Quay lui `.1`, `.3`; 9 ca migration; 16 tổ hợp công tắc | 0 hỏng |
-| Node sáu cự thú | đỉnh 582, dưới 700 |
-| Bot bốn kiểu × ba seed, ngày 1–55 | **11/12, cổng B4.5 chưa đạt**; C seed 23 thua 6 lần liền ở trùm ngày 25 |
-| Gói bản thử và gói công tắc tắt | mỗi gói 48/48 kiểm |
-| Năm phương án giảm sửa chữa và hiện trạng, 367 lượt | chưa phương án nào qua đủ cửa |
-
-Số thô: [b45/](docs/do_can_bang/b45/). Bản đo trước, lúc lập kế hoạch: [thu_b5/](docs/do_can_bang/b432/thu_b5/), [endgame/](docs/do_can_bang/b432/endgame/).
+| Regression source cuối | 121 phần, 7.143 kiểm, 0 hỏng, 0 `SCRIPT ERROR` |
+| Quay lui `.1`, `.3`; 9 ca migration; 16 tổ hợp công tắc; node dưới 700 | 0 hỏng |
+| Gợi ý mới, đỏ trước | 35/70 hỏng; nay 98/98 |
+| Đo xác nhận, 240 lượt, seed mới | chưa nhóm nào đủ năm cửa |
+| Thăm dò chơi từ ngày 1, 18 chuỗi | N2 tới ngày 55: 9/12; kiểu C kẹt ở mọi nhóm |
+| Đầu đàn ×2, 120 lượt | đủ bốn cửa |
+| Gói công tắc tắt và gói bản thử | mỗi gói 49/49 |
+| Reviewer độc lập | không P0, P1; hai P2, năm P3 đã sửa, chưa đọc lại |
 
 ## Rủi ro còn lại
 
-- Kiểu chơi xây dựng, ít nâng Kho, có thể kẹt ở trùm vùng 3, 4 (báo cáo mục 8, 10).
-- Chưa ai chơi tay các mục tiêu mới. iOS Safari có thể bị tai thỏ che.
-- Sau khi reviewer độc lập đọc, tám finding đã sửa nhưng chưa được đọc lại.
+- **Cổng bot 12/12 chưa đạt.** Kiểu xây dựng thua liên tục từ khoảng ngày 26–31 rồi kẹt ở trùm ngày 40; chưa luật nào đã đo chữa được.
+- Gợi ý mới chưa được người chơi thật thử và chưa có bằng chứng làm giảm kẹt; bot dồn Kho trước từ ngày 1 còn kẹt nhiều hơn ở kiểu C.
+- Chưa có số FPS nào trên máy tầm thấp.
 
 ## Luật giữ nguyên
 

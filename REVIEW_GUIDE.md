@@ -33,7 +33,8 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `a4db891` | **B4.3.2.3**: dấu chân, chọn thú, thưởng MD-25, Gate A và B | `git diff c39a457 a4db891 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13, 14 |
 | `4885efd` | **Batch `.4`, `.6`, `.7`** và F-4323A-04. Công tắc vẫn tắt | `git diff a4db891 4885efd -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15 |
 | `69a0b18` | **Ổn định cuối**: F-4323A-05, F-4323A-06, F-4324-01, test QA độc lập. Kèm số đo Endgame, kế hoạch B4.4 và B4.5. Đã nghiệm thu source tới `1c2bdc0` | `git diff a01ac32 69a0b18 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 16 |
-| `6892036` | **B4.4 và chuẩn bị B4.5**: phục hồi `.tmp`, búa, icon, lambda, UI màn nhỏ, bản thử nội bộ. Source game chốt ở `96524d4`, sau đó chỉ test, công cụ, tài liệu. **Dừng chờ review** | `git diff 1c2bdc0 96524d4 -- game`, [báo cáo](docs/B44_B45_BAO_CAO.md) |
+| `6892036` | **B4.4 và chuẩn bị B4.5**: phục hồi `.tmp`, búa, icon, lambda, UI màn nhỏ, bản thử nội bộ. Source game chốt ở `96524d4`, sau đó chỉ test, công cụ, tài liệu. Đã nghiệm thu tới `b09c4a0` | `git diff 1c2bdc0 96524d4 -- game`, [báo cáo](docs/B44_B45_BAO_CAO.md) |
+| `d6993f8` | **B4.5 cuối**: gợi ý nâng Kho và sửa bàn chế tạo, vá công cụ kiểm gói. Kèm đo xác nhận P0/P1b, đầu đàn ×2, mức sẵn sàng Alpha. Không đổi số cân bằng. **Dừng chờ review** | `git diff b09c4a0 d6993f8 -- game tools`, [báo cáo](docs/B45_BAO_CAO_CUOI.md) |
 
 B+ được duyệt ngày 29/12/2026; toàn bộ MUST còn lại của B4.3.2 đã làm xong, source đã nghiệm thu, cổng bot chuyển sang B4.5. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
