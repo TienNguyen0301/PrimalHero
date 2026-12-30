@@ -1,0 +1,335 @@
+{
+	"bench": 0,
+	"buys": [],
+	"checkpoint": "forest",
+	"claimed": {
+		"tip:dodge": true
+	},
+	"equipped": [
+		"sling",
+		"spear",
+		"xbow"
+	],
+	"gear": {
+		"body": 10,
+		"boots": 10,
+		"hat": 10,
+		"neck": 10
+	},
+	"hero": "roc",
+	"hp": -1,
+	"level": 23,
+	"load": {
+		"b1": "spear",
+		"b2": "xbow",
+		"stone": "sling"
+	},
+	"look": {
+		"saddle": "",
+		"shell": "",
+		"tent": ""
+	},
+	"mount": "emberfox",
+	"mounts": {
+		"emberfox": 5,
+		"icebear": 4,
+		"lavabuffalo": 1,
+		"mammoth": 1,
+		"nghe": 1,
+		"rhino": 1
+	},
+	"news": 22,
+	"own": {},
+	"pick": {
+		"stone": "sling"
+	},
+	"profile": {
+		"avatar": "",
+		"name": "Tù trưởng"
+	},
+	"quests": {
+		"count": 0,
+		"index": 0
+	},
+	"rua": {
+		"beast": "dragon",
+		"build": {
+			"bench": {
+				"broken": false,
+				"lv": 5.0,
+				"paid": {}
+			},
+			"brick": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"bronze": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"fence": {
+				"broken": false,
+				"lv": 5.0,
+				"paid": {}
+			},
+			"forge": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"heart": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"home": {
+				"broken": false,
+				"lv": 5.0,
+				"paid": {}
+			},
+			"kitchen": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"lumber": {
+				"broken": false,
+				"lv": 5.0,
+				"paid": {}
+			},
+			"pen": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"quarry": {
+				"broken": false,
+				"lv": 5,
+				"paid": {}
+			},
+			"spire": {
+				"broken": false,
+				"lv": 4,
+				"paid": {
+					"stone": 312,
+					"wood": 330
+				}
+			},
+			"store": {
+				"broken": false,
+				"lv": 0.0,
+				"paid": {}
+			},
+			"tower": {
+				"broken": false,
+				"lv": 1.0,
+				"paid": {}
+			}
+		},
+		"ch2": 6.0,
+		"ch3": 14.0,
+		"ch4": 26.0,
+		"ch5": 42,
+		"day": 45,
+		"ev_bag": [
+			"trader",
+			"moon"
+		],
+		"ev_next": 44,
+		"event": {
+			"day": 39,
+			"got": [],
+			"kind": "ruin"
+		},
+		"flags": {
+			"bup": true,
+			"ch2": true,
+			"ch3": true,
+			"ch4": true,
+			"ch5": true,
+			"gam": true,
+			"gate": 8,
+			"gum": "keep",
+			"heart": true,
+			"heart2": true,
+			"heart3": true,
+			"heart4": true,
+			"meo": true,
+			"met:dragon": true,
+			"met:mammoth": true,
+			"met:pangolin": true,
+			"met:triceratops": true,
+			"plots2": true,
+			"tip:bell": true,
+			"tip:chop": true,
+			"tip:doi": true,
+			"tip:down": true,
+			"tip:duong": true,
+			"tip:dusk": true,
+			"tip:give": true,
+			"tip:lo": true,
+			"tip:loi_A": 10.0,
+			"tip:loi_M": 3.0,
+			"tip:loi_R": 3.0,
+			"tip:night": true,
+			"tip:save": true,
+			"tip:sp": true,
+			"tip:teal": true,
+			"tip:tienhoa": true,
+			"veo": true,
+			"won": true,
+			"won2": true,
+			"won3": true,
+			"won4": true
+		},
+		"goal_got": {
+			"day": 44,
+			"got": [
+				"kill:any"
+			]
+		},
+		"hunter": "roc",
+		"jobs": {
+			"bup": "lumber",
+			"gam": "fence",
+			"meo": "quarry"
+		},
+		"late": 0.0,
+		"lay": {
+			"dragon": {},
+			"mammoth": {},
+			"pangolin": {},
+			"triceratops": {}
+		},
+		"lost": 0.0,
+		"lv_wait": 0,
+		"mis": {
+			"day": 44,
+			"extra": "up",
+			"got": [
+				"kill",
+				"gather"
+			],
+			"n": {
+				"combo": 38,
+				"gather": 90,
+				"kill": 88
+			}
+		},
+		"mount_pick": false,
+		"nights": 40,
+		"route": "",
+		"tame_v": 2,
+		"tamed": [],
+		"today": {
+			"day": 45,
+			"kinds": {},
+			"mat": "stone",
+			"slot": ""
+		},
+		"trail": "",
+		"trail_on": {
+			"day": 45,
+			"id": ""
+		}
+	},
+	"schema_version": 3,
+	"seen": {
+		"mile:10": true,
+		"mile:13": true,
+		"mile:15": true,
+		"mile:20": true,
+		"mile:25": true,
+		"mile:3": true,
+		"mile:30": true,
+		"mile:40": true,
+		"mile:5": true,
+		"mile:8": true,
+		"new:emberfox": true,
+		"new:icebear": true,
+		"new:lavabuffalo": true,
+		"new:mammoth": true,
+		"new:nghe": true,
+		"new:rhino": true,
+		"skin:fire": true,
+		"skin:forest": true,
+		"skin:gold": true,
+		"skin:ice": true,
+		"tg:back_ballista": true,
+		"tg:back_catapult": true,
+		"tg:feet_spike": true,
+		"tg:feet_stone": true,
+		"tg:head_crown": true,
+		"tg:head_horn": true,
+		"tg:shell_plate": true,
+		"tg:shell_spike": true
+	},
+	"settings": {
+		"music": 0.7,
+		"sfx": 0.9,
+		"vibrate": true,
+		"quality": 1,
+		"lang": "vi"
+	},
+	"shop": {
+		"day": 0,
+		"gift": 0.0,
+		"gifts": 0.0,
+		"got": []
+	},
+	"skill": "slam",
+	"skills": {},
+	"skin": "base",
+	"sp": 40,
+	"stats": {
+		"deaths": 0.0,
+		"kills": 2821.0,
+		"time": 0.0
+	},
+	"tgear": {
+		"back_ballista": 1,
+		"back_catapult": 1,
+		"feet_spike": 1,
+		"shell_spike": 1
+	},
+	"tutorial": 1,
+	"tworn": {
+		"back": "back_ballista",
+		"feet": "feet_spike",
+		"head": "",
+		"shell": "shell_spike"
+	},
+	"unlocks": {
+		"pet": false,
+		"village": false
+	},
+	"upgrades": {
+		"area": 2,
+		"armor": 3,
+		"crit": 4,
+		"dmg": 1,
+		"hp": 4,
+		"magnet": 3,
+		"skill": 2,
+		"speed": 3
+	},
+	"wallet": {
+		"bone": 0,
+		"core": 6,
+		"gem": 267,
+		"gold": 5827,
+		"stone": 0,
+		"wood": 408
+	},
+	"weapons": {
+		"blow": 21,
+		"bow": 40,
+		"rang": 11,
+		"sling": 80,
+		"spear": 70,
+		"xbow": 60
+	},
+	"xp": 2158
+}
