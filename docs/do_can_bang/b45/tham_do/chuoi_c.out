@@ -1,0 +1,26 @@
+04:30 ['dot4:N3', 'dot4:N4']: 24 lượt, còn 24
+04:32 chuoi-N3-C_53-d1 98s (chờ+chạy 97s) {"chon":{"M":7},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1617,"giay_may":96,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"53","thua_tong":2,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:32 chuoi-N3-C_43-d1 99s (chờ+chạy 99s) {"chon":{"M":7},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1684,"giay_may":97,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"43","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:32 chuoi-N3-C_47-d1 100s (chờ+chạy 100s) {"chon":{"M":7},"chuoi_thua_dai_nhat":0,"dat":true,"giay_game":1667,"giay_may":98,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"47","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:34 chuoi-N3-C_53-d16 146s (chờ+chạy 146s) {"chon":{"M":11},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2073,"giay_may":144,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"53","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:35 chuoi-N3-C_43-d16 148s (chờ+chạy 148s) {"chon":{"M":12},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2051,"giay_may":146,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"43","thua_tong":5,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:35 chuoi-N3-C_47-d16 158s (chờ+chạy 157s) {"chon":{"M":12},"chuoi_thua_dai_nhat":0,"dat":true,"giay_game":2219,"giay_may":155,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"47","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:37 chuoi-N3-C_43-d31 143s (chờ+chạy 143s) {"chon":{"M":8},"chuoi_thua_dai_nhat":6,"dat":false,"giay_game":1952,"giay_may":141,"guc":0.0,"kieu":"C","ngay_cuoi":40,"seed":"43","thua_tong":15,"tre":0,"vi_sao":"thua hơn 5 lần liền ở boss4","vung":4}
+KHÔNG CHẠY ĐƯỢC (thiếu bản lưu) chuoi-N3-C_43-d46
+04:37 chuoi-N3-C_53-d31 159s (chờ+chạy 158s) {"chon":{"M":10},"chuoi_thua_dai_nhat":2,"dat":true,"giay_game":2109,"giay_may":156,"guc":0.0,"kieu":"C","ngay_cuoi":46,"seed":"53","thua_tong":3,"tre":0,"vi_sao":"tới hết ngày 45","vung":5}
+04:38 chuoi-N3-C_47-d31 181s (chờ+chạy 181s) {"chon":{"M":10},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2185,"giay_may":179,"guc":0.0,"kieu":"C","ngay_cuoi":46,"seed":"47","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 45","vung":6}
+04:39 chuoi-N4-C_43-d1 106s (chờ+chạy 105s) {"chon":{"M":7},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1760,"giay_may":103,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"43","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:39 chuoi-N3-C_53-d46 118s (chờ+chạy 117s) {"chon":{"M":3},"chuoi_thua_dai_nhat":2,"dat":true,"giay_game":1368,"giay_may":115,"guc":0.0,"kieu":"C","ngay_cuoi":56,"seed":"53","thua_tong":2,"tre":0,"vi_sao":"tới hết ngày 55","vung":6}
+04:40 chuoi-N3-C_47-d46 146s (chờ+chạy 145s) {"chon":{"D":1,"M":9},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1572,"giay_may":143,"guc":0.0,"kieu":"C","ngay_cuoi":56,"seed":"47","thua_tong":1,"tre":0,"vi_sao":"tới hết ngày 55","vung":6}
+04:41 chuoi-N4-C_47-d1 127s (chờ+chạy 126s) {"chon":{"M":7},"chuoi_thua_dai_nhat":3,"dat":true,"giay_game":2088,"giay_may":124,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"47","thua_tong":8,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:41 chuoi-N4-C_53-d1 123s (chờ+chạy 123s) {"chon":{"M":7},"chuoi_thua_dai_nhat":3,"dat":true,"giay_game":2005,"giay_may":121,"guc":0,"kieu":"C","ngay_cuoi":16,"seed":"53","thua_tong":5,"tre":0,"vi_sao":"tới hết ngày 15","vung":3}
+04:43 chuoi-N4-C_43-d16 158s (chờ+chạy 158s) {"chon":{"M":12},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2221,"giay_may":156,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"43","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:44 chuoi-N4-C_47-d16 168s (chờ+chạy 168s) {"chon":{"M":11},"chuoi_thua_dai_nhat":3,"dat":true,"giay_game":2272,"giay_may":166,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"47","thua_tong":11,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:44 chuoi-N4-C_53-d16 174s (chờ+chạy 174s) {"chon":{"M":12},"chuoi_thua_dai_nhat":3,"dat":true,"giay_game":2374,"giay_may":172,"guc":0.0,"kieu":"C","ngay_cuoi":31,"seed":"53","thua_tong":9,"tre":0,"vi_sao":"tới hết ngày 30","vung":4}
+04:46 chuoi-N4-C_47-d31 152s (chờ+chạy 152s) {"chon":{"M":8},"chuoi_thua_dai_nhat":6,"dat":false,"giay_game":2108,"giay_may":150,"guc":0.0,"kieu":"C","ngay_cuoi":40,"seed":"47","thua_tong":15,"tre":0,"vi_sao":"thua hơn 5 lần liền ở boss4","vung":4}
+KHÔNG CHẠY ĐƯỢC (thiếu bản lưu) chuoi-N4-C_47-d46
+04:46 chuoi-N4-C_43-d31 201s (chờ+chạy 200s) {"chon":{"D":1,"M":9},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":2305,"giay_may":198,"guc":0.0,"kieu":"C","ngay_cuoi":46,"seed":"43","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 45","vung":6}
+04:47 chuoi-N4-C_53-d31 156s (chờ+chạy 156s) {"chon":{"M":8},"chuoi_thua_dai_nhat":6,"dat":false,"giay_game":2185,"giay_may":154,"guc":0.0,"kieu":"C","ngay_cuoi":40,"seed":"53","thua_tong":15,"tre":0,"vi_sao":"thua hơn 5 lần liền ở boss4","vung":4}
+KHÔNG CHẠY ĐƯỢC (thiếu bản lưu) chuoi-N4-C_53-d46
+04:48 chuoi-N4-C_43-d46 127s (chờ+chạy 127s) {"chon":{"D":1,"M":9},"chuoi_thua_dai_nhat":1,"dat":true,"giay_game":1572,"giay_may":125,"guc":0.0,"kieu":"C","ngay_cuoi":56,"seed":"43","thua_tong":0,"tre":0,"vi_sao":"tới hết ngày 55","vung":6}
+04:48 XONG ['dot4:N3', 'dot4:N4']

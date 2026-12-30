@@ -4,6 +4,8 @@ Theo [TIEU_CHI_XAC_NHAN](TIEU_CHI_XAC_NHAN.md) (không sửa). Cách tính chi t
 
 N1 = P0 + S0 · N2 = P0 + S12 · N3 = P1b + S0 · N4 = P1b + S12. Kẹt = dừng vì thua quá 5 lần liền ở một đêm.
 
+> **Đọc kèm [thăm dò chơi từ ngày 1](../tham_do/THAM_DO.md):** kết luận về S12 dưới đây chỉ đúng khi bắt đầu từ bản lưu giữa trận. Chơi từ ngày 1, S12 không tránh được kẹt ở kiểu C. Phần dưới giữ nguyên như Agent A viết.
+
 ## Kết luận
 - **Luật P1b không làm giảm kẹt** (FACT). Seed mới: P0 2/64, P1b 2/64. C23: 6/6 và 6/6 khi S0, 0/6 và 0/6 khi S12. C11: P0 2/12, P1b 2/12.
 - **Chiến lược S12 là thứ làm giảm kẹt trong số đo này**, nhưng **chưa đủ ngưỡng đã chốt** trên seed mới: kẹt 4/64 (S0) so với 0/64 (S12), +6,25 điểm, KTC 95% [0; 19,2], p = 0,027, lớn hơn 0,025. Không kết luận theo câu hỏi chính.
