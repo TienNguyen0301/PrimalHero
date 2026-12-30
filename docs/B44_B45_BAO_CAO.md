@@ -169,7 +169,7 @@ Rồng Sấm bị ép vào đêm 34 và 39 thì hero chuẩn thua 6/6. Rồng th
 | 4 | Ná, Cung bậc 6–7 | Để B5: bản vá làm ngọc nảy ít đi |
 | 5 | Đầu đàn lớn `goal.A.hp` | 2,0 |
 | 6 | MD-35 Ba Sừng | Giữ 9% |
-| 7 | Máy đo FPS, nền tảng Alpha | Chọn một máy Android tầm trung và một iPhone |
+| 7 | Máy đo FPS, nền tảng Alpha | Chọn một máy Android **tầm thấp** (bắt buộc: tiêu chí ≥30 FPS, MD-23) và một iPhone; máy tầm trung là đo thêm, không thay được. Ứng viên tầm thấp: Redmi Note 8 (chưa xác nhận, [checklist](B44_CHECKLIST_THIET_BI.md)) |
 | 8 | Bật bốn công tắc trong source chính | Chỉ sau khi G2 và G5 đạt |
 
 **Chờ người chơi và thiết bị:** chơi tay ngày 1–13, 34–40, 45–55 theo [kịch bản](B44_KICH_BAN_CHOI_TAY.md); FPS Android, web, iOS Safari theo [checklist](B44_CHECKLIST_THIET_BI.md). Tất cả đang **CHƯA KIỂM**.

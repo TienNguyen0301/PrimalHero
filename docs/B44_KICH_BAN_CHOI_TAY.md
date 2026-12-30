@@ -88,7 +88,30 @@ Ghi đêm: 46__ 47__ 48__ 49__ 50__ 51__ 52__ 53__ 54__ 55__
 | 4.4 | "Phục hồi..." rồi "Cất bản gốc rồi chơi tiếp" | Vào làng ngày 34, ví mất Vỏ Sò: người chơi có được báo đủ rõ? | ☐ | ☐ | |
 | 4.5 | Mở `?nap=tmp` | Phải vào ngày 34, không được lặng lẽ về ngày 1. Đừng đóng tab trong phút đầu sau khi nạp mẫu | ☐ | ☐ | |
 
+## Đoạn 5: gợi ý "nâng Kho" và "sửa bàn chế tạo" (15–25 phút)
+
+Câu chữ cuối (Lead điền): Kho: "`[Lead: câu gợi ý nâng Kho]`" · Bàn: "`[Lead: câu gợi ý sửa bàn chế tạo]`"
+
+Hành vi mong muốn: nhắc nâng Kho khi sức chứa không đủ cho nhu cầu thu thập; ưu tiên gợi ý sửa bàn chế tạo khi bàn hỏng và ảnh hưởng lớn tới lực chiến; không ép thứ tự xây; không lặp gây khó chịu.
+
+Bản lưu dùng được: `c25`, `c34`, `c40` (lối xây dựng, công trình đang hỏng). `[Lead: xác nhận bản lưu nào làm gợi ý hiện ra, và khi nào]`
+
+Người quan sát không chỉ dẫn. Hỏi **sau** khi người chơi đã thấy gợi ý, không hỏi trước.
+
+| Bước | Làm | Câu hỏi / điều ghi | Đạt | Không | Ghi chú |
+|---|---|---|---|---|---|
+| 5.1 | Chơi tới khi bao đầy mà vẫn thiếu vật liệu nâng nhà | Gợi ý Kho có hiện? Người chơi có nhìn thấy (không cần nhắc)? | ☐ | ☐ | |
+| 5.2 | Ngay sau đó, hỏi: "Dòng vừa rồi bảo làm gì? Vì sao?" | Nói được "nâng Kho để mang/chứa được nhiều hơn" | ☐ | ☐ | |
+| 5.3 | Để người chơi tự quyết | Biết Kho ở đâu và nâng thế nào? Đá/gỗ thiếu thì làm gì? | ☐ | ☐ | |
+| 5.4 | Sau một đêm thua làm hỏng bàn chế tạo | Gợi ý sửa bàn có hiện? Hiểu bàn hỏng làm mình yếu đi? | ☐ | ☐ | |
+| 5.5 | Người chơi cố ý làm việc khác (không theo gợi ý) | Vẫn xây/sửa được theo thứ tự mình chọn, không bị chặn | ☐ | ☐ | |
+| 5.6 | Chơi tiếp 3 ngày game | Số lần mỗi gợi ý hiện: Kho __ · Bàn __. Có hiện lại khi đã làm xong? | ☐ | ☐ | |
+| 5.7 | Cuối đoạn | "Có dòng nhắc nào làm bạn khó chịu hoặc che mất thứ đang xem?" | ☐ | ☐ | |
+| 5.8 | Đóng tab rồi mở lại | Gợi ý đã xem có hiện lại dồn dập? | ☐ | ☐ | |
+
+Đạt cả đoạn: hiểu cả hai gợi ý mà không cần giải thích, và trả lời "không phiền".
+
 ## Kết luận
 
-Việc Test plan mục 2: 1 (đoạn 1) ☐ · 2 (1.3) ☐ · 3 (1.4–1.7) ☐ · 4 (1.7) ☐ · 5 (1.10–1.12) ☐ · 6 (đoạn 4) ☐ · 7 (1.9) ☐ · 8 (đoạn 3) ☐
+Việc Test plan mục 2: 1 (đoạn 1) ☐ · 2 (1.3) ☐ · 3 (1.4–1.7) ☐ · 4 (1.7) ☐ · 5 (1.10–1.12) ☐ · 6 (đoạn 4) ☐ · 7 (1.9) ☐ · 8 (đoạn 3) ☐ · gợi ý mới (đoạn 5) ☐
 Lỗi và chỗ kẹt (kèm ngày game, ảnh chụp): ______
