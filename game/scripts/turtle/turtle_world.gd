@@ -509,10 +509,11 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 		if Tribe.d().flags.get("nest") is String and Tribe.d().flags.nest == "keep":
 			var g: Dictionary = Data.turtle.nest.keep; Progress.s.wallet.wood = Progress.have("wood") + int(g.wood); Progress.s.wallet.stone = Progress.have("stone") + int(g.stone); Progress.loot.emit("paw", "Quái con tha đồ về", "+%d gỗ, +%d đá" % [int(g.wood), int(g.stone)], Color("#a7e06a"))
 	Tribe.set_today()  # sau mọi quà sáng: ô rương và loại mạch tính theo kho thật lúc chốt mốc
-	var talk: Array = [] if prep or quiet else _morning_talk()  # trước mốc ghi: cờ "đã nói" xuống đĩa cùng buổi sáng nên mở lại không nói lại
+	var talk: Array = [] if quiet else (_goi_talk() if prep else _morning_talk())  # trước mốc ghi: cờ "đã nói" xuống đĩa cùng buổi sáng nên mở lại không nói lại
 	_show_built(); Progress.commit(); cyc.start(DayCycle.P.MORNING); mood("morning"); Audio.music("bgm_trai"); guide.org = BACK; guide.build(); _leave_ok = false; _snap_cam(true); zone_changed.emit("back"); bag_changed.emit()
 	banner.emit("Ngày %d" % Tribe.day(), "Chuẩn bị đánh %s" % Tribe.boss_name() if prep else "Sáng: xây làng, rồi xuống đất")
 	if prep: hint.emit("Đồ chỉ được lưu khi mang về %s. Tới chuông để đánh sớm" % Beast.word())
+	if prep and not talk.is_empty(): say.emit(talk, Callable())
 	if prep or quiet: return
 	Services.track("day_start", {"day": Tribe.day()})
 	if not talk.is_empty(): say.emit(talk, Callable())
@@ -538,9 +539,13 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 	var bag_: Array = Progress.s.weapons.keys() + Progress.s.gear.keys(); var first := {"sp": int(Progress.s.sp) > 0, "tienhoa": Tribe.works("bench") > 0 and bag_.any(func(q: String) -> bool: return Progress.at_edge(q) and Progress.evolve_wait(q) == ""), "lo": Tribe.forging("bench"), "doi": Data.beasts.items.keys().any(Beast.owned)}
 	for k: String in first:  # hệ khác mở dần: mỗi sáng nhiều nhất một câu, nhường ngày có bài học về đường
 		if o.size() < 3 and first[k] and not f.has("tip:" + k) and Tribe.day() > 3: f["tip:" + k] = true; o.append_array(K["tip_" + k]); break
-	var goi := Tribe.goi() if o.is_empty() else ""  # gợi ý Kho, bàn: chỉ sáng không có chuyện hay bài học nào
-	if goi != "": Tribe.goi_note(goi); o.append_array(K[goi])
+	if o.is_empty() or key.begins_with("noheart") and o.size() < 2: o.append_array(_goi_talk())  # nhường chuyện và bài học; câu "chưa có Đá Tim" lặp mỗi sáng thì không tính
 	return o
+
+func _goi_talk() -> Array:  # gợi ý nâng Kho, sửa bàn (B4.5); cũng hiện lúc thua trùm rồi chuẩn bị thêm
+	var q := Tribe.goi()
+	if q == "": return []
+	Tribe.goi_note(q); return Data.turtle.talk[q].duplicate()
 
 func leave() -> void:  # xuống đất
 	if _busy or cyc.phase not in [DayCycle.P.MORNING, DayCycle.P.DAY]: return

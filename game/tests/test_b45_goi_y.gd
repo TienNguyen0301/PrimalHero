@@ -14,7 +14,7 @@ func _ready() -> void:
 		print("--- bốn công tắc %s" % ("bật" if on else "tắt"))
 		await _kho(); await _ban(); await _nhip(); await _nhuong()
 	for k: String in Data.poi.on: Data.poi.on[k] = false
-	await _mo_lai_cung_ngay(); await _chu()
+	await _ket_trum(); await _mo_lai_cung_ngay(); await _chu()
 	_xoa(); print("B45_GOI_Y: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func shut() -> void:  # ghi lại lời thoại trước khi đóng
@@ -82,20 +82,20 @@ func _ban() -> void:
 
 func _nhip() -> void:
 	await _sang({"bench": 3, "store": 3}, ["bench"]); var l := ["ban20"] + _chuoi(21, 60)
-	ok(l == ["ban20", "ban23", "ban26"], "làm lơ bàn hỏng 41 sáng: nhắc đúng 3 lần, cách 3 ngày %s" % [l])
+	ok(l == ["ban20", "ban23"], "làm lơ bàn hỏng 41 sáng: nhắc đúng 2 lần, cách 3 ngày %s" % [l])
 	Tribe.wreck(); ok(_chuoi(61, 66) == [], "thua đêm nữa khi bàn vẫn hỏng: không đếm lại")
 	Tribe.st("bench").broken = false; ok(_chuoi(67, 68) == [], "sửa rồi: không nhắc")
 	Tribe.wreck(); Tribe.st("store").broken = false; l = _chuoi(69, 90)
-	ok(l == ["ban69", "ban72", "ban75"], "hỏng lần nữa: nhắc lại, vẫn trần 3 %s" % [l])
+	ok(l == ["ban69", "ban72"], "hỏng lần nữa: nhắc lại, vẫn trần 2 %s" % [l])
 	await _sang(CHAT); l = ["kho20"] + _chuoi(21, 60)
-	ok(l == ["kho20", "kho23", "kho26"], "làm lơ Kho: 3 lần rồi thôi %s" % [l])
+	ok(l == ["kho20", "kho23"], "làm lơ Kho: 2 lần rồi thôi %s" % [l])
 	Tribe.wreck(); Tribe.mend(); ok(_chuoi(61, 66) == [], "nhà hỏng rồi sửa không phải đã nâng Kho: vẫn thôi")
 	Tribe.st("store").lv = 2; for id: String in ["tower", "fence", "home", "pen", "lumber", "quarry"]: Tribe.st(id).lv = 3
-	l = _chuoi(67, 90); ok(l == ["kho67", "kho70", "kho73"], "đã nâng Kho mà vẫn thiếu chỗ: nhắc lại, vẫn trần 3 %s" % [l])
+	l = _chuoi(67, 90); ok(l == ["kho67", "kho70"], "đã nâng Kho mà vẫn thiếu chỗ: nhắc lại, vẫn trần 2 %s" % [l])
 	await _sang(CHAT); Tribe.st("store").lv = 2; for id: String in ["tower", "fence", "home", "pen", "lumber", "quarry"]: Tribe.st(id).lv = 3
 	l = _chuoi(21, 24); ok(l == ["kho23"], "nâng ngay hôm sau: vẫn nghỉ đủ 3 ngày %s" % [l])
 	await _sang(CHAT, ["bench"]); l = ["ban20"] + _chuoi(21, 80)
-	ok(l == ["ban20", "kho21", "ban23", "kho24", "ban26", "kho27"], "làm lơ cả hai 61 sáng: tổng 6 lần, mỗi sáng một câu %s" % [l])
+	ok(l == ["ban20", "kho22", "ban24", "kho26"], "làm lơ cả hai 61 sáng: tổng 4 lần, không hai sáng liền nhau %s" % [l])
 
 func _nhuong() -> void:
 	ok(await _sang({"bench": 3}, ["bench"], 9) == "" and String(Data.turtle.talk.c4[0][1]) in noi, "sáng có thoại truyện: nhường")
@@ -103,6 +103,20 @@ func _nhuong() -> void:
 	await _sang({"bench": 3}, [], 20); var f: Dictionary = Tribe.d().flags; f.erase("tip:sp"); Progress.s.sp = 1; Tribe.st("bench").broken = true
 	ok(_ke(21) == "" and f.has("tip:sp"), "sáng có bài học lần đầu: nhường")
 	ok(_ke(22) == "ban", "hôm sau mới nhắc")
+
+func _shut_ghi() -> String: noi.clear(); await ve(1.0); return _loai(noi)
+func _ket_trum() -> void:  # chỗ dễ kẹt nhất: sáng chưa có Đá Tim, và sáng chuẩn bị lại sau khi thua trùm
+	pre = {"ch2": 6}; noi.clear(); m.queue_free(); m = null; _hong = ["bench"]; await fresh(14, {"bench": 3}, F.filter(func(k: String) -> bool: return k != "heart2"))
+	ok("Thạch Vương vẫn giữ" in "".join(noi) and _loai(noi) == "ban", "sáng 'chưa có Đá Tim': vẫn nhắc sửa bàn, sau câu của Rùa %s" % [noi])
+	await ngay_trum(2); for k: String in F: if k.begins_with("tip:"): Tribe.d().flags[k] = true
+	Tribe.st("bench").lv = 3; Tribe.st("store").lv = 1; for id: String in ["tower", "fence", "home", "pen"]: Tribe.st(id).lv = 3
+	for k: String in ["goi_ban", "goi_kho"]: Tribe.d().flags.erase(k)
+	await lay_tim(); Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; Tribe.d().flags.erase("goi_bao"); await vao_dem(); await thua_dem(); var day := Tribe.day()
+	bam("Chuẩn bị thêm"); ok(await _shut_ghi() == "ban" and Tribe.day() == day and Tribe.prep_state() == "prep", "thua trùm, làng hỏng, chọn chuẩn bị thêm: nhắc sửa bàn ngay sáng đó %s" % [noi])
+	await mo_lai(); ok(await _shut_ghi() == "", "mở lại trong lúc chuẩn bị: không nhắc thêm loại nào %s" % [noi])
+	var o: Array = []
+	for i in 4: tw.ring_bell(); await ve(3.0); await thua_dem(); bam("Chuẩn bị thêm"); o.append(await _shut_ghi())
+	ok(o.count("ban") == 0 and o.count("kho") <= 1 and Tribe.day() == day, "thua thêm 4 lần trong cùng ngày: không nhắc lại bàn, Kho nhiều nhất một lần %s" % [o])
 
 func _mo_lai_cung_ngay() -> void:
 	ok(await _sang(CHAT, ["bench"]) == "ban", "sáng đầu: nhắc bàn")
