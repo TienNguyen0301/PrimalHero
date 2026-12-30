@@ -30,6 +30,8 @@ func pick() -> Dictionary:
 				if not e.health.dead and e.flat_dist(p) < bd: bd = e.flat_dist(p); best = e
 			var foe := best as NightEnemy; var at := foe.top - foe.out * 1.2 if foe and foe.hidden_now else (best.global_position if best else p)  # đang leo thì đứng đợi ở trong mép, ngoài mép không có lối
 			return {"p": at * Vector3(1, 0, 1), "e": best} if best and bd > 5.5 and not best.def.get("boss", false) else {}
+		if Tribe.goi_today("goi_ban") and Tribe.broken("bench") and Tribe.affordable("bench"):  # sáng vừa nhắc sửa bàn mà đủ đồ: hôm đó chỉ bàn trước, không khoá gì
+			return {"p": tw.plot_pos("bench"), "plot": "bench", "text": "Sửa %s" % String(Tribe.bld("bench").name).to_lower()}
 		if Tribe.stage() >= 2:  # từ vùng 2 không ép thứ tự xây: chỉ ô mới mở hoặc đang hỏng gần nhất mà đủ đồ, việc nâng cấp để người chơi tự chọn
 			var near := ""; var md := 1e9
 			for q: Dictionary in tw._plots:

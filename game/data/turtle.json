@@ -1740,6 +1740,18 @@
     "turtle",
     "Muốn đổi cự thú chở làng thì mở tab Cự thú."
    ]
+  ],
+  "goi_ban": [
+   [
+    "roc",
+    "Bàn chế tạo hỏng, vũ khí của mình yếu đi nhiều. Sửa được bàn thì đánh khoẻ lại."
+   ]
+  ],
+  "goi_kho": [
+   [
+    "chief",
+    "Mỗi chuyến chẳng mang được mấy mà việc làng thì nhiều. Dựng Kho to hơn, đỡ phải đi lại."
+   ]
   ]
  },
  "tables": {
