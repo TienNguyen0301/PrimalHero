@@ -19,7 +19,8 @@ static func stop(on: Node) -> void:  # bản lưu mới hơn bản game, hoặc 
 static func _ask(on: Node, l: Label, v: Control) -> void:  # bấm lần hai mới làm: cất xong mọi bản gốc rồi mới mở khoá, cất không được thì vẫn khoá
 	for b in v.get_children(): if b != l: b.queue_free()
 	l.text = "Những phần đã hỏng sẽ mất, có thể gồm cả cự thú đã hạ và thú đã bắt. Cả bản gốc sẽ được chép riêng trước khi chơi tiếp."
-	v.add_child(UiKit.button("Không, giữ nguyên", func() -> void: v.get_parent().get_parent().queue_free(); stop(on), UiKit.AMBER))
 	v.add_child(UiKit.button("Cất bản gốc rồi chơi tiếp", func() -> void:
 		if not Progress.store.salvage(): l.text = "Chưa cất được bản gốc nên chưa đổi gì. Hãy kiểm tra dung lượng máy rồi thử lại."; return
 		Progress.load_game(); v.get_parent().get_parent().queue_free(); on.call("_go")))
+	# nút xác nhận đứng trên: nút an toàn rơi đúng chỗ "Phục hồi" vừa bấm, bấm đúp không thành đồng ý
+	v.add_child(UiKit.button("Không, giữ nguyên", func() -> void: v.get_parent().get_parent().queue_free(); stop(on), UiKit.AMBER))

@@ -81,7 +81,9 @@ func _gears() -> void:  # cùng ô với tab Vũ khí: hình, viền bậc, cấ
 		var b := tile(Data.icon(d.icon), _tier(id) if own or not open else 0, int(Progress.s.tgear.get(id, 0)), Progress.tg_on(id), own, can, func() -> void: _info(id), cs, "" if own else ("Chế được" if open else _short(d))); b.name = "mon_" + id; g.add_child(b)
 		if not own and open: (b.get_child(0) as CanvasItem).modulate = Color(0.78, 0.84, 0.82)  # chế được thì hình sáng hơn món còn khoá
 	note("Mỗi ô gắn một món. Chạm món để chế hoặc nâng cấp." if pick == "" else "Chạm lại ô đang chọn để xem hết.")
-func _short(d: Dictionary) -> String: return "Ngày %d" % (int(Tribe.LENS[0]) + int(d.c2)) if d.has("c2") else _how(d)
+func _short(d: Dictionary) -> String:  # chữ trên ô hẹp chừng một trăm rưỡi; câu đầy đủ nằm trong thẻ
+	if d.has("c2"): return "Ngày %d" % (int(Tribe.LENS[0]) + int(d.c2))
+	return "Ngày %d" % int(d.day) if d.has("day") else "Hạ trùm"
 
 func _who(b: String) -> void: gear = false; see = b; rebuild()  # xem một con ngay trên khung lớn
 func _move(b: String) -> void:

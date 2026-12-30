@@ -64,7 +64,10 @@ func popup(ic: Texture2D, tier: int, nm: String, sub_: String, desc: String, lin
 	var r := UiKit.row(26); v.add_child(r); var bx := PanelContainer.new(); bx.add_theme_stylebox_override("panel", UiKit.box(UiKit.INK.lerp(c, 0.10 if tier in [0, 1, UiKit.WP + 1] else 0.24), 30, 0, UiKit.CREAM, 24)); bx.mouse_filter = Control.MOUSE_FILTER_IGNORE; bx.size_flags_vertical = Control.SIZE_SHRINK_BEGIN; r.add_child(bx); var i := UiKit.icon("lock", 190); i.texture = ic; bx.add_child(i); var rf := Control.new(); rf.mouse_filter = Control.MOUSE_FILTER_IGNORE; bx.add_child(rf); var rr := UiKit.rarity(maxi(1, tier)); rf.add_child(rr); rr.offset_left = -24; rr.offset_top = -24; rr.offset_right = 24; rr.offset_bottom = 24
 	var t := UiKit.col(0); t.size_flags_horizontal = Control.SIZE_EXPAND_FILL; t.alignment = BoxContainer.ALIGNMENT_CENTER; r.add_child(t); t.add_child(UiKit.wrap(UiKit.label(nm, 52, c, UiKit.title))); t.add_child(UiKit.label(sub_, 34, UiKit.CREAM, UiKit.bold)); t.add_child(UiKit.wrap(UiKit.label(desc, 32, UiKit.SOFT)))
 	for q: Array in lines:
-		var h := UiKit.row(12); v.add_child(h); h.add_child(UiKit.label(q[0], 34, UiKit.SOFT)); h.add_child(UiKit.gap()); h.add_child(UiKit.label(q[1], 36, q[2], UiKit.bold))
+		var h := UiKit.row(12); v.add_child(h); h.add_child(UiKit.label(q[0], 34, UiKit.SOFT)); var val := UiKit.label(q[1], 36, q[2], UiKit.bold)
+		if UiKit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x > 560.0: UiKit.wrap(val).size_flags_horizontal = Control.SIZE_EXPAND_FILL; val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT  # câu dài không xuống dòng thì đẩy thẻ rộng ra, nút X lọt ngoài màn
+		else: h.add_child(UiKit.gap())
+		h.add_child(val)
 	if mid: v.add_child(mid)
 	var b := UiKit.row(16); v.add_child(b)
 	for a: Control in acts: a.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.add_child(a)

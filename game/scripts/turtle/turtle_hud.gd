@@ -24,7 +24,7 @@ func _spare(_i: int) -> bool: return Progress.s.weapons.keys().any(func(q: Strin
 
 func _ready() -> void:
 	tw = world as TurtleWorld; super(); (_gold.get_parent() as Control).visible = false; var sa := UiKit.safe(self)
-	_bag = _pane(Control.PRESET_CENTER_RIGHT, -176 - sa.z, -170, 168, 300, _draw_bag); _qbox.visible = false; _pause.visible = false; _clock = _pane(Control.PRESET_TOP_RIGHT, -440 - sa.z, 192 + sa.y, 424, 64, _draw_clock); _tent = _pane(Control.PRESET_CENTER_TOP, -430, 280 + sa.y, 860, 96, _draw_tent)
+	_bag = _pane(Control.PRESET_CENTER_RIGHT, -176 - sa.z, -170, 168, 300, _draw_bag); _qbox.visible = false; _qzone.visible = false; _pause.visible = false; _clock = _pane(Control.PRESET_TOP_RIGHT, -440 - sa.z, 192 + sa.y, 424, 64, _draw_clock); _tent = _pane(Control.PRESET_CENTER_TOP, -430, 280 + sa.y, 860, 96, _draw_tent)
 	_tags = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_tags); move_child(_tags, 0); _names = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_names); move_child(_names, 0); _edge = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_edge); _big = _pane(Control.PRESET_CENTER_TOP, -520, 480 + sa.y, 1040, 300, _draw_big)
 	_boss.offset_top = 388 + sa.y; _boss.offset_bottom = 518 + sa.y; _toasts.offset_top = 640 + sa.y
 	_zone(_clock, Rect2(0, 0, 424, 64), "journey"); _act.custom_minimum_size = Vector2(330, 104); _act.grow_horizontal = Control.GROW_DIRECTION_BOTH; _at(_act, -165, -652 - sa.w, 330, 104); _act.add_theme_font_size_override("font_size", 32); _act.add_theme_constant_override("icon_max_width", 60); _card = _pane(Control.PRESET_CENTER_TOP, -400, 640 + sa.y, 800, 176, _draw_card); Progress.loot.connect(_on_loot)

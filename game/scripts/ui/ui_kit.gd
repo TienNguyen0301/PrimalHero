@@ -200,7 +200,9 @@ static func cost_row(cost: Dictionary) -> HFlowContainer:  # có / cần; thiế
 		r.add_child(label("%s/%d" % [TurtleHud._short(Progress.have(k)), int(cost[k])] + ("" if ok else " thiếu"), 29, CREAM if ok else Color("#ff9a8c"), bold)); h.add_child(r)
 	return h
 
+static var thu_le := Vector4.ZERO  # test đặt để giả máy tai thỏ; game thật luôn để trống
 static func safe(root: Control) -> Vector4:  # lề an toàn: trái, trên, phải, dưới theo toạ độ canvas
+	if thu_le != Vector4.ZERO: return thu_le
 	var win := Vector2(DisplayServer.window_get_size()); var sa := DisplayServer.get_display_safe_area(); var k := root.get_viewport_rect().size.x / maxf(1.0, win.x)
 	if not OS.has_feature("mobile") or sa.size.x <= 0:
 		return Vector4(0, 0, 0, 0)

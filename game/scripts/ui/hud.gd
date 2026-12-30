@@ -9,6 +9,7 @@ var _lv: Label
 var _gold: Label
 var _quest: Label
 var _qbox: PanelContainer
+var _qzone: Button  # vùng chạm của ô nhiệm vụ: ô nào ẩn thì ẩn cả nó
 var _qicon: TextureRect
 var _pause: Button
 var _skill: Control
@@ -31,7 +32,7 @@ func _ready() -> void:
 	_pause = UiKit.icon_button("", func() -> void: open_screen.emit("settings"), 140); _pause.icon = Data.tex("kit/setting"); _pause.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(_pause, -152 - sa.z, 28 + sa.y, 140, 140); add_child(_pause)
 	var gb := PanelContainer.new(); var gs := UiKit.skin("hud_gold", Vector2(80, 0), Vector2(88, 0)); gs.texture_margin_right = 34; gs.content_margin_right = 36; gb.add_theme_stylebox_override("panel", gs); gb.custom_minimum_size = Vector2(204, 78); gb.mouse_filter = Control.MOUSE_FILTER_IGNORE; gb.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); gb.grow_horizontal = Control.GROW_DIRECTION_BEGIN; _at(gb, -156 - sa.z, 59 + sa.y, 0, 78); add_child(gb)
 	_gold = UiKit.label("0", 40, UiKit.CREAM, UiKit.bold, true); gb.add_child(_gold)
-	_qbox = PanelContainer.new(); _qbox.add_theme_stylebox_override("panel", UiKit.skin("hud_quest", Vector2(72, 0), Vector2(44, 0))); _qbox.position = Vector2(20 + sa.x, 238 + sa.y); _qbox.size = Vector2(560, 117); _qbox.custom_minimum_size = _qbox.size; _qbox.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_qbox); var qr := UiKit.row(14); _qbox.add_child(qr); _qicon = UiKit.icon("quest", 70); qr.add_child(_qicon); _quest = UiKit.wrap(UiKit.label("", 34, UiKit.CREAM, UiKit.bold)); _quest.size_flags_vertical = Control.SIZE_SHRINK_CENTER; _quest.add_theme_constant_override("line_spacing", -8); qr.add_child(_quest); _zone(self, Rect2(_qbox.position, _qbox.size), "quests")
+	_qbox = PanelContainer.new(); _qbox.add_theme_stylebox_override("panel", UiKit.skin("hud_quest", Vector2(72, 0), Vector2(44, 0))); _qbox.position = Vector2(20 + sa.x, 238 + sa.y); _qbox.size = Vector2(560, 117); _qbox.custom_minimum_size = _qbox.size; _qbox.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(_qbox); var qr := UiKit.row(14); _qbox.add_child(qr); _qicon = UiKit.icon("quest", 70); qr.add_child(_qicon); _quest = UiKit.wrap(UiKit.label("", 34, UiKit.CREAM, UiKit.bold)); _quest.size_flags_vertical = Control.SIZE_SHRINK_CENTER; _quest.add_theme_constant_override("line_spacing", -8); qr.add_child(_quest); _qzone = _zone(self, Rect2(_qbox.position, _qbox.size), "quests")
 	_skill = Control.new(); _skill.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT); _at(_skill, -316 - sa.z, -372 - sa.w, 285, 289); _skill.mouse_filter = Control.MOUSE_FILTER_IGNORE; _skill.draw.connect(_draw_skill); add_child(_skill)
 	_slots = Control.new(); _slots.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT); _at(_slots, 362 + sa.x, -214 - sa.w, 400, 124); _slots.mouse_filter = Control.MOUSE_FILTER_IGNORE; _slots.draw.connect(_draw_slots); add_child(_slots)
 	_act = UiKit.button("", _on_act, UiKit.AMBER); _act.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM); _act.custom_minimum_size = Vector2(420, 144); _at(_act, -210, -560 - sa.w, 420, 144); _act.visible = false; add_child(_act)
@@ -46,8 +47,9 @@ func _ready() -> void:
 func _new_coach() -> Coach: return Coach.new()
 func _slot_ids() -> Array: return Data.weapons.items.keys()
 
-func _zone(p: Control, r: Rect2, n: String) -> void:  # vùng chạm trong suốt mở màn hình
+func _zone(p: Control, r: Rect2, n: String) -> Button:  # vùng chạm trong suốt mở màn hình
 	var b := UiKit.icon_button("", func() -> void: open_screen.emit(n), r.size.y); b.position = r.position; b.size = r.size; p.add_child(b)
+	return b
 
 func _at(c: Control, x: float, y: float, w: float = 0.0, h: float = 0.0) -> void:
 	c.offset_left = x; c.offset_top = y; c.offset_right = x + w; c.offset_bottom = y + h
