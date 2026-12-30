@@ -12,4 +12,5 @@ ktra() { GODOT="$D/godot_gia" bash "$D/r/tools/web.sh" build >/dev/null; local c
 ktra sach "cây sạch"
 echo '# sua' >> "$D/r/game/scripts/a.gd"; ktra ban "file đã theo dõi bị sửa"; git -C "$D/r" checkout -q -- game/scripts/a.gd
 echo 'extends Node' > "$D/r/game/scripts/moi.gd"; ktra ban "script mới chưa git add (vẫn vào gói)"
+rm "$D/r/game/scripts/moi.gd"; echo x > "$D/r/game/scripts/mới.gd"; ktra ban "script mới tên có dấu"
 echo "THU_WEB_NGUON: $N test, $H hỏng"; [ $H = 0 ]

@@ -533,13 +533,15 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 	if key == "m3" and Tribe.econ(): key = "m3_loi"  # câu cũ nói lối dữ có rương và nhiều đồ hơn, chỉ đúng với luật cũ
 	if K.has(key) and not (key in ["m3", "m3_loi"] and f.has("tip:duong")): o.append_array(K[key])
 	if key in ["m3", "m3_loi"]: f["tip:duong"] = true
+	var nen := o.size(); var lap := key.begins_with("noheart") or key == "g3" and f.has("tip:g3")  # câu lặp lại mỗi sáng khi còn kẹt
+	if key == "g3": f["tip:g3"] = true
 	var kinds: Array = (Tribe.today().get("kinds", {}) as Dictionary).values() if Tribe.econ() else (["D"] if Tribe.needs_route() and Progress.trail_today() != "" else [])
 	for k: String in ["D", "M", "R", "A"]:  # lần đầu gặp mỗi loại mục tiêu: vì sao nên chọn nó. Cờ giữ số ngày để huy hiệu trên thẻ biết là hôm nay
 		if k in kinds and not f.has("tip:loi_" + k): f["tip:loi_" + k] = Tribe.day(); o.append_array(K["loi_" + k])
 	var bag_: Array = Progress.s.weapons.keys() + Progress.s.gear.keys(); var first := {"sp": int(Progress.s.sp) > 0, "tienhoa": Tribe.works("bench") > 0 and bag_.any(func(q: String) -> bool: return Progress.at_edge(q) and Progress.evolve_wait(q) == ""), "lo": Tribe.forging("bench"), "doi": Data.beasts.items.keys().any(Beast.owned)}
 	for k: String in first:  # hệ khác mở dần: mỗi sáng nhiều nhất một câu, nhường ngày có bài học về đường
 		if o.size() < 3 and first[k] and not f.has("tip:" + k) and Tribe.day() > 3: f["tip:" + k] = true; o.append_array(K["tip_" + k]); break
-	if o.is_empty() or key.begins_with("noheart") and o.size() < 2: o.append_array(_goi_talk())  # nhường chuyện và bài học; câu "chưa có Đá Tim" lặp mỗi sáng thì không tính
+	if o.is_empty() or lap and o.size() == nen: o.append_array(_goi_talk())  # nhường chuyện và bài học; câu lặp lại vì đang kẹt thì không tính
 	return o
 
 func _goi_talk() -> Array:  # gợi ý nâng Kho, sửa bàn (B4.5); cũng hiện lúc thua trùm rồi chuẩn bị thêm

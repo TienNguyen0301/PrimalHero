@@ -52,7 +52,7 @@ ks = os.path.join(os.path.dirname(os.path.abspath(a.goi if os.path.isdir(a.goi) 
 if os.path.isfile(ks):
     k = open(ks).read().split("\n"); sha = {q.split()[1]: q.split()[0] for q in k[2:] if q}
     kiem(all(sha.get(os.path.basename(p)) == hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pcks), "gói đúng là gói đã ghi giấy khai sinh")
-    kiem(set(sha) == {os.path.basename(p) for p in pcks}, "đủ và đúng các file .pck trong giấy khai sinh")
+    if os.path.isdir(a.goi): kiem(set(sha) == {os.path.basename(p) for p in pcks}, "đủ và đúng các file .pck trong giấy khai sinh")
     kiem(k[1] == "sach", "dựng từ cây sạch (không có mã chưa commit)")
     kiem(re.fullmatch(r"[0-9a-f]{40}", k[0]) is not None and subprocess.run(["git", "-C", a.nguon, "diff", "--quiet", k[0], "HEAD", "--", *gd]).returncode == 0, "mã game từ lúc dựng (%s) tới HEAD không đổi" % k[0][:7])
 else: kiem(False, "không có %s: không biết gói dựng từ mã nào, dựng lại bằng tools/web.sh build" % ks)

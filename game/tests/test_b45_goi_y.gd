@@ -14,7 +14,7 @@ func _ready() -> void:
 		print("--- bốn công tắc %s" % ("bật" if on else "tắt"))
 		await _kho(); await _ban(); await _nhip(); await _nhuong()
 	for k: String in Data.poi.on: Data.poi.on[k] = false
-	await _ket_trum(); await _mo_lai_cung_ngay(); await _chu()
+	await _ket_trum(); await _vay(); await _kieu_la(); await _mo_lai_cung_ngay(); await _chu()
 	_xoa(); print("B45_GOI_Y: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func shut() -> void:  # ghi lại lời thoại trước khi đóng
@@ -59,12 +59,18 @@ func _kho() -> void:
 	ok(await _sang(CHAT, ["store"]) == "", "Kho đang hỏng (chưa nâng được): không nhắc nâng")
 	ok(await _sang(CHAT.merged({"bench": 0}, true)) == "", "chưa có bàn nên ô Kho chưa mở: không nhắc")
 	ok(await _sang({"bench": 1, "store": 1}) == "", "làng rẻ, một chuyến đủ: không nhắc")
+	await _sang(CHAT); for id: String in Data.buildings.items: if Tribe.shown(id) and not id in ["store", "bench", "tower"]: Tribe.st(id).lv = Tribe.max_lv()
+	var con := Tribe.left("tower"); con[con.keys()[0]] = int(con[con.keys()[0]]) - 1; Tribe.st("tower").paid = con
+	ok(Tribe.short_of(Tribe.left("tower")) == 1 and Tribe.short_of(Tribe.left("bench")) > Tribe.cap() and not Tribe.cramped(), "đúng một nửa số việc vượt sức mang: chưa phải đa số, không nhắc")
 	var dung := CHAT.duplicate(); dung.erase("store")
 	ok(await _sang(dung) == "kho", "chưa dựng Kho (mang 30) mà việc đắt: nhắc")
 	ok(await _sang({"bench": 4, "store": 2, "tower": 4, "fence": 4, "home": 4}, ["tower", "fence", "home"]) == "kho", "tiền sửa nhà hỏng vượt sức mang: nhắc Kho")
 	ok(await _sang({"bench": 1, "store": 1}) == "", "trước khi bao đầy: không nhắc"); Tribe.d().day = 20
 	tw.bag = {"wood": Tribe.cap(), "stone": 0}; tw.can_gain("stone"); tw.bag = {"wood": 0, "stone": 0}
 	ok(_ke(21) == "kho", "hôm qua phải bỏ lại đồ vì bao đầy: nhắc Kho")
+	Tribe.d().day = 20; Tribe.d().flags.erase("goi_kho"); Tribe.d().flags["goi_bao"] = 20; Tribe.st("store").lv = 1; Tribe.st("store").paid = {}; Progress.s.wallet.wood = 999; Progress.s.wallet.stone = 999
+	while Tribe.give("store") not in ["done", ""]: pass
+	ok(Tribe.lv("store") == 2 and _ke(21) == "", "bao đầy rồi nâng Kho ngay hôm đó: sáng sau không giục nữa"); Tribe.d().flags["goi_bao"] = 20; Tribe.st("store").lv = 1; Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; Tribe.d().flags.erase("goi_kho")
 	ok(_ke(24) == "", "chuyện bao đầy đã cũ, không còn nhu cầu: thôi")
 
 func _mui_ten() -> String:
@@ -117,6 +123,17 @@ func _ket_trum() -> void:  # chỗ dễ kẹt nhất: sáng chưa có Đá Tim, 
 	var o: Array = []
 	for i in 4: tw.ring_bell(); await ve(3.0); await thua_dem(); bam("Chuẩn bị thêm"); o.append(await _shut_ghi())
 	ok(o.count("ban") == 0 and o.count("kho") <= 1 and Tribe.day() == day, "thua thêm 4 lần trong cùng ngày: không nhắc lại bàn, Kho nhiều nhất một lần %s" % [o])
+
+func _vay() -> void:  # ba đêm vây ở Đất Xanh: thua là quay về đêm đầu, câu g3 nói lại mỗi sáng
+	pre = {"ch2": 6, "ch3": 14, "ch4": 26, "ch5": 41}; noi.clear(); m.queue_free(); m = null; _hong = ["bench"]
+	await fresh(43, {"bench": 3}, F + ["heart3", "heart4", "ch3", "ch4", "ch5"]); ok(Tribe.siege() and Tribe.siege_n() == 1 and String(Data.turtle.talk.g3[0][1]) in noi and _loai(noi) == "", "sáng đầu của ba đêm vây: nhường chuyện")
+	Tribe.d().day = 44; Tribe.d().ch5 = 42; ok(_loai(tw._morning_talk().map(func(q: Array) -> String: return String(q[1]))) == "ban", "sập lều, về lại đêm đầu: câu cũ lặp lại thì vẫn nhắc sửa bàn")
+
+func _kieu_la() -> void:  # cờ gợi ý bị hỏng kiểu: không lỗi script, không nhắc vô hạn, tự lành ở lần nhắc kế
+	for bad: Variant in [null, [], {}, "x", 5, {"d": null}, {"d": 5, "n": 0, "lv": {}}, {"d": [], "p": {}, "n": "a", "lv": null}]:
+		await _sang({"bench": 3, "store": 3}, ["bench"]); Tribe.d().flags["goi_ban"] = bad; Tribe.d().flags["goi_kho"] = bad; Tribe.d().flags["goi_bao"] = bad if not bad is int else {}
+		_mui_ten(); var l := _chuoi(21, 60); ok(l == ["ban21", "ban24"], "cờ lạ %s: vẫn đúng nhịp, đúng trần %s" % [bad, l])
+		Tribe.d().flags["goi_ban"] = bad; Tribe.st("bench").broken = false; Tribe.wreck(); ok(true, "thua đêm với cờ lạ")
 
 func _mo_lai_cung_ngay() -> void:
 	ok(await _sang(CHAT, ["bench"]) == "ban", "sáng đầu: nhắc bàn")

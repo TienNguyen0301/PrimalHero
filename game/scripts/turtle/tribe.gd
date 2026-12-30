@@ -339,13 +339,14 @@ static func give(id: String) -> String:  # góp một món từ kho; trả "done
 		st(id).broken = false
 	else:
 		st(id).lv = lv(id) + 1
+		if id == "store": d().flags.erase("goi_bao")  # mang được nhiều hơn rồi, chuyện bao đầy lúc trước không tính nữa
 	if id == "bench":
 		Progress.grant_weapon("spear")
 	Progress.weapons_changed.emit(); Progress.stats_changed.emit()
 	return "done"
 
 static func wreck() -> void:  # thua đêm: mọi công trình hỏng, không tụt cấp
-	if lv("bench") > 0 and not broken("bench") and d().flags.get("goi_ban") is Dictionary: d().flags.goi_ban["n"] = 0  # bàn hỏng đợt mới thì được nhắc lại
+	if lv("bench") > 0 and not broken("bench") and not _goi_q("goi_ban").is_empty(): d().flags.goi_ban["n"] = 0  # bàn hỏng đợt mới thì được nhắc lại
 	for id: String in Data.buildings.items:
 		if lv(id) > 0:
 			st(id).broken = true; st(id).paid = {}
@@ -358,6 +359,10 @@ const GOI_CHUNG := 2    # hai lần nhắc bất kỳ, cách nhau ít nhất t�
 const GOI_TRAN := 2     # nhắc từng này lần mà vẫn thế thì thôi
 const GOI_LUC := 0.10   # bàn hỏng làm mất từ 10% lực chiến mới đáng nhắc
 const GOI_ID := {"goi_ban": "bench", "goi_kho": "store"}
+static func _so(x: Variant) -> bool: return x is float or x is int
+static func _goi_q(key: String) -> Dictionary:  # lần nhắc trước; cờ thiếu hay sai kiểu thì coi như chưa nhắc, lần nhắc sau ghi đè lại cho đúng
+	var q: Variant = d().flags.get(key)
+	return q if q is Dictionary and _so(q.get("d")) and _so(q.get("p")) and _so(q.get("n")) and _so(q.get("lv")) else {}
 static func bench_loss() -> float:  # phần lực chiến đang mất vì bàn hỏng, theo đúng Progress.power()
 	if lv("bench") == 0 or not broken("bench"): return 0.0
 	var now := Progress.power(); st("bench").broken = false; var sound := Progress.power(); st("bench").broken = true
@@ -368,7 +373,8 @@ static func short_of(cost: Dictionary) -> int:  # còn phải đi gom bao nhiêu
 	return n
 static func cramped() -> bool:  # Kho nâng được mà sức mang một chuyến (cap) không đủ: vừa bỏ lại đồ, tiền sửa vượt, hoặc quá nửa việc xây nâng kế tiếp vượt
 	if not shown("store") or broken("store") or lv("store") >= max_lv(): return false
-	if day() - int(d().flags.get("goi_bao", -9)) in [0, 1]: return true
+	var full_day: Variant = d().flags.get("goi_bao")
+	if _so(full_day) and day() - int(full_day) in [0, 1]: return true
 	var fix := {}; var next: Array = []
 	for id: String in Data.buildings.items:
 		if not shown(id): continue
@@ -377,23 +383,23 @@ static func cramped() -> bool:  # Kho nâng được mà sức mang một chuy�
 			for k: String in l: fix[k] = int(fix.get(k, 0)) + int(l[k])
 		elif id != "store" and lv(id) < max_lv(): next.append(short_of(left(id)))
 	if short_of(fix) > cap(): return true
-	next.sort(); return not next.is_empty() and int(next[next.size() / 2]) > cap()
+	next.sort(); return not next.is_empty() and int(next[(next.size() - 1) / 2]) > cap()
 static func _goi_rest(key: String) -> bool:  # loại này đã tới lượt được nhắc lại chưa
-	var q: Variant = d().flags.get(key)
-	return not q is Dictionary or day() - int(q.get("d", 0)) >= GOI_NGHI and (int(q.get("n", 0)) < GOI_TRAN or int(q.get("lv", 0)) != lv(GOI_ID[key]))
+	var q := _goi_q(key)
+	return q.is_empty() or day() - int(q.get("d", 0)) >= GOI_NGHI and (int(q.get("n", 0)) < GOI_TRAN or int(q.get("lv", 0)) != lv(GOI_ID[key]))
 static func goi_today(key: String) -> bool:
-	var q: Variant = d().flags.get(key); return q is Dictionary and int(q.get("d", 0)) == day()
+	var q := _goi_q(key); return not q.is_empty() and int(q.d) == day()
 static func _goi_p() -> int: return int(d().prep.lost) if prepping() else 0
 static func _goi_gan(key: String) -> bool:  # loại này vừa nhắc xong. Thua trùm rồi chuẩn bị lại là một sáng khác dù vẫn cùng ngày
-	var q: Variant = d().flags.get(key)
-	return q is Dictionary and (int(q.get("p", 0)) == _goi_p() if goi_today(key) else day() - int(q.get("d", 0)) < GOI_CHUNG and not prepping())
+	var q := _goi_q(key)
+	return not q.is_empty() and (int(q.get("p", 0)) == _goi_p() if goi_today(key) else day() - int(q.get("d", 0)) < GOI_CHUNG and not prepping())
 static func goi() -> String:  # gợi ý nên nói sáng nay, "" là không; bàn trước Kho, mỗi sáng nhiều nhất một
 	if day() <= 3 or GOI_ID.keys().any(_goi_gan): return ""
 	if _goi_rest("goi_ban") and bench_loss() >= GOI_LUC: return "goi_ban"
 	return "goi_kho" if _goi_rest("goi_kho") and cramped() else ""
 static func goi_note(key: String) -> void:  # ghi đã nhắc; đã nâng cấp kể từ lần trước thì đếm lại từ đầu
-	var q: Variant = d().flags.get(key); var at := lv(GOI_ID[key])
-	d().flags[key] = {"d": day(), "p": _goi_p(), "n": (int(q.get("n", 0)) if q is Dictionary and int(q.get("lv", 0)) == at else 0) + 1, "lv": at}
+	var q := _goi_q(key); var at := lv(GOI_ID[key])
+	d().flags[key] = {"d": day(), "p": _goi_p(), "n": (int(q.n) if not q.is_empty() and int(q.lv) == at else 0) + 1, "lv": at}
 
 # --- dân làng: mỗi người một công trình, đúng nghề thì giúp nhiều hơn ---
 static func people() -> Array: return Data.buildings.villagers.keys().filter(func(k: String) -> bool: return d().flags.has(k))

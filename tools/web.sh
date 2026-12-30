@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../game"
 # rỗng = cây sạch: không file nào đã theo dõi bị sửa, không mã/dữ liệu nào chưa git add mà vẫn vào gói (tests không vào gói; model, ảnh vốn không nằm trong git)
-chua_commit() { git status --porcelain -uno -- . ../tools; git ls-files --others --exclude-standard -- . | grep -E '\.(gd|tscn|tres|json|gdshader|cfg|js|html)$' | grep -v '^tests/' || true; }
+chua_commit() { git status --porcelain -uno -- . ../tools; git -c core.quotePath=false ls-files --others --exclude-standard -- . | grep -E '\.(gd|tscn|tres|json|gdshader|cfg|js|html)$' | grep -v '^tests/' || true; }
 G="${GODOT:-$HOME/Applications/godot/Godot_v4.7.2-stable_linux.x86_64}"; PORT="${PORT:-8791}"; W=build/web; T=build/tls
 case "${1:-}" in
   build)

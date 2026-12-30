@@ -15,11 +15,12 @@ case "$1" in
   b42) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b42.tscn;;
   b32) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b32.tscn -- "phan=${2:-}";;
   b43_*) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${2:-}";;
-  b44_*) run timeout "${T:-600}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${@:2}";;  # b44_ui <cỡ> <man|tran|boot>: đủ mọi tham số
+  b44_*|b45_*) run timeout "${T:-600}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${@:2}";;  # b44_ui <cỡ> <man|tran|boot>: đủ mọi tham số
   world) run timeout 60 "$G" --headless --fixed-fps 60 --path . res://tests/test_world.tscn;;
   play) run timeout "${T:-55}" "$G" --headless --fixed-fps 60 --path . res://tests/bot.tscn -- mode=play seed="${2:-7}" hero="${3:-roc}";;
   rua) run timeout "${T:-60}" "$G" --headless --fixed-fps 60 --path . res://tests/test_rua.tscn -- "${2:-}";;
   ruaplay) run timeout "${T:-100}" "$G" --headless --fixed-fps 60 --path . res://tests/bot_rua.tscn -- mode=play seed="${2:-7}" who="${3:-thuong}" route="${4:-safe}" $EXTRA;;
   ruashots) run timeout "${T:-80}" xvfb-run -a -s "-screen 0 1280x1400x24" "$G" --path . --resolution "${RES:-540x960}" --audio-driver Dummy res://tests/bot_rua.tscn -- mode=shots part="$2" out="$3";;
   shots) run timeout "${T:-80}" xvfb-run -a -s "-screen 0 1280x1400x24" "$G" --path . --resolution "${RES:-540x960}" --audio-driver Dummy res://tests/bot.tscn -- mode=shots part="$2" out="$3";;
+  *) echo "ph_test: không có phần ${1:-(trống)}" >&2; exit 2;;
 esac
