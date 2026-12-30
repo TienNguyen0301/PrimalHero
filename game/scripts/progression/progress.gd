@@ -595,8 +595,8 @@ func _tame_pay(id: String) -> void:  # MD-25: thú chở đồ về, thêm Lõi 
 	loot.emit(d.icon, "Thuần được %s" % d.name, "Chở về +%d gỗ, +%d đá" % [int(q.wood), int(q.stone)] + ("" if core == 0 else ", +%d Lõi Thú (đủ %d con)" % [core, n]), UiKit.tier_hue(UiKit.WP + int(d.tier)))
 func route_pay(kind: String) -> Array:  # thưởng lối R, A đúng một lần mỗi ngày; trả danh sách hình cho bay về hero (chỉ hình, đồ đã cộng ở đây)
 	var t := Tribe.today()
-	if not kind in ["R", "A"] or bool(t.get("paid", false)) or Tribe.kind_of(String(s.rua.route)) != kind: return []  # chỉ lối đang đi
-	s.rua["today"] = t.duplicate(true); s.rua.today["paid"] = true  # ghi cùng ảnh chụp sáng kế, không thêm điểm ghi
+	if not kind in ["R", "A"] or Tribe.goal_claimed(t) or Tribe.kind_of(String(s.rua.route)) != kind: return []  # chỉ lối đang đi
+	s.rua["today"] = t.duplicate(true); s.rua.today["paid"] = true; s.rua["goal_paid"] = Tribe.day()  # ghi cùng ảnh chụp sáng kế, không thêm điểm ghi
 	var G: Dictionary = Data.poi.goal[kind]; var o: Array = []
 	if kind == "A":
 		give_core(int(G.core))

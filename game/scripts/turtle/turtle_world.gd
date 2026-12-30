@@ -118,8 +118,9 @@ func count(type: String, target: String, n: int) -> void:  # việc trong ngày
 		var g: Dictionary = def.goals[k]
 		if g.type == type and (g.target == target or g.target == "any"):
 			var was := int(goal_n.get(k, 0)); goal_n[k] = mini(int(g.n), was + n)
-			if was < int(g.n) and int(goal_n[k]) >= int(g.n) and not def.has("prep"):
-				Progress.toast.emit("Xong: %s, +%d Vỏ Sò" % [g.text, int(Data.shop.earn.goal)], "check"); Progress.reward({"gold": int(Data.shop.earn.goal)}); Audio.sfx("jingle_mo_khoa", 0.6)
+			var key := "%s:%s" % [g.type, g.target]
+			if was < int(g.n) and int(goal_n[k]) >= int(g.n) and not def.has("prep") and not key in Tribe.goals_got():  # đã trả và đã ghi trong ngày thì mở lại không trả nữa
+				Tribe.got_goal(key); Progress.toast.emit("Xong: %s, +%d Vỏ Sò" % [g.text, int(Data.shop.earn.goal)], "check"); Progress.reward({"gold": int(Data.shop.earn.goal)}); Audio.sfx("jingle_mo_khoa", 0.6)
 
 func goal_now() -> Dictionary:
 	for k in def.get("goals", []).size():

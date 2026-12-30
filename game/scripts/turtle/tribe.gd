@@ -471,12 +471,19 @@ static func today() -> Dictionary:  # kế hoạch đã chốt sáng nay; chưa 
 	var t: Variant = d().get("today"); return t if t is Dictionary and t.has("kinds") and int(t.get("day", 0)) == day() else plan_day(day())
 static func kind_of(route: String) -> String: return String((today().get("kinds", {}) as Dictionary).get(route, ""))  # "" = không có mục tiêu
 static func set_today() -> void:  # gọi mỗi sáng sau mọi quà và sau trail_dawn. Mở lại cùng ngày giữ kế hoạch cũ, trừ khi công tắc dấu chân vừa tắt mà hôm đó có lối D
+	var old: Variant = d().get("today")
+	if old is Dictionary and old.get("paid") is bool and old.paid and _is_day(old.get("day")) and not _is_day(d().get("goal_paid")):  # bản lưu trước khi có dấu riêng: chuyển sang trước khi today bị thay, kèm luôn 8 Vỏ Sò của rương, đầu đàn
+		d()["goal_paid"] = day(); got_goal("chest:chest"); got_goal("poi:alpha")
 	var t := today(); var redo := not bool(Data.poi.on.trail) and (t.get("kinds", {}) as Dictionary).values().has("D")  # bắt được thú rồi ghi giữa ngày và mở lại thì vẫn giữ lối D
-	if redo:
-		var q := plan_day(day())
-		if t.has("paid"): q["paid"] = t.paid
-		t = q
+	if redo: t = plan_day(day())
+	if not t.is_empty() and goal_claimed(t): t["paid"] = true  # lỡ quay về bản chỉ đọc today.paid thì vẫn không trao lại
 	d()["today"] = t
+# Dấu đã trao nằm thẳng trong rua, không nằm trong today: code .1, .3 và lúc tắt công tắc đều thay today nhưng giữ khoá lạ của rua. Đọc chịu sai kiểu.
+static func _is_day(x: Variant) -> bool: return (x is float or x is int) and int(x) == day()
+static func goal_claimed(t: Dictionary) -> bool: return bool(t.get("paid", false)) or _is_day(d().get("goal_paid"))  # thưởng lối R, A của hôm nay
+static func goals_got() -> Array:  # các việc đã trả 8 Vỏ Sò hôm nay, khoá "loại:đích"
+	var q: Variant = d().get("goal_got"); return q.got if q is Dictionary and _is_day(q.get("day")) and q.get("got") is Array else []
+static func got_goal(key: String) -> void: d()["goal_got"] = {"day": day(), "got": goals_got() + [key]}
 static func node_n(o: Dictionary, kind: String, n: float) -> int: return roundi(n * float(o.get("mult", 1.0)) * float((o.get("mats", {}) as Dictionary).get(kind, 1.0)))  # số món thật của một mỏ: mult chung, mats riêng gỗ và đá (lối mạch)
 static func few_n(o: Dictionary, kind: String, n: float) -> int: return node_n(o, kind, n * float((o.get("few", {}) as Dictionary).get(kind, 1.0)))  # số món của một mỏ nhỏ rải thêm
 static func night_kind(day_: int) -> String:  # "" | bat | fence | boss

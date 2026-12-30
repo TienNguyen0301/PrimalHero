@@ -283,7 +283,7 @@ func _t_moc() -> void:
 	ok(int(m3.news) - int(m2.news) == 2 and int(m3.gold) - int(m2.gold) == 28 and paid(), "R: chơi lại nhận đúng một lần (%d lượt, +%d Vỏ Sò)" % [int(m3.news) - int(m2.news), int(m3.gold) - int(m2.gold)])
 	# R: có lần ghi giữa ngày rồi mở lại: không nhân đôi
 	Progress.commit(); await mo_lai(); await shut(); var m4 := vi_(); await xuong_("safe"); await mo_ruong(); var m5 := vi_()
-	ok(paid() and cap_do(m4.gear) == cap_do(m3.gear) and m5.gear == m4.gear and int(m5.gold) - int(m4.gold) in [0, 8], "R: đã ghi rồi thì mở lại, mở rương lần nữa không thêm (+%d cấp, +%d Vỏ Sò)" % [cap_do(m5.gear) - cap_do(m4.gear), int(m5.gold) - int(m4.gold)])
+	ok(paid() and cap_do(m4.gear) == cap_do(m3.gear) and m5.gear == m4.gear and int(m5.gold) == int(m4.gold), "R: đã ghi rồi thì mở lại, mở rương lần nữa không thêm (+%d cấp, +%d Vỏ Sò)" % [cap_do(m5.gear) - cap_do(m4.gear), int(m5.gold) - int(m4.gold)])
 	# R: mua bằng Ngọc giữa ngày không kéo thưởng xuống đĩa
 	await sang_luu(10); var d0 := _dia(); await xuong_("safe"); await mo_ruong()
 	var ngoai := ""
@@ -304,7 +304,7 @@ func _t_moc() -> void:
 	await sang_luu(10); await xuong_("safe"); await mo_ruong(); var g1 := vi_(); p.health.immune = false; p.health.hit(999999, 1.0, 1.0, false); await sec(5.0); await shut()
 	ok(tw.at == "back" and Progress.s.gear == g1.gear and paid() and cap_do(g1.gear) > 0, "R rồi gục: giữ đồ, cờ paid giữ")
 	await xuong_("safe"); await dung_lai(); var g2 := vi_(); await mo_ruong()
-	ok(vi_().gear == g2.gear and int(vi_().gold) - int(g2.gold) in [0, 8], "gục rồi dựng lại bản đồ: mở rương không nhận lần hai")
+	ok(vi_().gear == g2.gear and int(vi_().gold) == int(g2.gold), "gục rồi dựng lại bản đồ: mở rương không nhận lần hai")
 	# A: tắt app giữa ngày
 	await sang_luu(10); var s2 := dia_do(); var c0 := int(Progress.s.wallet.get("core", 0)); await xuong_("danger"); await toi_alpha(); var l := thuong_a(giet_het_dem())
 	ok(l.size() == 1 and dia_do() == s2 and not dia_paid(), "A: 2 Lõi nhận giữa ngày, chưa ghi đĩa")

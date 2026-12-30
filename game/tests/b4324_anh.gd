@@ -34,7 +34,7 @@ func dat(sd: int) -> void:  # buổi sáng ở bước kịch bản sd (1..45; t
 
 func lam_sach() -> void:
 	var d := Tribe.d(); d.build["pen"] = {"lv": 3, "paid": {}, "broken": false}; d["route"] = "safe"; d["today"] = {}
-	for k: String in ["event", "trail_on", "haul", "prep"]: d.erase(k)
+	for k: String in ["event", "trail_on", "haul", "prep", "goal_paid", "goal_got"]: d.erase(k)
 	d["trail"] = ""; d["tamed"] = []; Progress.s.gear = {}; Progress.s.mounts = {}; Progress.trail_dawn()
 
 func su_kien(e: String) -> void:
