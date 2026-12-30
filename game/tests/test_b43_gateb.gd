@@ -304,11 +304,12 @@ func _tre() -> void:  # hai lần chuông: hết ngày, hết hoàng hôn
 		await sec(0.3)
 		if tw.at == "back" and not tw._busy: break
 	await sec(0.3)
+func _tt() -> String: return "ở %s, bận %s, dừng %s, gục %s, buổi %d còn %.1f, miễn thương %s" % [tw.at, tw._busy, get_tree().paused, p.health.dead, tw.cyc.phase, tw.cyc.left, p.health.immune]
 func _guc() -> void:
 	bat_tu = false; p.health.immune = false; p.health.hit(1e7, 1.0, 1.0, false)
 	if not p.health.dead: ok(false, "không hạ gục được hero để thử")
 	for i in 60:
-		await sec(0.3)
+		await sec(0.3); man()  # lên cấp đúng lúc này thì màn chọn nâng cấp dừng game, đồng hồ chờ chim cũng dừng
 		if tw.at == "back" and not tw._busy: break
 	await sec(0.3); bat_tu = true
 func _hong() -> void:
@@ -318,9 +319,9 @@ func _hong() -> void:
 		var go0 := int(ganh.wood)
 		match ca:
 			"tre": await cuu(); await _tre(); go0 = Progress.have("wood"); ok(tw.at == "back" and int(Tribe.d().late) >= 1 and tw.cyc.phase == DayCycle.P.NIGHT, "về trễ: chim cõng về, vào đêm")
-			"guc": await cuu(); await _guc(); go0 = Progress.have("wood"); ok(tw.at == "back", "gục: chim cõng về")
+			"guc": await cuu(); await _guc(); go0 = Progress.have("wood"); ok(tw.at == "back", "gục: chim cõng về (%s)" % _tt())
 			"guc_xuong_lai":
-				await cuu(); await _guc(); ok(tw.at == "back", "gục: chim cõng về"); _chua(id, "gục", 99999, core0)
+				await cuu(); await _guc(); ok(tw.at == "back", "gục: chim cõng về (%s)" % _tt()); _chua(id, "gục", 99999, core0)
 				if await xuong_dat():
 					await toi(tw.shell.tail() + Vector3(-5, 0, 5), 1.0, 15.0); await ve_nha(); go0 = Progress.have("wood")
 					ok(not Progress.mount_owned(id), "gục rồi xuống lại, không cứu lại, đi về thường: không được con thú bỏ lại")
