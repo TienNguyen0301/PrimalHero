@@ -86,16 +86,41 @@ func kept() -> bool: return _hold.is_empty()  # mọi bản phải cất riêng 
 func salvage() -> bool:  # người chơi chọn phục hồi từ phần còn đọc được: cất đủ mọi bản gốc rồi mới mở khoá. Chưa ghi gì, gọi load_save lại sau đó
 	if not _torn or not _keep(): return false
 	_free = true; locked = false; _torn = false; return true
+const VI := ["gold", "stone", "wood", "bone", "gem", "core"]  # sáu loại trong ví; Ngọc và Lõi thêm sau bốn loại đầu
+const MOST := 1e12  # trần số trong ví và phần đã góp: cả game kiếm không tới chục triệu, còn từ cỡ 1e19 thì int() tràn và đọc ra 0
+const MUST := ["level", "xp", "sp", "claimed", "own", "upgrades", "skills", "shop", "unlocks", "quests", "buys", "pick", "load", "look", "tworn", "mount"]  # tiến trình không suy lại được, B4.3 trở đi bản nào cũng ghi
 const NUMS := ["wallet", "weapons", "gear", "mounts", "tgear", "upgrades", "skills"]  # mã món -> số
 static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những phần mất rồi là không suy lại được: ví, vũ khí, đồ, đàn thú, làng, cờ trùm, nhà
 	var v3 := int(d.get("schema_version", 0)) >= 3  # bản 3 nào cũng ghi đủ các khoá này. Bản 1, 2 chưa có phần làng thì vẫn lành
 	for k: String in ["wallet", "weapons", "gear", "rua"]: if not d.get(k, null if v3 else {}) is Dictionary: return false
 	for k: String in ["flags", "build"]: if not d.get("rua", {}).get(k, null if v3 else {}) is Dictionary: return false
 	for k: String in NUMS: if d.get(k) is Dictionary and not (d[k] as Dictionary).values().all(func(q: Variant) -> bool: return q is float or q is int): return false
-	if v3 and not (_so(d.rua.get("day"), 1.0) and _so(d.wallet.get("gold"), 0.0)): return false  # mất số ngày là cả làng về ngày 1, mất ví là về 0
 	var x: Variant = null if ["tame_v", "trail", "tamed", "today", "mount_pick"].any(func(k: String) -> bool: return d.get("rua", {}).has(k)) else {}  # có khoá nào của B4.3 là do bản B4.3 trở đi ghi, mà bản nào cũng ghi đủ ba khoá dưới. Không có khoá nào: bản cũ hơn, thiếu là thường
+	if v3 and not _so(d.rua.get("day"), 1.0): return false  # mất số ngày là cả làng về ngày 1
+	for i: int in VI.size():  # mất loại nào trong ví là loại đó về 0. Bản trước B4.3 ghi ít nhất bốn loại đầu (bản public 26/12 chưa có Lõi, trước nữa chưa có Ngọc), từ B4.3 ghi đủ sáu; loại nào đã ghi thì phải đúng số
+		if (v3 and (i < 4 or x == null) or d.get("wallet", {}).has(VI[i])) and not _num(d.get("wallet", {}).get(VI[i])): return false
+	if x == null:
+		var f := fresh()
+		for k: String in MUST:
+			if not (_so(d.get(k), 1.0 if k == "level" else 0.0) if f[k] is int else typeof(d.get(k)) == typeof(f[k])): return false
+		if d.weapons.is_empty() or not (d.rua.get("jobs") is Dictionary and _so(d.rua.get("nights"), 0.0)): return false  # lúc nào cũng có ít nhất một món
+	for k: String in ["ch2", "ch3", "ch4", "ch5", "forged"]:  # ngày vào vùng, số lần đã rèn: chỉ có khi đã tới, có mà sai kiểu là mất
+		if d.get("rua", {}).has(k) and not _so(d.rua[k], 0.0): return false
+	if not (d.get("rua", {}).get("build", {}) as Dictionary).values().all(_built): return false  # công trình chưa xây thì không có khoá; đã có khoá thì phải đủ ba phần
 	return d.get("mounts", x) is Dictionary and d.get("tgear", x) is Dictionary and (x is Dictionary or _tamed_ok(d.rua.get("tamed"), d.mounts))
 static func _so(x: Variant, least: float) -> bool: return (x is float or x is int) and float(x) >= least
+static func _num(x: Variant) -> bool: return _so(x, 0.0) and float(x) <= MOST
+static func _lv_ok(x: Variant) -> bool: return _so(x, 0.0) and float(x) <= (Data.buildings.mult as Array).size() and float(x) == floorf(float(x))  # quá trần là tra bảng cấp bị tràn
+static func _built(b: Variant) -> bool: return b is Dictionary and _lv_ok(b.get("lv")) and b.get("broken") is bool and b.get("paid") is Dictionary and (b.paid as Dictionary).values().all(_num)
+static func _fix_build(build: Dictionary) -> void:  # sau khi phục hồi từ bản hỏng một phần: giữ phần còn đọc được, phần hỏng về mặc định; không đọc được gì thì coi như chưa xây. Bản lành đi qua đây không đổi gì
+	for id: String in build.keys():
+		var b: Variant = build[id]
+		if not b is Dictionary: build.erase(id); continue
+		if not _lv_ok(b.get("lv")): b["lv"] = clampi(int(b.lv), 0, (Data.buildings.mult as Array).size()) if _num(b.get("lv")) or _so(b.get("lv"), -MOST) else 0
+		if not b.get("broken") is bool: b["broken"] = false
+		if not b.get("paid") is Dictionary: b["paid"] = {}
+		for k: String in b.paid.keys():
+			if not _num(b.paid[k]): b.paid.erase(k)
 static func _tamed_ok(l: Variant, herd: Dictionary) -> bool:  # chỉ thú dấu chân đang có trong đàn, không trùng: thưởng mốc 4, 8, 12 con đếm theo danh sách này
 	if not l is Array: return false
 	for i: int in l.size():
@@ -199,6 +224,19 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 	if t is Dictionary and (t.get("day") is float or t.get("day") is int) and _kinds_ok(t.get("kinds")) and t.get("mat") in ["wood", "stone"] and t.get("slot") is String and (t.slot == "" or Data.gear.slots.has(t.slot)):  # sai chỗ nào là coi như chưa chốt, sáng đó tính lại
 		r.today = {"day": int(t.day), "kinds": t.kinds.duplicate(), "mat": t.mat, "slot": t.slot}
 		if t.get("paid") is bool and t.paid: r.today["paid"] = true
+const OPT := {"ads": {}, "event": {}, "haul": {}, "lay": {}, "prep": {}, "ev_bag": [], "ev_next": 0.0, "forged": 0.0, "lv_wait": 0.0, "lay_day": 0.0, "ch2": 0.0, "ch3": 0.0, "ch4": 0.0, "ch5": 0.0,
+	"hunter": "", "lay_free": "", "beast": "", "came": "", "won_gift": ""}  # khoá rua chỉ có khi đã dùng tới, giá trị mẫu cho biết kiểu
+static func _opt_keys(r: Dictionary) -> void:  # sai kiểu thì bỏ khoá, game coi như chưa dùng tới
+	for k: String in OPT:
+		if r.has(k) and typeof(r[k]) != typeof(OPT[k]) and not (OPT[k] is float and r[k] is int): r.erase(k)
+	for q: Array in [["event", ["day"], "kind"], ["haul", ["day", "n"], ""], ["prep", ["day", "n", "lost"], "s"]]:
+		var v: Dictionary = r.get(q[0], {})
+		if r.has(q[0]) and not (q[1].all(func(k: String) -> bool: return _so(v.get(k), 0.0)) and (q[2] == "" or v.get(q[2]) is String) and (q[0] != "event" or v.get("got") is Array)): r.erase(q[0])
+	for q: Array in [["ads", TYPE_FLOAT], ["lay", TYPE_DICTIONARY], ["jobs", TYPE_STRING]]:
+		var v: Dictionary = r.get(q[0], {})
+		for k: String in v.keys():
+			if typeof(v[k]) != q[1] and not (q[1] == TYPE_FLOAT and v[k] is int): v.erase(k)
+	if r.has("came") and not Data.buildings.villagers.has(r.came): r.erase("came")
 static func _kinds_ok(k: Variant) -> bool:  # {} là ngày không có mục tiêu; có thì đủ hai lối, hai loại khác nhau (bản trước .4 ghi mảng: bỏ)
 	return k is Dictionary and (k.is_empty() or k.size() == 2 and k.get("safe") is String and k.get("danger") is String and k.safe in ["D", "M", "R", "A"] and k.danger in ["D", "M", "R", "A"] and k.safe != k.danger)
 
@@ -215,7 +253,7 @@ static func validate(d: Dictionary) -> Dictionary:
 			if k in ["weapons", "skills"]: o[k] = (d[k] as Dictionary).duplicate()  # chỉ lấy đúng những gì đang có
 			elif o[k] is Dictionary:
 				for q: String in d[k]:
-					if not (o[k].get(q) is int or o[k].get(q) is float) or d[k][q] is float or d[k][q] is int: o[k][q] = d[k][q]  # chỗ cần số mà sai kiểu thì giữ mặc định, kẻo cả bản lưu không đọc được
+					if not o[k].has(q) or typeof(d[k][q]) == typeof(o[k][q]) or (o[k][q] is int or o[k][q] is float) and (d[k][q] is float or d[k][q] is int): o[k][q] = d[k][q]  # chỗ có mặc định mà sai kiểu (số, jobs null...) thì giữ mặc định, kẻo cả bản lưu không đọc được
 			else:
 				o[k] = d[k]
 	for k: String in NUMS:
@@ -223,6 +261,8 @@ static func validate(d: Dictionary) -> Dictionary:
 	o.schema_version = VERSION
 	for k: String in ["flags", "build"]:
 		if not o.rua[k] is Dictionary: o.rua[k] = {}  # chỉ tới đây khi không còn bản nào lành (xem load_save): không đoán đã hạ trùm nào. Lúc đó đang khoá, xem _torn
+	_fix_build(o.rua.build)
+	_opt_keys(o.rua)
 	var no_pick: bool = not (d.get("rua") is Dictionary and d.rua.has("mount_pick")); var had: Array = d.mounts.keys() if d.get("mounts") is Dictionary else []
 	var tv: int = _tame(d.rua) if d.get("rua") is Dictionary else 0; o.rua.tame_v = tv; var old_herd := tv < TAME  # chuyển đúng một lần. Lấy số của chính bản lưu, không lấy số điền sẵn của fresh(): chuyển hỏng thì vẫn là chưa chuyển
 	for k: String in ["level", "xp", "hp", "bench", "tutorial", "sp", "news"]:
