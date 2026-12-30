@@ -89,6 +89,7 @@ func salvage() -> bool:  # người chơi chọn phục hồi từ phần còn �
 const VI := ["gold", "stone", "wood", "bone", "gem", "core"]  # sáu loại trong ví; Ngọc và Lõi thêm sau bốn loại đầu
 const MOST := 1e12  # trần số trong ví và phần đã góp: cả game kiếm không tới chục triệu, còn từ cỡ 1e19 thì int() tràn và đọc ra 0
 const MUST := ["level", "xp", "sp", "claimed", "own", "upgrades", "skills", "shop", "unlocks", "quests", "buys", "pick", "load", "look", "tworn", "mount"]  # tiến trình không suy lại được, B4.3 trở đi bản nào cũng ghi
+const LATE := {"ch2": 1.0, "ch3": 1.0, "ch4": 1.0, "ch5": 1.0, "forged": 0.0}  # ngày vào vùng 2-5, số lần đã rèn -> số nhỏ nhất
 const NUMS := ["wallet", "weapons", "gear", "mounts", "tgear", "upgrades", "skills"]  # mã món -> số
 static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những phần mất rồi là không suy lại được: ví, vũ khí, đồ, đàn thú, làng, cờ trùm, nhà
 	var v3 := int(d.get("schema_version", 0)) >= 3  # bản 3 nào cũng ghi đủ các khoá này. Bản 1, 2 chưa có phần làng thì vẫn lành
@@ -104,8 +105,8 @@ static func _whole(d: Dictionary) -> bool:  # đủ và đúng kiểu những ph
 		for k: String in MUST:
 			if not (_so(d.get(k), 1.0 if k == "level" else 0.0) if f[k] is int else typeof(d.get(k)) == typeof(f[k])): return false
 		if d.weapons.is_empty() or not (d.rua.get("jobs") is Dictionary and _so(d.rua.get("nights"), 0.0)): return false  # lúc nào cũng có ít nhất một món
-	for k: String in ["ch2", "ch3", "ch4", "ch5", "forged"]:  # ngày vào vùng, số lần đã rèn: chỉ có khi đã tới, có mà sai kiểu là mất
-		if d.get("rua", {}).has(k) and not _so(d.rua[k], 0.0): return false
+	for k: String in LATE:  # chỉ có khi đã tới, có mà sai là mất. Ngày vào vùng luôn ghi cùng lúc với cờ vùng (Tribe.enter_land): còn cờ mà mất ngày thì sáng sau vào lại vùng từ đầu, nhận lại quà
+		if d.get("rua", {}).has(k) and not _so(d.rua[k], LATE[k]) or x == null and d.rua.flags.has(k) and not d.rua.has(k): return false
 	if not (d.get("rua", {}).get("build", {}) as Dictionary).values().all(_built): return false  # công trình chưa xây thì không có khoá; đã có khoá thì phải đủ ba phần
 	return d.get("mounts", x) is Dictionary and d.get("tgear", x) is Dictionary and (x is Dictionary or _tamed_ok(d.rua.get("tamed"), d.mounts))
 static func _so(x: Variant, least: float) -> bool: return (x is float or x is int) and float(x) >= least
@@ -215,7 +216,7 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 	if not r.trail is String or not Data.mounts.items.has(r.trail): r.trail = ""
 	var l: Array = []
 	for id: Variant in (r.tamed if r.tamed is Array else []):
-		if id is String and Data.mounts.items.has(id) and not id in l: l.append(id)
+		if id is String and Data.mounts.items.get(id, {}).has("trail") and not id in l: l.append(id)  # cùng luật với _tamed_ok
 	if r.has("herd_new") and not (r.herd_new is Array and r.herd_new.all(func(x: Variant) -> bool: return x is String)): r.erase("herd_new")
 	r.tamed = l; r.mount_pick = r.mount_pick is bool and r.mount_pick
 	var q: Variant = r.get("trail_on"); r.erase("trail_on")  # con của ngày, xem Progress.trail_dawn; hỏng thì sáng đó chốt lại
@@ -226,7 +227,12 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 		if t.get("paid") is bool and t.paid: r.today["paid"] = true
 const OPT := {"ads": {}, "event": {}, "haul": {}, "lay": {}, "prep": {}, "ev_bag": [], "ev_next": 0.0, "forged": 0.0, "lv_wait": 0.0, "lay_day": 0.0, "ch2": 0.0, "ch3": 0.0, "ch4": 0.0, "ch5": 0.0,
 	"hunter": "", "lay_free": "", "beast": "", "came": "", "won_gift": ""}  # khoá rua chỉ có khi đã dùng tới, giá trị mẫu cho biết kiểu
-static func _opt_keys(r: Dictionary) -> void:  # sai kiểu thì bỏ khoá, game coi như chưa dùng tới
+static func _opt_keys(r: Dictionary) -> void:  # sai kiểu thì bỏ khoá, game coi như chưa dùng tới. Số nào _whole không nhận thì ở đây cũng phải sửa, kẻo phục hồi xong mở lại vẫn bị coi là hỏng
+	if not _so(r.day, 1.0): r.day = 1
+	if not _so(r.nights, 0.0): r.nights = 0
+	for k: String in LATE:
+		if r.has(k) and not _so(r[k], LATE[k]): r.erase(k)
+		if r.flags.has(k) and not r.has(k): r[k] = int(r.day)  # mất ngày vào vùng: coi như vào hôm nay, không tặng lại quà vùng
 	for k: String in OPT:
 		if r.has(k) and typeof(r[k]) != typeof(OPT[k]) and not (OPT[k] is float and r[k] is int): r.erase(k)
 	for q: Array in [["event", ["day"], "kind"], ["haul", ["day", "n"], ""], ["prep", ["day", "n", "lost"], "s"]]:
@@ -276,7 +282,7 @@ static func validate(d: Dictionary) -> Dictionary:
 		if not k in ["gold", "stone", "wood", "bone", "gem", "core"]:
 			o.wallet.erase(k)
 		else:
-			o.wallet[k] = maxi(0, int(o.wallet[k]))
+			o.wallet[k] = int(o.wallet[k]) if _num(o.wallet[k]) else 0
 	if Data.rua: _to_fam(o); _to_slot(o)
 	for k: String in o.weapons.keys():
 		if not Data.has_weapon(k) or Data.is_fam(k) != Data.rua:
@@ -312,6 +318,7 @@ static func validate(d: Dictionary) -> Dictionary:
 		if not Data.mounts.items.has(k): o.mounts.erase(k)
 		else: o.mounts[k] = clampi(int(o.mounts[k]), 1, int(Data.mounts.max))
 	_rua_keys(o.rua, not old_herd or _to_herd(o))
+	for id: String in o.rua.tamed: if not o.mounts.has(id): o.mounts[id] = 1  # mất đàn mà danh sách đã bắt còn: trả lại con đó, cấp về 1. Bản lành thì con nào trong danh sách cũng có sẵn trong đàn
 	if no_pick: o.rua.mount_pick = o.mount == "off" or o.mounts.has(o.mount) and had.any(func(k: String) -> bool: return Progress.mount_tier(k) > Progress.mount_tier(o.mount))  # bản cũ tự cưỡi con bậc cao nhất: đang cưỡi con khác tức là đã chọn tay
 	for k: String in o.tgear.keys():
 		if not Data.tgear.items.has(k): o.tgear.erase(k)

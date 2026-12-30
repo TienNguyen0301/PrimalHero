@@ -101,7 +101,7 @@ func _khoi_dong() -> void:  # mở game thật: bản mới hơn thì dừng ở
 	Progress.mode = "rua"
 
 func _bao_thu() -> void:  # hạ trùm xong tắt game rồi mới lên bản mới: vẫn được báo và đối xử với thú mới đúng như bản cũ
-	var d := SaveStore.fresh(); d.rua.erase("tame_v"); d.rua.day = 30; d.rua.build["pen"] = {"lv": 1, "paid": {}, "broken": false}; d.rua.flags = {"won": true, "heart": true, "bup": true, "ch2": true, "veo": true}; d.mounts = {"boar": 4}; d.mount = "boar"; _xoa(); ghi(SV, JSON.stringify(d)); mo()
+	var d := SaveStore.fresh(); d.rua.erase("tame_v"); d.rua.day = 30; d.rua.build["pen"] = {"lv": 1, "paid": {}, "broken": false}; d.rua.flags = {"won": true, "heart": true, "bup": true, "ch2": true, "veo": true}; d.rua["ch2"] = 6; d.mounts = {"boar": 4}; d.mount = "boar"; _xoa(); ghi(SV, JSON.stringify(d)); mo()
 	var the: Array = []
 	var nghe := func(_i: String, t: String, _x: String, _c: Color) -> void: the.append(t)
 	Progress.loot.connect(nghe); var n0 := int(Progress.s.news); Progress.new_mounts()

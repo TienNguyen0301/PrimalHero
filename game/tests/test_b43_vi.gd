@@ -10,7 +10,7 @@ func _ready() -> void:
 	var p := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
 	if p in ["", "vi"]: _vi(); _tien_trinh()
 	if p in ["", "nha"]: _nha()
-	if p in ["", "khac"]: _so_xau(); _am_tinh(); _sach()
+	if p in ["", "khac"]: _so_xau(); _vung(); _am_tinh(); _sach()
 	if p in ["", "quet"]: _quet()
 	_xoa(); print("B43_VI: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
@@ -64,8 +64,12 @@ func _so_xau() -> void:  # cấp không nguyên hay vượt trần, số vô lý
 		_ca("pen.lv là " + JSON.stringify(v), "rua/build/pen/lv", v)
 	_ca("pen.paid 1e30", "rua/build/pen/paid", {"stone": 1e30})
 	for q: String in VI:
-		for v: Variant in [1e30, -5]:
+		for v: Variant in [1e30, 1e13, -5]:
 			_ca("ví %s là %s" % [q, v], "wallet/" + q, v)
+func _vung() -> void:  # ngày vào vùng và cờ vùng luôn ghi cùng lúc (Tribe.enter_land): còn cờ mà mất ngày là hỏng, kẻo sáng sau vào lại vùng từ đầu và nhận lại quà
+	for v: Variant in [MAT, null, "x", -1, 0]: _ca("ngày vào vùng 2 là %s" % [v], "rua/ch2", v)
+	_ca("mất đàn thú mà danh sách đã bắt còn", "mounts", MAT)
+	var o := SaveStore.validate(_sua(_day_du(), "mounts", MAT)); ok(o.mounts.has("goat") and o.mounts.has("lizard") and o.rua.tamed == ["goat", "lizard"], "mất đàn: con đã bắt được trả lại %s" % [o.mounts])
 func _tien_trinh() -> void:  # bản từ B4.3 mất khoá tiến trình là hỏng
 	var khoa: Array = ["level", "xp", "sp", "claimed", "own", "upgrades", "skills", "shop", "unlocks", "quests", "buys", "pick", "load", "look", "tworn", "mount", "weapons", "rua/jobs", "rua/nights"]
 	var lot: Array = []; var tot := JSON.stringify(_day_du())
@@ -144,14 +148,15 @@ func _lang_that() -> void:  # phục hồi rồi vào cảnh làng thật, để
 
 func _quet() -> void:  # mọi khoá cấp một và khoá trong rua: null, sai kiểu, thiếu. Không còn .bak, phục hồi rồi gọi các hàm chính
 	var goc := _day_du()
-	goc.rua.merge({"route": "safe", "jobs": {"meo": "tower"}, "lost": 2, "late": 1, "nights": 3, "lv_wait": 0, "event": {"day": 30, "kind": "trader", "got": []}, "ev_bag": ["ash"], "ev_next": 33, "ch3": 20, "forged": 1, "haul": {"day": 30, "n": 1}, "ads": {"chest": 1}, "herd_new": ["boar"], "hunter": "roc", "lay": {}, "lay_day": 3, "lay_free": {}, "prep": {}, "came": ["meo"], "won_gift": 1}, true)
+	goc.rua.flags["ch3"] = true; goc.rua.merge({"route": "safe", "jobs": {"meo": "tower"}, "lost": 2, "late": 1, "nights": 3, "lv_wait": 0, "event": {"day": 30, "kind": "trader", "got": []}, "ev_bag": ["ash"], "ev_next": 33, "ch3": 20, "forged": 1, "haul": {"day": 30, "n": 1}, "ads": {"chest": 1}, "herd_new": ["boar"], "hunter": "roc", "lay": {}, "lay_day": 3, "lay_free": {}, "prep": {}, "came": ["meo"], "won_gift": 1}, true)
 	var khoa: Array = goc.keys().filter(func(k: String) -> bool: return k != "schema_version"); for k: String in goc.rua: khoa.append("rua/" + k)
-	var log_: Array = []
+	var log_: Array = []; var lai: Array = []
 	for k: String in khoa:
 		for v: Variant in [MAT, null, "x", 5, -1, 1.5, true, [], ["x"], [null], {}, {"x": null}, {"day": "x"}]:
 			var t := JSON.stringify(_sua(goc, k, v)); print("QUET ", k, " = ", JSON.stringify(v)); _xoa(); ghi(SV, t); mo()
 			if Progress.store.locked:
 				if not Progress.store.call("salvage"): log_.append(k); continue
 				Progress.load_game()
-			_goi_tribe(); Progress.commit()
-	ok(log_.is_empty(), "quét %d khoá: phục hồi được hết %s" % [khoa.size(), log_])
+			_goi_tribe(); Progress.commit(); mo()
+			if Progress.load_source != "main" or Progress.store.locked: lai.append("%s=%s" % [k, JSON.stringify(v)])
+	ok(log_.is_empty(), "quét %d khoá: phục hồi được hết %s" % [khoa.size(), log_]); ok(lai.is_empty(), "phục hồi, ghi rồi mở lại: bản mới lành, không khoá lần nữa %s" % [lai])

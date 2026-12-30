@@ -27,6 +27,7 @@ func du_kien() -> Dictionary:
 func nap(ten: String) -> String: _xoa(); var t := FileAccess.get_file_as_string(LUU + ten + ".json"); ghi(SV, t); mo(); return t
 func lang(pen: int, fl: Array = [], mounts: Dictionary = {}, tv: int = 2) -> Dictionary:  # bản lưu dựng sẵn
 	var d := SaveStore.fresh(); d.rua.tame_v = tv; d.rua.day = 30; d.rua.build = {"bench": {"lv": 3, "paid": {}, "broken": false}, "pen": {"lv": pen, "paid": {}, "broken": false}}; for f: String in fl + ["won", "heart", "bup", "ch2"]: d.rua.flags[f] = true
+	d.rua["ch2"] = 6  # game ghi cờ vùng và ngày vào vùng cùng lúc
 	d.mounts = mounts; return d
 func dat(d: Dictionary) -> void: _xoa(); ghi(SV, JSON.stringify(d, "\t")); mo()
 func bao() -> Array: the.clear(); var a := int(Progress.s.news); Progress.new_mounts(); return [int(Progress.s.news) - a, the.size()]

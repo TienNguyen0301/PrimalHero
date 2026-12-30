@@ -116,12 +116,16 @@ func viec() -> int:  # làm xong mọi việc của bản đồ đang đứng, t
 	return int(vi_().gold) - a
 func _k_tam() -> void:
 	var trung: Array = []
-	for sd: int in ds_buoc():
-		await dat(sd)
-		for r: String in loi_cua_ngay():
-			for e: String in sk_cua_ngay():
-				su_kien(e); Tribe.d().route = r; var ten: Array = Tribe.day_def().get("goals", []).map(func(g: Dictionary) -> String: return "%s:%s" % [g.type, g.target])
-				for x: String in ten: if ten.count(x) > 1: trung.append([sd, r, e, x])
+	var on: Dictionary = Data.poi.on.duplicate()
+	for bat_: bool in [true, false]:  # cả cấu hình đang phát hành (tắt hết)
+		for q: String in on: Data.poi.on[q] = bat_
+		for sd: int in ds_buoc():
+			await dat(sd)
+			for r: String in loi_cua_ngay():
+				for e: String in sk_cua_ngay():
+					su_kien(e); Tribe.d().route = r; var ten: Array = Tribe.day_def().get("goals", []).map(func(g: Dictionary) -> String: return "%s:%s" % [g.type, g.target])
+					for x: String in ten: if ten.count(x) > 1: trung.append([bat_, sd, r, e, x])
+	for q: String in on: Data.poi.on[q] = on[q]
 	ok(trung.is_empty(), "trong một bản đồ không có hai việc cùng loại:đích (khoá dấu 8 Vỏ Sò) %s" % [trung.slice(0, 6)])
 	_v = 0
 	for loi: String in ["safe", "danger"]:
