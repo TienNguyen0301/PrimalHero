@@ -146,7 +146,7 @@ const engine = new Engine(GODOT_CONFIG);
 	};
 	engine.startGame({ onProgress(a, b) {
 		if (!(a > 0 && b > 0)) return;
-		const c0 = cao; cao = Math.max(cao, Math.min(1, a / b)); if (cao === 1 && c0 < 1 && GOI_THEM) window.taiThem(); thanh(cao * PHAN); $('chu').textContent = cao < 1 ? 'Đang tải game… ' + Math.floor(cao * 100) + '%' : 'Đánh thức Cụ Rùa…';
+		const c0 = cao; cao = Math.max(cao, Math.min(1, a / b)); if (cao === 1 && c0 < 1 && GOI_THEM) window.taiThem(); if (!$('day-vang')) return;  /* trang tải đã gỡ, Engine còn báo thêm */ thanh(cao * PHAN); $('chu').textContent = cao < 1 ? 'Đang tải game… ' + Math.floor(cao * 100) + '%' : 'Đánh thức Cụ Rùa…';
 	} }).then(() => { may = true; chep(); setTimeout(window.vaoGame, 8000); }, loi);
 }());
 </script>
