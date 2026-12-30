@@ -1,0 +1,86 @@
+diff --git a/game/tests/do_dau_dan.gd b/game/tests/do_dau_dan.gd
+new file mode 100644
+index 0000000..f4f732b
+--- /dev/null
++++ b/game/tests/do_dau_dan.gd
+@@ -0,0 +1,68 @@
++extends "res://tests/bot_b4.gd"
++## ĐO đầu đàn lớn (B4.5, chỉ trong cây đo). Thêm tham số: ahp=<hệ số máu goal.A.hp> loi=A|khac (lối bắt buộc chọn).
++var dd := {"co": false, "hp_max": 0, "hp_con": -1.0, "giay_ha": -1.0, "con_giay": -1.0, "con_pct": -1.0, "luc_ha": -1.0, "luc_dau": -1.0, "tong_san": 0.0, "hero_min": 1.0, "hero_min_danh": 1.0, "guc_san": 0, "guc_danh": 0, "guc_dem": 0, "kind": "", "foe_kind": "", "con_luc_dau": -1.0, "giay_san": 0.0, "con_len": -1.0, "ha_san": 0, "chuyen": 0}
++var foe_ref: Enemy
++var them := {"gold": 0, "core": 0}
++var them_cu := {}
++
++func _ready() -> void:
++	super()
++	if finished: return
++	var k := float(a.get("ahp", "1"))
++	if k != 1.0: Data.poi.goal.A["hp"] = k
++	else: Data.poi.goal.A.erase("hp")
++	for q: String in them: them_cu[q] = Progress.have(q)
++	get_tree().physics_frame.connect(_dem_them)
++	tw.player.health.died.connect(func() -> void:
++		if tw.at == "hunt":
++			dd.guc_san += 1
++			if dd.luc_dau >= 0.0 and dd.luc_ha < 0.0: dd.guc_danh += 1
++		else: dd.guc_dem += 1)
++
++var kill0 := -1
++var o_san := false
++func _dem_them() -> void:
++	if not finished and tw != null and is_instance_valid(tw):
++		if tw.at != "hunt": o_san = false
++		else:
++			if not o_san: dd.chuyen += 1
++			if kill0 < 0: kill0 = int(Progress.s.stats.kills)
++			o_san = true; dd.giay_san += get_physics_process_delta_time(); dd.ha_san = int(Progress.s.stats.kills) - kill0
++			if tw.cyc.phase == DayCycle.P.DAY: dd.con_len = tw.cyc.left  # giờ săn còn lại lúc rời đất
++	for q: String in them:
++		var c := Progress.have(q); them[q] = int(them[q]) + maxi(0, c - int(them_cu[q])); them_cu[q] = c
++
++func _chon_loi() -> String:
++	var want: String = a.get("loi", "")
++	var k: Dictionary = _today().get("kinds", {})
++	for r: String in ["safe", "danger"]:
++		if want == "A" and String(k.get(r, "")) == "A" or want == "khac" and k.has(r) and String(k[r]) != "A" and k.values().has("A"): return r
++	print("DO LỖI ngày %d không có lối %s: %s" % [Tribe.day(), want, k])
++	return super()
++
++func _process(d: float) -> void:
++	super(d)
++	if finished or tw == null or not is_instance_valid(tw) or tw.at != "hunt": return
++	var h: Health = tw.player.health
++	var f := float(h.hp) / maxf(1.0, float(h.max_hp))
++	if tw.cyc.phase == DayCycle.P.DAY: dd.tong_san = tw.cyc.total
++	dd.hero_min = minf(dd.hero_min, f)
++	if dd.luc_dau >= 0.0 and dd.luc_ha < 0.0 and is_instance_valid(foe_ref): dd.hero_min_danh = minf(dd.hero_min_danh, f)
++	if tw.poi and String(tw.poi.q.get("kind", "")) == "alpha" and tw.poi.foe != null and is_instance_valid(tw.poi.foe) and tw.poi.foe != foe_ref:
++		foe_ref = tw.poi.foe; dd.co = true; dd.kind = "alpha"; dd.foe_kind = foe_ref.kind; dd.hp_max = foe_ref.health.max_hp
++		foe_ref.health.damaged.connect(func(_n: int, _c: bool, _k: String) -> void:
++			if dd.luc_dau < 0.0: dd.luc_dau = t; dd.con_luc_dau = tw.cyc.left
++			dd.hp_con = float(foe_ref.health.hp) / float(foe_ref.health.max_hp))
++		foe_ref.health.died.connect(func() -> void:
++			dd.luc_ha = t; dd.giay_ha = t - dd.luc_dau
++			dd.con_giay = tw.cyc.left if tw.cyc.phase == DayCycle.P.DAY else 0.0
++			dd.con_pct = dd.con_giay / maxf(1.0, float(tw.cyc.total) if tw.cyc.phase == DayCycle.P.DAY else dd.tong_san))
++
++var da_in := false
++func _ghi_ngay() -> void:
++	if not da_in:
++		da_in = true
++		var o := dd.duplicate()
++		o.merge({"ahp": float(a.get("ahp", "1")), "loi_ep": a.get("loi", ""), "loai": rec.loai, "bo75": bo_ngay == cur_day, "xong": rec.xong, "tre": late_n - int(rec.get("late0", 0)), "thu_g": int(thu_vao.wood), "thu_d": int(thu_vao.stone), "thu_so": int(them.gold), "thu_loi": int(them.core), "cap_vk": Progress.s.weapons, "cap_hero": int(Progress.s.level), "kq": rec.kq, "ngay": rec.ngay, "vung": rec.vung, "rng": int(a.get("rng", "0"))}, true)
++		print("DO " + JSON.stringify(o))
++	super()
+diff --git a/game/tests/do_dau_dan.tscn b/game/tests/do_dau_dan.tscn
+new file mode 100644
+index 0000000..07ce0ca
+--- /dev/null
++++ b/game/tests/do_dau_dan.tscn
+@@ -0,0 +1,6 @@
++[gd_scene load_steps=2 format=3]
++
++[ext_resource type="Script" path="res://tests/do_dau_dan.gd" id="1"]
++
++[node name="DoDauDan" type="Node"]
++script = ExtResource("1")

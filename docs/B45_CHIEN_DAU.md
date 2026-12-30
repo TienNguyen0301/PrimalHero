@@ -94,6 +94,22 @@ Một đầu đàn, sân trống, hero đứng yên hoặc né, có dùng kỹ n
 - Sau ngày 45 và vùng 1 thì hệ số nào cũng không đủ; muốn xử lý phải chỉnh theo vùng (B5).
 - Giới hạn: không có đám quái ×1,35 đi kèm ngày A; hero đứng sẵn trong tầm. Ở chế độ né có vài lượt đầu đàn bỏ cuộc (119 giây) do hero chạy quá xa, không tính vào trung vị.
 
+### 4.1. Trong ngày chơi thật (31/12/2026)
+
+120 lượt một-ngày, đủ quái ×1,35 đi kèm, ngày 10, 20, 27, 35, 49, bốn kiểu bot, ×1 và ×2 chạy xen kẽ trên cùng bản lưu. Tiêu chí [chốt trước](do_can_bang/b45/dau_dan/TIEU_CHI_DAU_DAN.md), chi tiết và số thô: [DAU_DAN_X2](do_can_bang/b45/dau_dan/DAU_DAN_X2.md).
+
+| Cửa | ×1 | ×2 | Kết quả |
+|---|---|---|---|
+| Trung vị giây hạ vùng 2–4, trong 8–25 giây | 6,4 | 13,2 | đạt |
+| Lượt có hero gục lúc săn, tăng không quá 10 điểm | 0/40 | 0/40 | đạt |
+| Hạ xong còn ≥25% giờ săn ở ≥80% lượt | 40/40 | 40/40 | đạt |
+| Đồ mang về cả ngày, giảm không quá 10% | | gỗ+đá −2%, Vỏ Sò −2%, Lõi −1% | đạt |
+| Đêm thắng, giảm không quá 5 điểm | 36/40 | 34/40 | đạt **đúng mép** (−5,0) |
+
+- Phần thưởng thật là +2 Lõi, bằng khoảng 1,5 ngày thu Lõi ở vùng 2–4 (ESTIMATE).
+- Sau ngày 45, ×2 vẫn hạ trong 1–4 giây: muốn có ý nghĩa phải chỉnh theo vùng ở B5.
+- **Khuyến nghị: duyệt ×2,0.** Chưa áp vào source. Bot biết né và đánh ngay đầu buổi, nên nguy cơ với người thật vẫn CHƯA KIỂM.
+
 ## 5. Ba Sừng
 
 3 seed/ô. Lều thấp nhất %:
@@ -113,8 +129,8 @@ Một đầu đàn, sân trống, hero đứng yên hoặc né, có dùng kỹ n
 
 ## Chờ chủ dự án
 
-1. MD-27: xác nhận chuyển B4.6.
+1. MD-27: **đã chốt** chuyển B4.6.
 2. Ống thổi, Lao bậc 8: duyệt bán kính 2,2 và 2,35 (kèm đổi 3 câu trong `test_b32`).
 3. Ná, Cung bậc 6–7: để B5 (khuyến nghị) hay chấp nhận buff.
-4. `goal.A.hp`: 2,0 hay giữ 1,0.
-5. MD-35: giữ 9%.
+4. `goal.A.hp`: 2,0 hay giữ 1,0. Đã đo xác nhận (mục 4.1): khuyến nghị 2,0.
+5. MD-35: **đã chốt** giữ 9%.
