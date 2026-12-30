@@ -1,0 +1,22 @@
+P0       lượt 16 đêm 160 thắng 66% chuỗi max 8  seed12 62% seed34 69%
+P1a      lượt  8 đêm 80 thắng 74% chuỗi max 7  seed12 74%
+P1b      lượt  8 đêm 80 thắng 79% chuỗi max 2  seed12 79%
+P2nua    lượt 16 đêm 160 thắng 84% chuỗi max 5  seed12 91% seed34 76%
+P2thu    lượt  8 đêm 80 thắng 78% chuỗi max 5  seed12 78%
+P2vk     lượt  8 đêm 80 thắng 71% chuỗi max 4  seed12 71%
+P3       lượt  8 đêm 80 thắng 82% chuỗi max 2  seed12 82%
+P4a      lượt  8 đêm 80 thắng 71% chuỗi max 7  seed12 71%
+P4b      lượt  8 đêm 80 thắng 81% chuỗi max 3  seed12 81%
+-- p một phía so với P0 (hoán vị theo lượt, phân tầng theo bản lưu)
+P1a vs P0 16 lượt p=0.090 | cùng seed 1-2 p=0.073
+P1b vs P0 16 lượt p=0.043 | cùng seed 1-2 p=0.056
+P2nua vs P0 16 lượt p=0.004 | cùng seed 1-2 p=0.001 | seed 3-4 p=0.307
+P2thu vs P0 16 lượt p=0.070 | cùng seed 1-2 p=0.059
+P2vk vs P0 16 lượt p=0.239 | cùng seed 1-2 p=0.172
+P3 vs P0 16 lượt p=0.011 | cùng seed 1-2 p=0.018
+P4a vs P0 16 lượt p=0.207 | cùng seed 1-2 p=0.143
+P4b vs P0 16 lượt p=0.010 | cùng seed 1-2 p=0.010
+A_23 {'P0': '14/40', 'P1a': '3/20', 'P1b': '2/20', 'P2nua': '6/40', 'P2thu': '7/20', 'P2vk': '6/20', 'P3': '3/20', 'P4a': '4/20', 'P4b': '4/20'}
+B_7 {'P0': '28/40', 'P1a': '13/20', 'P1b': '7/20', 'P2nua': '10/40', 'P2thu': '6/20', 'P2vk': '9/20', 'P3': '6/20', 'P4a': '12/20', 'P4b': '9/20'}
+C_23 {'P0': '10/40', 'P1a': '4/20', 'P1b': '6/20', 'P2nua': '10/40', 'P2thu': '4/20', 'P2vk': '5/20', 'P3': '4/20', 'P4a': '6/20', 'P4b': '2/20'}
+D_7 {'P0': '3/40', 'P1a': '1/20', 'P1b': '2/20', 'P2nua': '0/40', 'P2thu': '1/20', 'P2vk': '3/20', 'P3': '1/20', 'P4a': '1/20', 'P4b': '0/20'}

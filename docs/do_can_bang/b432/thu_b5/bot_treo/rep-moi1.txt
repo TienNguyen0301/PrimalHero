@@ -1,0 +1,19 @@
+BOT bắt đầu kiểu=C (xây dựng) seed=23 từ=25 tới=26 công tắc=all econ_today=true
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be3! st0 to1! fe5! ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=107 kho 0g 0đ làng be3! st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 69s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=178 kho 0g 0đ làng be3! st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 87s, lều 0/500, gục 0 lần
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be3! st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=374 kho 0g 0đ làng be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 72s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=448 kho 0g 0đ làng be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 43s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=493 kho 0g 0đ làng be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+NGAY {"cap":15,"cap_loai":{},"chon":"một lối","da":0,"dem":4,"do":40,"giay":568,"go":0,"kb":25,"lang":"be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":2,"luc":1977,"may":41.1,"ngay":25,"so":440,"thang":true,"thu":4,"thua":4,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 26 xuống đất, kho 0g 0đ, làng be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 26 bắt đầu t=669 kho 0g 0đ làng be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 26 GIỮ ĐƯỢC sau 39s, lều 150/500, gục 0 lần
+NGAY {"cap":16,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":142,"go":0,"kb":26,"lang":"be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":3,"luc":2859,"may":9.0,"ngay":26,"so":287,"thang":true,"thu":4,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"sling 6.10","vung":4,"xong":false}
+TONG {"chon":{},"chuoi_thua_dai_nhat":4,"dat":true,"giay_game":710,"giay_may":51,"guc":0.0,"kieu":"C","ngay_cuoi":27,"seed":"23","thua_tong":4,"tre":0,"vi_sao":"tới hết ngày 26","vung":4}
+BOT KẾT THÚC ĐẠT: tới hết ngày 26

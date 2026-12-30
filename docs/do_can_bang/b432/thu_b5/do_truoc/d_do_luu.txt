@@ -1,0 +1,295 @@
+  HONG ví stone thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG ví stone thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG ví stone thiếu: bản hỏng được cất nguyên MD5
+  HONG ví wood thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG ví wood thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG ví wood thiếu: bản hỏng được cất nguyên MD5
+  HONG ví bone thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG ví bone thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG ví bone thiếu: bản hỏng được cất nguyên MD5
+  HONG ví gem thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG ví gem thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG ví gem thiếu: bản hỏng được cất nguyên MD5
+  HONG ví core thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG ví core thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG ví core thiếu: bản hỏng được cất nguyên MD5
+  HONG bench = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG bench = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG bench = null: bản hỏng được cất nguyên MD5
+  HONG fence = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG fence = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG fence = null: bản hỏng được cất nguyên MD5
+  HONG home = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG home = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG home = null: bản hỏng được cất nguyên MD5
+  HONG kitchen = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG kitchen = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG kitchen = null: bản hỏng được cất nguyên MD5
+  HONG lumber = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG lumber = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG lumber = null: bản hỏng được cất nguyên MD5
+  HONG pen = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen = null: bản hỏng được cất nguyên MD5
+  HONG quarry = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG quarry = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG quarry = null: bản hỏng được cất nguyên MD5
+  HONG spire = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG spire = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG spire = null: bản hỏng được cất nguyên MD5
+  HONG store = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG store = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG store = null: bản hỏng được cất nguyên MD5
+  HONG tower = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower = null: bản hỏng được cất nguyên MD5
+  HONG pen = "abc", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen = "abc": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen = "abc": bản hỏng được cất nguyên MD5
+  HONG pen = 5, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen = 5: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen = 5: bản hỏng được cất nguyên MD5
+  HONG pen = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen = []: bản hỏng được cất nguyên MD5
+  HONG pen = {}, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen = {}: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen = {}: bản hỏng được cất nguyên MD5
+  HONG bench = "abc", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG bench = "abc": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG bench = "abc": bản hỏng được cất nguyên MD5
+  HONG bench = 5, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG bench = 5: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG bench = 5: bản hỏng được cất nguyên MD5
+  HONG bench = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG bench = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG bench = []: bản hỏng được cất nguyên MD5
+  HONG bench = {}, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG bench = {}: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG bench = {}: bản hỏng được cất nguyên MD5
+  HONG pen.lv thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.lv thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.lv thiếu: bản hỏng được cất nguyên MD5
+  HONG tower.lv thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.lv thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.lv thiếu: bản hỏng được cất nguyên MD5
+  HONG pen.lv = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.lv = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.lv = null: bản hỏng được cất nguyên MD5
+  HONG tower.lv = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.lv = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.lv = null: bản hỏng được cất nguyên MD5
+  HONG pen.lv = "2", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.lv = "2": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.lv = "2": bản hỏng được cất nguyên MD5
+  HONG tower.lv = "2", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.lv = "2": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.lv = "2": bản hỏng được cất nguyên MD5
+  HONG pen.lv = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.lv = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.lv = []: bản hỏng được cất nguyên MD5
+  HONG tower.lv = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.lv = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.lv = []: bản hỏng được cất nguyên MD5
+  HONG pen.paid thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.paid thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.paid thiếu: bản hỏng được cất nguyên MD5
+  HONG tower.paid thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.paid thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.paid thiếu: bản hỏng được cất nguyên MD5
+  HONG pen.paid = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.paid = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.paid = null: bản hỏng được cất nguyên MD5
+  HONG tower.paid = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.paid = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.paid = null: bản hỏng được cất nguyên MD5
+  HONG pen.paid = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.paid = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.paid = []: bản hỏng được cất nguyên MD5
+  HONG tower.paid = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.paid = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.paid = []: bản hỏng được cất nguyên MD5
+  HONG pen.paid = "x", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.paid = "x": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.paid = "x": bản hỏng được cất nguyên MD5
+  HONG tower.paid = "x", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.paid = "x": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.paid = "x": bản hỏng được cất nguyên MD5
+  HONG pen.paid = {"wood":null}, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.paid = {"wood":null}: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.paid = {"wood":null}: bản hỏng được cất nguyên MD5
+  HONG tower.paid = {"wood":null}, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.paid = {"wood":null}: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.paid = {"wood":null}: bản hỏng được cất nguyên MD5
+  HONG pen.broken thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.broken thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.broken thiếu: bản hỏng được cất nguyên MD5
+  HONG tower.broken thiếu, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.broken thiếu: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.broken thiếu: bản hỏng được cất nguyên MD5
+  HONG pen.broken = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.broken = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.broken = null: bản hỏng được cất nguyên MD5
+  HONG tower.broken = null, .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.broken = null: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.broken = null: bản hỏng được cất nguyên MD5
+  HONG pen.broken = "no", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.broken = "no": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.broken = "no": bản hỏng được cất nguyên MD5
+  HONG tower.broken = "no", .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.broken = "no": hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.broken = "no": bản hỏng được cất nguyên MD5
+  HONG pen.broken = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG pen.broken = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG pen.broken = []: bản hỏng được cất nguyên MD5
+  HONG tower.broken = [], .bak lành: đọc .bak, ví đủ (nguồn main)
+  HONG tower.broken = []: hai lần ghi, .bak không bao giờ thành bản hỏng
+  HONG tower.broken = []: bản hỏng được cất nguyên MD5
+  HONG ví stone thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG ví stone thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG ví stone thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG ví wood thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG ví wood thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG ví wood thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG ví bone thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG ví bone thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG ví bone thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG ví gem thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG ví gem thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG ví gem thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG ví core thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG ví core thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG ví core thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG bench = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG bench = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG bench = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG fence = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG fence = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG fence = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG home = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG home = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG home = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG kitchen = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG kitchen = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG kitchen = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG lumber = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG lumber = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG lumber = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG quarry = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG quarry = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG quarry = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG spire = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG spire = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG spire = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG store = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG store = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG store = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen = "abc", không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen = "abc", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen = "abc", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen = 5, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen = 5, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen = 5, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen = {}, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen = {}, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen = {}, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG bench = "abc", không .bak: khoá ghi (nguồn main, locked false)
+  HONG bench = "abc", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG bench = "abc", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG bench = 5, không .bak: khoá ghi (nguồn main, locked false)
+  HONG bench = 5, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG bench = 5, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG bench = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG bench = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG bench = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG bench = {}, không .bak: khoá ghi (nguồn main, locked false)
+  HONG bench = {}, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG bench = {}, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.lv thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.lv thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.lv thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.lv thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.lv thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.lv thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = "2", không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = "2", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = "2", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = "2", không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = "2", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = "2", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.lv = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.lv = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.paid thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.paid thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.paid thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.paid thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.paid thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.paid thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = "x", không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = "x", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = "x", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = "x", không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = "x", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = "x", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = {"wood":null}, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = {"wood":null}, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.paid = {"wood":null}, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = {"wood":null}, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = {"wood":null}, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.paid = {"wood":null}, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.broken thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.broken thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.broken thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.broken thiếu, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.broken thiếu, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.broken thiếu, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = null, không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = null, .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = null, .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = "no", không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = "no", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = "no", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = "no", không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = "no", .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = "no", .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG pen.broken = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = [], không .bak: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = [], .bak ghi dở: khoá ghi (nguồn main, locked false)
+  HONG tower.broken = [], .bak hỏng y vậy: khoá ghi (nguồn main, locked false)
+B43_QA5: 583 test, 294 hỏng (phần 'luu', 9 giây)

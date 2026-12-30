@@ -1,0 +1,256 @@
+  HONG ví thiếu stone: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví thiếu stone: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví thiếu stone: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví thiếu stone: ghi lần hai vẫn đúng
+  HONG ví thiếu stone, không .bak: khoá ghi (nguồn main)
+  HONG ví thiếu stone: save() không đổi một byte
+  HONG ví thiếu wood: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví thiếu wood: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví thiếu wood: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví thiếu wood: ghi lần hai vẫn đúng
+  HONG ví thiếu wood, không .bak: khoá ghi (nguồn main)
+  HONG ví thiếu wood: save() không đổi một byte
+  HONG ví thiếu bone: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví thiếu bone: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví thiếu bone: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví thiếu bone: ghi lần hai vẫn đúng
+  HONG ví thiếu bone, không .bak: khoá ghi (nguồn main)
+  HONG ví thiếu bone: save() không đổi một byte
+  HONG ví thiếu gem: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví thiếu gem: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví thiếu gem: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví thiếu gem: ghi lần hai vẫn đúng
+  HONG ví thiếu gem, không .bak: khoá ghi (nguồn main)
+  HONG ví thiếu gem: save() không đổi một byte
+  HONG ví thiếu core: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví thiếu core: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví thiếu core: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví thiếu core: ghi lần hai vẫn đúng
+  HONG ví thiếu core, không .bak: khoá ghi (nguồn main)
+  HONG ví thiếu core: save() không đổi một byte
+  HONG ví core là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví core là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví core là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví core là -5: ghi lần hai vẫn đúng
+  HONG ví core là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví core là -5: save() không đổi một byte
+  HONG ví stone âm: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví stone âm: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví stone âm: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví stone âm: ghi lần hai vẫn đúng
+  HONG ví stone âm, không .bak: khoá ghi (nguồn main)
+  HONG ví stone âm: save() không đổi một byte
+  HONG pen là null: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen là null: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen là null: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen là null: ghi lần hai vẫn đúng
+  HONG pen là null, không .bak: khoá ghi (nguồn main)
+  HONG pen là null: save() không đổi một byte
+  HONG pen là {}: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen là {}: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen là {}: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen là {}: ghi lần hai vẫn đúng
+  HONG pen là {}, không .bak: khoá ghi (nguồn main)
+  HONG pen là {}: save() không đổi một byte
+  HONG pen là []: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen là []: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen là []: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen là []: ghi lần hai vẫn đúng
+  HONG pen là [], không .bak: khoá ghi (nguồn main)
+  HONG pen là []: save() không đổi một byte
+  HONG pen là 2: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen là 2: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen là 2: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen là 2: ghi lần hai vẫn đúng
+  HONG pen là 2, không .bak: khoá ghi (nguồn main)
+  HONG pen là 2: save() không đổi một byte
+  HONG pen là "x": đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen là "x": lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen là "x": trên đĩa file chính và .bak đều còn số đúng
+  HONG pen là "x": ghi lần hai vẫn đúng
+  HONG pen là "x", không .bak: khoá ghi (nguồn main)
+  HONG pen là "x": save() không đổi một byte
+  HONG pen.lv thiếu: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv thiếu: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv thiếu: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv thiếu: ghi lần hai vẫn đúng
+  HONG pen.lv thiếu, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv thiếu: save() không đổi một byte
+  HONG pen.lv là "2": đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là "2": lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là "2", không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là "2": save() không đổi một byte
+  HONG pen.lv là null: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là null: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là null: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv là null: ghi lần hai vẫn đúng
+  HONG pen.lv là null, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là null: save() không đổi một byte
+  HONG pen.lv là -1: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là -1: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là -1: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv là -1: ghi lần hai vẫn đúng
+  HONG pen.lv là -1, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là -1: save() không đổi một byte
+  HONG pen.paid thiếu: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid thiếu: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid thiếu: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid thiếu: ghi lần hai vẫn đúng
+  HONG pen.paid thiếu, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid thiếu: save() không đổi một byte
+  HONG pen.paid là null: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid là null: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid là null: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid là null: ghi lần hai vẫn đúng
+  HONG pen.paid là null, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid là null: save() không đổi một byte
+  HONG pen.paid là []: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid là []: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid là []: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid là []: ghi lần hai vẫn đúng
+  HONG pen.paid là [], không .bak: khoá ghi (nguồn main)
+  HONG pen.paid là []: save() không đổi một byte
+  HONG pen.paid là {"stone":"x"}: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid là {"stone":"x"}: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid là {"stone":"x"}: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid là {"stone":"x"}: ghi lần hai vẫn đúng
+  HONG pen.paid là {"stone":"x"}, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid là {"stone":"x"}: save() không đổi một byte
+  HONG pen.paid là {"stone":null}: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid là {"stone":null}: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid là {"stone":null}: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid là {"stone":null}: ghi lần hai vẫn đúng
+  HONG pen.paid là {"stone":null}, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid là {"stone":null}: save() không đổi một byte
+  HONG pen.paid là {"stone":-2}: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid là {"stone":-2}: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid là {"stone":-2}: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid là {"stone":-2}: ghi lần hai vẫn đúng
+  HONG pen.paid là {"stone":-2}, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid là {"stone":-2}: save() không đổi một byte
+  HONG pen.broken thiếu: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.broken thiếu: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.broken thiếu: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.broken thiếu: ghi lần hai vẫn đúng
+  HONG pen.broken thiếu, không .bak: khoá ghi (nguồn main)
+  HONG pen.broken thiếu: save() không đổi một byte
+  HONG pen.broken là null: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.broken là null: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.broken là null: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.broken là null: ghi lần hai vẫn đúng
+  HONG pen.broken là null, không .bak: khoá ghi (nguồn main)
+  HONG pen.broken là null: save() không đổi một byte
+  HONG pen.broken là 1: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.broken là 1: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.broken là 1, không .bak: khoá ghi (nguồn main)
+  HONG pen.broken là 1: save() không đổi một byte
+  HONG pen.broken là "true": đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.broken là "true": lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.broken là "true": trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.broken là "true": ghi lần hai vẫn đúng
+  HONG pen.broken là "true", không .bak: khoá ghi (nguồn main)
+  HONG pen.broken là "true": save() không đổi một byte
+  HONG pen.lv là 2.5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là 2.5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là 2.5, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là 2.5: save() không đổi một byte
+  HONG pen.lv là 6: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là 6: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là 6: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv là 6: ghi lần hai vẫn đúng
+  HONG pen.lv là 6, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là 6: save() không đổi một byte
+  HONG pen.lv là 99: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là 99: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là 99: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv là 99: ghi lần hai vẫn đúng
+  HONG pen.lv là 99, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là 99: save() không đổi một byte
+  HONG pen.lv là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.lv là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.lv là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.lv là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG pen.lv là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG pen.lv là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG pen.paid 1e30: đọc bản sao lưu, số đúng (nguồn main)
+  HONG pen.paid 1e30: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG pen.paid 1e30: trên đĩa file chính và .bak đều còn số đúng
+  HONG pen.paid 1e30: ghi lần hai vẫn đúng
+  HONG pen.paid 1e30, không .bak: khoá ghi (nguồn main)
+  HONG pen.paid 1e30: save() không đổi một byte
+  HONG ví gold là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví gold là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví gold là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví gold là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví gold là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví gold là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví stone là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví stone là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví stone là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví stone là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví stone là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví stone là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví stone là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví stone là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví stone là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví stone là -5: ghi lần hai vẫn đúng
+  HONG ví stone là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví stone là -5: save() không đổi một byte
+  HONG ví wood là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví wood là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví wood là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví wood là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví wood là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví wood là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví wood là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví wood là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví wood là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví wood là -5: ghi lần hai vẫn đúng
+  HONG ví wood là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví wood là -5: save() không đổi một byte
+  HONG ví bone là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví bone là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví bone là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví bone là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví bone là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví bone là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví bone là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví bone là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví bone là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví bone là -5: ghi lần hai vẫn đúng
+  HONG ví bone là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví bone là -5: save() không đổi một byte
+  HONG ví gem là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví gem là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví gem là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví gem là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví gem là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví gem là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví gem là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví gem là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví gem là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví gem là -5: ghi lần hai vẫn đúng
+  HONG ví gem là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví gem là -5: save() không đổi một byte
+  HONG ví core là 1000000000000000019884624838656.0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví core là 1000000000000000019884624838656.0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví core là 1000000000000000019884624838656.0: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví core là 1000000000000000019884624838656.0: ghi lần hai vẫn đúng
+  HONG ví core là 1000000000000000019884624838656.0, không .bak: khoá ghi (nguồn main)
+  HONG ví core là 1000000000000000019884624838656.0: save() không đổi một byte
+  HONG ví core là -5: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ví core là -5: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ví core là -5: trên đĩa file chính và .bak đều còn số đúng
+  HONG ví core là -5: ghi lần hai vẫn đúng
+  HONG ví core là -5, không .bak: khoá ghi (nguồn main)
+  HONG ví core là -5: save() không đổi một byte
+  HONG 19 khoá tiến trình, thiếu hoặc sai kiểu: đọc .bak, không đè ["level=@thieu:main", "level=<null>:main", "level=true:main", "xp=@thieu:main", "xp=<null>:main", "xp=true:main", "sp
+  HONG level là 0: hỏng
+  HONG xp là -1: hỏng
+  HONG weapons là {  }: hỏng
+  HONG v3 trước B4.3 thiếu stone: là hỏng
+  HONG v3 trước B4.3 thiếu wood: là hỏng
+  HONG v3 trước B4.3 thiếu bone: là hỏng
+  HONG pen giữ cấp và phần góp đọc được { "broken": 1.0, "lv": 2.0, "paid": { "bone": -1.0, "stone": 2.0, "wood": "x" } }
+  HONG công trình không đọc được gì thì coi như chưa xây <null>
+B43_VI: 387 test, 255 hỏng

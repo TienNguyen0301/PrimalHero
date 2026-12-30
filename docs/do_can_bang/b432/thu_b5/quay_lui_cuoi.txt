@@ -1,0 +1,34 @@
+QUAY_LUI ghi: 17 test, 0 hỏng
+QUAY_LUI doc: 225 test, 0 hỏng
+QUAY_LUI lai: 225 test, 0 hỏng
+QUAY_LUI ghi: 17 test, 0 hỏng
+QUAY_LUI doc: 225 test, 0 hỏng
+QUAY_LUI lai: 225 test, 0 hỏng
+s5_gb_a1_1: GATEB ca6 ql_s5gb_a1: 38 test, 0 hỏng (15 giây)|
+s5_gb_a1_2: GATEB_LUI doc: 3 test, 0 hỏng|
+s5_gb_a1_3: GATEB_LUI lai: 3 test, 0 hỏng|
+s5_gb_a3_1: GATEB ca6 ql_s5gb_a3: 38 test, 0 hỏng (11 giây)|
+s5_gb_a3_2: GATEB_LUI doc: 3 test, 0 hỏng|
+s5_gb_a3_3: GATEB_LUI lai: 3 test, 0 hỏng|
+s5_qa_a1_1: B43_QA5: 3 test, 0 hỏng (phần 'lui_ghi', 3 giây)|
+s5_qa_a1_2: B43_QA5_CU: 2 test, 0 hỏng|
+s5_qa_a1_3: B43_QA5: 7 test, 0 hỏng (phần 'lui_lai', 3 giây)|
+s5_qa_a3_1: B43_QA5: 3 test, 0 hỏng (phần 'lui_ghi', 2 giây)|
+s5_qa_a3_2: B43_QA5_CU: 2 test, 0 hỏng|
+s5_qa_a3_3: B43_QA5: 7 test, 0 hỏng (phần 'lui_lai', 2 giây)|
+s5_th_a1_1: B43_THUONG: 2 test, 0 hỏng (3 giây)|
+s5_th_a1_2bat: LUI_THUONG: 2 test, 0 hỏng|
+s5_th_a1_2tat: LUI_THUONG: 2 test, 0 hỏng|
+s5_th_a1_3bat: B43_THUONG: 6 test, 0 hỏng (2 giây)|
+s5_th_a1_3tat: B43_THUONG: 6 test, 0 hỏng (2 giây)|
+s5_th_a3_1: B43_THUONG: 2 test, 0 hỏng (2 giây)|
+s5_th_a3_2bat: LUI_THUONG: 2 test, 0 hỏng|
+s5_th_a3_2tat: LUI_THUONG: 2 test, 0 hỏng|
+s5_th_a3_3bat: B43_THUONG: 6 test, 0 hỏng (2 giây)|
+s5_th_a3_3tat: B43_THUONG: 6 test, 0 hỏng (2 giây)|
+s5_a1_ql1: QUAY_LUI ghi: 17 test, 0 hỏng|
+s5_a1_ql2: QUAY_LUI doc: 225 test, 0 hỏng|
+s5_a1_ql3: QUAY_LUI lai: 225 test, 0 hỏng|
+s5_a3_ql1: QUAY_LUI ghi: 17 test, 0 hỏng|
+s5_a3_ql2: QUAY_LUI doc: 225 test, 0 hỏng|
+s5_a3_ql3: QUAY_LUI lai: 225 test, 0 hỏng|

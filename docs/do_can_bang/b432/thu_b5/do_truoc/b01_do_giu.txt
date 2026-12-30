@@ -1,0 +1,74 @@
+  HONG R sau mốc, mở lại lần 1: không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG R sau mốc, mở lại lần 2: không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG A sau mốc, mở lại lần 1: không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG A sau mốc, mở lại lần 2: không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG R qua đêm: đĩa sang ngày 11 có thưởng và dấu ngày 10 (goal_paid <null>)
+  HONG R, tắt ["vein", "alpha", "chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG R, tắt ["vein", "alpha", "chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG R, bật lại: dấu còn trên đĩa
+  HONG R: tắt ["vein", "alpha", "chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 13, "a": 0, "xong": 1 }
+  HONG R, tắt ["vein"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG R, tắt ["vein"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG R, bật lại: dấu còn trên đĩa
+  HONG R: tắt ["vein"] rồi bật lại cùng ngày không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 13, "a": 0, "xong": 1 }
+  HONG R, tắt ["alpha"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG R, tắt ["alpha"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG R, bật lại: dấu còn trên đĩa
+  HONG R: tắt ["alpha"] rồi bật lại cùng ngày không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 14, "a": 0, "xong": 1 }
+  HONG R, tắt ["chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG R, tắt ["chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG R, bật lại: dấu còn trên đĩa
+  HONG R: tắt ["chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 12, "a": 0, "xong": 1 }
+  HONG R: tắt ["trail"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG R, tắt ["trail", "vein", "alpha", "chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG R, tắt ["trail", "vein", "alpha", "chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG R, bật lại: dấu còn trên đĩa
+  HONG R: tắt ["trail", "vein", "alpha", "chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 13, "a": 0, "xong": 1 }
+  HONG A, tắt ["vein", "alpha", "chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG A, tắt ["vein", "alpha", "chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG A, bật lại: dấu còn trên đĩa
+  HONG A: tắt ["vein", "alpha", "chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A, tắt ["vein"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG A, tắt ["vein"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG A, bật lại: dấu còn trên đĩa
+  HONG A: tắt ["vein"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A, tắt ["alpha"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG A, tắt ["alpha"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG A, bật lại: dấu còn trên đĩa
+  HONG A: tắt ["alpha"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A, tắt ["chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG A, tắt ["chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG A, bật lại: dấu còn trên đĩa
+  HONG A: tắt ["chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A: tắt ["trail"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG A, tắt ["trail", "vein", "alpha", "chest"]: mở lại (có ghi) đĩa vẫn còn dấu
+  HONG A, tắt ["trail", "vein", "alpha", "chest"]: ghi rồi nạp lần nữa vẫn còn, kho không đổi
+  HONG A, bật lại: dấu còn trên đĩa
+  HONG A: tắt ["trail", "vein", "alpha", "chest"] rồi bật lại cùng ngày không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG R, today bị xoá: không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 13, "a": 0, "xong": 1 }
+  HONG R, today rỗng: không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 15, "a": 0, "xong": 1 }
+  HONG R, today kiểu cũ: không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 12, "a": 0, "xong": 1 }
+  HONG A, today bị xoá: không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A, today rỗng: không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG A, today kiểu cũ: không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG R, bản a01ac32 (chỉ today.paid): không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG R, bản a01ac32 mở lúc công tắc tắt: dấu được chuyển sang khoá riêng trước khi today bị thay
+  HONG R, bản a01ac32 qua tắt rồi bật: không nhận lần hai { "gold": 28, "core": 0, "news": 2, "cap": 12, "a": 0, "xong": 1 }
+  HONG A, bản a01ac32 (chỉ today.paid): không nhận lần hai, kể cả 8 Vỏ Sò { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG A, bản a01ac32 mở lúc công tắc tắt: dấu được chuyển sang khoá riêng trước khi today bị thay
+  HONG A, bản a01ac32 qua tắt rồi bật: không nhận lần hai { "gold": 8, "core": 2, "news": 0, "cap": 0, "a": 1, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG rồi ghi và mở lại: không nhận nữa { "gold": 8, "core": 0, "news": 0, "cap": 0, "a": 0, "xong": 1 }
+  HONG lối safe sau mốc: mở lại làm lại mọi việc không thêm Vỏ Sò (+16)
+  HONG lối safe qua tắt rồi bật công tắc: không thêm (+16)
+  HONG lối danger sau mốc: mở lại làm lại mọi việc không thêm Vỏ Sò (+16)
+  HONG lối danger qua tắt rồi bật công tắc: không thêm (+16)
+B43_THUONG: 119 test, 73 hỏng (179 giây)

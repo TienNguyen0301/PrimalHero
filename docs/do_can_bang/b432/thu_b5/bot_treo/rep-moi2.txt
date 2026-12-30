@@ -1,0 +1,15 @@
+BOT bắt đầu kiểu=C (xây dựng) seed=23 từ=25 tới=26 công tắc=all econ_today=true
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be3! st0 to1! fe5! ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=107 kho 0g 0đ làng be3! st0 to1! fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 80s, lều 0/500, gục 0 lần
+   đêm 25 bắt đầu t=189 kho 0g 0đ làng be3! st0 to1! fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 25 THUA sau 73s, lều 0/500, gục 0 lần
+-- Ngày 25 xuống đất, kho 0g 0đ, làng be3! st0 to1! fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 25 bắt đầu t=372 kho 0g 0đ làng be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+NGAY {"cap":15,"cap_loai":{},"chon":"một lối","da":0,"dem":2,"do":40,"giay":448,"go":0,"kb":25,"lang":"be3 st0 to1 fe5 ho4! pe0 lu1! qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":2,"luc":1977,"may":29.6,"ngay":25,"so":564,"thang":true,"thu":4,"thua":2,"tre":0,"vk_bac":5,"vk_chinh":"sling 5.10","vung":3,"xong":false}
+-- Ngày 26 xuống đất, kho 0g 0đ, làng be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0 
+   đêm 26 bắt đầu t=570 kho 0g 0đ làng be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0  cấp 15
+   đêm 26 GIỮ ĐƯỢC sau 39s, lều 500/500, gục 0 lần
+NGAY {"cap":15,"cap_loai":{},"chon":"một lối","da":0,"dem":1,"do":40,"giay":162,"go":0,"kb":26,"lang":"be3 st0 to1 fe5 ho4 pe0 lu1 qu0 ki0 sp0 fo0 br0 br0 he0 ","loai":"","loi":3,"luc":2850,"may":9.3,"ngay":26,"so":343,"thang":true,"thu":4,"thua":0,"tre":0,"vk_bac":6,"vk_chinh":"sling 6.10","vung":4,"xong":false}
+TONG {"chon":{},"chuoi_thua_dai_nhat":2,"dat":true,"giay_game":610,"giay_may":39,"guc":0.0,"kieu":"C","ngay_cuoi":27,"seed":"23","thua_tong":2,"tre":0,"vi_sao":"tới hết ngày 26","vung":4}
+BOT KẾT THÚC ĐẠT: tới hết ngày 26

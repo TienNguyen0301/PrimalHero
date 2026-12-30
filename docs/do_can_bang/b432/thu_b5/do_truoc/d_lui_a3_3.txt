@@ -1,0 +1,3 @@
+  HONG lui R: không nhận lại { "loai": "R", "lam": true, "do": 5, "luot": 2, "lo": 0, "so": 28, "vk": false, "go": 0, "core": 0, "muc": 1 }
+  HONG lui A: không nhận lại { "loai": "A", "lam": true, "do": 0, "luot": 0, "lo": 1, "so": 20, "vk": false, "go": 10, "core": 2, "muc": 1 }
+B43_QA5: 7 test, 2 hỏng (phần 'lui_lai', 6 giây)

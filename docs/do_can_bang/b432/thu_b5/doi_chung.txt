@@ -1,0 +1,26 @@
+Đối chứng ngày 46–55 trên cùng 4 bản lưu (A_23, B_7, C_23, D_7), số đêm thua mỗi lượt 10 đêm
+code cũ a01ac32 (P0 16 lượt + bot gốc 8 lượt): 84/240 · code mới f48829b, bot 69a0b18 (16 lượt): 47/160 · hoán vị theo lượt, phân tầng theo bản lưu, hai phía p = 0,35
+A_23 r1 thua 2/10
+A_23 r2 thua 2/10
+A_23 r3 thua 1/10
+A_23 r4 thua 5/10
+B_7 r1 thua 4/10
+B_7 r2 thua 1/10
+B_7 r3 thua 6/10
+B_7 r4 thua 8/10
+C_23 r1 thua 4/10
+C_23 r2 thua 1/10
+C_23 r3 thua 5/10
+C_23 r4 thua 2/10
+D_7 r1 thua 1/10
+D_7 r2 thua 0/10
+D_7 r3 thua 2/10
+D_7 r4 thua 3/10
+
+Lặp trùm ngày 40 của C seed 11 từ cùng bản lưu sáng ngày 40
+lần 1: thua 3 · BOT KẾT THÚC ĐẠT: tới hết ngày 40
+lần 2: thua 6 · BOT KẾT THÚC HỎNG: thua hơn 5 lần liền ở boss4
+lần 3: thua 2 · BOT KẾT THÚC ĐẠT: tới hết ngày 40
+lần 4: thua 3 · BOT KẾT THÚC ĐẠT: tới hết ngày 40
+
+Nạp 1.226 bản lưu của bot bằng validate cũ (a01ac32) và mới (f48829b): bản lưu và lực chiến giống hệt, 0 khác biệt

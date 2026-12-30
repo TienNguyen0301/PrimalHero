@@ -1,0 +1,17 @@
+  HONG ví gold là 10000000000000.0: mở lại bình thường (partial)
+  HONG ví stone là 10000000000000.0: mở lại bình thường (partial)
+  HONG ví wood là 10000000000000.0: mở lại bình thường (partial)
+  HONG ví bone là 10000000000000.0: mở lại bình thường (partial)
+  HONG ví gem là 10000000000000.0: mở lại bình thường (partial)
+  HONG ví core là 10000000000000.0: mở lại bình thường (partial)
+  HONG ngày vào vùng 2 là @thieu: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ngày vào vùng 2 là @thieu: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ngày vào vùng 2 là @thieu, không .bak: khoá ghi (nguồn main)
+  HONG ngày vào vùng 2 là @thieu: save() không đổi một byte
+  HONG ngày vào vùng 2 là -1: mở lại bình thường (partial)
+  HONG ngày vào vùng 2 là 0: đọc bản sao lưu, số đúng (nguồn main)
+  HONG ngày vào vùng 2 là 0: lần ghi đầu không đè .bak tốt, bản hỏng cất riêng y nguyên
+  HONG ngày vào vùng 2 là 0, không .bak: khoá ghi (nguồn main)
+  HONG ngày vào vùng 2 là 0: save() không đổi một byte
+  HONG mất đàn thú mà danh sách đã bắt còn: mở lại bình thường (partial)
+B43_VI: 315 test, 16 hỏng

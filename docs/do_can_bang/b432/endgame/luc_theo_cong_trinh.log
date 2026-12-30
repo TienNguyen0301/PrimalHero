@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BAN A_23 luc=9866 lang_dps=284 lang_hp=4750
+CT A_23 bench cap=5 go=28 da=0 dluc=-3637 ddps=0 dhp=0
+CT A_23 store cap=5 go=42 da=28 dluc=0 ddps=0 dhp=0
+CT A_23 tower cap=5 go=28 da=42 dluc=0 ddps=-102 dhp=0
+CT A_23 fence cap=5 go=42 da=0 dluc=0 ddps=0 dhp=-3900
+CT A_23 home cap=4 go=53 da=35 dluc=-264 ddps=0 dhp=0
+CT A_23 lumber cap=4 go=44 da=27 dluc=0 ddps=0 dhp=0
+CT A_23 quarry cap=5 go=55 da=69 dluc=0 ddps=0 dhp=0
+CT A_23 pen cap=4 go=44 da=44 dluc=0 ddps=0 dhp=0
+CT A_23 kitchen cap=3 go=40 da=30 dluc=0 ddps=0 dhp=0
+CT A_23 spire cap=4 go=53 da=79 dluc=0 ddps=-122 dhp=0
+TAT A_23 go=429 da=354 luc=5965 lang_dps=60 lang_hp=850
+BAN B_7 luc=14979 lang_dps=132 lang_hp=3100
+CT B_7 bench cap=5 go=28 da=0 dluc=-4777 ddps=0 dhp=0
+CT B_7 store cap=4 go=27 da=18 dluc=0 ddps=0 dhp=0
+CT B_7 tower cap=5 go=28 da=42 dluc=0 ddps=-102 dhp=0
+CT B_7 fence cap=4 go=27 da=0 dluc=0 ddps=0 dhp=-2250
+CT B_7 home cap=3 go=30 da=20 dluc=-148 ddps=0 dhp=0
+CT B_7 lumber cap=3 go=25 da=15 dluc=0 ddps=0 dhp=0
+CT B_7 quarry cap=3 go=20 da=25 dluc=0 ddps=0 dhp=0
+CT B_7 pen cap=3 go=25 da=25 dluc=0 ddps=0 dhp=0
+CT B_7 kitchen cap=3 go=40 da=30 dluc=0 ddps=0 dhp=0
+CT B_7 forge cap=3 go=30 da=45 dluc=-1991 ddps=0 dhp=0
+TAT B_7 go=280 da=220 luc=8064 lang_dps=30 lang_hp=850
+BAN C_23 luc=8862 lang_dps=277 lang_hp=4619
+CT C_23 bench cap=5 go=28 da=0 dluc=-3843 ddps=0 dhp=0
+CT C_23 store cap=5 go=42 da=28 dluc=0 ddps=0 dhp=0
+CT C_23 tower cap=5 go=28 da=42 dluc=0 ddps=-68 dhp=0
+CT C_23 fence cap=5 go=42 da=0 dluc=0 ddps=0 dhp=-3900
+CT C_23 home cap=5 go=83 da=55 dluc=-285 ddps=0 dhp=0
+CT C_23 lumber cap=5 go=69 da=42 dluc=0 ddps=0 dhp=0
+CT C_23 quarry cap=5 go=55 da=69 dluc=0 ddps=0 dhp=0
+CT C_23 pen cap=3 go=25 da=25 dluc=0 ddps=0 dhp=0
+CT C_23 kitchen cap=2 go=20 da=15 dluc=0 ddps=0 dhp=0
+CT C_23 spire cap=5 go=83 da=124 dluc=0 ddps=-177 dhp=0
+TAT C_23 go=475 da=400 luc=4734 lang_dps=32 lang_hp=719
+BAN D_7 luc=10213 lang_dps=245 lang_hp=4750
+CT D_7 bench cap=5 go=28 da=0 dluc=-4040 ddps=0 dhp=0
+CT D_7 store cap=4 go=27 da=18 dluc=0 ddps=0 dhp=0
+CT D_7 tower cap=5 go=28 da=42 dluc=0 ddps=-102 dhp=0
+CT D_7 fence cap=5 go=42 da=0 dluc=0 ddps=0 dhp=-3900
+CT D_7 home cap=3 go=30 da=20 dluc=-160 ddps=0 dhp=0
+CT D_7 lumber cap=4 go=44 da=27 dluc=0 ddps=0 dhp=0
+CT D_7 quarry cap=4 go=35 da=44 dluc=0 ddps=0 dhp=0
+CT D_7 pen cap=3 go=25 da=25 dluc=0 ddps=0 dhp=0
+CT D_7 kitchen cap=3 go=40 da=30 dluc=0 ddps=0 dhp=0
+CT D_7 spire cap=3 go=30 da=45 dluc=0 ddps=-83 dhp=0
+TAT D_7 go=329 da=251 luc=6012 lang_dps=60 lang_hp=850

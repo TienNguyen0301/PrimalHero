@@ -1,0 +1,29 @@
+  SO   turtle D: đầu ngày 551 (tắt 556), khai thác hết 558 (tắt 563), thêm nhiều nhất trên một bản đồ +0 (ngày 7 safe ), nặng nhất ngày 57 safe ruin
+  SO   turtle M: đầu ngày 537 (tắt 540), khai thác hết 544 (tắt 547), thêm nhiều nhất trên một bản đồ +3 (ngày 21 danger ), nặng nhất ngày 46 danger ruin
+  SO   turtle R: đầu ngày 540 (tắt 558), khai thác hết 547 (tắt 565), thêm nhiều nhất trên một bản đồ +6 (ngày 3 safe ), nặng nhất ngày 49 safe ruin
+  SO   turtle A: đầu ngày 536 (tắt 536), khai thác hết 543 (tắt 541), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
+  SO   turtle một lối: đầu ngày 513 (tắt 513), khai thác hết 520 (tắt 520), thêm nhiều nhất trên một bản đồ +0 (ngày 1  ), nặng nhất ngày 44  
+  SO   mammoth D: đầu ngày 503 (tắt 508), khai thác hết 510 (tắt 515), thêm nhiều nhất trên một bản đồ +0 (ngày 7 safe ), nặng nhất ngày 57 safe ruin
+  SO   mammoth M: đầu ngày 489 (tắt 492), khai thác hết 496 (tắt 499), thêm nhiều nhất trên một bản đồ +3 (ngày 21 danger ), nặng nhất ngày 46 danger ruin
+  SO   mammoth R: đầu ngày 492 (tắt 510), khai thác hết 499 (tắt 517), thêm nhiều nhất trên một bản đồ +1 (ngày 7 danger ), nặng nhất ngày 49 safe ruin
+  SO   mammoth A: đầu ngày 488 (tắt 488), khai thác hết 495 (tắt 493), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
+  SO   mammoth một lối: đầu ngày 465 (tắt 465), khai thác hết 472 (tắt 472), thêm nhiều nhất trên một bản đồ +0 (ngày 6  ), nặng nhất ngày 44  
+  SO   pangolin D: đầu ngày 531 (tắt 536), khai thác hết 538 (tắt 543), thêm nhiều nhất trên một bản đồ +0 (ngày 16 safe ), nặng nhất ngày 57 safe ruin
+  SO   pangolin M: đầu ngày 517 (tắt 520), khai thác hết 524 (tắt 527), thêm nhiều nhất trên một bản đồ +3 (ngày 21 danger ), nặng nhất ngày 46 danger ruin
+  SO   pangolin R: đầu ngày 520 (tắt 538), khai thác hết 527 (tắt 545), thêm nhiều nhất trên một bản đồ +1 (ngày 16 danger ), nặng nhất ngày 49 safe ruin
+  SO   pangolin A: đầu ngày 516 (tắt 516), khai thác hết 523 (tắt 521), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
+  SO   pangolin một lối: đầu ngày 493 (tắt 493), khai thác hết 500 (tắt 500), thêm nhiều nhất trên một bản đồ +0 (ngày 14  ), nặng nhất ngày 44  
+  SO   triceratops D: đầu ngày 565 (tắt 570), khai thác hết 572 (tắt 577), thêm nhiều nhất trên một bản đồ +0 (ngày 28 safe ), nặng nhất ngày 57 safe ruin
+  SO   triceratops M: đầu ngày 551 (tắt 554), khai thác hết 558 (tắt 561), thêm nhiều nhất trên một bản đồ +1 (ngày 29 danger ), nặng nhất ngày 46 danger ruin
+  SO   triceratops R: đầu ngày 554 (tắt 572), khai thác hết 561 (tắt 579), thêm nhiều nhất trên một bản đồ +1 (ngày 31 danger ), nặng nhất ngày 49 safe ruin
+  SO   triceratops A: đầu ngày 550 (tắt 550), khai thác hết 557 (tắt 555), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
+  SO   triceratops một lối: đầu ngày 527 (tắt 527), khai thác hết 534 (tắt 534), thêm nhiều nhất trên một bản đồ +0 (ngày 26  ), nặng nhất ngày 44  
+  SO   dragon D: đầu ngày 575 (tắt 580), khai thác hết 582 (tắt 587), thêm nhiều nhất trên một bản đồ +0 (ngày 41 safe ), nặng nhất ngày 57 safe ruin
+  SO   dragon M: đầu ngày 561 (tắt 564), khai thác hết 568 (tắt 571), thêm nhiều nhất trên một bản đồ +0 (ngày 48 danger ), nặng nhất ngày 46 danger ruin
+  SO   dragon R: đầu ngày 564 (tắt 582), khai thác hết 571 (tắt 589), thêm nhiều nhất trên một bản đồ +1 (ngày 41 danger ), nặng nhất ngày 49 safe ruin
+  SO   dragon A: đầu ngày 560 (tắt 560), khai thác hết 567 (tắt 565), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
+  SO   dragon một lối: đầu ngày 537 (tắt 537), khai thác hết 544 (tắt 544), thêm nhiều nhất trên một bản đồ +0 (ngày 43  ), nặng nhất ngày 44  
+  SO   deer D: đầu ngày 575 (tắt 580), khai thác hết 582 (tắt 587), thêm nhiều nhất trên một bản đồ -2 (ngày 51 safe ), nặng nhất ngày 57 safe ruin
+  SO   deer M: đầu ngày 561 (tắt 564), khai thác hết 568 (tắt 571), thêm nhiều nhất trên một bản đồ +0 (ngày 48 danger ), nặng nhất ngày 46 danger ruin
+  SO   deer R: đầu ngày 564 (tắt 582), khai thác hết 571 (tắt 589), thêm nhiều nhất trên một bản đồ +1 (ngày 47 danger ), nặng nhất ngày 49 safe ruin
+  SO   deer A: đầu ngày 560 (tắt 560), khai thác hết 567 (tắt 565), thêm nhiều nhất trên một bản đồ +2 (ngày 50 danger ), nặng nhất ngày 50 danger ruin
