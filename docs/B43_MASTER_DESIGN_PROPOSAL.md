@@ -43,7 +43,7 @@ Nhãn: **FACT** đọc thấy trong code, dữ liệu · **ESTIMATE** ước tí
 | Đầu đàn | thay lợn giữa ngày | thêm ngoài lợn, cho 2 Lõi | bản cũ trùng thứ đang có |
 | Rương lối | trang bị, Lõi, 12/12 | 2 lượt trang bị, không Lõi, không gỗ đá | mỗi nguồn một vai |
 | Mạch quý | gỗ đá gộp, tổng không đổi | mạch gỗ **hoặc** đá, là thứ kho đang thiếu; ×2,0 | gỗ luôn nghẽn, đá dư về cuối |
-| Đêm | giữ nguyên | **hoãn tới B4.5** (MD-27); B4.3.2 giữ nguyên lịch đêm. Trước đó: 7 đêm có tên, bỏ 3 cặp trùng | đêm quá giống nhau |
+| Đêm | giữ nguyên | **chuyển B4.6** (MD-27, đo hai lần không đạt); B4.3.2 giữ nguyên lịch đêm. Trước đó: 7 đêm có tên, bỏ 3 cặp trùng | đêm quá giống nhau |
 | Bù người săn thú | một món trang bị | 12 gỗ, 12 đá và 3 Lõi mốc | món trang bị chỉ đáng khoảng 13 Vỏ Sò |
 | Tự cưỡi | so tốc độ | tốc độ, nhưng **không bao giờ đè lựa chọn tay** | quyền chọn |
 | Cấp thú | riêng từng con | chung cả đàn | đổi thú không bị phạt |
@@ -137,8 +137,8 @@ S dưới 1 giờ, M 1–3 giờ, L trên 3 giờ (làm và test, ESTIMATE).
 | Mũi tên thôi ép thứ tự, chỉ cả bốn ô bị bỏ quên | xây gì | S | người mới ít được dẫn | **MUST** |
 | 4 hình đường, tên nơi, chọn đường 41–42 | hành trình | M–L | kẹt đường | **MUST** |
 | Đo ngắn đêm | – | S | – | xong ở `.0`, không đạt |
-| Sửa cặp đêm trùng; thoại sáng báo đêm | – | S–M | – | **hoãn B4.5** (MD-27) |
-| Đêm có tên, icon | xây món nào, về sớm | M | không khác thấy được | **hoãn B4.5** (MD-27) |
+| Sửa cặp đêm trùng; thoại sáng báo đêm | – | S–M | – | **chuyển B4.6** (MD-27) |
+| Đêm có tên, icon | xây món nào, về sớm | M | không khác thấy được | **chuyển B4.6** (MD-27) |
 | Dạy không chữ, Endgame tối thiểu | – | M | khó dạy | **MUST** |
 | Mẻ cuối chuông | tham hay về | M | gây bực | SHOULD BEFORE ALPHA |
 | Dê Núi | gom hay nhanh | S | thấp | SHOULD |
@@ -164,7 +164,7 @@ Sổ rủi ro 11 dòng: [BPLUS_ECONOMY_AND_RISK](b43/BPLUS_ECONOMY_AND_RISK.md) 
 | **.2 Bản đồ** | 2 khung mới, điểm neo theo loại, tên hai lối, mở 41–42 | mọi điểm tới và về được với 6 cự thú; hai lối khác hình; [tiêu chí hiệu năng](B432_IMPLEMENTATION_REPORT.md#6-đề-xuất-đánh-giá-hiệu-năng-cho-2) | 2–3,5 | tắt khung bằng dữ liệu |
 | **.3 Thuần hoá** | dấu chân, cứu, dắt về, bù, mốc Lõi, theo dấu, yêu cầu chuồng mới | bản cũ không mất, không nhân đôi con nào ([ma trận migration](B432_IMPLEMENTATION_REPORT.md#7-tiêu-chí-kiểm-thử-migration-cho-3)); trễ thì mai còn; thưởng đúng một lần; **bot dồn Chuồng 3 qua được Thạch Vương** | 3–5 | tắt `trail`: 14 con tự mở như cũ |
 | **.4 Mục tiêu, thưởng** | bảng luân phiên, M/A/R, luật thưởng theo loại, thẻ, việc ngày | bảng 45 ngày đúng; D không bao giờ thành A; không lối nào hơn mọi mặt | 3,5–5,5 | tắt từng loại; luật cũ còn trong git |
-| **.5 Đêm** | phần đêm **hoãn tới B4.5** (MD-27); còn đo Ba Sừng (SHOULD, MD-35 chưa duyệt) | `nights.json` không đổi | ít hơn 1–2,5, chưa ước lại | – |
+| **.5 Đêm** | phần đêm **chuyển B4.6** (MD-27, đo hai lần không đạt); còn đo Ba Sừng (SHOULD, MD-35 chưa duyệt) | `nights.json` không đổi | ít hơn 1–2,5, chưa ước lại | – |
 | **.6 Dạy chơi** | thoại, bàn tay, huy hiệu; mũi tên thôi ép; ẩn Nạp tới sau trùm đầu | một người lạ qua vùng 1 không cần giúp | 1–2 | gỡ commit |
 | **.7 Endgame** | ngày 46+ không cụt, thưởng đêm có trần; Sổ (SHOULD) | 10 ngày sau 45 không lỗi | 1–1,5 | dữ liệu cũ |
 | **.8 Tích hợp** | regression; bot bốn kiểu chơi; đo máy thật | mục 11 | 3–4,5 | quay về mốc gần nhất |
@@ -212,15 +212,15 @@ Dòng nào không ghi khác thì vẫn **PENDING APPROVAL**. ⛔ phải chốt t
 
 | ID | Đề xuất | Lý do | Phí | Rủi ro | Phụ thuộc | Trạng thái |
 |---|---|---|---|---|---|---|
-| **MD-27** ⛔ | Cho phép **đo ngắn** (12 lượt, trên bản chép) ở .0; đạt thì làm đêm có tên: 2 kiểu Dơi và Phá Rào, 7 đêm, icon đêm nay và đêm mai. Dù đạt hay không vẫn bỏ ba cặp đêm trùng và thêm câu thoại sáng | đêm hiện nay quá giống nhau nên báo trước vô nghĩa | M | không khác thấy được, khi đó bỏ | – | **DEFERRED TO B4.5** (đo xong, không đạt). Hoãn toàn bộ, kể cả sửa ba cặp đêm trùng và thoại sáng |
+| **MD-27** ⛔ | Cho phép **đo ngắn** (12 lượt, trên bản chép) ở .0; đạt thì làm đêm có tên: 2 kiểu Dơi và Phá Rào, 7 đêm, icon đêm nay và đêm mai. Dù đạt hay không vẫn bỏ ba cặp đêm trùng và thêm câu thoại sáng | đêm hiện nay quá giống nhau nên báo trước vô nghĩa | M | không khác thấy được, khi đó bỏ | – | **DEFERRED TO B4.5** (đo xong, không đạt). Hoãn toàn bộ, kể cả sửa ba cặp đêm trùng và thoại sáng · **CHỐT 30/12/2026: không đạt, chuyển B4.6** |
 | **MD-28** ⛔ | Thay "lối dữ được nhiều hơn" bằng thưởng theo loại | lối dữ đang thắng mọi mặt | L | bớt 26–28% gỗ đá của người đi lối dữ | MD-04 | **ĐÃ DUYỆT 29/12/2026** (master batch) |
 | **MD-29** ⛔ | Đầu đàn lớn cho 2 Lõi, thêm ngoài lợn thường; rương lối cho 2 lượt đồ, không Lõi, không gỗ đá; mạch cho thứ kho thiếu ×2,0; hết dấu chân thì thành mạch, **không bao giờ thành đầu đàn** | mỗi nguồn một vai; tổng Lõi từ lối tối đa 16 + 3 | M | nhịp tiến hoá đổi | MD-28 | **ĐÃ DUYỆT 29/12/2026** (master batch). Đầu đàn: đúng 2 Lõi, không trang bị; mạch: loại kia ×0,8; rương: 2 lượt vào ô đã ghi + 20 Vỏ Sò |
 | **MD-30** | Mua tối đa 1 rương gỗ mỗi ngày trong game, không đổi giá (thay MD-13) | không giới hạn thì săn đồ vô nghĩa | S | Vỏ Sò dư | – | **ĐÃ DUYỆT 30/12/2026**, đã có trong code (`shop.json` `chests.wood.day_max`) |
 | **MD-31** | Cấp thú dùng chung, giá nâng gấp ba | đổi con đang mất 450 Vỏ Sò | S | chỗ tiêu Vỏ Sò giảm từ 9.450 xuống 1.350 | MD-17 | **ĐÃ DUYỆT 30/12/2026**, đã có trong code (`progress.gd` `mount_lv`) |
 | **MD-32** | Dê Núi: +1 món mỗi mỏ khi cưỡi, có trần ngày | lợi thế hiện nay vô tác dụng | S–M | thêm vật liệu | MD-02 | **ĐÃ DUYỆT 29/12/2026** (master batch): giữ +1 món mỗi mỏ, tối đa 10 mỗi ngày, khi cưỡi |
 | **MD-33** | Mẻ cuối chuông, lấy từ 24 mỏ nhỏ | chưa có căng thẳng "tham hay về" | M | gây bực | MD-05 | **KHÔNG LÀM trong B4.3.2** (29/12/2026) |
-| **MD-34** | Từ vùng 2 mũi tên vàng thôi ép thứ tự xây, chỉ cả ô vừa mở | bốn công trình không bao giờ được chỉ, đá dư không có chỗ dùng | S | người mới ít được dẫn | – | **ĐÃ DUYỆT 29/12/2026** (master batch) |
-| **MD-35** | Ba Sừng bỏng 9% → 5%, **chỉ sau đo ngắn**; Rồng để B5 | một con trội mọi đêm | S + đo | yếu con đang được thích | – | **KHÔNG LÀM trong B4.3.2** (29/12/2026) |
+| **MD-34** | Từ vùng 2 mũi tên vàng thôi ép thứ tự xây, chỉ cả ô vừa mở | bốn công trình không bao giờ được chỉ, đá dư không có chỗ dùng | S | người mới ít được dẫn | – | **ĐÃ DUYỆT 29/12/2026** (master batch). Gợi ý theo ngữ cảnh B4.5: riêng ngày vừa nhắc sửa bàn chế tạo, mũi tên chỉ bàn trước nhà hỏng khác; không khoá gì |
+| **MD-35** | Ba Sừng bỏng 9% → 5%, **chỉ sau đo ngắn**; Rồng để B5 | một con trội mọi đêm | S + đo | yếu con đang được thích | – | **CHỐT 30/12/2026: giữ 9%**, không chỉnh |
 | **MD-36** | Lái buôn, làng hoang chỉ ở một lối; vùng 4 đặt ngày cố định | sự kiện nay đắp cả hai lối nên không phải lựa chọn | S | ít | MD-10 | **CHƯA LÀM**: giữ sự kiện ở cả hai lối (29/12/2026) |
 | **MD-37** ⛔ | File lưu hỏng thì chép lại trước; file phiên bản mới hơn thì không cho vào chơi | đang bị ghi đè không báo trước | S–M | test cũ | MD-15 | **ĐÃ DUYỆT 30/12/2026**, đã có trong code (`save_store.gd` `locked`, nguồn "newer") |
 | **MD-38** ⛔ | Alpha tắt quảng cáo rương miễn phí và nhân đôi đồ dân; giữ ba chỗ chỉ hoàn lại. **Đã chọn 30/12/2026:** ba chỗ cứu nguy một lần mỗi ngày trong game; hai chỗ tạo tài nguyên tiếp tục tắt, khi triển khai thật tính theo ngày UTC | hai chỗ này tạo tài nguyên, lớn hơn khác biệt giữa các kiểu chơi | S | Alpha khác bản phát hành ở hai nút | MD-26 | **ĐÃ DUYỆT 30/12/2026**, đã có trong code (`shop.json` `ads`: `chest`, `double` tắt; khi bật tính theo ngày UTC) |
@@ -250,7 +250,7 @@ Dòng nào không ghi khác thì vẫn **PENDING APPROVAL**. ⛔ phải chốt t
 | MD-20 | bỏ gói +9 cấp, Ngọc thiên trang trí | giữ, chốt trước khi bán thật | PENDING APPROVAL |
 | **MD-21** ⛔ | thử chép asset | **chép hẳn trên SSD, không symlink**, có tiêu chí đạt; không đạt thì tuần tự | PENDING APPROVAL |
 | MD-22, 23 | ngày 2–3 phút; chủ dự án chỉ định máy đo | giữ | PENDING APPROVAL |
-| MD-24 | vai thú, nét cự thú, luật vùng sau góp ý | **phần tối thiểu trước Alpha** (Dê, Ba Sừng, Tháp đồng; đêm có tên hoãn B4.5); còn lại sau góp ý | PENDING APPROVAL |
+| MD-24 | vai thú, nét cự thú, luật vùng sau góp ý | **phần tối thiểu trước Alpha** (Dê, Ba Sừng, Tháp đồng; đêm có tên chuyển B4.6); còn lại sau góp ý | PENDING APPROVAL |
 | MD-25 | bù một món trang bị | **thú chở 12/12 và Lõi mốc 4, 8, 12** (chỉ đếm con bắt bằng dấu chân) | **ĐÃ DUYỆT 29/12/2026** |
 | **MD-26** ⛔ | tắt gói, giữ quảng cáo giả lập | giữ, thêm MD-38: không cấp tài nguyên đặc biệt | **ĐÃ DUYỆT 30/12/2026**, đã có trong code (gói nạp tắt trong Alpha, `shop.json` `ads`) |
 
@@ -427,7 +427,7 @@ Chi phí: S dưới 1 giờ, M 1–3 giờ, L trên 3 giờ làm và test (ESTIM
 | MD-20 | Trái tinh thần "không bán sức mạnh" dù chưa ép ai mua | S | Doanh thu đổi cơ cấu | Cần thêm món trang trí | – |
 | MD-21 | Godot có thể ghi `.import` vào kho symlink chung (HYPOTHESIS) | S thử | Quyết định có song song được không | Đĩa, thời gian import | – |
 | MD-22 | Bot đo 111–146 giây; người chậm hơn | S (tài liệu) | Không kéo dài farm giả | – | – |
-| MD-23 | Chưa có số hiệu năng nào được lưu; đêm nặng nhất tới 66 quái chưa từng đo | S nếu có máy | Biết còn bao nhiêu chỗ để thêm nội dung | Không có máy thì tiêu chí FPS không kiểm được | Chủ dự án |
+| MD-23 | Chưa có số hiệu năng nào được lưu; đêm nặng nhất tới 66 quái chưa từng đo | S nếu có máy | Biết còn bao nhiêu chỗ để thêm nội dung | Không có máy thì tiêu chí FPS không kiểm được | Chủ dự án (ứng viên máy tầm thấp: Redmi Note 8, chờ xác nhận) |
 | MD-24 | Đụng kinh tế gỗ và nhiều file trung tâm | L | – | Trượt Alpha | MD-01 |
 | MD-26 | Bấm là có Ngọc không giới hạn, trái luật Alpha | S | Leader chơi đúng luật; Ngọc chỉ từ chơi | Tắt cả quảng cáo thì mất lượt cứu, sửa nhà mà bản thật có | – |
 

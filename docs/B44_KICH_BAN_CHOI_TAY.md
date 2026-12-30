@@ -90,11 +90,13 @@ Ghi đêm: 46__ 47__ 48__ 49__ 50__ 51__ 52__ 53__ 54__ 55__
 
 ## Đoạn 5: gợi ý "nâng Kho" và "sửa bàn chế tạo" (15–25 phút)
 
-Câu chữ cuối (Lead điền): Kho: "`[Lead: câu gợi ý nâng Kho]`" · Bàn: "`[Lead: câu gợi ý sửa bàn chế tạo]`"
+Câu chữ: Kho (Trưởng làng): "Mỗi chuyến chẳng mang được mấy mà việc làng thì nhiều. Dựng Kho to hơn, đỡ phải đi lại." · Bàn (Róc): "Bàn chế tạo hỏng, vũ khí của mình yếu đi nhiều. Sửa được bàn thì đánh khoẻ lại."
+
+Nhịp: từ ngày 4, mỗi sáng nhiều nhất một câu, hai câu cách nhau ít nhất 2 ngày, cùng một loại cách 3 ngày và tối đa 2 lần cho tới khi tình trạng đổi. Nhường thoại truyện và bài học lần đầu. Thua trùm rồi "Chuẩn bị thêm" cũng tính là một sáng.
 
 Hành vi mong muốn: nhắc nâng Kho khi sức chứa không đủ cho nhu cầu thu thập; ưu tiên gợi ý sửa bàn chế tạo khi bàn hỏng và ảnh hưởng lớn tới lực chiến; không ép thứ tự xây; không lặp gây khó chịu.
 
-Bản lưu dùng được: `c25`, `c34`, `c40` (lối xây dựng, công trình đang hỏng). `[Lead: xác nhận bản lưu nào làm gợi ý hiện ra, và khi nào]`
+Bản lưu dùng được: `c25`, `c34`, `c40` (lối xây dựng, công trình đang hỏng). Đã thử: `c45` hiện gợi ý Kho ngay khi mở; `c25`, `c40` mở ra gặp thoại truyện trước, theo luật gợi ý sửa bàn hiện sau khi thua trùm và bấm "Chuẩn bị thêm" (chưa thử riêng trên hai bản này); `c34`, `a34`, `a45` không hiện lúc mở.
 
 Người quan sát không chỉ dẫn. Hỏi **sau** khi người chơi đã thấy gợi ý, không hỏi trước.
 
