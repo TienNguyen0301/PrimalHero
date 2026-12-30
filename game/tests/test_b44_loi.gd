@@ -11,6 +11,7 @@ func _ready() -> void:
 	_icon()
 	await _nem_da()
 	await _bua()
+	await _len_lung()
 	OS.remove_logger(bat); _xoa()
 	print("B44_LOI: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
@@ -87,3 +88,12 @@ func _bua() -> void:
 	ok(bat.l.is_empty(), "không dòng lỗi nào (%d) %s" % [bat.l.size(), bat.l.slice(0, 2)])
 	ok(tw.ham.is_empty() or is_instance_valid(tw.ham.get("site")), "búa không còn trỏ vào nhà đã bị xoá")
 	ok(JSON.stringify(Tribe.d().build) == lang, "vật liệu đã góp và cấp nhà giữ nguyên, không nhân đôi")
+
+func _len_lung() -> void:  # nhặt thêm đúng lúc màn tối dần và đúng khung cất đồ: kho tăng bằng túi, không sót, không nhân đôi
+	await fresh(3); Tribe.d().route = "safe"; tw.leave(); await sec(1.5); await shut(); tw._clear_enemies()
+	if tw.at != "hunt": ok(false, "xuống đất được"); return
+	tw.bag = {"wood": 5, "stone": 2}; var g := Progress.have("wood"); var d := Progress.have("stone"); var cuoi := {}
+	var nhin := func() -> void: if tw.at == "hunt": cuoi.merge(tw.bag, true)
+	tw.bag_changed.connect(nhin); tw.fade_request.connect(func(_f: Callable) -> void: tw.gain("wood", 1), CONNECT_ONE_SHOT)
+	tw.board(); tw.gain("wood", 1); await sec(1.5); await shut()
+	ok(tw.at == "back" and int(cuoi.wood) == 7 and Progress.have("wood") - g == 7 and Progress.have("stone") - d == 2 and tw.bag_n() == 0, "nhặt đúng lúc lên lưng: túi %s, kho gỗ +%d, đá +%d" % [cuoi, Progress.have("wood") - g, Progress.have("stone") - d])

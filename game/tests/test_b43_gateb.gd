@@ -50,7 +50,8 @@ func man() -> void:  # màn phủ bật giữa lúc đang đi: chọn nâng cấ
 	elif m.open: m.open.close()
 	get_tree().paused = false
 func ghi_nhan() -> void:
-	if tw.at == "hunt": ganh = {"wood": Progress.have("wood"), "stone": Progress.have("stone"), "core": Progress.have("core"), "bg": int(tw.bag.wood), "bd": int(tw.bag.stone)}
+	_nhin_tui()
+	if not tw.bag_changed.is_connected(_nhin_tui): tw.bag_changed.connect(_nhin_tui)  # nhặt thêm đúng khung lên lưng thì nhìn mỗi khung một lần là sót
 
 func di(dich: Callable, gan_: float = 1.0, toi_da: float = 45.0) -> bool:  # lái bằng cần: theo đường guide tìm được; false là hết giờ mà chưa tới
 	var cu := p.global_position; var lach := 0; var v := Vector2.ZERO
@@ -173,6 +174,8 @@ func kiem_poi(id: String) -> bool:  # xuống đất rồi: mục tiêu hôm nay
 	if tw.poi == null: ok(false, "THIẾU gameplay: tw.poi null (ngày %d, lối %s, trail_today '%s')" % [Tribe.day(), Tribe.d().route, Progress.trail_today()]); return false
 	ok(String(tw.poi.q.get("id", "")) == id and String(tw.poi.q.get("kind", "")) == "trail", "mục tiêu trên bản đồ là %s (%s)" % [id, tw.poi.q.get("id")]); return true
 func xem_truoc() -> Dictionary: return HuntPoi.plan(Tribe.route_def("safe"), Tribe.day(), "safe")
+func _nhin_tui() -> void:
+	if tw.at == "hunt": ganh = {"wood": Progress.have("wood"), "stone": Progress.have("stone"), "core": Progress.have("core"), "bg": int(tw.bag.wood), "bd": int(tw.bag.stone)}
 func bat_duoc(id: String, nhan: String) -> bool:  # một lượt trọn: theo dấu, cứu, dắt về. Kiểm bộ nhớ lúc vừa lên lưng
 	xong_n = 0
 	if not await xuong_dat(): return false
