@@ -133,7 +133,7 @@ static func _tamed_ok(l: Variant, herd: Dictionary) -> bool:  # chỉ thú dấu
 	return true
 func _look() -> void:  # xem ba file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
 	_seen = true; _hold = []; var bak := path + ".bak"; var tmp := path + ".tmp"; var m := _state(path); var b := _state(bak); var t := _state(tmp)
-	locked = m == "newer" or m != "ok" and "newer" in [b, t]; _torn = false
+	locked = m == "newer" or m != "ok" and (b == "newer" or b != "ok" and t == "newer"); _torn = false  # .tmp của bản game mới hơn chỉ khoá khi không còn bản đã chốt nào lành
 	if locked: return
 	_torn = not _free and m != "ok" and b != "ok" and t != "ok" and "hurt" in [m, b, t]; locked = _torn  # vẫn kê những bản phải cất: salvage dùng
 	for q: Array in [[path, m], [bak, b]]:

@@ -15,8 +15,9 @@ func _ready() -> void:
 	SV = "user://b44_ui_%s_%s.json" % [co, che]; Progress.store = SaveStore.new(SV); DirAccess.remove_absolute(ProjectSettings.globalize_path(SV))
 	get_window().size = Vector2i(c[0], c[1]); await get_tree().process_frame; await get_tree().process_frame
 	var k := get_viewport().get_visible_rect().size.x / float(c[0]); UiKit.thu_le = Vector4(0, c[2], 0, c[3]) * k; sa = UiKit.thu_le
-	print("B44_UI cỡ %s canvas %s lề trên %d dưới %d" % [co, get_viewport().get_visible_rect().size, sa.y, sa.w])
-	if che == "tran": await _tran_chu()
+	print("B44_UI phần " + che + " cỡ %s canvas %s lề trên %d dưới %d" % [co, get_viewport().get_visible_rect().size, sa.y, sa.w])
+	if not che in ["man", "tran", "boot"]: ok(false, "chế độ lạ: " + che)
+	elif che == "tran": await _tran_chu()
 	elif che == "boot": await fresh(1); await _boot()
 	else: await _man_het()
 	for x: String in canh: print("  CANH ", x, "  <", canh[x], ">")
@@ -169,9 +170,10 @@ func _boot() -> void:  # hai màn bản lưu không vào được
 	for torn: bool in [false, true]:
 		Progress.load_source = "partial" if torn else "newer"; var nen := Node.new(); add_child(nen); Boot.stop(nen); await _boot_xem(nen, "bản lưu " + ("hỏng" if torn else "mới hơn"))
 		if torn:
-			var ph := nen.find_children("*", "Button", true, false)[1] as Button; var cu := _rect(ph); ph.pressed.emit(); await _boot_xem(nen, "bản lưu hỏng, hỏi lại")
+			var ph := nen.find_children("*", "Button", true, false)[1] as Button; var cu := _rect(ph); var thay := 0; ph.pressed.emit(); await _boot_xem(nen, "bản lưu hỏng, hỏi lại")
 			for b: Button in nen.find_children("*", "Button", true, false):
-				if b.text.begins_with("Cất") and not b.is_queued_for_deletion(): ok(not _rect(b).intersects(cu), "bấm đúp vào 'Phục hồi' không rơi trúng nút xác nhận (%s đè %s)" % [_rect(b), cu])
+				if b.text.begins_with("Cất") and not b.is_queued_for_deletion(): thay += 1; ok(not _rect(b).intersects(cu), "bấm đúp vào 'Phục hồi' không rơi trúng nút xác nhận (%s đè %s)" % [_rect(b), cu])
+			ok(thay == 1, "tìm thấy đúng một nút xác nhận (%d)" % thay)
 		nen.queue_free(); await get_tree().process_frame
 	Progress.load_source = "new"
 

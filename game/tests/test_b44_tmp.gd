@@ -11,7 +11,7 @@ func _ready() -> void:
 		if ar[0] == "ghi": _ghi_lui(ar[1])
 		else: _doc_lui(ar[1])
 	else:
-		_chi_tmp(); _tmp_thay_ban_hong(); _tmp_cut(); _tmp_hurt(); _tmp_moi_hon(); _ban_lanh_thang(); _loi_ghi(); _duong_ghi_khac(); _don()
+		_chi_tmp(); _tmp_thay_ban_hong(); _tmp_cut(); _tmp_hurt(); _tmp_moi_hon(); _ban_lanh_thang(); _tat_giua_chung(); _loi_ghi(); _duong_ghi_khac(); _don()
 	print("B44_TMP: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func ban(day: int, gold: int = 905) -> String:
@@ -70,15 +70,26 @@ func _tmp_hurt() -> void:
 
 func _tmp_moi_hon() -> void:
 	var v4 := newer()
-	for q: Array in [["chỉ .tmp", {}], ["main cụt + .tmp", {SV: cut(ban(9))}], ["bak lành + .tmp", {BAK: ban(9)}]]:
+	for q: Array in [["chỉ .tmp", {}], ["main cụt + .tmp", {SV: cut(ban(9))}], ["bak hurt + .tmp", {BAK: hurt(9)}]]:
 		var f: Dictionary = q[1]; f[T] = v4; may(f); var md := FileAccess.get_md5(T); mo(); var r: Variant = Progress.call("commit")
 		ok(Progress.load_source == "newer" and Progress.store.locked and r != true and FileAccess.get_md5(T) == md and DirAccess.get_files_at("user://b43").size() == f.size(), "%s của bản mới hơn: khoá, không đụng gì (nguồn %s)" % [q[0], Progress.load_source])
+	for q: Array in [["bak lành", {}], ["main cụt + bak lành", {SV: cut(ban(8))}]]:  # bản đã chốt còn lành thì file tạm không được khoá người chơi
+		var f: Dictionary = q[1]; f[BAK] = ban(9); f[T] = v4; may(f); mo(); ok(Progress.load_source == "backup" and day_() == 9 and not Progress.store.locked, "%s + .tmp mới hơn: chơi từ bak (nguồn %s)" % [q[0], Progress.load_source]); Progress.commit(); ok(co(v4), "%s + .tmp mới hơn: .tmp được cất riêng" % q[0]); lai_main(9, q[0] + " + .tmp mới hơn")
 	may({SV: ban(9), T: v4}); mo(); ok(Progress.load_source == "main" and day_() == 9, "main lành + .tmp mới hơn: chơi main"); Progress.commit(); ok(co(v4), "main lành + .tmp mới hơn: .tmp được cất riêng trước khi bị ghi đè")
 
 func _ban_lanh_thang() -> void:
 	for q: Array in [["cũ hơn", 3], ["mới hơn", 30]]:
 		may({SV: ban(9), T: ban(q[1])}); mo(); ok(Progress.load_source == "main" and day_() == 9, ".tmp %s + main lành: main thắng" % q[0]); lai_main(9, ".tmp %s + main lành" % q[0])
 		may({BAK: ban(9), T: ban(q[1])}); mo(); ok(Progress.load_source == "backup" and day_() == 9, ".tmp %s + chỉ bak lành: bak thắng (ngày %d)" % [q[0], day_()]); Progress.commit(); ok(co(ban(q[1])), ".tmp %s + chỉ bak lành: .tmp vẫn được cất riêng" % q[0])
+
+func _tat_giua_chung() -> void:  # tắt máy sau từng bước của lần ghi đầu, rồi mở lại
+	var g := ban(18); var bad := T + ".bad-2026-12-30-010203"
+	may({T: g, bad: g}); mo(); ok(day_() == 18, "tắt sau khi cất: vẫn ngày 18"); lai_main(18, "tắt sau khi cất"); ok(cat_giu() == 1, "tắt sau khi cất: không cất lặp bản y hệt (%d)" % cat_giu())
+	may({T: g, bad: g, SV + ".part": cut(g)}); mo(); ok(day_() == 18, "tắt lúc đang chép sang file chính: vẫn ngày 18"); lai_main(18, "tắt lúc đang chép")
+	may({SV: g, T: cut(ban(19)), bad: g}); mo(); ok(Progress.load_source == "main" and day_() == 18, "tắt lúc đang ghi .tmp mới: file chính đã giữ ngày 18"); lai_main(18, "tắt lúc đang ghi .tmp mới")
+	may({SV: cut(ban(9)), BAK: cut(ban(8)), T: g}); mo(); Progress.commit(); var dau := cat_giu()
+	for i in 6: mo(); Progress.commit()
+	ok(dau == 3 and cat_giu() == dau, "mở và ghi thêm sáu lần: số bản cất riêng không tăng (%d, %d)" % [dau, cat_giu()])
 
 func _loi_ghi() -> void:
 	var g := ban(18)

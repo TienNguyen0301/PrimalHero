@@ -66,7 +66,7 @@ func _q() -> void:
 	if t != _quest.text:
 		_quest.text = t; _quest.add_theme_font_size_override("font_size", 38 if t.length() < 20 else 31)
 	_qicon.texture = Data.icon("trophy" if q.is_empty() else QuestScreen.icon_of(q))
-	_qbox.visible = _bossref == null
+	_qbox.visible = _bossref == null; _qzone.visible = _qbox.visible
 
 func _spot(k: String) -> void:  # cạnh lều và bàn chế tạo thì tự rèn, chỉ còn trưởng làng là cần bấm
 	_act.visible = k == "npc"; _act.text = "Nói chuyện"; _act.icon = Data.icon("chat")
