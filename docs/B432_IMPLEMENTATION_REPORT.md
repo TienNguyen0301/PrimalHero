@@ -1021,3 +1021,142 @@ Không dùng `architect`. Tối đa hai luồng sửa source cùng lúc, ba Godo
 2. **Đầu đàn lớn hơi yếu:** hero mẫu bất tử hạ trong 1–10 giây. Đề xuất `goal.A.hp: 2.0` (code đã đọc khoá này). Chưa áp dụng.
 3. Các câu dạy hệ thống chung hiện cả khi công tắc tắt (15.4): giữ hay không?
 
+## 16. Ổn định cuối: bản lưu, thưởng, Endgame, QA (30/12/2026)
+
+Trên `a01ac32`. Source game chốt ở `6fbeb4c`; `f48829b`, `69a0b18` chỉ sửa test và bot; sau đó chỉ có tài liệu và số đo. Không push, không merge `main`, không dựng web, không đổi combat, lịch đêm hay thông số kinh tế. `schema_version` vẫn 3, bốn công tắc vẫn `false`. **Dừng chờ reviewer nghiệm thu.**
+
+### 16.1 Commit
+
+| Commit | Nội dung |
+|---|---|
+| `c68099a` | F-4324-01: giữ dấu đã nhận thưởng qua `.1`, `.3` và khi đổi công tắc |
+| `6a45136` | F-4323A-05, F-4323A-06: ví thiếu loại, công trình hỏng, mất khoá tiến trình là hỏng |
+| `d9769ed` | Test độc lập của QA: bản lưu, thưởng, 16 tổ hợp công tắc |
+| `6fbeb4c` | Sửa finding của reviewer: phục hồi xong thì lần mở sau phải lành; mất ngày vào vùng là hỏng |
+| `f48829b` | Test: đóng màn lên cấp khi chờ chim cứu |
+| `69a0b18` | Bot: xuống đất lại sau khi chọn "Chuẩn bị thêm" (16.6) |
+
+### 16.2 F-4323A-05, F-4323A-06: bản lưu (FACT)
+
+| Tình huống | Trước | Nay |
+|---|---|---|
+| Đời B4.3 thiếu một trong sáu loại ví (`gold`, `stone`, `wood`, `bone`, `gem`, `core`) | lành, đè `.bak` tốt | hỏng: đọc `.bak`, cất file hỏng, không đè `.bak` |
+| Bản v3 trước B4.3 | | bắt buộc `gold`, `stone`, `wood`, `bone`; thiếu `gem`, `core` vẫn lành, vì các bản đó chưa ghi đủ hai loại này |
+| Công trình đã có mà `null`, thiếu `lv`, `lv` không nguyên hoặc ngoài 0–5, `paid` hay `broken` sai kiểu | lành | hỏng, xử lý như trên |
+| Công trình chưa từng xây, chưa có khoá | lành | vẫn lành |
+| Mất khoá tiến trình; đã vào vùng N mà mất ngày vào vùng (`chN`) | lành | hỏng |
+| Không còn `.bak` lành | | khoá ghi, giữ nguyên file gốc; chỉ phục hồi sau khi người chơi xác nhận và cất xong bản gốc |
+| Sau phục hồi | có thể `SCRIPT ERROR`, hoặc bị khoá lại ở lần mở sau | số ngoài khoảng được làm sạch, mở lại là bản lành |
+
+Không hạ nhầm bản cũ: 29/29 bản lưu mẫu migration đạt; quét 895 bản lưu khác nhau có trên máy, mọi khoá tuỳ chọn đều đúng kiểu, chỉ 25 bản test dựng tay thiếu `chN`.
+
+### 16.3 F-4324-01: thưởng (FACT)
+
+- **Nguyên nhân:** cờ nhận thưởng nằm trong `rua.today`; `.1`, `.3` hoặc việc đổi cụm công tắc thay cả khối này.
+- **Sửa:** ghi thêm `rua.goal_paid` (ngày đã nhận) và `rua.goal_got` (các mục tiêu đã nhận 8 Vỏ Sò trong ngày), nằm ngoài `today` nên code cũ không xoá. Hai khoá ghi cùng mốc sáng với phần thưởng. Không tăng `schema_version`, không thêm điểm ghi giữa ngày.
+- **Hai việc khác nhau:** tắt app trước mốc sáng thì mất cả thưởng lẫn dấu, chơi lại ngày đó và nhận lại **một lần**: đúng thiết kế lưu buổi sáng. Thưởng đã vào mốc sáng thì không nhận thêm lần nào.
+- Phủ R (trang bị, 20 Vỏ Sò), A (2 Lõi) và 8 Vỏ Sò hoàn thành mục tiêu.
+
+### 16.4 Đỏ trước, xanh sau (FACT)
+
+| Bộ | Trên `a01ac32` | Trên `f48829b` |
+|---|---|---|
+| `b43_vi` (ví, công trình; Agent A) | 387 kiểm, 255 hỏng, 1.921 `SCRIPT ERROR` | 638 kiểm (4 phần), 0 hỏng, 0 `SCRIPT ERROR` |
+| `b43_thuong` (thưởng; Agent B) | 119 kiểm, 73 hỏng | 119 kiểm, 0 hỏng |
+| `qa5 luu` (QA độc lập) | 583 kiểm, 294 hỏng | 828 kiểm, 0 hỏng |
+| `qa5 thuong` (QA độc lập) | 105 kiểm, 36 hỏng | 105 kiểm, 0 hỏng |
+| `qa5 cong` (16 tổ hợp) | 257 kiểm, 0 hỏng (chưa bắt được lỗi, là lưới chặn) | 257 kiểm, 0 hỏng |
+| Quay lui thưởng thật qua `.1`, `.3` | 7 kiểm, 2 hỏng ở mỗi bản | 0 hỏng |
+| Finding của reviewer | 17 hỏng | 0 hỏng |
+
+Các bộ đọc lại nội dung file trên đĩa và so mã băm `.bak`. `b43_vi`, `qa5 luu` có nhiều kiểm hơn lúc đỏ vì thêm ca, và vì ca hỏng dừng sớm.
+
+### 16.5 Regression và quay lui trên source cuối (FACT)
+
+- **Regression `f48829b`: 105 phần, 6.834 kiểm, 0 hỏng, 0 `SCRIPT ERROR`.** Mã băm `scripts`, `data`, `scenes`, `tests` trước và sau giống nhau. Gồm Gate A, Gate B, 9 ca migration, 16 tổ hợp công tắc và node sáu cự thú. Lượt trước (`4885efd`): 96 phần, 4.883 kiểm.
+- **Quay lui `.1` và `.3`**, mỗi bản: bản lưu mẫu ghi 17, đọc 225, mở lại 225 kiểm; bản chơi thật 38 + 3 + 3; thưởng của QA 3 + 2 + 7; thưởng của Agent B với công tắc code cũ tắt và bật, 2 + 2 + 6 mỗi kiểu. Tất cả 0 hỏng.
+- **Node:** đỉnh khi bật vẫn 582 (Rồng Sấm, Hươu), dưới 700; `.4` thêm nhiều nhất 6.
+
+**Test chập chờn đã làm rõ:** `gb_hong` "gục: chim cõng về" thỉnh thoảng đỏ. Tái hiện được trên chính `a01ac32`: test không đóng màn chọn nâng cấp nên đồng hồ dừng. Sửa ở phần dựng cảnh của test, không nới điều kiện kiểm.
+
+### 16.6 Bot bốn kiểu × ba seed trên source cuối (FACT)
+
+Không quảng cáo, không cửa hàng, công tắc bật trong bộ nhớ. **Kết quả: 11/12 lượt tới hết ngày 55. Một lượt không đạt: C seed 11 thua 6 lần liền ở trùm ngày 40** (cho phép 5). 0 `SCRIPT ERROR`, không về trễ. Đợt trước (15.8) là 12/12.
+
+| Kiểu | Tới ngày 55 | Đêm thua ngày 1–45 | Đêm thua ngày 46–55 | Ngày thua liền dài nhất | Thua liền tại một đêm |
+|---|---|---|---|---|---|
+| A thám hiểm | 3/3 | 3/135 | 12/30 | 9 (ngày 47–55) | 1 |
+| B thợ săn | 3/3 | 10/135 | 24/30 | 9 (ngày 47–55) | 1 |
+| C xây dựng | **2/3** | 19/130 | 10/20 | 7 (ngày 34–40) | **6** |
+| D thuần thú | 3/3 | 3/135 | 6/30 | 2 | 1 |
+
+**Vì sao C seed 11 kẹt.** Kho chỉ cấp 1 nên bao nhỏ; đá cuối ngày bằng 0 suốt ngày 31–40; tổng cấp trang bị dừng ở 40; còn 4.292 Vỏ Sò không tiêu được. Thua đêm 34 thì cả làng hỏng, sáu ngày sau không sửa kịp, tới trùm kho vẫn 0 gỗ, 0 đá. Lặp lại bốn lần từ sáng ngày 40: ba lần qua sau 2–3 lần thua, một lần kẹt. Vậy đây là điểm khó có may rủi, không phải ngõ cụt chắc chắn. **Không chỉnh thông số nào.**
+
+**Vòng xoáy có cả trước ngày 45:** C seed 11 ngày 34–40, B seed 11 ngày 37–40. Mục 15.8 chỉ nêu sau ngày 45.
+
+**Đợt này thua sau ngày 45 nhiều hơn đợt trước (52/110 so với 35/120). Có phải do bản sửa không? Không thấy dấu hiệu:**
+- 1.226 bản lưu của bot nạp bằng code `a01ac32` và code mới cho bản lưu và lực chiến giống hệt.
+- Cùng bốn bản lưu ngày 46: code cũ thua 84/240 đêm (35%), code mới 47/160 (29%), p = 0,35.
+- Bot không tất định, cùng seed vẫn ra khác; so theo lượt giữa hai đợt p = 0,19.
+
+**Hai lượt phải chạy lại vì lỗi của bot, không phải của game.** C seed 11 (ngày 13) và C seed 23 (ngày 25) đứng yên 900 giây sau khi thua trùm hai lần rồi chọn "Chuẩn bị thêm": bot chờ sang ngày mới, còn game về sáng cùng ngày đúng thiết kế. Từ cùng bản lưu, bot cũ treo 3/3, bot sửa (`69a0b18`) treo 0/3. Mỗi lượt chạy lại **một lần** từ đầu đoạn hỏng; kết quả ở bảng trên là của lần đó. Trong ba lần thử bot sửa ở ngày 25, một lần cũng thua 6 lần liền ở trùm vùng 3.
+
+Số thô: `do_can_bang/b432/thu_b5/` (`bot_bang.md`, `bot/`, `bot_treo/`, `doi_chung.txt`).
+
+### 16.7 Vòng xoáy thua sau ngày 45: chỉ đo (FACT)
+
+Đo trên bản chép riêng, **không đưa gì vào source**. Bốn bản lưu sáng ngày 46, chạy ngày 46–55, 96 lượt, gồm 8 lượt bot gốc để đối chiếu. Chi tiết: [ENDGAME_VONG_XOAY](ENDGAME_VONG_XOAY.md).
+
+| Phương án | Lượt | Đêm thắng | Chuỗi thua dài nhất | Lực trung bình | Ngày hết gỗ hoặc đá |
+|---|---|---|---|---|---|
+| P0 hiện tại | 16 | 66% | 8 | 10.405 | 29% |
+| P1a hệ số sửa 0,15 | 8 | 74% | 7 | 11.188 | 21% |
+| P1b hệ số sửa 0,10 | 8 | 79% | 2 | 11.375 | 6% |
+| P2thủ chỉ hỏng phòng thủ và lều | 8 | 78% | 5 | 11.828 | 6% |
+| P2vk giữ bàn chế tạo và lò rèn | 8 | 71% | 4 | 11.590 | 28% |
+| P2nửa hỏng một nửa | 16 | 84% | 5 | 11.509 | 11% |
+| P3 trần giá sửa 150 gỗ, 110 đá | 8 | 83% | 2 | 11.574 | 1% |
+| P4a giảm 50% khi thua liền | 8 | 71% | 7 | 11.106 | 30% |
+| P4b dân tự sửa hai nhà mỗi sáng | 8 | 81% | 3 | 11.871 | 19% |
+
+- **Vì sao xoáy:** sửa hết làng tốn 1,6–3,3 ngày thu nhập. P0 thua 15% số đêm khi làng lành, 75% khi còn nhà hỏng (tương quan). Bàn chế tạo sửa chỉ 28 gỗ nhưng khi hỏng làm mất 37–43% lực.
+- **Kết luận dùng được:** cả tám phương án giảm gánh nặng đều thắng nhiều hơn P0.
+- **Chưa kết luận được phương án nào tốt nhất.** P2nửa dẫn đầu ở seed 1–2 (91%) nên mới được chạy thêm; ở seed 3–4 chỉ còn 76% so với 69% của P0 (p = 0,31).
+- **Giới hạn:** bot không tất định nên cùng seed vẫn ra khác; bot sửa bàn chế tạo sau rào, chòi, đài và không dùng nút "Sửa hết công trình". ESTIMATE: người chơi thật bị nhẹ hơn, chưa đo. Ngày 1–45 chưa chạy lại.
+
+### 16.8 Reviewer độc lập (một lượt, chỉ đọc)
+
+Không có finding mức chặn.
+
+| # | Finding | Xử lý |
+|---|---|---|
+| 1 | Phục hồi xong mà số vẫn ngoài khoảng (`chN` âm, ví trên 1e12, `tamed` có thú không còn trong đàn) thì lần mở sau lại bị khoá. Không mất dữ liệu | sửa ở `6fbeb4c`, đỏ trước, xanh sau |
+| 2 | Test quét chạm đúng các giá trị đó nhưng không mở lại để kiểm | sửa: mỗi ca phải mở lại và là bản lành; thêm ca ví 1e13, ca mất đàn |
+| 3 | Đã vào vùng N mà mất hẳn khoá `chN` vẫn coi là lành, đè `.bak` tốt và vào lại vùng từ đầu | sửa ở `6fbeb4c` |
+| 4 | Bản dev `a01ac32` chỉ có cờ cũ được chuyển thành đã nhận cả R lẫn A; tắt công tắc trong cùng ngày thì mở rương thiếu 8 Vỏ Sò | **không sửa**, reviewer cũng khuyên không cần: chỉ bản dev bật công tắc mới gặp |
+| 5 | Test trùng mục tiêu chỉ quét khi công tắc bật | sửa: quét thêm khi tắt hết, không có cặp trùng |
+
+### 16.9 Kế hoạch B4.4, B4.5
+
+Chỉ có tài liệu, không có code: [B44_PLAN](B44_PLAN.md), [B45_PLAN](B45_PLAN.md). Gồm gói việc, phụ thuộc, người giữ file, tiêu chí, test bắt buộc. **ESTIMATE, tin thấp:** B4.4 15–30 giờ, B4.5 18–38 giờ, chưa gồm giờ chơi thử, giờ chờ duyệt và phần lớn giờ máy.
+
+Đối chiếu tài liệu với source thấy mười quyết định (MD-09, 13, 15, 17, 26, 30, 31, 37, 38, 40) **đã có trong code nhưng Master còn ghi PENDING**. Nay ghi "đã có trong code, chờ duyệt bù", không tự coi là đã duyệt.
+
+### 16.10 FACT, ESTIMATE, còn cần người
+
+- **FACT, tự động đã kiểm:** 16.2–16.7.
+- **ESTIMATE:** bản `a01ac32` chỉ có cờ cũ mà bị `.1` hoặc `.3` ghi lại trước khi code mới đọc lần đầu thì vẫn mất cờ. Đọc code không thấy đường chơi nào ghi đĩa sau khi nhận thưởng rồi săn lại cùng ngày.
+- **CHƯA KIỂM, cần người:** chơi tay các mục tiêu, màn khoá bản lưu, điện thoại thật, bản web, FPS, đóng tab giữa ngày; ngày 46–55 có thấy kẹt không. Xem [B432_TEST_PLAN](B432_TEST_PLAN.md).
+
+### 16.11 Giới hạn còn lại
+
+- **Tiêu chí bot "không quá năm lần thua liền tại một đêm" chưa đạt ở 1/12 lượt** (16.6). Không có thay đổi kinh tế nào được phép trong đợt này nên để cho B4.5.
+- Bản v3 thiếu `hero`, `seen` hoặc `stats` vẫn coi là lành và lấy mặc định. Chỉ còn file `.tmp` lành, mất cả file chính lẫn `.bak`, thì coi như máy mới. Hai việc này QA tìm thêm, ngoài phạm vi hai blocker, **chưa sửa**.
+- Đổi công tắc giữa ngày có thể sinh mục tiêu mới và trả thêm 8 Vỏ Sò cho mục tiêu mới đó. Chỉ xảy ra khi đổi cấu hình.
+- Lỗi có từ trước, chưa sửa, đã đưa vào B4.4 gói G1: `_hammer` khi vào đêm trùm giữa lúc gõ búa; icon `gold` không tồn tại trong thông báo nhặt trang bị.
+
+### 16.12 Cần chủ dự án quyết
+
+1. **Vòng xoáy thua:** duyệt hướng giảm gánh nặng sửa chữa hay giữ nguyên? Áp từ ngày 1 hay chỉ sau ngày 45? Đợt này đã thấy xoáy từ ngày 34 và một lượt kẹt ở trùm vùng 4. (B4.5 D1)
+2. **Duyệt bù** mười quyết định đã có trong code (B4.5 D7).
+3. **Bật bốn công tắc khi nào** và có cho dựng bản thử nội bộ để chơi tay không (B4.4 D1, D2).

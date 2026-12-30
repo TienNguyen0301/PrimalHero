@@ -31,11 +31,12 @@ Nhánh `checkpoint/game-source`. `main` chỉ có concept art, không có `game/
 | `493d503` | **Kiểm chứng bổ sung `.2`**: đo node lúc khai thác, sửa lỗi gỡ nhầm vật cản khi cứu người, kế hoạch `.3`. Lúc này cổng 700 chưa đạt từ ngày 46 | `git diff 0f0d1d1 493d503 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 10, 11 |
 | `c39a457` | **Phương án A**: gỡ hẳn mảnh cây, đá, thạch anh đã diễn xong. Đỉnh ngày chơi thật 713 → 585. **Dừng chờ review** | `git diff 493d503 c39a457 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 12, [bàn giao](CHATGPT_HANDOVER.md) |
 | `a4db891` | **B4.3.2.3**: dấu chân, chọn thú, thưởng MD-25, Gate A và B | `git diff c39a457 a4db891 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 13, 14 |
-| `4885efd` | **Batch `.4`, `.6`, `.7`** và F-4323A-04. Công tắc vẫn tắt. **Dừng chờ review** | `git diff a4db891 4885efd -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15 |
+| `4885efd` | **Batch `.4`, `.6`, `.7`** và F-4323A-04. Công tắc vẫn tắt | `git diff a4db891 4885efd -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 15 |
+| `69a0b18` | **Ổn định cuối**: F-4323A-05, F-4323A-06, F-4324-01, test QA độc lập. Kèm số đo Endgame, kế hoạch B4.4 và B4.5. **Dừng chờ review** | `git diff a01ac32 69a0b18 -- game`, [báo cáo](docs/B432_IMPLEMENTATION_REPORT.md) mục 16 |
 
 B+ được duyệt ngày 29/12/2026; toàn bộ MUST còn lại của B4.3.2 đã làm xong, chờ nghiệm thu. Xem [Master Design](docs/B43_MASTER_DESIGN_PROPOSAL.md) mục 12.
 
-Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Chưa làm, theo thứ tự ([quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)): B4.4, B4.5, [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
+Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Chưa làm, theo thứ tự ([quy trình Multi-Agent](docs/MULTI_AGENT_WORKFLOW.md)): B4.4 ([kế hoạch](docs/B44_PLAN.md)), B4.5 ([kế hoạch](docs/B45_PLAN.md)), [ALPHA 1](docs/ALPHA_1_REQUIREMENTS.md), góp ý, B4.6, B5, B6. Endgame giữ lại, vị trí đề xuất ở MD-19 (Master mục 12.2). **B3.2 chưa hoàn thành:** phần đo cân bằng còn lại đã chuyển sang B5.
 
 ## 2. Thư mục
 
@@ -74,6 +75,8 @@ Kế hoạch kiểm thử: [B432_TEST_PLAN](docs/B432_TEST_PLAN.md). Chưa làm,
 - **`.6`:** `turtle/turtle_world.gd` (`_morning_talk`), `turtle/turtle_guide.gd`, `turtle/turtle_hud.gd`, `ui/kit_screen.gd`, `data/turtle.json`, `tests/test_b43_thoai.gd`, `test_b43_day.gd`.
 - **`.7`:** `turtle/tribe.gd` (`free_def`), `progression/progress.gd` (`night_pay`), `data/shop.json` (`night_cap`), `turtle/journey_screen.gd`, `tests/test_b43_cuoi.gd`.
 - **F-4323A-04:** `save/save_store.gd` (`_whole`, `validate`, `put_back`), `turtle/turtle_boot.gd`, `tests/test_b43_khoa.gd`.
+- **F-4323A-05, F-4323A-06:** `save/save_store.gd` (`_whole`, `_built`, `MUST`, `LATE`, `_fix_build`, `_opt_keys`), `tests/test_b43_vi.gd`, `test_b43_vi_lang.gd`, `test_b43_qa5.gd` phần `luu`.
+- **F-4324-01:** `turtle/tribe.gd` (`goal_claimed`, `goals_got`, `got_goal`, `set_today`), `progression/progress.gd` (`route_pay`), `turtle/turtle_world.gd` (`count`), `tests/test_b43_thuong.gd`, `b43_lui_thuong.gd`, `test_b43_qa5.gd` phần `thuong`, `cong`.
 - Test: `bash tools/ph_test.sh b43_save`, `b43_thu`, `b43_exploit`, `b43_tuyen`, `b43_ro`, `b43_map <cự thú>` (cần đủ asset). Regression: `docs/do_can_bang/b432/script/reg.sh`.
 
 ### Kiểm nhanh B4.3.1-R1 (phương án B+)
