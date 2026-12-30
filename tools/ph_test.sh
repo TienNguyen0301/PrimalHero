@@ -14,7 +14,7 @@ case "$1" in
   b41) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b41.tscn;;
   b42) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b42.tscn;;
   b32) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b32.tscn -- "phan=${2:-}";;
-  b43_*) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${2:-}";;
+  b43_*|b44_*) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${2:-}";;
   world) run timeout 60 "$G" --headless --fixed-fps 60 --path . res://tests/test_world.tscn;;
   play) run timeout "${T:-55}" "$G" --headless --fixed-fps 60 --path . res://tests/bot.tscn -- mode=play seed="${2:-7}" hero="${3:-roc}";;
   rua) run timeout "${T:-60}" "$G" --headless --fixed-fps 60 --path . res://tests/test_rua.tscn -- "${2:-}";;

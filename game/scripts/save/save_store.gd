@@ -2,6 +2,7 @@ class_name SaveStore
 extends RefCounted
 ## Lưu JSON vào user://: ghi file tạm → đổi tên, giữ một bản backup, kiểm tra và nâng version khi đọc.
 ## File có mà không đọc được, hay do bản game mới hơn ghi, thì không bao giờ bị đè: chép riêng trước lần ghi đầu, hoặc khoá ghi hẳn.
+## <path>.tmp còn lại (tắt máy giữa lúc ghi): main hay .bak còn lành thì bỏ qua nó; cả hai không còn lành thì nó là bản mới nhất, cất bản gốc rồi đưa sang main mới được ghi tiếp.
 const AVATARS := ["roc", "turtle", "chief", "pet", "gam", "veo", "bup", "meo", "skin_forest", "skin_fire", "skin_ice", "skin_gold", "skin_night", "skin_sakura", "skin_jade", "boss", "thach", "gum", "hoagam"]  # so theo tên, không hỏi file: lúc đọc bản lưu trên web, gói chứa ảnh chưa về
 const VERSION := 3  # 3: thêm phần làng trên lưng rùa
 const TAME := 2  # rua.tame_v: 1 = đàn chỉ ghi buổi sáng, 2 = mọi mốc ghi đều có đủ đàn (B4.3.2.3)
@@ -68,11 +69,14 @@ func put_back(from: String) -> void:  # trả bản lưu thật về chỗ cũ; 
 func load_save() -> Dictionary:
 	_look()
 	if locked and not _torn: return {"data": fresh(), "source": "newer"}
-	if not FileAccess.file_exists(path) and not FileAccess.file_exists(path + ".bak"):
-		return {"data": fresh(), "source": "new"}
-	for q: Array in [[path, "ok", "main"], [path + ".bak", "ok", "backup"], [path, "hurt", "partial"], [path + ".bak", "hurt", "partial"]]:
-		if _state(q[0]) == q[1]: return {"data": _parse(q[0]), "source": q[2]}
-	return {"data": fresh(), "source": "reset"}
+	var q := _best(_state(path), _state(path + ".bak"), _state(path + ".tmp"))
+	if not q.is_empty(): return {"data": _parse(q[0]), "source": q[1]}
+	return {"data": fresh(), "source": "reset" if FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak") else "new"}  # chỉ có .tmp cụt: chưa mốc nào được chốt, coi như máy mới (bản cụt vẫn được cất riêng)
+
+func _best(m: String, b: String, t: String) -> Array:  # [file sẽ đọc, nguồn], trống là không file nào đọc được. .tmp đứng sau bản đã chốt cùng loại
+	for q: Array in [[path, m, "ok", "main"], [path + ".bak", b, "ok", "backup"], [path + ".tmp", t, "ok", "backup"], [path, m, "hurt", "partial"], [path + ".bak", b, "hurt", "partial"], [path + ".tmp", t, "hurt", "partial"]]:
+		if q[1] == q[2]: return [q[0], q[3]]
+	return []
 
 func _state(p: String) -> String:  # none | ok | bad | newer | hurt: đọc được nhưng một phần tiến trình đã mất, xem _whole
 	if not FileAccess.file_exists(p): return "none"
@@ -127,18 +131,20 @@ static func _tamed_ok(l: Variant, herd: Dictionary) -> bool:  # chỉ thú dấu
 	for i: int in l.size():
 		if not l[i] is String or not herd.has(l[i]) or not Data.mounts.items.get(l[i], {}).has("trail") or l.find(l[i]) != i: return false
 	return true
-func _look() -> void:  # xem hai file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
-	_seen = true; _hold = []; var bak := path + ".bak"; var m := _state(path); var b := _state(bak)
-	locked = m == "newer" or m != "ok" and b == "newer"; _torn = false
+func _look() -> void:  # xem ba file trên đĩa một lần, ghi sẵn những bản phải cất; tới lúc ghi mới chép
+	_seen = true; _hold = []; var bak := path + ".bak"; var tmp := path + ".tmp"; var m := _state(path); var b := _state(bak); var t := _state(tmp)
+	locked = m == "newer" or m != "ok" and "newer" in [b, t]; _torn = false
 	if locked: return
-	_torn = not _free and m != "ok" and b != "ok" and "hurt" in [m, b]; locked = _torn  # vẫn kê những bản phải cất: salvage dùng
+	_torn = not _free and m != "ok" and b != "ok" and t != "ok" and "hurt" in [m, b, t]; locked = _torn  # vẫn kê những bản phải cất: salvage dùng
 	for q: Array in [[path, m], [bak, b]]:
 		if q[1] in ["bad", "newer", "hurt"]: _hold.append([q[0], ""])
-	var src := path if m == "ok" else (bak if b == "ok" else (path if m == "hurt" else (bak if b == "hurt" else ""))); var pre := path.get_basename() + ".pre_b43.json"
-	if src == "": return
+	if t == "newer" or m != "ok" and t != "none": _hold.append([tmp, ""])  # lần ghi sau sẽ đè .tmp: main chưa lành thì nó có thể là bản mới nhất, cất trước
+	var best := _best(m, b, t); if best.is_empty(): return
+	var src: String = best[0]; var pre := path.get_basename() + ".pre_b43.json"
 	var tv := _tame_at(src)
 	if tv < 0 and not FileAccess.file_exists(pre): _hold.append([src, pre])
 	elif tv < TAME: _hold_tame(src, pre)
+	if src == tmp: _hold.append([tmp, path])  # sau khi đã cất đủ: đưa sang main trước khi mở .tmp để ghi, kẻo lần ghi hỏng xoá mất bản lành duy nhất
 func _hold_tame(src: String, pre: String) -> void:  # sắp chuyển đàn thú: cất bản gốc sang <tên>.pre_tame2.json, không đè bản đã cất; đã có bản y hệt thì thôi
 	var md := FileAccess.get_md5(src); var base := path.get_basename() + ".pre_tame2"; var to := base + ".json"; var i := 1
 	if FileAccess.file_exists(pre) and FileAccess.get_md5(pre) == md: return
