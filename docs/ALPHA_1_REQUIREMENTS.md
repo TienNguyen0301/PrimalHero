@@ -31,11 +31,13 @@ Công cụ debug và mô phỏng giữ lại cho nội bộ, **tách hẳn** kh�
 
 - `game/scripts` không có menu debug, cheat, tham số dòng lệnh hay nhánh `is_debug_build` (tìm theo từ khoá).
 - Bot, bộ đo, test nằm trong `game/tests/`; preset Web đã loại `tests/*` khỏi bản xuất. Preset nền tảng khác khi thêm phải loại tương tự.
-- Thuần hoá thú (`trail`) và săn đồ theo lối (`vein`, `alpha`, `chest`) **đã có trong code từ B4.3.2, đang tắt** trong `game/data/poi.json`. Chưa bật thì Alpha chưa đạt mục 1; ai bật và khi nào: xem [kế hoạch B4.4](B44_PLAN.md) quyết định D1.
+- Thuần hoá thú (`trail`) và săn đồ theo lối (`vein`, `alpha`, `chest`) **đã có trong code từ B4.3.2, đang tắt** trong `game/data/poi.json`. Chưa bật thì Alpha chưa đạt mục 1. Chỉ bật chính thức khi đủ ba điều: kiểm tay đạt, FPS máy thật đạt, chủ dự án quyết định ([kế hoạch B4.4](B44_PLAN.md) gói G7).
 - Mua gói giả: **đã tắt** ở B4.3.2.1 (`shop.json` `sell`), cả cổng mua lẫn hàm nhận gói (MD-26).
-- Quảng cáo tạo tài nguyên (rương gỗ miễn phí, nhân đôi đồ dân gom): **đã tắt** ở B4.3.2.1. Còn ba chỗ cứu nguy, một lần mỗi ngày trong game. Khi phát hành, hai chỗ kia tính theo ngày thật UTC (MD-38).
+- Quảng cáo tạo tài nguyên (rương gỗ miễn phí, nhân đôi đồ dân gom): **đã tắt** ở B4.3.2.1. Giữ ba chỗ cứu nguy giả lập, một lần mỗi ngày trong game. Khi triển khai thật, hai chỗ kia tính theo ngày UTC (MD-38, duyệt 30/12/2026).
 - Bản lưu hỏng hoặc của phiên bản mới hơn: **đã sửa** ở B4.3.2.0, không còn bị ghi đè (MD-37).
-- Cửa hàng: 1 rương gỗ mua, 10 gỗ, 10 đá mỗi ngày trong game từ B4.3.2.1, là **hệ số thử nghiệm** (MD-30, MD-40).
+- Cửa hàng: 1 rương gỗ mua, 10 gỗ, 10 đá mỗi ngày trong game từ B4.3.2.1, là **thông số thử nghiệm Alpha** (MD-30, MD-40, duyệt 30/12/2026).
+- **Cổng cân bằng chưa đạt:** bot bốn kiểu × ba seed phải 12/12 tới ngày 55 và không quá 5 lần thua tại một đêm; hiện 11/12. Đây là cổng của [B4.5](B45_PLAN.md).
+- Bản thử nội bộ của B4.4 (bật bốn công tắc) **không phải** bản Alpha, không gửi leader.
 
 ## 5. Kiểm trước khi gửi (đã duyệt 29/12/2026)
 

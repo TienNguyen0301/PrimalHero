@@ -1,6 +1,6 @@
 # B4.5 — Kế hoạch: cân bằng sơ bộ, kiểm hoàn thành chiến dịch
 
-Agent E (Planning), 30/12/2026. **Chỉ là kế hoạch, chưa triển khai, chưa đo gì mới.** Đọc trên cây `w` (`a01ac32`). Nhãn: **FACT** · **ESTIMATE** · **HYPOTHESIS** · **TỰ THÊM**. Đường dẫn source tính từ `game/`. **Tài liệu này không chốt số cân bằng nào**: số ghi dưới đây là số đã đo hoặc số đã được đề xuất trước đó, chờ duyệt.
+Agent E (Planning), 30/12/2026. **Được phép chuẩn bị và đo song song với B4.4 từ ngày 30/12/2026, trong cây riêng.** Số chỉ được **chốt trên baseline B4.4 cuối**; chưa thông số mới nào được vào source chính. Kế hoạch đọc trên cây `w` (`a01ac32`). Nhãn: **FACT** · **ESTIMATE** · **HYPOTHESIS** · **TỰ THÊM**. Đường dẫn source tính từ `game/`. **Tài liệu này không chốt số cân bằng nào**: số ghi dưới đây là số đã đo hoặc số đã được đề xuất trước đó, chờ duyệt.
 
 Mục tiêu (Alpha mục 3): chơi hết chiến dịch 45 ngày theo tiến trình tự nhiên, không rào cản bất hợp lý. Chưa cần cân bằng chuyên sâu (B5).
 
@@ -94,8 +94,8 @@ Gói C4 vì vậy có hai bước: đo xác nhận P0, P2nửa, P3, P4b với se
 | 16 | tụt sức | PENDING | chưa sửa | 3.4 |
 | 24 | vai thú, nét cự thú | PENDING | một phần | sau góp ý |
 | 20 | gói +9 cấp | PENDING | gói tắt | trước khi bán thật |
-| 17, 26, 30, 31, 38, 40, 37 | luật thú, cửa hàng, quảng cáo, bản lưu | ghi **PENDING** | **đã có trong code** (`progress.gd:589,638`; `shop.json` `sell`, `day_max`, `cost.mount`, `ads`, `deal`; `turtle_boot.gd:9`) | chỉ cần ghi duyệt bù hoặc yêu cầu gỡ |
-| 09 | mở chọn đường 41–42 | PENDING | đã bật (`data/layouts.json` `on.open5`, `tribe.gd:68`) | duyệt bù |
+| 17, 26, 30, 31, 38, 40, 37 | luật thú, cửa hàng, quảng cáo, bản lưu | **ĐÃ DUYỆT 30/12/2026** | **đã có trong code** (`progress.gd:589,638`; `shop.json` `sell`, `day_max`, `cost.mount`, `ads`, `deal`; `turtle_boot.gd:9`) | xong; số kinh tế là thông số thử nghiệm Alpha |
+| 09 | mở chọn đường 41–42 | **ĐÃ DUYỆT 30/12/2026** | đã bật (`data/layouts.json` `on.open5`, `tribe.gd:68`) | xong |
 
 ## 4. Gói việc
 
@@ -103,7 +103,7 @@ Tối đa hai luồng sửa source. **L1** (Lead) giữ `save_store.gd`, `turtle
 
 | Mã | Mục tiêu | File sở hữu | Luồng | Phụ thuộc | Giờ (ESTIMATE) | Rủi ro |
 |---|---|---|---|---|---|---|
-| C0 | Đóng băng baseline, đo lại 4×3 ngày 1–55 và đêm mẫu; dựng lại bản lưu mẫu bằng code mới | `tests/` (bot, `do_dem.gd`, `luu_mau`), `tools/do_can_bang.py`, tài liệu | đo | B4.4 xong, công tắc đã chốt | 2–3 + ~3 giờ máy | đổi source giữa chừng làm số vô hiệu |
+| C0 | Đóng băng baseline, đo lại 4×3 ngày 1–55 và đêm mẫu; dựng lại bản lưu mẫu bằng code mới | `tests/` (bot, `do_dem.gd`, `luu_mau`), `tools/do_can_bang.py`, tài liệu | đo | chuẩn bị ngay; **chốt số** thì cần baseline B4.4 cuối | 2–3 + ~3 giờ máy | đổi source giữa chừng làm số vô hiệu |
 | C2 | Đêm sau B3.2: ngày 5, 12, 13, 24, 25, 39, 40, 45, cả 6 cự thú ở đêm đại diện | `tests/do_dem.gd` | đo | C0 | 2–4 | nhiều tổ hợp, phải giới hạn |
 | C3 | Vùng 4 (3.3) | `data/nights.json` (chỉ khi duyệt) | L2 | C0 | 2–5 | làm dễ cả người chơi mạnh |
 | C4 | Endgame (3.2) | theo phương án: `turtle_world.gd`/`tribe.gd` (L1) | L1 | C0, D1 | 3–6 + 4–6 giờ máy | đụng kinh tế gỗ đá |
@@ -153,6 +153,8 @@ Bot chứng minh **qua được**, không chứng minh **vui** hay **cân bằng
 - Phương án Endgame nếu cần khoá mới thì đặt trong `rua`, tự kiểm kiểu, kiểm quay lui `.1`, `.3`.
 
 ## 9. Quyết định cần duyệt
+
+**Đã chốt ngày 30/12/2026:** D1 duyệt **hướng** giảm gánh nặng sửa chữa, nghiên cứu cả trước và sau ngày 45, chưa chọn thông số · D3 đo bằng cơ chế hiện có, theo tiêu chí Master · D5 chưa tăng máu đầu đàn · D7 duyệt bù đủ. **Cổng bắt buộc của B4.5:** bot 12/12 và không quá 5 lần thua tại cùng một đêm.
 
 | # | Câu hỏi | Lựa chọn | Khuyến nghị | Nếu chưa quyết |
 |---|---|---|---|---|

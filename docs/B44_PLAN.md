@@ -1,10 +1,10 @@
 # B4.4 — Kế hoạch: hoàn thiện trải nghiệm sản phẩm
 
-Agent E (Planning), 30/12/2026. **Chỉ là kế hoạch, chưa triển khai.** Đọc trên cây `w` (baseline `a01ac32`), không chạy Godot. Nhãn: **FACT** đã mở source hoặc số liệu · **ESTIMATE** ước tính · **HYPOTHESIS** chưa kiểm · **TỰ THÊM** đề xuất không có trong tài liệu gốc. Đường dẫn source tính từ `game/`.
+Agent E (Planning), 30/12/2026. **Được duyệt triển khai ngày 30/12/2026** trên baseline `1c2bdc0`. Kế hoạch đọc trên cây `a01ac32`; số dòng dẫn chứng theo cây đó. Nhãn: **FACT** đã mở source hoặc số liệu · **ESTIMATE** ước tính · **HYPOTHESIS** chưa kiểm · **TỰ THÊM** đề xuất không có trong tài liệu gốc. Đường dẫn source tính từ `game/`.
 
 Roadmap đã chốt: B4.3 → **B4.4** → B4.5 → ALPHA 1 → góp ý → B4.6 → B5 → B6 (`docs/B43_ITEMIZATION_DESIGN_PLAN.md` mục 1).
 
-**Điều kiện vào:** batch ổn định B4.3.2 (F-4323A-05, F-4323A-06, F-4324-01) được reviewer nghiệm thu.
+**Điều kiện vào:** batch ổn định B4.3.2 (F-4323A-05, F-4323A-06, F-4324-01) được reviewer nghiệm thu. **Đã đạt ngày 30/12/2026** (source được chấp thuận; tiêu chí bot 12/12 chuyển sang cổng B4.5).
 
 ## 1. Hiện trạng liên quan (FACT)
 
@@ -58,12 +58,12 @@ Luồng **L1** (Lead) giữ file trung tâm suốt đợt: `scripts/save/save_st
 | Mã | Mục tiêu | File sở hữu | Luồng | Phụ thuộc | Giờ (ESTIMATE) | Rủi ro |
 |---|---|---|---|---|---|---|
 | G1 | Lỗi cũ: M6, S2, S3 | `turtle_world.gd`, `progress.gd`; mới `tests/test_b44_loi.*` | L1 | điều kiện vào | 2–4 | Lambda khó tái hiện không màn hình |
-| G2 | Kịch bản và biên bản chơi tay (M1, M7); bản thử bật công tắc trong **cây riêng** | không sửa source chính | người chơi + agent chỉ đọc | G1; chủ dự án cho dựng bản thử | 1 (chuẩn bị) + giờ người chơi | không ai chơi thử thì M1, M2 đứng |
+| G2 | Kịch bản và biên bản chơi tay (M1, M7); bản thử bật công tắc trong **cây riêng**, bản lưu riêng, chỉ chạy tại máy | không sửa source chính | người chơi + agent chỉ đọc | G1; đã được phép dựng (D2) | 1 (chuẩn bị) + giờ người chơi | không ai chơi thử thì M1, M2 đứng |
 | G3 | Sửa sau chơi tay: dạy chơi (M2) | `turtle_coach.gd`, `turtle_guide.gd`, `turtle_hud.gd`, mục `talk` của `data/turtle.json` | L2 | G2 | 2–6 (chưa biết lỗi) | đụng `test_b43_day`, `test_b43_thoai` |
 | G4 | Tràn chữ, cỡ nút (M3); S4 | `scripts/ui/screen.gd`, `journey_screen.gd`, các `*_screen.gd`; mới `tests/test_b44_ui.*` | L2 | G2 | 2–4 | thẻ tên dài (MD-06) |
 | G5 | Đo FPS (M4) | `tests/perf_rua.gd` (thêm đêm 30, 37, 39, 44), tài liệu | L2 | MD-23: có máy | 1–2 + đo tay | số llvmpipe không thay được máy thật |
 | G6 | Âm thanh theo vùng (S1) | `services/audio.gd`, `assets/audio/*`, `tools/am_thanh/*`; 1 dòng ở `turtle_world.gd:556` do L1 | L2 + L1 | có file tiếng | 1–3 | gói web phình |
-| G7 | Bật công tắc (M1) | `data/poi.json` `on`; rà test đang giả định `false` | L1 | G2 đạt, quyết định D1 | 2–4 | đổi mặc định làm test cũ đỏ: chỉ đổi kỳ vọng có ghi lý do |
+| G7 | Bật công tắc chính thức (M1) | `data/poi.json` `on`; rà test đang giả định `false` | L1 | **đủ cả ba:** G2 kiểm tay đạt, G5 FPS đạt trên máy thật, chủ dự án quyết định | 2–4 | đổi mặc định làm test cũ đỏ: chỉ đổi kỳ vọng có ghi lý do |
 | G8 | Diễn tập bản dựng (M5) | `export_presets.cfg`, `tools/web.sh`; mới `tools/kiem_goi.sh` (**TỰ THÊM**) | L2 | G7; chủ dự án cho dựng web | 1–2 | chỉ dựng local, không công khai |
 | G9 | Tích hợp: regression, quay lui `.1`/`.3`, một lượt reviewer | tài liệu, `tests/` | L1 | tất cả | 3–5 | |
 
@@ -72,8 +72,10 @@ Tổng **ESTIMATE, tin thấp: 15–30 giờ** làm và test, không gồm giờ
 ## 4. Phụ thuộc và song song
 
 ```
-[B4.3.2 nghiệm thu] -> G1 -> G2 (chơi tay) -> G3, G4 -> G7 (bật công tắc) -> G8 -> G9
-                         \-> G5 (khi có máy)    G6 (khi có file tiếng) ----------/
+[B4.3.2 nghiệm thu] -> G1, G4 (phần máy quét được) -> G9 lần 1 (tích hợp, công tắc vẫn tắt)
+                   \-> bản thử nội bộ -> G2 (chơi tay)  -> G3, G4 (phần cần người) --\
+                                     \-> G5 (FPS máy thật) ------------------------> chủ dự án quyết -> G7 -> G8 -> G9 lần 2
+                       G6 (khi có file tiếng): chạy riêng, không chặn MUST nào
 ```
 
 - Nhóm song song A: G1 (L1) cùng G5 phần script (L2).
@@ -103,10 +105,12 @@ Tổng **ESTIMATE, tin thấp: 15–30 giờ** làm và test, không gồm giờ
 ## 7. Quay lui và bản lưu
 
 - Không đổi cấu trúc lưu, `VERSION` 3. Mỗi gói một commit.
-- G7 quay lui bằng cách trả `on` về `false`. **Giới hạn:** thú đã bắt ở chuồng thấp có thể bị ẩn ở code cũ (Master P5.5); cờ đã nhận thưởng khi quay code đang được Agent B xử lý (F-4324-01).
+- G7 quay lui bằng cách trả `on` về `false`. **Giới hạn:** thú đã bắt ở chuồng thấp có thể bị ẩn ở code cũ (Master P5.5); dấu đã nhận thưởng thì giữ được khi quay về `.1`, `.3` (F-4324-01, đã nghiệm thu).
 - Trước khi người chơi thật dùng bản bật công tắc: giữ bản chép `save_rua.pre_b43.json`; chơi thử dùng thư mục lưu riêng, không dùng bản lưu đang chơi.
 
 ## 8. Quyết định cần chủ dự án duyệt
+
+**Đã chốt ngày 30/12/2026:** D1 (a), chỉ bật chính thức sau G2, G5 và quyết định của chủ dự án · D2 có, chỉ chạy tại máy, bản lưu riêng · D5 giữ ba chỗ cứu nguy giả lập, một lần mỗi ngày game · D6 theo code hiện có, hai chỗ tạo tài nguyên tắt, sau này tính UTC · D8 giữ (MD-18) · D9 chưa làm (SHOULD đã hoãn). **Còn mở:** D3 máy đo FPS, D4 nền tảng Alpha, D7 file âm thanh theo vùng ([danh sách thiếu](AM_THANH_CON_THIEU.md)).
 
 | # | Câu hỏi | Lựa chọn | Khuyến nghị | Nếu chưa quyết |
 |---|---|---|---|---|
@@ -114,10 +118,9 @@ Tổng **ESTIMATE, tin thấp: 15–30 giờ** làm và test, không gồm giờ
 | D2 | Cho dựng bản thử bật công tắc (web 8791, không công khai)? | có / không | có | G2 chỉ chơi được trên máy dựng |
 | D3 | MD-23: máy đo FPS nào | máy cụ thể Android thấp, vừa, iOS / chỉ web máy bàn | chỉ định 1 máy Android tầm thấp | M4 không kiểm được |
 | D4 | Alpha phát hành nền tảng nào | chỉ Web / thêm Android | chỉ Web (đã có preset) | G8 chỉ kiểm Web |
-| D5 | Ba quảng cáo giả `lost`, `mend`, `wait` trong Alpha | giữ / tắt / đổi thành nút không chờ | cần chủ dự án; MD-26, MD-38 còn PENDING. Tôi nghiêng **giữ** (chỉ hoàn lại) và nói rõ với leader | leader thấy "quảng cáo" giả |
+| D5 | Ba quảng cáo giả `lost`, `mend`, `wait` trong Alpha | giữ / tắt / đổi thành nút không chờ | cần chủ dự án; MD-26, MD-38 đã duyệt. Tôi nghiêng **giữ** (chỉ hoàn lại) và nói rõ với leader | leader thấy "quảng cáo" giả |
 | D6 | MD-38: "mỗi ngày" là ngày game hay ngày thật | game / thật UTC | xác nhận theo code hiện có: `chest`, `double` tắt, khi phát hành tính UTC | Alpha mục 4 treo |
 | D7 | Âm thanh theo vùng ai làm file | ChatGPT (V0.7) / tự tổng hợp / bỏ | ChatGPT, bỏ nếu trễ | S1 rơi |
 | D8 | "!" và câu dạy hệ thống chung hiện cả khi tắt công tắc | giữ / ẩn | giữ (MD-18; batch này yêu cầu giữ) | không chặn |
 | D9 | S4 Sổ bộ lạc làm trong B4.4? | có / B4.6 | có nếu còn giờ, vì sau ngày 45 thiếu mục tiêu đếm được | Endgame mỏng trong Alpha |
 
-Tài liệu nên cập nhật khi mở B4.4 (Lead): `ALPHA_1_REQUIREMENTS.md` mục 4 còn ghi thuần hoá "chưa có" (nay có trong code, đang tắt).

@@ -936,7 +936,7 @@ Không loại nào hơn loại khác ở mọi cột. Tổng mỏ đo trên bả
 - **Regression `4885efd`: 96 phần, 4.883 kiểm, 0 hỏng, không có `SCRIPT ERROR`.** Mã băm `game/scripts`, `data`, `scenes`, `tests` trước và sau khi chạy giống nhau. Gồm Gate A, Gate B và mọi bộ cũ. Lần `.3`: 87 phần, 3.886 kiểm.
 - Lượt trước trên `b88f5bb`: 95 phần đạt, `b43_nut` vỡ vì `ph_test.sh` truyền tham số rỗng (lỗi test, đã sửa).
 - **Quay lui** `.1` và `.3`: mỗi bản ghi 17, đọc 225, mở lại 225 kiểm, 0 hỏng, trên source cuối. Bản lưu do game chơi thật tạo ra: 38 + 3 + 3 mỗi bản, 0 hỏng, chạy trên `b88f5bb` (bản sửa sau đó không đụng bản lưu).
-- Code cũ bỏ `rua.today`; bản mới mở lại thì tính lại. **Giới hạn:** nhận thưởng mục tiêu, quay về code cũ rồi lên lại trong cùng một ngày thì cờ đã nhận bị mất.
+- Code cũ bỏ `rua.today`; bản mới mở lại thì tính lại. ~~Giới hạn: nhận thưởng mục tiêu, quay về code cũ rồi lên lại trong cùng một ngày thì cờ đã nhận bị mất.~~ Đã sửa ở mục 16.3 (F-4324-01).
 - **Node:** đỉnh khi bật 582 (Rồng Sấm, Hươu, ngày 57), dưới 700. `.4` thêm nhiều nhất **6** trên một bản đồ, ngân sách 30. Không kể quái.
 
 | Cự thú | Rùa | Voi | Tê Tê | Ba Sừng | Rồng Sấm | Hươu |
@@ -1023,7 +1023,7 @@ Không dùng `architect`. Tối đa hai luồng sửa source cùng lúc, ba Godo
 
 ## 16. Ổn định cuối: bản lưu, thưởng, Endgame, QA (30/12/2026)
 
-Trên `a01ac32`. Source game chốt ở `6fbeb4c`; `f48829b`, `69a0b18` chỉ sửa test và bot; sau đó chỉ có tài liệu và số đo. Không push, không merge `main`, không dựng web, không đổi combat, lịch đêm hay thông số kinh tế. `schema_version` vẫn 3, bốn công tắc vẫn `false`. **Dừng chờ reviewer nghiệm thu.**
+Trên `a01ac32`. Source game chốt ở `6fbeb4c`; `f48829b`, `69a0b18` chỉ sửa test và bot; sau đó chỉ có tài liệu và số đo. Không push, không merge `main`, không dựng web, không đổi combat, lịch đêm hay thông số kinh tế. `schema_version` vẫn 3, bốn công tắc vẫn `false`. **Nghiệm thu 30/12/2026:** reviewer chấp thuận source của cả ba finding (migration 29/29, bảo vệ bản lưu 24/24, sáu ca phục hồi rồi mở lại) và cho sang B4.4. **Không** ghi B4.3.2 đã qua toàn bộ cổng phát hành: tiêu chí bot 12/12 còn thiếu một lượt, chuyển thành cổng B4.5.
 
 ### 16.1 Commit
 
