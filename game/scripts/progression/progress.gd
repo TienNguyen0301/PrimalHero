@@ -150,7 +150,7 @@ func upgrade_choices(rng: RandomNumberGenerator) -> Array[String]:
 func spare_levels() -> void:  # lên cấp mà hết thứ để chọn: Lưng Rùa đổi thành Vỏ Sò
 	var n := pending_levels * int(Data.shop.earn.get("spare_level", 0)) if mode == "rua" else 0
 	pending_levels = 0
-	if n > 0: add_item("gold", n); toast.emit("Đã đủ mọi nét: +%d Vỏ Sò" % n, "gold"); save()
+	if n > 0: add_item("gold", n); toast.emit("Đã đủ mọi nét: +%d Vỏ Sò" % n, Data.RES_ICON.gold); save()
 
 func choose_upgrade(id: String) -> bool:
 	if pending_levels <= 0 or int(s.upgrades.get(id, 0)) >= int(Data.prog.upgrades[id].max):
@@ -343,7 +343,7 @@ func loot_gear(least: int = 1, back: bool = true, cap: int = -1) -> String:  # �
 	var id := gear_pick(); var left := give_gear(id, t) if id != "" else t
 	if left > 0 and (back or id != ""):
 		var n := gear_back_max(id, left, cap); reward({"gold": n})
-		if cap >= 0: last_back = n; toast.emit("Cấp dư đổi ra %d Vỏ Sò" % n, "gold")  # mua hay rèn thì báo rõ; đồ rơi thì như cũ
+		if cap >= 0: last_back = n; toast.emit("Cấp dư đổi ra %d Vỏ Sò" % n, Data.RES_ICON.gold)  # mua hay rèn thì báo rõ; đồ rơi thì như cũ
 	return id
 
 func gear_roll(least: int = 1) -> int:  # một lượt đồ đáng mấy cấp: +1, +2 hay +3 theo may rủi và theo ngày
@@ -733,7 +733,7 @@ func buy_deal(i: int) -> bool:
 		"weapon": loot_weapon()
 		_:
 			var left := give_gear(q.id, int(Data.shop.deal[q.k].n))
-			if left > 0: last_back = gear_back_max(q.id, left, paid_worth(q.cost)); reward({"gold": last_back}); toast.emit("Cấp dư đổi ra %d Vỏ Sò" % last_back, "gold")
+			if left > 0: last_back = gear_back_max(q.id, left, paid_worth(q.cost)); reward({"gold": last_back}); toast.emit("Cấp dư đổi ra %d Vỏ Sò" % last_back, Data.RES_ICON.gold)
 	Services.track("shop", {"item": q.k}); return true
 func swap_gem() -> bool:  # đổi Ngọc ra Vỏ Sò, lúc nào cũng đổi được
 	var q: Dictionary = Data.shop.swap

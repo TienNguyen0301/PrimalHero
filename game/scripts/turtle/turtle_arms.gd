@@ -134,10 +134,10 @@ func _boulder() -> bool:
 	var e := _crowd(_live(), 2.6); var p := tw._free_proj()
 	if e == null or p == null: return false
 	var from := _shoot_from(); var d := e.global_position - from; _aim = atan2(d.x, d.z); p.from_enemy = false; p.ally = true; p.hot = true; p.power = 1.0; p.fire("", "wp_stone_boulder", from, e.global_position + Vector3.UP * 0.4, 12.0, 2.6, e); Audio.sfx("nem_vut", 0.6); _punch()
-	var t := get_tree().create_timer(p._dur, false); var r := float(Data.tgear.items.back_catapult.radius); var last := [e.global_position]
+	var t := get_tree().create_timer(p._dur, false); var r := float(Data.tgear.items.back_catapult.radius); var last: Vector3 = e.global_position; var who := e.get_instance_id()  # giữ mã chứ không giữ con quái: nó chết trước khi đá rơi thì engine báo lỗi lambda
 	t.timeout.connect(func() -> void:
 		if not is_inside_tree() or tw.cyc.phase != DayCycle.P.NIGHT: return
-		var q: Vector3 = e.global_position if is_instance_valid(e) else last[0]; tw.vfx.ring(q, r, Color("#ffb04a")); tw.vfx.burst(q + Vector3.UP * 0.3, Color("#a89a86"), 16, 6.0); tw.shake(0.12); Audio.sfx("bom_no", 0.5)
+		var q: Vector3 = (instance_from_id(who) as Node3D).global_position if is_instance_id_valid(who) else last; tw.vfx.ring(q, r, Color("#ffb04a")); tw.vfx.burst(q + Vector3.UP * 0.3, Color("#a89a86"), 16, 6.0); tw.shake(0.12); Audio.sfx("bom_no", 0.5)
 		for z: Enemy in _live():
 			if z.flat_dist(q) < r: z.health.hit(_dmg("back_catapult"), 1.0, 1.0, false, "", "skill"); z.knock(q, 0.8))
 	return true

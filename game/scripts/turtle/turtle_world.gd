@@ -141,6 +141,7 @@ func begin() -> void:  # vào game: luôn bắt đầu từ buổi sáng
 	if won: chapter_done.emit.call_deferred()
 
 func _make_back() -> void:  # dựng lại cả mặt lưng: lúc vào game và khi lưng rùa rộng ra
+	ham = {}; _aside = ""  # nhà cũ bị xoá theo mặt lưng: búa còn trong tay (thắng trùm, sang vùng mới) thì buông ở đây. Đồ đã góp nằm trong bản lưu, không mất
 	if back: remove_child(back); back.queue_free()
 	_bid = Beast.id(); _bd = Beast.of(_bid); _gb = {}
 	for g: String in _bd.get("gates", {}): _gb[g] = {"p": _bd.gates[g], "fence": _bd.fence[g]}
