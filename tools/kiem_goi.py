@@ -46,6 +46,15 @@ for n, g in sorted(goc.items()):
 if "data/poi.json" in files: print("công tắc trong gói:", json.loads(files["data/poi.json"])["on"])
 ban = git("status", "--porcelain", "game/data", "game/scripts").decode().strip()
 if ban: print("LƯU Ý: cây nguồn có thay đổi chưa commit:\n" + ban)
+if not a.thu: kiem(not any(json.loads(files.get("data/poi.json", b'{"on":{"?":1}}'))["on"].values()), "bản phát hành: bốn công tắc còn tắt (đổi dòng này khi gói G7 được duyệt)")
+gd = ["game/scripts", "game/data", "game/scenes", "game/web", "game/assets", "game/project.godot", "game/export_presets.cfg"]
+ks = os.path.join(os.path.dirname(os.path.abspath(a.goi if os.path.isdir(a.goi) else os.path.dirname(os.path.abspath(a.goi)))), "web.nguon")  # tools/web.sh build ghi
+if os.path.isfile(ks):
+    k = open(ks).read().split("\n"); sha = {q.split()[1]: q.split()[0] for q in k[2:] if q}
+    kiem(all(sha.get(os.path.basename(p)) == hashlib.sha256(open(p, "rb").read()).hexdigest() for p in pcks), "gói đúng là gói đã ghi giấy khai sinh")
+    kiem(k[1] == "sach", "dựng từ cây sạch (không có mã chưa commit)")
+    kiem(re.fullmatch(r"[0-9a-f]{40}", k[0]) is not None and subprocess.run(["git", "-C", a.nguon, "diff", "--quiet", k[0], "HEAD", "--", *gd]).returncode == 0, "mã game từ lúc dựng (%s) tới HEAD không đổi" % k[0][:7])
+else: kiem(False, "không có %s: không biết gói dựng từ mã nào, dựng lại bằng tools/web.sh build" % ks)
 pb = files.get("project.binary", b"")
 if a.thu: kiem(b"primal-hero-thu" in pb and b"thu/khoi.tscn" in pb, "bản thử dùng thư mục lưu riêng primal-hero-thu")
 else: kiem(b"primal-hero" in pb and b"primal-hero-thu" not in pb and b"thu/" not in pb, "bản phát hành dùng thư mục primal-hero, không dính bản thử")

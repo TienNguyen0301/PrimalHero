@@ -12,7 +12,8 @@ dich() { D="$(realpath -e "$1" 2>/dev/null)" || loi "không có thư mục $1"; 
 bam() { (cd "$1/game" && find . \( -path ./.godot -o -path ./build \) -prune -o -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64); }
 
 case "${1:-}" in
-  web) dich "$2"; bash "$D/tools/web.sh" build; echo "Xong: $D/game/build/web"; bash "$HERE/kiem_goi.sh" "$D/game/build/web" --thu --nguon "$(cat "$D/.ban_thu")";;
+  # bản chép không có git nên giấy khai sinh dùng mã commit của cây nguồn
+  web) dich "$2"; bash "$D/tools/web.sh" build; { cat "$D/.nguon"; tail -n +3 "$D/game/build/web.nguon"; } > "$D/game/build/web.tam"; mv "$D/game/build/web.tam" "$D/game/build/web.nguon"; echo "Xong: $D/game/build/web"; bash "$HERE/kiem_goi.sh" "$D/game/build/web" --thu --nguon "$(cat "$D/.ban_thu")";;
   chay) dich "$2"; P="${3:-8796}"; W="$D/game/build/web"
     case "$P" in 8791|8792|8793|8794|8795) loi "cổng $P dành cho bản thật/bản công khai đang chạy trên máy (và chung origin thì chung bộ nhớ trình duyệt)";; esac
     [ -f "$W/index.html" ] || loi "chưa xuất: chạy '$0 web $D' trước"
@@ -36,7 +37,9 @@ case "${1:-}" in
     [ -e "$D" ] && [ ! -f "$D/.ban_thu" ] && [ -n "$(ls -A "$D")" ] && loi "$D đã có nội dung khác, chọn thư mục mới"
     H1="$(bam "$S")"
     mkdir -p "$D/game" "$D/tools"; echo "$S" > "$D/.ban_thu"
+    rm -rf "$D/game/build/web" "$D/game/build/web.nguon"  # bản web cũ: chép mã mới thì phải xuất lại, không phục vụ nhầm
     rsync -a --delete --exclude /build/ "$S/game/" "$D/game/"
+    { git -C "$S" rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(git -C "$S" status --porcelain -uno -- game tools 2>/dev/null)" ] && echo sach || echo ban; } > "$D/.nguon"
     cp "$S/tools/web.sh" "$S/tools/chia_goi.py" "$S/tools/goi_dau.txt" "$D/tools/"
     mkdir -p "$D/game/thu/luu"; cp "$HERE/ban_thu/"{khoi.gd,khoi.tscn,dau.gd} "$D/game/thu/"
     cp "$HERE/ban_thu/luu/"*.json "$D/game/thu/luu/"

@@ -10,7 +10,9 @@ case "${1:-}" in
     "$G" --headless --path . --export-release Web $W/primalhero.html
     cp $W/primalhero.html $W/index.html
     [ -f web/shader_san.js ] && cp web/shader_san.js $W/primalhero.nong.js
-    python3 ../tools/chia_goi.py $W;;
+    python3 ../tools/chia_goi.py $W
+    # giấy khai sinh của gói, nằm ngoài thư mục web: tools/kiem_goi.py đối chiếu để không nhận nhầm gói cũ hay gói dựng từ mã chưa commit
+    { git rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(git status --porcelain -uno -- . ../tools 2>/dev/null)" ] && echo sach || echo ban; (cd $W; sha256sum *.pck); } > build/web.nguon;;
   serve)
     if ss -ltn "sport = :$PORT" | grep -q LISTEN; then echo "Cổng $PORT đang có chương trình khác dùng"; exit 1; fi
     if [ ! -f $T/cert.pem ]; then
