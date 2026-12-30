@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# QA: kiem_goi phải từ chối gói web thiếu một file .pck đã ghi trong giấy khai sinh. Đang ĐỎ từ 30/12/2026.
+# QA: kiem_goi phải từ chối gói web thiếu một file .pck đã ghi trong giấy khai sinh.
 #   tools/thu_kiem_goi.sh <cây có game/build/web vừa dựng và đang qua kiem_goi>   (chỉ làm trên bản chép tạm, không đụng gói gốc)
 set -euo pipefail
 S="$(realpath -e "${1:?thiếu cây đã dựng}")"; HERE="$(cd "$(dirname "$0")" && pwd)"; D="$(mktemp -d)"; trap 'rm -rf "$D"' EXIT

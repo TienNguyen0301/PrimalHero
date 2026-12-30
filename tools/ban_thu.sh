@@ -39,7 +39,7 @@ case "${1:-}" in
     mkdir -p "$D/game" "$D/tools"; echo "$S" > "$D/.ban_thu"
     rm -rf "$D/game/build/web" "$D/game/build/web.nguon"  # bản web cũ: chép mã mới thì phải xuất lại, không phục vụ nhầm
     rsync -a --delete --exclude /build/ "$S/game/" "$D/game/"
-    { git -C "$S" rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(git -C "$S" status --porcelain -uno -- game tools 2>/dev/null)" ] && echo sach || echo ban; } > "$D/.nguon"
+    { git -C "$S" rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(git -C "$S" status --porcelain -uno -- game tools 2>/dev/null; git -C "$S" ls-files --others --exclude-standard -- game 2>/dev/null | grep -E '\.(gd|tscn|tres|json|gdshader|cfg|js|html)$' | grep -v '^game/tests/')" ] && echo sach || echo ban; } > "$D/.nguon"
     cp "$S/tools/web.sh" "$S/tools/chia_goi.py" "$S/tools/goi_dau.txt" "$D/tools/"
     mkdir -p "$D/game/thu/luu"; cp "$HERE/ban_thu/"{khoi.gd,khoi.tscn,dau.gd} "$D/game/thu/"
     cp "$HERE/ban_thu/luu/"*.json "$D/game/thu/luu/"

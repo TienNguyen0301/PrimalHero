@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # QA: giấy khai sinh gói web (tools/web.sh build) phải ghi "ban" khi trong game/ có file chưa commit, kể cả file git chưa theo dõi
-# (Godot vẫn đóng nó vào gói). Chạy trong repo giả với Godot giả, không xuất thật. Đang ĐỎ từ 30/12/2026.
+# (Godot vẫn đóng nó vào gói). Chạy trong repo giả với Godot giả, không xuất thật.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; D="$(mktemp -d)"; trap 'rm -rf "$D"' EXIT; N=0; H=0
 mkdir -p "$D/r/game/scripts" "$D/r/tools"; cp "$HERE/web.sh" "$D/r/tools/"; : > "$D/r/tools/chia_goi.py"

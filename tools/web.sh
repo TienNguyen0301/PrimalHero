@@ -3,6 +3,8 @@
 #       tools/web.sh serve   chạy https://<máy>:8791/ (đổi bằng PORT=...), không tự tắt chương trình khác
 set -euo pipefail
 cd "$(dirname "$0")/../game"
+# rỗng = cây sạch: không file nào đã theo dõi bị sửa, không mã/dữ liệu nào chưa git add mà vẫn vào gói (tests không vào gói; model, ảnh vốn không nằm trong git)
+chua_commit() { git status --porcelain -uno -- . ../tools; git ls-files --others --exclude-standard -- . | grep -E '\.(gd|tscn|tres|json|gdshader|cfg|js|html)$' | grep -v '^tests/' || true; }
 G="${GODOT:-$HOME/Applications/godot/Godot_v4.7.2-stable_linux.x86_64}"; PORT="${PORT:-8791}"; W=build/web; T=build/tls
 case "${1:-}" in
   build)
@@ -12,7 +14,7 @@ case "${1:-}" in
     [ -f web/shader_san.js ] && cp web/shader_san.js $W/primalhero.nong.js
     python3 ../tools/chia_goi.py $W
     # giấy khai sinh của gói, nằm ngoài thư mục web: tools/kiem_goi.py đối chiếu để không nhận nhầm gói cũ hay gói dựng từ mã chưa commit
-    { git rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(git status --porcelain -uno -- . ../tools 2>/dev/null)" ] && echo sach || echo ban; (cd $W; sha256sum *.pck); } > build/web.nguon;;
+    { git rev-parse HEAD 2>/dev/null || echo khong_git; [ -z "$(chua_commit 2>/dev/null)" ] && echo sach || echo ban; (cd $W; sha256sum *.pck); } > build/web.nguon;;
   serve)
     if ss -ltn "sport = :$PORT" | grep -q LISTEN; then echo "Cổng $PORT đang có chương trình khác dùng"; exit 1; fi
     if [ ! -f $T/cert.pem ]; then
