@@ -101,6 +101,7 @@ func bag_n() -> int: return int(bag.wood) + int(bag.stone)
 func can_gain(id: String) -> bool:
 	if not id in ["wood", "stone"] or bag_n() < Tribe.cap():
 		return true
+	Tribe.d().flags["goi_bao"] = Tribe.day()  # phải bỏ lại đồ: sáng mai có thể nhắc nâng Kho
 	if _full_t <= 0.0:
 		_full_t = 6.0; hint.emit("Bao đầy rồi, về %s cất đồ" % Beast.word()); Audio.sfx("tui_day", 0.8, 0.0)
 	return false
@@ -537,6 +538,8 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 	var bag_: Array = Progress.s.weapons.keys() + Progress.s.gear.keys(); var first := {"sp": int(Progress.s.sp) > 0, "tienhoa": Tribe.works("bench") > 0 and bag_.any(func(q: String) -> bool: return Progress.at_edge(q) and Progress.evolve_wait(q) == ""), "lo": Tribe.forging("bench"), "doi": Data.beasts.items.keys().any(Beast.owned)}
 	for k: String in first:  # hệ khác mở dần: mỗi sáng nhiều nhất một câu, nhường ngày có bài học về đường
 		if o.size() < 3 and first[k] and not f.has("tip:" + k) and Tribe.day() > 3: f["tip:" + k] = true; o.append_array(K["tip_" + k]); break
+	var goi := Tribe.goi() if o.is_empty() else ""  # gợi ý Kho, bàn: chỉ sáng không có chuyện hay bài học nào
+	if goi != "": Tribe.goi_note(goi); o.append_array(K[goi])
 	return o
 
 func leave() -> void:  # xuống đất
