@@ -145,6 +145,7 @@ func _process(d: float) -> void:
 	if finished or tw == null or not is_instance_valid(tw): return
 	if tw.cyc.phase == DayCycle.P.NIGHT: tw.ham = {}; cho_sang = Tribe.day()  # né lỗi có sẵn: đang gõ búa mà thắng trùm
 	if cho_sang >= 0 and (Tribe.day() != cho_sang or tw.cyc.phase == DayCycle.P.NIGHT): cho_sang = -1 if Tribe.day() != cho_sang else cho_sang
+	if cho_sang >= 0 and Tribe.prep_state() == "prep": cho_sang = -1  # thua trùm rồi chọn chuẩn bị thêm: về sáng CÙNG ngày, không có ngày mới để chờ
 	_theo_doi()
 	if Tribe.day() != cur_day and not tw._busy and tw.cyc.phase == DayCycle.P.MORNING:
 		cho_sang = -1; _ghi_ngay(); _ghi_ck()
