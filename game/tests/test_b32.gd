@@ -26,8 +26,9 @@ func _san() -> void:  # xuống đất ngày 3, dọn trống, hero đứng yên
 	for x: Node in tw.find_children("*", "CollisionObject3D", true, false):
 		if x != p: (x as CollisionObject3D).collision_layer = 0
 func _dung(at: Array, giap: float = 0.0) -> void:  # dựng bia không chết, không đi lại, không hồi choáng
-	for e: Enemy in bia:
-		if is_instance_valid(e): tw.enemies.erase(e); e.queue_free()
+	for e: Enemy in tw.enemies.duplicate():  # cả bia cũ lẫn quái tự sinh trong lúc bộ test chạy lâu: để lại thì đạn nảy sang con lạ gần hơn
+		if is_instance_valid(e): e.queue_free()
+	tw.enemies.clear()
 	for q: Projectile in tw._proj: q.stop(); q._back = false
 	for x: Node in tw.get_children():
 		if x is Cloud or x is Spirit or x is SkillFx: x.queue_free()
@@ -46,6 +47,8 @@ func _cho_ngoc(giay: float) -> void:
 	for i in roundi(giay * 60.0):
 		p.global_position = C; await get_tree().physics_frame
 		if m.open: m.open.close()
+		for e: Enemy in tw.enemies.duplicate():
+			if not e in bia: tw.enemies.erase(e); e.queue_free()
 		for q: Projectile in tw._proj:
 			if q.active and q.ally and q.weapon == "" and not ngoc.has(q.id): ngoc[q.id] = q.power
 func _so_don(loai: String = "hit") -> int: return don.filter(func(q: Array) -> bool: return q[2] == loai).size()
