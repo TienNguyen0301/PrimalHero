@@ -94,11 +94,16 @@ func _plus(k: String, at_: Vector2) -> void:  # dấu cộng mở quầy Nạp, 
 ## Hàng 5 nút điều hướng, nằm trong khung đá nav_slim ở đáy. Màn chơi và các màn mở ra dùng chung nên thanh đứng yên một chỗ.
 const NAV_H := 196.0
 static func nav(p: Control, w: float, h: float, tab: String, cb: Callable) -> HBoxContainer:
-	var n := UiKit.row(8); n.position = Vector2(58, h - 162); n.size = Vector2(w - 116, 126); p.add_child(n)
+	var up := 8.0 if B4x.on("hud") else 0.0  # hình tab cao 126, vùng chạm cao thêm 8 cho đủ 48 dp
+	var n := UiKit.row(8); n.position = Vector2(58, h - 162 - up); n.size = Vector2(w - 116, 126 + up); p.add_child(n)
 	for q: Array in TABS_RUA:
 		var on: bool = q[0] == tab; var b := UiKit.tab_button(on, cb.bind(q[0]), "nav"); b.disabled = on; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.name = "tab_" + q[0]; n.add_child(b)
 		if not HudGate.tab(q[0]): b.visible = false; b.disabled = true  # ba ngày đầu: tab chưa mọc thì không có mặt, các tab còn lại dàn đều
-		var v := UiKit.col(-4); v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); v.offset_bottom = -4; v.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(v); var ti := UiKit.icon(q[1], 82); ti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ti); v.add_child(UiKit.outlined(UiKit.label(q[2], 26, UiKit.CREAM, UiKit.bold, true), 8))
+		if up > 0.0:
+			for k: String in ["normal", "hover", "pressed", "disabled"]:
+				var sb := b.get_theme_stylebox(k) as StyleBoxFlat
+				if sb: sb.expand_margin_top = -up
+		var v := UiKit.col(-4); v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); v.offset_top = up; v.offset_bottom = -4; v.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(v); var ti := UiKit.icon(q[1], 82); ti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ti); v.add_child(UiKit.outlined(UiKit.label(q[2], 26, UiKit.CREAM, UiKit.bold, true), 8))
 	return n
 
 ## Bảng nhỏ của chế độ Lưng Rùa: khung góc xương V0.4, hình nhô lên mép trên, cao vừa nội dung.

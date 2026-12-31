@@ -23,35 +23,45 @@ static func beast_icon() -> String:
 	var id := Beast.id(); return "turtle" if id == "turtle" else "beast_" + id
 
 class Goal extends Control:
+	## Ô việc không chữ: hình của bước (mũi tên nhỏ giữa hai hình), số nếu đang gom. Xong thì tích, nảy rồi trượt đi.
 	const ALT_AT := 12.0  # bước kéo dài quá chừng này giây thì mách đường thứ hai
+	const IC := 92.0
+	const H := 116.0
+	const TICK := 0.9
+	var tw: TurtleWorld
 	var step: Dictionary = {}
 	var age: float = 0.0
 	var slide: float = 1.0  # 0..1 trượt vào
 	var tick: float = 0.0   # giây còn hiện dấu tích của bước vừa xong
 	var old: Dictionary = {}
+	var num: String = ""    # "6/10" khi đang gom
 	func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func put(s: Dictionary) -> void:
 		if String(s.get("type", "")) == "scene": s = {}  # đang diễn cảnh thì không có việc gì để ghi
-		if not step.is_empty() and s.get("id", "") != step.get("id", ""): old = step; tick = 0.9; Audio.sfx("ui_bam", 0.5)
-		step = s; age = 0.0; slide = 0.0; queue_redraw()
+		if not step.is_empty() and s.get("id", "") != step.get("id", ""): old = step; tick = TICK; Audio.sfx("ui_bam", 0.5)
+		step = s; age = 0.0; slide = 0.0; num = _count(); queue_redraw()
 	func idle() -> bool: return step.is_empty() and tick <= 0.0
+	func _count() -> String:
+		if step.get("type", "") != "gather": return ""
+		var g: Dictionary = tw.goal_now() if tw else {}
+		return "%d/%d" % [int(g.get("have", 0)) if g.get("type", "") == "gather" else 0, int(step.get("n", g.get("n", 0)))]
 	func _process(dt: float) -> void:
 		if not is_visible_in_tree() or idle(): return
 		var was := age; age += dt
-		if tick > 0.0: tick -= dt; queue_redraw()
-		elif slide < 1.0: slide = minf(1.0, slide + dt * 4.0); queue_redraw()
+		if tick > 0.0: tick -= dt; queue_redraw(); return
+		if slide < 1.0: slide = minf(1.0, slide + dt * 4.0); queue_redraw()
 		elif was < ALT_AT and age >= ALT_AT: queue_redraw()
-	static func icon_of(s: Dictionary) -> String:
+		var n := _count()
+		if n != num: num = n; queue_redraw()
+	static func icons_of(s: Dictionary) -> Array:
+		var l: Array = s.get("pic_tay", []) if s.has("pic_tay") and not HudGate.spear() else s.get("pic", [])
+		if not l.is_empty(): return l
 		match String(s.get("type", "")):
-			"ambush": return "warn"
-			"lure": return "hit"
-			"gather": return "stone" if s.get("target", "") == "stone" else "wood"
-			"home": return "camp"
-			"reach": return "boot"
-			"break": return "hit"
-			"kill": return "target"
-			"pick": return "tg_horn"
-		return "quest"
+			"gather": return ["stone" if s.get("target", "") == "stone" else "wood"]
+			"home": return ["go_village"]
+			"reach": return ["boot"]
+			"pick": return ["target"]
+		return ["quest"]
 	static func wrapped(s: String, fs: int, w: float) -> Array:
 		var out: Array = []; var line := ""
 		for q in s.split(" "):
@@ -60,14 +70,34 @@ class Goal extends Control:
 			else: line = n
 		if line != "": out.append(line)
 		return out
+	func width_of(s: Dictionary, n: String) -> float:
+		var c := icons_of(s).size()
+		return 28.0 + c * IC + (c - 1) * 36.0 + (UiKit.bold.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 46).x + 16.0 if n != "" else 0.0)
+	func plate() -> Rect2:  # khối đang hiện (toạ độ của ô), nép mép phải
+		if idle(): return Rect2()
+		var s: Dictionary = old if tick > 0.0 else step
+		if s.is_empty(): return Rect2()
+		var w := width_of(s, "" if tick > 0.0 else num)
+		return Rect2(size.x - w, 0, w, H)
 	func _draw() -> void:
+		var r := plate()
+		if r.size.x <= 0.0: return
 		var done := tick > 0.0; var s: Dictionary = old if done else step
-		if s.is_empty(): return
-		var w := size.x; var room := w - 112.0; var L := wrapped(String(s.get("text", "")), 32, room); var alt: Array = []
-		if not done and age >= ALT_AT and String(s.get("alt", "")) != "": alt = wrapped(String(s.alt), 27, room)
-		var h := maxf(96.0, 30.0 + L.size() * 40.0 + alt.size() * 34.0); var k := 1.0 if done else 1.0 - pow(1.0 - slide, 3.0); var a := clampf(tick / 0.25, 0.0, 1.0) if done else k; var x := (1.0 - k) * 90.0
-		draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.80 * a), 26, 0), Rect2(x, 0, w, h))
-		draw_texture_rect(Data.icon("check" if done else icon_of(s)), Rect2(x + 14, h * 0.5 - 38, 76, 76), false, Color(1, 1, 1, a))
-		var y := (h - L.size() * 40.0 - alt.size() * 34.0) * 0.5 + 31.0
-		for t: String in L: draw_string(UiKit.bold, Vector2(x + 102, y), t, HORIZONTAL_ALIGNMENT_LEFT, room, 32, Color("#a8ec74", a) if done else Color(UiKit.CREAM, a)); y += 40.0
-		for t: String in alt: draw_string(UiKit.semi, Vector2(x + 102, y - 4), t, HORIZONTAL_ALIGNMENT_LEFT, room, 27, Color(UiKit.SOFT, a)); y += 34.0
+		var k := 1.0 if done else 1.0 - pow(1.0 - slide, 3.0); var a := clampf(tick / 0.25, 0.0, 1.0) if done else k
+		var x := r.position.x + ((1.0 - clampf(tick / 0.25, 0.0, 1.0)) * 120.0 if done else (1.0 - k) * 90.0)  # xong thì trượt ra mép, mới thì trượt vào
+		var z := 1.0 + (0.16 * sin(clampf((TICK - tick) / 0.3, 0.0, 1.0) * PI) if done else 0.0)
+		var mid := Vector2(x + r.size.x * 0.5, H * 0.5); draw_set_transform(mid * (1.0 - z), 0.0, Vector2(z, z))
+		draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.76 * a), 30, 0), Rect2(x, 0, r.size.x, H))
+		var cx := x + 14.0; var L := icons_of(s)
+		for i in L.size():
+			if i > 0:
+				var c := Vector2(cx + 18.0, H * 0.5); draw_polyline(PackedVector2Array([c + Vector2(-7, -15), c + Vector2(8, 0), c + Vector2(-7, 15)]), Color(UiKit.AMBER, a), 8.0, true); cx += 36.0
+			draw_texture_rect(Data.icon(String(L[i])), Rect2(cx, (H - IC) * 0.5, IC, IC), false, Color(1, 1, 1, a * (0.45 if done else 1.0))); cx += IC
+		if done: draw_texture_rect(Data.icon("check"), Rect2(mid - Vector2(52, 52), Vector2(104, 104)), false, Color(1, 1, 1, a))
+		elif num != "":
+			draw_string_outline(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, 10, Color(0.07, 0.1, 0.09, a)); draw_string(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(UiKit.CREAM, a))
+		draw_set_transform(Vector2.ZERO)
+		if alt_on():  # làm mãi chưa xong: còn lối đi vòng
+			var b := Rect2(size.x - 148.0, H + 8.0, 148.0, 76.0); draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.66 * a), 24, 0), b)
+			draw_texture_rect(Data.icon("retry"), Rect2(b.position + Vector2(10, 10), Vector2(56, 56)), false, Color(1, 1, 1, a)); draw_texture_rect(Data.icon("boot"), Rect2(b.position + Vector2(80, 10), Vector2(56, 56)), false, Color(1, 1, 1, a))
+	func alt_on() -> bool: return tick <= 0.0 and age >= ALT_AT and String(step.get("alt", "")) != ""
