@@ -187,13 +187,13 @@
    ],
    "after": "Tối rồi, mai tìm người kêu cứu",
    "night": [
-    {"t": 1.0, "kind": "rock_lizard", "n": 3, "dir": "E", "gap": 0.1},
+    {"t": 1.0, "kind": "rock_lizard", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "rock_lizard", "n": 3, "dir": "W", "gap": 0.1, "if": "!cau"},
-    {"t": 1.0, "kind": "wild_monkey", "n": 2, "dir": "W", "gap": 0.1, "if": "!cau"},
+    {"t": 1.0, "kind": "wild_monkey", "n": 4, "dir": "W", "gap": 0.1, "if": "!cau"},
     {"t": 14.0, "kind": "wild_monkey", "n": 3, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
-    {"t": 23.0, "kind": "rock_lizard", "n": 2, "dir": "E", "gap": 0.1}
+    {"t": 23.0, "kind": "rock_lizard", "n": 1, "dir": "E", "gap": 0.1}
    ],
    "boons": []
   }
