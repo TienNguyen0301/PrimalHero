@@ -30,24 +30,29 @@ void fragment() { float n = 0.64 * noise3(lp * 2.4 + vec3(seed, -t * 2.4, 0.0)) 
  vec3 c = h > 0.90 ? mix(a, vec3(1.0), 0.70) : (h > 0.62 ? a : (h > 0.26 ? b : dk)); if (f < 0.20 || n < cut + 0.035) c = dk; ALBEDO = c; }"""
 ## Mặt đất. solid 0: sóng xung kích có viền bụi rách; 1: vũng dầu; 2: nứt đất nóng rồi nguội.
 const RING := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
-uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; uniform float solid = 0.0; varying vec3 lp;
+uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; uniform float solid = 0.0; uniform float op = 1.0; varying vec3 lp;
 """ + NOISE + """void vertex() { lp = VERTEX; }
 float zig(float x, float id, float s) { float i = floor(x); return mix(hash3(vec3(i, id, s)), hash3(vec3(i + 1.0, id, s)), fract(x)) - 0.5; }
 float vein(float w, float r, float k, float s, float r0) { float q = (w / 6.2832 + 0.5) * k; float id = mod(floor(q), k); float len = 0.58 + 0.40 * hash3(vec3(id, s, 3.0)); if (r > len || r < r0) return 0.0;
  float f = fract(q) - 0.5 + zig(r * 6.0, id * 7.3, s) * 0.75 * smoothstep(0.0, 0.25, r); return 0.036 * (1.0 - r / len) + 0.005 - abs(f) * 6.2832 / k * r; }
 void fragment() { float r = length(lp.xz); float w = atan(lp.x, lp.z);
- if (solid > 3.5) { if (r > 0.97) discard; float rim = step(0.86, r); ALBEDO = rim > 0.5 ? a : vec3(0.10, 0.05, 0.03); ALPHA = rim > 0.5 ? 0.95 : (r < t ? 0.55 : 0.16); }
+ if (solid > 6.5) { float arc = smoothstep(0.15, -0.55, lp.z / max(r, 0.01)); float th = 0.13 * arc; if (abs(r - 0.82) > th || th < 0.012) discard; ALBEDO = mix(a, vec3(1.0, 0.95, 0.83), step(abs(r - 0.82), th * 0.4)); ALPHA = 0.9; }
+ else if (solid > 5.5) { float breathe = t < 1.0 ? mix(0.96, 0.62, fract(t * 2.2)) : 0.90; float outer = step(abs(r - breathe), 0.045); float inner = step(abs(r - 0.55), 0.028 + 0.03 * step(1.0, t)); float tick = step(0.68, r) * step(r, 1.0) * step(abs(fract(w / 1.5708) - 0.5), 0.035) * step(1.0, t);
+  float v = max(max(outer, inner * step(0.25, t)), tick); if (v < 0.5) discard; ALBEDO = mix(a, vec3(1.0, 0.95, 0.83), max(tick, inner * step(1.0, t))); ALPHA = 0.45 + 0.5 * min(t, 1.0); }
+ else if (solid > 4.5) { float n = noise3(vec3(lp.xz * 4.0, seed)); float e = 0.72 + 0.34 * n; if (r > e) discard; ALBEDO = a; ALPHA = (1.0 - smoothstep(e - 0.30, e, r) * 0.7) * (1.0 - smoothstep(0.45, 1.0, t)) * 0.85; }
+ else if (solid > 3.5) { if (r > 0.97) discard; float rim = step(0.86, r); ALBEDO = rim > 0.5 ? a : vec3(0.10, 0.05, 0.03); ALPHA = rim > 0.5 ? 0.95 : (r < t ? 0.55 : 0.16); }
  else if (solid > 1.5) { float v = max(vein(w, r, 7.0, seed, 0.0), vein(w + 0.4, r, 11.0, seed + 5.0, 0.34) - 0.010); if (v < 0.001) discard; float hot = 1.0 - smoothstep(0.10, 0.50, t + r * 0.42);
   ALBEDO = v > 0.010 && hot > 0.05 ? mix(vec3(0.20, 0.10, 0.06), mix(a, vec3(1.0, 0.95, 0.75), 0.6 * step(0.022, v)), step(0.35, hot)) : vec3(0.12, 0.075, 0.055); ALPHA = 1.0 - smoothstep(0.6, 1.0, t); }
  else if (solid > 0.5) { float e = 0.86 + 0.09 * sin(w * 5.0) + 0.05 * sin(w * 9.0 + 1.0); if (r > e) discard; ALBEDO = mix(a, a * 2.6, smoothstep(e - 0.10, e, r) * 0.6 + 0.35 * step(0.93, sin(lp.x * 7.0 + lp.z * 4.0))); ALPHA = 0.82 * (1.0 - smoothstep(0.75, 1.0, t)); }
  else { float d = r - t * 0.93; float n = noise3(vec3(lp.xz * 6.0, t * 3.0 + seed)); float front = step(abs(d + 0.02), 0.050 * (1.0 - t) + 0.010); float tail = step(d, 0.0) * step(0.28 + -d * 1.5 + t * 0.35, n); if (front + tail < 0.5) discard;
-  ALBEDO = front > 0.5 ? mix(a, vec3(1.0), 0.65 * (1.0 - t)) : a * 0.86; ALPHA = (front > 0.5 ? 1.0 : 0.72) * (1.0 - t * t); } }"""
+  ALBEDO = front > 0.5 ? mix(a, vec3(1.0), 0.65 * (1.0 - t)) : a * 0.86; ALPHA = (front > 0.5 ? 1.0 : 0.72) * (1.0 - t * t); }
+ ALPHA *= op; }"""
 ## Chớp trúng đòn: ngôi sao bốn cánh dài, bốn cánh ngắn, luôn quay mặt về máy quay và vẽ đè lên trên.
 const STAR := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_test_disabled, depth_draw_never;
-uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color;
+uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; uniform vec3 core : source_color = vec3(1.0);
 void vertex() { MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0] * length(MODEL_MATRIX[0].xyz), INV_VIEW_MATRIX[1] * length(MODEL_MATRIX[1].xyz), INV_VIEW_MATRIX[2], MODEL_MATRIX[3]); }
 void fragment() { vec2 q = UV * 2.0 - 1.0; float r = length(q); float w = atan(q.y, q.x) + seed; float s = 0.20 + 0.80 * pow(abs(cos(w * 2.0)), 9.0) + 0.34 * pow(abs(sin(w * 2.0)), 9.0); s *= t < 0.25 ? 0.6 + t * 1.6 : 1.0 - (t - 0.25) / 0.75;
- if (r > s) discard; ALBEDO = r < s * 0.58 ? vec3(1.0) : a; }"""
+ if (r > s) discard; ALBEDO = r < s * 0.58 ? core : a; }"""
 ## Mảnh pha lê hoặc đá: ba mức sáng theo mặt, không cần đèn.
 const GEM := """shader_type spatial; render_mode unshaded, shadows_disabled;
 varying vec3 wn; void vertex() { wn = normalize(MODEL_NORMAL_MATRIX * NORMAL); }
@@ -101,12 +106,13 @@ func sparks(p: Vector3, c: Color, n: int, v: float, wide: float = 0.10) -> void:
 	for i in n:
 		var a := TAU * (i + randf() * 0.7) / n; line(p, Vector3(cos(a), randf_range(-0.1, 1.0), sin(a)).normalized() * v * randf_range(0.6, 1.1), 0.55, wide, randf_range(0.14, 0.24), c)
 
-func flash(p: Vector3, r: float, c: Color, dur: float = 0.16) -> void:  # chớp trúng đòn
+func flash(p: Vector3, r: float, c: Color, dur: float = 0.16, core: Color = Color.WHITE) -> void:  # chớp trúng đòn
 	var o := _stars[_si]; _si = (_si + 1) % _stars.size(); var m: ShaderMaterial = o.material_override; _stop(o)
-	o.global_position = p; o.scale = Vector3(r, r, r); o.visible = true; m.set_shader_parameter("a", c); m.set_shader_parameter("seed", randf() * 0.9 - 0.45); m.set_shader_parameter("t", 0.0)
+	o.global_position = p; o.scale = Vector3(r, r, r); o.visible = true; m.set_shader_parameter("a", c); m.set_shader_parameter("core", core); m.set_shader_parameter("seed", randf() * 0.9 - 0.45); m.set_shader_parameter("t", 0.0)
 	var tw := create_tween(); o.set_meta("tw", tw); tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur); tw.tween_callback(func() -> void: o.visible = false)
 
 func impact(p: Vector3, big: bool, c: Color = Color("#fff0b8"), kind: String = "hit") -> void:  # đá trúng: chớp sao, tia và hiệu ứng riêng của từng loại đá
+	if kind == "hit" and Juice.on(): flash(p, 0.6 if big else 0.4, c, 0.09, Color("#fff4dc")); sparks(p, c, 4 if big else 3, 6.0, 0.06); return  # phần còn lại Juice.hit lo, khỏi chồng hai lớp
 	flash(p, 1.25 if big else 0.80, c, 0.18 if big else 0.13); sparks(p, c, 11 if big else 7, 9.5 if big else 7.0, 0.11 if big else 0.08)
 	if kind != "hit" or Progress.mode != "rua": play(kind, p, (1.35 if big else 0.95) * (1.25 if kind != "hit" else 1.0), true)  # ảnh "hit" là đá vỡ văng lên, chỉ còn dùng ở chế độ cũ
 	else: ring(Vector3(p.x, maxf(0.05, p.y - 0.5), p.z), 1.1 if big else 0.7, c, false, 0.2)
@@ -126,8 +132,9 @@ func quake(p: Vector3, r: float, c: Color = Color("#ffb648")) -> void:  # đá t
 
 func smack(p: Vector3, r: float, c: Color, ground: bool = true) -> void:  # vũ khí của hero trúng cả vùng: vòng lan và tia quét ngang, không có đá văng
 	ring(p, r, c, false, 0.28)
-	if ground: crack(p, r * 0.7, c, 0.5); dust(p, r * 0.7, 2)
-	for i in 10: var a := TAU * (i + randf() * 0.6) / 10.0; line(p * Vector3(1, 0, 1) + Vector3.UP * 0.35, Vector3(cos(a), 0.05, sin(a)) * r * randf_range(4.5, 6.5), 0.55, 0.12, randf_range(0.16, 0.24), Color(c, 0.9))
+	if ground and not Juice.on(): crack(p, r * 0.7, c, 0.5); dust(p, r * 0.7, 2)  # có lớp cảm giác đòn: nứt và bụi thấp để Juice.hit lo, khỏi hai lớp chồng nhau
+	var tia := 6 if Juice.on() else 10
+	for i in tia: var a := TAU * (i + randf() * 0.6) / tia; line(p * Vector3(1, 0, 1) + Vector3.UP * 0.35, Vector3(cos(a), 0.05, sin(a)) * r * randf_range(4.5, 6.5), 0.55, 0.12, randf_range(0.16, 0.24), Color(c, 0.9))
 
 func stomp(p: Vector3, r: float) -> void:  # dậm đất: vành bụi và đá lan ra
 	play("slam", p, r * 1.10); rocks(p, ROCK, 9, 7.5, 1.0); sparks(p + Vector3.UP * 0.2, Color("#ffd98a"), 10, 11.0, 0.11)

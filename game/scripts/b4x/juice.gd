@@ -2,14 +2,46 @@ class_name Juice
 extends RefCounted
 ## Lớp cảm giác đòn. Chiến đấu chỉ gọi các hàm này, không tự vẽ; VFX chỉ sửa ruột các hàm này, không đổi luật.
 ## Mọi hàm phải im lặng khi B4x.on("juice") tắt hoặc chạy không màn hình.
-static func on() -> bool: return B4x.on("juice")
-static func ready(_p: Player, _kind: String, _k: float) -> void: pass       # đang tích thế: kind "run" (Ná) hay "still" (Lao), k 0..1; gọi mỗi khung hình
-static func shot(_w: World, _id: String, _from: Vector3, _to: Vector3, _strong: bool) -> void: pass  # lúc đạn rời tay
-static func hit(_e: Enemy, _id: String, _p: Vector3, _dir: Vector3, _strong: bool, _crit: bool) -> void: pass  # đòn thường trúng
-static func stun(_e: Enemy, _sec: float) -> void: pass                       # con này vừa choáng chừng này giây
-static func chip(_e: Enemy, _p: Vector3) -> void: pass                      # đánh vào giáp đá: chỉ mẻ
-static func rock_break(_e: Enemy) -> void: pass                             # giáp đá vỡ
-static func crash(_e: Enemy, _p: Vector3) -> void: pass                     # con húc đâm vào vật cứng
-static func skill(_w: World, _sid: String, _p: Vector3, _r: float) -> void: pass  # kỹ năng chạm đất
-static func trait_fx(_w: World, _id: String, _p: Vector3) -> void: pass     # thẻ nét vừa phát huy
-static func death(_e: Enemy) -> void: pass
+## Màu theo mục 3 của thiết kế VFX: lõi ngà, viền ngọc hoặc hổ phách, không bao giờ đỏ (đỏ là của vùng báo đòn địch).
+static var khong_man: bool = false  # test chạy không màn hình vẫn muốn dựng hiệu ứng thật để đếm node
+static func on() -> bool: return B4x.on("juice") and (khong_man or DisplayServer.get_name() != "headless")
+
+static func _fx(w: World) -> FxLayer: return FxLayer.of(w) if on() and is_instance_valid(w) else null
+static func _foe(e: Enemy) -> FxLayer: return _fx(e.world) if is_instance_valid(e) else null
+
+static func ready(p: Player, kind: String, k: float) -> void:  # đang tích thế: kind "run" (Ná) hay "still" (Lao), k 0..1; gọi mỗi khung hình
+	if k <= 0.01 or kind == "" or not is_instance_valid(p): return
+	var f := _fx(p.world)
+	if f: f.ready_fx().feed(p, kind, clampf(k, 0.0, 1.0))
+static func shot(w: World, id: String, from: Vector3, to: Vector3, strong: bool) -> void:  # lúc đạn rời tay
+	var f := _fx(w)
+	if f: f.shot(id, from, to, strong)
+static func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: bool) -> void:  # đòn thường trúng
+	var f := _foe(e)
+	if f: calm(e); f.hit(e, id, p, dir, strong, crit)
+static func stun(e: Enemy, sec: float) -> void:  # con này vừa choáng chừng này giây
+	var f := _foe(e)
+	if f and sec > 0.0 and not e.health.dead: calm(e); FxStun.put(e, sec)
+static func chip(e: Enemy, p: Vector3) -> void:  # đánh vào giáp đá: chỉ mẻ
+	var f := _foe(e)
+	if f: calm(e); f.chip(e, p)
+static func rock_break(e: Enemy) -> void:  # giáp đá vỡ
+	var f := _foe(e)
+	if f: f.rock_break(e)
+static func crash(e: Enemy, p: Vector3) -> void:  # con húc đâm vào vật cứng
+	var f := _foe(e)
+	if f: f.crash(e, p)
+static func skill(w: World, sid: String, p: Vector3, r: float) -> void:  # kỹ năng chạm đất
+	var f := _fx(w)
+	if f: f.land(sid, p, r)
+static func trait_fx(w: World, id: String, p: Vector3) -> void:  # thẻ nét vừa phát huy
+	var f := _fx(w)
+	if f: f.trait_mark(id, p)
+static func death(e: Enemy) -> void:
+	var f := _foe(e)
+	if f: f.death(e)
+
+static func calm(e: Enemy) -> void:  # chớp trúng đòn ngà ấm và nhẹ hơn: đứng giữa bầy vẫn thấy hình con vật, không thành mảng trắng
+	if not on() or not is_instance_valid(e) or e.has_meta("fx_calm"): return
+	e.set_meta("fx_calm", true)
+	for m: ShaderMaterial in e._mats: m.set_shader_parameter("flash_col", Color("#ffd9a0")); m.set_shader_parameter("flash_k", 0.45)
