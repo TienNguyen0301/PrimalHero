@@ -3,7 +3,7 @@
 # Không triển khai, không tạo tên miền: chỉ dựng và phục vụ trên máy này. Xem docs/ALPHA_BAN_GUI_LEADER.md.
 #   tools/ban_alpha.sh [--dien-tap] <cây nguồn sạch> <thư mục đích ngoài repo> [thư mục lưu=primal-hero-alpha1]
 #                                             chép, đổi thư mục lưu, xuất web release, kiểm gói (cả máy sạch vào ngày 1)
-#   tools/ban_alpha.sh chay <đích> [cổng=8799]  phục vụ http://127.0.0.1:<cổng>/ (chỉ máy này)
+#   tools/ban_alpha.sh chay <đích> [cổng=8789]  phục vụ http://127.0.0.1:<cổng>/ (chỉ máy này)
 #   tools/ban_alpha.sh dung <đích>              tắt máy chủ do lệnh chay bật
 # Công tắc đúng theo commit nguồn. Chưa bật đủ bốn thì từ chối, trừ --dien-tap (gói chỉ để tập dượt).
 set -euo pipefail
@@ -13,10 +13,10 @@ dich() { D="$(realpath -e "$1" 2>/dev/null)" || loi "không có thư mục $1"; 
 canh_bao() { printf '\n############################################\n#  DIỄN TẬP, KHÔNG GỬI  (%s)\n############################################\n\n' "$1"; }
 bam() { (cd "$1/game" && find . \( -path ./.godot -o -path ./build -o -path ./project.godot \) -prune -o -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64); }
 # cùng cách xét "cây sạch" như tools/web.sh, thêm mọi file git chưa theo dõi mà Godot đóng vào gói được
-chua_commit() { git -C "$1" status --porcelain -uno -- game tools; git -c core.quotePath=false -C "$1" ls-files --others --exclude-standard -- game | grep -E '\.(gd|tscn|scn|tres|res|json|gdshader|gdextension|cfg|js|html)"?$' | grep -v '^"\?game/tests/' || true; }
+chua_commit() { git -C "$1" status --porcelain -uno -- game tools; git -c core.quotePath=false -C "$1" ls-files --others --exclude-standard -- game | grep -iE '\.(gd|tscn|scn|tres|res|json|gdshader|gdextension|cfg|js|html)"?$' | grep -v '^"\?game/tests/' || true; }
 
 case "${1:-}" in
-  chay) dich "${2:?thiếu thư mục đích}"; P="${3:-8799}"; W="$D/game/build/web"
+  chay) dich "${2:?thiếu thư mục đích}"; P="${3:-8789}"; W="$D/game/build/web"
     [[ "$P" =~ ^[0-9]+$ ]] && P=$((10#$P)) || loi "cổng '$P' không phải số"
     [ "$P" -ge 8791 ] && [ "$P" -le 8798 ] && loi "cổng 8791–8798 dành cho bản công khai và bản thử trên máy (chung origin thì chung bộ nhớ trình duyệt)"
     [ -f "$D/.dat" ] || loi "gói chưa qua kiểm, dựng lại"

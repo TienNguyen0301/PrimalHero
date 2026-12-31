@@ -23,14 +23,14 @@ Cần cây git sạch ở commit được duyệt, đã có model, ảnh, tiến
 
 ```bash
 bash ~/lam_viec/ph_b432/xep.sh tools/ban_alpha.sh <cây nguồn> ~/ban_alpha1
-tools/ban_alpha.sh chay ~/ban_alpha1 8789     # xem trên máy: http://127.0.0.1:8789/
+tools/ban_alpha.sh chay ~/ban_alpha1          # xem trên máy: http://127.0.0.1:8789/
 tools/ban_alpha.sh dung ~/ban_alpha1
 ```
 
 - Chỉ đổi `custom_user_dir_name`; không có dấu "BẢN THỬ", menu thử, `?nap`, `?fps`.
 - Công tắc đúng theo commit. Chưa bật đủ bốn thì script từ chối. Tập dượt: thêm `--dien-tap` (in "DIỄN TẬP, KHÔNG GỬI").
 - Script tự chạy `kiem_goi --luu primal-hero-alpha1 --cong-tac bat --may-sach`: không test, không `thu/`, data trùng commit, máy sạch vào ngày 1.
-- Cổng mặc định 8799, **hiện đang có chương trình của dự án khác dùng**; truyền cổng khác (8789 đang trống ngày 31/12/2026). Cổng 8791–8798 bị từ chối.
+- Cổng mặc định 8789 (8799 đang do dự án khác dùng). Cổng 8791–8798 bị từ chối.
 - Leader đã từng chơi một bản Alpha mà cần chơi lại từ đầu: đổi tên (tham số thứ ba, `primal-hero-alpha2`).
 
 ## 4. Địa chỉ đề xuất
@@ -62,3 +62,6 @@ Máy khởi động lại thì không tự bật lại (cron hiện chỉ lo `pr
 - [ ] Đóng mở lại trình duyệt: còn tiến trình.
 - [ ] iPhone Safari (chính sách WebKit có thể xoá dữ liệu trang lâu không mở; chưa kiểm ở đây).
 - [ ] Người chưa biết game chơi phần đầu; chơi trọn 45 ngày.
+
+## 8. Lỗi nhỏ đã biết
+- **Gợi ý Kho sau khi sửa Kho (P3, chưa sửa vì source đang đo).** Kho đang hỏng, người chơi gom đầy bao rồi sửa Kho ngay hôm đó: sáng sau vẫn được nhắc nâng Kho một lần, dù sức mang đã trở lại. `Tribe.give` chỉ xoá `flags.goi_bao` ở nhánh nâng cấp, chưa xoá ở nhánh sửa. Không mất đồ, không chặn tiến trình.
