@@ -1016,7 +1016,7 @@ func _map_gon() -> void:  # vùng săn gọn: cây đá nào chặn đường c�
 		var old: String = Data.turtle.days[1].theme; Data.turtle.days[1].theme = th; await fresh(2); await down(); Data.turtle.days[1].theme = old; var lone := 0; var bad := ""
 		for s: Array in tw._hsol:
 			if s[1].z != 0.0 or absf(s[0].x) > 29.0 or absf(s[0].z) > 29.0: continue
-			if not tw._nodes.any(func(n: Dictionary) -> bool: return Vector2(n.p.x - s[0].x, n.p.z - s[0].z).length() < 0.1) and not tw._special.keys().any(func(k: String) -> bool: return tw.special_pos(k).distance_to(s[0]) < 0.3): lone += 1
+			if not tw._nodes.any(func(n: Dictionary) -> bool: return Vector2(n.p.x - s[0].x, n.p.z - s[0].z).length() < 0.1) and not tw._special.keys().any(func(k: String) -> bool: return tw.special_pos(k).distance_to(s[0]) < 0.3) and not s[0] in tw.hunt.get_meta("bui", []): lone += 1  # bụi rải nhìn thấy được và chặn hero từ 31/12/2026; khối vô hình thì vẫn tính
 		var from := tw.shell.tail() + Vector3(-1, 0, 2.9)
 		for q in tw._nodes:
 			var r := tw.guide.path(from, q.p); if r.is_empty() or r[-1].distance_to(q.p) > 1.8: bad += " %s%s" % [q.kind, q.p]
