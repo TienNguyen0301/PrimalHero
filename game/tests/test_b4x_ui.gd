@@ -124,6 +124,7 @@ func _mon() -> void:  # món mới, công trình mới: không còn màn che gam
 	ok(sp.got == ["fence"] and m.open == null, "công trình mới: báo phần dạy, không mở màn %s" % [sp.got]); await sec(0.8); ok(sp.got.size() == 1, "mỗi công trình một lần")
 	await moi(2); await _xong_man(); p.global_position = tw.plot_pos("bench") + Vector3(0, 0, 3.0); tw._snap_cam(); Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; await sec(0.8)
 	var h := m.hud as TurtleHud; h.why_box = Rect2(); h._names.queue_redraw(); await sec(0.2); ok(h.why_box.size.x > 100.0, "ô đất bàn chế tạo có hàng hình")
+	var top := tw.cam.unproject_position(tw.plot_pos("bench") + Vector3.UP * 2.0) * (h._names.size / get_viewport().get_visible_rect().size); ok(h.why_box.end.y <= top.y, "hàng hình treo trên đầu bóng công trình, không che ô xây %d / %d" % [h.why_box.end.y, top.y])
 	var l := TurtleHud.why_icons("bench"); ok(not l.is_empty() and l.all(func(q: Array) -> bool: return String(q[1]).is_valid_int() and int(q[1]) == int(Tribe.left("bench").values()[l.find(q)])), "thiếu đồ: hình từng món kèm đúng số thiếu %s" % [l])
 	Progress.s.wallet.wood = 999; Progress.s.wallet.stone = 999; ok(TurtleHud.why_icons("bench") == [["hammer", ""], ["wp_spear_1", ""]], "đủ đồ: búa và cây lao")
 

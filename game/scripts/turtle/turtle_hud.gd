@@ -368,8 +368,8 @@ func _draw_why() -> void:  # ô đất chưa dựng mà hôm nay làng cần: m�
 	var k := _names.size / get_viewport_rect().size
 	for id: String in Data.buildings.items:
 		var why := Story.why(id)
-		if why == "" or Tribe.lv(id) > 0 or not Tribe.shown(id) or not tw.has_plot(id): continue
-		var v := tw.cam.unproject_position(tw.plot_pos(id) + Vector3.UP * 1.6) * k
+		if why == "" or Tribe.lv(id) > 0 or not Tribe.shown(id) or not tw.has_plot(id) or tw.pad_id == id: continue  # đang đứng góp đồ thì thanh trên đầu hero nói rồi
+		var v := tw.cam.unproject_position(tw.plot_pos(id) + Vector3.UP * WHY_UP) * k  # treo cao hơn bóng công trình, không che ô xây
 		if v.y < 420.0 or v.y > _names.size.y - 320.0 or v.x < -80.0 or v.x > _names.size.x + 80.0: continue
 		var L := why_icons(id); var w := 24.0
 		for q: Array in L: w += 76.0 + (UiKit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x + 8.0 if q[1] != "" else 0.0)
@@ -384,6 +384,7 @@ static func why_icons(id: String) -> Array:
 	if not Tribe.affordable(id):
 		var l := Tribe.left(id); return l.keys().map(func(r: String) -> Array: return [Data.RES_ICON.get(r, "wood"), str(int(l[r]))])
 	return [["hammer", ""], [{"bench": "wp_spear_1", "fence": "shield"}.get(id, "check"), ""]]
+const WHY_UP := 2.8
 var why_box := Rect2()  # để test biết dòng này đã vẽ
 func _draw_tags() -> void:  # đứng trong ô: tên việc và thanh góp đồ trên đầu hero
 	if tw.player == null: return
