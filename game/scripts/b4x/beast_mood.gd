@@ -78,8 +78,7 @@ func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): 
 
 func _make_ember() -> void:
 	ember = Node3D.new(); ember.name = "ember"; _back.add_child(ember)
-	var m: Node3D = Data.model("env", "env_heart_stone").instantiate(); ember.add_child(m); m.name = "stone"; m.scale = Vector3.ONE * 0.55
-	for q in Toon.apply(m, false, 1.0, true, Color(1.3, 0.62, 0.32)): q.set_shader_parameter("glow_k", 0.0); q.set_shader_parameter("rim", 1.0)
+	var m: Node3D = Data.model("env", "env_heart_stone").instantiate(); ember.add_child(m); m.name = "stone"; m.scale = Vector3.ONE * 0.55; Toon.apply(m, false, 0.9, true, Color(1.9, 0.95, 0.45))  # cùng vẻ với mảnh nhặt dưới đất
 	var g := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(3.8, 3.8); g.mesh = pm; _glow = ShaderMaterial.new(); _glow.shader = TurtleZones._glow_sh(); _glow.set_shader_parameter("c", Color("#ff8a30")); g.material_override = _glow; g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ember.add_child(g); g.position.y = 0.06
 	_light = OmniLight3D.new(); _light.omni_range = 4.0; _light.light_color = Color("#ff9a48"); _light.light_energy = 0.0; _light.position.y = 1.1; ember.add_child(_light)
 
