@@ -360,7 +360,7 @@ const GOI_TRAN := 2     # nhắc từng này lần mà vẫn thế thì thôi
 const GOI_LUC := 0.10   # bàn hỏng làm mất từ 10% lực chiến mới đáng nhắc
 const GOI_ID := {"goi_ban": "bench", "goi_kho": "store"}
 const THIET_YEU := ["fence", "tower", "spire", "bronze", "bench"]  # giữ làng qua đêm và giữ lực chiến: đang hỏng thì lo trước việc nâng cấp
-static func thiet_yeu_hong() -> bool: return THIET_YEU.any(func(id: String) -> bool: return lv(id) > 0 and broken(id))
+static func thiet_yeu_hong() -> bool: return THIET_YEU.any(func(id: String) -> bool: return lv(id) > 0 and broken(id) and Beast.room(Beast.id(), id))  # nhà cất tạm vì cự thú không có ô thì không sửa được, không tính
 static func _so(x: Variant) -> bool: return x is float or x is int
 static func _goi_q(key: String) -> Dictionary:  # lần nhắc trước; cờ thiếu hay sai kiểu thì coi như chưa nhắc, lần nhắc sau ghi đè lại cho đúng
 	var q: Variant = d().flags.get(key)

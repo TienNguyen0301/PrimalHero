@@ -66,7 +66,7 @@ func _gan(loc: Callable) -> String:  # ô gần hero nhất hợp điều kiện
 	for q: Dictionary in tw._plots:
 		var id: String = q.id
 		if loc.call(id) and Tribe.affordable(id):
-			var m := tw.plot_pos(id).distance_to(world.player.global_position)
+			var m := tw.plot_pos(id).distance_to(world.player.global_position) - (1.5 if id == String(goal.get("plot", "")) else 0.0)  # đang chỉ ô nào thì giữ ô đó, đỡ nhảy qua lại khi hai ô cách đều
 			if m < md: md = m; near = id
 	return near
 

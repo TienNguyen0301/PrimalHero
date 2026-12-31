@@ -114,8 +114,12 @@ func _nhuong() -> void:
 	ok(_ke(22) == "ban", "hôm sau mới nhắc")
 
 func _thiet_yeu() -> void:  # Alpha: công trình thiết yếu đang hỏng thì hoãn câu nâng Kho, không mất lượt nhắc
-	for id: String in ["fence", "tower", "spire", "bronze"]:
+	for id: String in ["fence", "tower", "spire"]:
 		ok(await _sang(CHAT.merged({id: 1}), [id]) == "" and not Tribe.d().flags.has("goi_kho") and not Tribe.d().flags.has("goi_bao"), "%s hỏng: hoãn câu Kho, không ghi là đã nhắc" % id)
+	ok(await _sang(CHAT.merged({"bronze": 1}), ["bronze"]) == "kho", "Tháp đồng hỏng nhưng lưng Rùa không có ô (cất tạm, không sửa được): vẫn nhắc Kho")
+	var con := Beast.id(); await _sang(CHAT.merged({"spire": 1, "bronze": 1}), ["spire"]); var tren_rua := Tribe.thiet_yeu_hong(); Tribe.d()["beast"] = "mammoth"
+	ok(tren_rua and Beast.id() == "mammoth" and not Tribe.thiet_yeu_hong(), "đổi sang Ma Mút không có ô Đài pha lê: thôi tính là thiết yếu hỏng")
+	Tribe.st("bronze").broken = true; Tribe.d()["beast"] = "dragon"; ok(Tribe.thiet_yeu_hong(), "con có ô thì tính lại"); Tribe.d()["beast"] = con
 	ok(await _sang(CHAT.merged({"bench": 1}, true), ["bench"]) == "", "bàn cấp 1 hỏng (không đáng nhắc bàn): vẫn hoãn câu Kho")
 	ok(await _sang(CHAT, ["fence"]) == "" and _chuoi(21, 30) == [], "rào còn hỏng nhiều sáng: chưa nhắc Kho")
 	Tribe.st("fence").broken = false; var l := _chuoi(31, 50)
