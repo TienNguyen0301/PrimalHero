@@ -41,6 +41,13 @@ static func skill(w: World, sid: String, p: Vector3, r: float) -> void:  # kỹ 
 static func trait_fx(w: World, id: String, p: Vector3) -> void:  # thẻ nét vừa phát huy
 	var f := _fx(w)
 	if f: f.trait_mark(id, p)
+static func armor(e: Enemy) -> void:  # con đang mang giáp đá: vành khiên xám quanh chân, vỡ giáp là mất
+	if not on() or not is_instance_valid(e) or e.has_meta("fx_armor"): return
+	var f := _foe(e)
+	if f: f.armor_ring(e)
+static func stomp(e: Enemy) -> void:  # con to đặt chân: bụi và đất nứt nhẹ
+	var f := _foe(e)
+	if f: f.stomp(e)
 static func death(e: Enemy) -> void:
 	var f := _foe(e)
 	if f: f.death(e)

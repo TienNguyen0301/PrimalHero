@@ -43,6 +43,7 @@ var _base: float = 1.0
 var _brood: int = 0  # đã gọi con mấy lần
 # --- B4X: giáp đá và choáng (chủ: Combat) ---
 signal crashed(col: Object, p: Vector3)  # con húc đâm vào vật cứng
+const PLATE_TINT := Color(0.42, 0.46, 0.62)
 const PLATE := 0.15        # còn giáp thì đòn thường chỉ còn chừng này
 const ROCK_WINDUP := 0.9   # con giáp đá gồng lâu hơn để người mới kịp né
 const CRASH_STUN := 2.0    # húc vào vật cứng thì choáng chừng này giây
@@ -66,13 +67,17 @@ func _armor() -> void:  # giáp đá: đòn thường cản, và con biết húc
 		var q := m.get_aabb(); var t := Transform3D.IDENTITY; var x: Node3D = m
 		while x != _model: t = x.transform * t; x = x.get_parent() as Node3D
 		q = t * q; box = q if first else box.merge(q); first = false
+	Juice.armor(self)
 	# hai phiến trên lưng, một tấm trên trán: nhìn từ góc máy cao là thấy ngay con này khác
 	var h := box.end.y; var w := box.size.x; var c := box.get_center()
 	for q: Array in [["env_rock_wall", Vector3(c.x, h * 0.66, c.z - box.size.z * 0.16), Vector3(w * 1.0, h * 0.42, box.size.z * 0.34), Vector3(-0.25, 0.0, 0.0)], ["env_rock_small", Vector3(c.x, h * 0.82, c.z + box.size.z * 0.06), Vector3(w * 0.75, h * 0.36, box.size.z * 0.24), Vector3(0.0, 0.7, 0.0)], ["env_rock_small", Vector3(c.x, h * 0.74, box.end.z - box.size.z * 0.14), Vector3(w * 0.62, h * 0.26, box.size.z * 0.18), Vector3(0.35, 2.1, 0.0)]]:
-		var r: Node3D = Data.model("env", q[0]).instantiate(); Toon.apply(r, false, 0.9); var rb := AABB(); var one := true
+		var r: Node3D = Data.model("env", q[0]).instantiate(); Toon.apply(r, Juice.on(), 0.9); var rb := AABB(); var one := true
 		for m: MeshInstance3D in r.find_children("*", "MeshInstance3D", true, false):
 			var b := m.transform * m.get_aabb(); rb = b if one else rb.merge(b); one = false
 		var sc := Vector3(q[2].x / maxf(0.01, rb.size.x), q[2].y / maxf(0.01, rb.size.y), q[2].z / maxf(0.01, rb.size.z))
+		if Juice.on():  # đá giáp sẫm màu xanh đen: khác hẳn đá trang trí sẵn có trên lưng lợn
+			for m: MeshInstance3D in r.find_children("*", "MeshInstance3D", true, false):
+				for si in m.mesh.get_surface_count(): (m.get_active_material(si) as ShaderMaterial).set_shader_parameter("tint", PLATE_TINT)
 		var pivot := Node3D.new(); pivot.position = q[1]; pivot.rotation = q[3]; _model.add_child(pivot); pivot.add_child(r); r.scale = sc; r.position = -rb.get_center() * sc; _plates.append(pivot)
 
 func _on_chip() -> void: Juice.chip(self, global_position + Vector3.UP * mid)
@@ -95,8 +100,9 @@ func _crash(col: Object, p: Vector3) -> void:  # húc vào vật cứng: mẻ m�
 		rock -= 1; Juice.crash(self, p)
 		if rock == 0:
 			health.plate = 1.0; health.hold = false
+			Juice.rock_break(self)  # juice lấy các phiến mà ném ra; tắt juice thì còn nguyên để dọn ở dòng dưới
 			for r in _plates: r.queue_free()
-			_plates.clear(); Juice.rock_break(self)
+			_plates.clear()
 	else: Juice.crash(self, p)
 	stagger(CRASH_STUN); crashed.emit(col, p)
 
@@ -176,6 +182,12 @@ func _turn(d: Vector3, dt: float, k: float = 8.0) -> void:
 	if d.length_squared() > 0.0001:
 		_yaw = lerp_angle(_yaw, atan2(d.x, d.z), 1.0 - exp(-k * dt))
 
+var _crouched: bool = false
+func _crouch() -> void:  # sắp ra đòn: thân ép xuống, chồm ngửa ra sau rồi mới bung. Không cần tiếng vẫn thấy
+	var k := smoothstep(0.0, 0.6, 1.0 - _t / maxf(0.05, _windup())) if state == St.WINDUP else 0.0
+	_crouched = k > 0.0; _model.scale = Vector3(1.0 + 0.16 * k, 1.0 - 0.26 * k, 1.0 - 0.06 * k) * _base
+	if state != St.DEAD: _model.rotation.x = -0.20 * k
+
 func _physics_process(dt: float) -> void:
 	if _flash > 0.0:
 		var soft := B4x.on("juice")  # đòn đọc được: chớp ngắn hơn; màu và độ nhạt do Juice.calm lo
@@ -185,9 +197,11 @@ func _physics_process(dt: float) -> void:
 	if _sum > 0:
 		_sum_t -= dt
 		if _sum_t <= 0.0:
-			world.vfx.number(global_position + Vector3.UP * (mid * 2.0 + 0.5), _sum, Color("#ffd35a") if _sum_crit else Color("#fff4dc"), false, _sum_crit); _sum = 0; _sum_crit = false
+			var read := Juice.on(); var cold := read and health.plate < 1.0; var big := _sum_crit or (read and health.stun_k > 1.0)
+			world.vfx.number(global_position + Vector3.UP * (mid * 2.0 + 0.5), _sum, Color("#aab0ba") if cold else (Color("#ffd35a") if big else Color("#fff4dc")), cold, big); _sum = 0; _sum_crit = false
 	if _punch > 0.0:
 		_punch = maxf(0.0, _punch - dt * 6.5); var q := sin(_punch * PI) * 0.28; _model.scale = Vector3(1.0 + q, 1.0 - q, 1.0 + q) * _base
+	if _crouched or (state == St.WINDUP and Juice.on()): _crouch()
 	if state == St.DEAD:
 		_t += dt
 		if _fling != Vector3.ZERO:  # văng một vòng cung rồi tan thành khói

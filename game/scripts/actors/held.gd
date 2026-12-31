@@ -17,6 +17,7 @@ const SIDE := Vector3.LEFT  # bên tay phải của hero
 var player: Player
 var mats: Array[ShaderMaterial] = []
 var demo: float = -1.0       # màn Nhân vật: tự diễn động tác
+var charge: float = 0.0      # B4x juice: đứng yên tích lực lao, 0..1 (FxReady đặt): đưa lao ra sau cao hơn
 var _at := {}                # "L"/"R" -> BoneAttachment3D
 var _own := {}               # mã vũ khí -> {o, key, kind, str}
 var _main: String = ""
@@ -119,6 +120,7 @@ func _process(dt: float) -> void:
 			_load = clampf(1.0 - left / maxf(0.3, Progress.weapon_cd(_id)), 0.0, 1.0)
 		elif _id.begins_with("job:"): _jt += dt  # xong việc: hạ rìu xuống rồi mới cầm lại vũ khí
 		else: _id = _main; _draw = move_toward(_draw, 0.0, dt * 5.0)
+		if charge > 0.01 and _after <= 0.0 and c._wind < 0.0 and not _busy() and _own[_main].kind == "spear": _id = _main; want = 1.0; _draw = maxf(_draw, charge)  # đang tích lực: giơ lao sẵn dù chưa có quái
 		if player._cast > 0.0 or player.health.dead: want = 0.0; fast = 14.0
 	var was := active; _w = move_toward(_w, want, dt * fast)
 	if _w <= 0.001:
@@ -167,7 +169,7 @@ func _process_modification() -> void:
 		"sling": yaw = -0.62; pitch = -0.05 * d
 		"xbow": yaw = -0.30; pitch = 0.06 - 0.16 * kick
 		"blow": pitch = 0.22 * (1.0 - fo) if shot else -0.16 * d
-		"spear": yaw = lerpf(0.75, 0.2, fo) if shot else -0.75 * d; pitch = 0.30 * (1.0 - fo * 0.7) if shot else -0.16 * d
+		"spear": yaw = lerpf(0.75, 0.2, fo) if shot else -0.75 * d - 0.25 * charge; pitch = 0.30 * (1.0 - fo * 0.7) if shot else -0.16 * d - 0.20 * charge
 		"axe": yaw = lerpf(0.4, 0.1, fo) if shot else -0.35 * d; pitch = 0.36 * (1.0 - fo * 0.7) if shot else -0.22 * d
 		"rang": yaw = lerpf(1.0, 0.4, fo) if shot else -1.1 * d; pitch = 0.10
 		"chop":
@@ -192,7 +194,9 @@ func _process_modification() -> void:
 			var y := FWD + UP * (0.10 * d - 0.05); bs = _frame(y, SIDE); var mouth := sk.get_bone_global_pose(_b.Neck).origin + UP * 0.12 * k + FWD * (0.20 + 0.05 * kick) * k; o = mouth + y.normalized() * 0.44 * s
 			_place(Transform3D(bs.scaled(Vector3.ONE * s), o)); _reach(sk, "Right", mouth + y * 0.13 * k - UP * 0.03, Vector3(-0.8, -0.6, 0)); _reach(sk, "Left", mouth + y * 0.38 * k - UP * 0.03, Vector3(0.8, -0.6, 0)); _mark(sk, mouth + y.normalized() * 1.1 * s)
 		"spear":
-			var h := ra + UP * 0.24 * k + SIDE * 0.10 * k - FWD * 0.26 * k * d if not shot else ra + (UP * lerpf(0.22, -0.30, fo) + FWD * lerpf(0.52, 0.30, fo) - SIDE * 0.10 * fo) * k; var y := FWD + UP * (0.16 * d); o = h; bs = _frame(y, SIDE)
+			var h := ra + UP * 0.24 * k + SIDE * 0.10 * k - FWD * 0.26 * k * d if not shot else ra + (UP * lerpf(0.22, -0.30, fo) + FWD * lerpf(0.52, 0.30, fo) - SIDE * 0.10 * fo) * k; var y := FWD + UP * (0.16 * d + (0.30 * charge if not shot else 0.0))
+			if not shot: h += (UP * 0.18 - FWD * 0.16) * k * charge
+			o = h; bs = _frame(y, SIDE)
 			_place(Transform3D(bs.scaled(Vector3.ONE * s), o)); _reach(sk, "Right", h, Vector3(-0.7, -0.2, -0.7)); _reach(sk, "Left", la + (FWD * lerpf(0.35, 0.60, d) + UP * 0.10) * k if not shot else la + (Vector3(0.18, -0.35, -0.15) * k), Vector3(0.6, -0.7, 0)); _mark(sk, ra + FWD * 0.5 * k + UP * 0.2 * k)
 		"axe":
 			var h := ra + (SIDE * 0.14 + UP * lerpf(0.12, 0.40, d) - FWD * 0.20 * d + FWD * 0.15 * (1.0 - d)) * k if not shot else ra + (FWD * lerpf(0.55, 0.32, fo) + UP * lerpf(0.10, -0.42, fo) - SIDE * 0.14 * fo) * k; var y := UP * lerpf(1.0, 0.55, d) - FWD * 0.85 * d; o = h; bs = _frame(y, FWD.cross(y))

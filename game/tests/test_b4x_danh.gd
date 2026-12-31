@@ -103,6 +103,9 @@ func _dem() -> void:
 	w.enemies.erase(a); w.enemies.erase(b); a.queue_free(); b.queue_free(); p.combat.set_physics_process(true)
 	var q := NightEnemy.new(); q.setup("rock_lizard", tw, Vector3.ZERO); q.setup_gate("W", Vector3(-6, 0, 0), Vector3(-1, 0, 0)); tw.back.add_child(q); q.state = Enemy.St.CHASE
 	q._move(Vector3.RIGHT, 2.0, 0.016); var v0 := q.velocity.length(); q.drag = 0.5; q._move(Vector3.RIGHT, 2.0, 0.016); ok(is_equal_approx(q.velocity.length(), v0 * 0.5) and v0 > 1.0, "đêm: drag 0,5 thì quái đi chậm nửa (%.2f -> %.2f)" % [v0, q.velocity.length()]); q.queue_free()
+	var to := NightEnemy.new(); to.setup("rock_lizard", tw, Vector3.ZERO); to.setup_gate("W", Vector3(-6, 0, 0), Vector3(-1, 0, 0)); tw.back.add_child(to)
+	var thuong := to._model.scale.x; to._model.scale *= 1.3; to._climb = 0.0; to.collision_layer = 4; to.state = Enemy.St.CHASE; await sec(0.1); to.knock(p.global_position, 1.0); await sec(0.4)
+	ok(to.big and is_equal_approx(to._model.scale.x, thuong * 1.3), "đêm: con to ăn đòn xong vẫn to (%.2f, thường %.2f)" % [to._model.scale.x, thuong]); to.queue_free()
 
 # --- thế đánh ---
 func _chay_vong(e: Enemy, s: float, pat: Array = []) -> Array:  # chạy vòng quanh con quái ở 4 m; pat = [đứng, chạy] giây, rỗng = chạy suốt

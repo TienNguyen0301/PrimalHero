@@ -3,6 +3,9 @@ extends Node3D
 class Chuyen extends Node:
 	var goi: Array = []
 	func on_strong_hit(p: Vector3, r: float) -> void: goi.append([p, r])
+class Dem extends Nums:  # không màn hình thì MultiMesh không giữ dữ liệu: ghi lại lời gọi để soi cỡ và màu số
+	var cuoi: Array = []
+	func add(_t: String, _p: Vector3, c: Color, font: int, _pop: float, _life: float) -> void: cuoi = [font, c]
 class San extends World:
 	var story: Node  # TurtleWorld thật cũng có biến này
 
@@ -20,7 +23,7 @@ func _ready() -> void:
 	w.player = Player.new(); w.player.setup(w, "roc"); w.add_child(w.player); w.player.health.immune = true; w.player.combat.set_physics_process(false)
 	e = _quai(Vector3(0, 0, -3))
 	await wait(0.3)
-	await _im(); Juice.khong_man = true; await _tat(); await _ro(); await _choang(); await _tran(); await _the_dung(); await _bao_don(); await _chuyen()
+	await _im(); Juice.khong_man = true; await _tat(); await _ro(); await _choang(); await _tran(); await _the_dung(); await _bao_don(); await _chuyen(); await _khong_chu()
 	DirAccess.remove_absolute("user://b4x_vfx.json"); print("B4X_VFX: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func wait(s: float) -> void: await get_tree().create_timer(s).timeout
@@ -131,3 +134,56 @@ func _chuyen() -> void:
 	c.goi.clear(); Progress.s.weapons = {"spear": 1}; Progress.s.load = {"stone": "spear", "b1": "", "b2": ""}; Progress._fit()
 	SkillFx.cast(w, "javelins"); await wait(3.0); ok(c.goi.size() >= 1, "Rừng lao chạm đất: báo chuyện (%d cây)" % c.goi.size())
 	w.story = null; SkillFx.cast(w, "javelins"); await wait(3.0); ok(true, "không có chuyện thì không lỗi")
+
+func _nghieng() -> float: return w.player._model.rotation.x
+func _khong_chu() -> void:  # không đọc chữ vẫn hiểu: sỏi nảy, vòng tích, vỡ vòng, ba trạng thái giáp, lấy đà, bụi tròn, lao cắm
+	await wait(2.0); Progress.s.weapons = {"spear": 1}; Progress.s.load = {"stone": "spear", "b1": "", "b2": ""}; Progress._fit()
+	var f: FxLayer = FxLayer.of(w); w.vfx._gs.clear(); w.vfx._ln.clear()
+	Juice.ping(Vector3(0, 1, -2)); ok(w.vfx._gs.size() == 1 and w.vfx._ln.size() >= 6, "sỏi nảy vào vật cứng: một viên văng ngược và tia trắng (%d đá, %d tia)" % [w.vfx._gs.size(), w.vfx._ln.size()])
+	ok(w.vfx._gs.size() == 1 and (w.vfx._gs[0][1] as Vector3).dot(w.player.global_position - Vector3(0, 0, -2)) > 0.0, "viên sỏi nảy về phía người ném")
+	for i in 6: Juice.ready(w.player, "still", 0.6); await get_tree().process_frame
+	var r: FxReady = f._ready_node
+	ok(r._pad.visible and float(r._pm.get_shader_parameter("solid")) == 8.0 and is_equal_approx(float(r._pm.get_shader_parameter("t")), 0.6), "đứng tích lao: vòng dưới chân đầy đúng theo vạch")
+	for i in 12: Juice.ready(w.player, "still", 1.0); await get_tree().physics_frame
+	ok(w.player.lean == 1.0 and w.player._held.charge == 1.0 and _nghieng() < -0.15, "tích lao: người ngả ra sau lấy đà (%.2f)" % _nghieng())
+	var vo := r.broke; w.vfx._gs.clear(); w.player.velocity = Vector3(3, 0, 0); r._process(0.016)
+	ok(r.broke == vo + 1 and not r.visible and w.vfx._gs.size() >= 6 and w.player.lean == 0.0 and w.player._held.charge == 0.0, "bỏ chạy giữa chừng: vòng vỡ vụn, thôi ngả người")
+	w.player.velocity = Vector3.ZERO; await wait(0.5); ok(_nghieng() == 0.0, "thân đứng thẳng lại (%.3f)" % _nghieng())
+	Juice.ready(w.player, "still", 0.1); w.player.velocity = Vector3(3, 0, 0); r._process(0.016); ok(r.broke == vo + 1, "mới nhúc nhích tích được tí thì không vỡ"); w.player.velocity = Vector3.ZERO
+	w.player.velocity = Vector3(4, 0, 0); w.player.move_input = Vector2(1, 0); Juice.ready(w.player, "run", 0.8)
+	ok(r.visible and not r._pad.visible and r._mm.visible_instance_count == FxReady.N and w.player.lean == 0.0, "Ná đang chạy: vệt gió và mũi mác, không vòng, không ngả người")
+	w.player.velocity = Vector3.ZERO; w.player.move_input = Vector2.ZERO; await wait(0.07); r._process(0.016); ok(not r.visible, "đứng lại là vệt gió tắt ngay")
+
+	var a := _quai(Vector3(6, 0, 4)); var b: Enemy = w.spawn("wild_boar", Vector3(10, 0, 4)); b.set_physics_process(false); b.health.max_hp = 999999; b.health.hp = 999999; await get_tree().process_frame
+	var chung: ShaderMaterial = null
+	var da: Node3D = Data.model("env", "env_rock_small").instantiate(); add_child(da); var dm: Array[ShaderMaterial] = Toon.apply(da); chung = dm[0]
+	b.give_rock(1)
+	var so := Dem.new(); w.vfx.add_child(so); var that: Nums = w.vfx.nums; w.vfx.nums = so
+	var sam := func(o: Node) -> bool: return (o.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_active_material(0).get_shader_parameter("tint") == Enemy.PLATE_TINT
+	ok(b.has_meta("fx_armor") and b._plates.size() == 3 and b._plates.all(sam), "giáp đá: có vành khiên dưới chân, phiến đá sẫm màu")
+	ok(chung.get_shader_parameter("tint") != Enemy.PLATE_TINT, "không nhuộm lây đá ngoài bản đồ"); da.queue_free()
+	await wait(1.0); b.health.hit(100, 1.0, 1.0, false); await wait(0.12); b._physics_process(0.1)
+	ok(so.cuoi.size() == 2 and so.cuoi[0] == 40 and absf(so.cuoi[1].r - so.cuoi[1].b) < 0.1, "đánh vào giáp: số nhỏ và xám %s" % [so.cuoi])
+	var vanh: Node = b.get_meta("fx_armor"); var cac: Array = b._plates.duplicate(); b._crash(null, b.global_position + Vector3(1, 0, 0)); await get_tree().process_frame
+	ok(b.rock == 0 and not is_instance_valid(vanh) and b._plates.is_empty() and cac.all(func(o: Node) -> bool: return is_instance_valid(o) and o.get_parent() == f), "vỡ giáp: vành mất, chính các phiến đá bay ra khỏi lưng")
+	ok(_vong(b).size() == 1, "vỡ giáp xong choáng có sao")
+	b._sum = 0; b.health.hit(100, 1.0, 1.0, false); b._sum_t = 0.0; b._physics_process(0.01)
+	ok(so.cuoi[0] == 76, "đòn lúc choáng: số to (%d)" % so.cuoi[0]); w.vfx.nums = that; so.queue_free()
+	await wait(3.6); ok(cac.all(func(o: Variant) -> bool: return not is_instance_valid(o)), "phiến đá nằm một lúc rồi tan, không rò node")
+
+	var goc: float = a._model.scale.y; a._go(Enemy.St.WINDUP, a._windup() * 0.2); a._crouch()
+	ok(a._model.scale.y < goc * 0.85 and a._model.scale.x > goc and a._model.rotation.x < -0.1, "sắp ra đòn: thân ép xuống, ngửa ra sau")
+	a._go(Enemy.St.RECOVER, 1.0); a._crouch(); ok(is_equal_approx(a._model.scale.y, goc) and a._model.rotation.x == 0.0, "đòn xong thân trở lại")
+
+	var nb: int = f._ds.size(); var nl: int = w.vfx._ln.size(); Juice.stomp(a)
+	ok(f._ds.size() - nb >= 5 and w.vfx._ln.size() == nl, "con to đặt chân: cụm bụi tròn, không dùng vệt đầu cụt")
+	for i in 100: f.dust(Vector3.ZERO, Vector3.ZERO, 0.3, 0.5, Color.WHITE)
+	ok(f._ds.size() == FxLayer.DUSTS, "bụi có trần (%d)" % f._ds.size())
+
+	var vach := StaticBody3D.new(); vach.collision_layer = 1; var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = Vector3(4, 2, 1); cs.shape = bx; vach.add_child(cs); w.root.add_child(vach); vach.global_position = Vector3(0, 1, -12)
+	await get_tree().physics_frame; await get_tree().physics_frame
+	var i0 := f._spi; f.stick(Vector3(0, 0, -12), Vector3(0, 0, -1), Progress.weapon_shot("spear"), 0.1, 2.0, false); var s: Dictionary = f._spears[i0]
+	ok((s.p as Vector3).z > -11.1, "lao trúng vách: cắm ngoài mặt vách, không chìm vào trong (z %.2f)" % (s.p as Vector3).z)
+	s.t = 1.0; f._place_spear(s); var o3: Node3D = s.o; var mui := o3.global_transform * Vector3(0, 0.66, 0)
+	ok(mui.y < 0.0 and mui.y > -0.3 and o3.global_position.y > 0.4, "chỉ mũi lao ngập đất, cán còn trên mặt (mũi %.2f, gốc %.2f)" % [mui.y, o3.global_position.y])
+	vach.queue_free()
