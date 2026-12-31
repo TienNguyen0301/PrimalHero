@@ -706,7 +706,9 @@ func _slide(dt: float, p: Vector3) -> void:
 		slide.next = 0.45; var n: int = slide.n; slide.n = n + 1
 		var home := tw.shell.tail() - p; home.y = 0.0; var d := home.normalized() if home.length() > 1.0 else Vector3.BACK; var side := Vector3(-d.z, 0, d.x)
 		if n % 2 == 0: _rock_mark(p)  # đúng chỗ đang đứng: đứng ì là trúng, chạy là thoát
-		else: _rock_mark(p + d * _rng.randf_range(3.0, 6.0) + side * (2.7 if n % 4 == 1 else -2.7))  # hai bên đường về
+		else:  # hai bên đường về, không bao giờ bít lối: chạy theo đường là lọt giữa
+			var way := tw.guide.path(p, tw.shell.tail() + Vector3(-1.0, 0, 2.0)); var q := p + d * _rng.randf_range(3.0, 6.0) + side * (2.7 if n % 4 == 1 else -2.7)
+			if range(maxi(0, way.size() - 1)).all(func(i: int) -> bool: return _to_seg(q, way[i], way[i + 1]) > 2.0): _rock_mark(q)
 		tw.shake(0.12)
 	for q: Array in (slide.marks as Array).duplicate():
 		q[1] -= dt
@@ -719,6 +721,10 @@ func _slide(dt: float, p: Vector3) -> void:
 		if Vector2(pl.global_position.x - at.x, pl.global_position.z - at.z).length() < 1.3 and not pl.health.immune and pl.health.hp > 1:
 			slide.hits += 1; pl.health.hit(minf(pl.health.max_hp * 0.07, pl.health.hp - 1), 1.0, 1.0, false)  # đau nhẹ, không bao giờ chết vì nó
 	if float(slide.t) >= float(slide.len) and (slide.marks as Array).is_empty(): slide = {}
+
+static func _to_seg(q: Vector3, a: Vector3, b: Vector3) -> float:  # khoảng cách trên mặt đất từ q tới đoạn a-b
+	var ab := Vector2(b.x - a.x, b.z - a.z); var aq := Vector2(q.x - a.x, q.z - a.z)
+	return (aq - ab * clampf(aq.dot(ab) / maxf(0.001, ab.length_squared()), 0.0, 1.0)).length()
 
 func _rock_mark(at: Vector3) -> void:
 	var m: Node3D = Data.model("env", "env_rock_small").instantiate(); add_child(m); Toon.apply(m, false, 0.9, false); m.position = at + Vector3.UP * 7.3; m.scale = Vector3.ONE * _rng.randf_range(0.9, 1.3); m.rotation.y = _rng.randf() * TAU

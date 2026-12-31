@@ -21,23 +21,30 @@ func _ngay(d: int) -> void:
 		if String(s.type) in ["lure", "break"]:
 			if not tw.terrain.find(s.into).is_empty(): dich.append(["đứng dụ " + s.id, tw.story._stand(s, tw.terrain.find(s.into))])
 			for q: Vector3 in StoryDay._spots(s, "from"): dich.append(["chỗ lợn " + s.id, q])
-		elif s.has("at") and String(s.get("scene", "")) == "":
+		elif s.has("at") and String(s.get("scene", "")) == "" and String(s.get("look", "")) != "ember":  # mảnh ấm nằm trong đá, kiểm sau khi nứt
 			for q: Vector3 in StoryDay._spots(s): dich.append([s.id, q])
 	var trong := dich.filter(func(q: Array) -> bool: return tw.terrain.inside(q[1], 0.45))
 	ok(trong.is_empty(), "ngày %d: không điểm việc hay chỗ sinh quái nào nằm trong khối %s" % [d, trong])
 	for q: Dictionary in tw._nodes:
-		dich.append(["mỏ %s" % [q.p], q.p])
+		if not _trong_hoc(q.p): dich.append(["mỏ %s" % [q.p], q.p])
 	for c: Dictionary in tw._clusters: dich.append(["cụm %s" % [c.c], c.c])
 	var sinh := tw.enemies.filter(func(e: Enemy) -> bool: return tw.terrain.inside(e.global_position, float(e.def.radius) * 0.6))
 	ok(sinh.is_empty(), "ngày %d: không quái nào đang đứng trong khối (%d con)" % [d, tw.enemies.size()])
+	if d == 2: ok(tw.guide.path(nha, Vector3(-23, 0, -14.3))[-1].distance_to(Vector3(-23, 0, -14.3)) > 2.0 if not tw.guide.path(nha, Vector3(-23, 0, -14.3)).is_empty() else true, "hốc bí mật: chưa phá vách thì mỏ đá nằm kín")
+	for q: Vector3 in [Vector3(-23, 0, -14.3)] if d == 2 else []: ok(tw._nodes.any(func(n_: Dictionary) -> bool: return n_.p.distance_to(q) < 0.5), "mỏ trong hốc có thật")
 	_toi(d, "nguyên", nha, dich)
 	_rong(d, "nguyên", nha)
 	for o: Dictionary in tw.terrain.blocks.duplicate():
 		if o.type == "wall": tw.terrain.break_wall(o.id)
 		elif o.type == "log": tw.terrain.drop_log(o.id)
+		elif o.id == "boulder": tw.terrain.split(o.id)
 	await sec(1.2)
+	if d == 1: dich.append(["mảnh ấm", Vector3(-4, 0, 0)]); ok(tw.terrain.find("boulder").is_empty() and not tw.terrain.inside(Vector3(-4, 0, 0), 0.6), "đá nứt đôi: giữa hai nửa đứng được")
+	if d == 2: dich.append(["mỏ trong hốc", Vector3(-23, 0, -14.3)])
 	_toi(d, "sau khi vỡ/đổ", nha, dich)
 	_rong(d, "sau khi vỡ/đổ", nha)
+
+func _trong_hoc(q: Vector3) -> bool: return q.x > -26.0 and q.x < -20.0 and q.z > -17.0 and q.z < -11.8  # sau vách nứt nhỏ
 
 func _toi(d: int, tt: String, tu: Vector3, dich: Array) -> void:
 	var hong: Array = []
@@ -54,7 +61,7 @@ func _rong(d: int, tt: String, tu: Vector3) -> void:  # lối ≥ 3,5 m: phình 
 		for i in range(-62, 98):
 			for j in range(-62, 98):
 				if tw.terrain.dist(o, Vector3(i * c, 0, j * c)) < 1.7: g.set_point_solid(Vector2i(i, j))
-	var chinh: Dictionary = {1: [Vector3(23, 0, 24), Vector3(7, 0, 7), Vector3(-4, 0, 6)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14)]}
+	var chinh: Dictionary = {1: [Vector3(23, 0, 24), Vector3(7, 0, 7), Vector3(-4, 0, 4)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14), Vector3(-7, 0, -20), Vector3(-22, 0, -24)]}
 	var hong: Array = []
 	for q: Vector3 in chinh[d]:
 		var a := Vector2i(roundi(tu.x / c), roundi(tu.z / c)); var b := Vector2i(roundi(q.x / c), roundi(q.z / c))
