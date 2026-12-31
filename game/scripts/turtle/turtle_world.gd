@@ -567,7 +567,6 @@ func leave() -> void:  # xuống đất
 		at = "hunt"; zone = "hunt"; root = hunt; _doze(true); solids = _hsol; _fades = _hfade; guide.org = Vector3(8, 0, 5); guide.build()
 		player.global_position = shell.tail() + Vector3(-1.0, 0, 2.9); player.combat.cancel(); player.set_mount(Tribe.mounted()); _leave_ok = true; _off = false; _off_t = 0.0; _snap_cam(); mood("day"); Audio.music("bgm_rung"); zone_changed.emit("hunt")
 		if new_day: cyc.start(DayCycle.P.DAY, float(def.sec) + Beast.day_more()); _warned = false; banner.emit(def.name, "Gom đồ rồi về trước khi chuông reo")
-		if new_day and not Tribe.d().flags.has("tip:save"): Tribe.d().flags["tip:save"] = true; hint.emit("Game lưu mỗi sáng: thoát giữa chuyến là làm lại từ sáng nay")
 		_busy = false)
 
 func board(carried: bool = false) -> void:  # lên rùa, cất đồ
