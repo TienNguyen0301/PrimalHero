@@ -261,7 +261,7 @@ func _make_bup(parent: Node3D, p: Vector3, who: String = "bup") -> void:
 	if parent == hunt: smooth(bup)
 
 func _trader(b: TurtleZones, p: Vector3) -> Node3D:  # quầy hàng một ngày và ông lái buôn đứng trước quầy
-	b.put("cur_stall", p + Vector3(0, 0, -1.5), 0.0, 1.0, 1.0); var o := Node3D.new(); hunt.add_child(o); o.position = p; var m: Node3D = Data.model("creatures", "npc_villager_b").instantiate(); o.add_child(m); m.position = Vector3(1.5, 0, -0.5); Toon.calm(Toon.apply(m, true))
+	b.put("cur_stall", p + Vector3(0, 0, -1.5), 0.0, 1.0, 1.0); var o := Node3D.new(); hunt.add_child(o); o.position = p; var m: Node3D = Data.model("creatures", "npc_villager_b").instantiate(); o.add_child(m); m.position = Vector3(1.5, 0, -0.5); b.wall(p + m.position, Vector3(0.8, 2, 0), 0.0); Toon.calm(Toon.apply(m, true))
 	for a: AnimationPlayer in m.find_children("*", "AnimationPlayer", true, false):
 		for n: String in a.get_animation_list():
 			if n.to_lower().contains("idle"): Toon.loops(a, [n]); a.play(n); break

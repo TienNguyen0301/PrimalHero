@@ -32,13 +32,11 @@ func pick() -> Dictionary:
 			return {"p": at * Vector3(1, 0, 1), "e": best} if best and bd > 5.5 and not best.def.get("boss", false) else {}
 		if Tribe.goi_today("goi_ban") and Tribe.broken("bench") and Tribe.affordable("bench"):  # sáng vừa nhắc sửa bàn mà đủ đồ: hôm đó chỉ bàn trước, không khoá gì
 			return {"p": tw.plot_pos("bench"), "plot": "bench", "text": "Sửa %s" % String(Tribe.bld("bench").name).to_lower()}
+		var fix := _gan(func(id: String) -> bool: return id in Tribe.THIET_YEU and Tribe.broken(id))  # thiết yếu hỏng mà đủ đồ: chỉ vào đó trước việc xây, nâng
+		if fix != "":
+			return {"p": tw.plot_pos(fix), "plot": fix, "text": "Sửa %s" % String(Tribe.bld(fix).name).to_lower()}
 		if Tribe.stage() >= 2:  # từ vùng 2 không ép thứ tự xây: chỉ ô mới mở hoặc đang hỏng gần nhất mà đủ đồ, việc nâng cấp để người chơi tự chọn
-			var near := ""; var md := 1e9
-			for q: Dictionary in tw._plots:
-				var id: String = q.id
-				if (Tribe.lv(id) == 0 or Tribe.broken(id)) and Tribe.affordable(id):
-					var m := tw.plot_pos(id).distance_to(p)
-					if m < md: md = m; near = id
+			var near := _gan(func(id: String) -> bool: return Tribe.lv(id) == 0 or Tribe.broken(id))
 			if near != "": return {"p": tw.plot_pos(near), "plot": near, "text": ("Sửa %s" if Tribe.broken(near) else "Xây %s") % String(Tribe.bld(near).name).to_lower()}
 		else:
 			for id: String in ["home", "lumber", "quarry", "tower", "fence", "store", "pen", "kitchen", "spire", "bench"] if Tribe.lv("bench") >= 3 else ["bench", "tower", "fence", "store", "home", "pen", "lumber", "quarry", "kitchen", "spire"]:
@@ -62,6 +60,15 @@ func pick() -> Dictionary:
 		"chest", "heart", "trader", "ruin": return {"p": tw.special_pos(g.type)}
 		"poi": return {"text": tw.def.get("after", "")}  # hết mục tiêu để chỉ (đã hỏng hoặc đi mất): chỉ còn lời nhắc
 	return {}
+
+func _gan(loc: Callable) -> String:  # ô gần hero nhất hợp điều kiện mà đủ đồ, "" nếu không có
+	var tw := world as TurtleWorld; var near := ""; var md := 1e9
+	for q: Dictionary in tw._plots:
+		var id: String = q.id
+		if loc.call(id) and Tribe.affordable(id):
+			var m := tw.plot_pos(id).distance_to(world.player.global_position) - (1.5 if id == String(goal.get("plot", "")) else 0.0)  # đang chỉ ô nào thì giữ ô đó, đỡ nhảy qua lại khi hai ô cách đều
+			if m < md: md = m; near = id
+	return near
 
 func _enemy(kind: String) -> Dictionary:  # hết quái cần hạ thì chỉ sang gỗ đá gần nhất trong lúc chờ bầy mới, không chỉ vào chính hero
 	var r := super("" if kind == "any" else kind)

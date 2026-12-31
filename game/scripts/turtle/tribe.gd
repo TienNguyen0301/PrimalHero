@@ -359,6 +359,8 @@ const GOI_CHUNG := 2    # hai lần nhắc bất kỳ, cách nhau ít nhất t�
 const GOI_TRAN := 2     # nhắc từng này lần mà vẫn thế thì thôi
 const GOI_LUC := 0.10   # bàn hỏng làm mất từ 10% lực chiến mới đáng nhắc
 const GOI_ID := {"goi_ban": "bench", "goi_kho": "store"}
+const THIET_YEU := ["fence", "tower", "spire", "bronze", "bench"]  # giữ làng qua đêm và giữ lực chiến: đang hỏng thì lo trước việc nâng cấp
+static func thiet_yeu_hong() -> bool: return THIET_YEU.any(func(id: String) -> bool: return lv(id) > 0 and broken(id) and Beast.room(Beast.id(), id))  # nhà cất tạm vì cự thú không có ô thì không sửa được, không tính
 static func _so(x: Variant) -> bool: return x is float or x is int
 static func _goi_q(key: String) -> Dictionary:  # lần nhắc trước; cờ thiếu hay sai kiểu thì coi như chưa nhắc, lần nhắc sau ghi đè lại cho đúng
 	var q: Variant = d().flags.get(key)
@@ -396,7 +398,7 @@ static func _goi_gan(key: String) -> bool:  # loại này vừa nhắc xong. Thu
 static func goi() -> String:  # gợi ý nên nói sáng nay, "" là không; bàn trước Kho, mỗi sáng nhiều nhất một
 	if day() <= 3 or GOI_ID.keys().any(_goi_gan): return ""
 	if _goi_rest("goi_ban") and bench_loss() >= GOI_LUC: return "goi_ban"
-	return "goi_kho" if _goi_rest("goi_kho") and cramped() else ""
+	return "goi_kho" if _goi_rest("goi_kho") and not thiet_yeu_hong() and cramped() else ""  # còn hỏng thì chỉ hoãn, không tính lượt
 static func goi_note(key: String) -> void:  # ghi đã nhắc; đã nâng cấp kể từ lần trước thì đếm lại từ đầu
 	var q := _goi_q(key); var at := lv(GOI_ID[key])
 	d().flags[key] = {"d": day(), "p": _goi_p(), "n": (int(q.n) if not q.is_empty() and int(q.lv) == at else 0) + 1, "lv": at}

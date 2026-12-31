@@ -102,12 +102,13 @@ func mass(id: String, l: Array, shadow: bool = false) -> void:  # nhiều bản 
 			for i in cells[k].size(): mm.set_instance_transform(i, cells[k][i] * own)
 			var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = q.get_surface_override_material(0); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; root.add_child(o)
 	src.free()
-func _all(ids: Array, at: Array, a: float, b: float) -> void:
+func _all(ids: Array, at: Array, a: float, b: float, col: float = 0.0) -> void:  # col > 0: mỗi vật có khối chặn bán kính col × cỡ của nó
 	var by: Dictionary = {}
 	for p: Vector3 in at:
 		var id: String = ids[rng.randi() % ids.size()]
 		if not by.has(id): by[id] = []
-		by[id].append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(a, b)), p))
+		var yaw := rng.randf() * TAU; var sc := rng.randf_range(a, b); by[id].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), p))
+		if col > 0.0: wall(p, Vector3(col * sc * 2.0, 2.5, 0), 0.0)
 	for id: String in by: mass(id, by[id])
 func _hedge(ids: Array, step: float, a: float, b: float, y: float) -> void:  # viền quanh vùng săn, chừa phía đường rùa đi
 	var at: Array = []
@@ -115,13 +116,14 @@ func _hedge(ids: Array, step: float, a: float, b: float, y: float) -> void:  # v
 		var p := Vector3(l[0], y, l[1]); var q := Vector3(l[2], y, l[3]); var n := int(p.distance_to(q) / step)
 		for i in n: at.append(p.lerp(q, (i + 0.5) / n) + Vector3(rng.randf_range(-0.6, 0.6), 0, rng.randf_range(-0.6, 0.6)))
 	_all(ids, at, a, b); _walls()
-func _strew(ids: Array, count: int, a: float, b: float) -> void:  # vài bụi thấp, đi xuyên qua được
+const BUI := 0.6  # bán kính chặn của bụi ở cỡ 1: hero đi sát mép lá, không lọt vào trong
+func _strew(ids: Array, count: int, a: float, b: float) -> void:  # vài bụi quanh rìa: to ngang hero nên phải chặn như cây, đi xuyên thì hero lọt thỏm bên trong
 	var at: Array = []; var t := 0
 	while at.size() < count and t < count * 30:
 		t += 1; var x := rng.randf_range(-28, 28); var z := rng.randf_range(-28, 28)
 		if path_dist(x, z) < 2.6 or not is_free(x, z, 0.9): continue
 		at.append(Vector3(x, 0, z)); keep(Vector3(x, 0, z), 0.8)
-	_all(ids, at, a, b)
+	_all(ids, at, a, b, BUI); root.set_meta("bui", at)
 
 var th: Dictionary = {}
 var cave: bool = false
@@ -133,7 +135,7 @@ func _work() -> void:  # cây và mỏ nhỏ dọc đường rùa đi, để dâ
 	for i in 8:
 		var job: String = jobs[i % jobs.size()]; var p := Vector3(float(Data.turtle.work.x[i % 2]) + 0.4, 0, 32.0 - float(Data.turtle.work.gap) * i)
 		if path_dist(p.x, p.z) < 1.0 or not is_free(p.x, p.z, 0.5): continue
-		var n := Harvest.make(self, "wood" if job == "lumber" else "stone", p, rng.randf() * TAU, 0.70 if job == "lumber" else 0.85, 0.0, cave); keep(p, 1.4); (w as TurtleWorld).work.append({"job": job, "p": p, "n": n, "who": null})
+		var n := Harvest.make(self, "wood" if job == "lumber" else "stone", p, rng.randf() * TAU, 0.70 if job == "lumber" else 0.85, 0.45 if job == "lumber" else 0.66, cave); keep(p, 1.4); (w as TurtleWorld).work.append({"job": job, "p": p, "n": n, "who": null})
 
 func _cave(day: Dictionary) -> void:  # hang tối: mỏ đá và cây trong hang tự sáng, soi lối đi
 	for q: Array in _ns: _lit.append(Vector3(q[1], q[2], 4.0 if q[0] == "stone" else 2.8))

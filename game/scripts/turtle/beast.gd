@@ -21,11 +21,12 @@ static func next() -> String:  # con sẽ gặp ở cuối vùng đang đi
 		if not owned(b): return b
 	return ""
 static func how(b: String) -> String: return "Hạ %s để mở" % Data.turtle.stages[int(BOSS[b]) - 1].boss
+static func room(b: String, id: String) -> bool:  # lưng con này có ô cho nhà đó không
+	return (Tribe.bld(id).get("open", "") not in (["won3", "won4", "gam"] if Tribe.stage() >= 2 else ["ch2", "won2", "won3", "won4", "gam"])) if b == "turtle" else of(b).plots.has(id)
 static func fits(b: String) -> Array[String]:  # những nhà đã xây mà lưng con này không có ô: cất tạm, công dụng vẫn giữ
-	var o: Array[String] = []; var big: bool = Tribe.stage() >= 2
+	var o: Array[String] = []
 	for q: Dictionary in Data.buildings.plots:
-		var has: bool = (Tribe.bld(q.id).get("open", "") not in (["won3", "won4", "gam"] if big else ["ch2", "won2", "won3", "won4", "gam"])) if b == "turtle" else of(b).plots.has(q.id)
-		if Tribe.lv(q.id) > 0 and not has: o.append(String(Tribe.bld(q.id).name))
+		if Tribe.lv(q.id) > 0 and not room(b, q.id): o.append(String(Tribe.bld(q.id).name))
 	return o
 
 # --- chỗ đặt nhà trên lưng ---
