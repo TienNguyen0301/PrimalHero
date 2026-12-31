@@ -1,7 +1,7 @@
 extends "res://tests/b4x_level.gd"
 ## Chạy trọn chuỗi ba ngày: cứu người, mảnh ấm, đá lở, hốc bí mật, lure trúng và hụt; đi vòng; hết giờ; đêm; bản lưu cũ.
 
-const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo"]}
+const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo", "_mui_goc"]}
 
 func _ready() -> void:  # tham số: 1 | 2 | 2b | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
 	var p_ := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
@@ -388,3 +388,15 @@ func _ket() -> void:  # lợn giáp đá bên kia suối: không tới được 
 	for e: Enemy in l: e.set_physics_process(true)
 	await dat(Vector3(25.5, 0, -6)); xong_noi(); await sec(1.0)
 	ok(l.all(func(e: Variant) -> bool: return not is_instance_valid(e) or e.health.dead or e.rock == 0 and e.has_meta("retired") and e.state == Enemy.St.IDLE), "bỏ bước dụ: đàn lợn rơi giáp và quay về")
+
+func _mui_goc() -> void:  # từ chỗ xuống đất chạy chéo tới bụi cỏ đầu tiên: mũi tên không được quay ngược khi lách góc
+	await ngay(1); tw.board(); await sec(1.0); await shut(); tw.leave(); await sec(1.5); await shut(); m.hud.set_process(false)
+	var lech := 0.0; var gan := 0
+	for i in 150:
+		tw.player.move_input = Vector2(-0.7, -0.7); await get_tree().physics_frame
+		var gd := tw.guide; var q := tw.player.seen()
+		if i > 20 and gd.goal.has("p"): lech = maxf(lech, absf(angle_difference(gd._yaw, atan2(gd.goal.p.x - q.x, gd.goal.p.z - q.z))))
+		if gd._arrow.visible and gd._home.visible and gd.home_m < 14.0: gan += 1
+	tw.player.move_input = Vector2.ZERO
+	ok(lech < 0.8, "chạy lách góc: mũi tên lệch hướng đích nhiều nhất %.2f" % lech)
+	ok(gan == 0, "còn quanh rùa thì chỉ một mũi tên (%d khung có hai)" % gan)

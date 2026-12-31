@@ -363,6 +363,7 @@ func _draw_names() -> void:  # tên và cấp trên đầu từng công trình; 
 		if u != "": o.y += 33.0; _names.draw_string_outline(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, 11, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, Color("#ff9a7a") if q[3] else Color("#ffd35a"))
 	_draw_why()
 func _draw_why() -> void:  # ô đất chưa dựng mà hôm nay làng cần: một dòng vì sao ngay trên ô, không chặn gì
+	why_box = Rect2()
 	if not Story.has() or not B4x.on("hud") or get_tree().get_first_node_in_group("thoai") != null: return  # đang nghe thoại thì không chen thêm chữ
 	if not _names.is_in_group("nhan_nha"): _names.add_to_group("nhan_nha")
 	var k := _names.size / get_viewport_rect().size

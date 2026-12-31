@@ -39,6 +39,8 @@ func avoid() -> Array[Rect2]:
 		out.append(Rect2(hud._hp.global_position, Vector2(600, 230)))
 		for c: Control in [hud._purse, hud._clock, hud._tent, hud.strip, hud._bag]:
 			if c and c.is_visible_in_tree(): out.append(c.get_global_rect())
+		out.append(hud.why_box)  # hình treo trên ô xây
+		if Notice.view and Notice.view.is_visible_in_tree(): out.append(Notice.view.rect())
 		if hud.goal and hud.goal.is_visible_in_tree():
 			var p := hud.goal.plate(); if p.size.x > 0.0: out.append(Rect2(hud.goal.global_position + p.position, p.size))
 	return out

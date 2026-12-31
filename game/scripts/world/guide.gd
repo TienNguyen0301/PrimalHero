@@ -202,6 +202,9 @@ func _process(dt: float) -> void:
 		_t = 0.3; goal = pick() if not pl.health.dead else {}
 		if goal.has("p"):
 			var r := path(p, goal.p); next = ahead(p, r) if r.size() > 2 else goal.p
+			if Vector2(next.x - p.x, next.z - p.z).length() < 2.2:  # lách góc: điểm ngắm sát quá thì hero vượt qua trước lần tính sau, mũi tên quay ngược
+				for q in r:
+					if Vector2(q.x - p.x, q.z - p.z).length() >= 2.2: next = q; break
 			dist = Vector2(goal.p.x - p.x, goal.p.z - p.z).length()
 			if r.size() > 12:  # xa thì báo độ dài đường đi thật
 				dist = maxf(dist, r.size() * CELL)
