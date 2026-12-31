@@ -299,8 +299,9 @@ func _lure(s: Dictionary, p: Vector3, dt: float) -> void:
 		_demo(dt); return
 	var was: Dictionary = _st.was
 	for e: Variant in (_st.foes as Array).duplicate():
-		if not is_instance_valid(e) or (e as Enemy).health.dead:  # bị giết trước khi húc vào: tính một lần hụt
-			(_st.foes as Array).erase(e); misses += 1
+		if not is_instance_valid(e) or (e as Enemy).health.dead:  # bị giết trước khi húc vào: cả tốp hết mới tính một lần hụt
+			(_st.foes as Array).erase(e)
+			if (_st.foes as Array).is_empty(): misses += 1
 			continue
 		var q: Enemy = e; var id := q.get_instance_id()
 		if was.get(id, -1) == Enemy.St.ATTACK and q.state != Enemy.St.ATTACK and int(_st.get("hit", 0)) != id: misses += 1
