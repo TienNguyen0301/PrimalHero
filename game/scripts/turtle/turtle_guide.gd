@@ -45,6 +45,9 @@ func pick() -> Dictionary:
 		return {"p": tw.exit_pos(), "text": "Xuống đất săn đồ"}
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}
+	if tw.story and not tw.story.done():  # ngày có chuyện: mũi tên theo bước đang làm
+		if tw.bag_n() >= Tribe.cap() and String(tw.story.now().type) == "gather": return {"text": "Bao đầy! Về %s cất đồ" % Beast.word()}
+		return tw.story.aim()
 	if tw.poi:  # thú, rương, đầu đàn không chiếm chỗ trong bao, nên đi trước cả câu nhắc bao đầy (mạch thì tự nhường)
 		var a := tw.poi.aim()
 		if not a.is_empty(): return a

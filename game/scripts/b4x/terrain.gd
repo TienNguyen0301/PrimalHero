@@ -1,0 +1,283 @@
+class_name Terrain
+extends RefCounted
+## Khối chắn khai trong story.json "map.blocks" (chủ: Level). Đất vẫn phẳng: vách, tường, nước chỉ là hình + khối chặn.
+## Loại có khối chặn: cliff, perch (vách liền, chặn cả đạn), wall (tường nứt phá được), water (nước sâu, lớp 16: chặn đi, không chặn đạn), boulder, log.
+## Loại chỉ để nhìn: stream, ford, step (nền bậc trên), posts (cọc cầu gãy).
+const WATER := 16          # lớp va chạm của nước sâu; hero và quái trên đất săn thêm bit này vào mask
+const DROP := 0.9          # giây thân gỗ đổ
+var tw: TurtleWorld
+var root: Node3D
+var blocks: Array = []     # mỗi khối chặn: {type, id, solid: Array, body, node, def}
+var _cliffs: SurfaceTool
+var _tops: SurfaceTool
+var _rocks: Array = []
+var _rng := RandomNumberGenerator.new()
+
+static var _mats: Dictionary = {}
+
+static func _v(a: Array) -> Vector3: return Vector3(float(a[0]), 0, float(a[1]))
+static func solid_type(t: String) -> bool: return t in ["cliff", "perch", "wall", "water", "boulder", "log"]
+
+## Chừa chỗ trước khi rải bụi, cỏ, mỏ: không để gì mọc đè lên vách, suối.
+func reserve(z: ZoneBuilder, list: Array) -> void:
+	for q: Dictionary in list:
+		if q.has("a"):
+			var a := _v(q.a); var b := _v(q.b); var w := float(q.get("w", q.get("t", 1.4))) * 0.5 + 0.7; var n := maxi(1, ceili(a.distance_to(b) / 1.2))
+			if String(q.type) != "step":
+				for i in n + 1: z.keep(a.lerp(b, float(i) / n), w)
+		elif q.has("p") and String(q.type) != "step": z.keep(_v(q.p), 2.2)
+
+func build(t: TurtleWorld, z: TurtleZones, list: Array) -> void:
+	tw = t; root = z.root; _rng.seed = 77
+	_cliffs = SurfaceTool.new(); _cliffs.begin(Mesh.PRIMITIVE_TRIANGLES); _tops = SurfaceTool.new(); _tops.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var made := false
+	for q: Dictionary in list:
+		match String(q.type):
+			"cliff": _cliff(q); made = true
+			"perch": _perch(q); made = true
+			"wall": _wall(q)
+			"water": _solid(q, _v(q.a), _v(q.b), float(q.w), WATER, null)
+			"stream": _water(q, false)
+			"ford": _water(q, true); _ford(z, q)
+			"boulder": _boulder(z, q)
+			"log": _log(q)
+			"step": _step(q)
+			"posts": _posts(q)
+	if made:
+		_cliffs.generate_normals(); _tops.generate_normals()
+		_mesh(root, _cliffs.commit(), _mat("cliff"), true); _mesh(root, _tops.commit(), _mat("moss"), false)
+	if not _rocks.is_empty(): z.mass("env_rock_wall", _rocks, false)
+	_cliffs = null; _tops = null; _rocks = []
+
+# ---------------- khối chặn ----------------
+func _body(p: Vector3, size: Vector3, yaw: float, layer: int) -> StaticBody3D:  # size.z == 0 → trụ tròn đường kính size.x, giống ZoneBuilder.wall
+	var b := StaticBody3D.new(); b.collision_layer = layer; b.collision_mask = 0; var c := CollisionShape3D.new()
+	if size.z == 0.0:
+		var s := CylinderShape3D.new(); s.radius = size.x * 0.5; s.height = size.y; c.shape = s
+	else:
+		var s := BoxShape3D.new(); s.size = size; c.shape = s
+	c.position.y = size.y * 0.5; b.add_child(c); root.add_child(b); b.position = p; b.rotation.y = yaw
+	return b
+func _add(q: Dictionary, p: Vector3, size: Vector3, yaw: float, layer: int, node: Node3D) -> Dictionary:
+	var s: Array = [p, size, yaw]; tw.solids.append(s)  # vào solids để mũi tên và quái tìm đường vòng
+	var o := {"type": String(q.type), "id": String(q.get("id", "")), "solid": s, "body": _body(p, size, yaw, layer), "node": node, "def": q}
+	blocks.append(o); return o
+func _solid(q: Dictionary, a: Vector3, b: Vector3, thick: float, layer: int, node: Node3D) -> Dictionary:
+	var d := b - a; return _add(q, (a + b) * 0.5, Vector3(d.length(), 2.5, thick), atan2(-d.z, d.x), layer, node)
+
+func find(id: String) -> Dictionary:
+	for o: Dictionary in blocks:
+		if o.id == id: return o
+	return {}
+func dist(o: Dictionary, p: Vector3) -> float:  # từ một điểm trên đất tới mép khối
+	var s: Array = o.solid; var d := p - (s[0] as Vector3); d.y = 0.0
+	if s[1].z == 0.0: return maxf(0.0, d.length() - s[1].x * 0.5)
+	d = d.rotated(Vector3.UP, -float(s[2]))
+	return Vector2(maxf(0.0, absf(d.x) - s[1].x * 0.5), maxf(0.0, absf(d.z) - s[1].z * 0.5)).length()
+func inside(p: Vector3, grow: float = 0.0) -> bool: return blocks.any(func(o: Dictionary) -> bool: return dist(o, p) <= grow)
+func by_body(col: Object) -> Dictionary:
+	for o: Dictionary in blocks:
+		if o.body == col: return o
+	return {}
+
+func _remove(o: Dictionary) -> void:  # gỡ khối: va chạm mất ngay trong khung này, lưới tìm đường dựng lại
+	blocks.erase(o)
+	for i in range(tw.solids.size() - 1, -1, -1):
+		if is_same(tw.solids[i], o.solid): tw.solids.remove_at(i)
+	(o.body as StaticBody3D).collision_layer = 0; o.body.queue_free()
+	if tw.at == "hunt": tw.guide.build()
+
+# ---------------- phá tường, đổ cầu ----------------
+func strong_hit(p: Vector3, r: float) -> String:  # đòn mạnh chạm gần tường nứt thì vỡ; trả mã tường vừa vỡ
+	for o: Dictionary in blocks:
+		if o.type == "wall" and dist(o, p) <= r + 0.4:
+			break_wall(o.id); return o.id
+	return ""
+
+func break_wall(id: String) -> bool:
+	var o := find(id)
+	if o.is_empty() or o.type != "wall": return false
+	var c: Vector3 = o.solid[0]; var half: float = o.solid[1].x * 0.5; var ax := Vector3.RIGHT.rotated(Vector3.UP, float(o.solid[2]))
+	if o.node: o.node.queue_free()
+	_remove(o)
+	for i in 5:
+		var at := c + ax * lerpf(-half, half, (i + 0.5) / 5.0)
+		tw.vfx.burst(at + Vector3.UP * 0.9, Color("#c2a476"), 12, 5.5); tw.vfx.burst(at + Vector3.UP * 0.3, Color("#8d8a8e"), 8, 3.0)
+	for s: float in [-1.0, 1.0]:  # đá vụn dạt hai bên lối, thấp, không chắn
+		for i in 2:
+			var n: Node3D = Data.model("env", "env_rock_small").instantiate(); root.add_child(n); Toon.apply(n, false, 0.8, false, Color(1.15, 1.0, 0.78)); n.position = c + ax * s * (half - 0.2 - i * 0.45) + Vector3(0, 0, _rng.randf_range(-0.7, 0.7)); n.rotation.y = _rng.randf() * TAU; n.scale = Vector3.ONE * _rng.randf_range(0.5, 0.75)
+	tw.shake(0.4); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.7); Audio.buzz(40)
+	return true
+
+func drop_log(id: String) -> bool:  # thân gỗ đổ ngang suối: khúc nước dưới cầu đi được
+	var o := find(id)
+	if o.is_empty() or o.type != "log": return false
+	var node: Node3D = o.node; var q: Dictionary = o.def
+	_remove(o)
+	var gap := find(String(q.get("open", "")))
+	if not gap.is_empty(): _remove(gap)
+	var dir := _v(q.get("fall", [0, -1])).normalized(); var axis := Vector3.UP.cross(dir).normalized(); var from := node.quaternion; var reach := float(q.get("len", 6.6)) / STAND
+	var done := func() -> void:
+		for i in 5: var at: Vector3 = node.position + dir * (1.0 + i * 1.3); tw.vfx.burst(at + Vector3.UP * 0.2, Color("#bfeee6"), 10, 4.0); tw.vfx.burst(at + Vector3.UP * 0.4, Color("#9a6a40"), 6, 3.0)
+		tw.shake(0.45); Audio.sfx("do_go", 1.0, 0.0); Audio.sfx("nuoc_ban", 0.9); Audio.buzz(45)
+	var t := node.create_tween(); t.tween_method(func(k: float) -> void: node.basis = Basis(Quaternion(axis, k * PI * 0.5) * from) * Basis.from_scale(Vector3(1.0, lerpf(1.0, reach, k), 1.0)); node.position.y = lerpf(0.0, -0.36, k), 0.0, 1.0, DROP).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); t.tween_callback(done)
+	Audio.sfx("chat_go", 1.0)
+	return true
+
+func shatter(id: String) -> void:  # tảng đá lớn nứt toác (hụt ba lần): vẫn đứng đó, chỉ văng mảnh cho thấy
+	var o := find(id)
+	if o.is_empty(): return
+	var c: Vector3 = o.solid[0]; tw.vfx.burst(c + Vector3.UP, Color("#8d8a8e"), 30, 7.0); tw.vfx.burst(c + Vector3.UP * 0.4, Color("#e8dcc4"), 14, 4.0); tw.shake(0.35); Audio.sfx("vo_da", 1.0)
+
+# ---------------- hình ----------------
+static func _tex(base: Color, bands: float, noise: float) -> ImageTexture:  # vân đá tự sinh: vệt ngang đậm nhạt + lấm tấm
+	var img := Image.create(32, 32, false, Image.FORMAT_RGB8); var r := RandomNumberGenerator.new(); r.seed = 9
+	var row := 0.0
+	for y in 32:
+		if y % 5 == 0: row = r.randf_range(-bands, bands)
+		for x in 32:
+			var k := 1.0 + row + r.randf_range(-noise, noise) - (bands * 2.2 if y % 5 == 0 else 0.0)
+			img.set_pixel(x, y, Color(clampf(base.r * k, 0, 1), clampf(base.g * k, 0, 1), clampf(base.b * k, 0, 1)))
+	return ImageTexture.create_from_image(img)
+static func _mat(k: String) -> ShaderMaterial:  # dùng shader toon sẵn có, không thêm shader mới
+	if not _mats.has(k):
+		var d: Array = {"cliff": [Color("#8a7a68"), 0.14, 0.07], "moss": [Color("#7d9445"), 0.02, 0.10], "wall": [Color("#c3b196"), 0.0, 0.16], "wall2": [Color("#a8937a"), 0.0, 0.16], "crack": [Color("#2b1d14"), 0.0, 0.02], "wood": [Color("#8a5a36"), 0.12, 0.08], "wood_end": [Color("#d8b27c"), 0.10, 0.05], "ledge": [Color("#93a056"), 0.0, 0.05]}[k]
+		var m := Toon.make(null, 0.0); m.set_shader_parameter("tex", _tex(d[0], d[1], d[2])); _mats[k] = m
+	return _mats[k]
+static func _mesh(parent: Node3D, mesh: Mesh, mat: Material, shadow: bool) -> MeshInstance3D:
+	var o := MeshInstance3D.new(); o.mesh = mesh; o.material_override = mat; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; parent.add_child(o); return o
+
+static func _quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, u: float, v: float) -> void:  # a-b mép dưới, d-c mép trên, nhìn từ ngoài vào theo chiều kim đồng hồ
+	for q: Array in [[a, Vector2(0, v)], [d, Vector2(0, 0)], [c, Vector2(u, 0)], [a, Vector2(0, v)], [c, Vector2(u, 0)], [b, Vector2(u, v)]]:
+		st.set_uv(q[1]); st.add_vertex(q[0])
+
+## Dải vách liền: các đốt chung đỉnh nên không hở khe; chân hơi xoè, đỉnh so le, mặt trên phủ rêu.
+func _ridge(a: Vector3, b: Vector3, thick: float, h: float) -> void:
+	var d := b - a; var len_ := d.length(); var ax := d / len_; var side := Vector3(-ax.z, 0, ax.x); var n := maxi(1, ceili(len_ / 1.15))
+	var sec: Array = []
+	for i in n + 1:
+		var p := a + ax * (len_ * i / n); var hh := h * _rng.randf_range(0.82, 1.18); var lo := thick * 0.5 + _rng.randf_range(-0.02, 0.22); var hi := thick * 0.5 * _rng.randf_range(0.62, 0.86)
+		sec.append([p + side * lo, p + side * hi + Vector3.UP * hh, p - side * hi + Vector3.UP * hh, p - side * lo])  # chân A, đỉnh A, đỉnh B, chân B
+	for i in n:
+		var s: Array = sec[i]; var e: Array = sec[i + 1]; var u := len_ / n / 2.4
+		_quad(_cliffs, s[0], e[0], e[1], s[1], u, h / 1.8)
+		_quad(_cliffs, e[3], s[3], s[2], e[2], u, h / 1.8)
+		_quad(_tops, s[1], e[1], e[2], s[2], u, 1.0)
+	var f: Array = sec[0]; var l: Array = sec[n]
+	_quad(_cliffs, f[3], f[0], f[1], f[2], thick / 2.4, h / 1.8); _quad(_cliffs, l[0], l[3], l[2], l[1], thick / 2.4, h / 1.8)
+	var k := 0.9  # tảng đá tựa chân vách, so le hai bên cho bớt thẳng đuột
+	var i := 0
+	while k < len_ - 0.6:
+		var p := a + ax * k + side * (thick * 0.5 - 0.15) * (1.0 if i % 2 == 0 else -1.0)
+		_rocks.append(Transform3D(Basis(Vector3.UP, atan2(-ax.z, ax.x) + _rng.randf_range(-0.3, 0.3)).scaled(Vector3(0.55, _rng.randf_range(0.5, 0.95), 0.42)), p))
+		k += 2.3; i += 1
+
+func _cliff(q: Dictionary) -> void:
+	var a := _v(q.a); var b := _v(q.b); var t := float(q.get("t", 1.4))
+	_ridge(a, b, t, float(q.get("h", 1.5)))
+	_solid(q, a, b, t, 1, null)
+
+func _perch(q: Dictionary) -> void:  # mỏm đá cao cho bóng sừng đứng
+	var p := _v(q.p); var w := float(q.get("w", 7.0)); var t := float(q.get("t", 3.0)); var h := float(q.get("h", 2.4))
+	var a := p - Vector3(w * 0.5, 0, 0); var b := p + Vector3(w * 0.5, 0, 0)
+	_ridge(a, b, t, h); _ridge(a + Vector3(1.2, 0, -0.4), b - Vector3(1.2, 0, 0.4), t * 0.6, h * 1.12)
+	_solid(q, a, b, t, 1, null)
+
+static func _box(parent: Node3D, mat: Material, size: Vector3, p: Vector3, yaw: float = 0.0, roll: float = 0.0, shadow: bool = false) -> MeshInstance3D:
+	var bm := BoxMesh.new(); bm.size = size; var o := _mesh(parent, bm, mat, shadow); o.position = p; o.rotation = Vector3(0, yaw, roll); return o
+
+## Tường nứt: đá tảng vàng cát xếp chồng, vết nứt đen ngoằn ngoèo ở mặt trước và trên đỉnh. Màu ấm khác hẳn vách xám và mỏ đá để nhìn là biết phá được.
+func _wall(q: Dictionary) -> void:
+	var a := _v(q.a); var b := _v(q.b); var t := float(q.get("t", 1.5)); var h := float(q.get("h", 1.7)); var d := b - a; var len_ := d.length(); var ax := d / len_; var yaw := atan2(-ax.z, ax.x)
+	var face := Vector3(-ax.z, 0, ax.x)
+	if face.z < 0.0: face = -face  # mặt quay về phía máy quay
+	var node := Node3D.new(); root.add_child(node)
+	var row := h / 3.0
+	for j in 3:
+		var x := 0.0; var i := 0
+		while x < len_ - 0.05:
+			var w := minf(len_ - x, _rng.randf_range(0.8, 1.35) if i > 0 or j % 2 == 0 else 0.55)
+			_box(node, _mat("wall" if (i + j) % 2 == 0 else "wall2"), Vector3(w - 0.13, row - 0.09, t * _rng.randf_range(0.82, 1.0)), a + ax * (x + w * 0.5) + Vector3(0, row * (j + 0.5) + _rng.randf_range(-0.04, 0.04), 0), yaw + _rng.randf_range(-0.09, 0.09), _rng.randf_range(-0.05, 0.05), j == 2)
+			x += w; i += 1
+	var mid := (a + b) * 0.5
+	var crack := [Vector2(-0.45, h * 0.96), Vector2(0.25, h * 0.70), Vector2(-0.3, h * 0.48), Vector2(0.4, h * 0.27), Vector2(0.0, 0.06)]
+	for i in crack.size() - 1:
+		var u: Vector2 = crack[i]; var v: Vector2 = crack[i + 1]; var s := v - u
+		var bar := _box(node, _mat("crack"), Vector3(s.length() + 0.08, 0.17, 0.06), mid + ax * (u.x + v.x) * 0.5 + face * (t * 0.5 + 0.01) + Vector3.UP * (u.y + v.y) * 0.5, yaw, 0.0)
+		bar.basis = Basis(ax, Vector3.UP, ax.cross(Vector3.UP)) * Basis(Vector3.BACK, atan2(s.y, s.x))
+	var top := [Vector2(-0.35, t * 0.5), Vector2(0.25, t * 0.12), Vector2(-0.15, -t * 0.15), Vector2(0.2, -t * 0.5)]
+	var sg := 1.0 if ax.cross(Vector3.UP).dot(face) > 0.0 else -1.0
+	for i in top.size() - 1:
+		var u: Vector2 = top[i]; var v: Vector2 = top[i + 1]; var p0 := mid + ax * u.x + face * u.y * 1.0; var p1 := mid + ax * v.x + face * v.y; var s := p1 - p0
+		_box(node, _mat("crack"), Vector3(s.length() + 0.08, 0.05, 0.15), (p0 + p1) * 0.5 + Vector3.UP * (h + 0.01), atan2(-s.z, s.x))
+	for i in 7:  # đá vụn dưới chân: tường này đã lung lay
+		var r: Node3D = Data.model("env", "env_rock_small").instantiate(); node.add_child(r); Toon.apply(r, false, 0.8, false, Color(1.1, 1.0, 0.86)); r.position = a + ax * _rng.randf_range(0.3, len_ - 0.3) + face * (t * 0.5 + _rng.randf_range(0.1, 0.55)); r.rotation.y = _rng.randf() * TAU; r.scale = Vector3.ONE * _rng.randf_range(0.22, 0.4)
+	_solid(q, a, b, t, 1, node)
+
+func _boulder(z: TurtleZones, q: Dictionary) -> void:  # tảng đá lớn đơn độc: điểm dụ húc
+	var p := _v(q.p); var sc := float(q.get("sc", 1.2))
+	var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); root.add_child(n); n.position = p; n.scale = Vector3.ONE * sc; Toon.apply(n, false, 0.8, true, Color(1.08, 1.04, 0.98))
+	_add(q, p, Vector3(float(q.get("r", 1.35)) * 2.0, 2.5, 0), 0.0, 1, n)
+
+const STAND := 3.3  # chiều cao thân cây còn đứng
+func _log(q: Dictionary) -> void:  # cây khô chẻ đôi đứng trên bờ, còn tán lá trên ngọn để nhìn ra là đang đứng; gốc đã mục một bên, húc là đổ làm cầu
+	var p := _v(q.p); var node := Node3D.new(); root.add_child(node); node.position = p
+	var dir := _v(q.get("fall", [0, -1])).normalized(); var side := Vector3(-dir.z, 0, dir.x)
+	for s: float in [-1.0, 1.0]:
+		var at := side * s * 0.62
+		var cm := CylinderMesh.new(); cm.bottom_radius = 0.6; cm.top_radius = 0.42; cm.height = STAND; cm.radial_segments = 9; cm.rings = 1
+		var trunk := _mesh(node, cm, _mat("wood"), true); trunk.position = at + Vector3.UP * STAND * 0.5; trunk.rotation.z = s * 0.04
+		var cap := CylinderMesh.new(); cap.bottom_radius = 0.44; cap.top_radius = 0.40; cap.height = 0.1; cap.radial_segments = 9
+		_mesh(node, cap, _mat("wood_end"), false).position = at + Vector3.UP * (STAND + 0.03)
+		_box(node, _mat("wood"), Vector3(1.0, 0.2, 0.22), at + Vector3(s * 0.55, STAND * 0.62, 0.0), 0.0, s * 0.7)  # cành gãy
+		var leaf: Node3D = Data.model("env", "env_bush_berries").instantiate(); node.add_child(leaf); Toon.apply(leaf, false, 0.8, true, Color(0.95, 1.1, 0.8)); leaf.position = at + Vector3(s * 0.35, STAND - 0.15, 0.0); leaf.scale = Vector3.ONE * (1.25 if s > 0 else 0.95)
+		_box(node, _mat("crack"), Vector3(0.62, 0.2, 0.1), at + Vector3(0, 0.34, 0.56), 0.0, s * 0.45)  # vết mục ở gốc
+		_box(node, _mat("wood_end"), Vector3(0.5, 0.16, 0.12), at + Vector3(0.05, 0.52, 0.54), 0.0, -s * 0.25)
+	_add(q, p, Vector3(float(q.get("r", 1.2)) * 2.0, 2.5, 0), 0.0, 1, node)
+
+static func _ribbon(a: Vector3, b: Vector3, w: float, y: float) -> ArrayMesh:  # dải phẳng dọc a→b: UV.x ngang lòng suối, UV.y theo mét, đúng ý shader rua_river
+	var d := b - a; var len_ := d.length(); var ax := d / len_; var side := Vector3(-ax.z, 0, ax.x) * w * 0.5
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); var n := maxi(1, ceili(len_ / 1.5))
+	for i in n + 1:
+		var k := len_ * i / n; var p := a + ax * k + Vector3.UP * y; var u := a.x * ax.x + a.z * ax.z + k
+		st.set_uv(Vector2(0, u)); st.add_vertex(p - side); st.set_uv(Vector2(1, u)); st.add_vertex(p + side)
+	return st.commit()
+static func water_mat(deep: bool) -> ShaderMaterial:
+	var k := "deep" if deep else "shallow"
+	if not _mats.has(k):
+		var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/rua_river.gdshader")
+		m.set_shader_parameter("deep", Color(0.04, 0.17, 0.33) if deep else Color(0.42, 0.62, 0.52)); m.set_shader_parameter("pale", Color(0.16, 0.45, 0.62) if deep else Color(0.74, 0.82, 0.62)); _mats[k] = m
+	return _mats[k]
+func _water(q: Dictionary, shallow: bool) -> void:
+	var a := _v(q.a); var b := _v(q.b); var w := float(q.w)
+	_mesh(root, _ribbon(a, b, w + 1.1, 0.04 if shallow else 0.03), water_mat(not shallow), false)
+	if shallow: return
+	var d := b - a; var len_ := d.length(); var ax := d / len_; var side := Vector3(-ax.z, 0, ax.x); var k := 0.6; var i := 0
+	while k < len_:  # đá bờ, thấp: nhìn ra mép nước mà không che người
+		for s: float in [-1.0, 1.0]:
+			_rocks.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(0.34, 0.26, 0.34) * _rng.randf_range(0.8, 1.25)), a + ax * (k + (0.8 if s > 0 else 0.0)) + side * s * (w * 0.5 + 0.35)))
+		k += 2.1; i += 1
+func _ford(z: TurtleZones, q: Dictionary) -> void:  # bãi cạn: đá bước thẳng hàng qua lòng suối
+	var a := _v(q.a); var b := _v(q.b); var mid := (a + b) * 0.5; var w := float(q.w); var st: Array = []
+	for i in 4: st.append(Transform3D(Basis(Vector3.UP, _rng.randf_range(-0.4, 0.4)).scaled(Vector3(0.85, 1.0, 0.85)), mid + Vector3(_rng.randf_range(-0.5, 0.5), 0.02, -w * 0.5 + (i + 0.5) * w / 4.0)))
+	z.mass("env_stepping_stone", st)
+
+func _step(q: Dictionary) -> void:  # nền bậc trên: mảng cỏ sáng hơn, cho thấy đã lên một nấc
+	var pts: PackedVector2Array = PackedVector2Array()
+	for p: Array in q.pts: pts.append(Vector2(p[0], p[1]))
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var idx := Geometry2D.triangulate_polygon(pts)
+	for i in range(0, idx.size(), 3):
+		var tri: Array = [pts[idx[i]], pts[idx[i + 1]], pts[idx[i + 2]]]
+		if (tri[1] - tri[0]).cross(tri[2] - tri[0]) < 0.0: tri = [tri[0], tri[2], tri[1]]  # mặt phải ngửa lên
+		for v: Vector2 in tri: st.set_uv(v * 0.08); st.set_normal(Vector3.UP); st.add_vertex(Vector3(v.x, float(q.get("y", 0.012)), v.y))
+	var m := StandardMaterial3D.new(); m.albedo_color = Color(q.get("color", "#d8d090")); m.albedo_color.a = float(q.get("alpha", 0.22)); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_mesh(root, st.commit(), m, false)
+
+func _posts(q: Dictionary) -> void:  # cọc và dầm của cầu cũ đã gãy: chỗ này từng qua được
+	for p: Array in q.at:
+		var at := _v(p)
+		_box(root, _mat("wood"), Vector3(0.36, 1.35, 0.36), at + Vector3.UP * 0.6, _rng.randf(), _rng.randf_range(-0.18, 0.18), true)
+		_box(root, _mat("wood_end"), Vector3(0.4, 0.08, 0.4), at + Vector3.UP * 1.28, 0.4)
+	for p: Array in q.get("planks", []):
+		_box(root, _mat("wood"), Vector3(0.5, 0.09, 1.5), _v(p) + Vector3.UP * 0.12, _rng.randf_range(-0.5, 0.5), 0.12)

@@ -15,11 +15,28 @@
     "rumble": [["roc", "Đất rung… Không phải núi lửa. Có con gì đang đi."]],
     "night": [["chief", "Chúng leo lên từ phía bụi cỏ! Giữ lấy lều!"]]
    },
+   "map": {
+    "seed": 101,
+    "theme": "forest",
+    "halt_z": 12,
+    "more": 6,
+    "paths": [
+     [[34, 36], [28, 30], [23, 24], [15, 16], [8, 8], [1, 4], [-4, 3]],
+     [[-4, 3], [-11, 4]]
+    ],
+    "clusters": [
+    ],
+    "nodes": [["wood", -11, 4, 6], ["wood", -11, -5, 6], ["wood", 1, -8, 6], ["wood", 10, -1, 6], ["wood", -15, 12, 6], ["wood", 17, 24, 4]],
+    "goals": [{"type": "kill", "target": "baby_lizard", "n": 3, "text": "Hạ 3 thằn lằn con"}, {"type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"}],
+    "blocks": [
+     {"type": "boulder", "id": "boulder", "p": [-4, 0], "sc": 1.7, "r": 1.9}
+    ]
+   },
    "steps": [
-    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung"},
-    {"id": "bui_2", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard"], "spread": true, "text": "Cẩn thận hai bên"},
-    {"id": "bui_3", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Cả đàn kìa!"},
-    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né"},
+    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung", "at": [23, 24], "r": 7},
+    {"id": "bui_2", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard"], "spread": true, "text": "Cẩn thận hai bên", "at": [[10, 20], [19, 11]], "r": 7},
+    {"id": "bui_3", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Cả đàn kìa!", "at": [7, 7], "r": 6.5},
+    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "at": [-4, 0], "from": [[-7, 10], [4, 9]], "r": 11},
     {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"},
     {"id": "rung", "type": "scene", "scene": "rumble", "say": "rumble", "mark": "nghe_rung"}
    ],
@@ -46,12 +63,45 @@
     "night": [["chief", "Tối nay chúng đổi hướng, lên từ phía đông!"]],
     "night_pile": [["chief", "Xếp đá cháu mang về chặn cổng đông rồi. Chúng sẽ phải trèo chậm lại!"]]
    },
+   "map": {
+    "seed": 202,
+    "theme": "quarry",
+    "halt_z": 14,
+    "end_z": 14,
+    "more": 6,
+    "bank": {"res": "stone", "n": 10, "mark": "chan_cong"},
+    "paths": [
+     [[34, 36], [26, 25], [17, 15], [8, 6], [3, 1], [0, -4], [-6, -9], [-13.7, -17], [-11, -22], [-6, -24]],
+     [[26, 25], [12, 28], [-6, 28.5], [-15, 27], [-18, 18], [-10, 6], [0, -4]]
+    ],
+    "clusters": [
+     {"center": [22, 21], "radius": 2.2, "enemies": ["rock_lizard", "rock_lizard"]},
+     {"center": [2, -11], "radius": 2.4, "enemies": ["rock_lizard", "rock_lizard"]},
+     {"center": [-16, 15], "radius": 2.4, "enemies": ["rock_lizard", "rock_lizard"]}
+    ],
+    "nodes": [["stone", 12, 0, 6], ["stone", -9, 0, 6], ["stone", -14, 5, 6], ["stone", 5, -13, 6], ["stone", -21, -10, 8], ["stone", 19, 25, 4], ["wood", 22, 9, 6], ["wood", -20, 20, 6]],
+    "goals": [{"type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá"}],
+    "tracks": [[-4, -8, -12, -15, 1.5], [-17, -23, -8, -24, 2.6]],
+    "blocks": [
+     {"type": "step", "pts": [[-31, -4], [18, -4], [29, -15], [29, -17], [-31, -17]], "alpha": 0.13},
+     {"type": "step", "pts": [[-31, -17], [29, -17], [29, -31], [-31, -31]], "alpha": 0.24},
+     {"type": "cliff", "a": [29, -31.5], "b": [29, -14.8], "h": 1.7},
+     {"type": "cliff", "a": [29.3, -15.3], "b": [9.7, 4.3], "h": 1.6},
+     {"type": "wall", "id": "nut", "a": [9.9, 4.1], "b": [6.1, 7.9], "h": 1.8},
+     {"type": "cliff", "a": [6.3, 7.7], "b": [-11, 25], "h": 1.6},
+     {"type": "cliff", "a": [-31, -4], "b": [-2.5, -4], "h": 1.3},
+     {"type": "cliff", "a": [2.5, -4], "b": [18.6, -4], "h": 1.3},
+     {"type": "cliff", "a": [-31, -17], "b": [-16, -17], "h": 1.4},
+     {"type": "cliff", "a": [-11.4, -17], "b": [29, -17], "h": 1.4},
+     {"type": "cliff", "a": [29.8, 1], "b": [46.5, 1], "h": 2.4, "t": 2.6}
+    ]
+   },
    "steps": [
-    {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track"},
-    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong"},
+    {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track", "at": [17, 15], "r": 3.5, "to": [9, 7], "size": 0.9, "pass": [-1, -1, -12]},
+    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "from": [18, 17], "r": 13, "say_start": "wall", "pass": [-1, -1, -12]},
     {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da"},
-    {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên"},
-    {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung"}
+    {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên", "at": [-13.7, -13], "r": 10},
+    {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung", "at": [-6, -24], "r": 2.2}
    ],
    "after": "Mang đá về chặn cổng",
    "night": [
@@ -77,12 +127,46 @@
     "night": [["chief", "Hai phía! Rào giữ một bên, cháu giữ bên kia!"]],
     "night_bridge": [["chief", "Qua suối rồi, đàn phía tây hết đường theo. Chỉ còn phía đông!"]]
    },
+   "map": {
+    "seed": 303,
+    "theme": "stream",
+    "halt_z": 13,
+    "end_z": 11,
+    "more": 8,
+    "paths": [
+     [[34, 36], [24, 26], [12, 15], [5, 9], [2, 5]],
+     [[2, -4], [3, -10], [6, -20]],
+     [[12, 15], [25.5, 7], [25.5, -7], [14, -10], [3, -10]]
+    ],
+    "clusters": [
+     {"center": [17, 18], "radius": 2.2, "enemies": ["rock_lizard", "rock_lizard"]},
+     {"center": [-12, 13], "radius": 2.6, "enemies": ["rock_lizard", "rock_lizard", "rock_lizard"]},
+     {"center": [-9, -9], "radius": 2.5, "enemies": ["wild_monkey", "wild_monkey"]},
+     {"center": [13, -10], "radius": 2.5, "enemies": ["wild_monkey", "rock_lizard"]}
+    ],
+    "nodes": [["wood", 15, 7, 6], ["wood", -8, 7, 6], ["wood", -17, 4, 8], ["stone", 9, 20, 6], ["wood", -4, -12, 6], ["stone", 18, -8, 6]],
+    "goals": [{"type": "kill", "target": "wild_boar", "n": 1, "text": "Hạ 1 lợn rừng"}],
+    "extra": ["rock_lizard", "rock_lizard"],
+    "blocks": [
+     {"type": "stream", "a": [-31, 0], "b": [23, 0], "w": 4},
+     {"type": "ford", "a": [23, 0], "b": [28, 0], "w": 4},
+     {"type": "stream", "a": [28, 0], "b": [47, 0], "w": 4},
+     {"type": "water", "a": [-31, 0], "b": [0, 0], "w": 4},
+     {"type": "water", "id": "cau_nuoc", "a": [0, 0], "b": [4, 0], "w": 4},
+     {"type": "water", "a": [4, 0], "b": [23, 0], "w": 4},
+     {"type": "water", "a": [28, 0], "b": [47, 0], "w": 4},
+     {"type": "log", "id": "log", "p": [2, 3.35], "r": 1.2, "len": 6.4, "fall": [0, -1], "open": "cau_nuoc"},
+     {"type": "posts", "at": [[0.2, 2.3], [3.8, 2.3], [0.2, -2.3], [3.8, -2.3]], "planks": [[0.7, -1.5], [3.3, 1.2]]},
+     {"type": "perch", "p": [6, -24.5], "w": 14, "t": 3, "h": 2.3},
+     {"type": "cliff", "a": [-31, -17], "b": [-9, -17], "h": 1.6}
+    ]
+   },
    "steps": [
-    {"id": "bo_suoi", "type": "reach", "text": "Tới bờ suối"},
-    {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau"},
-    {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi"},
-    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong"},
-    {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu"}
+    {"id": "bo_suoi", "type": "reach", "text": "Tới bờ suối", "at": [2, 8], "r": 6, "pass": [0, -1, 3]},
+    {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau", "at": [2, 3.35], "from": [[10, 12], [-6, 11], [3, 16]], "r": 12, "pass": [0, -1, 3], "pass_say": "ford"},
+    {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi", "at": [2, -6], "r": 4, "beyond": [0, -1, 3.2]},
+    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.4], "y": 2.5, "shown": false},
+    {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu", "at": [26, -22]}
    ],
    "after": "Tối rồi, mai tìm người kêu cứu",
    "night": [
