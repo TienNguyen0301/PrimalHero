@@ -32,7 +32,7 @@ func dem(d: int, fl: Dictionary, rao: bool, sd: int) -> Array:  # [máu lều, t
 	Progress.stats_changed.emit(); p.health.max_hp = Progress.max_hp(); p.health.hp = p.health.max_hp
 	var kq: Array = [null]; var g0 := Progress.s.stats.deaths as int
 	tw.night_done.connect(func(win: bool, _bn: bool) -> void: kq[0] = [tw.tent.health.hp, win], CONNECT_ONE_SHOT)
-	tw._show_built(); tw.begin_night(); var t := 0.0
+	tw._show_built(); tw.begin_night(); var t := 0.0; print("DOT ngày %d đợt %d con, có chuyện %s" % [d, tw.waves.size(), Story.has()])
 	var gd := tw.guide as TurtleGuide
 	while kq[0] == null and t < 90.0:
 		if m.open:

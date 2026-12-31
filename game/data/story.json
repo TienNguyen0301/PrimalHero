@@ -115,6 +115,8 @@
    "night": [
     {"t": 1.0, "kind": "rock_lizard", "n": 4, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.1},
+    {"t": 9.0, "kind": "wild_boar", "n": 3, "dir": "E", "gap": 0.1, "big": 6, "if": "!chan_cong"},
+    {"t": 10.0, "kind": "rock_lizard", "n": 3, "dir": "W", "gap": 0.1, "big": 3, "if": "!chan_cong"},
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "W", "gap": 0.1}
    ],
@@ -191,7 +193,8 @@
     {"t": 1.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "rock_lizard", "n": 3, "dir": "W", "gap": 0.1, "if": "!cau"},
     {"t": 1.0, "kind": "wild_monkey", "n": 4, "dir": "W", "gap": 0.1, "if": "!cau"},
-    {"t": 14.0, "kind": "wild_monkey", "n": 3, "dir": "E", "gap": 0.1},
+    {"t": 10.0, "kind": "wild_boar", "n": 3, "dir": "W", "gap": 0.1, "big": 7, "if": "!cau"},
+    {"t": 12.0, "kind": "wild_monkey", "n": 3, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "rock_lizard", "n": 1, "dir": "E", "gap": 0.1}
    ],

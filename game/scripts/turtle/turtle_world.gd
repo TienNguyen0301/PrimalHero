@@ -702,7 +702,7 @@ func begin_night(wait: float = 0.0) -> void:
 		Progress.commit()
 	arms.ready_night(); power.ready_night(); siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
 	for g: Dictionary in Tribe.night_def():
-		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i})
+		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i, "big": float(g.get("big", 1.0))})
 	waves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.t < b.t)
 	cyc.start(DayCycle.P.NIGHT, 0.0 if Tribe.boss_night() else float(Data.nights.dawn) - night_t); mood("night"); Audio.music("bgm_boss"); Audio.sfx("dem_toi", 0.8); _show_built(); banner.emit("Đêm %d" % Tribe.day(), Tribe.boss_name() + " đang tới!" if Tribe.boss_night() else ("Đêm %d trong ba đêm cuối" % Tribe.siege_n() if Tribe.siege() else ("Trăng đỏ! Quái đông hơn, thưởng gấp đôi" if Tribe.event() == "moon" else "Giữ Lều trưởng tới sáng"))); Services.track("night_start", {"day": Tribe.day()})
 	if Story.has(): _night_talk()
@@ -722,6 +722,8 @@ func _spawn_wave(q: Dictionary) -> void:
 		var b := NightBoss.new(); b.setup(q.kind, self, Vector3.ZERO); b.setup_gate(p + Vector3(0, 0, -0.4), n); back.add_child(b); enemies.append(b); boss = b; Audio.sfx("boss_xuat_hien")
 		return
 	var e := NightEnemy.new(); e.setup(q.kind, self, Vector3.ZERO); e.setup_gate(q.dir, p + side, n); back.add_child(e); enemies.append(e); Audio.sfx("canh_bao_bo", 0.4)
+	if float(q.get("big", 1.0)) > 1.0:  # B4X: con to của đợt này, lì đòn và to xác hơn. Khai từng đợt trong story.json, không phải luật chung
+		e.health.max_hp = roundi(e.health.max_hp * float(q.big)); e.health.hp = e.health.max_hp; e._model.scale *= 1.3
 
 func _night(dt: float) -> void:
 	night_t += dt

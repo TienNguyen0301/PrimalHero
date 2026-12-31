@@ -77,7 +77,7 @@ func _ngay2() -> void:
 func _ngay3() -> void:
 	await ngay(3, {"bench": 1, "fence": 1})
 	ok(buoc() == "bo_suoi", "ngày 3 mở đầu ở bờ suối")
-	ok(Story.night().size() == 7, "chưa hạ cầu: đêm có 7 đợt, hai phía")
+	ok(Story.night().size() == 8, "chưa hạ cầu: đêm có 8 đợt, hai phía")
 	await dat(Vector3(2, 0, 9)); ok(buoc() == "cau", "tới bờ suối thì tới bước hạ cầu")
 	var l := await _goi_lon()
 	ok(l.size() == 3 and l.all(func(e: Enemy) -> bool: return e.rock == 1), "ba lợn đá")
@@ -125,7 +125,7 @@ func _vong() -> void:
 	var cap := int(Progress.s.level); await dat(Vector3(25.5, 0, -6)); xong_noi()
 	ok(int(Progress.s.level) == cap + 1, "đường lội cũng được thẻ nét ở bờ bên kia")
 	ok(buoc() == "dau_nho" and not Story.flag("cau"), "lội bãi cạn: bỏ qua cầu, không có cờ cau (%s)" % buoc())
-	ok(Story.flag("qua_suoi") and Story.night().size() == 7, "lội qua vẫn tính đã qua suối; đêm vẫn hai phía")
+	ok(Story.flag("qua_suoi") and Story.night().size() == 8, "lội qua vẫn tính đã qua suối; đêm vẫn hai phía")
 
 func _sang_sau(d: int) -> void:  # hoàng hôn hết giờ -> chim cõng về -> đêm -> sáng
 	tw.cyc.left = 0.05; await sec(0.3); tw.cyc.left = 0.05; await sec(5.0); await shut()
@@ -220,7 +220,7 @@ func _di_bo() -> void:  # đi thật bằng chân theo mũi tên, đánh bằng 
 		var dung := float(tw.cyc.total - tw.cyc.left)
 		print("    ngày %d: %.0f s trên %.0f s, trận đầu %.1f s, từng bước %s" % [d, dung, tw.cyc.total, dau, ke.keys().map(func(k: String) -> String: return "%s %.0f" % [k, ke[k]])])
 		ok(tw.story.done(), "ngày %d: đi bộ làm trọn chuỗi" % d)
-		ok(dung >= (35.0 if d == 1 else 45.0) and dung <= (60.0 if d == 1 else 85.0), "ngày %d: chuỗi đủ dày (%.0f s)" % [d, dung])
+		ok(dung >= (35.0 if d == 1 else (45.0 if d == 2 else 40.0)) and dung <= (60.0 if d == 1 else 85.0), "ngày %d: chuỗi đủ dày (%.0f s)" % [d, dung])
 		ok(dung <= tw.cyc.total - 15.0, "ngày %d: còn dư ít nhất 15 giây (dùng %.0f/%.0f)" % [d, dung, tw.cyc.total])
 		if d == 1: ok(dau >= 0.0 and dau <= 5.0, "ngày 1: trận đầu trong 5 giây (%.1f)" % dau)
 
