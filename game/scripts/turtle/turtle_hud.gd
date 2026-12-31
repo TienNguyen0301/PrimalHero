@@ -82,7 +82,7 @@ func _grow(dt: float) -> void:
 	var fight := tw.in_fight(); var night := tw._night_view(); var any := false
 	for q: Array in Screen.TABS_RUA:
 		var b := _nav.get_node("tab_" + q[0]) as Button; var on := HudGate.tab(q[0]); any = any or on
-		b.modulate.a = 1.0 if on else 0.0; b.disabled = not on; b.mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE; _appear("tab_" + q[0], b, on)
+		b.visible = on; b.disabled = not on; _appear("tab_" + q[0], b, on)
 	_tools.visible = any; _tools.modulate.a = move_toward(_tools.modulate.a, 0.3 if fight else 1.0, dt * 4.0)
 	gear.visible = young
 	for b: Node in _hp.get_children():
@@ -98,7 +98,7 @@ func _grow(dt: float) -> void:
 	for b: Node in _clock.get_children():
 		if b is Button: b.visible = not young and not s  # có dải chương thì dải là lối vào bản đồ, khỏi hai nút chồng nhau
 	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
-	goal.visible = not goal.idle() and not night and not _boss.visible
+	goal.visible = tw.at == "hunt" and not goal.idle() and not night and not _boss.visible
 	if goal.visible: goal.offset_top = y; goal.offset_bottom = y + 240.0; goal.modulate.a = 0.75 if fight else 1.0
 	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
 	_bag.modulate.a = 1.0

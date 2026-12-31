@@ -6,6 +6,7 @@ const USE := {"bench": "Chế tạo và nâng cấp vũ khí.", "fence": "Chặn
 var id: String = ""
 var _spin: Node3D
 var main_pick: String = ""
+var _asked := false
 
 func build() -> void:
 	can_close = false; wallet = false; solid = false
@@ -27,6 +28,9 @@ func build() -> void:
 	if Audio: Audio.sfx("jingle_mo_khoa", 0.8)
 
 func _compare(v: VBoxContainer, w: float) -> void:
+	if not _asked:  # hôm nay có tường phải phá bằng lao: cầm sẵn, người chơi vẫn đổi lại được
+		_asked = true
+		if Story.has() and Story.day().get("steps", []).any(func(q: Dictionary) -> bool: return q.type == "break"): Progress.carry_at("stone", "spear")
 	main_pick = Progress.main_weapon()
 	v.add_child(UiKit.label("Chọn món cầm chính", 32, UiKit.SOFT, UiKit.bold, true))
 	var r := UiKit.row(20); v.add_child(r)

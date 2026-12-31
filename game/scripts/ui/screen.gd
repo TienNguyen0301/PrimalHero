@@ -97,7 +97,7 @@ static func nav(p: Control, w: float, h: float, tab: String, cb: Callable) -> HB
 	var n := UiKit.row(8); n.position = Vector2(58, h - 162); n.size = Vector2(w - 116, 126); p.add_child(n)
 	for q: Array in TABS_RUA:
 		var on: bool = q[0] == tab; var b := UiKit.tab_button(on, cb.bind(q[0]), "nav"); b.disabled = on; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.name = "tab_" + q[0]; n.add_child(b)
-		if not HudGate.tab(q[0]): b.modulate.a = 0.0; b.disabled = true; b.mouse_filter = Control.MOUSE_FILTER_IGNORE  # ba ngày đầu: chỗ vẫn giữ, tab chưa mọc
+		if not HudGate.tab(q[0]): b.visible = false; b.disabled = true  # ba ngày đầu: tab chưa mọc thì không có mặt, các tab còn lại dàn đều
 		var v := UiKit.col(-4); v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); v.offset_bottom = -4; v.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(v); var ti := UiKit.icon(q[1], 82); ti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ti); v.add_child(UiKit.outlined(UiKit.label(q[2], 26, UiKit.CREAM, UiKit.bold, true), 8))
 	return n
 

@@ -27,7 +27,7 @@ func danh(on: bool) -> void:  # giả trận đang diễn: đêm còn quái chư
 	else: tw.waves.clear(); tw.cyc.phase = DayCycle.P.MORNING
 func _xong_man() -> void:  # đóng các màn tự mở, không đụng cờ
 	await shut(); await sec(0.2)
-func _tab_hien() -> Array: return Screen.TABS_RUA.filter(func(q: Array) -> bool: var x := m.hud._nav.get_node("tab_" + q[0]) as Button; return (m.hud as TurtleHud)._tools.visible and x.modulate.a > 0.5 and not x.disabled).map(func(q: Array) -> String: return q[0])
+func _tab_hien() -> Array: return Screen.TABS_RUA.filter(func(q: Array) -> bool: var x := m.hud._nav.get_node("tab_" + q[0]) as Button; return (m.hud as TurtleHud)._tools.visible and x.visible and not x.disabled).map(func(q: Array) -> String: return q[0])
 
 func _cu() -> void:  # bản lưu cũ: y như bản 1.5
 	await moi(1, {}, false); var h := m.hud as TurtleHud
@@ -49,6 +49,7 @@ func _hud() -> void:
 	ok(h.strip.visible and not h.goal.visible, "ở làng: có dải chương, chưa có việc thì không có ô việc")
 	Progress.s.wallet.wood = 3; await sec(0.3); ok(HudGate.res(2) and not HudGate.res(3), "nhặt gỗ lần đầu: ô gỗ mọc, ô đá chưa")
 	tw.story_step.emit({"id": "a", "type": "lure", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "alt": "Hoặc đi vòng"}, 0, 3); await sec(0.4)
+	ok(not h.goal.visible, "đang ở làng: ô việc của đất săn không hiện"); tw.at = "hunt"; h._grow(0.0); tw.at = "back"
 	ok(h.goal.visible and h.goal.step.id == "a" and h.goal.age < h.goal.ALT_AT, "có việc: ô việc hiện")
 	h.goal.age = 13.0; h.goal.queue_redraw(); await sec(0.1); ok(h.goal.age >= h.goal.ALT_AT, "quá 12 giây")
 	tw.story_step.emit({"id": "b", "type": "gather", "target": "wood", "text": "Gom 10 gỗ"}, 1, 3); ok(h.goal.tick > 0.0 and h.goal.old.id == "a", "đổi bước: bước cũ được tích")
@@ -59,7 +60,7 @@ func _hud() -> void:
 	ok(m.open is UnlockScreen and (m.open as UnlockScreen).id == "spear", "ngày 2 có lao: cảnh nhận Lao"); ok(HudGate.tab("village"), "dựng công trình đầu: tab Làng mọc")
 	await _xong_man(); await sec(0.5); ok("hero" in _tab_hien() and not "shop" in _tab_hien() and not "turtle" in _tab_hien(), "nhận lao: tab Nhân vật sáng, Cửa hàng Cự thú vẫn ẩn: %s" % [_tab_hien()])
 	ok(HudGate.slots() and m.open == null, "có lao: ô vũ khí hiện; cảnh không lặp lại")
-	m.show_screen("hero"); await sec(0.2); var nv := m.open.find_children("tab_shop", "Button", true, false); ok(nv.size() == 1 and (nv[0] as Button).disabled and (nv[0] as Button).modulate.a < 0.1, "thanh tab trong màn cũng ẩn Cửa hàng"); ok(m.open.find_child("sum_gem", true, false) == null, "trong màn không có ô Ngọc"); await _xong_man()
+	m.show_screen("hero"); await sec(0.2); var nv := m.open.find_children("tab_shop", "Button", true, false); ok(nv.size() == 1 and not (nv[0] as Button).visible, "thanh tab trong màn cũng ẩn Cửa hàng"); ok(m.open.find_child("sum_gem", true, false) == null, "trong màn không có ô Ngọc"); await _xong_man()
 	await moi(2); await _xong_man(); Tribe.st("bench").lv = 1; await sec(1.0); ok(HudGate.spear(), "dựng bàn ngày 2: có lao ngay")
 	await moi(4, {"bench": 1}); await _xong_man(); await sec(0.3); ok(_tab_hien().size() == 5 and HudGate.res(0) and not (m.hud as TurtleHud).gear.visible, "sau ba ngày: đủ tab, đủ ô")
 

@@ -17,7 +17,7 @@ static func ok(cond: String) -> bool:  # "" luôn đúng; "a", "!a", "a&!b"
 	return true
 static func pick(l: Array) -> Array: return l.filter(func(q: Dictionary) -> bool: return ok(String(q.get("if", ""))))
 static func hunt() -> Dictionary:  # bố cục đất săn hôm nay, đã lọc theo cờ
-	var o: Dictionary = (day().get("map", {}) as Dictionary).duplicate(true); o["name"] = String(day().get("place", "")); o["story"] = true
+	var o: Dictionary = (day().get("map", {}) as Dictionary).duplicate(true); o["name"] = String(day().get("place", "")); o["story"] = true; o["sec"] = float(day().get("sec", 110)); o["seed"] = int(o.get("seed", 40 + Tribe.day() * 7)); o["after"] = String(day().get("after", ""))
 	for k: String in ["clusters", "nodes", "paths", "goals"]: o[k] = o.get(k, [])
 	return o
 static func night() -> Array:  # đợt quái đêm nay: đợt có "if" chỉ tới khi cờ đúng, nên việc ban ngày đổi trận đêm thật
