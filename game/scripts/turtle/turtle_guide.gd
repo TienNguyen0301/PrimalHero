@@ -42,6 +42,8 @@ func pick() -> Dictionary:
 			for id: String in ["home", "lumber", "quarry", "tower", "fence", "store", "pen", "kitchen", "spire", "bench"] if Tribe.lv("bench") >= 3 else ["bench", "tower", "fence", "store", "home", "pen", "lumber", "quarry", "kitchen", "spire"]:
 				if tw.has_plot(id) and Tribe.shown(id) and not Tribe.full(id) and Tribe.affordable(id):
 					return {"p": tw.plot_pos(id), "plot": id, "text": "Rèn đồ mới" if Tribe.forging(id) else ("Sửa %s" if Tribe.broken(id) else ("Xây %s" if Tribe.lv(id) == 0 else "Nâng %s")) % String(Tribe.bld(id).name).to_lower()}
+		if tw.cyc.phase == DayCycle.P.DAY and tw.story and tw.story.done():  # B4X: xong chuyện hôm nay thì chỉ tới chuông vào đêm. Chỉ ra cổng thì ngoài kia mũi tên lại gọi về, thành chạy ra chạy vào
+			return {"p": tw.BACK + tw.bell_l, "text": "Rung chuông vào đêm"}
 		return {"p": tw.exit_pos(), "text": "Xuống đất săn đồ"}
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}

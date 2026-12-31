@@ -96,6 +96,10 @@ func _mo(w: World, p: Player) -> Vector3:
 	if not gap and ph != DayCycle.P.NIGHT:  # thỉnh thoảng đứng ngắm hay đi lạc
 		if t >= _mo_next: _mo_next = t + randf_range(9.0, 22.0); _mo_end = t + randf_range(1.0, 3.0); _mo_dir = Vector3.ZERO if randf() < 0.5 else Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU)
 		if t < _mo_end: _thay = "ngắm" if _mo_dir == Vector3.ZERO else "đi lạc"; return pos + _mo_dir * 3.0
+	if tw.at != _o_dau:  # đếm lần ra vào làng trong một ngày: nhiều hơn ba là mũi tên đang kéo người chơi chạy qua chạy lại
+		_o_dau = tw.at; _ra_vao[Tribe.day()] = int(_ra_vao.get(Tribe.day(), 0)) + 1
+		if int(_ra_vao[Tribe.day()]) == 7: print("  LOAY HOAY ngày %d: ra vào làng quá nhiều lần" % Tribe.day())
+	if tw.near_spot == "bell" and not gd.goal.has("plot") and gd.goal.get("p", Vector3.INF).distance_to(tw.BACK + tw.bell_l) < 0.6: _thay = "nút mặt trăng"; tw.ring_bell(); return pos
 	if tw.at == "back" and gd.goal.has("plot") and pos.distance_to(gd.goal.p) < 3.4 and _thay_duoc(gd.goal.p): _thay = "ô xây đang sáng"; return _toi(gd.goal.p, pos)  # gần ô thì mũi tên tắt, còn ô và hình đồ cần góp vẫn sáng
 	if gd._arrow.visible: _thay = "mũi tên vàng"; return pos + Vector3(sin(gd._yaw), 0, cos(gd._yaw)) * 3.0
 	if gd._mark.visible and _thay_duoc(_dat_(gd._mark.global_position)): _thay = "dấu chỉ đích"; return _toi(_dat_(gd._mark.global_position), pos)
@@ -166,3 +170,5 @@ func _het() -> void:
 		print("  giây trên màn KHÔNG có gì để theo:"); for k: String in mu: if float(mu[k]) >= 1.0: print("    %s: %.0f giây" % [k, mu[k]])
 		print("  Nhắc lại: chỉ chứng minh không bị kẹt, KHÔNG chứng minh vui hay hiểu.")
 	print("  xong"); print("KET THUC DAT"); get_tree().quit(0)
+var _o_dau: String = ""
+var _ra_vao: Dictionary = {}

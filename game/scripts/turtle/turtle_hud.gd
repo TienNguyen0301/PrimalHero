@@ -275,7 +275,7 @@ func _q() -> void:
 	_qicon.texture = Data.icon(ic)
 
 func _spot(k: String) -> void:
-	_ad.visible = k == "wait" and not HudGate.young(); _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])  # chu-thiet-yeu
+	_ad.visible = k == "wait" and not HudGate.young(); _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "ev_moon" if HudGate.young() else "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])  # chu-thiet-yeu
 func _on_act() -> void: open_screen.emit(tw.near_spot)
 
 func _plate() -> StyleBoxFlat:

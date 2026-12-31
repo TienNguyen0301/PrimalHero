@@ -1,7 +1,7 @@
 extends "res://tests/b4x_level.gd"
 ## Chạy trọn chuỗi ba ngày: cứu người, mảnh ấm, đá lở, hốc bí mật, lure trúng và hụt; đi vòng; hết giờ; đêm; bản lưu cũ.
 
-const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo", "_mui_goc"]}
+const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo", "_mui_goc", "_ve_xong"]}
 
 func _ready() -> void:  # tham số: 1 | 2 | 2b | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
 	var p_ := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
@@ -402,3 +402,15 @@ func _mui_goc() -> void:  # từ chỗ xuống đất chạy chéo tới bụi c
 	tw.player.move_input = Vector2.ZERO
 	ok(lech < 0.8, "chạy lách góc: mũi tên lệch hướng đích nhiều nhất %.2f" % lech)
 	ok(gan == 0, "còn quanh rùa thì chỉ một mũi tên (%d khung có hai)" % gan)
+
+func _ve_xong() -> void:  # xong chuyện hôm nay, còn giờ mà về làng: mũi tên phải chỉ tới chuông, không đuổi người chơi ra cổng rồi lại gọi về
+	await ngay(1); tw.board(); await sec(1.0); await shut(); await sec(0.5)
+	ok(tw.guide.goal.has("p") and tw.guide.goal.p.distance_to(tw.exit_pos()) < 0.1 or tw.guide.goal.has("plot"), "chưa xong việc: trong làng vẫn chỉ ra cổng hoặc ô xây")
+	tw.story.idx = tw.story.steps.size(); Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; await sec(0.6)
+	var g: Dictionary = tw.guide.goal
+	ok(g.has("p") and g.p.distance_to(tw.exit_pos()) > 2.0, "xong việc: không chỉ ra cổng nữa")
+	ok(g.has("p") and g.p.distance_to(tw.BACK + tw.bell_l) < 0.6, "xong việc: chỉ tới chuông")
+	tw.player.global_position = tw.BACK + tw.bell_l + Vector3(0, 0, 1.2); await sec(0.4)
+	ok(m.hud._act.visible and tw.near_spot == "bell", "tới chuông: hiện nút vào đêm")
+	tw.ring_bell(); await sec(1.0); await shut()
+	ok(tw.cyc.phase == DayCycle.P.NIGHT, "rung chuông: vào đêm ngay")
