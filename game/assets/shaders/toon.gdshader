@@ -11,6 +11,7 @@ uniform float ramp_th = 0.6;
 uniform float ramp_sm = 0.42;
 uniform vec3 flash_col : source_color = vec3(1.0);
 uniform float flash = 0.0;
+uniform float flash_k = 1.0; // B4x juice: ha chop trang de con giua bay van thay hinh
 uniform float rim = 0.0; // vien sang quanh hero khi may quay dung xa
 uniform vec3 out_k = vec3(1.0); // nhan sau khi cat sang: ha mau cong trinh, doi mau cay da theo vung
 // Bot chay sang (23/12/2026): phan sang tu 0,42 (tuyen tinh) tro len cong mem ve tran 0,90, giu nguyen sac mau
@@ -20,8 +21,8 @@ vec3 soft(vec3 c) {
     return m > 0.42 ? c * (k / m) : c;
 }
 void fragment() {
-    ALBEDO = mix(soft(texture(tex, UV).rgb * tint.rgb * base_col) * out_k, flash_col, flash);
-    EMISSION = texture(glow, UV).rgb * glow_k + flash_col * flash * 0.35 + vec3(1.0, 0.86, 0.45) * rim * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0) * 0.9;
+    ALBEDO = mix(soft(texture(tex, UV).rgb * tint.rgb * base_col) * out_k, flash_col, flash * flash_k);
+    EMISSION = texture(glow, UV).rgb * glow_k + flash_col * flash * flash_k * flash_k * 0.35 + vec3(1.0, 0.86, 0.45) * rim * pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.0) * 0.9;
 }
 void light() {
     float ndl = dot(NORMAL, LIGHT) * 0.5 + 0.5;

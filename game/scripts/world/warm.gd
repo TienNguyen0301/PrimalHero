@@ -53,10 +53,14 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 		for f in acts:
 			f.call()
 			if WaitScreen.now and acts.find(f) % 6 == 5: await w.get_tree().process_frame
-		for r in v._rings: r.position.y = minf(r.position.y, p.y)
+		if Juice.on():  # dấu thẻ (ảnh không che), vết đất, thế đang tích, vòng choáng, lao cắm
+			var fx := FxLayer.of(w); fx.trait_mark("dung_vung", p); fx.scar(p, 1.0, Color.WHITE, 5.0, 0.3); fx.ready_fx().feed(w.player, "still", 1.0); fx.stick(p, Vector3.BACK, Progress.weapon_shot("spear"), 0.3, 0.3, false)
+			var sm := MultiMeshInstance3D.new(); sm.multimesh = MultiMesh.new(); sm.multimesh.transform_format = MultiMesh.TRANSFORM_3D; sm.multimesh.use_colors = true; sm.multimesh.mesh = FxStun.star_mesh(v._gm.mesh.surface_get_material(0)); sm.multimesh.instance_count = 1; bin.add_child(sm)
+			fx.position.y = -5.0; for q: Sprite3D in fx._marks: q.global_position = p
 		v.number(p, 123, Color.WHITE)
 		for i in 3: await w.get_tree().process_frame
 		if not is_instance_valid(w): Flip.busy = false; return
+	if w.has_meta("fx_layer"): (w.get_meta("fx_layer") as Node).queue_free(); w.remove_meta("fx_layer")
 	Flip.busy = false; bin.queue_free(); v.nums.clear()  # số vẽ thử còn sống 0,7 giây, không bỏ thì lọt ra màn chơi
 	for o: OmniLight3D in others: o.visible = true
 	for n: Node3D in v._rings + v._balls + v._stars + v._embers + v._flips: n.visible = false
