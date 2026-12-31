@@ -1,11 +1,13 @@
 """Liệt kê và kiểm nội dung gói xuất bằng bảng file của PCK (dùng bộ đọc của tools/chia_goi.py, đối chiếu md5 từng mục).
-Dùng: kiem_goi.py <thư mục web | file .pck> [--nguon <cây>] [--thu] [--liet-ke] [--may-sach]
---thu: bản thử nội bộ (được có thu/, data chỉ được khác đúng poi.json "on"). --may-sach: chạy gói với thư mục lưu trống, soi bản lưu đầu tiên."""
+Dùng: kiem_goi.py <thư mục web | file .pck> [--nguon <cây>] [--thu] [--liet-ke] [--may-sach] [--luu <thư mục lưu>] [--cong-tac tat|bat]
+--thu: bản thử nội bộ (được có thu/, data chỉ được khác đúng poi.json "on"). --may-sach: chạy gói với thư mục lưu trống, soi bản lưu đầu tiên.
+--luu, --cong-tac: cho gói Alpha (tools/ban_alpha.sh): thư mục lưu phải đúng tên này; bốn công tắc phải cùng tắt (mặc định) hoặc cùng bật."""
 import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from chia_goi import read
 
-a = argparse.ArgumentParser(); a.add_argument("goi"); a.add_argument("--nguon", default=os.path.dirname(HERE)); a.add_argument("--thu", action="store_true"); a.add_argument("--liet-ke", action="store_true"); a.add_argument("--may-sach", action="store_true"); a = a.parse_args()
+a = argparse.ArgumentParser(); a.add_argument("goi"); a.add_argument("--nguon", default=os.path.dirname(HERE)); a.add_argument("--thu", action="store_true"); a.add_argument("--liet-ke", action="store_true"); a.add_argument("--may-sach", action="store_true"); a.add_argument("--luu", default="primal-hero"); a.add_argument("--cong-tac", choices=["tat", "bat"], default="tat"); a = a.parse_args()
+if a.thu and (a.luu != "primal-hero" or a.cong_tac != "tat"): sys.exit("HONG --luu, --cong-tac không dùng cùng --thu")
 hong = []; so = [0]
 def kiem(ok, ten):
     so[0] += 1
@@ -46,7 +48,9 @@ for n, g in sorted(goc.items()):
 if "data/poi.json" in files: print("công tắc trong gói:", json.loads(files["data/poi.json"])["on"])
 ban = git("status", "--porcelain", "game/data", "game/scripts").decode().strip()
 if ban: print("LƯU Ý: cây nguồn có thay đổi chưa commit:\n" + ban)
-if not a.thu: kiem(not any(json.loads(files.get("data/poi.json", b'{"on":{"?":1}}'))["on"].values()), "bản phát hành: bốn công tắc còn tắt (đổi dòng này khi gói G7 được duyệt)")
+on = json.loads(files.get("data/poi.json", b'{"on":{"?":1}}'))["on"]
+if not a.thu and a.cong_tac == "tat": kiem(not any(on.values()), "bản phát hành: bốn công tắc còn tắt (đổi dòng này khi gói G7 được duyệt)")
+if a.cong_tac == "bat": kiem(sorted(on) == ["alpha", "chest", "trail", "vein"] and all(v is True for v in on.values()), "bản Alpha: bốn công tắc đều bật")
 gd = ["game/scripts", "game/data", "game/scenes", "game/web", "game/assets", "game/project.godot", "game/export_presets.cfg"]
 ks = os.path.join(os.path.dirname(os.path.abspath(a.goi if os.path.isdir(a.goi) else os.path.dirname(os.path.abspath(a.goi)))), "web.nguon")  # tools/web.sh build ghi
 if os.path.isfile(ks):
@@ -58,7 +62,11 @@ if os.path.isfile(ks):
 else: kiem(False, "không có %s: không biết gói dựng từ mã nào, dựng lại bằng tools/web.sh build" % ks)
 pb = files.get("project.binary", b"")
 if a.thu: kiem(b"primal-hero-thu" in pb and b"thu/khoi.tscn" in pb, "bản thử dùng thư mục lưu riêng primal-hero-thu")
-else: kiem(b"primal-hero" in pb and b"primal-hero-thu" not in pb and b"thu/" not in pb, "bản phát hành dùng thư mục primal-hero, không dính bản thử")
+else:
+    # đọc đúng giá trị trong project.binary (khoá, cỡ, kiểu chuỗi 4, độ dài), không chỉ dò chuỗi con
+    k = b"application/config/custom_user_dir_name"; i = pb.find(k) + len(k); ten = None
+    if i >= len(k) and int.from_bytes(pb[i + 4:i + 8], "little") == 4: ten = pb[i + 12:i + 12 + int.from_bytes(pb[i + 8:i + 12], "little")].decode("utf-8", "replace")
+    kiem(ten == a.luu and b"primal-hero-thu" not in pb and b"thu/" not in pb, "bản phát hành dùng thư mục %s, không dính bản thử (trong gói: %s)" % (a.luu, ten))
 
 if a.may_sach:
     g = os.environ.get("GODOT", os.path.expanduser("~/Applications/godot/Godot_v4.7.2-stable_linux.x86_64"))
@@ -66,7 +74,7 @@ if a.may_sach:
         first = next((p for p in pcks if os.path.basename(p) == "primalhero.pck"), pcks[0])
         o = subprocess.run([g, "--headless", "--fixed-fps", "60", "--main-pack", os.path.abspath(first), "--quit-after", "900"], cwd=d, capture_output=True, text=True, errors="replace", timeout=300, env={**os.environ, "XDG_DATA_HOME": d})
         out = o.stdout + o.stderr; kiem("SCRIPT ERROR" not in out, "máy sạch: không SCRIPT ERROR")
-        sav = os.path.join(d, "primal-hero-thu" if a.thu else "primal-hero", "save_rua.json")
+        sav = os.path.join(d, "primal-hero-thu" if a.thu else a.luu, "save_rua.json")
         kiem(os.path.isfile(sav), "máy sạch: có ghi bản lưu đầu tiên")
         if os.path.isfile(sav):
             s = json.load(open(sav)); r = s["rua"]
