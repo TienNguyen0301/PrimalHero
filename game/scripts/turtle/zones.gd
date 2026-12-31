@@ -43,6 +43,8 @@ func hunt(day: Dictionary) -> void:
 		if th.has(k): tone[k] = Color(th[k])
 	for k: String in ["leaf", "rock"]:
 		if th.has(k): tone[k] = Color(th[k][0], th[k][1], th[k][2])
+	var ter: Terrain = Terrain.new() if day.has("blocks") and B4x.on("terrain") else null
+	if ter: ter.reserve(self, day.blocks)  # chừa chỗ cho vách, suối trước khi rải mỏ, bụi, cỏ
 	var blobs: Array = []
 	for c: Dictionary in day.clusters:
 		blobs.append(Vector3(c.center[0], c.center[1], float(c.radius) * 0.75)); keep(v3(c.center), float(c.radius) + 0.8)
@@ -55,7 +57,8 @@ func hunt(day: Dictionary) -> void:
 		keep(v3(pl.pos), 2.5)  # chừa chỗ cho mục tiêu (lồng, mỏ mạch, rương, đầu đàn) và dấu chân, mỏ nhỏ rải thêm không mọc đè lên
 		for q: Array in pl.get("steps", []): keep(v3(q), 1.0)
 	ground(62.0, blobs)
-	if th.get("river", false): _river(day)
+	if th.get("river", false) and not day.has("blocks"): _river(day)
+	if ter: ter.build(w as TurtleWorld, self, day.blocks); (w as TurtleWorld).terrain = ter
 	_ns = day.nodes + _more(day)
 	for i in _ns.size():
 		var q: Array = _ns[i]; var small := float(q[3]) <= 3.0; var n := Harvest.make(self, q[0], Vector3(q[1], 0, q[2]), rng.randf() * TAU, (rng.randf_range(0.62, 0.80) if small else 0.72 + 0.02 * float(q[3])) if q[0] == "wood" else (rng.randf_range(0.92, 1.06) if small else 1.02 + 0.03 * float(q[3])), 0.45 if q[0] == "wood" else (0.66 if small else 0.88), cave)
@@ -73,15 +76,16 @@ var _ns: Array = []  # mọi mỏ của ngày: [loại, x, z, số món]
 func _more(day: Dictionary) -> Array:  # cây nhỏ, đá nhỏ rải thêm: mỗi chỗ vài món, đỡ phải chạy xa. Ngày chưa có đá thì chỉ thêm cây
 	var R: Dictionary = Data.turtle.more; var o: Array = []; var t := 0; var rocky: bool = day.nodes.any(func(q: Array) -> bool: return q[0] == "stone"); var wood := float(th.get("trees", 34)) / (float(th.get("trees", 34)) + float(th.get("rocks", 8)))
 	var nw := 0  # số cây trong 24 mỏ nhỏ: chia đúng như khi rải ngẫu nhiên, rặng chắn chỉ đổi chỗ đứng
-	for i in int(R.n): nw += int(not rocky or float(i + 0.5) / float(R.n) < clampf(wood, 0.35, 0.65))
-	var ns := int(R.n) - nw
+	var total := int(day.get("more", R.n))
+	for i in total: nw += int(not rocky or float(i + 0.5) / float(total) < clampf(wood, 0.35, 0.65))
+	var ns := total - nw
 	for r: Array in day.get("ridges", []):  # rặng cây, dãy đá chắn đường: chặt để mở lối hoặc đi vòng
 		for q: Array in r[1]:
 			var k: String = r[0] if (nw if r[0] == "wood" else ns) > 0 else ("wood" if nw > 0 else "stone")
-			if o.size() >= int(R.n) or not is_free(q[0], q[1], 0.0): continue
+			if o.size() >= total or not is_free(q[0], q[1], 0.0): continue
 			o.append([k, q[0], q[1], rng.randi_range(int(R.amount[0]), int(R.amount[1]))]); nw -= int(k == "wood"); ns -= int(k == "stone")
 	for q: Array in o: keep(Vector3(q[1], 0, q[2]), 0.6)
-	while o.size() < int(R.n) and t < 900:
+	while o.size() < total and t < 900:
 		t += 1; var x := rng.randf_range(-27, 27); var z := rng.randf_range(-27, 27)
 		if path_dist(x, z) < 2.4 or path_dist(x, z) > 9.0 or not is_free(x, z, float(R.gap)): continue
 		var k := "wood" if nw > 0 else "stone"; nw -= int(k == "wood"); o.append([k, x, z, rng.randi_range(int(R.amount[0]), int(R.amount[1]))]); keep(Vector3(x, 0, z), 0.6)
