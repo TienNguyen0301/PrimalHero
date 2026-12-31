@@ -128,6 +128,7 @@ func use_skill() -> bool:
 	if health.dead or skill_left > 0.0:
 		return false
 	skill_left = Progress.skill_cd(); _cast = 0.55
+	if B4x.on("traits"): get_tree().create_timer(0.38, false).timeout.connect(combat.skill_ground)
 	_tree["parameters/tf/scale"] = 1.4; _tree["parameters/os_full/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 	var sk: Dictionary = Data.prog.skill
 	get_tree().create_timer(0.38, false).timeout.connect(func() -> void:

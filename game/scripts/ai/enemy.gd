@@ -43,10 +43,62 @@ var _base: float = 1.0
 var _brood: int = 0  # đã gọi con mấy lần
 # --- B4X: giáp đá và choáng (chủ: Combat) ---
 signal crashed(col: Object, p: Vector3)  # con húc đâm vào vật cứng
+const PLATE := 0.15        # còn giáp thì đòn thường chỉ còn chừng này
+const ROCK_WINDUP := 0.9   # con giáp đá gồng lâu hơn để người mới kịp né
+const CRASH_STUN := 2.0    # húc vào vật cứng thì choáng chừng này giây
+const STUN_K := 1.5        # đang choáng ăn đòn gấp rưỡi
+const PIN_REST := 3.0      # vừa bị ghim thì chừng này giây sau mới ghim lại được, không khoá chết một con
 var rock: int = 0  # số lớp giáp đá, 0 là không có
-func give_rock(n: int) -> void: rock = n
-func stagger(_sec: float) -> void: pass
-func staggered() -> bool: return false
+var _plates: Array[Node3D] = []
+var _stagger: float = 0.0
+var _pin_cd: float = 0.0
+
+func give_rock(n: int) -> void:
+	if not B4x.on("traits") or n <= 0: return
+	rock = n
+	if is_node_ready(): _armor()
+
+func _armor() -> void:  # giáp đá: đòn thường cản, và con biết húc thì không gục trước khi kịp húc
+	health.plate = PLATE; health.hold = def.ai == "charge"
+	if not health.chipped.is_connected(_on_chip): health.chipped.connect(_on_chip)
+	var box := AABB(); var first := true
+	for m: MeshInstance3D in _model.find_children("*", "MeshInstance3D", true, false):
+		var q := m.get_aabb(); var t := Transform3D.IDENTITY; var x: Node3D = m
+		while x != _model: t = x.transform * t; x = x.get_parent() as Node3D
+		q = t * q; box = q if first else box.merge(q); first = false
+	# hai phiến trên lưng, một tấm trên trán: nhìn từ góc máy cao là thấy ngay con này khác
+	var h := box.end.y; var w := box.size.x; var c := box.get_center()
+	for q: Array in [["env_rock_wall", Vector3(c.x, h * 0.66, c.z - box.size.z * 0.16), Vector3(w * 1.0, h * 0.42, box.size.z * 0.34), Vector3(-0.25, 0.0, 0.0)], ["env_rock_small", Vector3(c.x, h * 0.82, c.z + box.size.z * 0.06), Vector3(w * 0.75, h * 0.36, box.size.z * 0.24), Vector3(0.0, 0.7, 0.0)], ["env_rock_small", Vector3(c.x, h * 0.74, box.end.z - box.size.z * 0.14), Vector3(w * 0.62, h * 0.26, box.size.z * 0.18), Vector3(0.35, 2.1, 0.0)]]:
+		var r: Node3D = Data.model("env", q[0]).instantiate(); Toon.apply(r, false, 0.9); var rb := AABB(); var one := true
+		for m: MeshInstance3D in r.find_children("*", "MeshInstance3D", true, false):
+			var b := m.transform * m.get_aabb(); rb = b if one else rb.merge(b); one = false
+		var sc := Vector3(q[2].x / maxf(0.01, rb.size.x), q[2].y / maxf(0.01, rb.size.y), q[2].z / maxf(0.01, rb.size.z))
+		var pivot := Node3D.new(); pivot.position = q[1]; pivot.rotation = q[3]; _model.add_child(pivot); pivot.add_child(r); r.scale = sc; r.position = -rb.get_center() * sc; _plates.append(pivot)
+
+func _on_chip() -> void: Juice.chip(self, global_position + Vector3.UP * mid)
+
+func stagger(sec: float) -> void:
+	if not B4x.on("traits") or health.dead or health.status.has("freeze"): return  # đang đóng băng thì đã đứng sẵn, không chồng thêm
+	_stagger = maxf(_stagger, sec); health.stun_k = STUN_K
+	if state == St.WINDUP and _tg and _tg.owner_id == get_instance_id(): _tg.stop()  # đá khỉ đã ném đi thì vòng báo vẫn phải ở lại
+	if state in [St.WINDUP, St.ATTACK]: _go(St.CHASE, 0.3)
+	alert(); play("hit" if _ap and _ap.has_animation("hit") else "idle", 0.6); Juice.stun(self, sec)
+
+func staggered() -> bool: return _stagger > 0.0
+
+func pin(sec: float) -> void:  # lao nặng ghim chân: trùm và con giáp đá không ghim được
+	if def.get("boss", false) or rock > 0 or _pin_cd > 0.0 or health.dead: return
+	_pin_cd = PIN_REST; stagger(sec)
+
+func _crash(col: Object, p: Vector3) -> void:  # húc vào vật cứng: mẻ một lớp giáp, choáng
+	if rock > 0:
+		rock -= 1; Juice.crash(self, p)
+		if rock == 0:
+			health.plate = 1.0; health.hold = false
+			for r in _plates: r.queue_free()
+			_plates.clear(); Juice.rock_break(self)
+	else: Juice.crash(self, p)
+	stagger(CRASH_STUN); crashed.emit(col, p)
 
 func setup(k: String, w: World, p: Vector3) -> void:
 	kind = k; world = w; def = Data.enemy(k); home = p; position = p
@@ -62,6 +114,7 @@ func _ready() -> void:
 	mid = float(def.get("mid", 0.6 if def.model == "enemy_rock_lizard" else 0.9))
 	_bar = EnemyBar.new(); _bar.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(_bar); _bar.position.y = float(def.get("bar", 2.0)); _bar.setup(health, def.get("elite", false)); _bar.visible = not def.get("boss", false)
 	_yaw = randf() * TAU; _roam = home; play("idle")
+	if rock > 0: _armor()
 
 func _alias() -> void:  # model lấy từ dự án khác đặt tên clip khác: gắn thêm tên game đang dùng
 	if not def.has("clips") or _ap == null: return
@@ -87,7 +140,7 @@ func knock(from: Vector3, k: float) -> void:  # đòn thường: giật lùi, kh
 	if health.dead:
 		_fling = Vector3.ZERO if big else d * (2.2 if def.get("elite", false) else 5.0) * (0.7 + k)
 		return
-	if big or state == St.ATTACK: return
+	if big or state == St.ATTACK or rock > 0: return  # giáp đá nặng: không giật lùi, không trễ nhịp gồng
 	_push = d * k * (3.0 if def.get("elite", false) else 7.0); _stun = 0.07
 
 ## Không đứng đè lên hero. Bỏ qua lúc ra đòn vì cú húc phải lướt qua được; vướng tường thì trượt vòng quanh hero.
@@ -125,9 +178,10 @@ func _turn(d: Vector3, dt: float, k: float = 8.0) -> void:
 
 func _physics_process(dt: float) -> void:
 	if _flash > 0.0:
-		_flash = maxf(0.0, _flash - dt * 7.0)
+		var soft := Juice.on()  # đòn đọc được: chớp nhạt và ngắn hơn, không thành mảng trắng
+		_flash = maxf(0.0, _flash - dt * (11.0 if soft else 7.0))
 		for m in _mats:
-			m.set_shader_parameter("flash", _flash * 0.55)
+			m.set_shader_parameter("flash", _flash * (0.18 if soft else 0.55))
 	if _sum > 0:
 		_sum_t -= dt
 		if _sum_t <= 0.0:
@@ -148,6 +202,10 @@ func _physics_process(dt: float) -> void:
 			queue_free()
 		return
 	_stun = maxf(0.0, _stun - dt)
+	_pin_cd = maxf(0.0, _pin_cd - dt)
+	if _stagger > 0.0:
+		_stagger = maxf(0.0, _stagger - dt)
+		if _stagger <= 0.0: health.stun_k = 1.0
 	_hit_t = maxf(0.0, _hit_t - dt)
 	var pl := prey()
 	var to := off(pl)
@@ -156,6 +214,7 @@ func _physics_process(dt: float) -> void:
 	var ice := health.status.has("freeze")
 	if ice != _iced:
 		_iced = ice
+		if ice: _stagger = 0.0; health.stun_k = 1.0
 		if _ap: _ap.speed_scale = 0.0 if ice else 1.0
 		if _block: _block.queue_free(); _block = null
 		if ice:
@@ -164,7 +223,7 @@ func _physics_process(dt: float) -> void:
 				_go(St.CHASE, 0.4)
 				if _tg and _tg.owner_id == get_instance_id(): _tg.stop()
 		else: world.vfx.burst(global_position + Vector3.UP * mid, Color("#c8f2ff"), 8, 4.0)
-	if _stun <= 0.0 and not ice: _think(dt, pl, to, d)
+	if _stun <= 0.0 and _stagger <= 0.0 and not ice: _think(dt, pl, to, d)
 	if _push.length() > 0.1:
 		velocity += _push; _push = _push.lerp(Vector3.ZERO, 1.0 - exp(-8.0 * dt))
 	if velocity.length_squared() > 0.0001:
@@ -201,7 +260,7 @@ func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 			_move(mv, float(def.speed) * slow, dt)
 			_turn(to if mv == Vector3.ZERO or ai == "ranged" else mv, dt)
 		St.WINDUP:
-			if def.ai != "charge" and _t > float(def.windup) * 0.4:
+			if def.ai != "charge" and rock == 0 and _t > float(def.windup) * 0.4:
 				_turn(to, dt, 6.0)
 			if _t <= 0.0:
 				_attack(pl)
@@ -241,13 +300,15 @@ func _move(dir: Vector3, spd: float, _dt: float, clip: String = "run") -> void:
 		var n := get_slide_collision(0).get_normal(); velocity = (Vector3(-n.z, 0, n.x) * (1.0 if sin(_seed) > 0.0 else -1.0) + dir * 0.3).normalized() * spd
 	play(clip, clampf(spd / 2.2, 0.7, 1.6))
 
+func _windup() -> float: return maxf(ROCK_WINDUP, float(def.windup)) if rock > 0 else float(def.windup)
+
 func _begin(pl: Node3D, to: Vector3, d: float) -> void:
-	_go(St.WINDUP, float(def.windup)); _struck = false; _hits.clear(); _dir = to.normalized(); _yaw = atan2(_dir.x, _dir.z)
+	_go(St.WINDUP, _windup()); _struck = false; _hits.clear(); _dir = to.normalized(); _yaw = atan2(_dir.x, _dir.z)
 	match String(def.ai):
 		"melee":
 			play("attack", 1.1 / maxf(0.5, float(def.windup) * 2.0)); _tg = world.telegraph(self); _tg.fan(global_position, _dir, float(def.range) + 0.6, 90.0, float(def.windup))
 		"charge":
-			play("idle", 2.5); _tg = world.telegraph(self); _tg.line(global_position, _dir, minf(float(def.charge_len), world.free_len(global_position, _dir, float(def.charge_len))), float(def.charge_w), float(def.windup))
+			play("idle", 2.5); _tg = world.telegraph(self); _tg.line(global_position, _dir, minf(float(def.charge_len), world.free_len(global_position, _dir, float(def.charge_len))), float(def.charge_w), _windup())
 		"ranged":
 			_aim = global_position + to; play("attack", 1.0); _tg = world.telegraph(self); _tg.circle(_aim, float(def.aoe), float(def.windup) + d / 9.0)
 
@@ -265,19 +326,24 @@ func _attack(pl: Node3D) -> void:
 			world.throw_enemy(global_position + Vector3.UP * 1.5, _aim, float(def.attack), float(def.aoe)); Audio.sfx("nem_vut", 0.5); _go(St.RECOVER, float(def.recover))
 
 func _attacking(dt: float, pl: Node3D) -> void:
-	var sp := float(def.charge_speed)
+	var sp := float(def.charge_speed); var first := _left >= float(def.charge_len) - 0.001  # nhịp đầu chưa đi: va chạm còn lại là của lúc đuổi
 	velocity = _dir * sp; _left -= sp * dt
 	for v: Node3D in victims(pl):
 		if not _hits.has(v) and off(v).length() < float(def.charge_w) * 0.5 + 0.45:
 			_hits.append(v); v.health.hit(float(def.attack), 1.0, 1.0, false)
-	var wall := false
+	var wall := false; var hard: Object = null; var at := global_position + _dir
 	for i in get_slide_collision_count():
-		if get_slide_collision(i).get_normal().dot(_dir) < -0.6 and get_slide_collision(i).get_collider() is StaticBody3D:
+		var c := get_slide_collision(i)
+		if c.get_normal().dot(_dir) < -0.6 and c.get_collider() is StaticBody3D:
 			wall = true
+			if (c.get_collider() as StaticBody3D).collision_layer & 1: hard = c.get_collider(); at = c.get_position()
+	if first and B4x.on("traits"): wall = false; hard = null
 	if _left <= 0.0 or _t <= 0.0 or wall:
 		if wall:
 			world.vfx.burst(global_position + _dir, Color("#8d8a8e"), 10, 4.0); world.shake(0.1)
-		_go(St.RECOVER, float(def.recover)); play("idle", 0.8)
+		_go(St.RECOVER, float(def.recover)); play("idle", 0.8); health.hold = false  # đã kịp húc một lần
+		if hard and B4x.on("traits"): _crash(hard, at)
+		elif hard and B4x.cal(): crashed.emit(hard, at)
 
 func _on_damaged(n: int, crit: bool, k: String) -> void:
 	_flash = 1.0; _sum += n; _sum_crit = _sum_crit or crit
@@ -296,7 +362,7 @@ func _on_damaged(n: int, crit: bool, k: String) -> void:
 		_hit_t = 0.8; play("hit", 1.6)
 
 func _on_died() -> void:
-	Audio.sfx("quai_guc", 0.6, 0.1)
+	Audio.sfx("quai_guc", 0.6, 0.1); Juice.death(self)
 	_go(St.DEAD, 0.0); _t = 0.0; velocity = Vector3.ZERO; collision_layer = 0; collision_mask = 0
 	if _tg and _tg.owner_id == get_instance_id():
 		_tg.stop()
@@ -307,6 +373,7 @@ func _on_died() -> void:
 	if _fx:
 		_fx.visible = false
 	play("death"); world.on_enemy_died(self)
+	if B4x.on("traits"): Traits.on_death(self)
 
 func _status_fx() -> void:
 	_tick = (_tick + 1) % 6
