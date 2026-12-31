@@ -10,6 +10,10 @@ static func _has(k: String) -> bool:
 		_k[k] = on
 	return _k[k]
 static func on() -> bool: return _has("khongchu")
-static func mute() -> bool: return _has("khongtieng")
+static func mute() -> bool:
+	var m := _has("khongtieng")
+	if m: AudioServer.set_bus_mute(0, true)  # tắt cả bus chính, mọi tiếng và nhạc; chỉ trong phiên này, cài đặt âm lượng trong bản lưu giữ nguyên
+	return m
 static func force(k: String, v: bool) -> void: _k[k] = v  # cho test
+static func reset() -> void: _k.clear()  # cho test: đọc lại từ dòng lệnh / địa chỉ web
 static func t(s: String) -> String: return "" if on() else s  # bọc mọi câu chữ không thiết yếu của ba ngày đầu
