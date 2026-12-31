@@ -64,6 +64,12 @@ func pick() -> Dictionary:
 		"poi": return {"text": tw.def.get("after", "")}  # hết mục tiêu để chỉ (đã hỏng hoặc đi mất): chỉ còn lời nhắc
 	return {}
 
+func _on_screen(p: Vector3) -> bool:
+	var cam := world.cam; var v := cam.get_viewport().get_visible_rect().size
+	if cam.is_position_behind(p): return false
+	var q := cam.unproject_position(p)
+	return q.x > v.x * 0.06 and q.x < v.x * 0.94 and q.y > v.y * 0.14 and q.y < v.y * 0.80
+
 func _gan(loc: Callable) -> String:  # ô gần hero nhất hợp điều kiện mà đủ đồ, "" nếu không có
 	var tw := world as TurtleWorld; var near := ""; var md := 1e9
 	for q: Dictionary in tw._plots:
@@ -88,6 +94,8 @@ func _process(dt: float) -> void:
 	_home.visible = show; _hlab.visible = show
 	if tw.at == "back" and (dist < 3.4 or tw.pad_id != ""): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
 	if tw.at == "back": _lab.visible = false  # làng nhỏ, không cần số mét
+	if B4x.on("story") and HudGate.young() and _mark.visible and goal.has("p"):  # B4X ba ngày đầu: chỉ một mũi tên vàng. Đích còn trong màn thì dấu trên đích, ngoài màn mới có mũi tên dưới chân
+		var seen := _on_screen(_mark.global_position); _mark.visible = seen; _arrow.visible = _arrow.visible and not seen; _lab.visible = _lab.visible and not seen
 	if goal.has("plot") and _mark.visible: _mark.visible = Vector2(goal.p.x - world.player.global_position.x, goal.p.z - world.player.global_position.z).length() > 1.3  # vào ô rồi thì thôi chỉ
 	var small := 0.68 if tw.at == "back" else 1.0; _arrow.scale = Vector3.ONE * small; _mark.scale = Vector3.ONE * small  # làng nhỏ, mũi tên cũng nhỏ
 	if goal.has("plot"): _ring.visible = false  # ô xây tự có vành sáng
