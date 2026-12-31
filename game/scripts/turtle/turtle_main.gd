@@ -22,7 +22,7 @@ var _due: String = ""     # khoảnh khắc đang chờ người chơi nhấc ta
 var _due_t: float = 0.0
 func _begin_b4x() -> void:
 	if not B4x.on("story"): return
-	bub = Bubble.new(); bub.tw = tw; tw.hud.add_child(bub); tw.bubble.connect(bub.put); tw.moment.connect(func(k: String) -> void: _due = k; _due_t = 0.0)
+	bub = Bubble.new(); bub.tw = tw; hud.add_child(bub); tw.bubble.connect(bub.put); tw.moment.connect(func(k: String) -> void: _due = k; _due_t = 0.0)
 	teach = Teach.new(); tw.add_child(teach); teach.setup(tw); beast = BeastMood.new(); tw.add_child(beast); beast.setup(tw)
 	if NoRead.mute(): AudioServer.set_bus_mute(0, true)
 const WAIT := 6.0
