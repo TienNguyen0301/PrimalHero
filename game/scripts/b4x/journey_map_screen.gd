@@ -119,7 +119,7 @@ func _view(S: Dictionary, size_: Vector2i) -> Control:  # cảnh nhỏ dựng t�
 	return sc
 
 func _build_foot() -> void:  # nơi kế tiếp bằng hình: cảnh nhỏ, thứ đang chờ → thứ đi tìm
-	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var N := Journey.next(); var H := Journey.stop(); var S: Dictionary = N if not N.is_empty() else H
+	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var N := Journey.next(); var H := Journey.stop(); var S: Dictionary = N if not auto() and not N.is_empty() else H  # sáng ra báo nơi hôm nay; xem lại hoặc hết bản thử thì báo nơi kế
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(Color(0.055, 0.095, 0.075, 0.96), 44, 0, UiKit.CREAM, 26)); p.mouse_filter = Control.MOUSE_FILTER_IGNORE; _foot = p; add_child(p)
 	var v := UiKit.col(14); p.add_child(v)
 	if not S.is_empty():
@@ -281,7 +281,7 @@ func _stops(now: float) -> void:
 	var l := Journey.stops(); var at_ := Journey.at()
 	for i in range(l.size() - 1, -1, -1):
 		var s: Dictionary = l[i]; var day_ := i + 1; var u := spot(i); var p := _p(u); var side := 1 if u.x < 500.0 else -1
-		var past := day_ < at_ or day_ == at_ and mode == "end"; var here := day_ == at_ and not past; var next := day_ == at_ + 1
+		var past := day_ < at_ or day_ == at_ and mode == "end"; var here := day_ == at_ and not past; var next := day_ == at_ + 1 and not auto()  # tự chạy thì chỉ một nơi sáng: nơi đang đi tới
 		if s.get("boss", false):
 			_heart(u, now); _label(u + Vector2(-110, 40), String(s.name), int(34 * _z), Color("#ffd2c4"), Color(0.25, 0.07, 0.05, 0.9), -1)
 		elif past:
@@ -292,7 +292,7 @@ func _stops(now: float) -> void:
 			else: _label(u + Vector2(52 * side, -16), String(s.name), int(29 * _z), UiKit.CREAM, Color(0.045, 0.08, 0.065, 0.86), side); _marks(s, u + Vector2(86 * side, 46))
 		elif here:
 			_map.draw_circle(p, (70.0 + 10.0 * sin(now * 3.0)) * _z, Color(1.0, 0.85, 0.4, 0.24)); _map.draw_arc(p, 62.0 * _z, 0, TAU, 48, UiKit.AMBER, 8.0, true)
-			if walking: _disc(p, 46.0 * _z, Color("#2d4a38"), UiKit.AMBER, 6.0); _icon(String(s.icon), p, 36.0 * _z)  # cự thú chưa tới: vẫn thấy đích
+			if walking: _disc(p, 52.0 * _z, Color("#2d4a38"), UiKit.AMBER, 7.0); _icon(String((s.get("icons", [s.icon]) as Array)[0]), p, 42.0 * _z)  # cự thú chưa tới: vẫn thấy đích
 		elif next:
 			var tu := turtle_at(); if tu.x > u.x and tu.x - u.x < 340.0 and absf(tu.y - u.y) < 200.0: side = -1  # cự thú đứng bên phải thì nhãn né sang trái
 			var f := fmod(now * 0.8, 1.0); _map.draw_arc(p, (54.0 + 34.0 * f) * _z, 0, TAU, 48, Color(1.0, 0.85, 0.4, 1.0 - f), 7.0, true)

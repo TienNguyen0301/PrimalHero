@@ -23,7 +23,7 @@
        "name": "Suối Gãy Cầu", "icon": "boot", "wait": "Đàn lợn chắn bờ suối", "seek": "Đường qua suối cho cả làng", "done": "Bóng sừng trên gờ đá"},
       {"day": 4, "id": "trang", "icons": ["warn", "lock"], "marks": [],
        "view": [["creatures/npc_villager_a", 0, 0, 0, 1.0], ["env/env_cage", 0, 0, 0, 1.0]],
-       "name": "Trảng Tê Giác", "icon": "chat", "wait": "Ai đó đang kêu cứu", "seek": "Người bị nhốt trong lồng", "done": ""},
+       "name": "Trảng Tê Giác", "icon": "lock", "wait": "Ai đó đang kêu cứu", "seek": "Người bị nhốt trong lồng", "done": ""},
       {"day": 5, "id": "hem", "icons": ["warn", "exit"], "marks": [],
        "view": [["env/env_rock_wall", -1.0, -0.3, 30, 0.9], ["env/env_rock_small", 0.6, 0.6, 0, 1.2]],
        "name": "Hẻm Đá Lở", "icon": "warn", "wait": "Đá trên vách sắp đổ", "seek": "Lối ra khỏi hẻm", "done": ""},

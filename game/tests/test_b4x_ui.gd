@@ -90,7 +90,7 @@ func _bando() -> void:
 	giu = true; await moi(1); giu = false; await het_thoai(); var s := m.open as JourneyMapScreen; ok(s != null and s.walking, "bản đồ ngày 1 đang đi"); await sec(1.0); ok(s.walking and s.turtle_at().distance_to(s.spot(0)) > 100.0, "cự thú còn trên đường")
 	var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; s._gui_input(e); ok(not s.walking and s.turtle_at().distance_to(s.spot(0)) < 1.0, "chạm là bỏ qua, cự thú đứng ở nơi hôm nay")
 	for k: String in ["title", "goal", "need", "next_name", "next_wait", "next_seek"]: ok(s.find_child(k, true, false) != null, "bản đồ có " + k)
-	ok((s.find_child("next_name", true, false) as Label).text == "Mỏ Đá Cũ", "chữ đọc từ Journey")
+	ok((s.find_child("next_name", true, false) as Label).text == String(Journey.stop(1).name), "sáng ra bảng dưới báo nơi hôm nay, chữ đọc từ Journey")
 	ok(s._at_len.size() == Journey.stops().size() and range(1, s._at_len.size()).all(func(i: int) -> bool: return s.spot(i).y < s.spot(i - 1).y + 60.0 and s.spot(i).distance_to(s.spot(i - 1)) > 150.0), "bảy nơi cách nhau, đi dần lên trên")
 	await sec(0.2); await _xong_man()
 	await moi(1); await _xong_man(); Progress.s.rua.day = 2; var mv := JourneyMapScreen.new(); mv.mode = "move"; m._show(mv); await sec(0.1); ok(mv.turtle_at().distance_to(mv.spot(0)) < 120.0, "sau đêm: đi từ nơi cũ"); await sec(1.6); ok(not mv.walking and mv.turtle_at().distance_to(mv.spot(1)) < 1.0, "tới nơi mới"); await _xong_man()
