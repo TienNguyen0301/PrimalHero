@@ -34,7 +34,7 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 	var c := Cloud.new(); c.world = w; c.r = 1.0; c.set_physics_process(false); bin.add_child(c); c.global_position = p
 	var hb := EnemyBar.new(); bin.add_child(hb); hb.setup(Health.new(), false); hb._q.visible = true; hb.set_status(true, true)
 	var sh: Array = [Site.cut_shader(), TurtleZones._glow_sh()]
-	for n: String in ["toon", "toon_fade", "ground", "rua_ground", "rua_river", "rua_pad"]: sh.append(load("res://assets/shaders/%s.gdshader" % n))
+	for n: String in ["toon", "toon_fade", "ground", "rua_ground", "rua_river", "rua_pad"] + (["frost", "frost_ground", "frost_puff"] if B4x.on("story") else []): sh.append(load("res://assets/shaders/%s.gdshader" % n))
 	_keep = sh
 	for s: Shader in sh: var m := ShaderMaterial.new(); m.shader = s; _put(bin, m)
 	_put(bin, Carry.mat()); _put(bin, Spirit.mat())

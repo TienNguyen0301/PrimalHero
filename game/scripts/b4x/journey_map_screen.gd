@@ -61,11 +61,12 @@ func spot(i: int) -> Vector2: return _way.sample_baked(float(_at_len[clampi(i, 0
 func turtle_at() -> Vector2: return _way.sample_baked(_s)
 func _head_h() -> float: return _head.position.y + _head.size.y + 20.0 if _head else 360.0
 func _low() -> float: return (_foot.position.y if _foot else get_viewport_rect().size.y - 420.0) - 20.0
+func _cam_max() -> float: return maxf(0.0, TALL - (_low() + 100.0) / _z)  # mép dưới bản đồ được chui dưới bảng, để cự thú ở nơi đầu tiên không bị bảng che
 func _frame() -> void:  # cả chặng rừng, từ chỗ đang đứng tới Đá Tim, gọn giữa hai bảng: nhìn một cái thấy đích
 	var vs := get_viewport_rect().size; var top_ := _head_h(); var low := _low()
 	var a := spot(_at_len.size() - 1).y - 250.0; var b := spot(0).y + 190.0
 	_z = minf(vs.x / 1000.0, maxf(200.0, low - top_) / maxf(1.0, b - a)); _ox = (vs.x - 1000.0 * _z) * 0.5
-	_cam = clampf((a + b) * 0.5 - (top_ + low) * 0.5 / _z, 0.0, maxf(0.0, TALL - vs.y / _z))
+	_cam = clampf((a + b) * 0.5 - (top_ + low) * 0.5 / _z, 0.0, _cam_max())
 
 func _build_head() -> void:
 	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var x := (vs.x - w) * 0.5; var C: Dictionary = Journey.chapter()
@@ -141,7 +142,7 @@ func _go() -> void:
 	if walking: skip(); return
 	if mode != "end": close(); return
 	var b := _foot.find_child("go", true, false) as Button
-	if not _sure: _sure = true; b.text = "Chạm lần nữa: xoá làng này"; return  # xoá bản lưu thì phải bấm hai lần
+	if not _sure: _sure = true; b.text = "Chạm lần nữa: xoá làng này"; return  # xoá bản lưu thì phải bấm hai lần # chu-thiet-yeu
 	again()
 func again() -> void:
 	Progress.new_game(); get_tree().paused = false; get_tree().change_scene_to_file("res://scenes/boot/rua.tscn")
@@ -164,7 +165,7 @@ func _gui_input(e: InputEvent) -> void:
 	elif e is InputEventMouseMotion and _drag:  # kéo lên xuống để ngó cả đường
 		_moved += e.relative.length()
 		if _moved >= 24.0:
-			var vs := get_viewport_rect().size; _panned = true; _cam = clampf(_cam - e.relative.y / _z, 0.0, maxf(0.0, TALL - vs.y / _z)); _map.queue_redraw()
+			var vs := get_viewport_rect().size; _panned = true; _cam = clampf(_cam - e.relative.y / _z, 0.0, _cam_max()); _map.queue_redraw()
 
 func _process(dt: float) -> void:
 	t += dt
@@ -196,12 +197,12 @@ func open_diary(d: int) -> void:
 	bg.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and e.pressed: shut_diary())
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(Color(0.055, 0.095, 0.075, 0.98), 44, 3, UiKit.CREAM, 30)); _diary.add_child(p)
-	var v := UiKit.col(18); p.add_child(v); v.add_child(UiKit.label(String(Story.day(d).get("place", "")), 52, UiKit.CREAM, UiKit.title, true))
+	var v := UiKit.col(18); p.add_child(v); v.add_child(UiKit.label(String(Story.day(d).get("place", "")), 52, UiKit.CREAM, UiKit.title, true))  # chu-thiet-yeu: nhật ký, chỉ mở khi tự chạm xem
 	var sc := ScrollContainer.new(); sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; v.add_child(sc)
 	var rows := UiKit.col(22); rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sc.add_child(rows)
 	for q: Array in l:
 		var r := UiKit.row(18); rows.add_child(r); var im := UiKit.image(TurtleTalk.WHO[q[0]][1], Vector2(120, 120)); im.size_flags_vertical = Control.SIZE_SHRINK_BEGIN; r.add_child(im)
-		var tx := UiKit.wrap(UiKit.label(String(q[1]), 38, UiKit.CREAM, UiKit.bold)); tx.custom_minimum_size.x = w - 240.0; tx.size_flags_vertical = Control.SIZE_SHRINK_CENTER; r.add_child(tx)
+		var tx := UiKit.wrap(UiKit.label(String(q[1]), 38, UiKit.CREAM, UiKit.bold)); tx.custom_minimum_size.x = w - 240.0; tx.size_flags_vertical = Control.SIZE_SHRINK_CENTER; r.add_child(tx)  # chu-thiet-yeu: nhật ký, chỉ mở khi tự chạm xem
 	var ok_ := UiKit.button("Đóng", shut_diary, UiKit.AMBER); ok_.name = "diary_close"; ok_.custom_minimum_size = Vector2(0, 152); v.add_child(ok_)
 	var fit := func() -> void:
 		var room := vs.y - sa.y - sa.w - 420.0; sc.custom_minimum_size.y = minf(rows.get_combined_minimum_size().y, room)

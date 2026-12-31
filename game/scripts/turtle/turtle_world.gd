@@ -446,7 +446,7 @@ func _plot_look(q: Dictionary) -> void:  # hình ở giữa nói việc: búa = 
 	var l := Tribe.left(id); var ks: Array = l.keys(); var two := Tribe.need(id).size() > 1; var sc := 0.66 if two else 0.76
 	for i in 2:  # một loại: số nằm dưới hình; hai loại: hình bên trái, hai dòng số bên phải
 		var t: Label3D = q.cost[i][0]; var c: Sprite3D = q.cost[i][1]
-		if i >= ks.size(): t.text = ""; continue
+		if i >= ks.size(): t.text = ""; continue  # chu-thiet-yeu: ô này chỉ có số
 		var w := UiKit.bold.get_string_size(str(l[ks[i]]), HORIZONTAL_ALIGNMENT_LEFT, -1, 96).x * 0.0066 * sc; var x := (0.42 if two else 0.0) - (w + 0.54 * sc) * 0.5; var z := (0.0 if ks.size() < 2 else (-0.40 if i == 0 else 0.40)) if two else PAD * 0.52
 		t.text = str(l[ks[i]]); t.scale = Vector3(sc, sc * 1.15, 1); t.position = Vector3(x + w * 0.5, 0.012, z); t.modulate = Color.WHITE if Progress.have(ks[i]) >= int(l[ks[i]]) else Color("#ffb39b"); c.texture = Data.icon(Data.RES_ICON[ks[i]]); c.pixel_size = 0.52 * sc / c.texture.get_width(); c.modulate.a = 1.0 if ok else 0.8; c.position = Vector3(x + w + 0.29 * sc, 0.012, z)
 	if two: q.ic = Vector3(-0.50, 0, 0.36)
