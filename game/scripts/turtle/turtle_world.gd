@@ -19,6 +19,8 @@ signal ask_hunter
 signal meet_beast(b: String)   # đã mở con mới mà chưa gặp: bản lưu cũ, hoặc tắt game giữa chừng
 signal story_step(step: Dictionary, idx: int, total: int)  # B4X: bước mới của chuyện hôm nay, {} khi hết việc
 signal story_done(id: String)
+signal bubble(q: Dictionary)   # B4X: lời bằng hình trên đầu nhân vật, tự tắt
+signal moment(k: String)       # B4X: khoảnh khắc kể chuyện, màn chính chờ lúc rảnh tay mới mở
 signal rumble(k: float)        # đất rung
 signal ask_lay                 # sáng đầu trên lưng con mới: mời đổi chỗ nhà miễn phí
 var cyc: DayCycle
@@ -572,9 +574,9 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 
 func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày, rồi bài học lần đầu. Mỗi bài đúng một lần (cờ tip:*), không dải chữ hướng dẫn
 	var K: Dictionary = Data.turtle.talk; var f: Dictionary = Tribe.d().flags; var o: Array = []
-	if Story.has():  # ngày có chuyện: chỉ nói chuyện của ngày, lời mở đầu đúng một lần
-		if Tribe.day() == 1 and not f.has("tip:story_open"): f["tip:story_open"] = true; o = Story.talk("open")
-		o.append_array(Story.talk("morning")); return o
+	if Story.has():  # ngày có chuyện: khoảnh khắc mở đầu đúng một lần, còn lại nói bằng hình
+		if Tribe.day() == 1 and not f.has("tip:story_open"): f["tip:story_open"] = true; tell.call_deferred("open")
+		tell.call_deferred("morning"); return o
 	var key := "m%d" % Tribe.day()
 	if Tribe.day() > Tribe.last() and not Tribe.done(): key = "noheart"
 	if Tribe.stage() == 2:
@@ -710,11 +712,17 @@ func begin_night(wait: float = 0.0) -> void:
 	elif Tribe.boss_night(): say.emit(Data.turtle.talk["boss" if Tribe.stage() == 1 else "boss%d" % Tribe.here()], Callable())
 
 func _night_talk() -> void:  # đêm của ngày chuyện: việc đã làm được ban ngày thì lời cũng khác
-	var l: Array = []
 	for q: Array in [["chan_cong", "night_pile"], ["cau", "night_bridge"]]:
-		if l.is_empty() and Story.flag(q[0]): l = Story.talk(q[1])
-	if l.is_empty(): l = Story.talk("night")
-	if not l.is_empty(): say.emit(l, Callable())
+		if Story.flag(q[0]) and not Story.pic(q[1]).is_empty(): tell(q[1]); return
+	tell("night")
+
+func tell(k: String) -> void:  # một lời của chuyện hôm nay: khoảnh khắc thì chờ rảnh tay, còn lại là bong bóng hình
+	if not Story.moment(k).is_empty(): moment.emit(k)
+	elif not Story.pic(k).is_empty(): bubble.emit(Story.pic(k))
+func speaker(who: String) -> Node3D:  # ai đang nói đứng ở đâu; phần Hành trình thêm nhân vật vào nhóm "noi:<tên>"
+	var n := get_tree().get_first_node_in_group("noi:" + who) as Node3D
+	if n: return n
+	return {"chief": tent, "turtle": ride if at == "back" else shell}.get(who, player)
 
 func _spawn_wave(q: Dictionary) -> void:
 	var g: Dictionary = gates()[q.dir]; var p := ZoneBuilder.v3(g.p) * _w; var n := Vector3(signf(p.x), 0, 0) if absf(p.x) > 1.0 else Vector3(0, 0, 1); var side := Vector3(n.z, 0, -n.x) * ((int(q.i) % 3) - 1) * 1.3

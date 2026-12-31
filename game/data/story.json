@@ -1,49 +1,33 @@
 {
  "version": 1,
- "note": "Chuyện từng ngày của chương 1. place: tên nơi. build: công trình được phép dựng từ ngày này. why: vì sao cần. talk: lời thoại theo lúc. steps: chuỗi việc trên đất săn, chạy lần lượt. night: đợt quái, 'if' là cờ trong rua.story.flags. boons: đồ mang về giúp giữ làng. travel: cự thú đi hay dừng buổi sáng. map: bố cục đất săn.",
+ "note": "Chuyện từng ngày của chương 1. moment: khoảnh khắc dừng game, mỗi ngày nhiều nhất một. pics: lời bằng hình, bong bóng tự tắt; text nhiều nhất bốn chữ. diary: lời đầy đủ, chỉ xem lại trong bản đồ hành trình. steps: chuỗi việc trên đất săn, pic là hình ở ô việc, text chỉ dùng cho nhật ký và kiểm thử. night: đợt quái, 'if' là cờ trong rua.story.flags.",
  "days": {
   "1": {
-   "place": "Bìa Rừng", "sec": 100, "travel": "slow",
+   "place": "Bìa Rừng",
+   "sec": 100,
+   "travel": "slow",
    "build": [],
-   "talk": {
-    "chay": [["roc", "Cả đàn bỏ chạy… chúng sợ cái gì thế?"]],
-    "gay": [["roc", "Cây gãy rạp cả một đường. Con gì đi qua đây?"]],
-    "open": [
-     ["turtle", "Núi thức giấc rồi. Bám chắc nhé, ta đưa cả làng tới Đất Xanh."],
-     ["chief", "Cụ ơi, sao lưng Cụ lạnh thế này…"],
-     ["turtle", "Ta già rồi. Không có Đá Tim sưởi, ta sẽ ngủ quên mất. Nó ở cuối Rừng Sỏi."]
-    ],
-    "morning": [["chief", "Đêm nay dừng ở đây. Xuống kiếm gỗ đi cháu, chuông reo thì chạy về."]],
-    "rumble": [["roc", "Đất rung… Không phải núi lửa. Có con gì đang đi."]],
-    "night": [["chief", "Chúng leo lên từ phía bụi cỏ! Giữ lấy lều!"]]
-   },
    "map": {
     "seed": 101,
     "theme": "forest",
     "halt_z": 12,
     "more": 6,
-    "paths": [
-     [[34, 36], [28, 30], [23, 24], [15, 16], [8, 8], [1, 4], [-4, 3]],
-     [[-4, 3], [-11, 4]]
-    ],
-    "clusters": [
-    ],
+    "paths": [[[34, 36], [28, 30], [23, 24], [15, 16], [8, 8], [1, 4], [-4, 3]], [[-4, 3], [-11, 4]]],
+    "clusters": [],
     "nodes": [["wood", -11, 4, 6], ["wood", -11, -5, 6], ["wood", 1, -8, 6], ["wood", 10, -1, 6], ["wood", -15, 12, 6], ["wood", 17, 24, 4]],
-    "goals": [{"type": "kill", "target": "baby_lizard", "n": 3, "text": "Hạ 3 thằn lằn con"}, {"type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"}],
-    "blocks": [
-     {"type": "boulder", "id": "boulder", "p": [-4, 0], "sc": 1.7, "r": 1.9}
-    ]
+    "goals": [
+     {"type": "kill", "target": "baby_lizard", "n": 3, "text": "Hạ 3 thằn lằn con"},
+     {"type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"}
+    ],
+    "blocks": [{"type": "boulder", "id": "boulder", "p": [-4, 0], "sc": 1.7, "r": 1.9}]
    },
    "steps": [
-    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung", "at": [23, 24], "r": 7},
-    {"id": "bui_2", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard"], "spread": true, "text": "Cẩn thận hai bên", "at": [[10, 20], [19, 11]], "r": 7},
-    {"id": "bui_3", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Cả đàn kìa!", "at": [7, 7], "r": 6.5, "learn": true},
-    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "at": [-4, 0], "from": [[-7, 10], [4, 9]], "r": 11},
-    {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"},
-    {"id": "rung", "type": "scene", "scene": "rumble", "say": "rumble", "mark": "nghe_rung"},
-    {"id": "chay", "type": "scene", "scene": "stampede", "say": "chay", "at": [0, 0]},
-    {"id": "gay", "type": "reach", "look": "broken", "text": "Xem chúng chạy trốn thứ gì", "say": "gay", "mark": "thay_cay", "at": [22, -19], "r": 3.5},
-    {"id": "lac", "type": "ambush", "kinds": ["rock_lizard", "rock_lizard"], "text": "Mấy con lạc đàn lao tới", "at": [11, -22], "r": 6}
+    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung", "at": [23, 24], "r": 7, "pic": ["mt_lizard", "target"]},
+    {"id": "cuu", "type": "rescue", "who": "a", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Dân làng bị vây", "pic": ["mt_lizard", "target"], "at": [7, 7], "r": 6.5, "learn": true, "mark": "cuu_dan", "say": "cuu"},
+    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "at": [-4, 0], "from": [[-7, 10], [4, 9]], "r": 11, "pic": ["mt_boar", "stone"]},
+    {"id": "am", "type": "pick", "look": "ember", "text": "Mảnh đá ấm trong tảng đá vỡ", "pic": ["fire", "beast_turtle"], "at": [-4, 0], "r": 2.0, "mark": "manh_am", "say": "am"},
+    {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ", "pic": ["wood"]},
+    {"id": "rung", "type": "scene", "scene": "rumble", "say": "rung", "mark": "nghe_rung", "flee": true}
    ],
    "after": "Về làng trước khi chuông reo",
    "night": [
@@ -51,25 +35,32 @@
     {"t": 12.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.8},
     {"t": 24.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0}
    ],
-   "boons": []
+   "boons": [],
+   "diary": [
+    ["turtle", "Núi thức giấc rồi. Bám chắc nhé, ta đưa cả làng tới Đất Xanh."],
+    ["chief", "Cụ ơi, sao lưng Cụ lạnh thế này…"],
+    ["turtle", "Ta già rồi. Không có Đá Tim sưởi, ta sẽ ngủ quên mất. Nó ở cuối Rừng Sỏi."],
+    ["chief", "Đêm nay dừng ở đây. Xuống kiếm gỗ đi cháu, chuông reo thì chạy về."],
+    ["roc", "Đất rung… Không phải núi lửa. Có con gì đang đi."],
+    ["roc", "Cả đàn bỏ chạy… chúng sợ cái gì thế?"],
+    ["roc", "Cây gãy rạp cả một đường. Con gì đi qua đây?"]
+   ],
+   "moment": {"open": [["turtle", "Ta lạnh quá… Đá Tim ở cuối rừng mới sưởi ấm được ta."]]},
+   "pics": {
+    "open": {"who": "turtle", "pics": ["ice", "map", "heart_stone"], "text": ""},
+    "morning": {"who": "chief", "pics": ["go_village", "wood"], "text": ""},
+    "cuu": {"who": "dan", "pics": ["heart", "go_village"], "text": ""},
+    "am": {"who": "roc", "pics": ["fire", "beast_turtle"], "text": ""},
+    "rung": {"who": "roc", "pics": ["warn", "boss"], "text": ""},
+    "night": {"who": "chief", "pics": ["warn", "camp"], "text": "Giữ lều!"}
+   }
   },
   "2": {
-   "place": "Mỏ Đá Cũ", "sec": 120, "travel": "stop",
+   "place": "Mỏ Đá Cũ",
+   "sec": 120,
+   "travel": "stop",
    "build": ["bench"],
    "why": {"bench": "Tường đá bịt lối lên mỏ. Có bàn mới vót được lao để phá."},
-   "talk": {
-    "suoi": [["roc", "Phía trước có suối. Cầu gãy mất rồi."]],
-    "morning": [
-     ["turtle", "Đá đổ chắn đường, ta không qua được. Phía trên còn một lối."],
-     ["chief", "Tường đá đó sỏi không ăn thua. Dựng Bàn chế tạo, ta vót cho cháu cây lao."]
-    ],
-    "track": [["roc", "Vết móng này to bằng cái lều."]],
-    "horn": [["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"]],
-    "wall": [["roc", "Lao cắm vào vết nứt là tường đổ!"]],
-    "wall_tay": [["roc", "Chưa có lao… Nhưng con lợn kia húc khoẻ lắm!"]],
-    "night": [["chief", "Cổng đông chưa chặn kịp! Con to sẽ lên lối đó!"]],
-    "night_pile": [["chief", "Xếp đá cháu mang về chặn cổng đông rồi. Chúng sẽ phải trèo chậm lại!"]]
-   },
    "map": {
     "seed": 202,
     "theme": "quarry",
@@ -86,7 +77,16 @@
      {"center": [2, -11], "radius": 2.4, "enemies": ["rock_lizard", "rock_lizard"]},
      {"center": [-16, 15], "radius": 2.4, "enemies": ["rock_lizard", "rock_lizard"]}
     ],
-    "nodes": [["stone", 12, 0, 6], ["stone", -9, 0, 6], ["stone", -14, 5, 6], ["stone", 5, -13, 6], ["stone", -21, -10, 8], ["stone", 19, 25, 4], ["wood", 22, 9, 6], ["wood", -20, 20, 6]],
+    "nodes": [
+     ["stone", 12, 0, 6],
+     ["stone", -9, 0, 6],
+     ["stone", -14, 5, 6],
+     ["stone", 5, -13, 6],
+     ["stone", -21, -10, 8],
+     ["stone", 19, 25, 4],
+     ["wood", 22, 9, 6],
+     ["wood", -20, 20, 6]
+    ],
     "goals": [{"type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá"}],
     "tracks": [[-4, -8, -12, -15, 1.5], [-17, -23, -8, -24, 2.6]],
     "blocks": [
@@ -104,13 +104,10 @@
     ]
    },
    "steps": [
-    {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track", "at": [17, 15], "r": 3.5, "to": [9, 7], "size": 0.9, "pass": [-1, -1, -12]},
-    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "text_tay": "Nhử lợn húc đổ tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "at": [8, 6], "from": [18, 17], "r": 13, "say_start": "wall", "say_tay": "wall_tay", "pass": [-1, -1, -12]},
-    {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da"},
-    {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên", "at": [-13.7, -13], "r": 10, "learn": true},
-    {"id": "lo_da", "type": "ambush", "kinds": ["rock_lizard", "rock_lizard"], "text": "Đá vụn trên gờ động đậy", "at": [14, -23], "r": 6},
-    {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung", "at": [-6, -24], "r": 2.2},
-    {"id": "nhin", "type": "reach", "text": "Ra mép gờ nhìn đường phía trước", "say": "suoi", "mark": "thay_suoi", "at": [-24, -24], "r": 3}
+    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "text_tay": "Nhử lợn húc đổ tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "at": [8, 6], "from": [18, 17], "r": 13, "say_start": "wall", "say_tay": "wall_tay", "pass": [-1, -1, -12], "pic": ["wp_spear_1", "hit"], "pic_tay": ["mt_boar", "hit"]},
+    {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da", "pic": ["stone", "gate"]},
+    {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên", "at": [-13.7, -13], "r": 10, "learn": true, "pic": ["armorbreak", "target"]},
+    {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung", "at": [-6, -24], "r": 2.2, "pic": ["tg_horn"]}
    ],
    "after": "Mang đá về chặn cổng",
    "night": [
@@ -121,26 +118,34 @@
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "W", "gap": 0.1}
    ],
-   "boons": [{"id": "pile", "dir": "E", "slow": 0.4, "if": "chan_cong"}]
+   "boons": [{"id": "pile", "dir": "E", "slow": 0.4, "if": "chan_cong"}],
+   "diary": [
+    ["turtle", "Đá đổ chắn đường, ta không qua được. Phía trên còn một lối."],
+    ["chief", "Tường đá đó sỏi không ăn thua. Dựng Bàn chế tạo, ta vót cho cháu cây lao."],
+    ["roc", "Vết móng này to bằng cái lều."],
+    ["roc", "Lao cắm vào vết nứt là tường đổ!"],
+    ["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"],
+    ["roc", "Phía trước có suối. Cầu gãy mất rồi."]
+   ],
+   "moment": {"horn": [["roc", "Sừng gì mà to hơn cả đầu mình?"]]},
+   "pics": {
+    "morning": {"who": "chief", "pics": ["stone", "wp_spear_1"], "text": ""},
+    "wall": {"who": "roc", "pics": ["wp_spear_1", "hit"], "text": ""},
+    "wall_tay": {"who": "roc", "pics": ["mt_boar", "hit"], "text": ""},
+    "da": {"who": "roc", "pics": ["stone", "gate"], "text": ""},
+    "horn": {"who": "roc", "pics": ["tg_horn", "warn"], "text": ""},
+    "night": {"who": "chief", "pics": ["gate", "warn"], "text": "Cổng đông hở!"},
+    "night_pile": {"who": "chief", "pics": ["stone", "gate", "check"], "text": ""}
+   }
   },
   "3": {
-   "place": "Suối Gãy Cầu", "sec": 125, "travel": "turn",
+   "place": "Suối Gãy Cầu",
+   "sec": 125,
+   "travel": "turn",
    "build": ["bench", "fence"],
-   "why": {"bench": "Dựng bàn trước đã: có bàn mới vót được lao và dựng được rào.", "fence": "Đêm nay chúng tới từ hai phía. Rào giữ một bên để cháu lo bên kia."},
-   "talk": {
-    "log1": [["roc", "Gỗ nghiêng rồi! Thêm một cú nữa!"]],
-    "dau": [["roc", "Dấu chân nhỏ… của người làng mình!"]],
-    "tui": [["roc", "Cái túi của Bụp. Nó chạy lên phía gờ đá."]],
-    "morning": [
-     ["turtle", "Suối sâu, cầu gãy. Ta men theo bờ, cháu tìm chỗ qua nhé."],
-     ["chief", "Đêm nay chúng sẽ tới từ hai phía. Dựng rào một bên đi cháu."]
-    ],
-    "bridge": [["roc", "Gỗ đổ rồi! Cả làng qua được!"]],
-    "ford": [["roc", "Chỗ này lội được. Nhưng Cụ Rùa thì không qua nổi…"]],
-    "shadow": [["roc", "Nó đang nhìn mình. Sao nó không xuống?"]],
-    "cry": [["bup", "Cứu! Có ai không!"]],
-    "night": [["chief", "Cầu chưa nối, đàn phía tây còn theo được. Hai phía đấy cháu!"]],
-    "night_bridge": [["chief", "Qua suối rồi, đàn phía tây hết đường theo. Chỉ còn phía đông!"]]
+   "why": {
+    "bench": "Dựng bàn trước đã: có bàn mới vót được lao và dựng được rào.",
+    "fence": "Đêm nay chúng tới từ hai phía. Rào giữ một bên để cháu lo bên kia."
    },
    "map": {
     "seed": 303,
@@ -177,15 +182,10 @@
     ]
    },
    "steps": [
-    {"id": "bo_suoi", "type": "reach", "text": "Tới bờ suối", "at": [2, 8], "r": 6, "pass": [0, -1, 3]},
-    {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau", "at": [2, 3.35], "from": [[10, 12], [-6, 11], [3, 16]], "r": 12, "pass": [0, -1, 3], "pass_say": "ford", "say_hit": "log1"},
-    {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi", "at": [2, -6], "r": 4, "beyond": [0, -1, 3.2], "learn": true},
-    {"id": "dau_nho", "type": "reach", "look": "track", "text": "Có dấu chân nhỏ", "say": "dau", "at": [-18, -7], "r": 3, "to": [-24, -15], "size": 0.35},
-    {"id": "dau_re", "type": "reach", "look": "track", "text": "Dấu chân rẽ về phía đá", "at": [-27, -15], "r": 3, "to": [-22, -24], "size": 0.35},
-    {"id": "tui", "type": "pick", "look": "bag", "text": "Lần theo dấu chân nhỏ", "say": "tui", "mark": "thay_tui", "at": [-22, -24], "r": 2.2},
-    {"id": "giu_do", "type": "ambush", "kinds": ["wild_monkey", "wild_monkey"], "text": "Có kẻ rình quanh cái túi", "at": [-8, -21], "r": 6},
-    {"id": "go_cao", "type": "reach", "text": "Lên chỗ cao nhìn quanh", "at": [18, -19], "r": 3.5},
-    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.6], "y": 2.6, "shown": false, "back": 4.0, "sc": 0.62},
+    {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau", "at": [2, 3.35], "from": [[10, 12], [-6, 11], [3, 16]], "r": 12, "pass": [0, -1, 3], "pass_say": "ford", "say_hit": "log1", "pic": ["mt_boar", "wood"]},
+    {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi", "at": [2, -6], "r": 4, "beyond": [0, -1, 3.2], "learn": true, "pic": ["boot"]},
+    {"id": "tui", "type": "pick", "look": "bag", "text": "Lần theo dấu chân nhỏ", "say": "tui", "mark": "thay_tui", "at": [-22, -24], "r": 2.2, "pic": ["paw", "bag"]},
+    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.6], "y": 2.6, "shown": false, "back": 4.0, "sc": 0.62, "near": [18, -19, 3.5]},
     {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu", "at": [26, -22]}
    ],
    "after": "Tối rồi, mai tìm người kêu cứu",
@@ -199,7 +199,28 @@
     {"t": 23.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "rock_lizard", "n": 1, "dir": "E", "gap": 0.1}
    ],
-   "boons": []
+   "boons": [],
+   "diary": [
+    ["turtle", "Suối sâu, cầu gãy. Ta men theo bờ, cháu tìm chỗ qua nhé."],
+    ["chief", "Đêm nay chúng sẽ tới từ hai phía. Dựng rào một bên đi cháu."],
+    ["roc", "Gỗ đổ rồi! Cả làng qua được!"],
+    ["roc", "Dấu chân nhỏ… của người làng mình!"],
+    ["roc", "Cái túi của Bụp. Nó chạy lên phía gờ đá."],
+    ["roc", "Nó đang nhìn mình. Sao nó không xuống?"],
+    ["bup", "Cứu! Có ai không!"]
+   ],
+   "moment": {"cry": [["bup", "Cứu với! Có ai không!"]]},
+   "pics": {
+    "morning": {"who": "chief", "pics": ["wood", "gate"], "text": ""},
+    "log1": {"who": "roc", "pics": ["mt_boar", "up"], "text": ""},
+    "bridge": {"who": "roc", "pics": ["check", "beast_turtle"], "text": ""},
+    "ford": {"who": "roc", "pics": ["boot", "check"], "text": ""},
+    "tui": {"who": "roc", "pics": ["bag", "paw"], "text": ""},
+    "shadow": {"who": "roc", "pics": ["boss", "warn"], "text": ""},
+    "cry": {"who": "bup", "pics": ["warn", "heart"], "text": ""},
+    "night": {"who": "chief", "pics": ["gate", "warn"], "text": "Cả hai phía!"},
+    "night_bridge": {"who": "chief", "pics": ["wood", "gate", "check"], "text": ""}
+   }
   }
  }
 }

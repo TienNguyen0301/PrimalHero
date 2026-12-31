@@ -11,10 +11,32 @@ func _new_hud() -> Hud: return TurtleHud.new()
 func _begin() -> void:
 	tw.say.connect(_say); tw.night_done.connect(_dawn); tw.chapter_done.connect(_chapter); tw.ask_route.connect(func() -> void: _later(_route)); tw.ask_hunter.connect(func() -> void: _later(_hunter)); tw.meet_beast.connect(func(_b: String) -> void: _meet(false)); tw.ask_lay.connect(func() -> void: _later(_lay)); tw.nest_found.connect(func() -> void: _later(_nest)); tw.trader_found.connect(func() -> void: _later(func() -> void: _show(Late.make("turtle/trader_screen")))); tw.zone_changed.connect(func(_z: String) -> void: _try_level.call_deferred())
 	var cl := CanvasLayer.new(); cl.layer = 0; add_child(cl); sky = SkyShift.new(); cl.add_child(sky); tw.sky_shift.connect(func(a: String, b: String, t: float) -> void: sky.blood = 1.0 if Tribe.event() == "moon" and "night" in [a, b] else 0.0; sky.play(a, b, t, 0.74 if b == "dusk" else 1.0))
-	tw.begin()
-	if B4x.on("journey") and Tribe.day() == 1: _later(_map.bind("first"))  # thoại mở đầu nói xong thì cự thú rời nhà cũ
+	_begin_b4x(); tw.begin()
+	if B4x.on("journey") and Tribe.day() == 1: _later(_map.bind("first"))  # bản đồ mở trước: thấy đường đi rồi mới tới lời Cụ Rùa
 
 # ---------------- B4X: chuyện, bản đồ, thẻ nét, cảnh nhận món, hết bản thử ----------------
+var bub: Bubble
+var teach: Teach
+var beast: BeastMood
+var _due: String = ""     # khoảnh khắc đang chờ người chơi nhấc tay
+var _due_t: float = 0.0
+func _begin_b4x() -> void:
+	if not B4x.on("story"): return
+	bub = Bubble.new(); bub.tw = tw; tw.hud.add_child(bub); tw.bubble.connect(bub.put); tw.moment.connect(func(k: String) -> void: _due = k; _due_t = 0.0)
+	teach = Teach.new(); tw.add_child(teach); teach.setup(tw); beast = BeastMood.new(); tw.add_child(beast); beast.setup(tw)
+	if NoRead.mute(): AudioServer.set_bus_mute(0, true)
+const WAIT := 6.0
+func _moment(dt: float) -> void:  # chỉ mở lúc không đánh và không giữ cần; chờ lâu quá thì nói bằng hình, không cướp tay người chơi
+	if _due == "" or open != null or tw._busy: return
+	_due_t += dt
+	var free := not tw.in_fight() and tw.player.move_input.length() < 0.1; var p := Story.pic(_due)
+	if NoRead.on() or _due_t > WAIT and not free:
+		_due = ""
+		if not p.is_empty(): bub.put(p)
+		return
+	if not free or _due_t < 0.35: return
+	var l := Story.moment(_due); _due = ""; _say(l, Callable())
+
 var _hold := false   # giữ hàng đợi một lúc để màn của mình chen lên trước thoại sáng
 var _poll: float = 0.0
 
@@ -36,6 +58,7 @@ func _end() -> void:  # hết bản thử: không sang ngày, không còn lối 
 	var s: Variant = Late.make("b4x/journey_map_screen"); s.mode = "end"; _show(s)
 
 func _process(dt: float) -> void:
+	if tw and tw.player: _moment(dt)
 	_poll -= dt
 	if _poll > 0.0 or open != null or tw == null or tw.player == null or tw._busy or not B4x.cal(): return
 	_poll = 0.3
@@ -52,7 +75,9 @@ func _unlock() -> bool:  # món mới hoặc công trình mới của ba ngày �
 		for b: String in Data.buildings.items:
 			if Tribe.lv(b) > 0 and not HudGate.seen("b:" + b) and not (b == "bench" and Tribe.day() <= 2): id = b; HudGate.see("b:" + b); break
 	if id == "": return false
-	var s: Variant = Late.make("b4x/unlock_screen"); s.id = id; _show(s); return true
+	if id == "spear" and Story.has() and Story.day().get("steps", []).any(func(q: Dictionary) -> bool: return q.type == "break"): Progress.carry_at("stone", "spear")  # hôm nay có tường phải phá bằng lao: cầm sẵn, đổi lại được
+	if teach: teach.made(id)
+	return false
 
 var sky: SkyShift
 const DAWN := 1.9  # giây ngắm trăng lặn, nắng lên trước khi bảng kết quả đêm hiện

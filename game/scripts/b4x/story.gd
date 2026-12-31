@@ -23,7 +23,9 @@ static func hunt() -> Dictionary:  # bố cục đất săn hôm nay, đã lọc
 static func night() -> Array:  # đợt quái đêm nay: đợt có "if" chỉ tới khi cờ đúng, nên việc ban ngày đổi trận đêm thật
 	return pick(day().get("night", [])).map(func(q: Dictionary) -> Dictionary: var g := q.duplicate(); g.erase("if"); return g)
 static func boons() -> Array: return pick(day().get("boons", []))  # đồ mang về giúp giữ làng đêm nay: [{"id", "dir", ...}]
-static func talk(k: String) -> Array: return ((day().get("talk", {}) as Dictionary).get(k, []) as Array).duplicate()
+static func moment(k: String) -> Array: return ((day().get("moment", {}) as Dictionary).get(k, []) as Array).duplicate()  # khoảnh khắc kể chuyện, mỗi ngày nhiều nhất một
+static func pic(k: String) -> Dictionary: return ((day().get("pics", {}) as Dictionary).get(k, {}) as Dictionary).duplicate()  # lời bằng hình: {who, pics, text}
+static func diary(n: int) -> Array: return (day(n).get("diary", []) as Array).duplicate()  # lời đầy đủ, chỉ xem lại trong bản đồ hành trình
 static func open(id: String) -> bool:  # công trình nào đã tới lúc cần; ngày không ghi gì thì giữ luật cũ
 	for n in range(Tribe.day(), 0, -1):
 		if day(n).has("build"): return id in day(n).build

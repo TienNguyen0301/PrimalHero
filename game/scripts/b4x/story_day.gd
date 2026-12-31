@@ -42,7 +42,7 @@ func _near(s: Dictionary, p: Vector3, r: float) -> bool: return _spots(s).any(fu
 func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, target, n, have, text}
 	var s := now()
 	if s.is_empty(): return {}
-	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.spear() else s.get("text", ""))}  # chưa rèn được lao thì đừng bảo ném lao
+	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.spear() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.spear() else s.get("pic", [])}  # chưa rèn được lao thì đừng bảo ném lao
 	match String(s.type):
 		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), int(gathered.get(s.target, 0)))
 		"reach": o.type = "reach"
@@ -157,11 +157,10 @@ func _skip(p: Vector3) -> bool:
 
 static func _past(l: Array, p: Vector3) -> bool: return float(l[0]) * p.x + float(l[1]) * p.z > float(l[2])
 func _say(k: String) -> void:
-	var l := Story.talk(k)
-	if not l.is_empty(): _says.append(l)
+	if not Story.moment(k).is_empty() or not Story.pic(k).is_empty(): _says.append(k)
 func _flush() -> void:  # không mở thoại giữa lúc đang đánh
 	if _says.is_empty() or tw.in_fight(): return
-	tw.say.emit(_says.pop_front(), Callable())
+	tw.tell(_says.pop_front())
 
 func _after() -> void:  # hết việc: nhiều nhất một tốp nhỏ, nếu dữ liệu bảo
 	var l: Array = tw.def.get("extra", [])
