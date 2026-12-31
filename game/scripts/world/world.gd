@@ -72,6 +72,9 @@ var _gn: int = 0
 var _gbad: int = 0
 var _gwas: float = 0.0
 var _gdone: bool = false
+var _dt: bool = OS.has_feature("web_android") or OS.has_feature("web_ios")  # chơi trên trình duyệt điện thoại
+var _bo_bong: bool = OS.has_feature("web_android")  # mức Vừa: Android bỏ bóng đổ từ đầu (bỏ giữa chừng thì khựng gần 1 giây vì dịch lại shader), iPhone chỉ bỏ khi dưới 33 hình/giây; muốn có bóng thì chọn Cao
+func _nhe() -> bool: return _dt and int(Progress.s.settings.quality) == 1  # điện thoại, mức Vừa: vẽ nhẹ hơn. Đo trên Redmi Note 8 (31/12/2026) thì khử răng cưa, độ nét và bóng đổ là ba thứ tốn nhất
 func _fit3d() -> void:
 	var px := float(mini(DisplayServer.window_get_size().x, int(DisplayServer.window_get_size().y * 0.6)))
 	var k := clampf(_wide / maxf(1.0, px), 0.5, 0.98) * _cut  # không để đúng 1.0: từ 1.0 xuống dưới 1.0 là Godot đổi đường vẽ, trình duyệt dịch lại hết shader giữa trận
@@ -85,12 +88,14 @@ func _govern(dt: float) -> void:
 		if ms > _gwas * 0.93: _cut = minf(1.0, _cut + 0.12); _gdone = true
 		_gwas = 0.0; _fit3d(); return
 	_gbad = _gbad + 1 if ms > 22.0 else 0
+	if _gbad >= 2 and ms > 30.0 and _nhe() and not _bo_bong: _gbad = 0; _bo_bong = true; apply_quality(); return
 	if _gbad >= 2 and _cut > 0.70: _gbad = 0; _gwas = ms; _cut -= 0.12; _fit3d()
 func apply_quality() -> void:
 	var q := int(Progress.s.settings.quality)
-	_light.shadow_enabled = q > 0; _light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; _light.directional_shadow_max_distance = 26.0; _light.shadow_bias = 0.06; _light.shadow_normal_bias = 1.4; _light.shadow_opacity = 0.8
-	_wide = float([540, 800, 1100][q]); _fit3d()
-	get_viewport().msaa_3d = Viewport.MSAA_2X if q > 0 else Viewport.MSAA_DISABLED
+	_light.shadow_enabled = q > 0 and not (_nhe() and _bo_bong); _light.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; _light.directional_shadow_max_distance = 26.0; _light.shadow_bias = 0.06; _light.shadow_normal_bias = 1.4; _light.shadow_opacity = 0.8
+	_wide = 600.0 if _nhe() else float([540, 800, 1100][q]); _fit3d()
+	RenderingServer.directional_shadow_atlas_set_size(1024 if _nhe() else 2048, true)
+	get_viewport().msaa_3d = Viewport.MSAA_2X if q > 0 and not _nhe() else Viewport.MSAA_DISABLED
 
 # ---------------- vùng ----------------
 func enter(z: String, from: String = "") -> void:
