@@ -143,6 +143,8 @@ func _soi_ket() -> void:  # KET giây quanh quẩn một chỗ, không đánh, k
 
 func _physics_process(dt: float) -> void:
 	super(dt)
+	_vuong = _vuong + dt if stuck > 0.25 else 0.0
+	if _vuong > 2.0: _vuong = 0.0; strafe = -strafe  # vướng lâu thì lách sang bên kia, không ép mãi vào một vật
 	if kieu == "mo" and tw and is_instance_valid(tw) and tw.player and not finished: _soi_ket()
 	if a.has("quay") and g and g.hud: g.hud.set_process(true)
 
@@ -172,3 +174,4 @@ func _het() -> void:
 	print("  xong"); print("KET THUC DAT"); get_tree().quit(0)
 var _o_dau: String = ""
 var _ra_vao: Dictionary = {}
+var _vuong: float = 0.0
