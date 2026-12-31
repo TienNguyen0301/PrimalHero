@@ -15,7 +15,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for q in OS.get_cmdline_user_args():
 		var k := q.split("="); a[k[0]] = k[1]
-	kieu = a.get("kieu", "lam"); a["who"] = "thuong"; a["max"] = a.get("max", "1500"); seed(int(a.get("seed", "7")))
+	kieu = a.get("kieu", "lam"); a["who"] = "tham" if a.get("mua", "1") == "0" else "thuong"; a["max"] = a.get("max", "1500"); seed(int(a.get("seed", "7")))
 	Progress.mode = "rua"; Progress.store = SaveStore.new("user://botb4x_%s_%s.json" % [kieu, a.get("seed", "7")]); Progress.s = SaveStore.fresh(); B4x.begin(Progress.s); Progress.s.hero = "roc"
 	if not a.has("quay"): Progress.s.settings.music = 0.0; Progress.s.settings.sfx = 0.0
 	if int(a.get("tu", "1")) > 1:  # vào thẳng một ngày sau, đồ như người vừa qua các ngày trước
@@ -30,6 +30,7 @@ func _ready() -> void:
 		if p == DayCycle.P.DAY: _d0 = t; tong[d] = {"hp": 999, "trong": 0.0, "danh": 0.0}
 		elif p == DayCycle.P.NIGHT and tong.has(d): tong[d]["san"] = t - _d0; tong[d]["co"] = DAU.filter(func(k: String) -> bool: return Story.flag(k)))
 
+func _o_xay() -> String: return "" if a.has("khongxay") else super()
 func _process(d: float) -> void:
 	super(d)
 	if tw and is_instance_valid(tw) and tw.player and tw.at == "hunt" and tong.has(Tribe.day()):
@@ -75,4 +76,4 @@ func _screen() -> void:
 func _het() -> void:
 	finished = true; print("B4X kiểu %s seed %s: hết bản thử ở t=%.0f, cấp %d, thẻ %s, gục %d, thua đêm %d, trễ %d" % [kieu, a.get("seed", "7"), t, Progress.s.level, Traits.st().on, Progress.s.stats.deaths, lose_n, late_n])
 	for d: int in tong: var o: Dictionary = tong[d]; print("  ngày %d: săn %.0f giây, có quái %.0f, yên %.0f, máu thấp nhất %d, cờ %s" % [d, o.get("san", 0.0), o.danh, o.trong, o.hp, o.get("co", [])])
-	print("KET THUC DAT"); get_tree().quit(0)
+	print("  xong"); print("KET THUC DAT"); get_tree().quit(0)

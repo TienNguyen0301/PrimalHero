@@ -93,7 +93,7 @@ func _net() -> void:
 	await moi(1); await _xong_man(); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); ok(m.open is TraitScreen, "cấp 2: thẻ nét")
 	var s := m.open as TraitScreen; ok(s.body.get_children().filter(func(c: Node) -> bool: return c.name.begins_with("trait_")).size() == 3 and s.find_child("trait_da_chay", true, false) != null, "ba thẻ, thẻ đầu trong danh sách")
 	(s.find_child("trait_da_chay", true, false) as Button).pressed.emit(); await get_tree().process_frame; ok(Progress.pending_levels == 0 and Traits.on("da_chay") and m.open == null, "chạm là học, trừ một lượt")
-	Progress.s.level = 3; Progress.pending_levels = 1; m._try_level(); ok(m.open is LevelUpScreen, "cấp 3: thẻ số"); Progress.pending_levels = 0; await _xong_man()
+	ok(TraitScreen.turn(3), "ba ngày đầu: cấp lẻ cũng ra thẻ nét"); Progress.s.rua.day = 4; Progress.s.level = 3; Progress.pending_levels = 1; m._try_level(); ok(m.open is LevelUpScreen and TraitScreen.turn(4), "từ ngày 4: cấp lẻ là thẻ số, cấp chẵn là thẻ nét"); Progress.pending_levels = 0; await _xong_man(); Progress.s.rua.day = 1
 	Traits.take("dung_vung"); Traits.take("no_xac"); Progress.s.level = 4; Progress.pending_levels = 1; m._try_level(); s = m.open as TraitScreen; var id: String = Traits.choices()[0]; s.pick(id); await get_tree().process_frame
 	ok(m.open == s and s.fresh_id == id and not Traits.on(id) and s.find_child("keep", true, false) != null and Progress.pending_levels == 0, "đủ ba thẻ: hỏi bỏ thẻ nào")
 	(s.find_child("swap_dung_vung", true, false) as Button).pressed.emit(); await get_tree().process_frame; ok(Traits.on(id) and not Traits.on("dung_vung") and Traits.own("dung_vung") and Traits.st().on.size() == 3 and m.open == null, "thay đúng thẻ chọn bỏ")

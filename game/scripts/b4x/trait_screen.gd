@@ -1,12 +1,12 @@
 class_name TraitScreen
 extends Screen
 ## Lên cấp kiểu thẻ nét: ba thẻ to, mỗi thẻ một hình đang cử động, tên, một câu. Chạm là chọn.
-## Lượt thẻ nét: cấp chẵn (cấp 2 là lượt đầu), cấp lẻ vẫn là thẻ số cũ; học hết thẻ nét thì chỉ còn thẻ số.
+## Lượt thẻ nét: ba ngày đầu cấp nào cũng có; sau đó cấp chẵn, cấp lẻ là thẻ số cũ; học hết thẻ nét thì chỉ còn thẻ số.
 var level: int = 2
 var fresh_id: String = ""  # thẻ vừa học khi đã đủ ba: đang hỏi bỏ thẻ nào
 var _done: bool = false
 
-static func turn(lv: int) -> bool: return B4x.on("traits") and lv % 2 == 0 and not Traits.choices().is_empty()
+static func turn(lv: int) -> bool: return B4x.on("traits") and (HudGate.young() or lv % 2 == 0) and not Traits.choices().is_empty()  # ba ngày đầu lần nào cũng là thẻ nét: đang học cách đánh, chưa phải lúc cộng số
 
 func build() -> void:
 	can_close = false

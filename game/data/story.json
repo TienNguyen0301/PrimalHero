@@ -98,7 +98,7 @@
    },
    "steps": [
     {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track", "at": [17, 15], "r": 3.5, "to": [9, 7], "size": 0.9, "pass": [-1, -1, -12]},
-    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "from": [18, 17], "r": 13, "say_start": "wall", "pass": [-1, -1, -12]},
+    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "at": [8, 6], "from": [18, 17], "r": 13, "say_start": "wall", "pass": [-1, -1, -12]},
     {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da"},
     {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên", "at": [-13.7, -13], "r": 10},
     {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung", "at": [-6, -24], "r": 2.2}
