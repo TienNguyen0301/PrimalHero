@@ -30,10 +30,11 @@ func _ready() -> void:
 	match id:
 		"boulder":  # bắn thẳng từ ná vào giữa bầy, càng bay càng to
 			global_position = _crowd(float(d.use), r); _life = 1.3; Audio.sfx("ban_na", 1.0); Audio.sfx("vut_lon", 0.6); var from := me + (global_position - me).normalized() * 0.6 + Vector3.UP * 1.0
-			_fly(1.2, from, global_position + Vector3.UP * 0.9, clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46))
+			var bay := clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46); _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
+			if Juice.on(): world.vfx.fall_mark(global_position, r * 0.6, Color("#fff4dc"), bay)
 		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); world.vfx.ring(global_position, r, _col(), false, 0.5); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
 		"volley": global_position = me; _dir = _best_line(); _life = 0.09 * _count() + 0.75
-		"javelins": global_position = me; _life = 0.10 * _count() + 1.6; _volley_up(3, 2.0); Audio.sfx("nem_vut", 1.0)
+		"javelins": global_position = me; _life = 0.10 * _count() + (1.9 if Juice.on() else 1.6); _volley_up(3, 2.0); Audio.sfx("nem_vut", 1.0)
 		"whirl":
 			global_position = me; _life = float(d.time) + 0.3 * (lv - 1); Audio.sfx("nem_vut", 1.0)
 			for i in _count(): _bits.append({"o": _model(1.6), "a": TAU * i / _count(), "was": me + Vector3.UP * 0.8})
@@ -45,7 +46,14 @@ func _col() -> Color: return Color(w.trail)
 func _look() -> String: return Projectile.LOOK[int(w.tier)]
 func _model(sc: float) -> Node3D:
 	var o: Node3D = Data.model("weapons", Progress.weapon_shot(fam)).instantiate(); add_child(o); o.top_level = true; Toon.apply(o, false, 0.9); o.scale = Vector3.ONE * sc; return o
+func _rung(k: float) -> void:  # có lớp cảm giác đòn thì rung theo cú mạnh nhất, không cộng dồn từng cây lao
+	if Juice.on(): FxLayer.of(world).shake(k)
+	else: world.shake(k)
+func _manh(p: Vector3, r: float) -> void:  # đòn mạnh chạm đất: chuyện trong ngày quyết định tường nào vỡ
+	var s: Variant = world.get("story")  # chỉ TurtleWorld có; null khi hôm đó không có chuyện
+	if s != null and is_instance_valid(s): s.on_strong_hit(p, r)
 func _hurt(e: Enemy, n: float) -> void:  # dính luôn hiệu ứng của bậc: chậm, cháy, độc
+	Juice.calm(e)
 	if w.has("also"): e.health.status.apply(w.also, _ngam)
 	e.health.hit(n, k, 1.0, false, w.element, "skill", _ngam)
 func _seen_foes(r: float) -> Array[Enemy]: return world.enemies_in(world.player.global_position, r).filter(func(q: Enemy) -> bool: return not q.hidden_now and not q.health.dead)
@@ -109,12 +117,22 @@ func _physics_process(dt: float) -> void:
 func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tung, mảnh sỏi bắn ngang vào từng con
 	for i in _bits.size():
 		var q := _bits[i]; var o: Node3D = q.o
-		if i == 0 and not q.done: o.scale = Vector3.ONE * lerpf(1.4, 4.0, minf(float(q.t) * 1.6, 1.0))
+		if i == 0 and not q.done:
+			o.scale = Vector3.ONE * lerpf(1.4, 4.0, minf(float(q.t) * 1.6, 1.0))
+			if Juice.on():  # bóng đè và bụi cuốn theo đường lăn
+				var f := FxLayer.of(world); var g := _flat(o.global_position); f.scar(g, 0.45 + 0.5 * minf(float(q.t), 1.0), Color(0.10, 0.06, 0.05, 0.6), 5.0, 0.22); f.puff(g + Vector3.UP * 0.1, 3, 1.8, 0.3, 0.3, Color(FxLayer.DUST, 0.7))
 		if not _step(q, dt, 16.0): continue
-		o.hide(); var p := _flat(q.b)
-		if i > 0: _spark(q.b); _area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
-		var r := float(d.radius); _area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _spark(p + Vector3.UP * 0.8, true); world.vfx.crack(p, r * 0.75, _col(), 0.7); world.vfx.ring(p, r, _col(), false, 0.3); world.vfx.dust(p, r * 0.7, 3); world.shake(0.30); Audio.sfx("bom_no_to"); Audio.buzz(50)
-		for j in 14: var a := TAU * (j + randf() * 0.6) / 14.0; world.vfx.line(p + Vector3.UP * 0.4, Vector3(cos(a), 0.06, sin(a)) * randf_range(9.0, 14.0), 0.7, 0.16, randf_range(0.18, 0.28), Color(_col(), 0.9))
+		var p := _flat(q.b)
+		if i > 0:
+			if Juice.on(): _fade(q, 0.5)  # mảnh sỏi cắm vào con, nằm lại nửa giây
+			else: o.hide()
+			_spark(q.b); _area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
+		o.hide()
+		var r := float(d.radius); _area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _manh(p, r); _rung(0.30); Audio.sfx("bom_no_to"); Audio.buzz(50)
+		if Juice.on(): Juice.skill(world, "boulder", p, r)
+		else:
+			_spark(p + Vector3.UP * 0.8, true); world.vfx.crack(p, r * 0.75, _col(), 0.7); world.vfx.ring(p, r, _col(), false, 0.3); world.vfx.dust(p, r * 0.7, 3)
+			for j in 14: var a := TAU * (j + randf() * 0.6) / 14.0; world.vfx.line(p + Vector3.UP * 0.4, Vector3(cos(a), 0.06, sin(a)) * randf_range(9.0, 14.0), 0.7, 0.16, randf_range(0.18, 0.28), Color(_col(), 0.9))
 		var g := world.enemies_in(p, 5.5); var n := maxi(_count(), 6)
 		for j in n:
 			var c := _fly(1.5, p + Vector3.UP * 0.6, p + Vector3(cos(TAU * j / n), 0, sin(TAU * j / n)) * 4.2 + Vector3.UP * 0.5, 0.20 + 0.02 * (j % 3))
@@ -132,13 +150,13 @@ func _do_rain(dt: float) -> void:  # bắn một chùm lên trời, rồi mỗi 
 		if not _step(q, dt): continue
 		if q.has("up"): (q.o as Node3D).hide(); continue
 		_fade(q, 0.55)
-		if q.hit: _area(global_position, r, float(d.damage), 0.12); _spark(q.b); world.shake(0.05); Audio.sfx("da_trung_nguoi", 0.7, 0.15)
+		if q.hit: _area(global_position, r, float(d.damage), 0.12); _spark(q.b); _rung(0.05); Audio.sfx("da_trung_nguoi", 0.7, 0.15)
 	if _n >= n and not has_meta("dat"): set_meta("dat", true); _ground(global_position, r * 0.7)
 
 func _do_volley(dt: float) -> void:  # bắn liền một loạt, tên to xuyên qua cả hàng
 	var n := _count(); var l := float(d.reach)
 	while _n < n and _t >= 0.09 * _n:
-		var from := _flat(world.player.global_position) + Vector3.UP * 0.9; var dir := _dir.rotated(Vector3.UP, deg_to_rad([0.0, 5.0, -5.0, 9.0, -9.0][_n % 5])); _n += 1; var q := _fly(1.25, from + dir * 0.7, from + dir * l, l / 23.0); q["hit"] = {}; Audio.sfx("ban_no", 0.9, 0.06); world.shake(0.05); world.vfx.flash(from + dir * 0.9, 0.8, _col(), 0.10)
+		var from := _flat(world.player.global_position) + Vector3.UP * 0.9; var dir := _dir.rotated(Vector3.UP, deg_to_rad([0.0, 5.0, -5.0, 9.0, -9.0][_n % 5])); _n += 1; var q := _fly(1.25, from + dir * 0.7, from + dir * l, l / 23.0); q["hit"] = {}; Audio.sfx("ban_no", 0.9, 0.06); _rung(0.05); world.vfx.flash(from + dir * 0.9, 0.8, _col(), 0.10)
 	for q in _bits:
 		if q.done: continue
 		var end := _step(q, dt); var p: Vector3 = q.was
@@ -157,10 +175,14 @@ func _do_javelins(dt: float) -> void:  # ném một bó lên trời, lao cắm x
 	for q in _bits:
 		if not _step(q, dt): continue
 		if q.has("up"): (q.o as Node3D).hide(); continue
-		var p := _flat(q.b); _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3); _spark(p + Vector3.UP * 0.5); world.shake(0.09); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _ground(p, 1.3)
+		var p := _flat(q.b); _spark(p + Vector3.UP * 0.5); _rung(0.09); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _ground(p, 1.3); _manh(p, float(d.radius))
+		if Juice.on(): _fade(q, 1.0); Juice.skill(world, "javelins", p, float(d.radius))  # lao đứng lại đủ một giây rồi tan
+		else: _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3)
 		for e in world.enemies_in(p, float(d.radius)):
 			_hurt(e, float(d.damage))
-			if not e.def.get("boss", false): e._stun = maxf(e._stun, 0.5 if e.def.get("elite", false) else float(d.pin))
+			if not e.def.get("boss", false):
+				var ghim := 0.5 if e.def.get("elite", false) else float(d.pin)
+				e._stun = maxf(e._stun, ghim); Juice.stun(e, ghim)
 
 func _do_whirl(dt: float) -> void:  # boomerang bay vòng quanh mình, hết giờ thì bay về tay
 	var at := _flat(world.player.global_position); global_position = at; var r := float(d.radius) * minf(smoothstep(0.0, 0.35, _t), smoothstep(0.0, 0.35, _life))
