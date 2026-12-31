@@ -46,7 +46,8 @@ func _ngay1() -> void:
 	var n0 := tw.story.get_child_count(); await sec(1.5); xong_noi(); await sec(0.3)
 	ok(tw.story.get_child_count() > n0 and tw.enemies.is_empty(), "đàn thú chạy ngang chỉ để nhìn, không phải quái")
 	await canh(3.0); ok(buoc() == "gay", "xong cảnh thì đi xem cây gãy (%s)" % buoc())
-	await dat(Vector3(16, 0, -14)); xong_noi(); ok(tw.story.done() and Story.flag("thay_cay"), "tới chỗ cây gãy: hết chuỗi ngày 1")
+	await dat(Vector3(22, 0, -19)); xong_noi(); ok(buoc() == "lac" and Story.flag("thay_cay"), "tới chỗ cây gãy (%s)" % buoc())
+	await _phuc_kich("lac", 2); ok(tw.story.done(), "hết chuỗi ngày 1")
 	await sec(8.0); ok(tw.enemies.is_empty() and tw.goal_now() == {}, "hết việc: đạo diễn không chen thêm quái hay đầu đàn")
 
 func _ngay2() -> void:
@@ -92,9 +93,11 @@ func _ngay3() -> void:
 	await diet(); xong_noi()
 	var cap := int(Progress.s.level); await dat(Vector3(2, 0, -5.5)); xong_noi()
 	ok(Story.flag("qua_suoi") and buoc() == "dau_nho" and int(Progress.s.level) == cap + 1, "qua bờ bên kia: cờ qua_suoi, lên cấp (%s)" % buoc())
-	await dat(Vector3(-13, 0, -9)); xong_noi(); ok(buoc() == "tui", "lần theo dấu chân nhỏ")
-	await diet(); await dat(Vector3(-20, 0, -25)); xong_noi(); ok(buoc() == "go_cao" and Story.flag("thay_tui"), "nhặt được túi của Bụp")
-	await diet(); await dat(Vector3(14, 0, -19)); xong_noi(); ok(buoc() == "bong", "lên chỗ cao rồi mới tới bóng sừng")
+	await dat(Vector3(-18, 0, -7)); xong_noi(); ok(buoc() == "dau_re", "lần theo dấu chân nhỏ (%s)" % buoc())
+	await diet(); await dat(Vector3(-27, 0, -15)); xong_noi(); ok(buoc() == "tui", "dấu chân rẽ về phía đá (%s)" % buoc())
+	await diet(); await dat(Vector3(-22, 0, -24)); xong_noi(); ok(buoc() == "giu_do" and Story.flag("thay_tui"), "nhặt được túi của Bụp (%s)" % buoc())
+	await _phuc_kich("giu_do", 2)
+	await diet(); await dat(Vector3(18, 0, -19)); xong_noi(); ok(buoc() == "bong", "lên chỗ cao rồi mới tới bóng sừng")
 	await sec(1.5); ok(tw.story.look != Vector3.INF, "máy quay lướt tới bóng thú")
 	await canh(4.0); ok(Story.flag("thay_bong") and tw.story.look == Vector3.INF, "cảnh bóng sừng xong, máy quay trả về hero")
 	await canh(4.0); ok(Story.flag("nghe_keu") and tw.story.done(), "nghe tiếng kêu: chuỗi ngày 3 xong")
@@ -130,6 +133,7 @@ func _sang_sau(d: int) -> void:  # hoàng hôn hết giờ -> chim cõng về ->
 	tw.waves.clear(); await sec(TurtleMain.DAWN + 0.5)
 	ok(m.open is NightScreen and m.open.win, "ngày %d: qua đêm" % d)
 	var s: NightScreen = m.open; s.close(); s.on_next.call(); await sec(1.5); await shut()
+	if d == B4x.stop(): ok(Tribe.day() == d, "bản thử dừng sau đêm %d, không sang ngày" % d); return
 	ok(Tribe.day() == d + 1 and tw.cyc.phase == DayCycle.P.MORNING, "sang được ngày %d" % (d + 1))
 	ok(tw.story == null and tw.terrain == null and tw.hunt == null, "đất săn hôm trước đã dọn")
 	tw.leave(); await sec(1.0); await shut(); ok(tw.at == "hunt" and (tw.story != null) == Story.has(), "ngày %d xuống đất được" % (d + 1))
@@ -179,9 +183,19 @@ func _bo() -> void:  # bỏ dở giữa ngày rồi mở lại: về đúng sán
 func _di_bo() -> void:  # đi thật bằng chân theo mũi tên, đánh bằng vũ khí thật: đo lộ trình và trận đầu
 	for d in [1, 2, 3]:
 		await ngay(d, {} if d == 1 else ({"bench": 1} if d == 2 else {"bench": 1, "fence": 1}))
-		var dau := -1.0; var t := 0.0; var ke := {}; var dung_yen := 0.0
+		var dau := -1.0; var t := 0.0; var ke := {}; var dung_yen := 0.0; var so_man := 0
 		while not tw.story.done() and t < 200.0 and tw.cyc.phase == DayCycle.P.DAY:
-			if m.open: m.open.close(); await get_tree().process_frame; continue
+			if m.open:
+				so_man += 1
+				if so_man > 20: break  # màn mở lại mãi: dừng để báo hỏng
+				if m.open is TraitScreen:  # chọn thẻ thật như người chơi
+					var sc: TraitScreen = m.open
+					if sc.fresh_id != "": sc.replace("")
+					else: sc.pick(Traits.choices()[0])
+				else: m.open.close()
+				await get_tree().process_frame; await get_tree().process_frame
+				if Progress.pending_levels <= 0: ok(m.open == null or not m.open is TraitScreen, "ngày %d: chọn thẻ xong màn đóng hẳn" % d)
+				continue
 			if get_tree().paused: get_tree().paused = false
 			var lure: bool = tw.story.now().get("type", "") == "lure"
 			p.combat.set_physics_process(not lure)  # đang dụ húc: người chơi né, không giết con lợn

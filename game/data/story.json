@@ -42,7 +42,8 @@
     {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"},
     {"id": "rung", "type": "scene", "scene": "rumble", "say": "rumble", "mark": "nghe_rung"},
     {"id": "chay", "type": "scene", "scene": "stampede", "say": "chay", "at": [0, 0]},
-    {"id": "gay", "type": "reach", "look": "broken", "text": "Xem chúng chạy trốn thứ gì", "say": "gay", "mark": "thay_cay", "at": [16, -14], "r": 3.5}
+    {"id": "gay", "type": "reach", "look": "broken", "text": "Xem chúng chạy trốn thứ gì", "say": "gay", "mark": "thay_cay", "at": [22, -19], "r": 3.5},
+    {"id": "lac", "type": "ambush", "kinds": ["rock_lizard", "rock_lizard"], "text": "Mấy con lạc đàn lao tới", "at": [11, -22], "r": 6}
    ],
    "after": "Về làng trước khi chuông reo",
    "night": [
@@ -176,10 +177,12 @@
     {"id": "bo_suoi", "type": "reach", "text": "Tới bờ suối", "at": [2, 8], "r": 6, "pass": [0, -1, 3]},
     {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau", "at": [2, 3.35], "from": [[10, 12], [-6, 11], [3, 16]], "r": 12, "pass": [0, -1, 3], "pass_say": "ford", "say_hit": "log1"},
     {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi", "at": [2, -6], "r": 4, "beyond": [0, -1, 3.2], "learn": true},
-    {"id": "dau_nho", "type": "reach", "look": "track", "text": "Có dấu chân nhỏ", "say": "dau", "at": [-13, -9], "r": 3, "to": [-19, -22], "size": 0.35},
-    {"id": "tui", "type": "pick", "look": "bag", "text": "Lần theo dấu chân nhỏ", "say": "tui", "mark": "thay_tui", "at": [-20, -25], "r": 2.2},
-    {"id": "go_cao", "type": "reach", "text": "Lên chỗ cao nhìn quanh", "at": [14, -19], "r": 3.5},
-    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.6], "y": 2.6, "shown": false, "back": 9.0, "sc": 0.7},
+    {"id": "dau_nho", "type": "reach", "look": "track", "text": "Có dấu chân nhỏ", "say": "dau", "at": [-18, -7], "r": 3, "to": [-24, -15], "size": 0.35},
+    {"id": "dau_re", "type": "reach", "look": "track", "text": "Dấu chân rẽ về phía đá", "at": [-27, -15], "r": 3, "to": [-22, -24], "size": 0.35},
+    {"id": "tui", "type": "pick", "look": "bag", "text": "Lần theo dấu chân nhỏ", "say": "tui", "mark": "thay_tui", "at": [-22, -24], "r": 2.2},
+    {"id": "giu_do", "type": "ambush", "kinds": ["wild_monkey", "wild_monkey"], "text": "Có kẻ rình quanh cái túi", "at": [-8, -21], "r": 6},
+    {"id": "go_cao", "type": "reach", "text": "Lên chỗ cao nhìn quanh", "at": [18, -19], "r": 3.5},
+    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.6], "y": 2.6, "shown": false, "back": 4.0, "sc": 0.62},
     {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu", "at": [26, -22]}
    ],
    "after": "Tối rồi, mai tìm người kêu cứu",

@@ -363,7 +363,7 @@ func _shadow(s: Dictionary, t: float) -> void:  # bóng thú có sừng đứng 
 		if ap and ap.has_animation("stomp"): ap.play("stomp", 0.15)
 	if t >= 2.4 and _beat(2):
 		look = Vector3.INF; _lit(m, 0.0)
-		var tn := m.create_tween(); tn.tween_property(m, "rotation:y", PI, 0.45).set_trans(Tween.TRANS_SINE); tn.tween_property(m, "position", m.position + Vector3(0, -3.6, -5.0), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN); tn.tween_callback(func() -> void: m.visible = false)
+		var tn := m.create_tween(); tn.tween_property(m.get_meta("model"), "rotation:y", PI, 0.45).set_trans(Tween.TRANS_SINE); tn.tween_property(m, "position", m.position + Vector3(0, -3.6, -5.0), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN); tn.tween_callback(func() -> void: m.visible = false)
 		var ap: AnimationPlayer = m.get_meta("ap")
 		if ap and ap.has_animation("walk"): Toon.loops(ap, ["walk"]); ap.play("walk", 0.2)
 
@@ -483,5 +483,5 @@ func _beast(s: Dictionary) -> Node3D:  # bóng Vua Sừng Đá: model trùm sẵ
 	for x: float in [-1.0, 1.0]:
 		var at := Vector3(x * float(s.get("eye_x", 0.28)), float(s.get("eye_y", 2.0)), float(s.get("eye_z", 0.9))) * float(s.get("sc", 0.7)) / 0.7
 		var e := _halo(tilt, Color(0.45, 1.0, 0.9, 1.0), 0.6, at, true); e.modulate.a = 0.0; eyes.append(e)
-	o.set_meta("ap", ap); o.set_meta("mats", mats); o.set_meta("eyes", eyes); o.visible = bool(s.get("shown", true))
+	o.set_meta("model", m); o.set_meta("ap", ap); o.set_meta("mats", mats); o.set_meta("eyes", eyes); o.visible = bool(s.get("shown", true))
 	return o

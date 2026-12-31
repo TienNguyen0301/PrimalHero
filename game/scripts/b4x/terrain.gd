@@ -132,19 +132,19 @@ func drop_log(id: String) -> bool:  # thân gỗ đổ ngang suối: khúc nư�
 	var dir := _v(q.get("fall", [0, -1])).normalized(); var axis := Vector3.UP.cross(dir).normalized(); var from := node.quaternion; var reach := float(q.get("len", 6.6)) / STAND
 	var done := func() -> void:
 		for i in 5: var at: Vector3 = node.position + dir * (1.0 + i * 1.3); tw.vfx.burst(at + Vector3.UP * 0.2, Color("#bfeee6"), 10, 4.0); tw.vfx.burst(at + Vector3.UP * 0.4, Color("#9a6a40"), 6, 3.0)
-		_deck(node.position, dir, float(q.get("len", 6.4)))
+		_deck(Vector3(node.position.x, 0.0, node.position.z), dir, float(q.get("len", 6.4)))
 		tw.shake(0.45); Audio.sfx("do_go", 1.0, 0.0); Audio.sfx("nuoc_ban", 0.9); Audio.buzz(45)
-	var t := node.create_tween(); t.tween_method(func(k: float) -> void: node.basis = Basis(Quaternion(axis, k * PI * 0.5) * from) * Basis.from_scale(Vector3(1.0, lerpf(1.0, reach, k), 1.0)); node.position.y = lerpf(0.0, -0.36, k), 0.0, 1.0, DROP).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); t.tween_callback(done)
+	var t := node.create_tween(); t.tween_method(func(k: float) -> void: node.basis = Basis(Quaternion(axis, k * PI * 0.5) * from) * Basis.from_scale(Vector3(1.0, lerpf(1.0, reach, k), 1.0)); node.position.y = lerpf(0.0, -0.18, k), 0.0, 1.0, DROP).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); t.tween_callback(done)
 	Audio.sfx("chat_go", 1.0)
 	return true
 
 func _deck(p: Vector3, dir: Vector3, len_: float) -> void:  # thân thứ ba và ván lát vắt ngang: nhìn là biết đi được
 	var side := Vector3(-dir.z, 0, dir.x); var yaw := atan2(dir.x, dir.z)
 	var cm := CylinderMesh.new(); cm.bottom_radius = 0.46; cm.top_radius = 0.40; cm.height = len_; cm.radial_segments = 9; cm.rings = 1
-	var mid := _mesh(root, cm, _mat("wood"), true); mid.position = p + dir * len_ * 0.5 + Vector3.UP * -0.2; mid.basis = Basis(side, dir, side.cross(dir))
+	var mid := _mesh(root, cm, _mat("wood"), true); mid.position = p + dir * len_ * 0.5 + Vector3.UP * -0.24; mid.basis = Basis(side, dir, side.cross(dir))
 	var n := int(len_ / 0.62)
 	for i in n:
-		var b := _box(root, _mat("wood_end" if i % 3 else "wall"), Vector3(2.7 + (0.25 if i % 2 else 0.0), 0.1, 0.46), p + dir * (0.45 + i * 0.6) + Vector3.UP * 0.3, yaw + _rng.randf_range(-0.07, 0.07), _rng.randf_range(-0.03, 0.03), true)
+		var b := _box(root, _mat("wood_end" if i % 3 else "wall"), Vector3(2.7 + (0.25 if i % 2 else 0.0), 0.1, 0.46), p + dir * (0.45 + i * 0.6) + Vector3.UP * 0.14, yaw + _rng.randf_range(-0.07, 0.07), _rng.randf_range(-0.03, 0.03), true)
 		b.scale = Vector3(0.01, 1, 1); var t := b.create_tween(); t.tween_interval(i * 0.03); t.tween_property(b, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func shatter(id: String) -> void:  # tảng đá lớn nứt toác (hụt ba lần): vẫn đứng đó, chỉ văng mảnh cho thấy
