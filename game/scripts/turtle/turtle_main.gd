@@ -12,6 +12,47 @@ func _begin() -> void:
 	tw.say.connect(_say); tw.night_done.connect(_dawn); tw.chapter_done.connect(_chapter); tw.ask_route.connect(func() -> void: _later(_route)); tw.ask_hunter.connect(func() -> void: _later(_hunter)); tw.meet_beast.connect(func(_b: String) -> void: _meet(false)); tw.ask_lay.connect(func() -> void: _later(_lay)); tw.nest_found.connect(func() -> void: _later(_nest)); tw.trader_found.connect(func() -> void: _later(func() -> void: _show(Late.make("turtle/trader_screen")))); tw.zone_changed.connect(func(_z: String) -> void: _try_level.call_deferred())
 	var cl := CanvasLayer.new(); cl.layer = 0; add_child(cl); sky = SkyShift.new(); cl.add_child(sky); tw.sky_shift.connect(func(a: String, b: String, t: float) -> void: sky.blood = 1.0 if Tribe.event() == "moon" and "night" in [a, b] else 0.0; sky.play(a, b, t, 0.74 if b == "dusk" else 1.0))
 	tw.begin()
+	if B4x.on("journey") and Tribe.day() == 1: _later(_map.bind("first"))  # thoại mở đầu nói xong thì cự thú rời nhà cũ
+
+# ---------------- B4X: chuyện, bản đồ, thẻ nét, cảnh nhận món, hết bản thử ----------------
+var _hold := false   # giữ hàng đợi một lúc để màn của mình chen lên trước thoại sáng
+var _poll: float = 0.0
+
+func _has_map() -> bool: return B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty()
+func _map(mode: String) -> void:  # "view" mở từ tab; "first", "move" tự mở, có cự thú đi
+	if not _has_map(): return
+	if mode != "view": HudGate.see("map")
+	var s: Variant = Late.make("b4x/journey_map_screen"); s.mode = mode; _show(s)
+
+func _new_day() -> void:  # sau tổng kết đêm: cự thú nhích sang nơi mới rồi mới tới thoại sáng
+	if not _has_map(): tw.morning(); return
+	_hold = true; tw.morning(); _hold = false
+	_wait.push_front(_map.bind("move")); _try_level()
+
+func _after_night() -> void:
+	if B4x.stop() > 0 and Tribe.day() >= B4x.stop(): _end()
+	else: _quiet_fade(_new_day)
+func _end() -> void:  # hết bản thử: không sang ngày, không còn lối đi tự do
+	var s: Variant = Late.make("b4x/journey_map_screen"); s.mode = "end"; _show(s)
+
+func _process(dt: float) -> void:
+	_poll -= dt
+	if _poll > 0.0 or open != null or tw == null or tw.player == null or tw._busy or not B4x.cal(): return
+	_poll = 0.3
+	if B4x.on("story") and Tribe.day() == 2 and Tribe.lv("bench") > 0 and not HudGate.spear(): Progress.unlock_weapons()  # dựng bàn xong là có lao ngay, không đợi sáng mai
+	if tw.in_fight(): return
+	if _wait.is_empty() and _unlock(): return
+	if Progress.pending_levels > 0: _try_level()
+
+func _unlock() -> bool:  # món mới hoặc công trình mới của ba ngày đầu: mỗi thứ một cảnh, đúng một lần
+	if not HudGate.young() or tw.at != "back" or not tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] or tw.player.move_input.length() > 0.1: return false
+	var id := ""
+	if HudGate.spear() and not HudGate.seen("lao"): id = "spear"; HudGate.see("lao"); HudGate.see("b:bench")
+	else:
+		for b: String in Data.buildings.items:
+			if Tribe.lv(b) > 0 and not HudGate.seen("b:" + b) and not (b == "bench" and Tribe.day() <= 2): id = b; HudGate.see("b:" + b); break
+	if id == "": return false
+	var s: Variant = Late.make("b4x/unlock_screen"); s.id = id; _show(s); return true
 
 var sky: SkyShift
 const DAWN := 1.9  # giây ngắm trăng lặn, nắng lên trước khi bảng kết quả đêm hiện
@@ -19,13 +60,18 @@ func _dawn(win: bool, bn: bool) -> void:
 	tw._busy = true; var d := create_tween(); d.tween_interval(DAWN); d.tween_callback(func() -> void: tw._busy = false; _later(_night.bind(win, bn)))
 
 func _later(cb: Callable) -> void:
-	if open == null: cb.call()
+	if open == null and not _hold: cb.call()
 	else: _wait.append(cb)
 
 func _try_level() -> void:
+	if _hold: return
 	if open == null and not _wait.is_empty():
 		(_wait.pop_front() as Callable).call()
 		return
+	if B4x.on("quiet") and tw.in_fight(): return  # đang đánh thì thẻ đợi
+	var lv := int(Progress.s.level) - Progress.pending_levels + 1
+	if Progress.pending_levels > 0 and open == null and not world.player.health.dead and TraitScreen.turn(lv):
+		var s: Variant = Late.make("b4x/trait_screen"); s.level = lv; _show(s); return
 	super()
 
 func _say(lines: Array, then: Callable) -> void:
@@ -47,7 +93,7 @@ func ad(place: String, cb: Callable) -> void:  # xem quảng cáo nhận thưở
 
 func _night(win: bool, bn: bool) -> void:
 	var s: Variant = Late.make("turtle/night_screen"); s.win = win; s.boss = bn; s.day = Tribe.day(); s.tw = tw; s.watch = ad
-	s.on_next = (func() -> void: _quiet_fade(tw.retry_boss if bn and not win else tw.morning)); s.on_prep = (func() -> void: _quiet_fade(tw.prepare)); _show(s)
+	s.on_next = (func() -> void: _quiet_fade(tw.retry_boss) if bn and not win else (_after_night() if NightScreen.story_night(bn) else _quiet_fade(_new_day))); s.on_prep = (func() -> void: _quiet_fade(tw.prepare)); _show(s)
 
 func _chapter() -> void:  # cự thú ăn Đá Tim, trùm nói lời cuối, rồi gặp con mới. Hạ Gùm thì chọn cho ở lại hay không
 	var n := Tribe.last_won(); var K: Dictionary = Data.turtle.talk; tw.mood("morning"); tw.ride.act("eat"); tw.shake(0.4); tw.vfx.ring(TurtleWorld.BACK, 9.0, Color("#37d0c2"))
@@ -80,8 +126,11 @@ func show_screen(n: String) -> void:
 		return
 	if not Late.full and n not in ["settings", "bell"]: WaitScreen.hold(get_tree(), show_screen.bind(n)); return  # gói thứ hai chưa về
 	match n:
-		"journey", "quests", "map": _show(Late.make("turtle/journey_screen"))
-		"hero": KitScreen.sub = _first if _first != "" else "wp"; _first = ""; _show(Late.make("ui/kit_screen"))
+		"journey", "quests", "map":
+			if _has_map(): _map("view")
+			else: _show(Late.make("turtle/journey_screen"))
+		"hero":
+			KitScreen.sub = _first if _first != "" else "wp"; _first = ""; var k: Variant = Late.make("ui/kit_screen"); k.can_trait = tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY]; _show(k)
 		"skill", "weapon": _first = "wp"; show_screen("hero")
 		"tasks": _show(Late.make("turtle/tasks_screen"))
 		"event": var ev: Variant = Late.make("turtle/tasks_screen"); ev.view = "event"; _show(ev)
