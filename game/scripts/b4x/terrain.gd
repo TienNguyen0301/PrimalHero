@@ -258,22 +258,25 @@ func _log(q: Dictionary) -> void:  # cây khô chẻ đôi đứng trên bờ, c
 		_box(node, _mat("wood_end"), Vector3(0.5, 0.16, 0.12), at + Vector3(0.05, 0.52, 0.54), 0.0, -s * 0.25)
 	_add(q, p, Vector3(float(q.get("r", 1.2)) * 2.0, 2.5, 0), 0.0, 1, node)
 
-static func _ribbon(a: Vector3, b: Vector3, w: float, y: float) -> ArrayMesh:  # dải phẳng dọc a→b: UV.x ngang lòng suối, UV.y theo mét, đúng ý shader rua_river
+static func _ribbon(a: Vector3, b: Vector3, w: float, y: float, fade: float = 0.0) -> ArrayMesh:  # dải phẳng dọc a→b: UV.x ngang lòng suối, UV.y theo mét, đúng ý shader rua_river
 	var d := b - a; var len_ := d.length(); var ax := d / len_; var side := Vector3(-ax.z, 0, ax.x) * w * 0.5
-	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); var n := maxi(1, ceili(len_ / 1.5))
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP); var n := maxi(1, ceili(len_ / (1.5 if fade <= 0.0 else 0.5)))
 	for i in n + 1:
 		var k := len_ * i / n; var p := a + ax * k + Vector3.UP * y; var u := a.x * ax.x + a.z * ax.z + k
+		if fade > 0.0: st.set_color(Color(clampf(minf(k, len_ - k) / fade, 0.0, 1.0), 1, 1))
 		st.set_uv(Vector2(0, u)); st.add_vertex(p - side); st.set_uv(Vector2(1, u)); st.add_vertex(p + side)
 	return st.commit()
 static func water_mat(deep: bool) -> ShaderMaterial:
 	var k := "deep" if deep else "shallow"
 	if not _mats.has(k):
 		var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/rua_river.gdshader")
-		m.set_shader_parameter("deep", Color(0.04, 0.17, 0.33) if deep else Color(0.42, 0.62, 0.52)); m.set_shader_parameter("pale", Color(0.16, 0.45, 0.62) if deep else Color(0.74, 0.82, 0.62)); _mats[k] = m
+		m.set_shader_parameter("deep", Color(0.04, 0.17, 0.33) if deep else Color(0.42, 0.62, 0.52)); m.set_shader_parameter("pale", Color(0.16, 0.45, 0.62) if deep else Color(0.74, 0.82, 0.62)); m.set_shader_parameter("blend", 0.0 if deep else 1.0); _mats[k] = m
 	return _mats[k]
 func _water(q: Dictionary, shallow: bool) -> void:
 	var a := _v(q.a); var b := _v(q.b); var w := float(q.w)
-	_mesh(root, _ribbon(a, b, w + 1.1, 0.04 if shallow else 0.03), water_mat(not shallow), false)
+	var ra := a; var rb := b
+	if shallow: var o := (b - a).normalized() * 1.6; ra -= o; rb += o  # bãi cạn lấn sang suối sâu rồi nhạt dần, khỏi lộ mép cắt thẳng
+	_mesh(root, _ribbon(ra, rb, w + 1.1, 0.04 if shallow else 0.03, 3.0 if shallow else 0.0), water_mat(not shallow), false)
 	if shallow: return
 	var d := b - a; var len_ := d.length(); var ax := d / len_; var side := Vector3(-ax.z, 0, ax.x); var k := 0.6; var i := 0
 	while k < len_:  # đá bờ, thấp: nhìn ra mép nước mà không che người

@@ -31,6 +31,7 @@ class Goal extends Control:
 	var old: Dictionary = {}
 	func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func put(s: Dictionary) -> void:
+		if String(s.get("type", "")) == "scene": s = {}  # đang diễn cảnh thì không có việc gì để ghi
 		if not step.is_empty() and s.get("id", "") != step.get("id", ""): old = step; tick = 0.9; Audio.sfx("ui_bam", 0.5)
 		step = s; age = 0.0; slide = 0.0; queue_redraw()
 	func idle() -> bool: return step.is_empty() and tick <= 0.0
@@ -45,7 +46,7 @@ class Goal extends Control:
 			"ambush": return "warn"
 			"lure": return "hit"
 			"gather": return "stone" if s.get("target", "") == "stone" else "wood"
-			"scene": return "chat"
+			"home": return "camp"
 			"reach": return "boot"
 			"break": return "hit"
 			"kill": return "target"

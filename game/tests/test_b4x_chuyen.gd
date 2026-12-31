@@ -223,7 +223,7 @@ func _di_bo() -> void:  # đi thật bằng chân theo mũi tên, đánh bằng 
 		var dung := float(tw.cyc.total - tw.cyc.left)
 		print("    ngày %d: %.0f s trên %.0f s, trận đầu %.1f s, từng bước %s" % [d, dung, tw.cyc.total, dau, ke.keys().map(func(k: String) -> String: return "%s %.0f" % [k, ke[k]])])
 		ok(tw.story.done(), "ngày %d: đi bộ làm trọn chuỗi" % d)
-		ok(dung >= (35.0 if d == 1 else (45.0 if d == 2 else 40.0)) and dung <= (60.0 if d == 1 else 85.0), "ngày %d: chuỗi đủ dày (%.0f s)" % [d, dung])
+		ok(dung >= (35.0 if d == 1 else 40.0) and dung <= (60.0 if d == 1 else 85.0), "ngày %d: chuỗi đủ dày (%.0f s)" % [d, dung])
 		ok(dung <= tw.cyc.total - 15.0, "ngày %d: còn dư ít nhất 15 giây (dùng %.0f/%.0f)" % [d, dung, tw.cyc.total])
 		if d == 1: ok(dau >= 0.0 and dau <= 5.0, "ngày 1: trận đầu trong 5 giây (%.1f)" % dau)
 

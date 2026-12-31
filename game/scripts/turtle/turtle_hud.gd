@@ -70,7 +70,7 @@ func _grow_ready(sa: Vector4) -> void:
 	goal = StoryHud.Goal.new(); add_child(goal); goal.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(goal, -536 - sa.z, 268 + sa.y, 520, 240); goal.visible = false
 	move_child(_fly, -1)
 	if note: move_child(note, -1)
-	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s))
+	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s if not s.is_empty() or tw.story == null else {"id": "ve", "type": "home", "text": String(tw.def.get("after", ""))}))
 func _appear(k: String, c: Control, on: bool) -> void:  # hiện lần đầu thì nảy một cái cho người chơi thấy có thứ mới
 	var was: bool = _had.get(k, on); _had[k] = on
 	if not on or was: return
