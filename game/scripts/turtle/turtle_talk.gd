@@ -18,6 +18,7 @@ func build() -> void:
 	if lines.size() > 1 and _i < lines.size() - 1:
 		var b := UiKit.button("Bỏ qua", close); b.position = Vector2(780, -70); b.size = Vector2(260, 132); h.add_child(b)
 
+func _enter_tree() -> void: add_to_group("thoai"); get_tree().call_group("nhan_nha", "queue_redraw")
 func _process(dt: float) -> void: _age += dt
 func _gui_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _age > 0.35: next()

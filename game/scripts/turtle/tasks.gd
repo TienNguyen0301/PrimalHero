@@ -21,7 +21,7 @@ static func add(id: String, n: int, top: bool = false) -> void:  # top: chỉ gi
 	if Progress.mode != "rua": return
 	var m := _m(); var was := int(m.n.get(id, 0)); m.n[id] = maxi(was, n) if top else was + n
 	for q: Dictionary in list():
-		if q.id == id and was < goal(q) and int(m.n[id]) >= goal(q): Progress.toast.emit("Xong: " + text(q), "quest")
+		if q.id == id and was < goal(q) and int(m.n[id]) >= goal(q) and not HudGate.young(): Progress.toast.emit("Xong: " + text(q), "quest")
 static func text(q: Dictionary) -> String: return String(q.text).replace("#", str(goal(q)))
 static func take(id: String) -> Dictionary:  # nhận một việc, hoặc "all" = thưởng xong cả ba
 	if got(id): return {}
