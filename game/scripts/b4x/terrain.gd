@@ -106,6 +106,7 @@ func break_wall(id: String) -> bool:
 	for s: float in [-1.0, 1.0]:  # đá vụn dạt hai bên lối, thấp, không chắn
 		for i in 2:
 			var n: Node3D = Data.model("env", "env_rock_small").instantiate(); root.add_child(n); Toon.apply(n, false, 0.8, false, Color(1.15, 1.0, 0.78)); n.position = c + ax * s * (half - 0.2 - i * 0.45) + Vector3(0, 0, _rng.randf_range(-0.7, 0.7)); n.rotation.y = _rng.randf() * TAU; n.scale = Vector3.ONE * _rng.randf_range(0.5, 0.75)
+	tw.vfx.rocks(c + Vector3.UP * 0.8, Color("#c2a476"), 14, 6.0, 1.2); tw.vfx.dust(c, half + 1.0, 3)
 	tw.shake(0.4); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.7); Audio.buzz(40)
 	return true
 
@@ -151,6 +152,24 @@ func shatter(id: String) -> void:  # tảng đá lớn nứt toác (hụt ba l�
 	var o := find(id)
 	if o.is_empty(): return
 	var c: Vector3 = o.solid[0]; tw.vfx.burst(c + Vector3.UP, Color("#8d8a8e"), 30, 7.0); tw.vfx.burst(c + Vector3.UP * 0.4, Color("#e8dcc4"), 14, 4.0); tw.shake(0.35); Audio.sfx("vo_da", 1.0)
+
+func split(id: String) -> void:  # tảng đá lớn nứt đôi: hai nửa đổ ra hai bên, giữa hở lối vào chỗ mảnh đá ấm
+	var o := find(id)
+	if o.is_empty() or o.type != "boulder": return
+	var c: Vector3 = o.solid[0]; var sc := float(o.def.get("sc", 1.2))
+	if o.node: o.node.queue_free()
+	_remove(o)
+	for s: float in [-1.0, 1.0]:
+		var half := Node3D.new(); root.add_child(half); half.position = c + Vector3(s * 0.35, 0, 0)
+		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); half.add_child(n); n.scale = Vector3(sc * 0.46, sc * 0.95, sc * 0.95); n.position.x = s * sc * 0.55; Toon.apply(n, false, 0.8, true, Color(1.08, 1.04, 0.98))
+		var t := half.create_tween(); t.tween_property(half, "position", c + Vector3(s * 1.5, 0, 0), 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); t.parallel().tween_property(half, "rotation:z", -s * 0.22, 0.35)
+		_add({"type": "rubble"}, c + Vector3(s * 2.0, 0, 0), Vector3(1.3, 2.5, 0), 0.0, 1, half)
+	tw.vfx.burst(c + Vector3.UP, Color("#8d8a8e"), 36, 8.0); tw.vfx.burst(c + Vector3.UP * 0.4, Color("#e8dcc4"), 20, 5.0); tw.shake(0.5); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.8); Audio.buzz(60)
+
+static func _lamp_mat() -> StandardMaterial3D:  # khe nứt ửng sáng: không bóng, không đèn thật
+	if not _mats.has("lamp"):
+		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color(1.0, 0.66, 0.22); _mats["lamp"] = m
+	return _mats["lamp"]
 
 # ---------------- hình ----------------
 static func _tex(base: Color, bands: float, noise: float) -> ImageTexture:  # vân đá tự sinh: vệt ngang đậm nhạt + lấm tấm
@@ -228,11 +247,17 @@ func _wall(q: Dictionary) -> void:
 		var u: Vector2 = crack[i]; var v: Vector2 = crack[i + 1]; var s := v - u
 		var bar := _box(node, _mat("crack"), Vector3(s.length() + 0.08, 0.17, 0.06), mid + ax * (u.x + v.x) * 0.5 + face * (t * 0.5 + 0.01) + Vector3.UP * (u.y + v.y) * 0.5, yaw, 0.0)
 		bar.basis = Basis(ax, Vector3.UP, ax.cross(Vector3.UP)) * Basis(Vector3.BACK, atan2(s.y, s.x))
+	var seam := Node3D.new(); node.add_child(seam)  # khe nứt ửng sáng, thở chậm: chỗ này yếu
+	for i in crack.size() - 1:
+		var u: Vector2 = crack[i]; var v: Vector2 = crack[i + 1]; var s := v - u
+		var bar := _box(seam, _lamp_mat(), Vector3(s.length() + 0.04, 0.09, 0.02), mid + ax * (u.x + v.x) * 0.5 + face * (t * 0.5 + 0.05) + Vector3.UP * (u.y + v.y) * 0.5, yaw, 0.0)
+		bar.basis = Basis(ax, Vector3.UP, ax.cross(Vector3.UP)) * Basis(Vector3.BACK, atan2(s.y, s.x))
 	var top := [Vector2(-0.35, t * 0.5), Vector2(0.25, t * 0.12), Vector2(-0.15, -t * 0.15), Vector2(0.2, -t * 0.5)]
 	var sg := 1.0 if ax.cross(Vector3.UP).dot(face) > 0.0 else -1.0
 	for i in top.size() - 1:
 		var u: Vector2 = top[i]; var v: Vector2 = top[i + 1]; var p0 := mid + ax * u.x + face * u.y * 1.0; var p1 := mid + ax * v.x + face * v.y; var s := p1 - p0
-		_box(node, _mat("crack"), Vector3(s.length() + 0.08, 0.05, 0.15), (p0 + p1) * 0.5 + Vector3.UP * (h + 0.01), atan2(-s.z, s.x))
+		_box(node, _mat("crack"), Vector3(s.length() + 0.08, 0.05, 0.19), (p0 + p1) * 0.5 + Vector3.UP * (h + 0.01), atan2(-s.z, s.x))
+		_box(node, _lamp_mat(), Vector3(s.length(), 0.02, 0.07), (p0 + p1) * 0.5 + Vector3.UP * (h + 0.045), atan2(-s.z, s.x))
 	for i in 7:  # đá vụn dưới chân: tường này đã lung lay
 		var r: Node3D = Data.model("env", "env_rock_small").instantiate(); node.add_child(r); Toon.apply(r, false, 0.8, false, Color(1.1, 1.0, 0.86)); r.position = a + ax * _rng.randf_range(0.3, len_ - 0.3) + face * (t * 0.5 + _rng.randf_range(0.1, 0.55)); r.rotation.y = _rng.randf() * TAU; r.scale = Vector3.ONE * _rng.randf_range(0.22, 0.4)
 	_solid(q, a, b, t, 1, node)

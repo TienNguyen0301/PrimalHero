@@ -22,6 +22,8 @@ signal story_done(id: String)
 signal bubble(q: Dictionary)   # B4X: lời bằng hình trên đầu nhân vật, tự tắt
 signal moment(k: String)       # B4X: khoảnh khắc kể chuyện, màn chính chờ lúc rảnh tay mới mở
 signal rumble(k: float)        # đất rung
+signal back_home(carried: Dictionary)  # B4X: vừa lên lưng, mang gì về: {ember, npc, stone, wood, horn}
+var night_look: Vector3 = Vector3.INF  # B4X: máy quay ở làng liếc tới đâu (Visual Tutorial gán); chạm cần là thôi
 signal ask_lay                 # sáng đầu trên lưng con mới: mời đổi chỗ nhà miễn phí
 var cyc: DayCycle
 var bag: Dictionary = {"wood": 0, "stone": 0}
@@ -36,6 +38,7 @@ var bell: Node3D
 var tower: Struct
 var fences: Array[Struct] = []
 var carry_heart: bool = false
+var _brought: Dictionary = {}  # thứ đã khoe với làng hôm nay (mảnh ấm, người cứu, sừng): mỗi thứ một lần
 var goal_n: Dictionary = {}
 var waves: Array = []
 var night_t: float = 0.0
@@ -539,6 +542,7 @@ func fence_at(g: String, p: Vector3) -> Struct:
 func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở lại sau khi hạ trùm, chưa sang ngày
 	at = "back"; zone = "back"; _drop_hunt(); root = back; _doze(false); solids = _bsol; _fades = _bfade; tent.health.dead = false; tent.health.hp = tent.health.max_hp; tent.health.changed.emit()
 	if not first: Tasks.close_day(); Tribe.d().day = Tribe.day() + 1; Tribe.d().erase("prep")
+	night_look = Vector3.INF; _brought = {}
 	var prep := Tribe.prepping()
 	if prep: Tribe.set_prep("prep")
 	if not first: Data.trim()
@@ -639,10 +643,12 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		if carry_heart: Tribe.d().flags[Tribe.heart_flag()] = true; carry_heart = false
 		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null; Progress.unlock_weapons()
 		if poi: poi.on_board(carried)
-		if story: _bank()
+		if story: _bank(); story.on_board()
+		var home := _homecoming() if Story.has() else {}
 		for k: String in bag: Progress.s.wallet[k] = Progress.have(k) + int(bag[k])
 		if n > 0: _fly_in(n); Audio.sfx("do_tui", 0.9, 0.03)
 		bag = {"wood": 0, "stone": 0}; Progress.wallet_changed.emit(); bag_changed.emit(); _show_built(); _snap_cam(); _busy = false; zone_changed.emit("back")
+		if not home.is_empty(): back_home.emit(home)
 		if night: begin_night()
 		else:
 			if Tribe.boss_due():  # Đá Tim đã về kho: từ đây tắt game không bỏ qua được trùm
@@ -650,6 +656,13 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 				Progress.commit()
 			mood("day"); Audio.music("bgm_trai")
 			if Tribe.on("villager") and not Tribe.people().is_empty() and not Tribe.d().flags.has("seen_job"): hint.emit("%s đã về làng!" % Data.buildings.villagers[Tribe.people()[-1]].name))
+
+func _homecoming() -> Dictionary:  # đồ trong bao lúc này, và những thứ có chuyện chưa khoe
+	var o := {"wood": int(bag.wood), "stone": int(bag.stone)}
+	for q: Array in [["ember", "manh_am"], ["npc", "cuu_dan"], ["horn", "manh_sung"]]:
+		o[q[0]] = Story.flag(q[1]) and not _brought.has(q[1])
+		if o[q[0]]: _brought[q[1]] = true
+	return o
 
 func _fly_in(n: int) -> void: Progress.toast.emit("Cất vào kho %d món" % n + ("" if Tribe.boss_due() else ". Lưu khi sang sáng"), "crate")  # ngày thường chỉ ghi đĩa buổi sáng
 
@@ -1213,6 +1226,7 @@ func _cam_goal() -> Vector3:
 	if _glimpse(): c = BACK + Vector3(c.x * 0.10, 0, -1.3)  # đầu ngày lướt qua cả con rùa rồi sà xuống hero
 	elif at == "back": c.x *= (0.66 if _w <= 1.0 else 0.74) if _bd.is_empty() else float(_bd.cam[2])
 	if story and at == "hunt" and story.look != Vector3.INF: c = story.look  # cảnh chuyện dẫn máy quay đi một nhịp
+	if at == "back" and night_look != Vector3.INF: c = night_look; c.y = 0.0
 	if _night_view() and boss and is_instance_valid(boss): c += (boss.global_position - c).limit_length(8.0) * 0.35; c.y = 0.0
 	return c + Vector3(0, 0.6, -0.7) + Vector3(0, sin(a), cos(a)) * _dist
 func _far() -> float:  # khoảng cách máy quay
@@ -1225,6 +1239,7 @@ var _over: float = 0.0  # còn mấy giây nhìn trọn con rùa lúc đầu ng�
 var _pitch: float = 44.0
 func _process(dt: float) -> void:
 	if player == null: return
+	if night_look != Vector3.INF and player.move_input.length() > 0.1: night_look = Vector3.INF  # người chơi cầm cần: trả máy quay ngay
 	_over = maxf(0.0, _over - dt) if Vector2(player.velocity.x, player.velocity.z).length() < 0.5 else 0.0; _pitch = lerpf(_pitch, _tilt(), 1.0 - exp(-2.5 * dt)); _dist = lerpf(_dist, _far(), 1.0 - exp(-2.5 * dt)); player.set_rim(1.0 if _glimpse() else 0.0); cam.rotation_degrees.x = -_pitch
 	super(dt); _govern(dt)
 	if _lamp.visible: _lamp.position = player.seen() + Vector3(0, 2.7, 0.6)
