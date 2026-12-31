@@ -50,6 +50,7 @@ case "$1" in
   play) run timeout "${T:-55}" "$G" --headless --fixed-fps 60 --path . res://tests/bot.tscn -- mode=play seed="${2:-7}" hero="${3:-roc}";;
   rua) run timeout "${T:-60}" "$G" --headless --fixed-fps 60 --path . res://tests/test_rua.tscn -- "${2:-}";;
   ruaplay) run timeout "${T:-100}" "$G" --headless --fixed-fps 60 --path . res://tests/bot_rua.tscn -- mode=play seed="${2:-7}" who="${3:-thuong}" route="${4:-safe}" $EXTRA;;
+  choi_b4x) run timeout "${T:-240}" "$G" --headless --fixed-fps 60 --path . res://tests/bot_b4x.tscn -- mode=play kieu="${2:-lam}" seed="${3:-7}" $EXTRA;;  # bot chơi mốc A: lam | vong | luoi
   ruashots) run timeout "${T:-80}" xvfb-run -a -s "-screen 0 1280x1400x24" "$G" --path . --resolution "${RES:-540x960}" --audio-driver Dummy res://tests/bot_rua.tscn -- mode=shots part="$2" out="$3";;
   shots) run timeout "${T:-80}" xvfb-run -a -s "-screen 0 1280x1400x24" "$G" --path . --resolution "${RES:-540x960}" --audio-driver Dummy res://tests/bot.tscn -- mode=shots part="$2" out="$3";;
   *) echo "ph_test: không có phần ${1:-(trống)}" >&2; exit 2;;
