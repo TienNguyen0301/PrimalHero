@@ -267,7 +267,7 @@ func _shed(e: Enemy) -> void:  # chính các phiến giáp trên lưng bay ra, n
 		var from := o.global_position; var spin := Vector3(randf_range(-2.5, 2.5), randf_range(-3.0, 3.0), randf_range(-2.5, 2.5)); var r0 := o.rotation
 		var tw := o.create_tween()
 		tw.tween_method(func(u: float) -> void: o.global_position = from.lerp(to, u) + Vector3.UP * sin(u * PI) * 1.8; o.rotation = r0 + spin * u, 0.0, 1.0, 0.45)
-		tw.tween_interval(2.4); tw.tween_property(o, "scale", Vector3.ONE * 0.05, 0.3); tw.tween_callback(o.queue_free)
+		tw.parallel().tween_property(o, "scale", o.scale * 0.6, 0.45); tw.tween_interval(1.1); tw.tween_property(o, "scale", Vector3.ONE * 0.05, 0.3); tw.tween_callback(o.queue_free)
 		i += 1
 	e._plates.clear()
 
