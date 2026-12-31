@@ -64,7 +64,8 @@ func _kho() -> void:
 	ok(Tribe.short_of(Tribe.left("tower")) == 1 and Tribe.short_of(Tribe.left("bench")) > Tribe.cap() and not Tribe.cramped(), "đúng một nửa số việc vượt sức mang: chưa phải đa số, không nhắc")
 	var dung := CHAT.duplicate(); dung.erase("store")
 	ok(await _sang(dung) == "kho", "chưa dựng Kho (mang 30) mà việc đắt: nhắc")
-	ok(await _sang({"bench": 4, "store": 2, "tower": 4, "fence": 4, "home": 4}, ["tower", "fence", "home"]) == "kho", "tiền sửa nhà hỏng vượt sức mang: nhắc Kho")
+	ok(await _sang({"bench": 4, "store": 2, "tower": 4, "fence": 4, "home": 4}, ["tower", "fence", "home"]) == "", "tiền sửa vượt sức mang nhưng tháp, rào đang hỏng: lo sửa trước, hoãn câu Kho (đổi 31/12/2026 theo chủ dự án)")
+	ok(Tribe.cramped(), "vẫn thấy chật, chỉ là chưa nói"); for id: String in ["tower", "fence"]: Tribe.st(id).broken = false
 	ok(await _sang({"bench": 1, "store": 1}) == "", "trước khi bao đầy: không nhắc"); Tribe.d().day = 20
 	tw.bag = {"wood": Tribe.cap(), "stone": 0}; tw.can_gain("stone"); tw.bag = {"wood": 0, "stone": 0}
 	ok(_ke(21) == "kho", "hôm qua phải bỏ lại đồ vì bao đầy: nhắc Kho")
@@ -101,7 +102,9 @@ func _nhip() -> void:
 	await _sang(CHAT); Tribe.st("store").lv = 2; for id: String in ["tower", "fence", "home", "pen", "lumber", "quarry"]: Tribe.st(id).lv = 3
 	l = _chuoi(21, 24); ok(l == ["kho23"], "nâng ngay hôm sau: vẫn nghỉ đủ 3 ngày %s" % [l])
 	await _sang(CHAT, ["bench"]); l = ["ban20"] + _chuoi(21, 80)
-	ok(l == ["ban20", "kho22", "ban24", "kho26"], "làm lơ cả hai 61 sáng: tổng 4 lần, không hai sáng liền nhau %s" % [l])
+	ok(l == ["ban20", "ban23"], "bàn hỏng bỏ mặc 61 sáng: 2 lần rồi thôi, câu Kho nhường việc sửa bàn (đổi 31/12/2026 theo chủ dự án) %s" % [l])
+	Tribe.st("bench").broken = false; l = _chuoi(81, 100)
+	ok(l == ["kho81", "kho84"], "sửa bàn xong: câu Kho được nói, đủ 2 lượt chưa bị trừ %s" % [l])
 
 func _nhuong() -> void:
 	ok(await _sang({"bench": 3}, ["bench"], 9) == "" and String(Data.turtle.talk.c4[0][1]) in noi, "sáng có thoại truyện: nhường")
