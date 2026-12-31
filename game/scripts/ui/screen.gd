@@ -70,6 +70,7 @@ func _frame_rua(t: String, ic: String, tab: String) -> void:
 	var i := UiKit.icon(ic, 104); i.position = Vector2(26, 22); i.size = Vector2(104, 104); panel.add_child(i); var l := UiKit.outlined(UiKit.label(t, 60, UiKit.CREAM, UiKit.title), 14); l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; l.position = Vector2(144, 20); l.size = Vector2(300, 112); panel.add_child(l)
 	var x := w - 160.0
 	for k: String in ([] if not wallet else ["stone", "wood"] if tab in ["village", "jobs"] else ["gem", "gold"]):
+		if HudGate.young() and k in ["gold", "gem"]: continue
 		x -= 242.0; var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.pill()); p.mouse_filter = Control.MOUSE_FILTER_IGNORE; p.position = Vector2(x, 38); p.custom_minimum_size = Vector2(236, 80); panel.add_child(p); _plus(k, p.position); var r := UiKit.row(6); p.add_child(r); r.add_child(UiKit.icon(Data.RES_ICON[k], 66)); _roll(r, k)
 	if can_close: var c := UiKit.icon_button("close", close, 132); c.position = Vector2(w - 146, 10); panel.add_child(c)
 	top = Control.new(); top.position = Vector2(40, 170); top.size = Vector2(w - 80, top_h); top.mouse_filter = Control.MOUSE_FILTER_IGNORE; panel.add_child(top)
@@ -96,6 +97,7 @@ static func nav(p: Control, w: float, h: float, tab: String, cb: Callable) -> HB
 	var n := UiKit.row(8); n.position = Vector2(58, h - 162); n.size = Vector2(w - 116, 126); p.add_child(n)
 	for q: Array in TABS_RUA:
 		var on: bool = q[0] == tab; var b := UiKit.tab_button(on, cb.bind(q[0]), "nav"); b.disabled = on; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.name = "tab_" + q[0]; n.add_child(b)
+		if not HudGate.tab(q[0]): b.modulate.a = 0.0; b.disabled = true; b.mouse_filter = Control.MOUSE_FILTER_IGNORE  # ba ngày đầu: chỗ vẫn giữ, tab chưa mọc
 		var v := UiKit.col(-4); v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); v.offset_bottom = -4; v.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(v); var ti := UiKit.icon(q[1], 82); ti.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ti); v.add_child(UiKit.outlined(UiKit.label(q[2], 26, UiKit.CREAM, UiKit.bold, true), 8))
 	return n
 
@@ -127,6 +129,7 @@ func frame_duo(on: String) -> void:
 	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x) - 40.0; var up := 92.0; panel = Control.new(); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(panel); panel.size = Vector2(w, 600); panel.position = Vector2((vs.x - w) * 0.5, sa.y)
 	panel.draw.connect(func() -> void: panel.draw_style_box(UiKit.k4("popup", Vector2(56, 56)), Rect2(0, up, w, panel.size.y - up)))
 	for i in 2:
+		if HudGate.young() and DUO[i][0] == "profile": continue
 		var q: Array = DUO[i]; var sel: bool = q[0] == on; var b := UiKit.tab_button(sel, func() -> void: go.emit(q[0])); b.name = "sec_" + q[0]; b.disabled = sel; b.position = Vector2(w * 0.5 - 385.0 + 390.0 * i, 0); b.size = Vector2(380, 118); panel.add_child(b)
 		for k: String in ["normal", "hover", "pressed", "disabled"]: b.add_theme_stylebox_override(k, UiKit.k4("tab_on" if sel else "tab_off", Vector2(56, 40)))
 		var l := UiKit.outlined(UiKit.label(q[1], 40, UiKit.CREAM if sel else UiKit.SOFT, UiKit.title, true), 12); l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); b.add_child(l)

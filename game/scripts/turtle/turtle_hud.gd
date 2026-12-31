@@ -32,13 +32,82 @@ func _ready() -> void:
 	_bottom(sa)
 	for i in 2: var ra := SideRail.new(); ra.right = i == 1; ra.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT if i else Control.PRESET_TOP_LEFT); add_child(ra); _at(ra, -136 - sa.z if i else 12 + sa.x, 276 + sa.y, SideRail.W, 0); ra.pick.connect(func(n: String) -> void: open_screen.emit(n)); _rails.append(ra)
 	_fly = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_fly)
-	tw.banner.connect(func(a: String, b: String) -> void: _big_a = a; _big_b = b; _big_t = 2.6); tw.lost_items.connect(func(n: int, why: String) -> void: _big_a = why; _big_b = "Chim cõng về, rơi mất %d món" % n if n > 0 else "Chim cõng về làng"; _big_t = 3.4)
+	tw.banner.connect(_banner); tw.lost_items.connect(_lost_items)
+	if B4x.on("quiet"): note = Notice.View.new(); note.tw = tw; add_child(note)
+	if B4x.on("hud"): _grow_ready(sa)
+
+# ---------------- B4X: hàng đợi thông báo ----------------
+var note: Notice.View
+func toast(t: String, ic: String) -> void:
+	if note == null: super(t, ic); return
+	Notice.say("toast", t, "", ic, 2 if ic == "warn" or t.begins_with("Sắp hoàng hôn") or t.begins_with("Rào vỡ") else 1)
+func _banner(a: String, b: String) -> void:
+	if note == null: _big_a = a; _big_b = b; _big_t = 2.6; return
+	if a.begins_with("Ngày "):  # sáng nào cũng nói đang ở đâu, không nói phải làm gì
+		var p := place_name()
+		Notice.say("banner", p if p != "" else a, a if p != "" else "", "map", 1); return
+	if b.begins_with("Gom đồ"): b = ""
+	Notice.say("banner", a, b, "info", 2 if a.begins_with("Hoàng hôn") or a.begins_with("Đêm ") else 1)
+static func place_name() -> String:
+	if Story.has(): return String(Story.day().get("place", ""))
+	return String(Journey.stop().get("name", "")) if B4x.on("journey") else ""
+func _lost_items(n: int, why: String) -> void:
+	var b := "Chim cõng về, rơi mất %d món" % n if n > 0 else "Chim cõng về làng"
+	if note == null: _big_a = why; _big_b = b; _big_t = 3.4; return
+	Notice.say("banner", why, b, "warn", 2)
+
+# ---------------- B4X: HUD mọc dần ----------------
+var strip: StoryHud.Strip
+var goal: StoryHud.Goal
+var gear: Button
+var _sa := Vector4.ZERO
+var _had := {}  # thứ đã hiện ở khung trước: từ ẩn sang hiện thì nảy ra
+func _grow_ready(sa: Vector4) -> void:
+	_sa = sa
+	gear = UiKit.icon_button("gear", func() -> void: open_screen.emit("settings"), 132); gear.name = "gear"; gear.add_theme_constant_override("icon_max_width", 96); add_child(gear); gear.position = Vector2(12 + sa.x, 244 + sa.y); gear.size = Vector2(132, 132); gear.visible = false
+	strip = StoryHud.Strip.new(); add_child(strip); strip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(strip, -440 - sa.z, 268 + sa.y, 424, StoryHud.Strip.H); strip.visible = false
+	var b := _zone(strip, Rect2(0, -12, 424, 132), "journey"); b.name = "strip_tap"
+	goal = StoryHud.Goal.new(); add_child(goal); goal.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(goal, -536 - sa.z, 268 + sa.y, 520, 240); goal.visible = false
+	move_child(_fly, -1)
+	if note: move_child(note, -1)
+	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s))
+func _appear(k: String, c: Control, on: bool) -> void:  # hiện lần đầu thì nảy một cái cho người chơi thấy có thứ mới
+	var was: bool = _had.get(k, on); _had[k] = on
+	if not on or was: return
+	c.pivot_offset = c.size * 0.5; c.scale = Vector2.ONE * 0.3; var t := c.create_tween(); t.tween_property(c, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT); Audio.sfx("jingle_mo_khoa", 0.5)
+func _grow(dt: float) -> void:
+	var young := HudGate.young()
+	for i in [2, 3]:
+		if young and _sum(i) > 0 and not HudGate.seen("res%d" % i): HudGate.see("res%d" % i); _pp[i] = 1.0
+	var fight := tw.in_fight(); var night := tw._night_view(); var any := false
+	for q: Array in Screen.TABS_RUA:
+		var b := _nav.get_node("tab_" + q[0]) as Button; var on := HudGate.tab(q[0]); any = any or on
+		b.modulate.a = 1.0 if on else 0.0; b.disabled = not on; b.mouse_filter = Control.MOUSE_FILTER_STOP if on else Control.MOUSE_FILTER_IGNORE; _appear("tab_" + q[0], b, on)
+	_tools.visible = any; _tools.modulate.a = move_toward(_tools.modulate.a, 0.3 if fight else 1.0, dt * 4.0)
+	gear.visible = young
+	for b: Node in _hp.get_children():
+		if b is Button: b.visible = not young  # hồ sơ mở sau ba ngày đầu
+	for b: Node in _purse.get_children():
+		if b is Button: b.visible = not young
+	_purse.offset_bottom = _purse.offset_top + (68.0 if young else 144.0)
+	_clock.offset_top = (116.0 if young else 192.0) + _sa.y; _clock.offset_bottom = _clock.offset_top + 64.0
+	_tent.offset_top = (400.0 if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
+	var y := _clock.offset_bottom + 12.0
+	var s := B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty() and tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and not fight and HudGate.tab("journey")
+	strip.visible = s; _appear("strip", strip, s)
+	for b: Node in _clock.get_children():
+		if b is Button: b.visible = not young and not s  # có dải chương thì dải là lối vào bản đồ, khỏi hai nút chồng nhau
+	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
+	goal.visible = not goal.idle() and not night and not _boss.visible
+	if goal.visible: goal.offset_top = y; goal.offset_bottom = y + 240.0; goal.modulate.a = 0.75 if fight else 1.0
+	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
+	_bag.modulate.a = 1.0
 
 var _purse: Control
 var _rails: Array[SideRail] = []
 var _rail_t: float = 0.0
 func _run_rails(dt: float) -> void:  # chỉ hiện lúc ở làng ban ngày; đi săn và ban đêm thì cất để khỏi vướng
-	var on := tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and Late.full and _coach._step > 0
+	var on := tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and Late.full and _coach._step > 0 and not HudGate.young()
 	for ra in _rails: ra.visible = on
 	_toast_w = 590.0 if on else 720.0  # có hai cột nút thì dòng báo nằm gọn ở giữa
 	if on and tw.player and tw.player.is_inside_tree():
@@ -80,6 +149,7 @@ func _input(e: InputEvent) -> void:  # bắt chạm trực tiếp để ngón th
 func _use(i: int) -> void:
 	if world.player == null: return
 	var id: String = "" if i == 0 else _slot_ids()[i - 1]
+	if i > 0 and not HudGate.slots(): return
 	if i > 0 and id == "": open_screen.emit("weapon"); return  # ô trống thì chưa có gì để dùng: mở chỗ gắn vũ khí
 	var ok := world.player.use_skill() if i == 0 else world.player.combat.use(id); var b := _tap[i]; b.set_meta("ok", ok); Audio.sfx("ui_bam", 0.7 if ok else 0.35)
 	create_tween().tween_method(func(k: float) -> void: b.set_meta("k", k); b.queue_redraw(), 0.0, 1.0, 0.28)
@@ -93,7 +163,7 @@ var _nav: HBoxContainer
 
 const ARC := Vector2(307, 311)  # tâm vòng kỹ năng trong khung các ô
 func _draw_slots() -> void:  # ba ô đá, bom uốn quanh vòng kỹ năng ở góc phải
-	if world.player == null: return
+	if world.player == null or not HudGate.slots(): return
 	var i := 0
 	for id: String in _slot_ids():
 		var c := ARC + Vector2.from_angle(deg_to_rad([191.0, 235.0, 279.0][i])) * 216.0; i += 1; var own := id != ""; var lv := Progress.sub_lv(id) if own else 0; var col := UiKit.tier_hue(UiKit.WP + Progress.tier(id)) if own else Color("#5c6660")
@@ -117,11 +187,11 @@ func _shown(i: int) -> int: return maxi(0, _sum(i) - _air.reduce(func(a: int, q:
 var _vw: Array = [-1.0, -1.0, -1.0, -1.0]  # số đang hiện: tiêu tiền thì tụt dần, nhặt thêm thì đã có hình bay lên lo
 func _drain(dt: float) -> void:
 	for i in 4: var to := float(_shown(i)); _vw[i] = to if _vw[i] < 0.0 or to >= _vw[i] else move_toward(_vw[i], to, dt * maxf(12.0, (_vw[i] - to) * 5.0))
-func _spot_of(i: int) -> Vector2: return Vector2(12.0 + 216.0 * (i % 2), 5.0 + 76.0 * floorf(i / 2.0))
+func _spot_of(i: int) -> Vector2: return Vector2(12.0 + 216.0 * (i % 2), 5.0 + 76.0 * (0.0 if HudGate.young() else floorf(i / 2.0)))  # ba ngày đầu không có Vỏ Sò, Ngọc: gỗ đá lên hàng trên
 func _draw_purse() -> void:
 	for i in 4:
-		_chip(_purse, Rect2(216.0 * (i % 2), 76.0 * floorf(i / 2.0), 208, 68))
-		var o := _spot_of(i)
+		if not HudGate.res(i): continue
+		var o := _spot_of(i); _chip(_purse, Rect2(o - Vector2(12, 5), Vector2(208, 68)))
 		if float(_pp[i]) > 0.05: _purse.draw_circle(o + Vector2(30, 30), 44, Color(1.0, 0.86, 0.45, 0.45 * float(_pp[i])))
 		_purse.draw_texture_rect(Data.icon(Data.RES_ICON[RES[i]]), Rect2(o, Vector2(58, 58)).grow(10.0 * float(_pp[i])), false); var t := _short(ceili(_vw[i])); var fs := 38
 		while UiKit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > (84.0 if i < 2 else 126.0): fs -= 1
@@ -129,7 +199,7 @@ func _draw_purse() -> void:
 		if i < 2 and _mo_nap(): UiKit.plus(_purse, Vector2(216.0 * (i % 2) + 183.0, o.y + 29), 18.0)  # chỉ Vỏ Sò và Ngọc nạp được
 
 func _toss(i: int, n: int) -> void:  # n món vừa có: tối đa 5 hình, dồn dập quá thì gộp vào hình đang bay
-	if tw.player == null or not tw.player.is_inside_tree(): _pp[i] = 1.0; return
+	if tw.player == null or not tw.player.is_inside_tree() or not HudGate.res(i): _pp[i] = 1.0; return
 	var z := _fly.size / get_viewport_rect().size; var from := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 1.3) * z
 	if _over(): from = Screen.tap * z  # nhận quà trong thẻ nổi: bay ra từ chỗ vừa bấm
 	var k := mini(n, 5)
@@ -257,6 +327,22 @@ func _draw_names() -> void:  # tên và cấp trên đầu từng công trình; 
 		had.append(box); var y := v.y - (34.0 if u != "" else 0.0); var o := Vector2(v.x - 300, y)
 		_names.draw_string_outline(f, o, t, HORIZONTAL_ALIGNMENT_CENTER, 600, 34, 12, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, t, HORIZONTAL_ALIGNMENT_CENTER, 600, 34, UiKit.CREAM)
 		if u != "": o.y += 33.0; _names.draw_string_outline(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, 11, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, Color("#ff9a7a") if q[3] else Color("#ffd35a"))
+	_draw_why()
+func _draw_why() -> void:  # ô đất chưa dựng mà hôm nay làng cần: một dòng vì sao ngay trên ô, không chặn gì
+	if not Story.has() or not B4x.on("hud"): return
+	var k := _names.size / get_viewport_rect().size
+	for id: String in Data.buildings.items:
+		var why := Story.why(id)
+		if why == "" or Tribe.lv(id) > 0 or not Tribe.shown(id) or not tw.has_plot(id): continue
+		var v := tw.cam.unproject_position(tw.plot_pos(id) + Vector3.UP * 1.6) * k
+		if v.y < 420.0 or v.y > _names.size.y - 320.0 or v.x < -80.0 or v.x > _names.size.x + 80.0: continue
+		var L := StoryHud.Goal.wrapped(why, 30, 440.0); var w := 0.0
+		for t: String in L: w = maxf(w, UiKit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x)
+		var box := Rect2(clampf(v.x - (w + 104.0) * 0.5, 10.0, _names.size.x - w - 114.0), v.y - L.size() * 38.0 - 30.0, w + 104.0, L.size() * 38.0 + 26.0); why_box = box
+		_names.draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.88), 28, 0), box); _names.draw_texture_rect(Data.icon("warn"), Rect2(box.position + Vector2(12, box.size.y * 0.5 - 32), Vector2(64, 64)), false)
+		var y := box.position.y + 42.0
+		for t: String in L: _names.draw_string(UiKit.bold, Vector2(box.position.x + 86.0, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.CREAM); y += 38.0
+var why_box := Rect2()  # để test biết dòng này đã vẽ
 func _draw_tags() -> void:  # đứng trong ô: tên việc và thanh góp đồ trên đầu hero
 	if tw.player == null: return
 	var id := tw.pad_id if tw.at == "back" else ""; var lk := tw.lock_id if tw.at == "back" and id == "" else ""; var dt := get_process_delta_time(); _pa = move_toward(_pa, 1.0 if id != "" or lk != "" else 0.0, dt * 7.0); _pl = lk != "" or id == "" and _pl
@@ -301,6 +387,9 @@ var _new: Control
 var _loot: Array = []
 var _card_t: float = 0.0
 func _on_loot(ic: String, a: String, b: String, c: Color) -> void:
+	if note:
+		if HudGate.young() and a.begins_with("Vũ khí mới"): return  # ba ngày đầu có cảnh nhận món riêng
+		Notice.say("loot", a, b, ic, 1, c); Audio.buzz(25); return
 	_loot.append([ic, a, b, c])
 	if _loot.size() == 1: _card_t = 0.0; Audio.sfx("jingle_mo_khoa", 0.7); Audio.buzz(25)
 
@@ -321,7 +410,8 @@ func _draw_card() -> void:  # thẻ nhặt được đồ: trượt vào, đứn
 
 func _cham() -> Array:  # chấm đỏ trên thanh điều hướng: [tab, chữ], chữ rỗng là không có. Nhân vật đang đếm đồ mới thì giữ số, không chồng thêm "!"
 	var n := int(Progress.s.news) + int(Progress.s.sp)
-	return [["hero", str(mini(n, 9)) if n > 0 else ("!" if KitScreen.moi_thu() else "")], ["turtle", "!" if Progress.tg_ready() > 0 else ""], ["shop", "!" if Progress.gift_ready() else ""]]
+	var l := [["hero", str(mini(n, 9)) if n > 0 else ("!" if KitScreen.moi_thu() else "")], ["turtle", "!" if Progress.tg_ready() > 0 else ""], ["shop", "!" if Progress.gift_ready() else ""]]
+	return l.filter(func(q: Array) -> bool: return HudGate.tab(q[0]))
 func _draw_new() -> void:  # chấm đỏ: có đồ mới, còn điểm kỹ năng hay vừa được dạy dấu chân; Cụ Rùa có đồ gắn được; cửa hàng còn quà miễn phí
 	for k: Array in _cham():
 		if k[1] != "": var b: Control = _nav.get_node("tab_" + k[0]); _dot(_nav.position + b.position + Vector2(b.size.x - 22, 14), k[1])
@@ -344,7 +434,9 @@ func _process(dt: float) -> void:
 	for i in 4:
 		_pp[i] = 0.0 if _pp[i] < 0.01 else _pp[i] * exp(-9.0 * dt)
 		if not _pn2.is_empty() and have[i] > _pn2[i]: _toss(i, have[i] - _pn2[i])
-	_pn2 = have; _drain(dt); _paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp + [_mo_nap()]); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
+	_pn2 = have; _drain(dt); if strip: _grow(dt)
+	if note: note.top = (500.0 if _boss.visible or _tent.visible else 440.0) + sy + (100.0 if goal and goal.visible else 0.0)
+	_paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp + [_mo_nap(), HudGate.young(), HudGate.res(2), HudGate.res(3)]); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
 	_paint(_clock, [c.phase, ceili(c.left), Tribe.day(), roundi(c.left / c.total * 90.0) if c.total > 0.0 else 0, _foes() if c.phase == DayCycle.P.NIGHT else 0])
 	if _tent.visible and tw.tent: _paint(_tent, [tw.tent.health.hp, tw.tent.health.max_hp, tw.fences[0].health.hp if not tw.fences.is_empty() else -1])
 	_live(_names, tw.at == "back" and tw.cyc.phase != DayCycle.P.NIGHT); _live(_tags, _pa > 0.0 or tw.at == "back" and (tw.pad_id != "" or tw.lock_id != "")); _live(_edge, tw._night_view() or tw.combo > 1 and tw.combo_t > 0.0 or tw.combo != _cn); _live(_big, _big_t > 0.0); _live(_card, not _loot.is_empty())
