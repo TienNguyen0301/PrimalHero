@@ -6,6 +6,7 @@ var owner_id: int = 0
 var _t: float = 0.0
 var _dur: float = 1.0
 var _m: ShaderMaterial
+var _chop: float = 0.0  # B4x juice: chớp ngà đúng lúc đòn đánh xuống
 
 func _ready() -> void:
 	var pm := PlaneMesh.new(); pm.size = Vector2(2, 2); mesh = pm
@@ -14,7 +15,7 @@ func _ready() -> void:
 
 func _start(p: Vector3, dir: Vector3, shape: int, size: Vector2, dur: float, half: float) -> void:
 	(mesh as PlaneMesh).size = Vector2(half * 2, half * 2)
-	global_position = Vector3(p.x, 0.06, p.z); rotation.y = atan2(dir.x, dir.z); _t = 0.0; _dur = dur; active = true; visible = true
+	global_position = Vector3(p.x, 0.06, p.z); rotation.y = atan2(dir.x, dir.z); _t = 0.0; _dur = dur; active = true; visible = true; _chop = 0.0; _m.set_shader_parameter("chop", 0.0); _m.set_shader_parameter("run", 1.0 if Juice.on() else 0.0)
 	_m.set_shader_parameter("shape", shape); _m.set_shader_parameter("size", size); _m.set_shader_parameter("prog", 0.0)
 
 func circle(p: Vector3, r: float, dur: float) -> void: _start(p, Vector3.BACK, 0, Vector2(r, r), dur, r)
@@ -35,10 +36,14 @@ func covers(p: Vector3) -> bool:
 
 func _process(dt: float) -> void:
 	if not active:
+		if _chop > 0.0:
+			_chop -= dt
+			if _chop <= 0.0: visible = false
 		return
 	_t += dt; _m.set_shader_parameter("prog", clampf(_t / _dur, 0.0, 1.0))
 	if _t >= _dur:
 		stop()
+		if Juice.on(): _chop = 0.08; visible = true; _m.set_shader_parameter("chop", 1.0)
 
 func stop() -> void:
-	active = false; visible = false
+	active = false; visible = false; _chop = 0.0

@@ -7,6 +7,8 @@ uniform float inner = 0.0;
 uniform float half_ang = 0.8;
 uniform float prog = 0.0;
 uniform vec3 col : source_color = vec3(0.79, 0.30, 0.26);
+uniform float run = 0.0;  // B4x juice: mep chay sang theo phan da day
+uniform float chop = 0.0; // B4x juice: chop nga luc don danh xuong
 varying vec3 lp;
 void vertex() { lp = VERTEX; }
 void fragment() {
@@ -23,4 +25,7 @@ void fragment() {
     float fill = step(f, prog);
     ALBEDO = mix(col, vec3(1.0, 0.92, 0.72), edge * 0.85);
     ALPHA = clamp(0.20 + stripe * 0.16 + fill * 0.30 + edge * 0.75, 0.0, 0.95);
+    float front = run * step(abs(f - prog), 0.045) * step(0.02, prog);
+    ALBEDO = mix(ALBEDO, vec3(1.0, 0.95, 0.83), max(front, chop * 0.85));
+    ALPHA = max(ALPHA, max(front * 0.85, chop * 0.8));
 }
