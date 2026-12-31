@@ -23,7 +23,7 @@ var _duoc: Array = []
 var _thay: String = ""     # đang đi theo cái gì
 var mu: Dictionary = {}    # chỗ -> số giây trên màn không có gì để theo
 var _mu_t: float = 0.0
-const DAU := ["nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu"]
+const DAU := ["cuu_dan", "manh_am", "nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu"]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -134,7 +134,7 @@ func _soi_ket() -> void:  # KET giây quanh quẩn một chỗ, không đánh, k
 	if t - float(_vet[0][0]) < KET: return
 	if _vet.all(func(q: Array) -> bool: return (q[1] as Vector3).distance_to(p) < 3.0):
 		var s := "ngày %d bước %s %s tại (%.0f, %.0f), đang theo: %s, đích %s, mũi tên %s" % [Tribe.day(), _id if _id != "" and tw.at == "hunt" else "-", "dưới đất" if tw.at == "hunt" else "trên lưng", p.x, p.z, _thay, _dich(), "có" if (tw.guide as TurtleGuide)._arrow.visible or (tw.guide as TurtleGuide)._mark.visible else "KHÔNG"]
-		ket.append(s); print("   LOAY HOAY quá %d giây: %s" % [KET, s]); _vet.clear()
+		ket.append(s); print("   LOAY HOAY quá %d giây: %s" % [KET, s]); print("      món %s thế %s %.2f chờ %.2f đà %.2f cần %.2f quái %s" % [Progress.main_weapon(), Stance.kind(), Stance.k(), float(tw.player.combat.cd.get(Progress.main_weapon(), 9.0)), tw.player.combat._wind, tw.player.move_input.length(), tw.enemies.map(func(e: Enemy) -> String: return "%s:%d:%.0f" % [e.kind, e.state, e.flat_dist(tw.player.global_position)])]); _vet.clear()
 	else: _vet.pop_front()
 
 func _physics_process(dt: float) -> void:

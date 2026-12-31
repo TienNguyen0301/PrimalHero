@@ -69,7 +69,7 @@ func _process(dt: float) -> void:
 	if Progress.pending_levels > 0: _try_level()
 
 func _unlock() -> bool:  # món mới hoặc công trình mới của ba ngày đầu: mỗi thứ một cảnh, đúng một lần
-	if not HudGate.young() or tw.at != "back" or not tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] or tw.player.move_input.length() > 0.1: return false
+	if not HudGate.young() or tw.at != "back" or not tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY]: return false  # không đợi đứng yên: dựng bàn xong chạy thẳng xuống đất thì lao vẫn phải ở trên tay
 	var id := ""
 	if HudGate.spear() and not HudGate.seen("lao"): id = "spear"; HudGate.see("lao"); HudGate.see("b:bench")
 	else:

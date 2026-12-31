@@ -96,7 +96,9 @@ func _process(dt: float) -> void:
 	if tw.at == "back" and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
 	if tw.at == "back": _lab.visible = false  # làng nhỏ, không cần số mét
 	if B4x.on("story") and HudGate.young() and _mark.visible and goal.has("p"):  # B4X ba ngày đầu: chỉ một mũi tên vàng. Đích còn trong màn thì dấu trên đích, ngoài màn mới có mũi tên dưới chân
-		var seen := _on_screen(_mark.global_position); _mark.visible = seen; _arrow.visible = _arrow.visible and not seen; _lab.visible = _lab.visible and not seen
+		var me := world.player.seen(); var to := Vector2(goal.p.x - me.x, goal.p.z - me.z); var go := Vector2(next.x - me.x, next.z - me.z)
+		var bend := to.length() > 2.5 and go.length() > 0.5 and absf(go.angle_to(to)) > 0.45  # đường tới đích phải vòng: đích ở ngay trước mắt vẫn cần mũi tên chỉ lối
+		var seen := _on_screen(_mark.global_position) and not bend; _mark.visible = seen; _arrow.visible = _arrow.visible and not seen; _lab.visible = _lab.visible and not seen
 	if goal.has("plot") and _mark.visible: _mark.visible = Vector2(goal.p.x - world.player.global_position.x, goal.p.z - world.player.global_position.z).length() > 1.3  # vào ô rồi thì thôi chỉ
 	var small := 0.68 if tw.at == "back" else 1.0; _arrow.scale = Vector3.ONE * small; _mark.scale = Vector3.ONE * small  # làng nhỏ, mũi tên cũng nhỏ
 	if goal.has("plot"): _ring.visible = false  # ô xây tự có vành sáng

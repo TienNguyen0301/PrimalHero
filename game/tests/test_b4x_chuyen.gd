@@ -1,9 +1,9 @@
 extends "res://tests/b4x_level.gd"
 ## Chạy trọn chuỗi ba ngày: cứu người, mảnh ấm, đá lở, hốc bí mật, lure trúng và hụt; đi vòng; hết giờ; đêm; bản lưu cũ.
 
-const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo"]}
+const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo"]}
 
-func _ready() -> void:  # tham số: 1 | 2 | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
+func _ready() -> void:  # tham số: 1 | 2 | 2b | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
 	var p_ := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
 	bat_dau("b4x_chuyen" + p_)
 	for k: String in ([p_] if p_ != "" else NHOM.keys()):
@@ -110,8 +110,8 @@ func _ngay2() -> void:
 	await ngay(2, {"bench": 1})
 	var ve := _nghe()
 	ok(buoc() == "tuong", "ngày 2 mở đầu ở tường nứt")
-	var lao_: Variant = Progress.s.weapons.get("spear"); Progress.s.weapons.erase("spear"); var c0: String = tw.story.goal().text; Progress.s.weapons["spear"] = lao_ if lao_ != null else 1; var c1: String = tw.story.goal().text
-	ok(not "lao" in c0 and "lợn" in c0 and "lao" in c1, "chưa có lao thì việc là nhử lợn, có rồi mới bảo ném")
+	Progress.carry_at("stone", "sling"); var c0: String = tw.story.goal().text; Progress.carry_at("stone", "spear"); var c1: String = tw.story.goal().text
+	ok(not "lao" in c0 and "lợn" in c0 and "lao" in c1, "tay chưa cầm lao thì việc là nhử lợn, cầm rồi mới bảo ném")
 	var n0 := tw.solids.size()
 	await dat(Vector3(11.5, 0, 9.5)); await sec(9.0); ok(foes().is_empty(), "có lao thì không gọi lợn chen vào")
 	tw.story.on_strong_hit(Vector3(8, 0, 6), 1.2); await sec(0.3); xong_noi()
@@ -144,6 +144,16 @@ func _soi() -> void:  # chưa có lao: sỏi nảy khỏi tường, một lúc s
 	ok(tw.story.get_child_count() > n0 and not tw.terrain.find("nut").is_empty(), "đứng gần tường: viên sỏi bay ra, tường không sao")
 	await sec(2.0); ok(foes().is_empty(), "mấy giây đầu chỉ có sỏi nảy")
 	await sec(6.0); ok(foes().size() == 1, "rồi con lợn tới: đường thứ hai cho người chưa có lao")
+
+func _cat_lao() -> void:  # có lao mà tay cầm ná (đổi lại, hay dựng bàn xong chạy thẳng xuống đất): vẫn phải có đường qua tường
+	await ngay(2, {"bench": 1}); Progress.carry_at("stone", "sling")
+	await dat(Vector3(10.5, 0, 8.5)); await sec(9.0); ok(foes().size() == 1, "có lao trong túi mà cầm ná: con lợn vẫn tới")
+
+func _tay() -> void:  # vừa có lao là lên tay ngay, kể cả khi đang chạy
+	await ngay(2); await _len_rua(); Tribe.st("bench").lv = 1
+	for i in 10:
+		tw.player.move_input = Vector2(0.0, 0.6 if i % 2 else -0.6); await sec(0.1)
+	tw.player.move_input = Vector2.ZERO; ok(Progress.main_weapon() == "spear", "dựng bàn rồi chạy ngay: lao đã trên tay (%s)" % Progress.main_weapon())
 
 func _hoc() -> void:  # hốc bí mật: không bước, không mũi tên; ném lao vỡ ra thì có mỏ đá
 	await ngay(2, {"bench": 1})

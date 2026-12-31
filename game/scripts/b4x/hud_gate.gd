@@ -8,6 +8,7 @@ static func young() -> bool: return B4x.on("hud") and Tribe.stage() == 1 and Tri
 static func seen(k: String) -> bool: return Tribe.d().flags.has("ui:" + k)
 static func see(k: String) -> void: Tribe.d().flags["ui:" + k] = true
 static func spear() -> bool: return Progress.s.weapons.has("spear")
+static func armed() -> bool: return Progress.main_weapon() == "spear"  # đang cầm lao trên tay: có mà cất đi thì cũng như chưa có
 static func built() -> bool: return Data.buildings.items.keys().any(func(id: String) -> bool: return Tribe.lv(id) > 0)
 static func tab(n: String) -> bool:  # tab ở thanh dưới; các lối khác ngoài Cài đặt ẩn suốt ba ngày
 	if not young(): return true

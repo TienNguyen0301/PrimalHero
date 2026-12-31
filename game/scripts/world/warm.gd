@@ -60,6 +60,8 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 			for m: StandardMaterial3D in [TeachFx.mat(Color.WHITE), TeachFx.mat(Color.WHITE, tex)] if B4x.on("story") else []:  # bóng mờ và dấu trên đất của các cảnh dạy
 				if m.albedo_texture: m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
 				var o := MeshInstance3D.new(); o.mesh = BoxMesh.new(); o.material_override = m; bin.add_child(o)
+			if B4x.on("story"):  # khe tường sáng, dấu chân: phẳng màu, không bóng, không trong suốt
+				var flat := StandardMaterial3D.new(); flat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; _put(bin, flat)
 			fx.position.y = -5.0; for q: Sprite3D in fx._marks: q.global_position = p
 		v.number(p, 123, Color.WHITE)
 		for i in 3: await w.get_tree().process_frame

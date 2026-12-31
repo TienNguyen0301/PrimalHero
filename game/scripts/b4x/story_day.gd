@@ -54,7 +54,7 @@ func _near(s: Dictionary, p: Vector3, r: float) -> bool: return _spots(s).any(fu
 func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, target, n, have, text}
 	var s := now()
 	if s.is_empty(): return {}
-	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.spear() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.spear() else s.get("pic", [])}  # chưa rèn được lao thì đừng bảo ném lao
+	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.armed() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.armed() else s.get("pic", [])}  # chưa rèn được lao thì đừng bảo ném lao
 	match String(s.type):
 		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), int(gathered.get(s.target, 0)))
 		"rescue": o.type = "kill"; o.n = (s.kinds as Array).size(); o.have = o.n - _alive(res.get("foes", []))
@@ -350,8 +350,8 @@ func _break(s: Dictionary, p: Vector3, dt: float) -> void:
 	var far := Vector2(p.x - o.solid[0].x, p.z - o.solid[0].z).length(); var r := float(s.get("r", 12.0))
 	if not _st.has("told") and far < r - 2.0:
 		_st["told"] = true
-		if s.has("say_start"): _say(String(s.say_tay if s.has("say_tay") and not HudGate.spear() else s.say_start))
-	if not s.has("from") or far > r or HudGate.spear() and not _st.has("foes"): return  # có lao thì tự ném, không gọi lợn chen vào
+		if s.has("say_start"): _say(String(s.say_tay if s.has("say_tay") and not HudGate.armed() else s.say_start))
+	if not s.has("from") or far > r or HudGate.armed() and not _st.has("foes"): return  # có lao thì tự ném, không gọi lợn chen vào
 	var foes: Array = _st.get("foes", [])
 	_st["t"] = float(_st.get("t", -4.0)) + dt  # để viên sỏi nảy vài lần đã, rồi mới có con lợn
 	if _alive(foes) == 0 and float(_st.t) > 3.0 and int(_st.get("sent", 0)) < MISSES:  # con lợn cho người chưa rèn được lao
@@ -670,7 +670,7 @@ func _walls(dt: float, p: Vector3) -> void:
 			tw.vfx.burst((o.solid[0] as Vector3) + ax * _rng.randf_range(-half, half) + Vector3(0, 1.4, 0.8), Color("#d8c08c"), 3, 1.2)
 	if _crumb <= 0.0: _crumb = 0.7
 	if near.is_empty() or best > 6.0 or tw.enemies.any(func(e: Enemy) -> bool: return not e.health.dead and e.state != Enemy.St.IDLE and e.flat_dist(p) < 6.0): return
-	if not HudGate.spear():
+	if not HudGate.armed():
 		if _peb <= 0.0: _peb = 1.5; _pebble(near, p)
 		return
 	var c: Variant = tw.player.combat  # có lao mà chưa tới việc phá tường (hốc bí mật): đứng yên thì vẫn ném được vào vách nứt

@@ -54,7 +54,7 @@ class Goal extends Control:
 		var n := _count()
 		if n != num: num = n; queue_redraw()
 	static func icons_of(s: Dictionary) -> Array:
-		var l: Array = s.get("pic_tay", []) if s.has("pic_tay") and not HudGate.spear() else s.get("pic", [])
+		var l: Array = s.get("pic_tay", []) if s.has("pic_tay") and not HudGate.armed() else s.get("pic", [])
 		if not l.is_empty(): return l
 		match String(s.get("type", "")):
 			"gather": return ["stone" if s.get("target", "") == "stone" else "wood"]

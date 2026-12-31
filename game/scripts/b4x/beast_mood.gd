@@ -57,7 +57,9 @@ func _quad(parent: Node3D, size: float) -> MeshInstance3D:
 	var q := QuadMesh.new(); q.size = Vector2(1, 1); var o := MeshInstance3D.new(); o.mesh = q; o.material_override = _mat("frost_puff"); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.scale = Vector3.ONE * size; o.visible = false; o.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; parent.add_child(o); return o
 
 func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): dựng lại mọi hình trên đó
-	_back = tw.back; _ride = null; _puffs.clear(); _mist.clear(); ember = null; _light = null
+	_back = tw.back; _ride = null
+	if not _puffs.is_empty() and is_instance_valid(_puffs[0]): _puffs[0].get_parent().queue_free()
+	_puffs.clear(); _mist.clear(); ember = null; _light = null
 	if folk and is_instance_valid(folk): folk.queue_free()
 	folk = null
 	if not Story.on(): return
@@ -70,7 +72,7 @@ func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): 
 		if "env_boulder" in path or "env_chief_tent" in path:
 			for q: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false): q.material_overlay = _prop
 	_ride = tw.ride; _ride.set_frost(_mat("frost"))
-	var mouth := Node3D.new(); mouth.name = "breath"; _back.add_child(mouth)
+	var mouth := Node3D.new(); mouth.name = "breath"; tw.add_child(mouth)  # nằm ngoài lưng và đất săn: đất săn bị dỡ mỗi tối, khói mà nằm trong đó thì mất theo
 	for i in PUFFS: _puffs.append(_quad(mouth, 1.0)); _puffs[i].set_meta("age", 9.0)
 	for i in MIST: _mist.append(_quad(mouth, 3.0))
 	folk = FolkVillage.new(); _back.add_child(folk); folk.setup(tw, self)
@@ -152,9 +154,6 @@ func _turtles(dt: float) -> void:  # hai con Cụ Rùa (trên lưng và dưới 
 
 func _breath(dt: float) -> void:
 	var src: Turtle = _ride if tw.at == "back" else _shell
-	var holder := _puffs[0].get_parent() as Node3D
-	if holder.get_parent() != (tw.back if tw.at == "back" else tw.hunt) and (tw.at == "back" or tw.hunt):  # khói đi theo chỗ đang đứng
-		holder.reparent(tw.back if tw.at == "back" else tw.hunt, false)
 	_breath_t -= dt
 	if _breath_t <= 0.0 and cold > 0.3 and src and is_instance_valid(src):
 		_breath_t = 3.2; var m := src.mouth()
