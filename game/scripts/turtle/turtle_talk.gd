@@ -11,6 +11,7 @@ var _age: float = 0.0
 var light := false  # khoảnh khắc kể chuyện của ba ngày đầu: hình lớn, một câu, chạm đâu cũng đóng
 const GUARD := 0.15  # chạm dính từ lúc đang chạy không được đóng mất
 func build() -> void:
+	if lines.is_empty(): body = UiKit.col(0); add_child(body); close.call_deferred(); return  # khoảnh khắc đã qua ngày khác: không có gì để nói thì đừng giữ game đứng
 	light = Story.has()
 	if light: _light(); return
 	var q: Array = lines[_i]; var w: Array = WHO[q[0]]; var sa := UiKit.safe(self); var bg := ColorRect.new(); bg.color = Color(0.03, 0.05, 0.045, 0.45); bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); bg.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(bg)

@@ -33,7 +33,7 @@ func _process(dt: float) -> void:
 func avoid() -> Array[Rect2]:
 	var out: Array[Rect2] = []; var k := size / get_viewport_rect().size
 	if tw.player and tw.player.is_inside_tree():
-		var h := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 1.1) * k; out.append(Rect2(h - Vector2(140, 170), Vector2(280, 320)))  # cả thanh máu trên đầu và mũi tên sát chân
+		var h := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 1.1) * k; out.append(Rect2(h - Vector2(120, 130), Vector2(240, 270)))  # cả thanh máu trên đầu và mũi tên sát chân
 	var hud := get_parent() as TurtleHud
 	if hud:
 		out.append(Rect2(hud._hp.global_position, Vector2(600, 230)))
@@ -45,12 +45,13 @@ func avoid() -> Array[Rect2]:
 
 ## Chọn chỗ cho khung rộng w cao h của người nói tại p (đỉnh đầu): trên, chéo, bên, dưới; chỗ đầu tiên không đè gì, không thì đè ít nhất.
 func _place(p: Vector2, w: float, h: float, no: Array[Rect2]) -> Rect2:
-	var tries := [Vector2(-w * 0.5, -h - 34.0), Vector2(-w - 30.0, -h - 20.0), Vector2(30.0, -h - 20.0), Vector2(-w - 90.0, -h * 0.5), Vector2(90.0, -h * 0.5), Vector2(-w * 0.5, 150.0)]
+	var tries := [Vector2(-w * 0.5, -h - 34.0), Vector2(-w * 0.5, -h - 100.0), Vector2(-w - 50.0, -h - 60.0), Vector2(50.0, -h - 60.0), Vector2(-w - 140.0, -h * 0.5), Vector2(140.0, -h * 0.5), Vector2(-w * 0.5, 230.0)]
 	var best := Rect2(); var bad := INF; var pick := -1
 	var order := range(tries.size())
 	if _side >= 0: order.push_front(_side)
 	for i: int in order:
-		var r := Rect2(p + tries[i], Vector2(w, h)); r.position = r.position.clamp(Vector2(16, 16), size - Vector2(w + 16, h + 210))  # chừa dải tab dưới đáy
+		var r := Rect2(p + tries[i], Vector2(w, h)); var m := 46.0 if off else 16.0  # ngoài khung: chừa mép cho mũi chỉ
+		r.position = r.position.clamp(Vector2(m, m), size - Vector2(w + m, h + 210))  # chừa dải tab dưới đáy
 		var a := 0.0
 		for o: Rect2 in no: a += r.intersection(o).get_area()
 		if a < bad - 1.0: bad = a; best = r; pick = i
@@ -61,7 +62,7 @@ func _draw() -> void:
 	if q.is_empty() or tw == null or tw.cam == null: return
 	var n := tw.speaker(String(q.who)); if n == null: return
 	var k := size / get_viewport_rect().size; var head := n.global_position + Vector3.UP * 2.6; var p := tw.cam.unproject_position(head) * k
-	var view := Rect2(Vector2(20, 20), size - Vector2(40, 230)); var behind := tw.cam.is_position_behind(head)
+	var view := Rect2(Vector2(12, 12), size - Vector2(24, 220)); var behind := tw.cam.is_position_behind(head)
 	off = behind or not view.has_point(p)
 	if behind: p = size - p
 	var at_ := p.clamp(view.position, view.end)  # ngoài khung thì neo ở mép, phía người nói đứng

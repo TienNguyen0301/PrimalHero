@@ -186,7 +186,9 @@ class TraitStage extends SubViewportContainer:
 				_put(f0, 1.9 if u < 1.25 else 1.9 + clampf((u - 1.25) / 0.2, 0.0, 1.0) * 0.6, left); _play(f0, "idle" if u < 1.25 else "hit"); _burst(fx.hit, Vector3(1.6, 0.9, 0.3), (u - 1.25) / 0.45, 1.3)
 
 	# ---- hình 2D trên cảnh ----
-	func _at(p: Vector3) -> Vector2: return cam.unproject_position(p)
+	func _at(p: Vector3) -> Vector2:  # tự chiếu: khung vừa mở chưa kịp có cỡ thì unproject_position báo lỗi
+		var q := cam.transform.affine_inverse() * p; var f := over.size.y * 0.5 / tan(deg_to_rad(cam.fov * 0.5)) / maxf(0.1, -q.z)
+		return over.size * 0.5 + Vector2(q.x, -q.y) * f
 	func _star(p: Vector2, r: float, c: Color) -> void:
 		var l := PackedVector2Array()
 		for i in 10: l.append(p + Vector2.from_angle(i * TAU / 10.0 - PI / 2) * (r if i % 2 == 0 else r * 0.45))

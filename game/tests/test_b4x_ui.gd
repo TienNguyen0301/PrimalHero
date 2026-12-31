@@ -1,5 +1,5 @@
 extends "res://tests/test_b44_ui.gd"
-## B4X giao diện: HUD mọc dần, hàng đợi thông báo, bản đồ hành trình, thẻ nét, cảnh nhận món, tổng kết đêm, hết bản thử, và 5 cỡ máy không tràn.
+## B4X giao diện: HUD mọc dần, ô việc không chữ, bong bóng, hàng đợi thông báo, bản đồ, thẻ nét, khoảnh khắc kể chuyện, tổng kết đêm, ít chữ, và 5 cỡ máy không tràn.
 ## Chạy: tools/ph_test.sh b4x_ui. Chụp ảnh (cần xvfb): … res://tests/test_b4x_ui.tscn -- anh <thư mục> (cỡ cửa sổ do --resolution)
 const CO5 := ["360x640", "390x844", "412x915", "540x960", "768x1024"]
 var shots := ""
@@ -8,13 +8,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; SV = "user://b4x_ui.json"; Progress.store = SaveStore.new(SV); DirAccess.remove_absolute(ProjectSettings.globalize_path(SV))
 	var a := OS.get_cmdline_user_args()
 	if a.size() > 1 and a[0] == "anh": shots = a[1]; await _anh(); get_tree().quit(); return
-	await _cu(); await _hud(); await _bao(); await _bando(); await _net(); await _mon(); await _dem(); await _co()
+	await _cu(); await _hud(); await _bao(); await _bando(); await _net(); await _mon(); await _viec(); await _bong(); await _thoai(); await _dem(); await _it_chu(); await _co()
 	print("B4X_UI: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 func moi(day: int, b: Dictionary = {}, cal: bool = true) -> void:  # một làng ở ngày cho trước, lịch mới hoặc bản lưu cũ
 	pre = {"cal": 2, "story": {"flags": {}}, "traits": {"own": [], "on": []}} if cal else {}
 	await fresh(day, b)
-	pre = {}
+	pre = {}; m._due = ""  # khoảnh khắc mở ngày tự chen vào giữa các ca: ca nào soi thì tự gọi
 var giu := false  # giữ lại màn tự mở để soi
 func shut() -> void:
 	if giu: await sec(0.1); return
@@ -28,6 +28,12 @@ func danh(on: bool) -> void:  # giả trận đang diễn: đêm còn quái chư
 func _xong_man() -> void:  # đóng các màn tự mở, không đụng cờ
 	await shut(); await sec(0.2)
 func _tab_hien() -> Array: return Screen.TABS_RUA.filter(func(q: Array) -> bool: var x := m.hud._nav.get_node("tab_" + q[0]) as Button; return (m.hud as TurtleHud)._tools.visible and x.visible and not x.disabled).map(func(q: Array) -> String: return q[0])
+
+class Spy extends Teach:  # ghi lại thứ được bảo "vừa có"
+	var got: Array = []
+	func made(id: String) -> void: got.append(id)
+func _spy() -> Spy:
+	var s := Spy.new(); s.tw = tw; tw.add_child(s); m.teach = s; return s
 
 func _cu() -> void:  # bản lưu cũ: y như bản 1.5
 	await moi(1, {}, false); var h := m.hud as TurtleHud
@@ -57,7 +63,8 @@ func _hud() -> void:
 	danh(true); await sec(0.8); ok(h._tools.modulate.a < 0.5 and not h.strip.visible, "đang đánh: thanh dưới mờ, dải chương cất"); danh(false); await sec(0.5)
 	m.show_screen("journey"); ok(m.open is JourneyMapScreen and (m.open as JourneyMapScreen).mode == "view", "bấm tab Bản đồ: bản đồ hành trình"); await _xong_man()
 	giu = true; await moi(2, {"bench": 1}); giu = false; await het_thoai(); await sec(0.8)
-	ok(m.open is UnlockScreen and (m.open as UnlockScreen).id == "spear", "ngày 2 có lao: cảnh nhận Lao"); ok(HudGate.tab("village"), "dựng công trình đầu: tab Làng mọc")
+	ok(not m.open is UnlockScreen and HudGate.seen("lao"), "ngày 2 có lao: không mở màn che game, lao đã lên tay")
+	Tribe.d().flags.erase("ui:lao"); var sp := _spy(); await sec(0.8); ok(sp.got.count("spear") == 1, "phần dạy được báo đúng một lần: vừa có lao %s" % [sp.got]); ok(HudGate.tab("village"), "dựng công trình đầu: tab Làng mọc")
 	await _xong_man(); await sec(0.5); ok("hero" in _tab_hien() and not "shop" in _tab_hien() and not "turtle" in _tab_hien(), "nhận lao: tab Nhân vật sáng, Cửa hàng Cự thú vẫn ẩn: %s" % [_tab_hien()])
 	ok(HudGate.slots() and m.open == null, "có lao: ô vũ khí hiện; cảnh không lặp lại")
 	m.show_screen("hero"); await sec(0.2); var nv := m.open.find_children("tab_shop", "Button", true, false); ok(nv.size() == 1 and not (nv[0] as Button).visible, "thanh tab trong màn cũng ẩn Cửa hàng"); ok(m.open.find_child("sum_gem", true, false) == null, "trong màn không có ô Ngọc"); await _xong_man()
@@ -75,7 +82,7 @@ func _bao() -> void:
 	danh(true); await sec(0.1); ok(v.now.is_empty() and Notice.q.size() == 2 and Notice.q[0].title == "tin thường", "trận nổ ra giữa chừng: cất lại đầu hàng"); danh(false); await sec(0.1)
 	m.show_screen("settings"); var t0 := v.t; await sec(2.6); ok(v.t == t0 and not v.visible and v.now.title == "tin thường", "màn khác che: đứng yên"); await _xong_man()
 	Notice.say("toast", "tin thường", "", "info", 1); ok(Notice.q.filter(func(q: Dictionary) -> bool: return q.title == "tin thường").size() == 0, "tin trùng không xếp hai lần")
-	Progress.loot.emit("paw", "Quái con tha đồ về", "+5 gỗ", Color.WHITE); ok(Notice.q.any(func(q: Dictionary) -> bool: return q.kind == "loot" and q.title == "Quái con tha đồ về"), "thẻ nhận đồ vào chung hàng")
+	Progress.loot.emit("paw", "Quái con tha đồ về", "+5 gỗ", Color.WHITE); ok(Notice.q.any(func(q: Dictionary) -> bool: return q.kind == "pic" and q.title == "paw|wood +5"), "đồ nhận được vào chung hàng, chỉ hình và số")
 	Progress.pending_levels = 1; Progress.s.level = 2; danh(true); m._try_level(); ok(m.open == null, "lên cấp lúc đang đánh: chưa mở thẻ"); danh(false); await sec(0.6); ok(m.open is TraitScreen, "hết đánh thì thẻ mở")
 	Progress.pending_levels = 0; await _xong_man()
 
@@ -92,7 +99,15 @@ func _bando() -> void:
 func _net() -> void:
 	await moi(1); await _xong_man(); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); ok(m.open is TraitScreen, "cấp 2: thẻ nét")
 	var s := m.open as TraitScreen; ok(s.body.get_children().filter(func(c: Node) -> bool: return c.name.begins_with("trait_")).size() == 3 and s.find_child("trait_da_chay", true, false) != null, "ba thẻ, thẻ đầu trong danh sách")
-	(s.find_child("trait_da_chay", true, false) as Button).pressed.emit(); await get_tree().process_frame; ok(Progress.pending_levels == 0 and Traits.on("da_chay") and m.open == null, "chạm là học, trừ một lượt")
+	var st := s.body.find_children("stage", "", true, false); ok(st.size() == 3 and st.all(func(x: Node) -> bool: return x is TraitScreen.TraitStage and x.hero != null), "mỗi thẻ một cảnh dựng từ model thật")
+	var a0: int = st[0].renders; var x0: float = st[0].hero.position.x; await sec(0.6); var dn: int = st[0].renders - a0
+	ok(dn >= 6 and dn <= 14 and st[0].hero.position.x != x0, "cảnh đang diễn, vẽ thưa (%d hình trong 0,6 giây) dù game tạm dừng" % dn)
+	ok(st.all(func(x: Node) -> bool: return x.vp.size.x <= 600 and x.vp.size.y <= 300), "khung vẽ nhỏ")
+	for id: String in Traits.order():  # đủ tám cảnh chạy hết một vòng không lỗi
+		var one := TraitScreen.TraitStage.new(id); one.size = Vector2(400, 262); m.open.add_child(one); await get_tree().process_frame
+		for i in 27: one._beat(i * 0.1); one.over.queue_redraw()
+		ok(not one.foes.is_empty() or id == "vet_do", "cảnh thẻ %s dựng được" % id); one.queue_free()
+	(s.find_child("trait_da_chay", true, false) as Button).pressed.emit(); await get_tree().process_frame; ok(not is_instance_valid(st[0]) or st[0].is_queued_for_deletion() or not st[0].is_inside_tree(), "chọn xong thì cảnh đóng theo màn"); ok(Progress.pending_levels == 0 and Traits.on("da_chay") and m.open == null, "chạm là học, trừ một lượt")
 	ok(TraitScreen.turn(3), "ba ngày đầu: cấp lẻ cũng ra thẻ nét"); Progress.s.rua.day = 4; Progress.s.level = 3; Progress.pending_levels = 1; m._try_level(); ok(m.open is LevelUpScreen and TraitScreen.turn(4), "từ ngày 4: cấp lẻ là thẻ số, cấp chẵn là thẻ nét"); Progress.pending_levels = 0; await _xong_man(); Progress.s.rua.day = 1
 	Traits.take("dung_vung"); Traits.take("no_xac"); Progress.s.level = 4; Progress.pending_levels = 1; m._try_level(); s = m.open as TraitScreen; var id: String = Traits.choices()[0]; s.pick(id); await get_tree().process_frame
 	ok(m.open == s and s.fresh_id == id and not Traits.on(id) and s.find_child("keep", true, false) != null and Progress.pending_levels == 0, "đủ ba thẻ: hỏi bỏ thẻ nào")
@@ -104,16 +119,54 @@ func _net() -> void:
 	var moi_id: String = String(p[0].name).trim_prefix("put_"); (p[0] as Button).pressed.emit(); await sec(0.2); ok(Traits.on(moi_id) and Traits.st().on[1] == moi_id, "đổi thẻ ở làng ban ngày"); await _xong_man()
 	danh(true); m.show_screen("hero"); await sec(0.2); k = m.open as KitScreen; k._trait_tap(0); await sec(0.2); ok(not k.can_trait and k._pop.find_children("put_*", "Button", true, false).is_empty(), "ban đêm không đổi được"); await _xong_man()
 
-func _mon() -> void:
-	giu = true; await moi(2, {"bench": 1}); giu = false; await het_thoai(); await sec(0.8); var s := m.open as UnlockScreen
-	ok(s != null and s.find_child("why", true, false) != null and s.find_child("main_sling", true, false) != null and s.find_child("main_spear", true, false) != null, "cảnh Lao có vì sao và hai cách đánh")
-	(s.find_child("main_spear", true, false) as Button).pressed.emit(); await sec(0.2); ok(Progress.main_weapon() == "spear", "chọn lao cầm chính")
-	(s.find_child("main_sling", true, false) as Button).pressed.emit(); await sec(0.2); ok(Progress.main_weapon() == "sling", "đổi lại ná"); await _xong_man()
-	await moi(3, {"bench": 1}); await _xong_man(); await sec(0.3); HudGate.see("lao"); Tribe.st("fence").lv = 1; await sec(0.8); ok(m.open is UnlockScreen and (m.open as UnlockScreen).id == "fence", "công trình mới: cảnh nhận")
-	await _xong_man(); await sec(0.8); ok(m.open == null, "mỗi công trình một lần")
-	await moi(2); await _xong_man(); p.global_position = tw.plot_pos("bench") + Vector3(0, 0, 3.0); tw._snap_cam(); await sec(0.8); (m.hud as TurtleHud).why_box = Rect2(); (m.hud as TurtleHud)._names.queue_redraw(); await sec(0.2); ok((m.hud as TurtleHud).why_box.size.x > 100.0, "ô đất bàn chế tạo có dòng vì sao")
+func _mon() -> void:  # món mới, công trình mới: không còn màn che game, phần dạy diễn tại chỗ
+	await moi(3, {"bench": 1}); await _xong_man(); await sec(0.3); HudGate.see("lao"); var sp := _spy(); Tribe.st("fence").lv = 1; await sec(1.0)
+	ok(sp.got == ["fence"] and m.open == null, "công trình mới: báo phần dạy, không mở màn %s" % [sp.got]); await sec(0.8); ok(sp.got.size() == 1, "mỗi công trình một lần")
+	await moi(2); await _xong_man(); p.global_position = tw.plot_pos("bench") + Vector3(0, 0, 3.0); tw._snap_cam(); Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; await sec(0.8)
+	var h := m.hud as TurtleHud; h.why_box = Rect2(); h._names.queue_redraw(); await sec(0.2); ok(h.why_box.size.x > 100.0, "ô đất bàn chế tạo có hàng hình")
+	var l := TurtleHud.why_icons("bench"); ok(not l.is_empty() and l.all(func(q: Array) -> bool: return String(q[1]).is_valid_int() and int(q[1]) == int(Tribe.left("bench").values()[l.find(q)])), "thiếu đồ: hình từng món kèm đúng số thiếu %s" % [l])
+	Progress.s.wallet.wood = 999; Progress.s.wallet.stone = 999; ok(TurtleHud.why_icons("bench") == [["hammer", ""], ["wp_spear_1", ""]], "đủ đồ: búa và cây lao")
+
+# ---------------- ô việc, bong bóng, khoảnh khắc ----------------
+func _viec() -> void:
+	await moi(1); await _xong_man(); var h := m.hud as TurtleHud; var g := h.goal; tw.process_mode = Node.PROCESS_MODE_DISABLED; tw.at = "hunt"  # đứng yên thế giới: chỉ soi ô việc
+	g.put({"id": "cuu", "type": "rescue", "text": "Dân làng bị vây", "pic": ["mt_lizard", "target"]}); await sec(0.4)
+	ok(StoryHud.Goal.icons_of(g.step) == ["mt_lizard", "target"] and g.num == "", "ô việc đọc hình của bước, không phải gom thì không có số")
+	var w := g.plate().size; ok(w.x > 150.0 and w.x < 300.0 and w.y < 130.0 and is_equal_approx(g.plate().end.x, g.size.x), "ô việc nhỏ gọn, nép mép phải %s" % w)
+	g.put({"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ", "pic": ["wood"]}); ok(g.tick > 0.0 and g.old.id == "cuu" and g.num == "0/10", "xong bước thì tích; bước gom có số %s" % g.num)
+	await sec(1.0); ok(g.tick <= 0.0 and g.plate().size.x > 0.0, "tích xong thì tới ô mới")
+	var wall := {"id": "tuong", "type": "break", "pic": ["wp_spear_1", "hit"], "pic_tay": ["mt_boar", "hit"], "alt": "đi vòng"}
+	ok(StoryHud.Goal.icons_of(wall) == (["wp_spear_1", "hit"] if HudGate.spear() else ["mt_boar", "hit"]), "chưa có lao thì không vẽ lao")
+	g.put(wall); ok(not g.alt_on(), "mới vào chưa mách đường vòng"); g.age = 13.0; g.tick = 0.0; ok(g.alt_on(), "quá 12 giây: mách đường vòng bằng hình"); tw.at = "back"; tw.process_mode = Node.PROCESS_MODE_INHERIT
+
+func _bong() -> void:
+	await moi(1); await _xong_man(); await sec(0.3); var b := m.bub as Bubble; b.clear(); Notice.q.clear(); (m.hud as TurtleHud).note.now = {}
+	ok(b.mouse_filter == Control.MOUSE_FILTER_IGNORE, "bong bóng không chặn chạm")
+	b.put(Story.pic("am")); await sec(0.5)  # người nói là chính hero
+	var hero := b.avoid()[0]; ok(b.box.size.x > 100.0 and b.box.intersection(hero).get_area() <= 1.0, "bong bóng không che hero: %s / %s" % [b.box, hero])
+	ok(not b.off and b.tip.distance_to(hero.get_center()) < 340.0 and b.tip.distance_to(hero.get_center()) < b.box.get_center().distance_to(hero.get_center()), "đuôi trỏ về người nói")
+	ok(Rect2(Vector2.ZERO, b.size).encloses(b.box), "bong bóng nằm trong màn")
+	var far := Node3D.new(); tw.add_child(far); far.global_position = p.global_position + Vector3(40, 0, 0); far.add_to_group("noi:xa"); b.clear(); b.put({"who": "xa", "pics": ["warn"]}); await sec(0.5)
+	ok(b.off and Rect2(Vector2.ZERO, b.size).encloses(b.box) and b.box.get_center().x > b.size.x * 0.6 and b.tip.x > b.box.end.x - 1.0, "người nói ngoài khung: nép mép phải, mũi chỉ ra phía đó %s %s" % [b.box, b.tip])
+	await sec(Bubble.SEC); ok(b.q.is_empty(), "bong bóng tự tắt")
+
+func _cham_vao(s: Control) -> void:
+	var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; s._gui_input(e)
+func _thoai() -> void:
+	await moi(1); await _xong_man(); await sec(0.3); var done := [0]
+	m._say(Story.moment("open"), func() -> void: done[0] += 1); await get_tree().process_frame; var s := m.open as TurtleTalk
+	ok(s != null and s.light and s.find_child("who", true, false) != null and s.find_child("hint", true, false) != null and s.find_children("*", "Button", true, false).is_empty(), "ngày chuyện: hình lớn, dấu gợi chạm, không nút")
+	s._age = 0.05; _cham_vao(s); ok(m.open == s, "chạm dính ngay lúc mở không đóng mất")
+	s._age = 0.2; _cham_vao(s); await get_tree().process_frame; ok(m.open == null and done[0] == 1 and not get_tree().paused, "chạm đâu cũng đóng ngay, game chạy tiếp")
+	m._say([], Callable()); await sec(0.2); ok(m.open == null and not get_tree().paused, "lời rỗng không giữ game đứng")
+	Progress.s.rua.day = 5; m._say([["turtle", "một"], ["chief", "hai"]], Callable()); await get_tree().process_frame; s = m.open as TurtleTalk; ok(not s.light, "ngày sau giữ hộp thoại cũ"); s.close(); await _xong_man()
 
 func _dem() -> void:
+	await moi(1); await _xong_man(); for q: String in ["cuu_dan", "manh_am", "nghe_rung"]: Story.mark(q)
+	ok(NightScreen.deeds() == ["cuu_dan", "manh_am"], "đêm 1: việc đã làm là cứu người và đá ấm %s" % [NightScreen.deeds()])
+	for q: Array in [[1.0, true, 0], [0.6, true, 1], [0.2, true, 2], [0.0, false, 3]]:
+		tw.tent.health.hp = roundi(tw.tent.health.max_hp * float(q[0])); var nk := NightScreen.new(); nk.win = q[1]; nk.tw = tw; m._show(nk); await get_tree().process_frame
+		ok(int(nk.body.find_child("tent", true, false).get_child(0).get_meta("cracks")) == int(q[2]), "lều còn %.1f: %d vết nứt" % [q[0], q[2]]); await _xong_man()
 	await moi(2, {"bench": 1}); await _xong_man(); Story.mark("pha_tuong"); Story.mark("du_da")
 	m._night(true, false); await sec(0.2); var s := m.open as NightScreen
 	ok(s != null and s.find_child("tent", true, false) != null and s.find_child("deeds", true, false) != null and s.find_child("deeds", true, false).get_child_count() == 2, "tổng kết: lều, hai việc đã làm")
@@ -126,6 +179,41 @@ func _dem() -> void:
 	var b := e.find_child("go", true, false) as Button; b.pressed.emit(); ok(b.text.contains("xoá") and Progress.s.rua.day == 3, "bấm một lần chưa xoá"); m.open.queue_free(); m.open = null; get_tree().paused = false
 	await moi(2); await _xong_man(); m._after_night(); await sec(1.0); ok(Tribe.day() == 3, "đêm 2: chưa dừng"); await _xong_man()
 	Data.b4x["stop"] = 0; await moi(3); await _xong_man(); m._after_night(); await sec(1.0); ok(Tribe.day() == 4, "stop = 0: không chặn"); Data.b4x["stop"] = 3; await _xong_man()
+
+# ---------------- ít chữ ----------------
+func _chu(root: Node) -> Array:  # chữ (có chữ cái) đang hiện trong các nhãn và nút; thanh tab là nhãn nút nên không tính
+	var out: Array = []
+	for c: Node in root.find_children("*", "Control", true, false):
+		if not (c is Label or c is Button) or not _hien(c as Control): continue
+		var t := String((c as Label).text if c is Label else (c as Button).text)
+		var up: Node = c
+		while up and not String(up.name).begins_with("tab_"): up = up.get_parent()
+		if up == null and RegEx.create_from_string("\\p{L}{2,}").search(t): out.append(t)
+	return out
+static func _co_chu(t: String) -> bool: return RegEx.create_from_string("\\p{L}{2,}").search(t) != null
+
+func _it_chu() -> void:
+	ok(TurtleHud.pictures("Còn thiếu 4 gỗ, 2 đá", "info") == "wood 4|stone 2", "báo thiếu đồ thành hình và số: %s" % TurtleHud.pictures("Còn thiếu 4 gỗ, 2 đá", "info"))
+	ok(TurtleHud.pictures("+12 gỗ", "paw") == "paw|wood +12" and TurtleHud.pictures("Ba quái con theo về làng", "paw") == "paw", "tin có icon giữ icon")
+	ok(TurtleHud.pictures("Chỗ này chưa đổi được", "info") == "", "câu không có gì để vẽ thì bỏ")
+	for d in [1, 2, 3]:
+		await moi(d); await _xong_man(); await sec(0.3); var h := m.hud as TurtleHud; Notice.q.clear(); h.note.now = {}
+		h.toast("Cất vào kho 6 món. Lưu khi sang sáng", "crate"); h.toast("Đang nói một câu dài không cần thiết", "info"); tw.banner.emit("Hoàng hôn!", "Về làng ngay"); tw.banner.emit("Đêm %d" % d, "Giữ lều")
+		Progress.loot.emit("paw", "Quái con tha đồ về", "+5 gỗ", Color.WHITE); h._lost_items(3, "Hết giờ")
+		var l: Array = Notice.q.duplicate(); if not h.note.now.is_empty(): l.append(h.note.now)
+		ok(l.size() == 5 and l.all(func(q: Dictionary) -> bool: return q.kind == "pic" and q.text == "" and Array(String(q.title).split("|")).all(func(x: String) -> bool: return ResourceLoader.exists("res://assets/ui/icons2/%s.png" % x.get_slice(" ", 0)) and not (x.contains(" ") and _co_chu(x.get_slice(" ", 1))))), "ngày %d: thông báo chỉ còn hình và số %s" % [d, l.map(func(q: Dictionary) -> String: return q.title)])
+		var chu := _chu(h); ok(chu.is_empty(), "ngày %d đang chơi: HUD không có câu chữ nào %s" % [d, chu])
+	NoRead.force("khongchu", true)
+	for d in [1, 2, 3]:
+		await moi(d); await _xong_man(); await sec(0.3); var h := m.hud as TurtleHud; Notice.q.clear(); h.note.now = {}
+		tw.banner.emit("Ngày %d" % d, "Sáng: xây làng"); await sec(0.1); ok(h.note.now.kind == "pic" and h.note.now.title == "map %d" % d, "không chữ: đầu ngày chỉ có cuộn bản đồ và số")
+		var chu := _chu(h); ok(chu.is_empty(), "không chữ, ngày %d: HUD %s" % [d, chu])
+		for q: Dictionary in Story.day().steps: Story.mark(String(q.get("mark", "x")))
+		var nt := NightScreen.new(); nt.win = true; nt.day = d; nt.tw = tw; m._show(nt); await get_tree().process_frame; chu = _chu(nt); ok(chu == ["Đi tiếp"], "không chữ: tổng kết đêm %d chỉ còn nút %s" % [d, chu]); await _xong_man()
+		for k: String in (Story.day().moment as Dictionary).keys():
+			m._say(Story.moment(k), Callable()); await get_tree().process_frame; chu = _chu(m.open); ok(chu.is_empty() and m.open.find_child("who", true, false) != null, "không chữ: khoảnh khắc ngày %d chỉ có hình %s" % [d, chu]); await _xong_man()
+	await moi(1); await _xong_man(); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); await sec(0.2); var chu := _chu(m.open.body); ok(chu.is_empty(), "không chữ: ba thẻ không còn chữ %s" % [chu]); Progress.pending_levels = 0; await _xong_man()
+	NoRead.force("khongchu", false)
 
 # ---------------- năm cỡ máy ----------------
 func _to48(root: Node, tag: String) -> void:  # nút của màn mới: cạnh ngắn ≥ 48 dp (132 px canvas)
@@ -148,9 +236,17 @@ func _man_moi(tag: String) -> void:
 			var nt := NightScreen.new(); nt.win = win; nt.day = d; nt.tw = tw; await shut(); m._show(nt); await sec(0.3); await _xem(nt, tag + " đêm %d %s" % [d, win]); _to48(nt, tag + " đêm"); await _xong_man()
 		var mv := JourneyMapScreen.new(); mv.mode = "view"; await shut(); m._show(mv); await sec(0.3); await _xem(mv, tag + " bản đồ ngày %d" % d); _trong(mv, tag); await _xong_man()
 	var e := JourneyMapScreen.new(); e.mode = "end"; m._show(e); await sec(0.3); await _xem(e, tag + " hết bản thử"); _to48(e, tag + " hết"); _trong(e, tag); m.open.queue_free(); m.open = null; get_tree().paused = false
-	await moi(2, {"bench": 1}); await _xong_man(); Progress.unlock_weapons()
-	for id: String in ["spear", "bench", "fence"]:
-		var u := UnlockScreen.new(); u.id = id; await shut(); m._show(u); await sec(0.3); await _xem(u, tag + " nhận " + id); _to48(u, tag + " nhận " + id); _trong(u, tag + " " + id); await _xong_man()
+	for d in [1, 2, 3]:  # khoảnh khắc kể chuyện và bong bóng của từng ngày
+		await moi(d); await _xong_man(); await sec(0.3)
+		for k: String in (Story.day().moment as Dictionary).keys():
+			m._say(Story.moment(k), Callable()); await sec(0.3); await _xem(m.open, tag + " chuyện %d %s" % [d, k])
+			for c: Control in [m.open.find_child("who", true, false), m.open.find_child("say", true, false), m.open.find_child("hint", true, false)]:
+				var r := _rect(c); if r.position.y < sa.y - 1.0 or r.end.y > get_viewport().get_visible_rect().size.y - sa.w + 1.0: loi.get_or_add("chuyện ngày %d: %s ngoài màn %s" % [d, c.name, r], tag)
+			await _xong_man()
+		var b := m.bub as Bubble
+		for k: String in (Story.day().pics as Dictionary).keys():
+			b.clear(); b.put(Story.pic(k)); await sec(0.3)
+			if not Rect2(Vector2.ZERO, b.size).encloses(b.box): loi.get_or_add("bong bóng %s ngày %d lòi khỏi màn %s" % [k, d, b.box], tag)
 	for q: String in ["da_chay", "choang_lan"]: Traits.take(q)
 	m.show_screen("hero"); await sec(0.3); await _xem(m.open, tag + " Nhân vật có thẻ"); (m.open as KitScreen)._trait_tap(0); await sec(0.3); await _xem(m.open, tag + " đổi thẻ"); await _xong_man()
 
@@ -167,7 +263,7 @@ func _trong(s: Screen, tag: String) -> void:  # bảng trên và bảng dưới 
 		if r.size.y > vr.size.y - sa.y - sa.w + 1.0: loi.get_or_add("cảnh nhận món cao quá màn %d" % r.size.y, tag)
 
 func _chong(h: TurtleHud, tag: String) -> void:  # mảnh mới của HUD không đè nhau, không đè máu, đồng hồ, ô tiền
-	var L: Array = [["máu", Rect2(h._hp.global_position, Vector2(600, 230))], ["đồng hồ", _rect(h._clock)], ["gỗ đá", Rect2(_rect(h._purse).position, Vector2(424, 68))], ["bánh răng", _rect(h.gear)], ["dải", _rect(h.strip)], ["việc", Rect2(_rect(h.goal).position, Vector2(520, 170))]]
+	var L: Array = [["máu", Rect2(h._hp.global_position, Vector2(600, 230))], ["đồng hồ", _rect(h._clock)], ["gỗ đá", Rect2(_rect(h._purse).position, Vector2(424, 68))], ["bánh răng", _rect(h.gear)], ["dải", _rect(h.strip)], ["việc", Rect2(h.goal.global_position + h.goal.plate().position, h.goal.plate().size)]]
 	var vr := get_viewport().get_visible_rect()
 	for i in L.size():
 		var a: Rect2 = L[i][1]
@@ -202,8 +298,10 @@ func _anh() -> void:
 	var ml := JourneyMapScreen.new(); Progress.s.rua.day = 3; ml.mode = "view"; m._show(ml); await _chup("10_ban_do_ngay3"); await _xong_man()
 	var nl := NightScreen.new(); Progress.s.rua.day = 3; Story.mark("cau"); Story.mark("thay_bong"); Story.mark("nghe_keu"); nl.win = false; nl.day = 3; nl.tw = tw; m._show(nl); await _chup("11_dem_thua_3"); await _xong_man()
 	var e := JourneyMapScreen.new(); e.mode = "end"; m._show(e); await _chup("12_het_ban_thu"); m.open.queue_free(); m.open = null; get_tree().paused = false
-	giu = true; await moi(2, {"bench": 1}); giu = false; await het_thoai(); await _chup("13_nhan_lao", 1.8); await _xong_man()
+	await moi(1); await _xong_man(); await sec(0.3); m._say(Story.moment("open"), Callable()); await _chup("13_chuyen_ngay1", 0.5); await _xong_man()
+	var hh := m.hud as TurtleHud; Notice.q.clear(); hh.note.now = {}; tw.process_mode = Node.PROCESS_MODE_DISABLED; tw.at = "hunt"; hh.goal.put({"id": "c", "type": "rescue", "pic": ["mt_lizard", "target"], "text": "x"}); (m.bub as Bubble).put(Story.pic("am")); await _chup("13b_bong_bong_va_viec", 0.8)
+	hh.goal.put({"id": "g", "type": "gather", "target": "wood", "n": 10, "pic": ["wood"], "text": "x"}); await _chup("13c_viec_vua_xong", 0.15); hh.toast("Cất vào kho 6 món", "crate"); await _chup("13d_gom_va_bao", 1.0)
+	var far := Node3D.new(); tw.add_child(far); far.global_position = p.global_position + Vector3(30, 0, 0); far.add_to_group("noi:xa"); (m.bub as Bubble).clear(); (m.bub as Bubble).put({"who": "xa", "pics": ["warn", "heart"]}); await _chup("13e_bong_ngoai_khung", 0.6); tw.at = "back"; tw.process_mode = Node.PROCESS_MODE_INHERIT
 	m.show_screen("hero"); Traits.take("da_chay"); Traits.take("pha_don"); (m.open as KitScreen).rebuild(); await _chup("14_nhan_vat", 1.0); await _xong_man()
-	var uf := UnlockScreen.new(); Progress.s.rua.day = 3; uf.id = "fence"; m._show(uf); await _chup("15_nhan_rao", 1.0); await _xong_man()
 	await moi(2); await _xong_man(); p.global_position = tw.plot_pos("bench") + Vector3(0, 0, 3.0); tw._snap_cam(); await _chup("16_o_dat_vi_sao", 1.6)
 	await moi(2, {"bench": 1}); await _xong_man(); Progress.unlock_weapons(); await sec(0.8); await _xong_man(); Progress.s.wallet.wood = 14; Progress.s.wallet.stone = 9; Data.b4x.on["story"] = false; await down(); Data.b4x.on["story"] = true; await _xong_man(); tw.story_step.emit({"id": "w", "type": "break", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam"}, 0, 5); (m.hud as TurtleHud).goal.age = 13.0; await _chup("17_hud_san_ngay2", 2.0)
