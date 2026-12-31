@@ -398,7 +398,7 @@ func _show_built() -> void:  # dựng lại phần nhìn cho khớp trạng thá
 func names() -> Array:  # [chỗ nóc nhà, tên, cấp, hỏng] của mọi nhà đã xây, để giao diện viết tên trên đầu công trình
 	var o: Array = []
 	if at != "back" or _busy or cyc.phase == DayCycle.P.NIGHT: return o
-	if tent and is_instance_valid(tent.body):
+	if tent and is_instance_valid(tent.body) and not HudGate.young():  # ba ngày đầu không viết tên lều: nhãn lọt lên trên hình kể chuyện
 		if _tent_of != tent.body: _tent_of = tent.body; _tent_h = _roof(tent.body)
 		o.append([tent.global_position + Vector3.UP * _tent_h, "Lều trưởng", 0, false])
 	for q in _plots:

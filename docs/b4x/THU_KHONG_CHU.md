@@ -6,7 +6,7 @@ Mục đích: biết người **chưa biết game** có hiểu và có vui khi k
 - 3 tới 5 người chưa từng chơi hay xem game này. Không dùng người làm dự án.
 - Mỗi người một buổi riêng, khoảng 15 phút chơi và 10 phút hỏi.
 - Máy: điện thoại cầm dọc (hoặc máy tính, ghi rõ). Mỗi người bắt đầu từ lượt chơi mới (dùng cửa sổ ẩn danh, hoặc xoá dữ liệu trang của link thử).
-- Link: người tổ chức điền link bản thử, rồi thêm đuôi:
+- Link trên máy làm game: `http://nguoi1.localhost:8789/`, `http://nguoi2.localhost:8789/`… (Chrome; mỗi tên là một lượt chơi mới tinh, không cần xoá dữ liệu). Thử bằng điện thoại thì cần chủ dự án duyệt cách đưa bản thử lên trước. Thêm đuôi vào link:
 
 | Người | Đuôi link | Nghĩa |
 |---|---|---|
@@ -44,7 +44,7 @@ Ghi ba loại việc: **D** dừng tay quá 5 giây (không tính lúc game đan
 | Dụ lợn húc vỡ tảng đá, nhặt vật sáng bên trong | 1 | |
 | Tự về làng trước khi trời tối | 1 | |
 | Dựng được bàn chế tạo | 2 | |
-| Cầm lao đứng yên để ném, tường vỡ | 2 | |
+| Qua được tường: ném lao, nhử lợn húc, hay đi vòng (ghi cách) | 2 | |
 | Thấy khác biệt giữa đứng yên và vừa chạy vừa đánh | 2 | |
 | Dụ lợn húc đổ cây làm cầu | 3 | |
 | Bấm bỏ qua cảnh kể chuyện ngay, không đọc | mọi ngày | |
