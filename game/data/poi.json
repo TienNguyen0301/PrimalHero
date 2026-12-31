@@ -5,7 +5,7 @@
 		"D": {"foe": 1.0},
 		"M": {"foe": 1.0, "more": 2.0, "less": 0.8},
 		"R": {"foe": 1.35, "gear": 2, "gold": 20},
-		"A": {"foe": 1.35, "core": 2, "kinds": {"1": "stone_rhino", "2": "beetle_queen", "3": "raptor_chief", "4": "basalt_king", "5": "raptor_chief", "6": "raptor_chief"}}
+		"A": {"foe": 1.35, "core": 2, "hp": 2.0, "kinds": {"1": "stone_rhino", "2": "beetle_queen", "3": "raptor_chief", "4": "basalt_king", "5": "raptor_chief", "6": "raptor_chief"}}
 	},
 	"days": {
 		"3": "RM", "7": "DR", "8": "DM", "10": "RA", "11": "DA", "12": "DM", "15": "RM", "16": "DR",
