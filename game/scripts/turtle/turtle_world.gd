@@ -125,7 +125,8 @@ func count(type: String, target: String, n: int) -> void:  # việc trong ngày
 			var was := int(goal_n.get(k, 0)); goal_n[k] = mini(int(g.n), was + n)
 			var key := "%s:%s" % [g.type, g.target]
 			if was < int(g.n) and int(goal_n[k]) >= int(g.n) and not def.has("prep") and not key in Tribe.goals_got():  # đã trả và đã ghi trong ngày thì mở lại không trả nữa
-				Tribe.got_goal(key); Progress.toast.emit("Xong: %s, +%d Vỏ Sò" % [g.text, int(Data.shop.earn.goal)], "check"); Progress.reward({"gold": int(Data.shop.earn.goal)}); Audio.sfx("jingle_mo_khoa", 0.6)
+				Tribe.got_goal(key); Progress.reward({"gold": int(Data.shop.earn.goal)})
+				if story == null: Progress.toast.emit("Xong: %s, +%d Vỏ Sò" % [g.text, int(Data.shop.earn.goal)], "check"); Audio.sfx("jingle_mo_khoa", 0.6)  # ngày có chuyện: vẫn trả, chỉ không chen chữ vào trận
 
 func goal_now() -> Dictionary:
 	if story: return story.goal()  # ngày có chuyện: việc đang làm là bước của chuyện, goals của bản đồ chỉ để trả thưởng

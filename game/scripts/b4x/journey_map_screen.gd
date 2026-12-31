@@ -188,6 +188,8 @@ func _stops(now: float) -> void:
 		elif past:
 			_disc(p, 34.0 * _z, Color("#3d6b34"), Color("#b6e68c")); _icon("check", p, 28.0 * _z)
 			if day_ == at_: continue  # cự thú đứng ngay đó, nhãn sẽ bị che
+			var tp := turtle_at(); if absf(tp.x - u.x) < 460.0 and absf(tp.y - u.y) < 150.0:  # cự thú vừa rời nơi này: nhãn lên trên chấm, khỏi đè nhãn nơi đang đứng
+				_label(u + Vector2(0, -112), String(s.name), int(29 * _z), UiKit.CREAM); _label(u + Vector2(0, -62), String(s.get("done", "")), int(26 * _z), Color("#c9f0a4"), Color(0.045, 0.08, 0.065, 0.72)); continue
 			_label(u + Vector2(52 * side, -16), String(s.name), int(29 * _z), UiKit.CREAM, Color(0.045, 0.08, 0.065, 0.86), side); _label(u + Vector2(52 * side, 34), String(s.get("done", "")), int(26 * _z), Color("#c9f0a4"), Color(0.045, 0.08, 0.065, 0.72), side)
 		elif here:
 			_map.draw_circle(p, (70.0 + 10.0 * sin(now * 3.0)) * _z, Color(1.0, 0.85, 0.4, 0.24)); _map.draw_arc(p, 62.0 * _z, 0, TAU, 48, UiKit.AMBER, 8.0, true)

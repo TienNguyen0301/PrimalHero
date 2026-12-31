@@ -6,6 +6,10 @@ class ChuyenGia extends StoryDay:
 	var hits: Array = []
 	func now() -> Dictionary: return step
 	func on_strong_hit(p: Vector3, r: float) -> void: hits.append([p, r])
+	func tick(_dt: float, _p: Vector3) -> void: pass  # lớp giả không gắn vào đất săn thật
+	func done() -> bool: return true
+	func goal() -> Dictionary: return {}
+	func aim() -> Dictionary: return {}
 
 var tw: TurtleWorld
 var m: TurtleMain

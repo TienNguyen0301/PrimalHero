@@ -329,19 +329,21 @@ func _draw_names() -> void:  # tên và cấp trên đầu từng công trình; 
 		if u != "": o.y += 33.0; _names.draw_string_outline(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, 11, Color(0.07, 0.1, 0.09, 0.9)); _names.draw_string(f, o, u, HORIZONTAL_ALIGNMENT_CENTER, 600, 30, Color("#ff9a7a") if q[3] else Color("#ffd35a"))
 	_draw_why()
 func _draw_why() -> void:  # ô đất chưa dựng mà hôm nay làng cần: một dòng vì sao ngay trên ô, không chặn gì
-	if not Story.has() or not B4x.on("hud"): return
+	if not Story.has() or not B4x.on("hud") or get_tree().get_first_node_in_group("thoai") != null: return  # đang nghe thoại thì không chen thêm chữ
+	if not _names.is_in_group("nhan_nha"): _names.add_to_group("nhan_nha")
 	var k := _names.size / get_viewport_rect().size
 	for id: String in Data.buildings.items:
 		var why := Story.why(id)
 		if why == "" or Tribe.lv(id) > 0 or not Tribe.shown(id) or not tw.has_plot(id): continue
 		var v := tw.cam.unproject_position(tw.plot_pos(id) + Vector3.UP * 1.6) * k
 		if v.y < 420.0 or v.y > _names.size.y - 320.0 or v.x < -80.0 or v.x > _names.size.x + 80.0: continue
-		var L := StoryHud.Goal.wrapped(why, 30, 440.0); var w := 0.0
+		var L := StoryHud.Goal.wrapped(why, 30, 440.0); var w := 0.0; var n_ := L.size(); var thieu := {} if Tribe.affordable(id) else Tribe.left(id)
+		if not thieu.is_empty(): L.append(Screen.lack_text(thieu) + ", kiếm thêm dưới đất")  # mũi tên không chỉ ô chưa đủ đồ, nên ô tự nói còn thiếu gì
 		for t: String in L: w = maxf(w, UiKit.bold.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x)
 		var box := Rect2(clampf(v.x - (w + 104.0) * 0.5, 10.0, _names.size.x - w - 114.0), v.y - L.size() * 38.0 - 30.0, w + 104.0, L.size() * 38.0 + 26.0); why_box = box
 		_names.draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.88), 28, 0), box); _names.draw_texture_rect(Data.icon("warn"), Rect2(box.position + Vector2(12, box.size.y * 0.5 - 32), Vector2(64, 64)), false)
 		var y := box.position.y + 42.0
-		for t: String in L: _names.draw_string(UiKit.bold, Vector2(box.position.x + 86.0, y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.CREAM); y += 38.0
+		for i in L.size(): _names.draw_string(UiKit.bold, Vector2(box.position.x + 86.0, y), L[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.CREAM if i < n_ else UiKit.AMBER); y += 38.0
 var why_box := Rect2()  # để test biết dòng này đã vẽ
 func _draw_tags() -> void:  # đứng trong ô: tên việc và thanh góp đồ trên đầu hero
 	if tw.player == null: return
