@@ -1,22 +1,25 @@
 class_name Notice
 extends RefCounted
 ## Một hàng đợi cho mọi thông báo: im khi đang đánh, mỗi lúc một khối (chủ: UI).
-## Loại: "toast" (một dòng), "banner" (chữ lớn tự mờ), "loot" (thẻ nhận đồ). prio 2 trở lên được hiện cả khi đang đánh.
+## Loại: "toast" (một dòng), "banner" (chữ lớn tự mờ), "loot" (thẻ nhận đồ), "pic" (chỉ hình và số: title = "wood +5|stone"). prio 2 trở lên được hiện cả khi đang đánh.
 static var q: Array = []
 static var view: View  # chỉ có khi B4x.on("quiet"); không có thì rơi về dòng báo cũ
 
 static func say(kind: String, title: String, text: String = "", icon: String = "info", prio: int = 1, color: Color = Color("#ffd35a")) -> void:
+	if NoRead.on() and kind != "pic":  # thử không đọc: tin nào còn gọi bằng câu cũng chỉ còn hình và số
+		title = TurtleHud.pictures(title + " " + text, icon); text = ""; kind = "pic"
+		if title == "": return
 	if view == null or not is_instance_valid(view):
-		Progress.toast.emit(title, icon); return
+		Progress.toast.emit(NoRead.t(title), icon); return
 	var m := {"kind": kind, "title": title, "text": text, "icon": icon, "prio": prio, "color": color}
 	if _same(view.now, m) or q.any(func(o: Dictionary) -> bool: return _same(o, m)): return
 	var i := 0
 	while i < q.size() and int(q[i].prio) >= prio: i += 1
 	q.insert(i, m)
-static func _same(a: Dictionary, b: Dictionary) -> bool: return not a.is_empty() and a.title == b.title and a.text == b.text
+static func _same(a: Dictionary, b: Dictionary) -> bool: return not a.is_empty() and a.title == b.title and a.text == b.text and (a.kind != "pic" or a.icon == b.icon)
 
 class View extends Control:
-	const LIFE := {"banner": 1.2, "toast": 2.2, "loot": 2.4}
+	const LIFE := {"banner": 1.2, "toast": 2.2, "loot": 2.4, "pic": 1.8}
 	var tw: TurtleWorld
 	var now: Dictionary = {}
 	var t: float = 0.0
@@ -48,21 +51,37 @@ class View extends Control:
 
 	func rect() -> Rect2:  # khối đang hiện, rỗng là không có gì
 		if now.is_empty(): return Rect2()
-		var h: float = {"banner": 150.0, "loot": 168.0}.get(now.kind, 96.0)
-		var w := minf(maxw, size.x - 40.0)
+		var h: float = {"banner": 150.0, "loot": 168.0, "pic": 116.0}.get(now.kind, 96.0)
+		var w := minf(maxw, size.x - 40.0) if now.kind != "pic" else _pics(now.title, Vector2.ZERO, 0.0)
 		return Rect2((size.x - w) * 0.5, top, w, h)
 
 	func _fit(f: Font, s: String, fs: int, w: float, low: int) -> int:
 		while fs > low and f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w: fs -= 2
 		return fs
 	func _line(f: Font, p: Vector2, s: String, w: float, fs: int, c: Color, al: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, out: int = 0) -> void:
-		if out > 0: draw_string_outline(f, p, s, al, w, fs, out, Color(0.07, 0.1, 0.09, c.a * 0.9))
-		draw_string(f, p, s, al, w, fs, c)
+		if out > 0: draw_string_outline(f, p, s, al, w, fs, out, Color(0.07, 0.1, 0.09, c.a * 0.9))  # chu-thiet-yeu
+		draw_string(f, p, s, al, w, fs, c)  # chu-thiet-yeu
+
+	func _pics(s: String, p: Vector2, a: float) -> float:  # vẽ hàng hình từ p (a = 0: chỉ đo); trả bề rộng
+		var x := 20.0
+		for q in s.split("|", false):
+			var ic := q.get_slice(" ", 0); var num := q.get_slice(" ", 1) if q.contains(" ") else ""
+			if a > 0.0: draw_texture_rect(Data.icon(ic), Rect2(p + Vector2(x, 14), Vector2(88, 88)), false, Color(1, 1, 1, a))
+			x += 92.0
+			if num != "":
+				if a > 0.0: _line(UiKit.bold, p + Vector2(x, 76), num, 300.0, 50, Color(UiKit.CREAM, a), HORIZONTAL_ALIGNMENT_LEFT, 10)
+				x += UiKit.bold.get_string_size(num, HORIZONTAL_ALIGNMENT_LEFT, -1, 50).x + 14.0
+			x += 10.0
+		return x + 10.0
 
 	func _draw() -> void:
 		if now.is_empty(): return
 		var life: float = LIFE.get(now.kind, 2.2); var k := clampf(t / 0.18, 0.0, 1.0); var a := k * clampf((life - t) / 0.35, 0.0, 1.0); var r := rect(); r.position.y += (1.0 - k) * -26.0
 		var c: Color = now.color
+		if now.kind == "pic":
+			var z := 1.0 + 0.12 * sin(clampf(t / 0.3, 0.0, 1.0) * PI); var mid := r.get_center(); draw_set_transform(mid * (1.0 - z), 0.0, Vector2(z, z))
+			draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.80 * a), 36, 0), r); _pics(now.title, r.position, a); draw_set_transform(Vector2.ZERO)
+			return
 		if now.kind == "banner":
 			var fs := _fit(UiKit.title, now.title, 84, r.size.x, 46)
 			_line(UiKit.title, r.position + Vector2(0, 80), now.title, r.size.x, fs, Color(UiKit.AMBER, a), HORIZONTAL_ALIGNMENT_CENTER, 22)

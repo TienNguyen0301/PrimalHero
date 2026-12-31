@@ -64,12 +64,12 @@ func _q() -> void:
 	elif not q.is_empty():
 		t = String(q.text) + ("  %d/%d" % [int(Progress.s.quests.count), c] if c > 1 else "")
 	if t != _quest.text:
-		_quest.text = t; _quest.add_theme_font_size_override("font_size", 38 if t.length() < 20 else 31)
+		_quest.text = NoRead.t(t); _quest.add_theme_font_size_override("font_size", 38 if t.length() < 20 else 31)
 	_qicon.texture = Data.icon("trophy" if q.is_empty() else QuestScreen.icon_of(q))
 	_qbox.visible = _bossref == null; _qzone.visible = _qbox.visible
 
 func _spot(k: String) -> void:  # cạnh lều và bàn chế tạo thì tự rèn, chỉ còn trưởng làng là cần bấm
-	_act.visible = k == "npc"; _act.text = "Nói chuyện"; _act.icon = Data.icon("chat")
+	_act.visible = k == "npc"; _act.text = "Nói chuyện"; _act.icon = Data.icon("chat")  # chu-thiet-yeu
 
 func _on_act() -> void: open_screen.emit("talk")
 
@@ -77,7 +77,7 @@ func toast(t: String, ic: String) -> void:
 	while _toasts.get_child_count() >= 3:
 		var o := _toasts.get_child(0); _toasts.remove_child(o); o.queue_free()
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.skin("card", Vector2(38, 38), Vector2(26, 14))); p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var r := UiKit.row(16); p.add_child(r); r.add_child(UiKit.icon(ic, 64)); var l := UiKit.label(t, 36, UiKit.CREAM, UiKit.bold); r.add_child(l)
+	var r := UiKit.row(16); p.add_child(r); r.add_child(UiKit.icon(ic, 64)); var l := UiKit.label(NoRead.t(t), 36, UiKit.CREAM, UiKit.bold); r.add_child(l)
 	if l.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x > _toast_w:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = _toast_w
 	if ic == "warn": p.process_mode = Node.PROCESS_MODE_PAUSABLE  # lỗi ghi bản lưu: màn khác đang che thì đợi đóng màn mới bắt đầu tắt dần
@@ -115,7 +115,7 @@ func _draw_hp() -> void:
 	if _xp_pop > 0.02: _hp.draw_circle(Vector2(xr.position.x + xr.size.x * clampf(_xp_show, 0.03, 0.98), xr.get_center().y), xr.size.y * (0.35 + 0.35 * _xp_pop), Color(1, 0.96, 0.78, 0.7 * _xp_pop))  # đốm sáng ở đầu thanh
 	_hp.draw_texture_rect(Data.tex("kit/hud_heart"), _nr(176, 60, 228, 106), false); _hp.draw_texture_rect(Data.icon("xp"), _nr(187, 114, 231, 158), false)
 	for q: Array in [["%d / %d" % [h.hp, h.max_hp], 246, 96, 36], ["%d / %d" % [int(Progress.s.xp), Progress.xp_need()], 246, 146, 27]]:
-		var p := Vector2(q[1], q[2]) * N; _hp.draw_string_outline(UiKit.bold, p, q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], 8, out); _hp.draw_string(UiKit.bold, p, q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], UiKit.CREAM)
+		var p := Vector2(q[1], q[2]) * N; _hp.draw_string_outline(UiKit.bold, p, q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], 8, out); _hp.draw_string(UiKit.bold, p, q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, q[3], UiKit.CREAM)  # chu-thiet-yeu
 	_hp.draw_texture_rect(Data.tex("kit/hud_ring"), _nr(92 - 95, 104.5 - 95, 92 + 95, 104.5 + 95), false); _hp.draw_texture_rect(Data.tex(Progress.avatar_tex() if Progress.mode == "rua" and Progress.s.profile.avatar != "" and Late.full else "art/head_" + (world.player.hero if world and world.player else String(Progress.s.hero))), _nr(92 - 61, 104.5 - 61, 92 + 61, 104.5 + 61), false); _hp.draw_texture_rect(Data.tex("kit/hud_tag"), _nr(78, 158, 120, 207), false)
 	_draw_level()
 
@@ -129,7 +129,7 @@ static func level_font(s: String) -> int:
 func _draw_level() -> void:
 	var c := LV_AT * N; var s := str(int(Progress.s.level)); var fs := level_font(s); var w := UiKit.bold.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	_hp.draw_circle(c, LV_R + 3.0, Color("#1c1712"), true, -1.0, true); _hp.draw_circle(c, LV_R, Color("#d9a441"), true, -1.0, true); _hp.draw_circle(c, LV_R - 5.0, Color("#16302b"), true, -1.0, true)
-	_hp.draw_string(UiKit.bold, c + Vector2(-w * 0.5, fs * 0.36), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.CREAM)
+	_hp.draw_string(UiKit.bold, c + Vector2(-w * 0.5, fs * 0.36), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.CREAM)  # chu-thiet-yeu
 
 func _draw_skill() -> void:  # chỉ báo hồi chiêu, kỹ năng tự tung
 	if world.player == null:
@@ -155,12 +155,12 @@ func _draw_slots() -> void:
 		var k := clampf(float(world.player.combat.cd.get(id, 0.0)) / Progress.weapon_cd(id), 0, 1)
 		if k > 0.02:
 			_slots.draw_rect(Rect2(r.position + Vector2(24, 13), Vector2(84, 72 * k)), Color(0.04, 0.07, 0.06, 0.5))
-		_text(_slots, r.position + Vector2(0, 108), "Cấp %d" % int(Progress.s.weapons[id]), 132, 24, UiKit.AMBER)
+		_text(_slots, r.position + Vector2(0, 108), NoRead.t("Cấp ") + str(int(Progress.s.weapons[id])), 132, 24, UiKit.AMBER)
 
 func _draw_boss() -> void:
 	if _bossref == null or not is_instance_valid(_bossref):
 		return
-	var h := _bossref.health; UiKit.bar(_boss, Rect2(70, 58, 790, 64), float(h.hp) / h.max_hp, "fill_boss"); _boss.draw_line(Vector2(458, 72), Vector2(458, 108), UiKit.CREAM, 5); _boss.draw_texture_rect(Data.icon("boss"), Rect2(0, 10, 124, 124), false); _text(_boss, Vector2(110, 48), _bossref.def.name, 700, 46, UiKit.AMBER, UiKit.title)
+	var h := _bossref.health; UiKit.bar(_boss, Rect2(70, 58, 790, 64), float(h.hp) / h.max_hp, "fill_boss"); _boss.draw_line(Vector2(458, 72), Vector2(458, 108), UiKit.CREAM, 5); _boss.draw_texture_rect(Data.icon("boss"), Rect2(0, 10, 124, 124), false); _text(_boss, Vector2(110, 48), NoRead.t(_bossref.def.name), 700, 46, UiKit.AMBER, UiKit.title)
 
 func _process(_dt: float) -> void:
 	if world.player == null:
