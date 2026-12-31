@@ -9,6 +9,7 @@ var out: Vector3   # hướng ra ngoài mép
 var _climb: float = CLIMB
 var _long: float = CLIMB  # mai khiên đá làm leo lâu hơn
 var _flee: bool = false
+var drag: float = 1.0  # B4X: Level đặt < 1 khi đang trèo qua đống đá, ra khỏi thì trả về 1
 
 func setup_gate(g: String, p: Vector3, n: Vector3) -> void:
 	gate = g; top = p; out = n; position = p + n * 0.9 - Vector3.UP * DEEP
@@ -67,6 +68,7 @@ var _still: float = 0.0  # đang đuổi mà đứng im bao lâu
 var _was: Vector3
 var _way: PackedVector3Array
 func _move(dir: Vector3, spd: float, dt: float, clip: String = "run") -> void:  # thường đi thẳng; bị đẩy lệch, mắc sau nhà quá 0,8 giây thì tìm đường vòng
+	spd *= drag
 	if state != St.CHASE or dir == Vector3.ZERO or def.get("fly", false): _still = 0.0; _way.clear(); super(dir, spd, dt, clip); return
 	if _way.is_empty():
 		_still = _still + dt if global_position.distance_to(_was) < spd * dt * 0.35 else maxf(0.0, _still - dt); _was = global_position

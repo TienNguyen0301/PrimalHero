@@ -6,6 +6,7 @@ signal died
 signal changed
 signal reacted(info: Dictionary)
 signal warded
+signal chipped  # đòn thường bị giáp đá cản
 
 var max_hp: int = 1
 var hp: int = 1
@@ -17,6 +18,9 @@ var tough: bool = false   # trùm: không bị đóng băng, chỉ chậm lại
 var venom: bool = false   # lúc chết đang dính độc
 var ward: bool = false   # được đỡ hộ đúng một đòn kế tiếp
 var guard: float = 1.0    # khiên đá: nhân sát thương nhận vào
+var plate: float = 1.0   # giáp đá của quái: đòn thường (không phải kỹ năng) chỉ còn chừng này
+var hold: bool = false   # quái giáp đá chưa kịp húc lần nào: đòn thường không hạ được
+var stun_k: float = 1.0  # đang choáng thì ăn đòn đau hơn
 
 func setup(m: int, a: float) -> void:
 	max_hp = m; hp = m; armor = a; dead = false
@@ -45,6 +49,12 @@ func heal(n: int) -> void:
 		hp = mini(max_hp, hp + n); changed.emit()
 
 func _lose(n: int, crit: bool, kind: String) -> void:
+	if stun_k != 1.0 and kind != "burn": n = roundi(n * stun_k)
+	if plate != 1.0 and kind != "skill":
+		n = maxi(1, roundi(n * plate))
+		if hold: n = mini(n, hp - 1)
+		chipped.emit()
+		if n <= 0: return
 	hp = maxi(0, hp - n)
 	damaged.emit(n, crit, kind); changed.emit()
 	if hp == 0 and not dead:
