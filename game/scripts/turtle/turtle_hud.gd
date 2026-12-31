@@ -184,7 +184,7 @@ var _ad: Button
 func _draw_ad() -> void:  # xem quảng cáo thì rùa chờ thêm: icon nhún nhẹ, dưới là số giây được thêm
 	var z := 1.0 + 0.06 * sin(Time.get_ticks_msec() * 0.007); var o := Vector2(79, 70); _ad.draw_circle(o, 78, Color(1.0, 0.80, 0.36, 0.20 + 0.10 * sin(Time.get_ticks_msec() * 0.007)))
 	_ad.draw_texture_rect(Data.icon("cooldown" if Tribe.no_ads() else "ad"), Rect2(o - Vector2(66, 66) * z, Vector2(132, 132) * z), false); _ad.draw_style_box(UiKit.box(Color("#b8322a"), 22, 3, UiKit.CREAM, 0), Rect2(24, 128, 110, 46))
-	_ad.draw_string(UiKit.bold, Vector2(24, 162), "+20s", HORIZONTAL_ALIGNMENT_CENTER, 110, 32, Color.WHITE)
+	_ad.draw_string(UiKit.bold, Vector2(24, 162), "+20s", HORIZONTAL_ALIGNMENT_CENTER, 110, 32, Color.WHITE)  # chu-thiet-yeu
 var _tools: Control
 var _nav: HBoxContainer
 
@@ -195,7 +195,7 @@ func _draw_slots() -> void:  # ba ô đá, bom uốn quanh vòng kỹ năng ở 
 	for id: String in _slot_ids():
 		var c := ARC + Vector2.from_angle(deg_to_rad([191.0, 235.0, 279.0][i])) * 216.0; i += 1; var own := id != ""; var lv := Progress.sub_lv(id) if own else 0; var col := UiKit.tier_hue(UiKit.WP + Progress.tier(id)) if own else Color("#5c6660")
 		_slots.draw_circle(c, 62, Color("#0b1310")); _slots.draw_circle(c, 56, Color("#26352e")); _slots.draw_arc(c, 57, 0, TAU, 40, col, 6, true)
-		if not own and _spare(i - 1): _text(_slots, c + Vector2(-60, 16), _words("Trống"), 120, 28, Color("#8d9a90")); continue
+		if not own and _spare(i - 1): _text(_slots, c + Vector2(-60, 16), NoRead.t("Trống"), 120, 28, Color("#8d9a90")); continue
 		if not own: _slots.draw_texture_rect(Data.icon("lock"), Rect2(c - Vector2(25, 25), Vector2(50, 50)), false, Color(0.75, 0.78, 0.75)); continue
 		_slots.draw_texture_rect(Data.icon(Data.weapon(id).icon), Rect2(c - Vector2(37, 42), Vector2(74, 74)), false)
 		var k := clampf(float(world.player.combat.cd.get(id, 0.0)) / Progress.weapon_cd(id), 0, 1)
@@ -271,11 +271,11 @@ func _q() -> void:
 	elif g.is_empty(): t = tw.def.get("after", ""); ic = "check"
 	else:
 		t = String(g.text) + ("  %d/%d" % [int(g.have), int(g.n)] if int(g.n) > 1 else ""); ic = {"kill": "target", "gather": "stone" if g.target == "stone" else "wood", "rescue": "paw", "chest": "chest", "heart": "gem", "trader": "ev_trader", "ruin": "ev_ruin", "poi": "target" if g.target == "alpha" else "paw"}.get(g.type, "map")
-	if t != _quest.text: _quest.text = t; _quest.add_theme_font_size_override("font_size", 36 if t.length() < 22 else 30)
+	if t != _quest.text: _quest.text = NoRead.t(t); _quest.add_theme_font_size_override("font_size", 36 if t.length() < 22 else 30)
 	_qicon.texture = Data.icon(ic)
 
 func _spot(k: String) -> void:
-	_ad.visible = k == "wait"; _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])
+	_ad.visible = k == "wait"; _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])  # chu-thiet-yeu
 func _on_act() -> void: open_screen.emit(tw.near_spot)
 
 func _plate() -> StyleBoxFlat:
@@ -284,7 +284,7 @@ func _chip(c: Control, r: Rect2, bc: Color = Color("#6f6d70")) -> void:  # nền
 	c.draw_style_box(_plate(), r)
 	if bc != Color("#6f6d70"): c.draw_style_box(UiKit.box(Color(0, 0, 0, 0), 24, 5, bc), r)
 func _num(c: Control, x: float, y: float, s: String, size_: int, col: Color = UiKit.CREAM) -> void:
-	c.draw_string_outline(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, 9, Color("#18211e")); c.draw_string(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, col)
+	c.draw_string_outline(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, 9, Color("#18211e")); c.draw_string(UiKit.bold, Vector2(x, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, size_, col)  # chu-thiet-yeu
 
 ## Bao đồ nằm giữa mép phải: vòng tròn đầy dần theo số món đang vác, đầy thì vệt sáng xoay quanh và nhịp nảy. Trên làng không vác gì nên ẩn.
 var _bk: float = 0.0
@@ -299,9 +299,9 @@ func _draw_bag() -> void:
 	if full:
 		for i in 3: var a := tm * 4.2 + i * TAU / 3.0; _bag.draw_arc(o, 69, a, a + 0.62, 12, Color("#fff3c4"), 11, true)
 	_bag.draw_texture_rect(Data.icon("bag"), Rect2(o - Vector2(52, 54) * z, Vector2(104, 104) * z), false)
-	_mid(o + Vector2(0, 116), "Đầy!" if full and _words("Đầy!") != "" else "%d/%d" % [n, cap], 42 if full else 38, col if full else UiKit.CREAM)
+	_mid(o + Vector2(0, 116), "Đầy!" if full and NoRead.t("Đầy!") != "" else "%d/%d" % [n, cap], 42 if full else 38, col if full else UiKit.CREAM)
 func _mid(p: Vector2, s: String, fs: int, c: Color) -> void:
-	_bag.draw_string_outline(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, 12, Color("#18211e")); _bag.draw_string(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, c)
+	_bag.draw_string_outline(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, 12, Color("#18211e")); _bag.draw_string(UiKit.bold, p - Vector2(88, 0), s, HORIZONTAL_ALIGNMENT_CENTER, 176, fs, c)  # chu-thiet-yeu
 
 ## Ô thời gian một dòng ngay dưới bốn món. Mặt trời hay trăng nằm trong vòng thời gian vơi dần; bên phải là giờ còn lại, ban đêm là số quái còn lại.
 func _foes() -> int: return tw.waves.size() + tw.enemies.size()
@@ -326,9 +326,9 @@ func _draw_clock() -> void:
 func _draw_tent() -> void:
 	if tw.tent == null: return
 	var h := tw.tent.health; var k := float(h.hp) / h.max_hp; var w := 430.0 if not tw.fences.is_empty() else 860.0
-	_chip(_tent, Rect2(0, 0, w - 8, 84), UiKit.RED if k < 0.35 else Color("#6f6d70")); _tent.draw_texture_rect(Data.icon("camp"), Rect2(8, 4, 76, 76), false); _hbar(Rect2(92, 26, w - 124, 34), k, Color("#62b22f") if k > 0.35 else Color("#d8432f")); _num(_tent, 104, 54, _words("Lều ") + str(h.hp), 30)
+	_chip(_tent, Rect2(0, 0, w - 8, 84), UiKit.RED if k < 0.35 else Color("#6f6d70")); _tent.draw_texture_rect(Data.icon("camp"), Rect2(8, 4, 76, 76), false); _hbar(Rect2(92, 26, w - 124, 34), k, Color("#62b22f") if k > 0.35 else Color("#d8432f")); _num(_tent, 104, 54, NoRead.t("Lều ") + str(h.hp), 30)
 	if tw.fences.is_empty(): return
-	var f := tw.fences[0].health; _chip(_tent, Rect2(438, 0, 422, 84)); _tent.draw_texture_rect(Data.icon("shield"), Rect2(446, 4, 76, 76), false); _hbar(Rect2(530, 26, 306, 34), float(f.hp) / f.max_hp, Color("#c8923c")); _num(_tent, 542, 54, _words("Rào ") + str(f.hp), 30)
+	var f := tw.fences[0].health; _chip(_tent, Rect2(438, 0, 422, 84)); _tent.draw_texture_rect(Data.icon("shield"), Rect2(446, 4, 76, 76), false); _hbar(Rect2(530, 26, 306, 34), float(f.hp) / f.max_hp, Color("#c8923c")); _num(_tent, 542, 54, NoRead.t("Rào ") + str(f.hp), 30)
 func _hbar(r: Rect2, k: float, c: Color) -> void:
 	_tent.draw_style_box(UiKit.box(Color("#0b1310"), 14, 0), r)
 	if k > 0.0: _tent.draw_style_box(UiKit.box(c, 14, 0), Rect2(r.position, Vector2(maxf(28, r.size.x * k), r.size.y)))
@@ -350,7 +350,7 @@ func _draw_names() -> void:  # tên và cấp trên đầu từng công trình; 
 	for q: Array in l:
 		var p: Vector3 = q[0]; var v := tw.cam.unproject_position(p) * k; var g := tw.cam.unproject_position(Vector3(p.x, 0.0, p.z)) * k; var m := absf((tw.cam.unproject_position(p + Vector3.RIGHT) * k).x - v.x)
 		if tw.cam.is_position_behind(p) or m < 44.0 or g.x < -20.0 or g.x > _names.size.x + 20.0 or g.y < top + 30.0 or v.y > _names.size.y - 250.0: continue  # nhà ra ngoài khung hoặc máy quay đang lùi xa
-		var t: String = q[1]; var u: String = "Hỏng" if q[3] else ("Cấp %d" % q[2] if q[2] > 0 else ""); var mute := NoRead.on() and HudGate.young()
+		var t := NoRead.t(String(q[1])); var u := NoRead.t("Hỏng" if q[3] else ("Cấp %d" % q[2] if q[2] > 0 else "")); var mute := NoRead.on()
 		if mute:  # không chữ: nhà hỏng vẫn thấy cái búa
 			if q[3]: _names.draw_texture_rect(Data.icon("hammer"), Rect2(v - Vector2(32, 64), Vector2(64, 64)), false)
 			continue
@@ -378,7 +378,7 @@ func _draw_why() -> void:  # ô đất chưa dựng mà hôm nay làng cần: m�
 		var x := box.position.x + 14.0
 		for q: Array in L:
 			_names.draw_texture_rect(Data.icon(q[0]), Rect2(x, box.position.y + 10.0, 72, 72), false); x += 76.0
-			if q[1] != "": _names.draw_string(UiKit.bold, Vector2(x, box.position.y + 62.0), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color("#ffab8c")); x += UiKit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x + 8.0
+			if q[1] != "": _names.draw_string(UiKit.bold, Vector2(x, box.position.y + 62.0), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 44, Color("#ffab8c")); x += UiKit.bold.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x + 8.0  # chu-thiet-yeu
 ## Hình nói thay dòng "vì sao": thiếu đồ thì từng món còn thiếu kèm số, đủ rồi thì búa và thứ công trình này cho.
 static func why_icons(id: String) -> Array:
 	if not Tribe.affordable(id):
@@ -399,9 +399,8 @@ func _draw_tags() -> void:  # đứng trong ô: tên việc và thanh góp đồ
 	var v := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * (2.25 if tw.ham.is_empty() else 3.3)) * (_tags.size / get_viewport_rect().size); var w := 210.0; v.x = _clear_x(v, maxf(w, UiKit.bold.get_string_size(_pn, HORIZONTAL_ALIGNMENT_LEFT, -1, 38).x + 16.0)); var o := v - Vector2(w * 0.5, 17)
 	if not _pl: _tags.draw_style_box(UiKit.box(Color(0.05, 0.08, 0.07, 0.92 * _pa), 17, 4, Color(0.05, 0.08, 0.07, _pa)), Rect2(o, Vector2(w, 34)))
 	if _pk > 0.01 and not _pl: _tags.draw_style_box(UiKit.box(Color(Color("#7ed957"), _pa), 12, 0), Rect2(o + Vector2(5, 5), Vector2(maxf(24, (w - 10) * _pk), 24)))
-	_tags.draw_string_outline(UiKit.bold, Vector2(v.x - 420, o.y - 12), _words(_pn), HORIZONTAL_ALIGNMENT_CENTER, 840, 38, 12, Color(0.09, 0.13, 0.12, _pa)); _tags.draw_string(UiKit.bold, Vector2(v.x - 420, o.y - 12), _words(_pn), HORIZONTAL_ALIGNMENT_CENTER, 840, 38, Color(UiKit.CREAM, _pa))
+	_tags.draw_string_outline(UiKit.bold, Vector2(v.x - 420, o.y - 12), NoRead.t(_pn), HORIZONTAL_ALIGNMENT_CENTER, 840, 38, 12, Color(0.09, 0.13, 0.12, _pa)); _tags.draw_string(UiKit.bold, Vector2(v.x - 420, o.y - 12), NoRead.t(_pn), HORIZONTAL_ALIGNMENT_CENTER, 840, 38, Color(UiKit.CREAM, _pa))
 
-static func _words(s: String) -> String: return NoRead.t(s) if HudGate.young() else s  # chữ bỏ được trong ba ngày đầu
 var _pl: bool = false
 func _draw_combo() -> void:  # chuỗi hạ quái: số to dần, rung theo từng con
 	if tw.combo != _cn: _cn = tw.combo; _cp = 1.0 if _cn > 1 else 0.0
@@ -449,9 +448,9 @@ func _draw_card() -> void:  # thẻ nhặt được đồ: trượt vào, đứn
 	var c: Color = q[3]; a *= k; _card.draw_set_transform(Vector2(400, 88) * (1.0 - s), 0.0, Vector2(s, s)); _card.draw_style_box(UiKit.box(Color(0.06, 0.095, 0.08, 0.94 * a), 34, 6, Color(c, a)), Rect2(0, 0, 800, 176))
 	_card.draw_circle(Vector2(98, 88), 74, Color(c, 0.22 * a)); _card.draw_texture_rect(Data.icon(q[0]), Rect2(24, 14, 148, 148), false, Color(1, 1, 1, a)); var fs := 46
 	while fs > 30 and UiKit.title.get_string_size(q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 590: fs -= 2
-	_card.draw_string(UiKit.title, Vector2(192, 78), q[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(c, a)); fs = 32
+	_card.draw_string(UiKit.title, Vector2(192, 78), NoRead.t(q[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(c, a)); fs = 32
 	while fs > 22 and UiKit.semi.get_string_size(q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 590: fs -= 1
-	_card.draw_string(UiKit.semi, Vector2(192, 130), q[2], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(UiKit.CREAM, a))
+	_card.draw_string(UiKit.semi, Vector2(192, 130), NoRead.t(q[2]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(UiKit.CREAM, a))
 
 func _cham() -> Array:  # chấm đỏ trên thanh điều hướng: [tab, chữ], chữ rỗng là không có. Nhân vật đang đếm đồ mới thì giữ số, không chồng thêm "!"
 	var n := int(Progress.s.news) + int(Progress.s.sp)
@@ -461,7 +460,7 @@ func _draw_new() -> void:  # chấm đỏ: có đồ mới, còn điểm kỹ n�
 	for k: Array in _cham():
 		if k[1] != "": var b: Control = _nav.get_node("tab_" + k[0]); _dot(_nav.position + b.position + Vector2(b.size.x - 22, 14), k[1])
 func _dot(p: Vector2, t: String) -> void:
-	var s := 25.0 + 2.0 * sin(Time.get_ticks_msec() * 0.006); _new.draw_circle(p, s + 4, UiKit.CREAM); _new.draw_circle(p, s, UiKit.RED); _new.draw_string(UiKit.bold, p + Vector2(-32, 13), t, HORIZONTAL_ALIGNMENT_CENTER, 64, 36, Color.WHITE)
+	var s := 25.0 + 2.0 * sin(Time.get_ticks_msec() * 0.006); _new.draw_circle(p, s + 4, UiKit.CREAM); _new.draw_circle(p, s, UiKit.RED); _new.draw_string(UiKit.bold, p + Vector2(-32, 13), t, HORIZONTAL_ALIGNMENT_CENTER, 64, 36, Color.WHITE)  # chu-thiet-yeu
 
 func _draw_big() -> void:
 	if _big_t <= 0.0: return
@@ -469,8 +468,8 @@ func _draw_big() -> void:
 	var mw := 740.0 if not _rails.is_empty() and _rails[0].visible else 1000.0; var fb := 44  # có hai cột nút thì chữ thu nhỏ cho lọt vào giữa
 	while fs > 48 and UiKit.title.get_string_size(_big_a, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > mw: fs -= 4
 	while fb > 28 and UiKit.bold.get_string_size(_big_b, HORIZONTAL_ALIGNMENT_LEFT, -1, fb).x > mw: fb -= 2
-	_big.draw_string_outline(UiKit.title, Vector2(0, y), _big_a, HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, 30, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.title, Vector2(0, y), _big_a, HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, Color(UiKit.AMBER, a))
-	_big.draw_string_outline(UiKit.bold, Vector2(0, y + 66), _big_b, HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, 16, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.bold, Vector2(0, y + 66), _big_b, HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, Color(UiKit.CREAM, a))
+	_big.draw_string_outline(UiKit.title, Vector2(0, y), NoRead.t(_big_a), HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, 30, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.title, Vector2(0, y), NoRead.t(_big_a), HORIZONTAL_ALIGNMENT_CENTER, 1040, fs, Color(UiKit.AMBER, a))
+	_big.draw_string_outline(UiKit.bold, Vector2(0, y + 66), NoRead.t(_big_b), HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, 16, Color(0.09, 0.13, 0.12, a)); _big.draw_string(UiKit.bold, Vector2(0, y + 66), NoRead.t(_big_b), HORIZONTAL_ALIGNMENT_CENTER, 1040, fb, Color(UiKit.CREAM, a))
 
 func _process(dt: float) -> void:
 	super(dt); _big_t -= dt; _coach.modulate.a = 0.0 if _big_t > 0.0 and _coach._step > 0 and tw.at == "back" else 1.0; _tent.visible = tw._night_view(); var sy := UiKit.safe(self).y; var cy := (620.0 if _boss.visible else (480.0 if _tent.visible else 380.0)) + sy; _card.offset_top = cy; _card.offset_bottom = cy + 176; _toasts.offset_top = maxf((640.0 if _big_t <= 0.0 or _boss.visible else 760.0) + sy, 0.0 if _loot.is_empty() else cy + 196.0)

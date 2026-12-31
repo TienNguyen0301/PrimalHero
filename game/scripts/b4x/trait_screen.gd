@@ -20,7 +20,7 @@ func build() -> void:
 		var v := UiKit.col(10); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; v.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_child(v)
 		if NoRead.on():  # không chữ: cảnh chiếm phần lớn, bên cạnh chỉ còn hình của thẻ
 			var ic := UiKit.icon(String(d.icon), 150); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ic); stage.custom_minimum_size.x = 560; continue
-		v.add_child(UiKit.wrap(UiKit.label(String(d.name), 48, UiKit.AMBER, UiKit.title))); var l := UiKit.wrap(UiKit.label(String(SHORT.get(id, d.desc)), 34, UiKit.CREAM, UiKit.bold)); l.name = "desc"; v.add_child(l)
+		v.add_child(UiKit.wrap(UiKit.label(NoRead.t(String(d.name)), 48, UiKit.AMBER, UiKit.title))); var l := UiKit.wrap(UiKit.label(String(SHORT.get(id, d.desc)), 34, UiKit.CREAM, UiKit.bold)); l.name = "desc"; v.add_child(l)
 const SHORT := {"da_chay": "Chạy đà: ném to", "dung_vung": "Đứng yên: đỡ đòn", "no_xac": "Gục là nổ", "choang_lan": "Choáng lây", "ne_sat": "Né sát: hồi nhanh", "vet_do": "Nhặt đồ: hồi nhanh", "pha_don": "Lao chặn đòn", "giu_leu": "Gần lều: mạnh hơn"}
 
 func pick(id: String) -> void:
@@ -41,7 +41,8 @@ func _row(id: String, tag: String, cb: Callable, on: bool) -> Button:
 	var h := UiKit.row(22); h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); h.offset_left = 26; h.offset_right = -30; b.add_child(h); h.add_child(UiKit.icon(String(d.icon), 108))
 	var v := UiKit.col(0); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; v.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_child(v); 
 	if not NoRead.on(): v.add_child(UiKit.label(String(d.name), 42, UiKit.CREAM, UiKit.title)); v.add_child(UiKit.wrap(UiKit.label(String(SHORT.get(id, d.desc)), 28, UiKit.SOFT)))
-	var l := UiKit.label(tag, 32, UiKit.AMBER, UiKit.bold); l.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(l)
+	var l := UiKit.label(NoRead.t(tag), 32, UiKit.AMBER, UiKit.bold); l.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(l)
+	if NoRead.on() and not on: h.add_child(UiKit.icon("close", 80))  # không chữ: hàng bỏ được mang dấu X
 	return b
 func replace(old: String) -> void:  # "" là giữ nguyên ba thẻ cũ; thẻ mới vẫn nằm trong số đã học
 	if _done: return

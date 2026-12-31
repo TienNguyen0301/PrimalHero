@@ -6,8 +6,11 @@ static var q: Array = []
 static var view: View  # chỉ có khi B4x.on("quiet"); không có thì rơi về dòng báo cũ
 
 static func say(kind: String, title: String, text: String = "", icon: String = "info", prio: int = 1, color: Color = Color("#ffd35a")) -> void:
+	if NoRead.on() and kind != "pic":  # thử không đọc: tin nào còn gọi bằng câu cũng chỉ còn hình và số
+		title = TurtleHud.pictures(title + " " + text, icon); text = ""; kind = "pic"
+		if title == "": return
 	if view == null or not is_instance_valid(view):
-		Progress.toast.emit(title, icon); return
+		Progress.toast.emit(NoRead.t(title), icon); return
 	var m := {"kind": kind, "title": title, "text": text, "icon": icon, "prio": prio, "color": color}
 	if _same(view.now, m) or q.any(func(o: Dictionary) -> bool: return _same(o, m)): return
 	var i := 0
@@ -56,8 +59,8 @@ class View extends Control:
 		while fs > low and f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w: fs -= 2
 		return fs
 	func _line(f: Font, p: Vector2, s: String, w: float, fs: int, c: Color, al: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER, out: int = 0) -> void:
-		if out > 0: draw_string_outline(f, p, s, al, w, fs, out, Color(0.07, 0.1, 0.09, c.a * 0.9))
-		draw_string(f, p, s, al, w, fs, c)
+		if out > 0: draw_string_outline(f, p, s, al, w, fs, out, Color(0.07, 0.1, 0.09, c.a * 0.9))  # chu-thiet-yeu
+		draw_string(f, p, s, al, w, fs, c)  # chu-thiet-yeu
 
 	func _pics(s: String, p: Vector2, a: float) -> float:  # vẽ hàng hình từ p (a = 0: chỉ đo); trả bề rộng
 		var x := 20.0

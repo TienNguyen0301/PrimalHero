@@ -69,13 +69,13 @@ func build() -> void:
 	elif tw and tw.siege_lost: t = "Làng vẫn nguyên, nhưng phải giữ ba đêm liền: sáng mai tính lại từ đêm thứ nhất."
 	elif boss: t = Tribe.boss_name() + " phá sập lều. Làng vẫn nguyên. Đánh lại ngay, hoặc về sáng hôm nay săn thêm, nâng đồ rồi đánh."
 	else: t = "Các công trình bị hỏng. Sửa chỉ tốn một phần tư giá, đứng vào ô là sửa. Không mất cấp, vẫn sang ngày mới."
-	h.add_child(UiKit.wrap(UiKit.label(t, 38))); body.add_child(c)
+	h.add_child(UiKit.wrap(UiKit.label(NoRead.t(t), 38))); body.add_child(c)
 	if tw and win and (int(tw.crew_got.wood) + int(tw.crew_got.stone)) > 0:
-		var g := card(false, 20); var r := UiKit.row(14); g.add_child(r); r.add_child(UiKit.icon("village", 84)); r.add_child(UiKit.label(Data.turtle.work.text, 38, UiKit.CREAM, UiKit.bold)); r.add_child(UiKit.gap())
+		var g := card(false, 20); var r := UiKit.row(14); g.add_child(r); r.add_child(UiKit.icon("village", 84)); r.add_child(UiKit.label(NoRead.t(Data.turtle.work.text), 38, UiKit.CREAM, UiKit.bold)); r.add_child(UiKit.gap())
 		for k: String in ["wood", "stone"]: r.add_child(UiKit.icon(k, 64)); r.add_child(UiKit.label("+%d" % int(tw.crew_got[k]), 40, UiKit.AMBER, UiKit.bold))
 		body.add_child(g); _offer("double", "Nhân đôi đồ dân gom", tw.crew_double)
 	if tw and not tw.pay.is_empty():
-		var g := card(false, 20); var r := UiKit.row(14); g.add_child(r); r.add_child(UiKit.label("Thưởng giữ đêm", 38, UiKit.CREAM, UiKit.bold)); r.add_child(UiKit.gap())
+		var g := card(false, 20); var r := UiKit.row(14); g.add_child(r); r.add_child(UiKit.label(NoRead.t("Thưởng giữ đêm"), 38, UiKit.CREAM, UiKit.bold)); r.add_child(UiKit.gap())
 		for k: String in tw.pay: r.add_child(UiKit.icon(Data.RES_ICON[k], 68)); r.add_child(UiKit.label("+%d" % int(tw.pay[k]), 42, UiKit.AMBER, UiKit.bold))
 		body.add_child(g)
 	if tw and tw.dropped > 0: _offer("lost", "Nhặt lại %d món đã rơi" % tw.dropped, tw.pick_lost)

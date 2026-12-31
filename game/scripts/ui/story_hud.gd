@@ -95,7 +95,7 @@ class Goal extends Control:
 			draw_texture_rect(Data.icon(String(L[i])), Rect2(cx, (H - IC) * 0.5, IC, IC), false, Color(1, 1, 1, a * (0.45 if done else 1.0))); cx += IC
 		if done: draw_texture_rect(Data.icon("check"), Rect2(mid - Vector2(52, 52), Vector2(104, 104)), false, Color(1, 1, 1, a))
 		elif num != "":
-			draw_string_outline(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, 10, Color(0.07, 0.1, 0.09, a)); draw_string(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(UiKit.CREAM, a))
+			draw_string_outline(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, 10, Color(0.07, 0.1, 0.09, a)); draw_string(UiKit.bold, Vector2(cx + 12, H * 0.5 + 16), num, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(UiKit.CREAM, a))  # chu-thiet-yeu
 		draw_set_transform(Vector2.ZERO)
 		if alt_on():  # làm mãi chưa xong: còn lối đi vòng
 			var b := Rect2(size.x - 148.0, H + 8.0, 148.0, 76.0); draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.66 * a), 24, 0), b)
