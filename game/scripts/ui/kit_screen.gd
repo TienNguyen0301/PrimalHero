@@ -32,11 +32,42 @@ func build() -> void:
 		var q: Array = SUB[i]; var bw := (w - 30.0) / 4.0; var b := UiKit.tab_button(q[0] == sub, func() -> void: _to(q[0])); b.position = Vector2(i * (bw + 10.0), 748); b.size = Vector2(bw, 100); b.text = q[1]; b.add_theme_font_size_override("font_size", 34); b.name = "sub_" + q[0]; top.add_child(b)
 		if q[0] == "wp" and int(Progress.s.sp) > 0: badge(b, str(int(Progress.s.sp)))
 		if q[0] == "mount" and moi: badge(b, "!"); b.get_child(-1).name = "theo_moi"
+	if B4x.on("traits") and sub == "wp": _trait_row()
 	match sub:
 		"wp": _weapons()
 		"gear": _gears()
 		"mount": _mounts()
 		"skin": _skins()
+
+## Ba ô thẻ nét đang mang: chạm để đổi, chỉ đổi được khi đang ở làng ban ngày.
+var can_trait: bool = false
+func _trait_row() -> void:
+	if (Traits.st().own as Array).is_empty(): return
+	var r := UiKit.row(12); r.name = "traits"; body.add_child(r); var on: Array = Traits.st().on
+	for i in Traits.MAX:
+		var id: String = on[i] if i < on.size() else ""; var d := Traits.def(id)
+		var b := UiKit.card_button(false, _trait_tap.bind(i), 170); b.name = "trait_slot_%d" % i; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; r.add_child(b)
+		var v := UiKit.col(0); v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); v.offset_top = 8; v.offset_bottom = -8; v.alignment = BoxContainer.ALIGNMENT_CENTER; b.add_child(v)
+		var ic := UiKit.icon(String(d.get("icon", "lock")), 92); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; if id == "": ic.modulate = Color(1, 1, 1, 0.35)
+		v.add_child(ic); v.add_child(UiKit.one(String(d.get("name", "Trống")), 30, (top.size.x - 40.0) / 3.0 - 30.0, UiKit.CREAM if id != "" else UiKit.SOFT, UiKit.bold))
+func _trait_tap(i: int) -> void:
+	var on: Array = Traits.st().on; var cur: String = on[i] if i < on.size() else ""; var A: Array = []; var L: Array = []
+	if not can_trait: popup(Data.icon("lock"), 0, "Thẻ nét", "", "Về làng ban ngày rồi đổi.", L, A); return
+	for id: String in Traits.st().own:
+		if id in on: continue
+		var b := big_button(String(Traits.def(id).name), _trait_put.bind(i, id), UiKit.MOSS); b.name = "put_" + id; A.append(b)
+	if cur != "": var off := big_button("Cất", _trait_put.bind(i, ""), UiKit.RED); off.name = "put_off"; A.append(off)
+	var mid: Control = null
+	if A.size() > 2:  # quá hai nút thì xếp dọc trong thân thẻ
+		mid = UiKit.col(12)
+		for b: Button in A: mid.add_child(b)
+		A = []
+	popup(Data.icon(String(Traits.def(cur).get("icon", "lock"))), 0, String(Traits.def(cur).get("name", "Ô trống")), "Thẻ nét", String(Traits.def(cur).get("desc", "Chọn một thẻ đã học.")), L, A, mid)
+func _trait_put(i: int, id: String) -> void:
+	var on: Array = Traits.st().on.duplicate()
+	if i < on.size(): on[i] = id
+	else: on.append(id)
+	Traits.wear(on); Audio.sfx("len_do", 0.9, 0.0); rebuild()
 
 func _to(q: String) -> void:  # bấm lại tab đang mở thì không làm gì
 	if sub == q and pick == "": return
