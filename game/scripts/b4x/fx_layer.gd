@@ -32,6 +32,7 @@ static func of(w: World) -> FxLayer:
 	if w.has_meta("fx_layer"):
 		var o: Variant = w.get_meta("fx_layer")
 		if is_instance_valid(o): return o
+	Juice.san = w
 	var f := FxLayer.new(); f.world = w; w.add_child(f); w.set_meta("fx_layer", f); return f
 
 func _ready() -> void:
@@ -168,6 +169,16 @@ func chip(e: Enemy, p: Vector3) -> void:  # không ăn thua: dăm xám rơi ngay
 	world.vfx.flash(at, 0.42, Color("#9aa0aa"), 0.07, Color("#e6e8ee"))  # tia xám nhỏ: "cạch", không phải "bốp"
 	chips(at, back, 4, 3.2, 0.22, 0.6, Color("#b9bcc4"))
 	for i in 5: world.vfx.line(at, (back + world.vfx._rv() * 1.1).normalized() * randf_range(5.0, 8.0), 0.6, 0.09, 0.14, Color(0.90, 0.91, 0.95, 1.0))
+
+func ping(p: Vector3) -> void:  # "cạch": không ăn thua với vật này, cần thứ khác
+	var from: Vector3 = world.player.global_position if is_instance_valid(world.player) else p + Vector3.BACK
+	var back := (from - p) * Vector3(1, 0, 1); back = back.normalized() if back.length() > 0.01 else Vector3.BACK
+	var at := Vector3(p.x, maxf(p.y, 1.1), p.z) + back * 0.4
+	world.vfx.flash(at, 0.55, Color("#aab0ba"), 0.09, Color("#ffffff"))
+	world.vfx.ring(at - Vector3.UP * 0.05, 1.0, Color("#b9bcc4"), false, 0.34)
+	world.vfx._gem([at, back * 4.2 + back.cross(Vector3.UP) * randf_range(-1.2, 1.2) + Vector3.UP * 4.6, Vector3(0.34, 0.28, 0.32), 0.9, 0.9, STONE.lightened(0.2).srgb_to_linear(), world.vfx._rv().normalized(), 0.0, true])  # viên sỏi: một viên to, nhìn thấy đường nảy
+	for i in 6: world.vfx.line(at, (back + world.vfx._rv() * 0.9).normalized() * randf_range(5.0, 8.0), 0.55, 0.08, 0.16, Color(1, 1, 1, 0.95))
+	Audio.sfx("dap_da", 0.35, 0.02)
 
 func rock_break(e: Enemy) -> void:  # phiến đá bung ra bốn phía, vòng bụi: từ giờ đánh đau được
 	var p := e.global_position; var r := float(e.def.radius)

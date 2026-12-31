@@ -29,7 +29,7 @@ var _pulled: Dictionary = {} # món đồ đang bay về
 var _vet: float = 0.0
 
 func _ready() -> void:
-	Stance.reset()
+	Stance.reset(); Juice.san = world
 	player.health.warded.connect(func() -> void:
 		if _warding: _warding = false; _ward_cd = float(Traits.def("dung_vung").cd); Juice.trait_fx(world, "dung_vung", player.global_position))
 
