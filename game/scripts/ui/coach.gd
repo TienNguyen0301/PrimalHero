@@ -26,7 +26,7 @@ func say(t: String, hold: float = 0.0) -> void:
 		_hold = hold
 	if t == _say:
 		return
-	_say = t; _box.visible = t != ""; _lab.text = t
+	_say = t; _lab.text = NoRead.t(t); _box.visible = _lab.text != ""
 	var long := _lab.get_theme_font("font").get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x > size.x - 130  # câu dài thì xuống dòng, không tràn mép
 	_lab.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if long else TextServer.AUTOWRAP_OFF; _lab.custom_minimum_size.x = size.x - 130 if long else 0.0; _box.reset_size(); _place.call_deferred()
 

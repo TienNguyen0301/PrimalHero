@@ -29,7 +29,7 @@ func show_items(l: Array) -> void:  # đổi thì mới dựng lại
 		var q: Array = l[i]; var b := Button.new(); b.name = "rail_" + q[0]; b.focus_mode = FOCUS_NONE; b.position = Vector2(0, i * (H + 10)); b.size = Vector2(W, H); _col.add_child(b)
 		for k: String in ["normal", "hover", "pressed"]: b.add_theme_stylebox_override(k, UiKit.box(Color(0.045, 0.08, 0.065, 0.74) if k != "pressed" else Color("#3b4a2a"), 26, 0))
 		b.pressed.connect(func() -> void: Audio.sfx("ui_bam", 0.7); pick.emit(q[0]))
-		var im := UiKit.icon(q[1], 88); im.position = Vector2((W - 88) * 0.5, 4); im.size = Vector2(88, 88); b.add_child(im); var t := UiKit.outlined(UiKit.one(q[2], 27, W - 20, UiKit.CREAM, UiKit.bold), 9); t.position = Vector2(0, 88); t.size = Vector2(W, 36); b.add_child(t)
+		var im := UiKit.icon(q[1], 88); im.position = Vector2((W - 88) * 0.5, 4); im.size = Vector2(88, 88); b.add_child(im); var t := UiKit.outlined(UiKit.one(q[2], 27, W - 20, UiKit.CREAM, UiKit.bold), 9); t.position = Vector2(0, 88); t.size = Vector2(W, 36); b.add_child(t)  # chu-thiet-yeu (nhãn nút)
 		if int(q[3]) > 0:
 			var d := UiKit.label(str(mini(int(q[3]), 9)), 26, Color.WHITE, UiKit.bold, true); d.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; d.add_theme_stylebox_override("normal", UiKit.box(UiKit.RED, 23, 4, UiKit.CREAM, 0)); d.position = Vector2(W - 40, -8); d.size = Vector2(46, 46); b.add_child(d)
 	_lay()

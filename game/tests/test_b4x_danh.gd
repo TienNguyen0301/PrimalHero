@@ -17,15 +17,21 @@ var story: ChuyenGia
 const O := Vector3(0, 0, 4)  # bãi trống để đo
 
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; Progress.store = SaveStore.new("user://b4x_danh.json"); DirAccess.remove_absolute("user://b4x_danh.json")
+	process_mode = Node.PROCESS_MODE_ALWAYS; seed(3); Progress.mode = "rua"; Progress.store = SaveStore.new("user://b4x_danh%d.json" % OS.get_process_id()); DirAccess.remove_absolute("user://b4x_danh%d.json" % OS.get_process_id())
 	Data.weapons.crit_chance = 0.0; Data.b4x.on.story = false  # đất săn của chuyện do phần Level dựng, ở đây dùng lớp giả
 	var args := OS.get_cmdline_user_args(); var part := args[0] if args.size() else ""
 	if part == "anh": await _anh(args[1])
 	elif part == "do": await _moi(); await _xuong(); await _do()
 	else:
-		await _cu(); await _moi(); await _dem(); await _xuong()
-		for f: String in ["_na", "_lao", "_tuong", "_giap", "_hut", "_choang", "_the_danh", "_the_dung", "_the_chet", "_the_ne", "_the_nhat", "_ky_nang", "_hinh", "_50", "_do"]: await call(f)
-	DirAccess.remove_absolute("user://b4x_danh.json"); print("B4X_DANH: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
+		# "a", "b", "c": ba phần độc lập để chạy song song; không ghi gì thì chạy đủ một lượt
+		if part in ["", "a"]: await _cu(); await _moi(); await _dem()
+		else: await _moi()
+		await _xuong()
+		var l := {"a": ["_na", "_lao", "_tuong", "_giap", "_hut", "_choang"], "b": ["_the_danh", "_the_dung", "_the_chet", "_the_ne", "_the_nhat", "_ky_nang", "_hinh"], "c": ["_50", "_do"]}
+		for k: String in l:
+			if part in ["", k]:
+				for f: String in l[k]: await call(f)
+	DirAccess.remove_absolute("user://b4x_danh%d.json" % OS.get_process_id()); print("B4X_DANH: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
 
 # --- dựng cảnh ---
 func _moi(cal: bool = true) -> void:
