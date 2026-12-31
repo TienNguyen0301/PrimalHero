@@ -275,8 +275,16 @@ func _q() -> void:
 	_qicon.texture = Data.icon(ic)
 
 func _spot(k: String) -> void:
-	_ad.visible = k == "wait" and not HudGate.young(); _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = Data.icon({"bell": "ev_moon" if HudGate.young() else "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])  # chu-thiet-yeu
+	_ad.visible = k == "wait" and not HudGate.young(); _act.visible = k != "" and k != "wait"; _act.text = {"bell": "Vào đêm luôn", "villager": "Nói với " + (Data.turtle.heroes[tw.near_who].name if Data.turtle.heroes.has(tw.near_who) else "dân làng"), "wait": "", "evolve": "Tiến hoá", "": ""}[k]; _act.icon = _moon() if k == "bell" and HudGate.young() else Data.icon({"bell": "bolt", "villager": "hammer", "wait": "cooldown", "evolve": "evolve", "": "info"}[k])  # chu-thiet-yeu
 func _on_act() -> void: open_screen.emit(tw.near_spot)
+static var _moon_t: Texture2D
+static func _moon() -> Texture2D:  # trăng khuyết cùng dáng với đồng hồ ban đêm: nhìn nút là biết bấm vào thì trời tối
+	if _moon_t: return _moon_t
+	var im := Image.create(96, 96, false, Image.FORMAT_RGBA8)
+	for y in 96: for x in 96:
+		var q := Vector2(x + 0.5, y + 0.5); var a := clampf(42.5 - q.distance_to(Vector2(46, 50)), 0.0, 1.0) * clampf(q.distance_to(Vector2(67, 35)) - 33.0, 0.0, 1.0)
+		im.set_pixel(x, y, Color(0.16, 0.17, 0.36, a))
+	_moon_t = ImageTexture.create_from_image(im); return _moon_t
 
 func _plate() -> StyleBoxFlat:
 	var s := UiKit.box(Color(0.045, 0.08, 0.065, 0.74), 24, 0, UiKit.CREAM, 0); s.content_margin_left = 24; s.content_margin_right = 24; return s

@@ -266,4 +266,3 @@ assets/models/creatures/enemy_rock_lizard.glb
 assets/models/creatures/enemy_rock_lizard_enemy_rock_lizard_albedo.jpg
 assets/models/creatures/enemy_rock_lizard_enemy_rock_lizard_glow.jpg
 assets/ui/icons2/mt_lizard.png
-assets/ui/icons2/ev_moon.png
