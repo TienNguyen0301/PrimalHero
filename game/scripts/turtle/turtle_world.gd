@@ -643,7 +643,7 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		if carry_heart: Tribe.d().flags[Tribe.heart_flag()] = true; carry_heart = false
 		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null; Progress.unlock_weapons()
 		if poi: poi.on_board(carried)
-		if story: _bank()
+		if story: _bank(); story.on_board()
 		var home := _homecoming() if Story.has() else {}
 		for k: String in bag: Progress.s.wallet[k] = Progress.have(k) + int(bag[k])
 		if n > 0: _fly_in(n); Audio.sfx("do_tui", 0.9, 0.03)
