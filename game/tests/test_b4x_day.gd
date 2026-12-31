@@ -8,12 +8,12 @@ func _ready() -> void:
 	seed(5); process_mode = Node.PROCESS_MODE_ALWAYS
 	for q in OS.get_cmdline_user_args():
 		if q.begins_with("anh="): out = q.trim_prefix("anh=")
-	Progress.mode = "rua"; Progress.store = SaveStore.new("user://b4x_day.json")
+	Progress.mode = "rua"; Progress.store = SaveStore.new("user://b4x_day%d.json" % OS.get_process_id())
 	if out != "":
 		await _anh(); get_tree().quit(); return
 	await _kiem()
 	for f in DirAccess.get_files_at("user://"):
-		if f.begins_with("b4x_day"): DirAccess.remove_absolute("user://" + f)
+		if f.begins_with("b4x_day%d" % OS.get_process_id()): DirAccess.remove_absolute("user://" + f)
 	print("B4X_DAY: %d test, %d hỏng" % [n_, fails]); get_tree().quit(1 if fails else 0)
 
 var n_: int = 0
@@ -24,7 +24,9 @@ func _co(ten: String) -> bool: return g.teach.get_children().any(func(q: Node) -
 func _nghi() -> void: await wait(0.15)
 
 func _kiem() -> void:
-	await _ban(); await _nhan(); await _rao(); await _dem(); await _ve(); await _huc(); await _tay(); await _mui(); await _tat()
+	var nua := OS.get_cmdline_user_args()  # "sang" hoặc "san": chạy một nửa để hai nửa đi song song; không ghi gì thì chạy đủ
+	if not nua.has("san"): await _ban(); await _nhan(); await _rao(); await _dem()
+	if not nua.has("sang"): await _ve(); await _huc(); await _tay(); await _mui(); await _tat()
 
 func _ban() -> void:
 	await _start(1); await _nghi(); ok(g.teach.bench == null and g.teach.block == null and g.teach.fence == null, "ngày 1: chưa bày bài bàn, rào")

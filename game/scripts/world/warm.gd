@@ -56,6 +56,10 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 		if Juice.on():  # dấu thẻ (ảnh không che), vết đất, thế đang tích, vòng choáng, lao cắm
 			var fx := FxLayer.of(w); fx.trait_mark("dung_vung", p); fx.scar(p, 1.0, Color.WHITE, 5.0, 0.3); fx.ready_fx().feed(w.player, "still", 1.0); fx.stick(p, Vector3.BACK, Progress.weapon_shot("spear"), 0.3, 0.3, false); fx.dust(p, Vector3.ZERO, 0.5, 0.5, Color.WHITE)
 			var sm := MultiMeshInstance3D.new(); sm.multimesh = MultiMesh.new(); sm.multimesh.transform_format = MultiMesh.TRANSFORM_3D; sm.multimesh.use_colors = true; sm.multimesh.mesh = FxStun.star_mesh(v._gm.mesh.surface_get_material(0)); sm.multimesh.instance_count = 1; bin.add_child(sm)
+			var tex := GradientTexture2D.new()
+			for m: StandardMaterial3D in [TeachFx.mat(Color.WHITE), TeachFx.mat(Color.WHITE, tex)] if B4x.on("story") else []:  # bóng mờ và dấu trên đất của các cảnh dạy
+				if m.albedo_texture: m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALWAYS
+				var o := MeshInstance3D.new(); o.mesh = BoxMesh.new(); o.material_override = m; bin.add_child(o)
 			fx.position.y = -5.0; for q: Sprite3D in fx._marks: q.global_position = p
 		v.number(p, 123, Color.WHITE)
 		for i in 3: await w.get_tree().process_frame

@@ -46,7 +46,8 @@ func pick() -> Dictionary:
 	if tw.cyc.phase == DayCycle.P.DUSK:
 		return {}
 	if tw.story and not tw.story.done():  # ngày có chuyện: mũi tên theo bước đang làm
-		if tw.bag_n() >= Tribe.cap() and String(tw.story.now().type) == "gather": return {"text": "Bao đầy! Về %s cất đồ" % Beast.word()}
+		if tw.bag_n() >= Tribe.cap() and String(tw.story.now().type) == "gather":  # B4X: chỉ thẳng về đuôi rùa, không đọc chữ vẫn biết đi đâu
+			return {"p": tw.shell.tail(), "text": "Bao đầy! Về %s cất đồ" % Beast.word()} if tw.shell else {"text": "Bao đầy! Về %s cất đồ" % Beast.word()}
 		return tw.story.aim()
 	if tw.poi:  # thú, rương, đầu đàn không chiếm chỗ trong bao, nên đi trước cả câu nhắc bao đầy (mạch thì tự nhường)
 		var a := tw.poi.aim()
@@ -92,7 +93,7 @@ func _alive(kind: String) -> Enemy:
 func _process(dt: float) -> void:
 	super(dt); var tw := world as TurtleWorld; var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
 	_home.visible = show; _hlab.visible = show
-	if tw.at == "back" and (dist < 3.4 or tw.pad_id != ""): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
+	if tw.at == "back" and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
 	if tw.at == "back": _lab.visible = false  # làng nhỏ, không cần số mét
 	if B4x.on("story") and HudGate.young() and _mark.visible and goal.has("p"):  # B4X ba ngày đầu: chỉ một mũi tên vàng. Đích còn trong màn thì dấu trên đích, ngoài màn mới có mũi tên dưới chân
 		var seen := _on_screen(_mark.global_position); _mark.visible = seen; _arrow.visible = _arrow.visible and not seen; _lab.visible = _lab.visible and not seen
