@@ -12,12 +12,15 @@ var tw: TurtleWorld
 const DEEDS := {"nghe_rung": ["warn", "Đất rung"], "pha_tuong": ["hit", "Phá tường đá"], "du_da": ["stone", "Đủ đá chặn cổng"], "manh_sung": ["tg_horn", "Mảnh sừng"], "cau": ["wood", "Bắc cầu"], "qua_suoi": ["boot", "Qua suối"], "thay_bong": ["boss", "Bóng sừng"], "nghe_keu": ["chat", "Tiếng kêu cứu"]}
 static func deeds() -> Array:  # việc hôm nay đã làm xong, theo thứ tự các bước trong chuyện
 	return (Story.day().get("steps", []) as Array).map(func(q: Dictionary) -> String: return String(q.get("mark", ""))).filter(func(m: String) -> bool: return DEEDS.has(m) and Story.flag(m))
+func _yen() -> String:  # lều còn bao nhiêu thì nói đúng chừng ấy
+	var k := float(tw.tent.health.hp) / tw.tent.health.max_hp if tw and is_instance_valid(tw.tent) else 1.0
+	return "Làng ngủ yên tới sáng." if k > 0.8 else ("Lều sứt mẻ, nhưng làng vẫn còn đây." if k > 0.4 else "Suýt nữa thì mất lều!")
 static func story_night(bn: bool) -> bool: return Story.has() and not bn
 
 func _story() -> void:
 	can_close = false; frame("Giữ được lều!" if win else "Lều sập", "trophy" if win else "defeat", false, "none", "plaque_green" if win else "plaque_red")
 	var c := card(true); c.name = "tent"; var h := UiKit.row(22); c.add_child(h); h.add_child(UiKit.icon("camp", 120))
-	var say := UiKit.wrap(UiKit.label("Làng ngủ yên tới sáng." if win else "Sáng ra đứng vào ô hỏng là sửa. Làng vẫn đi tiếp.", 36, UiKit.CREAM, UiKit.bold)); say.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(say); h.add_child(UiKit.icon("check" if win else "hammer", 100)); body.add_child(c)
+	var say := UiKit.wrap(UiKit.label(_yen() if win else "Sáng ra đứng vào ô hỏng là sửa. Làng vẫn đi tiếp.", 36, UiKit.CREAM, UiKit.bold)); say.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(say); h.add_child(UiKit.icon("check" if win else "hammer", 100)); body.add_child(c)
 	var done := deeds()
 	if not done.is_empty():
 		head("Hôm nay")

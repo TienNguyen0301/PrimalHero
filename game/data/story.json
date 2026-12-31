@@ -66,7 +66,8 @@
     "track": [["roc", "Vết móng này to bằng cái lều."]],
     "horn": [["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"]],
     "wall": [["roc", "Lao cắm vào vết nứt là tường đổ!"]],
-    "night": [["chief", "Tối nay chúng đổi hướng, lên từ phía đông!"]],
+    "wall_tay": [["roc", "Chưa có lao… Nhưng con lợn kia húc khoẻ lắm!"]],
+    "night": [["chief", "Cổng đông chưa chặn kịp! Con to sẽ lên lối đó!"]],
     "night_pile": [["chief", "Xếp đá cháu mang về chặn cổng đông rồi. Chúng sẽ phải trèo chậm lại!"]]
    },
    "map": {
@@ -104,7 +105,7 @@
    },
    "steps": [
     {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track", "at": [17, 15], "r": 3.5, "to": [9, 7], "size": 0.9, "pass": [-1, -1, -12]},
-    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "at": [8, 6], "from": [18, 17], "r": 13, "say_start": "wall", "pass": [-1, -1, -12]},
+    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "text_tay": "Nhử lợn húc đổ tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong", "into": "nut", "at": [8, 6], "from": [18, 17], "r": 13, "say_start": "wall", "say_tay": "wall_tay", "pass": [-1, -1, -12]},
     {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da"},
     {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên", "at": [-13.7, -13], "r": 10, "learn": true},
     {"id": "lo_da", "type": "ambush", "kinds": ["rock_lizard", "rock_lizard"], "text": "Đá vụn trên gờ động đậy", "at": [14, -23], "r": 6},
@@ -115,7 +116,7 @@
    "night": [
     {"t": 1.0, "kind": "rock_lizard", "n": 4, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.1},
-    {"t": 9.0, "kind": "wild_boar", "n": 3, "dir": "E", "gap": 0.1, "big": 6, "if": "!chan_cong"},
+    {"t": 9.0, "kind": "wild_boar", "n": 2, "dir": "E", "gap": 0.1, "big": 6, "if": "!chan_cong"},
     {"t": 10.0, "kind": "rock_lizard", "n": 3, "dir": "W", "gap": 0.1, "big": 3, "if": "!chan_cong"},
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 24.0, "kind": "wild_monkey", "n": 2, "dir": "W", "gap": 0.1}
@@ -125,7 +126,7 @@
   "3": {
    "place": "Suối Gãy Cầu", "sec": 125, "travel": "turn",
    "build": ["bench", "fence"],
-   "why": {"fence": "Đêm nay chúng tới từ hai phía. Rào giữ một bên để cháu lo bên kia."},
+   "why": {"bench": "Dựng bàn trước đã: có bàn mới vót được lao và dựng được rào.", "fence": "Đêm nay chúng tới từ hai phía. Rào giữ một bên để cháu lo bên kia."},
    "talk": {
     "log1": [["roc", "Gỗ nghiêng rồi! Thêm một cú nữa!"]],
     "dau": [["roc", "Dấu chân nhỏ… của người làng mình!"]],
@@ -138,7 +139,7 @@
     "ford": [["roc", "Chỗ này lội được. Nhưng Cụ Rùa thì không qua nổi…"]],
     "shadow": [["roc", "Nó đang nhìn mình. Sao nó không xuống?"]],
     "cry": [["bup", "Cứu! Có ai không!"]],
-    "night": [["chief", "Hai phía! Rào giữ một bên, cháu giữ bên kia!"]],
+    "night": [["chief", "Cầu chưa nối, đàn phía tây còn theo được. Hai phía đấy cháu!"]],
     "night_bridge": [["chief", "Qua suối rồi, đàn phía tây hết đường theo. Chỉ còn phía đông!"]]
    },
    "map": {
@@ -193,7 +194,7 @@
     {"t": 1.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "rock_lizard", "n": 3, "dir": "W", "gap": 0.1, "if": "!cau"},
     {"t": 1.0, "kind": "wild_monkey", "n": 4, "dir": "W", "gap": 0.1, "if": "!cau"},
-    {"t": 10.0, "kind": "wild_boar", "n": 3, "dir": "W", "gap": 0.1, "big": 7, "if": "!cau"},
+    {"t": 10.0, "kind": "wild_boar", "n": 3, "dir": "W", "gap": 0.1, "big": 6, "if": "!cau"},
     {"t": 12.0, "kind": "wild_monkey", "n": 3, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 23.0, "kind": "rock_lizard", "n": 1, "dir": "E", "gap": 0.1}

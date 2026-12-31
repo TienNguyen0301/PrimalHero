@@ -54,6 +54,9 @@ func _ngay2() -> void:
 	await ngay(2, {"bench": 1})
 	ok(buoc() == "vet_1", "ngày 2 mở đầu bằng vết móng")
 	await dat(Vector3(17, 0, 15)); xong_noi(); ok(buoc() == "tuong", "tới vết móng thì sang tường nứt")
+	var lao_: Variant = Progress.s.weapons.get("spear"); Progress.s.weapons.erase("spear"); var c0: String = tw.story.goal().text; Progress.s.weapons["spear"] = lao_ if lao_ != null else 1; var c1: String = tw.story.goal().text
+	ok(not "lao" in c0 and "lợn" in c0 and "lao" in c1, "chưa có lao thì việc là nhử lợn, có rồi mới bảo ném")
+	if lao_ == null: Progress.s.weapons.erase("spear")
 	var w_ := tw.terrain.find("nut"); var n0 := tw.solids.size()
 	await dat(Vector3(11.5, 0, 9.5)); tw.story.on_strong_hit(Vector3(8, 0, 6), 1.2); await sec(0.3); xong_noi()
 	ok(tw.terrain.find("nut").is_empty() and tw.solids.size() == n0 - 1, "lao mạnh làm vỡ tường, gỡ khỏi vật cản")

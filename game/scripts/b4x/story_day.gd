@@ -42,7 +42,7 @@ func _near(s: Dictionary, p: Vector3, r: float) -> bool: return _spots(s).any(fu
 func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, target, n, have, text}
 	var s := now()
 	if s.is_empty(): return {}
-	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.get("text", ""))}
+	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.spear() else s.get("text", ""))}  # chưa rèn được lao thì đừng bảo ném lao
 	match String(s.type):
 		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), int(gathered.get(s.target, 0)))
 		"reach": o.type = "reach"
@@ -288,7 +288,7 @@ func _break(s: Dictionary, p: Vector3, dt: float) -> void:
 	var far := Vector2(p.x - o.solid[0].x, p.z - o.solid[0].z).length(); var r := float(s.get("r", 12.0))
 	if not _st.has("told") and far < r - 2.0:
 		_st["told"] = true
-		if s.has("say_start"): _say(String(s.say_start))
+		if s.has("say_start"): _say(String(s.say_tay if s.has("say_tay") and not HudGate.spear() else s.say_start))
 	if not s.has("from") or far > r: return
 	var foes: Array = _st.get("foes", [])
 	_st["t"] = float(_st.get("t", 2.0)) + dt

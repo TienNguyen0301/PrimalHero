@@ -682,6 +682,7 @@ func tg_make(id: String) -> bool:  # chế món mới, có là gắn luôn nếu
 	if s.tworn[sl] == "" or int(Data.tgear.items[s.tworn[sl]].tier) < int(Data.tgear.items[id].tier): s.tworn[sl] = id
 	stats_changed.emit(); return true
 func new_tgear() -> void:  # sáng nào mở món mới cho cự thú thì báo, nhiều nhất hai thẻ
+	if HudGate.young(): return  # màn Cự thú chưa mở: để dành, mở rồi mới báo
 	var n := 0
 	for id: String in Data.tgear.items:
 		if not tg_open(id) or s.seen.has("tg:" + id): continue
