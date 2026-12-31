@@ -401,8 +401,8 @@ func _stampede(t: float, p: Vector3) -> void:  # đàn thú nhỏ chạy tán lo
 
 func _rumble(t: float, p: Vector3) -> void:  # đất rung, chim bay, bụi đá từ sườn xa: chưa thấy gì
 	if t >= 2.6 and not _st.has("prints"):  # thứ to tướng đã đi về phía bắc: dấu chân in lại, bụi còn bốc
-		_st["prints"] = true; _tracks({"at": [p.x - 2.0, p.z - 2.5], "to": [p.x - 3.5, p.z - 14.0], "size": 1.9}, null)
-		for i in 4: tw.vfx.burst(Vector3(p.x - 2.0 - i * 0.3, 0.3, p.z - 3.0 - i * 2.6), Color("#d8c8a0"), 12, 3.5)
+		_st["prints"] = true; _tracks({"at": [p.x + 2.4, p.z - 0.5], "to": [p.x + 0.5, p.z - 14.0], "size": 1.9}, null)
+		for i in 4: tw.vfx.burst(Vector3(p.x + 2.2 - i * 0.4, 0.3, p.z - 1.0 - i * 2.6), Color("#d8c8a0"), 12, 3.5)
 		Audio.sfx("rua_buoc", 1.0, 0.0); tw.shake(0.3)
 	if _beat(0): tw.rumble.emit(0.5); tw.shake(0.3); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.buzz(60); _birds(p)
 	if t >= 0.7 and _beat(1):
@@ -653,7 +653,8 @@ func _pick_ember(s: Dictionary, p: Vector3) -> void:
 	if _ember_t < REVEAL or not _near(s, p, float(s.get("r", 2.0))): return
 	var from := ember.global_position; var e := ember; var to: Node3D = tw.player._model
 	remove_child(e); to.add_child(e); e.global_position = from
-	var t := e.create_tween(); t.tween_property(e, "position", Vector3(0, 1.75, -0.45), 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT); t.parallel().tween_property(e, "scale", Vector3.ONE * 0.62, 0.55)
+	var t := e.create_tween(); t.tween_property(e, "position", Vector3(0, 2.45, -0.35), 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN_OUT); t.parallel().tween_property(e, "scale", Vector3.ONE * 0.45, 0.55)
+	for h: Sprite3D in e.find_children("*", "Sprite3D", false, false): h.no_depth_test = false; h.modulate.a *= 0.75  # trên lưng thì không che người
 	tw.vfx.ring(p, 1.8, Color("#ff9a3a")); Audio.sfx("jingle_mo_khoa", 0.9); Audio.buzz(30); _finish()
 
 # --- tường nứt: rơi vụn, sỏi nảy, hốc bí mật ---
