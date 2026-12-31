@@ -34,6 +34,7 @@ func _ban() -> void:
 	ok(g.teach.rock_pos().z < tw.BACK.z - 18.0 and g.teach.rock_pos().y < -5.0, "đá nằm trên đường trước đầu Cụ Rùa")
 	g.teach._throw_t = 0.0; var truoc := g.teach.block.get_child_count(); await get_tree().process_frame; await get_tree().process_frame
 	ok(g.teach.block.get_child_count() == truoc + 1, "tới nhịp thì một viên sỏi được ném ra")
+	var so := g.teach.find_children("*", "", true, false).size(); ok(so <= 60, "cảnh sáng ngày 2 thêm không quá 60 node (%d)" % so)
 	_lv("bench", 1); await _nghi(); ok(not _co("bong_ban") and not _co("da_chan"), "dựng Bàn rồi: bóng và đá thôi hẳn")
 
 func _nhan() -> void:
@@ -47,6 +48,7 @@ func _rao() -> void:
 	await _start(2); _lv("bench", 1); tw._show_built(); await _nghi(); ok(not _co("bong_rao"), "ngày 2 chưa bày rào")
 	await _start(3); _lv("bench", 1); tw._show_built(); await _nghi()
 	ok(_co("bong_rao"), "ngày 3 chưa có rào: có bóng rào")
+	var so := g.teach.find_children("*", "", true, false).size(); ok(so <= 60, "cảnh sáng ngày 3 thêm không quá 60 node (%d)" % so)
 	var dirs := g.teach.fence_dirs(); ok(dirs.size() == 2 and g.teach.fence.get_child_count() == 2, "mỗi phía đêm nay có quái một đoạn rào và dấu chân (%s)" % [dirs])
 	var side: Node3D = g.teach.fence.get_child(0); var from: Vector3 = side.get_meta("from"); var to: Vector3 = side.get_meta("to")
 	ok((side.get_meta("prints") as Array).size() >= 4 and absf(from.x - tw.BACK.x) > absf(to.x - tw.BACK.x), "dấu chân và quái đi từ ngoài vào")
@@ -95,7 +97,7 @@ func _chay(sec: float) -> void:
 func _tha() -> void: g.hud.joy.release(); tw.player.move_input = Vector2.ZERO
 
 func _tay() -> void:
-	var s := await _vao_san(2, "break"); tw.story._st["sent"] = StoryDay.MISSES; var cc: TurtleCoach = g.hud._coach; var near := Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 2.0)
+	var s := await _vao_san(2, "break"); await _khong_lon(); var cc: TurtleCoach = g.hud._coach; var near := Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 2.0)
 	_go(near); await _chay(0.4)
 	_go(near); await _chay(0.4); ok(cc.lift_on, "cầm lao, chạy quanh gần tường nứt: hiện bàn tay nhấc khỏi cần")
 	_go(near + Vector3(14, 0, 14)); await _chay(2.0); ok(not cc.lift_on, "ra xa tường thì thôi")
@@ -143,6 +145,8 @@ func _step(type: String) -> Dictionary:
 	for i in tw.story.steps.size():
 		if tw.story.steps[i].type == type: tw.story.idx = i; return tw.story.steps[i]
 	return {}
+func _khong_lon() -> void:  # bỏ con lợn của bước phá tường: nó húc đổ tường giữa chừng
+	await get_tree().physics_frame; await get_tree().physics_frame; tw.story._st["sent"] = StoryDay.MISSES
 func _drag(v: Vector2) -> void:
 	var j: Joystick = g.hud.joy; var o := Vector2(200, j.size.y - 300)
 	if j.finger < 0: j.press(0, o)
@@ -162,10 +166,13 @@ func _anh() -> void:
 	if _muon("lao"):
 		await _start(2); await wait(1.0); await _shut(); _spear(); tw._show_built(); _go(tw.plot_pos("bench") + Vector3(0.6, 0, 1.4)); await wait(1.0); await _shut(); g.teach.made("spear"); await wait(0.45); await snap("lao_1"); await wait(0.65); await snap("lao_2"); await wait(0.4); await snap("lao_3")
 	if _muon("tay"):
-		await _start(2); _spear(); await wait(0.5); await _shut(); await _hunt(); var s := _step("break"); _go(Vector3(float(s.at[0]) + 2.0, 0, float(s.at[1]) + 3.0)); _drag(Vector2.RIGHT); await wait(0.05)
+		await _start(2); _spear(); await wait(0.5); await _shut(); await _hunt(); tw.player.combat.set_physics_process(false); var s := _step("break"); await _khong_lon(); _go(Vector3(float(s.at[0]) + 2.0, 0, float(s.at[1]) + 3.0)); _drag(Vector2.RIGHT); await wait(0.05)
 		for i in 14: _drag(Vector2(cos(i * 0.9), sin(i * 0.9))); await wait(0.1)
 		await snap("tay_1"); for i in 5: _drag(Vector2(cos(i * 0.9), sin(i * 0.9))); await wait(0.1)
 		await snap("tay_2")
+		var i := 0
+		while i < 600 and absf(fmod(Time.get_ticks_msec() / 1700.0, 1.0) - 0.7) > 0.05: _drag(Vector2(cos(i * 0.1), sin(i * 0.1))); await get_tree().process_frame; i += 1
+		await snap("tay_3")
 	if _muon("huc"):
 		await _start(1); await wait(0.5); await _shut(); await _hunt(); var s := _step("lure"); _go(Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 4.0)); await wait(0.45); await _shut()
 		for i in 4: await wait(0.4); await snap("huc_%d" % i)
