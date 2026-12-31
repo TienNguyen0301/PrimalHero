@@ -7,6 +7,7 @@ var lift_on: bool = false   # đang hiện bàn tay nhấc khỏi cần
 var _lift_linger: float = 0.0
 var _lift_gap: float = 9.0
 var _k_was: float = 0.0
+var _shots_was: int = 0   # số phát đã rời tay: vạch thế tụt mà không có phát nào (dịch chỗ, lên rùa) thì không tính là đã ném
 
 func say(t: String, hold: float = 0.0) -> void:  # giữ nhịp các bước, không hiện chữ
 	if t != "": _hold = hold
@@ -68,8 +69,9 @@ func _teach_still(dt: float) -> void:
 	var tw := world as TurtleWorld; var was := lift_on
 	var k := Stance.k() if Stance.kind() == "still" else 0.0
 	var moving := tw.player.move_input.length() > 0.3
+	var shot := tw.player.combat.shots != _shots_was; _shots_was = tw.player.combat.shots
 	if not (B4x.on("story") and HudGate.young() and HudGate.spear()) or _tip("lift"): lift_on = false; _k_was = k; return
-	if _k_was >= 1.0 and k < 0.5 and not moving and tw.at == "hunt" or Story.flag("pha_tuong"): _ok("lift"); lift_on = false; _k_was = k; return  # đã ném nặng được
+	if shot and _k_was >= 1.0 and k < 0.5 and not moving and tw.at == "hunt" or Story.flag("pha_tuong"): _ok("lift"); lift_on = false; _k_was = k; return  # đã ném nặng được
 	_k_was = k
 	var want := Stance.kind() == "still" and _near_wall(tw) and moving
 	_lift_linger = 1.6 if want else maxf(0.0, _lift_linger - dt)

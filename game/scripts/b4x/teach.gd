@@ -2,7 +2,7 @@ class_name Teach
 extends Node3D
 ## Dạy cơ chế bằng cảnh trong thế giới: thấy vấn đề → thử → nhận công cụ → dùng → thấy kết quả. Không chữ (chủ: Visual Tutorial).
 ## Mỗi cảnh chỉ dựng lúc cần, xoá ngay khi người chơi đã làm được; cờ "tip:*" nhớ những bài đã học xong.
-const GHOST := Color(0.75, 1.0, 0.96, 0.5)
+const GHOST := Color(0.8, 1.0, 0.98, 0.66)
 const LOOP := 2.4        # một nhịp bài dụ húc
 const LOOPS := 3
 const LOOK := 0.95       # máy quay ngó mỗi cổng
@@ -49,17 +49,17 @@ func _bench(dt: float, live: bool) -> void:
 	bench = _keep(bench, want, _make_bench)
 	block = _keep(block, want and day == 2, _make_block)
 	if bench:
-		var s: Node3D = bench.get_node("lao"); s.rotation.y += dt * 1.6; s.position.y = 2.5 + sin(_t * 2.4) * 0.18
+		var s: Node3D = bench.get_node("lao"); s.rotation.y += dt * 1.6; s.position.y = 3.0 + sin(_t * 2.4) * 0.18
 	if block == null: return
 	_throw_t -= dt
 	if _throw_t <= 0.0: _throw_t = 2.4; _throw()
 	if not _tip("block") and _peek_t >= 0.0:  # một lần: liếc ra trước cho thấy đường bị chặn
 		_peek_t += dt
 		if _peek_t > 1.4 and tw.player.move_input.length() < 0.1:
-			Tribe.d().flags["tip:block"] = true; _peek([[1.4, tw.BACK + Vector3(0, 0, -11.0)]])
+			Tribe.d().flags["tip:block"] = true; _peek([[1.4, tw.BACK + Vector3(0, 0, -15.0)]])
 
-func _keep(n: Node3D, want: bool, make: Callable) -> Node3D:
-	if n != null and not is_instance_valid(n): n = null
+func _keep(n: Variant, want: bool, make: Callable) -> Node3D:  # Variant: cảnh bị xoá từ nơi khác thì dựng lại, không lỗi
+	if not is_instance_valid(n): n = null
 	if want and n == null: return make.call()
 	if not want and n != null: n.queue_free(); return null
 	return n
@@ -71,16 +71,16 @@ func _make_bench() -> Node3D:
 	var q := _plot("bench"); var o := _node("bong_ban"); o.position = tw.BACK + q.lp
 	var h := TurtleZones.house(o, "bench", 1, Vector3.ZERO, float(q.yaw)); h.name = "ban"; TeachFx.ghost(h, GHOST)
 	var s := Node3D.new(); s.name = "lao"; o.add_child(s); s.position.y = 2.5
-	var m := TeachFx.model(s, "weapons", "wp_spear_1", Vector3.ZERO, 2.0); m.rotation.z = 0.5; TeachFx.ghost(m, Color(1.0, 0.95, 0.7, 0.85))
+	var m := TeachFx.model(s, "weapons", "wp_spear_1", Vector3.ZERO, 2.6); m.rotation.z = 0.5; TeachFx.ghost(m, Color(1.0, 0.95, 0.7, 0.85))
 	return o
 
-func rock_pos() -> Vector3: return tw.BACK + Vector3(0.6, -tw._high(), -15.5)  # trên đường, ngay trước đầu Cụ Rùa
+func rock_pos() -> Vector3: return tw.BACK + Vector3(0.6, -tw._high(), -24.0)  # trên đường, ngay trước đầu Cụ Rùa
 
 func _make_block() -> Node3D:
 	_peek_t = 0.0; _throw_t = 0.6
 	var o := _node("da_chan"); var p := rock_pos(); var high := tw._high()
-	for q: Array in [[0.0, 0.0, 0.0, 3.4], [-3.0, 0.0, 0.8, 2.8], [3.0, 0.0, 0.6, 2.9], [-5.4, 0.0, 0.2, 2.2], [5.4, 0.0, 0.9, 2.0], [-1.4, 0.62, -0.3, 2.6], [1.9, 0.66, 0.0, 2.3], [0.2, 1.12, 0.1, 2.1]]:
-		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); o.add_child(n); n.position = p + Vector3(q[0], q[1] * high, q[2]); n.scale = Vector3.ONE * float(q[3]); n.rotation.y = float(q[0]) * 1.7; Toon.apply(n, false, 0.8, false, Color(1.1, 1.0, 0.9))
+	for q: Array in [[-3.6, 0.0, 0.8, 3.6], [0.0, 0.0, 0.3, 4.2], [3.6, 0.0, 0.6, 3.7], [-1.9, 0.45, -0.3, 3.4], [2.0, 0.5, 0.0, 3.2], [0.1, 0.9, 0.1, 3.0]]:
+		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); o.add_child(n); n.position = p + Vector3(q[0], q[1] * high, q[2]); n.scale = Vector3.ONE * float(q[3]) * 0.72; n.rotation.y = float(q[0]) * 1.7; Toon.apply(n, false, 0.8, false, Color(1.1, 1.0, 0.9))
 	if get_tree().get_first_node_in_group("noi:chief") == null:  # chưa có trưởng làng đứng ngoài thì một người làng ném
 		var v := Node3D.new(); v.name = "nguoi"; o.add_child(v); v.position = tw.BACK + Vector3(2.9, 0, -6.6); v.rotation.y = PI
 		var m := TeachFx.model(v, "creatures", "npc_villager_b", Vector3.ZERO, 1.0); Toon.calm(Toon.apply(m, true)); TeachFx.play(m, ["idle", "Idle"])
@@ -93,13 +93,13 @@ func thrower() -> Node3D:
 func _throw() -> void:
 	var who := thrower()
 	if who == null: return
-	var from := who.global_position + Vector3.UP * 1.7; var hit := rock_pos() + Vector3(0.9, tw._high() * 0.75, 1.9)
-	var r := TeachFx.stone(block, 0.42, "wall2")
+	var from := who.global_position + Vector3.UP * 1.7; var hit := rock_pos() + Vector3(0.9, tw._high() * 1.0, 1.9)
+	var r := TeachFx.stone(block, 0.75, "wall2")
 	var h := who.create_tween(); h.tween_property(who, "position:y", who.position.y + 0.45, 0.14); h.tween_property(who, "position:y", who.position.y, 0.16)
 	var t := TeachFx.arc(r, from, hit, 2.6, 0.6)
 	t.tween_callback(func() -> void:
 		TeachFx.ping(tw, hit); Audio.sfx("chat_go", 0.35, 0.1))
-	var back := hit + Vector3(1.8, -tw._high() * 0.75, 2.6)
+	var back := hit + Vector3(2.4, -tw._high() * 0.6, 3.4)
 	t.tween_method(func(k: float) -> void: r.position = hit.lerp(back, k) + Vector3.UP * sin(k * PI) * 2.0; r.rotation.z = -k * 7.0, 0.0, 1.0, 0.7)
 	t.tween_callback(r.queue_free)
 
@@ -168,7 +168,7 @@ func _make_lure(q: Dictionary) -> Node3D:
 	for i in 5: ch.append(TeachFx.mark(o, "chev", st.lerp(st + d * 4.6, i / 4.0) + Vector3.UP * 0.06, atan2(-d.x, -d.z), 1.0, cm))
 	o.set_meta("chev", ch)
 	var h := Node3D.new(); h.name = "bong"; o.add_child(h); h.position = st
-	var m := TeachFx.model(h, "heroes", "hero_roc", Vector3.ZERO, 1.0); TeachFx.ghost(m, Color(0.8, 1.0, 1.0, 0.62)); h.set_meta("m", m); TeachFx.play(m, ["Idle"])
+	var m := TeachFx.model(h, "heroes", "hero_roc", Vector3.ZERO, 1.25); TeachFx.ghost(m, Color(1.5, 1.7, 1.7, 0.82)); h.set_meta("m", m); TeachFx.play(m, ["Idle"])
 	return o
 
 func _play_lure(dt: float) -> void:
@@ -222,16 +222,16 @@ func _make_fence() -> Node3D:
 		var gp := ZoneBuilder.v3(g.p) * tw._w; var out := Vector3(signf(gp.x), 0, 0) if absf(gp.x) > 1.0 else Vector3(0, 0, 1)
 		var at_ := gp
 		for f: Array in g.fence:
-			var lp := Vector3(f[0], 0, f[1]); var h := TurtleZones.house(side, "fence", 1, tw.BACK + lp, deg_to_rad(float(f[2]))); TeachFx.ghost(h, GHOST); at_ = lp
+			var lp := Vector3(f[0], 0, f[1]); var h := TurtleZones.house(side, "fence", 1, tw.BACK + lp, deg_to_rad(float(f[2]))); TeachFx.ghost(h, Color(1.6, 1.45, 0.8, 0.85)); at_ = lp
 		var along := (at_ - gp).dot(out)
-		var to := tw.BACK + gp + out * (along + 0.75); var from := tw.BACK + gp + out * 1.6
+		var to := tw.BACK + gp + out * (along + 0.75); var from := tw.BACK + gp + out * 1.6; var deep := tw.BACK + gp + out * (along - 2.0)  # dấu chân đi quá rào vào trong: không chặn thì chúng tới tận lều
 		var prints: Array = []
-		var n := maxi(3, int(from.distance_to(to) / 0.55))
+		var n := maxi(4, int(from.distance_to(deep) / 0.6))
 		for i in n:
-			var p := from.lerp(to, float(i) / (n - 1)) + Vector3(-out.z, 0, out.x) * (0.35 if i % 2 else -0.35)
-			prints.append(TeachFx.mark(side, "paw", p + Vector3.UP * 0.09, atan2(-out.x, -out.z), 1.15, pm))
+			var p := from.lerp(deep, float(i) / (n - 1)) + Vector3(-out.z, 0, out.x) * (0.35 if i % 2 else -0.35)
+			prints.append(TeachFx.mark(side, "paw", p + Vector3.UP * 0.09, atan2(-out.x, -out.z), 1.45, pm))
 		var foe := Node3D.new(); side.add_child(foe); foe.position = from; foe.rotation.y = atan2(-out.x, -out.z)
-		var m := TeachFx.model(foe, "creatures", "enemy_rock_lizard", Vector3.ZERO, 1.1); TeachFx.ghost(m, Color(1.0, 0.55, 0.4, 0.7)); TeachFx.play(m, ["run", "walk", "idle"])
+		var m := TeachFx.model(foe, "creatures", "enemy_rock_lizard", Vector3.ZERO, 1.5); TeachFx.ghost(m, Color(1.0, 0.55, 0.4, 0.7)); TeachFx.play(m, ["run", "walk", "idle"])
 		side.set_meta("from", from); side.set_meta("to", to); side.set_meta("prints", prints); side.set_meta("foe", foe); side.set_meta("lag", lag); lag += 0.3
 	return o
 
