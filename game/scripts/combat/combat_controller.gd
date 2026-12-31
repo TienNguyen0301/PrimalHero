@@ -16,6 +16,24 @@ const WINDUP := 0.16
 const EARLY := 0.6  # chạm sớm hơn chừng này giây thì nhớ lại, vừa hồi xong là ném
 var _free: bool = false  # đòn chạm tay lúc không có quái
 var _want: String = ""  # món người chơi vừa chạm
+# --- B4X: thế đánh và thẻ nét ---
+const SKILL_WAIT := 0.6  # đủ điều kiện rồi còn chờ chừng này giây cho người chơi kịp thấy đàn
+const NO_WALL := Vector3.INF
+var _wall: Vector3 = NO_WALL  # tường đang nhắm khi quanh đó không có quái
+var _sk_t: float = 0.0
+var _still_t: float = 0.0
+var _ward_cd: float = 0.0
+var _warding: bool = false  # lớp đỡ đang bật là của thẻ Đứng vững
+var _near: Dictionary = {}   # vùng đỏ đang phủ hero lúc sắp nổ
+var _pulled: Dictionary = {} # món đồ đang bay về
+var _vet: float = 0.0
+
+func _ready() -> void:
+	Stance.reset()
+	player.health.warded.connect(func() -> void:
+		if _warding: _warding = false; _ward_cd = float(Traits.def("dung_vung").cd); Juice.trait_fx(world, "dung_vung", player.global_position))
+
+func moving() -> bool: return player.velocity.length() > 0.2
 
 func use(id: String) -> bool:  # người chơi chạm ô vũ khí: ném ngay món đó, không có quái thì ném thẳng về phía trước
 	if player.health.dead or not Progress.s.equipped.has(id) or float(cd.get(id, 0.3)) > EARLY: return false
@@ -26,6 +44,8 @@ func _begin(id: String, t: Enemy) -> void:
 const FIRE_WAIT := 0.7  # lửa chờ dầu tối đa chừng này giây để tự ra phản ứng
 
 func cancel() -> void:
+	Stance.reset(); _wall = NO_WALL; _sk_t = 0.0; _still_t = 0.0; _near.clear(); _pulled.clear()
+	if _warding: player.health.ward = false; _warding = false
 	_wind = -1.0; _wind_id = ""; _wind_target = null; target = null; aim_time = 0.0; _want = ""
 
 func _reachable() -> Array[Enemy]:  # trong tầm, không bị che, gần trước
@@ -57,9 +77,11 @@ func _physics_process(dt: float) -> void:
 		return
 	var list := _reachable()
 	target = list[0] if not list.is_empty() else null
+	var mv := moving(); var mode := B4x.on("traits")
+	if mode: _nets(dt, mv)
 	for id: String in Progress.s.equipped:
-		cd[id] = maxf(0.0, float(cd.get(id, 0.3)) - dt)
-	_auto_skill()
+		cd[id] = maxf(0.0, float(cd.get(id, 0.3)) - dt * (Stance.rate(id, mv) if mode else 1.0))
+	_auto_skill(dt)
 	if _wind >= 0.0:
 		_wind -= dt
 		if _wind < 0.0:
@@ -69,6 +91,7 @@ func _physics_process(dt: float) -> void:
 		_free = list.is_empty(); _begin(_want, pick(_want, list)); _want = ""
 		return
 	if list.is_empty():
+		if mode: _aim_wall()
 		return
 	for id: String in ready_order():
 		var t := pick(id, list)
@@ -87,20 +110,106 @@ func _release() -> void:
 	_wind = -1.0; _wind_id = ""; _wind_target = null
 	if not is_instance_valid(t) or t.health.dead:
 		t = target
+	var wall := _wall; _wall = NO_WALL
 	if t == null and not _free:  # mục tiêu mất trong lúc vung tay: không bắn vào chỗ trống
 		return
 	shots += 1
-	if t == null: world.throw_ahead(id, player.hand_pos(), player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0)
-	else: world.throw_weapon(id, player.hand_pos(), t)
+	var from := player.hand_pos(); var goal := wall if wall != NO_WALL else player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0
+	Projectile.next = Stance.take(id, moving()); var strong := not Projectile.next.is_empty(); var dash := Projectile.next.has("dash")
+	if t == null: world.throw_ahead(id, from, goal)
+	else: goal = t.global_position; world.throw_weapon(id, from, t)
+	Projectile.next = {}  # hết đạn trống thì không để phần thưởng rơi sang phát khác
+	Juice.shot(world, id, from, goal, strong)
+	if dash: Juice.trait_fx(world, "da_chay", player.global_position)
+	if Traits.damage_mult(world) > 1.0: Juice.trait_fx(world, "giu_leu", player.global_position)
 	player._held.fire()
 	Audio.sfx(String(SHOT.get(id, "nem_vut")), 0.7)
 	if id in ["fire_bomb", "stone_lava"] or String(Data.weapon(id).element) == "fire": Audio.sfx("ti_lua", 0.45)
 
 ## Tung kỹ năng khi trúng từ 2 con, hoặc trúng elite/boss, hoặc đang nguy.
-func _auto_skill() -> void:
+## Có thẻ nét (B4X) thì kén hơn và biết chờ, để người chơi kịp thấy đàn trước khi nó bị dọn.
+func _auto_skill(dt: float = 0.0) -> void:
 	if player.skill_left > 0.0:
 		return
 	var near := world.enemies_in(player.global_position, float(Progress.skill_def().get("use", float(Data.prog.skill.radius) * 0.9)))
 	var big := near.any(func(e: Enemy) -> bool: return e.def.get("elite", false) or e.def.get("boss", false))
-	if near.size() >= 2 or big or (near.size() == 1 and player.health.hp < player.health.max_hp * 0.4):
-		player.use_skill()
+	if not B4x.on("traits"):
+		if near.size() >= 2 or big or (near.size() == 1 and player.health.hp < player.health.max_hp * 0.4):
+			player.use_skill()
+		return
+	_sk_t = _sk_t + dt if _worth(near) else 0.0
+	if _sk_t >= SKILL_WAIT and player.use_skill(): _sk_t = 0.0
+
+func _worth(near: Array[Enemy]) -> bool:
+	if near.is_empty() or near.size() == 1 and near[0].rock > 0: return false  # con giáp đá đứng một mình: để địa hình lo
+	if near.size() >= 3 or player.health.hp < player.health.max_hp * 0.4: return true
+	if near.any(func(e: Enemy) -> bool: return (e.def.get("elite", false) or e.def.get("boss", false)) and e.rock == 0): return true
+	if near.size() < 2: return false
+	var tw := world as TurtleWorld
+	if tw and tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT and tw.tent and near.any(func(e: Enemy) -> bool: return e.flat_dist(tw.tent.global_position) < 4.0): return true  # quái đã tới lều thì khỏi kén
+	for i in near.size():
+		for j in range(i + 1, near.size()):
+			if near[i].flat_dist(near[j].global_position) <= 2.5: return true
+	return false
+
+# --- B4X ---
+func _break_at(reach: float) -> Vector3:  # tường nứt của bước chuyện đang làm, nếu trong tầm
+	var st: Variant = world.get("story")
+	if st == null: return NO_WALL
+	var q: Dictionary = st.now()
+	if String(q.get("type", "")) != "break" or not q.has("at"): return NO_WALL
+	var p := Vector3(float(q.at[0]), 0, float(q.at[1]))
+	return p if Vector2(p.x - player.global_position.x, p.z - player.global_position.z).length() <= reach else NO_WALL
+
+func _aim_wall() -> void:  # không có quái mà đứng yên gần tường nứt: lao vẫn ném được vào tường
+	var id := Progress.main_weapon()
+	if Stance.kind() != "still" or Stance.k() < 1.0 or float(cd.get(id, 9.0)) > 0.0: return
+	var p := _break_at(float(Data.prog.target_range))
+	if p == NO_WALL: return
+	_wall = p; _free = true; player.face(p); _begin(id, null)
+
+func skill_ground() -> void:  # Sỏi khổng lồ, Rừng lao chạm đất cũng là đòn mạnh. Tạm tính chỗ rơi ở đây, đúng ra skill_fx gọi
+	var st: Variant = world.get("story")
+	if st == null or player.health.dead or not Progress.skill_id() in ["boulder", "javelins"]: return
+	var d := Progress.skill_def(); var r := float(d.radius) if Progress.skill_id() == "boulder" else 2.0
+	var foes := world.enemies_in(player.global_position, float(d.use)); var p := Vector3.ZERO
+	if foes.is_empty():
+		p = _break_at(float(d.use))
+		if p == NO_WALL: p = player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 3.0
+	else:
+		var top := 0
+		for e in foes:
+			var g := world.enemies_in(e.global_position, r * 0.8)
+			if g.size() <= top: continue
+			top = g.size(); p = Vector3.ZERO
+			for q in g: p += q.global_position / g.size()
+	var tw: Tween = st.create_tween(); tw.tween_interval(0.45); tw.tween_callback(st.on_strong_hit.bind(Vector3(p.x, 0, p.z), r))
+
+func _nets(dt: float, mv: bool) -> void:  # thế đánh và các thẻ cần nhìn từng nhịp
+	Stance.step(mv, dt)
+	if Stance.kind() != "": Juice.ready(player, Stance.kind(), Stance.k())
+	if Traits.on("dung_vung"):
+		_ward_cd = maxf(0.0, _ward_cd - dt); _still_t = 0.0 if mv else _still_t + dt
+		if mv and _warding: player.health.ward = false; _warding = false
+		elif not mv and _still_t >= float(Traits.def("dung_vung").sec) and _ward_cd <= 0.0 and not player.health.ward:
+			player.health.ward = true; _warding = true; Juice.trait_fx(world, "dung_vung", player.global_position)
+	if Traits.on("ne_sat"): _dodge()
+	if Traits.on("vet_do"): _scoop(dt)
+
+func _dodge() -> void:  # bị vùng đỏ phủ lúc sắp nổ mà thoát ra được
+	var p := player.global_position
+	for t: Telegraph in world._tele:
+		var id := t.get_instance_id()
+		if t.active and t._dur - t._t <= float(Traits.def("ne_sat").window) and t.covers(p): _near[id] = t.owner_id
+		elif _near.has(id) and not t.covers(p):
+			_near.erase(id); player.skill_left = maxf(0.0, player.skill_left - float(Traits.def("ne_sat").back)); Juice.trait_fx(world, "ne_sat", p)
+		elif not t.active: _near.erase(id)
+
+func _scoop(dt: float) -> void:  # đếm món vừa bay tới tay; cả đống rơi cùng lúc thì tính giãn ra
+	_vet = maxf(0.0, _vet - dt)
+	for q: Pickup in world._pick:
+		if q.active and q._pull: _pulled[q] = true
+		elif _pulled.has(q):
+			_pulled.erase(q)
+			if q.active or _vet > 0.0 or player.skill_left <= 0.0: continue
+			var d := Traits.def("vet_do"); _vet = float(d.gap); player.skill_left = maxf(0.0, player.skill_left - float(d.back)); Juice.trait_fx(world, "vet_do", player.global_position)
