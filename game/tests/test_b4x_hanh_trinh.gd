@@ -57,6 +57,9 @@ func _lanh() -> void:
 	ok(tw.ride.head_pose().pitch > 0.2, "đầu gục")
 	var chief := get_tree().get_first_node_in_group("noi:chief") as Node3D
 	ok(chief != null and tw.speaker("chief") == chief and chief.global_position.distance_to(tw.tent.global_position) < 4.0, "trưởng làng đứng cạnh lều, là người nói của làng")
+	p.global_position = TurtleWorld.BACK + Vector3(0, 0, 5.0); tw._snap_cam(); await sec(0.2); var sp := tw.cam.unproject_position(chief.global_position + Vector3.UP); var vs := get_viewport().get_visible_rect().size
+	ok(sp.x > 60.0 and sp.x < vs.x - 60.0 and sp.y > vs.y * 0.14 and sp.y < vs.y * 0.6, "đứng ở chỗ vừa lên lưng là thấy cụ trong khung (%d, %d / %s)" % [sp.x, sp.y, vs])
+	ok(chief.position.distance_to(FolkVillage.CHIEF) < 0.1 and tw._bsol.any(func(q: Array) -> bool: return (q[0] as Vector3).distance_to(TurtleWorld.BACK + FolkVillage.CHIEF) < 0.1 or (q[0] as Vector3).distance_to(FolkVillage.CHIEF) < 0.1) and not tw._bsol.any(func(q: Array) -> bool: return (q[0] as Vector3).distance_to(TurtleWorld.BACK + Vector3(-2.5, 0, -3.7)) < 0.1), "cụ đứng phía trước cạnh lều, khối chặn đi theo")
 	ok(b.folk.folk.size() == 1 and not b.folk.saved_here(), "chưa cứu ai: một người sưởi lửa")
 	ok(b._puffs.any(func(q: MeshInstance3D) -> bool: return float(q.get_meta("age")) < 3.3), "có thở khói")
 	tw.ride.fade(true); ok(float(tw.ride.frost.get_shader_parameter("hide")) == 1.0, "rùa lấm chấm thì sương cũng ẩn"); tw.ride.fade(false)
@@ -100,6 +103,7 @@ func _ban_do() -> void:
 	await sec(0.3); var vs := get_viewport().get_visible_rect().size
 	var tim := s._p(s.spot(Journey.stops().size() - 1) + Vector2(0, -105)); var cu := s._p(s.turtle_at())
 	ok(tim.y > s._head_h() and tim.y < s._low() and cu.y > tim.y + 300.0 and cu.y < s._low() + 60.0 and tim.x > 0 and tim.x < vs.x, "một màn thấy cả Đá Tim cuối đường và Cụ Rùa ở đầu đường (%d, %d trong %d..%d)" % [tim.y, cu.y, s._head_h(), s._low()])
+	ok(s.find_child("progress", true, false) != null, "có chấm đã đi được bao xa")
 	ok(s.find_child("next_view", true, false) != null and s.find_child("need", true, false) != null and s.find_child("goal", true, false) != null, "nơi kế là cảnh nhỏ, hai hình lạnh → Đá Tim")
 	await sec(1.8); ok(con(s), "chưa đóng khi chưa kể xong"); await sec(1.6); ok(not con(s) and not get_tree().paused, "khoảng 3 giây thì tự đóng")
 	s = await ban_do("first"); await sec(0.5)
@@ -156,3 +160,4 @@ func _anh() -> void:
 	await moi(3); await shut(); await _chup("13_ngay3_khong_manh", 4.0)
 	s = await ban_do("view"); await _chup("14_xem"); s.open_diary(1); await _chup("15_nhat_ky"); s.shut_diary(); s.close()
 	s = await ban_do("end"); await _chup("16_het"); s.queue_free(); m.open = null; get_tree().paused = false
+	await moi(1); await shut(); await down(); p.global_position = tw.shell.global_position + Vector3(-8.5, 0, -3); p.global_position.y = 0.0; tw._snap_cam(); await _chup("17_duoi_dat", 1.2)

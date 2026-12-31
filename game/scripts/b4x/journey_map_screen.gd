@@ -68,25 +68,33 @@ func _frame() -> void:  # cả chặng rừng, từ chỗ đang đứng tới Đ
 	_cam = clampf((a + b) * 0.5 - (top_ + low) * 0.5 / _z, 0.0, maxf(0.0, TALL - vs.y / _z))
 
 func _build_head() -> void:
-	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var x := (vs.x - w) * 0.5; var J: Dictionary = Journey.now(); var C: Dictionary = Journey.chapter()
+	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var x := (vs.x - w) * 0.5; var C: Dictionary = Journey.chapter()
 	var scrim := Control.new(); scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(scrim)
 	_head = UiKit.col(10); _head.position = Vector2(x + 44, 30 + sa.y); _head.size = Vector2(w - 88, 0); add_child(_head)
-	var cap := NoRead.t(String(J.get("name", ""))); var name_ := NoRead.t(String(C.get("name", ""))); var sub_ := NoRead.t(String(C.get("title", "")))
-	if mode == "end": cap = NoRead.t("Hết bản thử"); name_ = NoRead.t("Cảm ơn bạn đã chơi!"); sub_ = ""
-	_head.add_child(UiKit.outlined(UiKit.label(cap, 34, UiKit.SOFT, UiKit.bold), 8))
-	var h := UiKit.one(name_, 76, w - (240 if can_close else 88), UiKit.CREAM, UiKit.title, false); h.name = "title"; _head.add_child(UiKit.outlined(h, 14))
-	if sub_ != "": _head.add_child(UiKit.outlined(UiKit.label(sub_, 38, UiKit.AMBER, UiKit.bold), 9))
+	var name_ := NoRead.t(String(C.get("name", "")))  # khi có chữ cũng chỉ giữ tên chương, tên nơi
+	if mode == "end": name_ = NoRead.t("Cảm ơn bạn đã chơi!")
+	var h := UiKit.one(name_, 76, w - (240 if can_close else 88), UiKit.CREAM, UiKit.title, false); h.name = "title"; h.visible = name_ != ""; _head.add_child(UiKit.outlined(h, 14))
 	if mode != "end":  # hai hình nói thay hai câu: Cụ đang lạnh (need) → Đá Tim ở cuối đường (goal)
 		var r := UiKit.row(14); r.alignment = BoxContainer.ALIGNMENT_CENTER; _head.add_child(r)
 		var tu := UiKit.icon(StoryHud.beast_icon(), 100); tu.modulate = Color.WHITE.lerp(Color(0.55, 0.85, 1.6), _cold()); r.add_child(tu)
 		var ice := UiKit.icon("ice", 84); ice.name = "need"; r.add_child(ice)
-		for i in 3: r.add_child(UiKit.icon("boot", 44))
-		var heart := UiKit.icon("heart_stone", 110); heart.name = "goal"; r.add_child(heart)
+		r.add_child(_progress())
+		var heart := UiKit.icon("heart_stone", 110); heart.name = "goal"; r.add_child(heart); r.add_child(UiKit.icon("fire", 80))
 	scrim.draw.connect(func() -> void:
 		var hh := _head.position.y + _head.size.y + 30.0; var a := Color(0.04, 0.07, 0.05, 0.985); var b := Color(0.04, 0.07, 0.05, 0.0)
 		scrim.draw_rect(Rect2(0, 0, vs.x, hh - 40.0), a); scrim.draw_polygon(PackedVector2Array([Vector2(0, hh - 40), Vector2(vs.x, hh - 40), Vector2(vs.x, hh + 30), Vector2(0, hh + 30)]), PackedColorArray([a, a, b, b])))
 	_head.resized.connect(scrim.queue_redraw)
 	if can_close and mode == "view": var c := UiKit.icon_button("close", close, 144); c.name = "X"; c.position = Vector2(x + w - 164, 24 + sa.y); c.size = Vector2(144, 144); add_child(c)
+
+func _progress() -> Control:  # đã đi được bao xa: mỗi nơi một chấm, nơi đã qua sáng, nơi đang ở to và nhấp nháy
+	var n := Journey.stops().size(); var c := Control.new(); c.name = "progress"; c.custom_minimum_size = Vector2(n * 46, 60); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.draw.connect(func() -> void:
+		var at_ := Journey.at()
+		for i in n:
+			var p := Vector2(23 + i * 46, 30); var past := i + 1 < at_ or i + 1 == at_ and mode == "end"; var here := i + 1 == at_ and not past
+			c.draw_circle(p, 19.0 if here else 13.0, Color(0.05, 0.06, 0.04, 0.8)); c.draw_circle(p, 15.0 if here else 9.0, Color("#ffd98a") if past or here else Color(0.62, 0.66, 0.62, 0.55))
+			if here: c.draw_arc(p, 23.0, 0, TAU, 32, UiKit.CREAM, 4.0, true))
+	return c
 
 func _view(S: Dictionary, size_: Vector2i) -> Control:  # cảnh nhỏ dựng từ model thật: tường đá, cầu gãy, lồng nhốt người
 	var sc := SubViewportContainer.new(); sc.name = "next_view"; sc.stretch = true; sc.custom_minimum_size = Vector2(size_); sc.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -116,8 +124,6 @@ func _build_foot() -> void:  # nơi kế tiếp bằng hình: cảnh nhỏ, th�
 	if not S.is_empty():
 		var r := UiKit.row(24); v.add_child(r); r.add_child(_view(S, Vector2i(400, 290)))
 		var c := UiKit.col(8); c.size_flags_horizontal = Control.SIZE_EXPAND_FILL; c.alignment = BoxContainer.ALIGNMENT_CENTER; r.add_child(c)
-		var lead := NoRead.t("Phía trước" if not N.is_empty() else "Đang ở đây")
-		if lead != "": c.add_child(UiKit.label(lead, 30, UiKit.SOFT, UiKit.bold))
 		var nm := UiKit.one(NoRead.t(String(S.name)), 52, w - 540, UiKit.CREAM, UiKit.title, false); nm.name = "next_name"; nm.visible = not NoRead.on(); c.add_child(nm)
 		var ic: Array = S.get("icons", [S.get("icon", "warn"), "target"])
 		var line := UiKit.row(16); c.add_child(line)
@@ -238,12 +244,9 @@ func _draw_map() -> void:
 	for i in 7:  # sương ở cửa hang
 		var u := Vector2(fmod(i * 197.0 + now * 14.0, 1200.0) - 100.0, FAR + 190.0 + fmod(i * 71.0, 150.0)); _map.draw_circle(_p(u), (70.0 + fmod(i * 23.0, 40.0)) * _z, Color(0.82, 0.86, 0.96, 0.07))
 	_trail()
-	var nx := Journey.next_chapter()
 	_disc(_p(Vector2(500, 150)), 56.0 * _z, Color("#2f7a45"), Color("#bff29a")); _icon("flag", _p(Vector2(500, 148)), 46.0 * _z)
 	_label(Vector2(500, 244), String(goal_.get("name", "")), int(46 * _z), Color("#d8ffb8"))
-	if not nx.is_empty(): _label(Vector2(330, FAR + 250.0), String(nx.get("name", "")), int(38 * _z), Color("#d9dcff"), Color(0.10, 0.09, 0.22, 0.82))
 	var hm := _way.sample_baked(0.0); _disc(_p(hm), 46.0 * _z, Color("#4a2620"), Color("#e07a4a")); _icon(String(from.get("icon", "fire")), _p(hm), 40.0 * _z)
-	_label(hm + Vector2(-62, -18), String(from.get("name", "")), int(38 * _z), Color("#ffd9c2"), Color(0.16, 0.07, 0.05, 0.88), -1)
 	_stops(now); _walker(now)
 
 func _trail() -> void:
@@ -268,6 +271,7 @@ func _heart(u: Vector2, now: float) -> void:  # Đá Tim sáng ấm cuối đư�
 		var a := TAU * i / 10.0 + now * 0.25; var d := Vector2(cos(a), sin(a)); var side := Vector2(-d.y, d.x) * 16.0
 		_map.draw_polygon(PackedVector2Array([_p(c + d * 70.0 + side), _p(c + d * 70.0 - side), _p(c + d * (205.0 + 25.0 * beat))]), PackedColorArray([Color(1, 0.8, 0.4, 0.55), Color(1, 0.8, 0.4, 0.55), Color(1, 0.8, 0.4, 0.0)]))
 	_icon("heart_stone", _p(c + Vector2(0, -14)), 108.0 * _z * (1.0 + 0.05 * beat))
+	_icon("fire", _p(c + Vector2(-112, 40)), 52.0 * _z * (1.0 + 0.1 * sin(now * 7.0)))  # đá này sưởi ấm được
 	var tex := Data.tex("art/boss"); var sz := Vector2(230, 230.0 * tex.get_height() / tex.get_width()); var at_ := u + Vector2(92, -40)
 	_map.draw_texture_rect(tex, Rect2(_p(at_ - sz * Vector2(0.53, 0.56)), sz * 1.07 * _z), false, Color(1.0, 0.16, 0.06, 0.9))  # viền đỏ
 	_map.draw_texture_rect(tex, Rect2(_p(at_ - sz * Vector2(0.5, 0.52)), sz * _z), false, Color(0.09, 0.05, 0.08, 0.97))
