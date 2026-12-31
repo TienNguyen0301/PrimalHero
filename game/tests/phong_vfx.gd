@@ -1,7 +1,7 @@
 extends Node
 ## Phòng thử VFX: đúng nền, ánh sáng và máy quay trên đất săn, một người đi săn và vài con bia. Mỗi đòn chụp một dải 16 khung rồi ghép thành một ảnh.
 ## xvfb-run -a -s "-screen 0 1280x1400x24" godot --path game --resolution 540x960 --fixed-fps 30 --audio-driver Dummy res://tests/phong_vfx.tscn -- don=na,lao out=/thu/muc [cu=1] [do=1] [khung=1]
-## don: na na_manh lao lao_nang choang me_giap vo_giap dam_da soi_khong_lo rung_lao chet san_sang_chay san_sang_dung the the_<mã> vung (hoặc all). cu=1: tắt juice để chụp bản "trước". do=1: in số lượt vẽ và số hạt lớn nhất. khung=1: lưu cả từng khung.
+## don: gong na na_manh lao lao_nang choang me_giap vo_giap dam_da soi_khong_lo rung_lao chet san_sang_chay san_sang_dung the the_<mã> vung (hoặc all). cu=1: tắt juice để chụp bản "trước". do=1: in số lượt vẽ và số hạt lớn nhất. khung=1: lưu cả từng khung.
 const AT := Vector3(12, 0, 24)
 const NHANH := [1, 3, 5, 7, 8, 9, 10, 11, 12, 14, 17, 21, 27, 36, 48, 62]
 const CHAM := [1, 4, 8, 11, 13, 14, 15, 16, 18, 21, 25, 30, 38, 48, 60, 76]
@@ -78,6 +78,16 @@ func _run(d: String) -> void:
 		"dam_da":
 			var e := _foe(Vector3(0.3, 0, -2.6), "wild_boar"); e._dir = Vector3.RIGHT; e._yaw = PI * 0.5; await wait(0.6)
 			go = func() -> void: Juice.crash(e, e.global_position + Vector3(0.9, 0, 0)); Juice.stun(e, 2.0)
+		"gong":  # hai con gồng trước khi ra đòn, con bên phải là "con to" của đêm
+			var e := _foe(Vector3(-1.7, 0, -2.8)); var e2 := _foe(Vector3(0.2, 0, -4.6), "wild_boar"); var to := _foe(Vector3(2.3, 0, -2.4)); to._model.scale *= 1.3; idx = DEU; await wait(0.6)
+			go = func() -> void:
+				for q: Enemy in [e, e2]: var huong: Vector3 = tw.player.global_position - q.global_position; q._begin(tw.player, huong, huong.length())
+				var t := [0.0]
+				_tick = func(dt: float) -> void:
+					for q: Enemy in [e, e2]:
+						if q.state == Enemy.St.WINDUP: q._t -= dt; if q._t <= 0.0: q._go(Enemy.St.RECOVER, 9.0)
+					t[0] -= dt
+					if t[0] <= 0.0: t[0] = 0.34; Juice.stomp(to)
 		"chet":
 			var e := _foe(Vector3(0, 0, -2.6)); _foe(Vector3(-1.8, 0, -3.4)); idx = CHAM; await wait(0.6)
 			go = func() -> void: e.knock(AT, 0.5); e.health.hit(9999999, 1.0, 1.0, false); e.knock(AT, 0.5); Juice.death(e)

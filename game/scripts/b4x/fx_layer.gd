@@ -11,6 +11,7 @@ const BONE := Color("#efe2c0")
 const WOOD := Color("#a8763f")
 const DUST := Color("#d9b98c")
 const SHAKE_MAX := 0.30
+const CRACK_K := 0.62
 const CRACK := 9.0  # kiểu "đất vỡ mảng" trong shader mặt đất
 const SCARS := 12
 const MARKS := 4
@@ -84,7 +85,8 @@ func shake(k: float) -> void:  # lấy cái mạnh nhất, không cộng dồn k
 ## Vết trên đất. kind: 0 sóng bụi, 2 nứt, 4 vòng bóng rơi, 5 đốm bụi hay bóng tối, 6 vòng dây co. Alpha tự tan ở cuối.
 func scar(p: Vector3, r: float, c: Color, kind: float, dur: float) -> MeshInstance3D:
 	var q: Dictionary = _scars[_si]; _si = (_si + 1) % SCARS; var o: MeshInstance3D = q.o; var m: ShaderMaterial = o.material_override
-	o.global_position = Vector3(p.x, 0.022 + 0.002 * _si + (0.012 if kind == CRACK else 0.0), p.z); o.scale = Vector3(r, 1, r); o.rotation.y = randf() * TAU; o.visible = true
+	o.global_position = Vector3(p.x, 0.022 + 0.002 * _si + (0.012 if kind == CRACK else 0.0), p.z); if kind == CRACK: r *= CRACK_K  # mảng đất vỡ đặc hơn vệt chân chim cũ: thu nhỏ để không phủ kín sân
+	o.scale = Vector3(r, 1, r); o.rotation.y = randf() * TAU; o.visible = true
 	m.set_shader_parameter("a", c); m.set_shader_parameter("solid", kind); m.set_shader_parameter("seed", randf() * 40.0); m.set_shader_parameter("t", 0.0); m.set_shader_parameter("op", c.a)
 	q.t = 0.0; q.dur = dur; return o
 
@@ -134,7 +136,7 @@ func _run_shots(dt: float) -> void:
 				continue
 		var q: Projectile = f.q
 		if not q.active or q.id != f.fid:
-			if f.id == "spear": stick(q._b - f.dir * 0.8, f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong)  # cắm lùi về phía người ném để thân lao không chìm trong con vật
+			if f.id == "spear": stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong)  # cắm lùi về phía người ném để thân lao không chìm trong con vật
 			continue
 		var p := q.global_position; var d: Vector3 = p - f.was
 		if d.length() > 0.02:
@@ -145,6 +147,13 @@ func _run_shots(dt: float) -> void:
 			elif f.id == "sling": world.vfx.trail(f.was, p, Color(STONE, 0.9), 0.30)
 		f.was = p; keep.append(f)
 	_fly = keep
+
+func _back(at: Vector3) -> float:  # cắm trước mặt con vật vừa trúng, con càng to càng lùi: không chìm vào hông nó
+	var back := 0.8
+	for e in world.enemies:
+		var r := float(e.def.radius)
+		if e.flat_dist(at) < r + 0.6: back = maxf(back, r * 1.6 + 0.7)
+	return back
 
 ## Cây lao cắm nghiêng xuống đất, rung đuôi wob giây, đứng đủ stay giây rồi tan thành bụi.
 func stick(at: Vector3, dir: Vector3, model: String, wob: float, stay: float, crack: bool) -> void:
@@ -207,7 +216,7 @@ func stomp(e: Enemy) -> void:
 	var p := e.global_position; var r := float(e.def.radius)
 	for i in 5:
 		var a := TAU * (i + randf()) / 5.0; var go := Vector3(cos(a), 0.1, sin(a))
-		dust(p + go * r * 1.1 + Vector3.UP * 0.15, go * 2.2, randf_range(0.6, 0.95), 0.55, Color(DUST, 0.85))
+		dust(p + go * r * 1.3 + Vector3.UP * 0.2, go * 2.6, randf_range(0.95, 1.35), 0.65, Color(DUST.lightened(0.15), 1.0))
 	scar(p, r * 1.6, Color(DUST, 0.7), 5.0, 0.7)
 
 func chip(e: Enemy, p: Vector3) -> void:  # không ăn thua: dăm xám rơi ngay chân, tia xám toé ngược, không chớp màu

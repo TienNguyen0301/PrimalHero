@@ -185,7 +185,7 @@ func _turn(d: Vector3, dt: float, k: float = 8.0) -> void:
 var _crouched: bool = false
 func _crouch() -> void:  # sắp ra đòn: thân ép xuống, chồm ngửa ra sau rồi mới bung. Không cần tiếng vẫn thấy
 	var k := smoothstep(0.0, 0.6, 1.0 - _t / maxf(0.05, _windup())) if state == St.WINDUP else 0.0
-	_crouched = k > 0.0; _model.scale = Vector3(1.0 + 0.16 * k, 1.0 - 0.26 * k, 1.0 - 0.06 * k) * _base
+	_crouched = k > 0.0; _model.scale = Vector3(1.0 + 0.22 * k, 1.0 - 0.26 * k, 1.0 - 0.16 * k) * _base  # nhìn từ trên: thấy rõ là bề ngang phình, thân dài co lại
 	if state != St.DEAD: _model.rotation.x = -0.20 * k
 
 func _physics_process(dt: float) -> void:

@@ -37,10 +37,10 @@ float vein(float w, float r, float k, float s, float r0) { float q = (w / 6.2832
  float f = fract(q) - 0.5 + zig(r * 6.0, id * 7.3, s) * 0.75 * smoothstep(0.0, 0.25, r); return 0.036 * (1.0 - r / len) + 0.005 - abs(f) * 6.2832 / k * r; }
 void fragment() { float r = length(lp.xz); float w = atan(lp.x, lp.z);
  if (solid > 9.5) { if (r > 1.0 || r < 0.74) discard; float seg = step(abs(fract(w * 6.0 / 6.2832) - 0.5), 0.40); float body = step(abs(r - 0.87), 0.075); float line = step(abs(r - 0.87), 0.13); if (line * seg < 0.5) discard; ALBEDO = body > 0.5 ? a : vec3(0.09, 0.08, 0.10); ALPHA = 0.95; }
- else if (solid > 8.5) { vec2 p = lp.xz * 2.6 + vec2(seed, seed * 1.7); vec2 c = floor(p); vec2 f = fract(p); float d1 = 8.0; float d2 = 8.0;
+ else if (solid > 8.5) { vec2 p = lp.xz * 2.2 + vec2(seed, seed * 1.7); vec2 c = floor(p); vec2 f = fract(p); float d1 = 8.0; float d2 = 8.0;
   for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 o = vec2(float(i), float(j)); vec2 h = vec2(hash3(vec3(c + o, seed)), hash3(vec3(c + o, seed + 7.0))); float d = length(o + h - f); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
-  float n = noise3(vec3(lp.xz * 5.0, seed)); float edge = 0.70 + 0.28 * n; if (r > edge) discard; float wid = 0.20 * (1.0 - r / edge) + 0.035; float g = d2 - d1; float hole = step(r, 0.16 + 0.14 * n);
-  if (g > wid * 2.2 && hole < 0.5) discard; bool dark = g < wid || hole > 0.5; ALBEDO = dark ? vec3(0.14, 0.09, 0.06) : mix(a, vec3(1.0, 0.95, 0.83), 0.35); ALPHA = (dark ? 0.9 : 0.6) * (1.0 - smoothstep(0.65, 1.0, t)); }
+  float n = noise3(vec3(lp.xz * 5.0, seed)); float edge = 0.70 + 0.28 * n; if (r > edge) discard; float wid = 0.13 * (1.0 - r / edge) + 0.02; float g = d2 - d1; float hole = step(r, 0.16 + 0.14 * n);
+  if (g > wid * 2.2 && hole < 0.5) discard; bool dark = g < wid || hole > 0.5; ALBEDO = dark ? vec3(0.14, 0.09, 0.06) : mix(a, vec3(1.0, 0.95, 0.83), 0.35); ALPHA = (dark ? 0.68 : 0.40) * (1.0 - smoothstep(0.65, 1.0, t)) * (1.0 - smoothstep(0.55, 1.0, r / edge) * 0.5); }
  else if (solid > 7.5) { if (r > 1.0) discard; float at = fract(atan(lp.x, -lp.z) / 6.2832); float full = step(0.999, t); float got = max(step(at, t), full);
   if (r > 0.74) { float band = step(abs(r - 0.87), 0.095); if (band > 0.5) { ALBEDO = got > 0.5 ? mix(a, vec3(1.0, 0.97, 0.88), full * 0.7) : vec3(0.06, 0.10, 0.12); ALPHA = got > 0.5 ? 0.97 : 0.50; } else { ALBEDO = vec3(0.04, 0.08, 0.10); ALPHA = 0.65; } }
   else { if (r > 0.74 * t && full < 0.5) discard; ALBEDO = mix(a, vec3(1.0, 0.97, 0.88), full * 0.5); ALPHA = mix(0.20 + 0.16 * t + 0.20 * step(0.74 * t - 0.05, r), 0.24, full); } }
