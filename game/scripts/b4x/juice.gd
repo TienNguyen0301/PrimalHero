@@ -13,6 +13,10 @@ static func ready(p: Player, kind: String, k: float) -> void:  # đang tích th�
 	if k <= 0.01 or kind == "" or not is_instance_valid(p): return
 	var f := _fx(p.world)
 	if f: f.ready_fx().feed(p, kind, clampf(k, 0.0, 1.0))
+static var san: World  # sân hero đang đứng: ping() chỉ có toạ độ (CombatController và FxLayer ghi vào)
+static func ping(p: Vector3) -> void:  # sỏi nảy khỏi vật quá cứng: tia trắng, vành xám, viên sỏi văng ngược
+	var f := _fx(san) if is_instance_valid(san) else null
+	if f: f.ping(p)
 static func shot(w: World, id: String, from: Vector3, to: Vector3, strong: bool) -> void:  # lúc đạn rời tay
 	var f := _fx(w)
 	if f: f.shot(id, from, to, strong)
@@ -37,6 +41,13 @@ static func skill(w: World, sid: String, p: Vector3, r: float) -> void:  # kỹ 
 static func trait_fx(w: World, id: String, p: Vector3) -> void:  # thẻ nét vừa phát huy
 	var f := _fx(w)
 	if f: f.trait_mark(id, p)
+static func armor(e: Enemy) -> void:  # con đang mang giáp đá: vành khiên xám quanh chân, vỡ giáp là mất
+	if not on() or not is_instance_valid(e) or e.has_meta("fx_armor"): return
+	var f := _foe(e)
+	if f: f.armor_ring(e)
+static func stomp(e: Enemy) -> void:  # con to đặt chân: bụi và đất nứt nhẹ
+	var f := _foe(e)
+	if f: f.stomp(e)
 static func death(e: Enemy) -> void:
 	var f := _foe(e)
 	if f: f.death(e)

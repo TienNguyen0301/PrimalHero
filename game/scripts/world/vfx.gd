@@ -28,7 +28,7 @@ uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; 
 void fragment() { float n = 0.64 * noise3(lp * 2.4 + vec3(seed, -t * 2.4, 0.0)) + 0.36 * noise3(lp * 5.3 + vec3(0.0, -t * 4.0, seed)); float cut = t * 1.10 - 0.22; if (n < cut) discard;
  float f = clamp(dot(NORMAL, VIEW), 0.0, 1.0); float h = f * 0.50 + n * 1.35 - 0.24 - t * 0.95; vec3 dk = mix(b * 0.34, vec3(0.05, 0.035, 0.04), smoothstep(0.35, 0.9, t));
  vec3 c = h > 0.90 ? mix(a, vec3(1.0), 0.70) : (h > 0.62 ? a : (h > 0.26 ? b : dk)); if (f < 0.20 || n < cut + 0.035) c = dk; ALBEDO = c; }"""
-## Mặt đất. solid 0: sóng xung kích có viền bụi rách; 1: vũng dầu; 2: nứt đất nóng rồi nguội.
+## Mặt đất. solid 0: sóng xung kích có viền bụi rách; 1: vũng dầu; 2: nứt đất nóng rồi nguội. 8: vòng tích thế đầy theo t; 9: đất vỡ mảng; 10: vành giáp đá.
 const RING := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
 uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; uniform float solid = 0.0; uniform float op = 1.0; varying vec3 lp;
 """ + NOISE + """void vertex() { lp = VERTEX; }
@@ -36,7 +36,15 @@ float zig(float x, float id, float s) { float i = floor(x); return mix(hash3(vec
 float vein(float w, float r, float k, float s, float r0) { float q = (w / 6.2832 + 0.5) * k; float id = mod(floor(q), k); float len = 0.58 + 0.40 * hash3(vec3(id, s, 3.0)); if (r > len || r < r0) return 0.0;
  float f = fract(q) - 0.5 + zig(r * 6.0, id * 7.3, s) * 0.75 * smoothstep(0.0, 0.25, r); return 0.036 * (1.0 - r / len) + 0.005 - abs(f) * 6.2832 / k * r; }
 void fragment() { float r = length(lp.xz); float w = atan(lp.x, lp.z);
- if (solid > 6.5) { float arc = smoothstep(0.15, -0.55, lp.z / max(r, 0.01)); float th = 0.13 * arc; if (abs(r - 0.82) > th || th < 0.012) discard; ALBEDO = mix(a, vec3(1.0, 0.95, 0.83), step(abs(r - 0.82), th * 0.4)); ALPHA = 0.9; }
+ if (solid > 9.5) { if (r > 1.0 || r < 0.74) discard; float seg = step(abs(fract(w * 6.0 / 6.2832) - 0.5), 0.40); float body = step(abs(r - 0.87), 0.075); float line = step(abs(r - 0.87), 0.13); if (line * seg < 0.5) discard; ALBEDO = body > 0.5 ? a : vec3(0.09, 0.08, 0.10); ALPHA = 0.95; }
+ else if (solid > 8.5) { vec2 p = lp.xz * 2.2 + vec2(seed, seed * 1.7); vec2 c = floor(p); vec2 f = fract(p); float d1 = 8.0; float d2 = 8.0;
+  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) { vec2 o = vec2(float(i), float(j)); vec2 h = vec2(hash3(vec3(c + o, seed)), hash3(vec3(c + o, seed + 7.0))); float d = length(o + h - f); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d; }
+  float n = noise3(vec3(lp.xz * 5.0, seed)); float edge = 0.70 + 0.28 * n; if (r > edge) discard; float wid = 0.13 * (1.0 - r / edge) + 0.02; float g = d2 - d1; float hole = step(r, 0.16 + 0.14 * n);
+  if (g > wid * 2.2 && hole < 0.5) discard; bool dark = g < wid || hole > 0.5; ALBEDO = dark ? vec3(0.14, 0.09, 0.06) : mix(a, vec3(1.0, 0.95, 0.83), 0.35); ALPHA = (dark ? 0.68 : 0.40) * (1.0 - smoothstep(0.65, 1.0, t)) * (1.0 - smoothstep(0.55, 1.0, r / edge) * 0.5); }
+ else if (solid > 7.5) { if (r > 1.0) discard; float at = fract(atan(lp.x, -lp.z) / 6.2832); float full = step(0.999, t); float got = max(step(at, t), full);
+  if (r > 0.74) { float band = step(abs(r - 0.87), 0.095); if (band > 0.5) { ALBEDO = got > 0.5 ? mix(a, vec3(1.0, 0.97, 0.88), full * 0.7) : vec3(0.06, 0.10, 0.12); ALPHA = got > 0.5 ? 0.97 : 0.50; } else { ALBEDO = vec3(0.04, 0.08, 0.10); ALPHA = 0.65; } }
+  else { if (r > 0.74 * t && full < 0.5) discard; ALBEDO = mix(a, vec3(1.0, 0.97, 0.88), full * 0.5); ALPHA = mix(0.20 + 0.16 * t + 0.20 * step(0.74 * t - 0.05, r), 0.24, full); } }
+ else if (solid > 6.5) { float arc = smoothstep(0.15, -0.55, lp.z / max(r, 0.01)); float th = 0.13 * arc; if (abs(r - 0.82) > th || th < 0.012) discard; ALBEDO = mix(a, vec3(1.0, 0.95, 0.83), step(abs(r - 0.82), th * 0.4)); ALPHA = 0.9; }
  else if (solid > 5.5) { float breathe = t < 1.0 ? mix(0.96, 0.62, fract(t * 2.2)) : 0.90; float outer = step(abs(r - breathe), 0.045); float inner = step(abs(r - 0.55), 0.028 + 0.03 * step(1.0, t)); float tick = step(0.68, r) * step(r, 1.0) * step(abs(fract(w / 1.5708) - 0.5), 0.035) * step(1.0, t);
   float v = max(max(outer, inner * step(0.25, t)), tick); if (v < 0.5) discard; ALBEDO = mix(a, vec3(1.0, 0.95, 0.83), max(tick, inner * step(1.0, t))); ALPHA = 0.45 + 0.5 * min(t, 1.0); }
  else if (solid > 4.5) { float n = noise3(vec3(lp.xz * 4.0, seed)); float e = 0.72 + 0.34 * n; if (r > e) discard; ALBEDO = a; ALPHA = (1.0 - smoothstep(e - 0.30, e, r) * 0.7) * (1.0 - smoothstep(0.45, 1.0, t)) * 0.85; }

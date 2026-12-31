@@ -9,6 +9,9 @@ var out: Vector3   # hướng ra ngoài mép
 var _climb: float = CLIMB
 var _long: float = CLIMB  # mai khiên đá làm leo lâu hơn
 var _flee: bool = false
+var big: bool = false   # con to của đợt (story.json khai "big"): bước nào cũng tung bụi
+var _sized: bool = false
+var _stomp: float = 0.0
 var drag: float = 1.0  # B4X: Level đặt < 1 khi đang trèo qua đống đá, ra khỏi thì trả về 1
 
 func setup_gate(g: String, p: Vector3, n: Vector3) -> void:
@@ -37,7 +40,17 @@ func slip() -> void: _climb = _long + randf() * 0.4; world.vfx.burst(TurtleWorld
 
 func dawn() -> void: _flee = true  # trời sáng: chạy ra mép rồi nhảy xuống
 
+func _size() -> void:  # TurtleWorld phóng to sau _ready: nhớ cỡ đó làm gốc, không thì cú đánh đầu tiên co nó về cỡ thường
+	_sized = true
+	if _model.scale.x > _base * 1.15: big = true; _base = _model.scale.x
+
+func _steps(dt: float) -> void:
+	if not big or not Juice.on() or velocity.length() < 0.4: return
+	_stomp -= dt
+	if _stomp <= 0.0: _stomp = 0.34; Juice.stomp(self)
+
 func _physics_process(dt: float) -> void:
+	if not _sized: _size()
 	if state == St.DEAD:
 		super(dt)
 		return
@@ -57,6 +70,7 @@ func _physics_process(dt: float) -> void:
 			world.enemies.erase(self); queue_free()
 		return
 	super(dt)
+	_steps(dt)
 
 func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 	home = global_position  # không có dây xích, không quay về
