@@ -1310,10 +1310,13 @@ func _make_pile(dir: String, slow: float) -> void:
 	var at_ := ZoneBuilder.v3(g.p) * _w; var inward := -signf(at_.x) if absf(at_.x) > 1.0 else 0.0
 	var c := at_ + Vector3(inward * 1.8, 0, 0); _pile = {"p": BACK + c, "r": 2.7, "slow": slow, "dir": dir}
 	var r := RandomNumberGenerator.new(); r.seed = 5
-	for i in 11:
-		var n: Node3D = Data.model("env", "env_rock_small").instantiate(); _props.add_child(n); Toon.apply(n, false, 0.8, i < 5, Color(1.12, 1.05, 0.92))
-		var up := i >= 8
-		n.position = c + (Vector3(r.randf_range(-0.3, 0.3), 0.3, (i - 9) * 0.85) if up else Vector3(r.randf_range(-0.75, 0.75), 0, -1.9 + i * 0.55)); n.rotation.y = r.randf() * TAU; n.scale = Vector3.ONE * r.randf_range(0.6, 0.95)
+	for i in 12:  # đá mới đập từ mỏ, khối vuông vàng nhạt: khác hẳn đá cuội quanh mép lưng
+		var up := i >= 8; var big := r.randf_range(0.5, 0.72)
+		var at2 := c + (Vector3(r.randf_range(-0.2, 0.2), 0.62, (i - 9.5) * 0.9) if up else Vector3((i % 2) * 0.62 - 0.3 + r.randf_range(-0.1, 0.1), big * 0.4, -1.95 + i * 0.55))
+		Terrain._box(_props, Terrain._mat("wall" if i % 3 else "wall2"), Vector3(big, big * 0.8, big), at2, r.randf() * TAU, r.randf_range(-0.2, 0.2), i < 8)
+	for k in 4:  # cọc vót nhọn chĩa ra ngoài cổng
+		var cm := CylinderMesh.new(); cm.bottom_radius = 0.13; cm.top_radius = 0.01; cm.height = 1.5; cm.radial_segments = 6; cm.rings = 1
+		var stake := Terrain._mesh(_props, cm, Terrain._mat("wood"), true); stake.position = c + Vector3(-inward * 0.75, 0.45, -1.7 + k * 1.15); stake.rotation.z = inward * 0.95
 func _slow_pile() -> void:  # quái đi qua đống đá thì chậm lại, ra khỏi thì như cũ
 	for e in enemies:
 		if not e is NightEnemy or e.health.dead or (e as NightEnemy).climbing(): continue
