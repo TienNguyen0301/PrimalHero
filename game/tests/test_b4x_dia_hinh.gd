@@ -1,0 +1,93 @@
+extends "res://tests/b4x_level.gd"
+## Địa hình ba ngày đầu: đích nào cũng tới được ở mọi trạng thái cầu/tường, không gì sinh trong khối, giới hạn node và khối.
+const HARD := ["cliff", "wall", "water", "boulder", "log"]
+
+func _ready() -> void:
+	bat_dau("b4x_dia_hinh")
+	for d in [1, 2, 3]: await _ngay(d)
+	await _va_cham()
+	het("B4X_DIA_HINH")
+
+func _ngay(d: int) -> void:
+	await ngay(d)
+	ok(tw.story != null and tw.terrain != null, "ngày %d: có chuyện và địa hình" % d)
+	var so := tw.terrain.blocks.filter(func(o: Dictionary) -> bool: return o.type in HARD).size()
+	ok(so >= 1 and so <= 20, "ngày %d: %d khối chắn (tối đa 20)" % [d, so])
+	var nn := dem_node(tw.hunt)
+	ok(nn < 700, "ngày %d: %d node dưới đất (< 700)" % [d, nn])
+	var nha := tw.player.global_position
+	var dich: Array = []
+	for s: Dictionary in tw.story.steps:
+		if String(s.type) in ["lure", "break"]:
+			if not tw.terrain.find(s.into).is_empty(): dich.append(["đứng dụ " + s.id, tw.story._stand(s, tw.terrain.find(s.into))])
+			for q: Vector3 in StoryDay._spots(s, "from"): dich.append(["chỗ lợn " + s.id, q])
+		elif s.has("at") and String(s.get("scene", "")) == "":
+			for q: Vector3 in StoryDay._spots(s): dich.append([s.id, q])
+	var trong := dich.filter(func(q: Array) -> bool: return tw.terrain.inside(q[1], 0.45))
+	ok(trong.is_empty(), "ngày %d: không điểm việc hay chỗ sinh quái nào nằm trong khối %s" % [d, trong])
+	for q: Dictionary in tw._nodes:
+		dich.append(["mỏ %s" % [q.p], q.p])
+	for c: Dictionary in tw._clusters: dich.append(["cụm %s" % [c.c], c.c])
+	var sinh := tw.enemies.filter(func(e: Enemy) -> bool: return tw.terrain.inside(e.global_position, float(e.def.radius) * 0.6))
+	ok(sinh.is_empty(), "ngày %d: không quái nào đang đứng trong khối (%d con)" % [d, tw.enemies.size()])
+	_toi(d, "nguyên", nha, dich)
+	_rong(d, "nguyên", nha)
+	for o: Dictionary in tw.terrain.blocks.duplicate():
+		if o.type == "wall": tw.terrain.break_wall(o.id)
+		elif o.type == "log": tw.terrain.drop_log(o.id)
+	await sec(1.2)
+	_toi(d, "sau khi vỡ/đổ", nha, dich)
+	_rong(d, "sau khi vỡ/đổ", nha)
+
+func _toi(d: int, tt: String, tu: Vector3, dich: Array) -> void:
+	var hong: Array = []
+	for q: Array in dich:
+		var r := tw.guide.path(tu, q[1])
+		if r.is_empty() or Vector2(r[-1].x - q[1].x, r[-1].z - q[1].z).length() > 2.6: hong.append(q[0])
+	ok(hong.is_empty(), "ngày %d (%s): mũi tên tìm được đường tới đủ %d đích %s" % [d, tt, dich.size(), hong])
+
+func _rong(d: int, tt: String, tu: Vector3) -> void:  # lối ≥ 3,5 m: phình mọi khối thêm 1,75 m mà vẫn còn đường tới chỗ chính
+	var g := AStarGrid2D.new(); var c := 0.5; g.region = Rect2i(-62, -62, 160, 160); g.cell_size = Vector2.ONE; g.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; g.update()
+	for o: Dictionary in tw.terrain.blocks:
+		if o.type not in HARD or o.body == null and o.solid == null: continue
+		if o.solid == null or o.body.collision_layer == 0: continue
+		for i in range(-62, 98):
+			for j in range(-62, 98):
+				if tw.terrain.dist(o, Vector3(i * c, 0, j * c)) < 1.7: g.set_point_solid(Vector2i(i, j))
+	var chinh: Dictionary = {1: [Vector3(23, 0, 24), Vector3(7, 0, 7), Vector3(-4, 0, 6)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14)]}
+	var hong: Array = []
+	for q: Vector3 in chinh[d]:
+		var a := Vector2i(roundi(tu.x / c), roundi(tu.z / c)); var b := Vector2i(roundi(q.x / c), roundi(q.z / c))
+		if g.is_point_solid(b) or g.get_id_path(a, b).is_empty(): hong.append(q)
+	ok(hong.is_empty(), "ngày %d (%s): lối đi chính rộng từ 3,5 m %s" % [d, tt, hong])
+
+func _di(tu: Vector3, huong: Vector2, s: float) -> Vector3:
+	await dat(tu); tw.story.idx = tw.story.steps.size(); tw._clear_enemies()
+	for i in int(s * 60): p.move_input = huong; await get_tree().physics_frame
+	p.move_input = Vector2.ZERO; return p.global_position
+
+func _va_cham() -> void:
+	await ngay(2)
+	var q := await _di(Vector3(8, 0, -1.5), Vector2(0, -1), 1.5)
+	ok(q.z > -3.5, "vách chắn hero (z=%.1f)" % q.z)
+	q = await _di(Vector3(11, 0, 9), Vector2(-1, -1).normalized(), 1.5)
+	ok(q.x + q.z > 13.0, "tường nứt còn nguyên thì chắn (%.1f, %.1f)" % [q.x, q.z])
+	tw.terrain.break_wall("nut"); await sec(0.2)
+	q = await _di(Vector3(11, 0, 9), Vector2(-1, -1).normalized(), 1.5)
+	ok(q.x + q.z < 11.0, "tường vỡ thì đi qua được (%.1f, %.1f)" % [q.x, q.z])
+	await ngay(3)
+	ok(p.collision_mask & Terrain.WATER != 0, "hero vướng nước sâu")
+	var e := tw.spawn("rock_lizard", Vector3(12, 0, 8))
+	ok(e.collision_mask & Terrain.WATER != 0, "quái thường vướng nước sâu")
+	var nuoc: Array = tw.terrain.blocks.filter(func(o: Dictionary) -> bool: return o.type == "water")
+	ok(nuoc.all(func(o: Dictionary) -> bool: return o.body.collision_layer == Terrain.WATER), "nước sâu nằm riêng lớp %d: đạn (lớp 1) bay qua" % Terrain.WATER)
+	tw._clear_enemies()
+	q = await _di(Vector3(-8, 0, 5), Vector2(0, -1), 1.5)
+	ok(q.z > 1.8, "nước sâu chắn hero (z=%.1f)" % q.z)
+	q = await _di(Vector3(2, 0, 5), Vector2(0, -1), 1.5)
+	ok(q.z > 1.8, "gỗ còn dựng thì chưa qua được (z=%.1f)" % q.z)
+	q = await _di(Vector3(25.5, 0, 5), Vector2(0, -1), 2.0)
+	ok(q.z < -2.5, "bãi cạn lội qua được (z=%.1f)" % q.z)
+	tw.terrain.drop_log("log"); await sec(1.2)
+	q = await _di(Vector3(2, 0, 5), Vector2(0, -1), 2.0)
+	ok(q.z < -2.5, "cầu hạ thì đi qua được (z=%.1f)" % q.z)
