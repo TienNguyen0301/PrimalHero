@@ -16,7 +16,7 @@ func build() -> void:
 	for id: String in ids:
 		var d := Traits.def(id); var b := UiKit.card_button(false, pick.bind(id), 300); b.name = "trait_" + id; body.add_child(b)
 		var h := UiKit.row(24); h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); h.offset_left = 18; h.offset_right = -26; b.add_child(h)
-		var stage := TraitStage.new(id); stage.name = "stage"; stage.custom_minimum_size = Vector2(400, 262); stage.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(stage)
+		var stage := TraitStage.new(id); stage.name = "stage"; stage.custom_minimum_size = Vector2(450, 280); stage.size_flags_vertical = Control.SIZE_SHRINK_CENTER; h.add_child(stage)
 		var v := UiKit.col(10); v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; v.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_child(v)
 		if NoRead.on():  # không chữ: cảnh chiếm phần lớn, bên cạnh chỉ còn hình của thẻ
 			var ic := UiKit.icon(String(d.icon), 150); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ic); stage.custom_minimum_size.x = 560; continue
@@ -69,10 +69,10 @@ class TraitStage extends SubViewportContainer:
 		id = k; stretch = true; mouse_filter = Control.MOUSE_FILTER_IGNORE; process_mode = Node.PROCESS_MODE_ALWAYS
 	func _ready() -> void:
 		vp = SubViewport.new(); vp.own_world_3d = true; vp.msaa_3d = Viewport.MSAA_2X; vp.render_target_update_mode = SubViewport.UPDATE_DISABLED; add_child(vp)
-		var env := WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color("#1b2a23"); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color("#cfe0dc"); e.ambient_light_energy = 0.55; env.environment = e; vp.add_child(env)
-		var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-48, 28, 0); vp.add_child(sun)
-		cam = Camera3D.new(); cam.fov = 24.0; vp.add_child(cam); cam.position = Vector3(0, 4.0, 8.2); cam.rotation.x = -atan(3.3 / 8.2)
-		var floor_ := _mesh(CylinderMesh.new(), Color("#4c6b3c"), false); (floor_.mesh as CylinderMesh).top_radius = 3.4; (floor_.mesh as CylinderMesh).bottom_radius = 3.4; (floor_.mesh as CylinderMesh).height = 0.1; floor_.position = Vector3(0, -0.06, 0); floor_.scale.z = 0.6
+		var env := WorldEnvironment.new(); var e := Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color("#1b2a23"); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color("#cfe0dc"); e.ambient_light_energy = 0.8; env.environment = e; vp.add_child(env)
+		var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-48, 28, 0); sun.light_energy = 1.25; vp.add_child(sun)
+		cam = Camera3D.new(); cam.fov = 20.0; vp.add_child(cam); cam.position = Vector3(0, 4.0, 8.2); cam.rotation.x = -atan(3.3 / 8.2)
+		var floor_ := _mesh(CylinderMesh.new(), Color("#8a7a58"), false); (floor_.mesh as CylinderMesh).top_radius = 3.4; (floor_.mesh as CylinderMesh).bottom_radius = 3.4; (floor_.mesh as CylinderMesh).height = 0.1; floor_.position = Vector3(0, -0.06, 0); floor_.scale.z = 0.6
 		over = Control.new(); over.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(over); over.draw.connect(_over)
 		hero = _actor("heroes", "hero_roc", 1.0, true); _build(); _beat(0.0)
 
@@ -80,7 +80,7 @@ class TraitStage extends SubViewportContainer:
 		if not is_visible_in_tree(): return
 		_wait -= dt; t += dt
 		if _wait > 0.0: return
-		_wait = STEP; renders += 1; _beat(fmod(t, LOOP)); over.queue_redraw(); vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_wait = STEP; renders += 1; _beat(fmod(t, LOOP)); over.size = size; over.queue_redraw(); vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 	# ---- dựng ----
 	func _actor(kind: String, model: String, sc: float, calm: bool = false) -> Node3D:
@@ -114,9 +114,9 @@ class TraitStage extends SubViewportContainer:
 	func _build() -> void:
 		match id:
 			"da_chay": _hold("wp_sling_1", "sling"); fx.stone = _thing("wp_pebble", 0.3); _foe("enemy_wild_boar", 0.72); fx.hit = _ball(Color("#ffd35a"))
-			"dung_vung": _hold("wp_sling_1", "sling"); _foe("enemy_rock_lizard", 0.62); fx.shield = _ball(Color("#7ee0d2")); fx.hit = _ball(Color("#e8fffb"))
-			"no_xac": fx.stone = _thing("wp_pebble", 0.3); for i in 3: _foe("enemy_rock_lizard", 0.55)
-			"choang_lan": fx.stone = _thing("wp_pebble", 0.3); for i in 3: _foe("enemy_rock_lizard", 0.55)
+			"dung_vung": _hold("wp_sling_1", "sling"); _foe("enemy_wild_boar", 0.62); fx.shield = _ball(Color("#7ee0d2")); fx.hit = _ball(Color("#e8fffb"))
+			"no_xac": fx.stone = _thing("wp_pebble", 0.3); for i in 3: _foe("enemy_wild_boar", 0.5)
+			"choang_lan": fx.stone = _thing("wp_pebble", 0.3); for i in 3: _foe("enemy_wild_boar", 0.5)
 			"ne_sat": fx.zone = _disk(Color("#e0473a")); fx.edge = _ring(Color("#ff8a70")); fx.hit = _ball(Color("#ff7a50")); _foe("enemy_wild_boar", 0.72)
 			"vet_do": fx.items = [_thing("env_wood_pile", 0.55), _thing("env_rock_small", 0.55), _thing("env_wood_pile", 0.55)]
 			"pha_don": _hold("wp_spear_1", "spear"); fx.spear = _spear(); fx.zone = _disk(Color("#e0473a")); fx.hit = _ball(Color("#ffd35a")); _foe("enemy_wild_boar", 0.78)
@@ -138,15 +138,15 @@ class TraitStage extends SubViewportContainer:
 		match id:
 			"da_chay":  # chạy một đoạn dài, viên đá trên tay to dần, ném: con lợn bật ngửa
 				var run := u < 1.4; _put(hero, lerpf(-2.3, -0.7, minf(u / 1.4, 1.0)), FACE); _play(hero, "Run" if run else ("Attack" if u < 2.0 else "Idle"))
-				var from := hero.position + Vector3(0.2, 2.0, 0)
-				if run: fx.stone.visible = true; fx.stone.position = from; fx.stone.scale = Vector3.ONE * lerpf(1.0, 3.4, u / 1.4) * 0.8 / float(fx.stone.get_meta("big"))
-				else: fx.stone.scale = Vector3.ONE * 0.8 / float(fx.stone.get_meta("big")); _fly(fx.stone, from, Vector3(1.6, 0.8, 0), (u - 1.4) / 0.35)
+				var from := hero.position + Vector3(0.3, 1.85, 0)
+				if run: fx.stone.visible = true; fx.stone.position = from; fx.stone.scale = Vector3.ONE * lerpf(0.3, 0.85, u / 1.4) / float(fx.stone.get_meta("big"))
+				else: fx.stone.scale = Vector3.ONE * 0.85 / float(fx.stone.get_meta("big")); _fly(fx.stone, from, Vector3(1.6, 0.8, 0), (u - 1.4) / 0.35)
 				_put(f0, 1.7 + clampf((u - 1.75) / 0.2, 0.0, 1.0) * 0.5, left); _play(f0, "idle" if u < 1.75 else "hit"); _burst(fx.hit, Vector3(1.5, 0.9, 0.2), (u - 1.75) / 0.45, 1.2)
 			"dung_vung":  # đứng yên, khiên hiện dần; con thằn lằn đớp vào khiên thì văng ra
 				_put(hero, -0.8, FACE); _play(hero, "Idle")
 				var x := 2.4 if u < 1.0 else (lerpf(2.4, 0.55, (u - 1.0) / 0.45) if u < 1.45 else lerpf(0.55, 1.9, minf((u - 1.45) / 0.3, 1.0)))
 				_put(f0, x, left); _play(f0, "run" if u >= 1.0 and u < 1.3 else ("attack" if u < 1.45 and u >= 1.3 else ("hit" if u >= 1.45 else "idle")))
-				var on := clampf(u / 0.9, 0.0, 1.0); fx.shield.position = Vector3(-0.8, 0.9, 0); fx.shield.scale = Vector3.ONE * (1.15 if on >= 1.0 else 0.6 + 0.4 * on); _fade(fx.shield, 0.0 if u > 1.75 else (0.32 if on >= 1.0 else on * 0.18))
+				var on := clampf(u / 0.9, 0.0, 1.0); fx.shield.position = Vector3(-0.8, 0.9, 0); fx.shield.scale = Vector3.ONE * (1.15 if on >= 1.0 else 0.6 + 0.4 * on); _fade(fx.shield, 0.0 if u > 1.75 else (0.24 if on >= 1.0 else on * 0.14))
 				_burst(fx.hit, Vector3(0.3, 1.0, 0.4), (u - 1.45) / 0.4, 0.8)
 			"no_xac":  # trúng một con, xác nổ lan sang hai con bên
 				_put(hero, -2.1, FACE); _play(hero, "Attack" if u < 0.5 else "Idle"); _fly(fx.stone, Vector3(-1.8, 1.3, 0), Vector3(0.5, 0.5, 0), (u - 0.3) / 0.35)

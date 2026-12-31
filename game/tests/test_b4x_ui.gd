@@ -148,6 +148,7 @@ func _bong() -> void:
 	ok(Rect2(Vector2.ZERO, b.size).encloses(b.box), "bong bóng nằm trong màn")
 	var far := Node3D.new(); tw.add_child(far); far.global_position = p.global_position + Vector3(40, 0, 0); far.add_to_group("noi:xa"); b.clear(); b.put({"who": "xa", "pics": ["warn"]}); await sec(0.5)
 	ok(b.off and Rect2(Vector2.ZERO, b.size).encloses(b.box) and b.box.get_center().x > b.size.x * 0.6 and b.tip.x > b.box.end.x - 1.0, "người nói ngoài khung: nép mép phải, mũi chỉ ra phía đó %s %s" % [b.box, b.tip])
+	ok(b.tip.distance_to(b.tip.clamp(b.box.position, b.box.end)) <= 50.0, "đuôi ngắn, không kéo thành cái gai dài")
 	await sec(Bubble.SEC); ok(b.q.is_empty(), "bong bóng tự tắt")
 
 func _cham_vao(s: Control) -> void:
@@ -156,6 +157,7 @@ func _thoai() -> void:
 	await moi(1); await _xong_man(); await sec(0.3); var done := [0]
 	m._say(Story.moment("open"), func() -> void: done[0] += 1); await get_tree().process_frame; var s := m.open as TurtleTalk
 	ok(s != null and s.light and s.find_child("who", true, false) != null and s.find_child("hint", true, false) != null and s.find_children("*", "Button", true, false).is_empty(), "ngày chuyện: hình lớn, dấu gợi chạm, không nút")
+	ok((m.bub as Bubble).is_in_group("nhan_nha") and get_tree().get_first_node_in_group("thoai") == s, "đang kể chuyện thì bong bóng được bảo vẽ lại để tự ẩn")
 	s._age = 0.05; _cham_vao(s); ok(m.open == s, "chạm dính ngay lúc mở không đóng mất")
 	s._age = 0.2; _cham_vao(s); await get_tree().process_frame; ok(m.open == null and done[0] == 1 and not get_tree().paused, "chạm đâu cũng đóng ngay, game chạy tiếp")
 	m._say([], Callable()); await sec(0.2); ok(m.open == null and not get_tree().paused, "lời rỗng không giữ game đứng")
@@ -289,10 +291,13 @@ func _anh() -> void:
 	giu = true; await moi(1); giu = false; await het_thoai(); await _chup("01_ban_do_luot", 0.5); await _chup("02_ban_do_dang_di", 1.4); (m.open as JourneyMapScreen).skip(); await _chup("03_ban_do_ngay1"); await _xong_man(); var h := m.hud as TurtleHud
 	Notice.q.clear(); tw.banner.emit("Ngày 1", ""); await _chup("04_hud_ngay1_banner", 0.4); await sec(1.0)
 	Progress.s.wallet.wood = 6; tw.story_step.emit({"id": "x", "type": "gather", "target": "wood", "text": "Gom 10 gỗ"}, 0, 3); await _chup("05_hud_viec", 1.0)
-	Notice.say("toast", "Còn thiếu 4 gỗ", "", "info"); await _chup("06_hud_bao", 0.5)
+	h.toast("Còn thiếu 4 gỗ", "info"); await _chup("06_hud_bao", 0.5)
 	Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); await _chup("07_the_net", 1.0); await _chup("07b_the_net_sau", 0.7); Progress.pending_levels = 0; await _xong_man()
 	for q: String in ["da_chay", "dung_vung", "no_xac"]: Traits.take(q)
 	var t := TraitScreen.new(); t.level = 4; t.fresh_id = "choang_lan"; m._show(t); await _chup("08_thay_the"); await _xong_man()
+	Progress.s.level = 4; Progress.pending_levels = 1; m._try_level(); await _chup("08b_canh_the_4_6", 1.2); await _chup("08c_canh_the_4_6_sau", 0.5); Progress.pending_levels = 0; await _xong_man()
+	for q: String in ["choang_lan", "ne_sat", "vet_do"]: Traits.take(q)
+	Progress.s.weapons["spear"] = 1; Progress.s.level = 5; Progress.pending_levels = 1; m._try_level(); await _chup("08d_canh_the_7_8", 1.1); await _chup("08e_canh_the_7_8_sau", 0.5); Progress.pending_levels = 0; await _xong_man()
 	for q: Dictionary in Story.day().steps: Story.mark(String(q.get("mark", "x")))
 	var nt := NightScreen.new(); nt.win = true; nt.day = 1; nt.tw = tw; m._show(nt); await _chup("09_dem_thang"); await _xong_man()
 	var ml := JourneyMapScreen.new(); Progress.s.rua.day = 3; ml.mode = "view"; m._show(ml); await _chup("10_ban_do_ngay3"); await _xong_man()
@@ -304,4 +309,4 @@ func _anh() -> void:
 	var far := Node3D.new(); tw.add_child(far); far.global_position = p.global_position + Vector3(30, 0, 0); far.add_to_group("noi:xa"); (m.bub as Bubble).clear(); (m.bub as Bubble).put({"who": "xa", "pics": ["warn", "heart"]}); await _chup("13e_bong_ngoai_khung", 0.6); tw.at = "back"; tw.process_mode = Node.PROCESS_MODE_INHERIT
 	m.show_screen("hero"); Traits.take("da_chay"); Traits.take("pha_don"); (m.open as KitScreen).rebuild(); await _chup("14_nhan_vat", 1.0); await _xong_man()
 	await moi(2); await _xong_man(); p.global_position = tw.plot_pos("bench") + Vector3(0, 0, 3.0); tw._snap_cam(); await _chup("16_o_dat_vi_sao", 1.6)
-	await moi(2, {"bench": 1}); await _xong_man(); Progress.unlock_weapons(); await sec(0.8); await _xong_man(); Progress.s.wallet.wood = 14; Progress.s.wallet.stone = 9; Data.b4x.on["story"] = false; await down(); Data.b4x.on["story"] = true; await _xong_man(); tw.story_step.emit({"id": "w", "type": "break", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam"}, 0, 5); (m.hud as TurtleHud).goal.age = 13.0; await _chup("17_hud_san_ngay2", 2.0)
+	await moi(2, {"bench": 1}); await _xong_man(); Progress.unlock_weapons(); await sec(0.8); await _xong_man(); Progress.s.wallet.wood = 14; Progress.s.wallet.stone = 9; Data.b4x.on["story"] = false; await down(); Data.b4x.on["story"] = true; await _xong_man(); tw.story_step.emit({"id": "w", "type": "break", "pic": ["wp_spear_1", "hit"], "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam"}, 0, 5); (m.hud as TurtleHud).goal.age = 13.0; await _chup("17_hud_san_ngay2", 2.0)

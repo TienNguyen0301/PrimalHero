@@ -15,7 +15,7 @@ var off := false            # người nói đang ở ngoài khung
 var _side := -1             # chỗ đã chọn, giữ nguyên để khỏi nhảy qua lại
 var _line: Array = []
 
-func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE; set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+func _init() -> void: mouse_filter = Control.MOUSE_FILTER_IGNORE; set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); add_to_group("nhan_nha")
 func put(d: Dictionary) -> void:
 	if d.is_empty() or _line.has(d) or q == d: return
 	if _line.size() < 2: _line.append(d)
@@ -61,6 +61,7 @@ func _place(p: Vector2, w: float, h: float, no: Array[Rect2]) -> Rect2:
 func _draw() -> void:
 	if q.is_empty() or tw == null or tw.cam == null: return
 	var n := tw.speaker(String(q.who)); if n == null: return
+	if not get_tree().get_nodes_in_group("thoai").is_empty(): return  # đang kể chuyện thì không chen thêm hình
 	var k := size / get_viewport_rect().size; var head := n.global_position + Vector3.UP * 2.6; var p := tw.cam.unproject_position(head) * k
 	var view := Rect2(Vector2(12, 12), size - Vector2(24, 220)); var behind := tw.cam.is_position_behind(head)
 	off = behind or not view.has_point(p)
@@ -75,7 +76,7 @@ func _draw() -> void:
 	var dir := (at_ - near); if dir.length() < 1.0: dir = Vector2.DOWN
 	dir = dir.normalized()
 	var edge := near; while box.has_point(edge + dir * 8.0): edge += dir * 8.0
-	tip = at_ if off else edge + dir * minf(46.0, maxf(20.0, edge.distance_to(at_) - 6.0))
+	tip = edge + dir * minf(46.0, maxf(20.0, edge.distance_to(at_) - 6.0))
 	var z := minf(age / 0.22, 1.0); var s := 1.0 + 2.2 * pow(z - 1.0, 3.0) + 1.2 * pow(z - 1.0, 2.0)  # nảy quá một chút rồi về
 	s = lerpf(0.35, 1.0, s)
 	draw_set_transform(tip * (1.0 - s), 0.0, Vector2(s, s))
