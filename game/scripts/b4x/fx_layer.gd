@@ -148,7 +148,11 @@ func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: boo
 		scar(ground, 1.7, Color("#c9a06a", 0.75), 2.0, 2.0); scar(ground, 1.6, Color(DUST, 0.85), 0.0, 0.32)
 		puff(ground + Vector3.UP * 0.12, 10, 3.5, 0.34, 0.34, Color(DUST, 0.75))
 		for i in 4: world.vfx.line(at, (d + d.cross(Vector3.UP) * (i - 1.5) * 0.55).normalized() * 8.0, 0.8, 0.14, 0.14, Color(IVORY, 0.95))
-		shake(0.18)
+		if spear:  # ném nặng phải nặng hơn sỏi mạnh: nứt rộng, đất văng dọc hướng ném, tiếng trầm. Không dừng hình: quay chậm chỉ dành cho hạ trùm
+			scar(ground + d * 0.5, 2.5, Color("#8f6a42", 0.85), 2.0, 2.4); scar(ground, 2.7, Color(DUST, 0.7), 0.0, 0.42); chips(ground + Vector3.UP * 0.2, d, 6, 9.0, 0.32, 2.2, STONE)
+			for i in 6: puff(ground + d * (0.5 + i * 0.45), 2, 1.8, 0.36, 0.4, Color(DUST, 0.7))
+			Audio.sfx("dap_da", 1.0, 0.04); Audio.buzz(26); shake(0.30)
+		else: shake(0.18)
 	else:
 		chips(at, d, 5 if crit else 3, 4.8, 0.23, 0.7, BONE if spear else STONE)
 		scar(ground - d * float(e.def.radius) * 1.5, 0.6, Color(DUST, 0.8), 5.0, 0.6); puff(at - Vector3.UP * 0.2, 4, 2.2, 0.2, 0.18, Color(DUST, 0.8))
