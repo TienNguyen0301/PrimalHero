@@ -306,19 +306,27 @@ func _lure(s: Dictionary, p: Vector3, dt: float) -> void:
 		if was.get(id, -1) == Enemy.St.ATTACK and q.state != Enemy.St.ATTACK and int(_st.get("hit", 0)) != id: misses += 1
 		was[id] = q.state
 		if q.state == Enemy.St.IDLE and q.flat_dist(p) < 12.0: q.home = p; q.alert()  # lỡ chạy xa quá mà quay về: hero lại gần thì đuổi tiếp
-	if misses >= MISSES:
-		var into: String = o.id
-		if o.type == "log":
-			if terrain.drop_log(into): _opened("lure", into)  # hụt đủ ba lần: gỗ tự đổ hẳn
-		else:
-			terrain.shatter(into)
-			for q: Variant in _st.foes:
-				if is_instance_valid(q) and not q.health.dead: q.give_rock(0); q.stagger(2.0)
-			_finish()
+	if misses >= MISSES:  # hụt đủ ba lần: không để kẹt, nhưng phải thấy lý do. Con lợn gồng rồi lao thẳng vào khối
+		var e := _nearest(_st.foes, o.solid[0])
+		if e == null: e = _spawn(kind, _fresh(from, p), int(s.get("rock", 1))); (_st.foes as Array).append(e)
+		e.set_physics_process(false); var at := e.global_position; var c: Vector3 = o.solid[0]; c.y = at.y
+		_st["demo"] = {"e": e, "t": 0.0, "from": at, "to": c + (at - c).normalized() * (_half(o, at - c) + float(e.def.radius)), "rock": c, "last": o.id}
 		return
 	if _alive(_st.foes) == 0:
 		_st["t"] = float(_st.t) + dt
 		if float(_st.t) > 1.5: _st["t"] = 0.0; (_st.foes as Array).append(_spawn(kind, _fresh(from, p), int(s.get("rock", 1))))
+
+static func _half(o: Dictionary, d: Vector3) -> float:  # nửa bề dày của khối theo hướng d
+	var z: Vector3 = o.solid[1]
+	if z.z == 0.0: return z.x * 0.5
+	d = d.normalized().rotated(Vector3.UP, -float(o.solid[2])); return minf(z.x * 0.5 / maxf(absf(d.x), 0.01), z.z * 0.5 / maxf(absf(d.z), 0.01))
+
+func _smash(into: String, e: Enemy) -> void:  # cú lao cuối trúng khối: gỗ đổ, đá nứt đôi
+	e.give_rock(0); _st["hit"] = e.get_instance_id()
+	if String(terrain.find(into).get("type", "")) == "log":
+		if terrain.drop_log(into): _opened("lure", into)
+	else:
+		terrain.shatter(into); _finish()
 
 func _demo(dt: float) -> void:  # cú húc hụt đầu tiên: gồng, lao vào đá nhỏ, choáng. Xem là hiểu "húc vào vật cứng thì nó choáng"
 	var d: Dictionary = _st.demo; var v: Variant = d.e
@@ -330,13 +338,15 @@ func _demo(dt: float) -> void:  # cú húc hụt đầu tiên: gồng, lao vào 
 		e.global_position = from + Vector3(sin(t * 50.0) * 0.06, 0, 0)
 		if Engine.get_physics_frames() % 10 == 0: tw.vfx.burst(from - (to - from).normalized(), Color("#d8c8a0"), 6, 2.5)
 		return
-	if t < 1.35:
-		e.play("run", 1.6); e.global_position = from.lerp(to, (t - 0.8) / 0.55)
+	var run := maxf(0.55, from.distance_to(to) / 17.0)
+	if t < 0.8 + run:
+		e.play("run", 1.6); e.global_position = from.lerp(to, (t - 0.8) / run)
 		if Engine.get_physics_frames() % 4 == 0: tw.vfx.burst(e.global_position, Color("#d8c8a0"), 4, 2.0)
 		return
 	e.global_position = to; e.set_physics_process(true); _st.erase("demo")
 	var at: Vector3 = d.rock; Juice.crash(e, at.lerp(to, 0.5) + Vector3.UP * 0.8); e.stagger(2.6)
 	tw.vfx.burst(at + Vector3.UP * 0.8, Color("#e8dcc4"), 20, 5.0); tw.vfx.ring(at, 1.6, Color("#e8dcc4")); tw.shake(0.3); Audio.sfx("vo_da", 0.9); Audio.buzz(40)
+	if d.has("last"): _smash(String(d.last), e)
 
 static func _fresh(from: Array, p: Vector3) -> Vector3:  # con mới chạy ra từ chỗ xa hero nhất
 	var best: Vector3 = from[0]

@@ -98,8 +98,10 @@ func _hut1() -> void:
 	l[0].health.hold = false; l[0].health.plate = 1.0; l[0].health.hit(99999, 1.0, 1.0, false); await sec(2.0)
 	ok(buoc() == "lon" and foes().size() == 1, "giết lợn trước khi húc: có con khác chạy ra")
 	var e: Enemy = foes()[0]; e.set_physics_process(false); await _truot(e); ok(buoc() == "lon", "hụt lần 2 vẫn còn")
-	await _truot(e); await sec(0.3)
-	ok(buoc() == "am" and e.rock == 0 and tw.terrain.find("boulder").is_empty() and tw.story.ember.visible, "hụt đủ 3 lần: đá tự nứt, mảnh ấm vẫn lộ ra (%s)" % buoc())
+	await _truot(e); await get_tree().physics_frame; await get_tree().physics_frame
+	ok(buoc() == "lon" and not tw.terrain.find("boulder").is_empty() and tw.story._st.has("demo"), "hụt đủ 3 lần: đá chưa vỡ ngay, con lợn gồng để lao vào đá")
+	await sec(2.6)
+	ok(buoc() == "am" and e.rock == 0 and tw.terrain.find("boulder").is_empty() and tw.story.ember.visible, "cú lao cuối trúng đá: đá nứt đôi, lộ mảnh ấm (%s)" % buoc())
 
 func _bo_qua_da() -> void:  # mảnh ấm chỉ có sau khi đá nứt: đứng cạnh đá nguyên không tính
 	await ngay(1)
@@ -237,7 +239,7 @@ func _hut3() -> void:
 	await ngay(3)
 	var l := await _goi_lon()
 	for k in 3: await _truot(l[0])
-	await sec(1.2); ok(Story.flag("cau") and tw.terrain.find("log").is_empty(), "hụt 3 lần ở suối: gỗ tự đổ, không kẹt")
+	await sec(3.6); ok(Story.flag("cau") and tw.terrain.find("log").is_empty(), "hụt 3 lần ở suối: con lợn lao vào gỗ, gỗ đổ, không kẹt")
 
 func _vong3() -> void:
 	await ngay(3)
