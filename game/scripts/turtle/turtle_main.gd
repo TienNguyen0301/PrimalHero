@@ -35,7 +35,8 @@ func _moment(dt: float) -> void:  # chỉ mở lúc không đánh và không gi�
 		if not p.is_empty(): bub.put(p)
 		return
 	if not free or _due_t < 0.35: return
-	var l := Story.moment(_due); _due = ""; _say(l, Callable())
+	var l := Story.moment(_due); _due = ""
+	if not l.is_empty(): _say(l, Callable())  # đã sang ngày khác thì lời này hết chỗ, bỏ luôn
 
 var _hold := false   # giữ hàng đợi một lúc để màn của mình chen lên trước thoại sáng
 var _poll: float = 0.0
