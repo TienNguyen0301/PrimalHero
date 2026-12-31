@@ -4,6 +4,7 @@ extends Node3D
 static var _next: int = 1
 static var next: Dictionary = {}  # B4X: phần thưởng thế đánh cho phát sắp bắn (Stance.take), fire() nhận rồi xoá
 var boost: float = 1.0  # nhân sát thương của phát này
+const HEAVY_SIDE := 1.3
 var _pin: float = 0.0
 var _heavy: bool = false  # ném nặng: chạm đất, tường thì báo cho chuyện
 var active: bool = false
@@ -233,7 +234,8 @@ func _strike(e: Enemy, d: Dictionary, mult: float, crit: bool) -> void:
 	if _hit.has(e.get_instance_id()):
 		return
 	_hit[e.get_instance_id()] = true
-	mult *= boost * Traits.damage_mult(world)
+	var manh := boost if not _heavy or e == _follow or _follow == null and _hit.size() == 1 else minf(boost, HEAVY_SIDE)  # ném nặng: chỉ con giữa tâm ăn trọn, để Lao không áp đảo khi đánh đàn
+	mult *= manh * Traits.damage_mult(world)
 	var ngam := Progress.weapon_mult(weapon) if d.has("fam") else 1.0  # cháy, độc ngấm theo đúng hệ số sát thương của vũ khí này
 	if d.has("also"): e.health.status.apply(d.also, ngam)
 	var gong := e.state == Enemy.St.WINDUP  # nhìn trước khi đánh: đòn này có thể huỷ cú gồng

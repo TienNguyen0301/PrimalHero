@@ -168,23 +168,6 @@ func _aim_wall() -> void:  # không có quái mà đứng yên gần tường n�
 	if p == NO_WALL: return
 	_wall = p; _free = true; player.face(p); _begin(id, null)
 
-func skill_ground() -> void:  # Sỏi khổng lồ, Rừng lao chạm đất cũng là đòn mạnh. Tạm tính chỗ rơi ở đây, đúng ra skill_fx gọi
-	var st: Variant = world.get("story")
-	if st == null or player.health.dead or not Progress.skill_id() in ["boulder", "javelins"]: return
-	var d := Progress.skill_def(); var r := float(d.radius) if Progress.skill_id() == "boulder" else 2.0
-	var foes := world.enemies_in(player.global_position, float(d.use)); var p := Vector3.ZERO
-	if foes.is_empty():
-		p = _break_at(float(d.use))
-		if p == NO_WALL: p = player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 3.0
-	else:
-		var top := 0
-		for e in foes:
-			var g := world.enemies_in(e.global_position, r * 0.8)
-			if g.size() <= top: continue
-			top = g.size(); p = Vector3.ZERO
-			for q in g: p += q.global_position / g.size()
-	var tw: Tween = st.create_tween(); tw.tween_interval(0.45); tw.tween_callback(st.on_strong_hit.bind(Vector3(p.x, 0, p.z), r))
-
 func _nets(dt: float, mv: bool) -> void:  # thế đánh và các thẻ cần nhìn từng nhịp
 	Stance.step(mv, dt)
 	if Stance.kind() != "": Juice.ready(player, Stance.kind(), Stance.k())

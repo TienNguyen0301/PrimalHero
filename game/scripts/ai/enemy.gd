@@ -178,10 +178,10 @@ func _turn(d: Vector3, dt: float, k: float = 8.0) -> void:
 
 func _physics_process(dt: float) -> void:
 	if _flash > 0.0:
-		var soft := Juice.on()  # đòn đọc được: chớp nhạt và ngắn hơn, không thành mảng trắng
+		var soft := B4x.on("juice")  # đòn đọc được: chớp ngắn hơn; màu và độ nhạt do Juice.calm lo
 		_flash = maxf(0.0, _flash - dt * (11.0 if soft else 7.0))
 		for m in _mats:
-			m.set_shader_parameter("flash", _flash * (0.18 if soft else 0.55))
+			m.set_shader_parameter("flash", _flash * 0.55)
 	if _sum > 0:
 		_sum_t -= dt
 		if _sum_t <= 0.0:

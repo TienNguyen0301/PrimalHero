@@ -84,7 +84,6 @@ func _cu() -> void:
 	ok(e.rock == 0 and e.health.plate == 1.0 and not e.staggered() and e.health.stun_k == 1.0, "bản lưu cũ: không giáp đá, không choáng")
 	var l := await _mat_mau(e, 2.5); ok(l.size() >= 2 and l.all(func(x: int) -> bool: return x == l[0]) and l[0] < 45 and story.hits.is_empty(), "bản lưu cũ: lao đứng yên vẫn đau như thường, không báo chuyện: %s" % [l])
 	await _don(); _bia("wild_boar", O + Vector3(6, 0, 0)); _bia("wild_boar", O + Vector3(-6, 0, 0)); p.skill_left = 0.0; await sec(0.1); ok(p.skill_left > 5.0, "bản lưu cũ: hai con trong tầm là tung kỹ năng ngay, không chờ")
-	await sec(1.0); ok(story.hits.is_empty(), "bản lưu cũ: kỹ năng không gọi chuyện")
 	await _don(); var a := _bia("baby_lizard", O + Vector3(0, 0, -5), 1); var b := _bia("baby_lizard", O + Vector3(1.0, 0, -5), 40); a.health.hit(10, 1, 1, false); ok(b.health.hp == 40, "bản lưu cũ: hạ con nào không nổ xác")
 	var boar := _con("wild_boar", O + Vector3(0, 0, -4)); await get_tree().physics_frame; boar.health.hit(1, 1, 1, false); await sec(0.02); ok(boar._mats[0].get_shader_parameter("flash") > 0.4, "bản lưu cũ: chớp trắng như cũ")
 
@@ -175,8 +174,6 @@ func _tuong() -> void:
 	await _don(); _cam("sling"); story.step = {"type": "break", "at": [tg.x, tg.z]}; await sec(1.5); ok(story.hits.is_empty(), "cầm Ná không ném vào tường")
 	await _don(); _cam("sling"); _bia("stone_rhino", tg); p.skill_left = 0.0; ok(p.use_skill(), "tung Sỏi khổng lồ"); await sec(1.3)
 	ok(story.hits.size() == 1 and story.hits[0][0].distance_to(tg) < 1.0 and story.hits[0][1] > 2.0, "Sỏi khổng lồ chạm đất cũng báo chuyện, đúng chỗ đàn quái")
-	await _don(); _cam("spear"); p.combat.set_physics_process(false); story.step = {"type": "break", "at": [tg.x, tg.z]}; p.skill_left = 0.0; p.use_skill(); await sec(1.3); p.combat.set_physics_process(true)
-	ok(story.hits.size() == 1 and story.hits[0][0].distance_to(tg) < 0.1, "Rừng lao không có quái thì rơi vào tường của bước đang làm")
 
 # --- giáp đá ---
 func _giap() -> void:
@@ -290,7 +287,8 @@ func _ky_nang() -> void:
 
 func _hinh() -> void:
 	await _don(); p.combat.set_physics_process(false); var e := _con("rock_lizard", O + Vector3(0, 0, -5)); e.health.hit(1, 1, 1, false); await get_tree().physics_frame; await get_tree().physics_frame
-	var f: float = e._mats[0].get_shader_parameter("flash"); ok(f > 0.0 and f < 0.2, "chớp trúng đòn nhạt còn khoảng một phần ba (%.2f)" % f); p.combat.set_physics_process(true)
+	var f: float = e._mats[0].get_shader_parameter("flash"); for k in 5: await get_tree().physics_frame
+	ok(f > 0.0 and float(e._mats[0].get_shader_parameter("flash")) == 0.0, "chớp trúng đòn tắt trong 7 nhịp, bản cũ mất 9 (%.2f)" % f); p.combat.set_physics_process(true)
 
 # --- cân bằng ---
 func _50() -> void:
