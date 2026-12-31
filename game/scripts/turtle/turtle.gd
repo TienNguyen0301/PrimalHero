@@ -55,7 +55,9 @@ func _limb(sk: Skeleton3D, id: String, xf: Transform3D, ramp: Array, ax: Vector3
 			var I: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 			for i in range(0, I.size(), 3): var q := I[i]; I[i] = I[i + 1]; I[i + 1] = q
 			a[Mesh.ARRAY_INDEX] = I
-		a[Mesh.ARRAY_VERTEX] = V; a[Mesh.ARRAY_NORMAL] = N; a[Mesh.ARRAY_TANGENT] = null; a[Mesh.ARRAY_BONES] = B; a[Mesh.ARRAY_WEIGHTS] = W; var am := ArrayMesh.new(); am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); am.surface_set_material(0, src.mesh.surface_get_material(0)); _cut[key] = am; g.free()
+		var U2 := PackedVector2Array(); U2.resize(V.size())
+		for i in V.size(): U2[i] = Vector2(V[i].x, V[i].y)  # chỗ lúc đứng yên: lớp sương vẽ mí mắt theo đây
+		a[Mesh.ARRAY_TEX_UV2] = U2; a[Mesh.ARRAY_VERTEX] = V; a[Mesh.ARRAY_NORMAL] = N; a[Mesh.ARRAY_TANGENT] = null; a[Mesh.ARRAY_BONES] = B; a[Mesh.ARRAY_WEIGHTS] = W; var am := ArrayMesh.new(); am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); am.surface_set_material(0, src.mesh.surface_get_material(0)); _cut[key] = am; g.free()
 	var mi := MeshInstance3D.new(); mi.mesh = _cut[key]; mi.name = key + "_part"; sk.add_child(mi); mi.skin = sk.create_skin_from_rest_transforms(); mi.skeleton = NodePath("..")
 	for q in Toon.apply(mi, true, 0.0): q.set_shader_parameter("out_k", Vector3(0.98, 0.96, 0.94)); _parts.append(q)
 var _parts: Array[ShaderMaterial] = []
@@ -69,6 +71,29 @@ func look(id: String) -> void:  # kiểu mai mua ở cửa hàng: "" là mai g�
 	_skin = id
 	for m in _mats:
 		m.set_shader_parameter("tex", _tex[0] if id == "" else load("res://assets/models/creatures/skins/turtle_%s.jpg" % id)); m.set_shader_parameter("glow", _tex[1] if id == "" else load("res://assets/models/creatures/skins/turtle_%s_glow.jpg" % id))
+
+# ---- B4X: Cụ lạnh (BeastMood điều khiển; không ai gọi thì y như cũ) ----
+var frost: ShaderMaterial        # lớp sương phủ thêm trên model
+var pose: HeadPose               # gục đầu, ngoái lại
+func set_frost(m: ShaderMaterial) -> void:
+	frost = m; m.set_shader_parameter("hide", 1.0 if _faded else 0.0)
+	for q: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false): q.material_overlay = m
+func head_pose() -> HeadPose:
+	if pose == null: pose = HeadPose.new(); (model.find_children("*", "Skeleton3D", true, false)[0] as Node).add_child(pose)
+	return pose
+func mouth() -> Vector3:  # chỗ thở khói, theo đúng đầu đang gục hay ngoái
+	var sk: Skeleton3D = neck.get_skeleton(); var h := sk.get_bone_global_pose(sk.find_bone("Head"))
+	return sk.global_transform * (h.origin + (h.basis * sk.get_bone_global_rest(sk.find_bone("Head")).basis.inverse()) * Vector3(0, -0.5, 2.7))
+class HeadPose extends SkeletonModifier3D:
+	var pitch: float = 0.0   # dương là gục xuống
+	var yaw: float = 0.0
+	func _process_modification() -> void:
+		var sk := get_skeleton()
+		if sk == null: return
+		for b: String in ["Neck", "Head"]:
+			var i := sk.find_bone(b)
+			if i >= 0:
+				var g := sk.get_bone_global_pose(i); g.basis = Basis(Vector3.UP, yaw * 0.5) * Basis(Vector3.RIGHT, pitch * 0.5) * g.basis; sk.set_bone_global_pose(i, g)
 
 func gaze(p: Vector3, t: float = 0.0) -> void:  # quay đầu nhìn về một chỗ; t giây thì giữ nguyên không đổi mục tiêu
 	if _gz > 0.0 and t <= 0.0: return
@@ -106,5 +131,6 @@ func fade(on: bool) -> void:  # đang che hero thì vẽ lấm chấm
 	if on == _faded:
 		return
 	_faded = on; deck.visible = not on
+	if frost: frost.set_shader_parameter("hide", 1.0 if on else 0.0)
 	for m: ShaderMaterial in _mats + _parts:
 		m.shader = preload("res://assets/shaders/toon_fade.gdshader") if on else preload("res://assets/shaders/toon.gdshader")
