@@ -41,6 +41,12 @@ var _stun: float = 0.0   # khựng lại một nhịp ngắn
 var _fling: Vector3 = Vector3.ZERO  # văng đi khi chết
 var _base: float = 1.0
 var _brood: int = 0  # đã gọi con mấy lần
+# --- B4X: giáp đá và choáng (chủ: Combat) ---
+signal crashed(col: Object, p: Vector3)  # con húc đâm vào vật cứng
+var rock: int = 0  # số lớp giáp đá, 0 là không có
+func give_rock(n: int) -> void: rock = n
+func stagger(_sec: float) -> void: pass
+func staggered() -> bool: return false
 
 func setup(k: String, w: World, p: Vector3) -> void:
 	kind = k; world = w; def = Data.enemy(k); home = p; position = p

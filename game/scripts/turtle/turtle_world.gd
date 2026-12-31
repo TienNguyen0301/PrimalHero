@@ -17,6 +17,9 @@ signal nest_found
 signal trader_found             # tới quầy lái buôn
 signal ask_hunter
 signal meet_beast(b: String)   # đã mở con mới mà chưa gặp: bản lưu cũ, hoặc tắt game giữa chừng
+signal story_step(step: Dictionary, idx: int, total: int)  # B4X: bước mới của chuyện hôm nay, {} khi hết việc
+signal story_done(id: String)
+signal rumble(k: float)        # đất rung
 signal ask_lay                 # sáng đầu trên lưng con mới: mời đổi chỗ nhà miễn phí
 var cyc: DayCycle
 var bag: Dictionary = {"wood": 0, "stone": 0}
@@ -251,6 +254,8 @@ func _build_hunt() -> void:
 	if not (def.get("hazard", {}) as Dictionary).is_empty(): hazard = Hazard.new(); hazard.tw = self; hazard.d = def.hazard; hunt.add_child(hazard)
 	var pl: Dictionary = {} if def.has("prep") else HuntPoi.plan(def, Tribe.day(), String(Tribe.d().route))  # lượt chuẩn bị đánh trùm không có mục tiêu
 	if not pl.is_empty(): poi = HuntPoi.new(); hunt.add_child(poi); poi.done.connect(func(k: String, _id: String) -> void: count("poi", k, 1)); poi.setup(self, b, pl)
+var story: StoryDay  # B4X: chuyện của ngày đang diễn, null khi không có
+func in_fight() -> bool: return at == "back" and cyc.phase == DayCycle.P.NIGHT or enemies.any(func(e: Enemy) -> bool: return not e.health.dead and e.state != Enemy.St.IDLE and e.flat_dist(player.global_position) < 12.0)
 var poi: HuntPoi  # mục tiêu của ngày trên bản đồ săn, null khi không có
 
 func _person(parent: Node3D, p: Vector3, who: String) -> Dictionary:
