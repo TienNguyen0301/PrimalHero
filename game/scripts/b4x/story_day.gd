@@ -7,7 +7,7 @@ extends Node3D
 ## "pass": [a, b, c]: hero đã ở phía a·x + b·z > c (đi lối khác tới nơi) thì bỏ qua bước, KHÔNG đặt cờ.
 const MISSES := 3          # lợn húc hụt chừng này lần thì gỗ tự đổ, đá tự vỡ
 const POINT := ["ambush", "reach", "pick"]  # bước có chỗ đứng rõ: tới chỗ của bước sau thì các bước trước coi như đã bỏ qua
-const SCENE := {"rumble": 2.4, "shadow": 3.4, "cry": 2.2}
+const SCENE := {"rumble": 2.4, "shadow": 3.6, "cry": 2.2, "stampede": 3.4}
 
 var tw: TurtleWorld
 var terrain: Terrain
@@ -89,6 +89,19 @@ static func _nearest(l: Array, p: Vector3) -> Enemy:
 static func _alive(l: Array) -> int:
 	return l.filter(func(q: Variant) -> bool: return is_instance_valid(q) and not (q as Enemy).health.dead).size()
 
+## Quái của bước đã xong hay bị bỏ qua: rơi giáp đá, quay về chỗ cũ, không bám theo mãi.
+func _retire(l: Array) -> void:
+	for q: Variant in l:
+		if not is_instance_valid(q) or (q as Enemy).health.dead: continue
+		var e: Enemy = q
+		if e.rock > 0:
+			e.rock = 0; e.health.plate = 1.0; e.health.hold = false
+			for r: Node3D in e._plates: r.queue_free()
+			e._plates.clear(); tw.vfx.burst(e.global_position + Vector3.UP * e.mid, Color("#8d8a8e"), 12, 4.0)
+		e.def = e.def.duplicate(); e.def["aggro"] = 0.0; e.set_meta("retired", true)
+		e.home = e.get_meta("from", e.global_position); e._roam = e.home
+		if e.state != Enemy.St.ATTACK: e._go(Enemy.St.IDLE, 0.5)
+
 # ---------------- chạy chuỗi ----------------
 func tick(dt: float, p: Vector3) -> void:
 	if tw.player.health.dead: return
@@ -119,14 +132,15 @@ func _enter() -> void:
 	_started = idx; _st = {}; misses = 0; tw.story_step.emit(now(), idx, steps.size())
 
 func _finish() -> void:  # bước làm xong: đặt cờ, nói câu của bước, sang bước kế
-	var s := now()
+	var s := now(); _retire(_st.get("foes", []))
+	if s.get("learn", false): Progress.add_xp(maxi(0, Progress.xp_need() - int(Progress.s.xp)))  # nhịp thẻ nét: xong bước này là lên đúng một cấp
 	if s.has("mark"): Story.mark(String(s.mark))
 	if s.has("say"): _say(String(s.say))
 	idx += 1; tw.story_done.emit(String(s.id))
 	if done(): tw.story_step.emit({}, idx, steps.size())
 
 func _jump(to: int) -> void:  # bỏ qua: không cờ, không lời
-	look = Vector3.INF; idx = to
+	_retire(_st.get("foes", [])); look = Vector3.INF; idx = to
 	if done(): tw.story_step.emit({}, idx, steps.size())
 
 func _skip(p: Vector3) -> bool:
@@ -159,7 +173,7 @@ func _after() -> void:  # hết việc: nhiều nhất một tốp nhỏ, nếu 
 
 # ---------------- quái của chuyện ----------------
 func _spawn(kind: String, p: Vector3, rock: int = 0, wake: bool = true) -> Enemy:
-	var e := tw.spawn(kind, p)
+	var e := tw.spawn(kind, p); e.set_meta("from", p)
 	if rock > 0: e.give_rock(rock)
 	tw.vfx.burst(p + Vector3.UP * 0.4, Color("#d8c8a0"), 10, 4.0)
 	if wake: e.home = tw.player.global_position; e.alert()
@@ -182,9 +196,16 @@ func _on_crash(col: Object, p: Vector3, e: Enemy) -> void:
 		"wall":
 			if terrain.break_wall(id): _opened("break", id)
 		"log":
-			if terrain.drop_log(id): _opened("lure", id)
+			_push_log(id)
 		"boulder":
 			if mine: _finish()
+
+func _push_log(id: String) -> void:  # gỗ mục cần hai cú: cú đầu nghiêng và nứt, cú hai mới đổ
+	var k := terrain.hit_log(id)
+	if k == 2: _opened("lure", id)
+	elif k == 1:
+		var s := now()
+		if s.has("say_hit"): _say(String(s.say_hit))
 
 func on_strong_hit(p: Vector3, r: float) -> void:  # Combat gọi khi lao nặng, Sỏi khổng lồ chạm đất hay tường
 	if terrain == null: return
@@ -244,7 +265,7 @@ func _lure(s: Dictionary, p: Vector3, dt: float) -> void:
 	if misses >= MISSES:
 		var into: String = o.id
 		if o.type == "log":
-			if terrain.drop_log(into): _opened("lure", into)
+			if terrain.drop_log(into): _opened("lure", into)  # hụt đủ ba lần: gỗ tự đổ hẳn
 		else:
 			terrain.shatter(into)
 			for q: Variant in _st.foes:
@@ -292,12 +313,26 @@ func _scene(s: Dictionary, p: Vector3, dt: float) -> void:
 		"rumble": _rumble(t, p)
 		"shadow": _shadow(s, t)
 		"cry": _cry(s, t, p)
+		"stampede": _stampede(t, p)
 	if t >= float(SCENE.get(k, 1.0)):
 		look = Vector3.INF; _finish()
 
 func _beat(n: int) -> bool:  # việc thứ n của cảnh, mỗi việc một lần
 	if int(_st.beat) > n: return false
 	_st["beat"] = n + 1; return true
+
+func _stampede(t: float, p: Vector3) -> void:  # đàn thú nhỏ chạy tán loạn ngang qua hero: chỉ để nhìn, không đánh được
+	for w in 3:
+		if t < w * 0.55 or not _beat(w): continue
+		Audio.sfx("canh_bao_bo", 0.7); tw.shake(0.12)
+		if w == 0: _birds(p)
+		for i in 5:
+			var n := Node3D.new(); add_child(n); var m: Node3D = Data.model("creatures", "enemy_wild_monkey" if (i + w) % 3 == 0 else "enemy_rock_lizard").instantiate(); n.add_child(m); Toon.apply(m, false, 0.9, false); n.scale = Vector3.ONE * _rng.randf_range(0.55, 0.8)
+			var a := p + Vector3(9.0 + _rng.randf_range(0, 3), 0, -5.5 + i * 2.1 + _rng.randf_range(-0.5, 0.5)); var b := a + Vector3(-20.0, 0, _rng.randf_range(-1.0, 3.0))
+			n.position = a; m.rotation.y = atan2(b.x - a.x, b.z - a.z)
+			var ap := Toon.anim(m)
+			if ap and ap.has_animation("run"): Toon.loops(ap, ["run"]); ap.play("run"); ap.speed_scale = 1.7
+			var tn := n.create_tween(); tn.tween_interval(i * 0.07); tn.tween_property(n, "position", b, _rng.randf_range(1.8, 2.3)); tn.tween_callback(n.queue_free)
 
 func _rumble(t: float, p: Vector3) -> void:  # đất rung, chim bay, bụi đá từ sườn xa: chưa thấy gì
 	if _beat(0): tw.rumble.emit(0.5); tw.shake(0.3); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.buzz(60); _birds(p)
@@ -316,22 +351,30 @@ func _birds(p: Vector3) -> void:
 		if ap: Toon.loops(ap, ["fly"]); ap.play("fly"); ap.speed_scale = 1.6
 		var tn := b.create_tween(); tn.tween_interval(i * 0.09); tn.tween_property(b, "position", to, 1.5).set_trans(Tween.TRANS_SINE); tn.tween_callback(b.queue_free)
 
-func _shadow(s: Dictionary, t: float) -> void:  # bóng thú có sừng trên gờ đá: máy quay lướt tới, nó rống rồi quay đi
+func _shadow(s: Dictionary, t: float) -> void:  # bóng thú có sừng đứng xa trên gờ: máy quay lướt tới, mắt và hoa văn ngọc sáng một nhịp, nó rống rồi quay đi
 	var m: Node3D = _marks.get(s.id)
 	if m == null: return
-	if _beat(0): m.visible = true; look = Vector3(m.position.x, 0, m.position.z + 2.5); tw.vfx.ring(Vector3(m.position.x, 0, m.position.z + 2.0), 3.0, Color("#3a2a44"))
-	if t >= 1.1 and _beat(1):
-		Audio.sfx("boss_xuat_hien", 1.0, 0.0); tw.shake(0.45); Audio.buzz(80); tw.rumble.emit(0.7); tw.vfx.ring(Vector3(m.position.x, 0, m.position.z + 2.0), 7.0, Color("#ff7a4a"))
-		var tn := m.create_tween(); tn.tween_property(m, "rotation:x", -0.22, 0.25); tn.tween_property(m, "rotation:x", 0.0, 0.35)
+	var at := Vector3(m.position.x, 0, m.position.z)
+	if _beat(0): m.visible = true; look = at + Vector3(0, 0, float(s.get("back", 8.0))); tw.vfx.ring(at + Vector3(0, 0, 2.2), 2.5, Color("#3a2a44"))
+	if t >= 1.2 and _beat(1):
+		Audio.sfx("boss_xuat_hien", 1.0, 0.0); tw.shake(0.45); Audio.buzz(80); tw.rumble.emit(0.7); tw.vfx.ring(at + Vector3(0, 0, 2.2), 6.0, Color("#ff7a4a"))
+		var tn := m.create_tween(); tn.tween_method(func(k: float) -> void: _lit(m, k), 0.0, 1.0, 0.3); tn.tween_interval(0.5); tn.tween_method(func(k: float) -> void: _lit(m, k), 1.0, 0.15, 0.4)
 		var ap: AnimationPlayer = m.get_meta("ap")
-		if ap:
-			for c: String in ["roar", "windup", "attack"]:
-				if ap.has_animation(c): ap.play(c, 0.15); break
-	if t >= 2.2 and _beat(2):
-		look = Vector3.INF
+		if ap and ap.has_animation("stomp"): ap.play("stomp", 0.15)
+	if t >= 2.4 and _beat(2):
+		look = Vector3.INF; _lit(m, 0.0)
 		var tn := m.create_tween(); tn.tween_property(m, "rotation:y", PI, 0.45).set_trans(Tween.TRANS_SINE); tn.tween_property(m, "position", m.position + Vector3(0, -3.6, -5.0), 1.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN); tn.tween_callback(func() -> void: m.visible = false)
 		var ap: AnimationPlayer = m.get_meta("ap")
 		if ap and ap.has_animation("walk"): Toon.loops(ap, ["walk"]); ap.play("walk", 0.2)
+
+static func _lit(m: Node3D, k: float) -> void:  # k 0..1: mắt và hoa văn ngọc sáng lên
+	for q: ShaderMaterial in m.get_meta("mats"): q.set_shader_parameter("glow_k", lerpf(1.0, 5.0, k))
+	for q: Sprite3D in m.get_meta("eyes"): q.modulate.a = k
+
+static func _halo(parent: Node3D, col: Color, size: float, p: Vector3, over: bool) -> Sprite3D:  # quầng sáng tròn: nền ngược sáng sau lưng, hoặc đốm mắt
+	var g := GradientTexture2D.new(); g.width = 64; g.height = 64; g.fill = GradientTexture2D.FILL_RADIAL; g.fill_from = Vector2(0.5, 0.5); g.fill_to = Vector2(0.5, 0.0)
+	var gr := Gradient.new(); gr.set_color(0, col); gr.set_color(1, Color(col, 0.0)); g.gradient = gr
+	var o := Sprite3D.new(); o.texture = g; o.billboard = BaseMaterial3D.BILLBOARD_ENABLED; o.pixel_size = size / 64.0; o.position = p; o.no_depth_test = over; o.render_priority = 5 if over else -1; parent.add_child(o); return o
 
 func _cry(s: Dictionary, t: float, p: Vector3) -> void:  # tiếng kêu cứu: dấu chỉ hướng nhấp nháy về phía đó
 	var to := _v(s.at) - p; to.y = 0.0; var d := to.normalized()
@@ -364,9 +407,28 @@ func _prop(s: Dictionary, z: TurtleZones) -> void:
 	match String(s.get("look", "")):
 		"track": _tracks(s, z)
 		"horn": _marks[s.id] = horn(self, _v(s.at), 1.7); z.keep(_v(s.at), 2.5)
+		"bag": _marks[s.id] = _bag(_v(s.at)); z.keep(_v(s.at), 2.0)
+		"broken": _broken_trees(_v(s.at), z)
 	if String(s.get("scene", "")) == "shadow": _marks[s.id] = _beast(s)
 	if String(s.get("scene", "")) == "cry":
 		var m := Sprite3D.new(); m.texture = Data.icon("warn"); m.billboard = BaseMaterial3D.BILLBOARD_ENABLED; m.no_depth_test = true; m.render_priority = 6; m.pixel_size = 1.5 / maxf(1.0, m.texture.get_width()); m.visible = false; add_child(m); _marks[s.id] = m
+
+func _bag(p: Vector3) -> Node3D:  # túi vải đỏ của Bụp bỏ lại, lông chim cắm trên nắp
+	var o := Node3D.new(); add_child(o); o.position = p
+	var body := SphereMesh.new(); body.radius = 0.45; body.height = 0.7; body.radial_segments = 10; body.rings = 5
+	var red := Toon.make(null, 0.0); red.set_shader_parameter("tex", Terrain._tex(Color("#d8503c"), 0.04, 0.07))
+	Terrain._mesh(o, body, red, true).position = Vector3(0, 0.3, 0)
+	Terrain._box(o, Terrain._mat("wood_end"), Vector3(0.55, 0.14, 0.4), Vector3(0, 0.62, 0), 0.3)
+	Terrain._box(o, Terrain._mat("wood"), Vector3(0.95, 0.07, 0.1), Vector3(0.3, 0.08, 0.4), -0.6)
+	Terrain._box(o, Terrain._mat("wall"), Vector3(0.14, 0.7, 0.04), Vector3(-0.18, 0.95, 0), 0.4, 0.45)
+	_halo(o, Color(1.0, 0.85, 0.35, 0.55), 2.6, Vector3(0, 0.45, 0), false)
+	return o
+
+func _broken_trees(p: Vector3, z: TurtleZones) -> void:  # cây đổ rạp một hàng: có thứ rất to vừa đi qua
+	for i in 4:
+		var n: Node3D = Data.model("env", "env_hollow_log").instantiate(); add_child(n); Toon.apply(n, false, 0.8, true, Color(1.05, 0.95, 0.85))
+		var q := p + Vector3(-3.0 + i * 1.9, 0.0, -2.2 - (i % 2) * 1.1); n.position = q; n.rotation.y = 1.1 + i * 0.25; n.scale = Vector3(1.25, 0.8, 0.8); z.keep(q, 2.0)
+		var leaf: Node3D = Data.model("env", "env_fern_cluster").instantiate(); add_child(leaf); Toon.apply(leaf, false, 0.8, false); leaf.position = q + Vector3(1.6, 0, -0.6); leaf.scale = Vector3.ONE * 1.3
 
 func _tracks(s: Dictionary, z: TurtleZones) -> void:  # vết móng to in xuống đất, hai ngón, đi thành hàng tới chỗ kế
 	var at := _v(s.at); var to := _v(s.to); var d := (to - at).normalized(); var side := Vector3(-d.z, 0, d.x); var sc := float(s.get("size", 1.0))
@@ -408,11 +470,18 @@ static func horn(parent: Node3D, p: Vector3, sc: float) -> Node3D:  # mảnh s�
 	var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = m; o.add_child(mi)
 	return o
 
-func _beast(s: Dictionary) -> Node3D:  # bóng Vua Sừng Đá: model trùm sẵn có, tô tối
+func _beast(s: Dictionary) -> Node3D:  # bóng Vua Sừng Đá: model trùm sẵn có, tô tối, ngả người ra sau cho máy quay từ trên nhìn vẫn thấy đứng thẳng
 	var o := Node3D.new(); add_child(o); o.position = Vector3(float(s.at[0]), float(s.get("y", 2.4)), float(s.at[1]))
-	var d := Data.enemy("stonehorn_king"); var m: Node3D = Data.model("creatures", d.model).instantiate(); o.add_child(m); m.scale = Vector3.ONE * float(d.get("scale", 1.0)) * float(s.get("sc", 1.15))
-	for q in Toon.apply(m, true, 0.0): q.set_shader_parameter("tint", Color(0.13, 0.10, 0.17)); q.set_shader_parameter("rim", 0.55); q.set_shader_parameter("glow_k", 0.9)
+	_halo(o, Color(1.0, 0.62, 0.30, 0.75), 9.0, Vector3(0, 1.6, -2.2), false)
+	var tilt := Node3D.new(); o.add_child(tilt); tilt.rotation.x = -float(s.get("lean", 0.5))
+	var d := Data.enemy("stonehorn_king"); var m: Node3D = Data.model("creatures", d.model).instantiate(); tilt.add_child(m); m.scale = Vector3.ONE * float(d.get("scale", 1.0)) * float(s.get("sc", 0.7))
+	var mats: Array = Toon.apply(m, true, 0.0)
+	for q: ShaderMaterial in mats: q.set_shader_parameter("tint", Color(0.10, 0.08, 0.15)); q.set_shader_parameter("rim", 1.1); q.set_shader_parameter("glow_k", 1.0)
 	var ap := Toon.anim(m)
 	if ap: Toon.loops(ap, ["idle"]); ap.play("idle")
-	o.set_meta("ap", ap); o.visible = bool(s.get("shown", true))
+	var eyes: Array = []
+	for x: float in [-1.0, 1.0]:
+		var at := Vector3(x * float(s.get("eye_x", 0.28)), float(s.get("eye_y", 2.0)), float(s.get("eye_z", 0.9))) * float(s.get("sc", 0.7)) / 0.7
+		var e := _halo(tilt, Color(0.45, 1.0, 0.9, 1.0), 0.6, at, true); e.modulate.a = 0.0; eyes.append(e)
+	o.set_meta("ap", ap); o.set_meta("mats", mats); o.set_meta("eyes", eyes); o.visible = bool(s.get("shown", true))
 	return o

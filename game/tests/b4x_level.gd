@@ -12,7 +12,7 @@ func xong_noi() -> void:
 	while m.open: await shut()
 func diet() -> void:  # hạ hết quái đang có
 	for e in tw.enemies.duplicate():
-		if is_instance_valid(e) and not e.health.dead: e.health.hit(99999, 1.0, 1.0, false)
+		if is_instance_valid(e) and not e.health.dead: e.health.hold = false; e.health.plate = 1.0; e.health.hit(99999, 1.0, 1.0, false)
 	await sec(0.1)
 func foes() -> Array: return tw.story._st.get("foes", []).filter(func(e: Variant) -> bool: return is_instance_valid(e) and not e.health.dead)
 func canh(t: float = 4.0) -> void:  # chờ cảnh chạy xong (đóng thoại nếu có)

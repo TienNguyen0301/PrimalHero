@@ -139,7 +139,7 @@ func goal_now() -> Dictionary:
 # ---------------- dựng vùng ----------------
 func begin() -> void:  # vào game: luôn bắt đầu từ buổi sáng
 	Progress.riding = false; _make_back(); _lamp = OmniLight3D.new(); add_child(_lamp); _lamp.omni_range = 9.5; _lamp.light_color = Color("#f2e0d2"); _lamp.light_energy = 0.0; _lamp.omni_attenuation = 0.9; _lamp.visible = false
-	player = Player.new(); player.setup(self, "roc"); player.position = BACK + spot("mid", Vector3(0, 0, 4.6)); add_child(player); player.died.connect(_on_player_died); player.health.warded.connect(func() -> void: if perk: perk.warded()); carry = Carry.new(); carry.world = self; player._model.add_child(carry)
+	player = Player.new(); player.setup(self, "roc"); player.position = BACK + spot("mid", Vector3(0, 0, 4.6)); add_child(player); player.died.connect(_on_player_died); player.health.warded.connect(func() -> void: if perk: perk.warded()); player.health.damaged.connect(func(_n: int, _c: bool, _k: String) -> void: _hurt_at = _clock); carry = Carry.new(); carry.world = self; player._model.add_child(carry)
 	at = "back"; zone = "back"; dress_turtle()
 	var won := Tribe.prep_state() == "won"  # tắt game ngay sau khi hạ trùm: diễn lại đoạn chuyển vùng, không đánh lại
 	if won: _met = true
@@ -263,7 +263,25 @@ var terrain: Terrain  # khối chắn khai trong chuyện (vách, suối, tườ
 var _fight_t: float = 0.0
 var _banked: Dictionary = {}  # đồ đã mang về kho hôm nay
 func in_fight() -> bool: return at == "back" and cyc.phase == DayCycle.P.NIGHT or _fight_t > 0.0 or _fighting()  # còn giữ thêm một giây sau khi hết quái
-func _fighting() -> bool: return enemies.any(func(e: Enemy) -> bool: return is_instance_valid(e) and not e.health.dead and e.state != Enemy.St.IDLE and e.flat_dist(player.global_position) < 12.0)
+const QUIET := 6.0       # ngần này giây không ai đánh trúng ai thì không còn là đang đánh
+var _clock: float = 0.0
+var _hurt_at: float = -99.0
+func _fighting() -> bool:  # quái đuổi mà không tới được (bên kia nước), hay đuổi hoài không chạm ai, thì không tính
+	var fight := false; var p := player.global_position
+	for e in enemies:
+		if not is_instance_valid(e) or e.health.dead or e.state == Enemy.St.IDLE or e.flat_dist(p) >= 12.0:
+			if is_instance_valid(e): e.remove_meta("met")
+			continue
+		if not e.has_meta("met"): e.set_meta("met", _clock)
+		if _clock - _hurt_at < QUIET or not e.has_meta("retired") and not _wet(e.global_position, p) and (_clock - float(e.get_meta("met")) < QUIET or _clock - float(e.get_meta("hit", -99.0)) < QUIET): fight = true
+	return fight
+func _wet(a: Vector3, b: Vector3) -> bool:  # giữa hai chỗ có nước sâu: quái thường không lội qua được
+	if terrain == null: return false
+	for i in range(1, ceili(a.distance_to(b) / 0.7)):
+		var q := a.lerp(b, float(i) / ceili(a.distance_to(b) / 0.7))
+		for o: Dictionary in terrain.blocks:
+			if o.type == "water" and terrain.dist(o, q) <= 0.0: return true
+	return false
 func _begin_story(b: TurtleZones) -> void:
 	_banked = {}; _fight_t = 0.0; _halted = false; story = null
 	if terrain: player.collision_mask |= Terrain.WATER
@@ -278,6 +296,7 @@ func spawn(kind: String, p: Vector3) -> Enemy:
 	if hunt and root == hunt:
 		if terrain: e.solid |= Terrain.WATER; e.collision_mask |= Terrain.WATER  # quái thường không lội được nước sâu
 		if story: story.watch(e)
+	e.health.damaged.connect(func(_n: int, _c: bool, _k: String) -> void: e.set_meta("hit", _clock))
 	return e
 func _bank() -> void:  # cất đồ: mang về đủ chừng nào thì có lợi cho đêm nay
 	var q: Dictionary = def.get("bank", {})
@@ -822,6 +841,7 @@ func _physics_process(dt: float) -> void:
 	_full_t = maxf(0.0, _full_t - dt); combo_t = maxf(0.0, combo_t - dt)
 	if shell: shell.position.z -= shell.speed * dt
 	if shell and story: _turtle_stop()
+	_clock += dt
 	if _fighting(): _fight_t = 1.0
 	else: _fight_t = maxf(0.0, _fight_t - dt)
 	if _busy: return
@@ -1321,12 +1341,9 @@ func _slow_pile() -> void:  # quái đi qua đống đá thì chậm lại, ra k
 	for e in enemies:
 		if not e is NightEnemy or e.health.dead or (e as NightEnemy).climbing(): continue
 		var on: bool = (e as NightEnemy).gate == _pile.dir and e.flat_dist(_pile.p) < float(_pile.r)
-		if on == e.has_meta("pile"): continue
-		if on:
-			e.set_meta("pile", e.def); var d: Dictionary = e.def.duplicate()
-			for k: String in ["speed", "charge_speed"]: if d.has(k): d[k] = float(d[k]) * float(_pile.slow)
-			e.def = d; vfx.burst(e.global_position + Vector3.UP * 0.2, Color("#c9b48e"), 7, 2.5)
-		else: e.def = e.get_meta("pile"); e.remove_meta("pile")
+		var k: float = float(_pile.slow) if on else 1.0
+		if on and (e as NightEnemy).drag == 1.0: vfx.burst(e.global_position + Vector3.UP * 0.2, Color("#c9b48e"), 7, 2.5)
+		(e as NightEnemy).drag = k
 func _make_wake(behind: bool) -> void:  # suối sâu nhìn từ trên lưng: đã qua cầu thì nằm sau đuôi, chưa thì chạy dọc sườn tây
 	_wake = Node3D.new(); _props.add_child(_wake); _wake.position.y = -_high() + 0.05
 	var a := Vector3(-45, 0, 14.5) if behind else Vector3(-13.0, 0, -45); var b := Vector3(45, 0, 14.5) if behind else Vector3(-13.0, 0, 45)
