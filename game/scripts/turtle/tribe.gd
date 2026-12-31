@@ -17,6 +17,18 @@ static func last_won() -> int:  # trùm mới nhất đã hạ, 0 = chưa hạ a
 		if beaten(n): return n
 	return 0
 static func done() -> bool: return beaten(1)
+# --- lịch theo bản lưu: rua.cal = 2 là vùng 1 dài 7 ngày; bản cũ không có khoá này nên luôn theo LENS ---
+static func lens() -> Array: return Journey.lens() if B4x.cal() else LENS
+static func last() -> int: return int(lens()[0])  # ngày trùm của vùng 1
+const OLD_DAY := [1, 2, 3, 4, 4, 2, 5]  # vùng 1 lịch mới, ngày nào chưa có chuyện riêng thì mượn bố cục, quái đêm của ngày cũ này
+static func shift() -> int:  # lịch mới đi trước lịch cũ mấy ngày; mọi bảng số cân bằng theo ngày đều tra bằng ngày đã trừ
+	if not B4x.cal(): return 0
+	return last() - LAST if done() else day() - bal1()
+static func bal1() -> int: return int(OLD_DAY[clampi(day(), 1, OLD_DAY.size()) - 1]) if B4x.cal() else day()
+static func bal() -> int:  # bước tương ứng trên lịch cũ 45 bước, dùng để tra bảng số. Hiện cho người chơi thì dùng script_day()
+	if not B4x.cal(): return script_day()
+	if not done(): return bal1()
+	return _walk(LENS)
 static func done2() -> bool: return beaten(2)
 static func cn(n: int) -> int: return 0 if not d().has("ch%d" % n) else day() - int(d()["ch%d" % n]) + 1  # ngày thứ mấy ở vùng n, 0 = chưa vào
 static func c2() -> int: return cn(2)
@@ -26,15 +38,16 @@ static func stage() -> int:  # đang ở vùng mấy; 6 = đã đi hết
 	return 1
 static func here() -> int: return mini(stage(), 5)
 static func c() -> int: return cn(here()) if stage() > 1 else day()  # ngày thứ mấy của vùng đang ở
-static func span() -> int: return LENS[here() - 1]
+static func span() -> int: return int(lens()[here() - 1])
 static func land(n: int) -> Dictionary: return Data.turtle.cave if n == 2 else Data.turtle.lands[str(n)]
 static func script_day() -> int:  # đang ở bước nào trên bản đồ 45 bước
-	if not done(): return mini(day(), LAST)
+	return mini(day(), last()) if not done() else _walk(lens())
+static func _walk(l: Array) -> int:
 	var o := 0
 	for n in range(1, 6):
 		if n > 1 and cn(n) == 0: return o + 1
-		if n > 1 and not beaten(n): return o + mini(cn(n), LENS[n - 1])
-		o += int(LENS[n - 1])
+		if n > 1 and not beaten(n): return o + mini(cn(n), int(l[n - 1]))
+		o += int(l[n - 1])
 	return o
 static func enter_land() -> int:  # sáng đầu tiên sau khi hạ trùm: vào vùng kế tiếp, trả số vùng vừa vào
 	for n in range(2, 6):
@@ -59,14 +72,15 @@ static func bld(id: String) -> Dictionary: return Data.buildings.items[id]
 static func on(feature: String) -> bool:  # tính năng mở theo ngày, tắt được từng cái trong unlocks.json
 	for u: Dictionary in Data.unlocks.items:
 		if u.id == feature:
-			return bool(u.on) and (day() >= int(u.day) if int(u.day) <= LAST else (c2() >= int(u.day) - LAST if int(u.day) <= LAST + LAST2 else d().has("ch2") and script_day() >= int(u.day)))
+			return bool(u.on) and (day() - shift() >= int(u.day) if int(u.day) <= LAST else (c2() >= int(u.day) - LAST if int(u.day) <= LAST + LAST2 else d().has("ch2") and bal() >= int(u.day)))
 	return false
 
 # --- ngày ---
 static func needs_route() -> bool:  # ngày có trùm hoặc có người cần cứu thì chỉ có một lối
 	if stage() in [2, 3, 4]: return captive() == "" and c() > 1 and c() < span() and c() != int(SAVED[stage()][1])
 	if stage() == 5: return bool(Data.layouts.on.get("open5", false)) and c() <= span() - NIGHTS3  # hai ngày đầu ở Đất Xanh có hai lối, ba ngày vây thì một lối
-	return on("route") and (day() == 3 or (day() > LAST and done() and not want_rescue()))
+	if Story.on() or B4x.cal() and not done(): return false  # chương 1 lịch mới: ngã rẽ nằm ngay trên đất săn
+	return on("route") and (day() == 3 or (day() > last() and done() and not want_rescue()))
 static func cave_def(route: String) -> Dictionary: return _cave(route, kind_of(route))  # từ vùng 2: bố cục có sẵn, quái, màu và việc riêng từng ngày; lối dữ thêm quái, đồ và rương
 static func _cave(route: String, kind: String) -> Dictionary:  # kind "" là luật safe/danger cũ; có loại thì id lối chỉ còn quyết bố cục, tên, seed
 	var T: Dictionary = Data.turtle; var w := maxi(2, here()); var C: Dictionary = land(w); var q: Dictionary = C.days[clampi(cn(w), 1, C.days.size()) - 1]; var more: Array = C.get("extra", [["crystal_beetle", "cave_bat"], ["cave_bat", "cave_bat"]]); var lane := route == "danger"; var hard := lane if kind == "" else kind in ["R", "A"]; var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]
@@ -188,9 +202,10 @@ static func day_def() -> Dictionary: return _with_event(_day_def())
 static func route_def(route: String) -> Dictionary: return _with_event(_route_def(route))
 static func _day_def() -> Dictionary:
 	if stage() in [2, 3, 4, 5]: return cave_def(String(d().route))
-	if day() > LAST and done() and not want_rescue(): return free_def(String(d().route))
+	if Story.has(): return Story.hunt()
+	if day() > last() and done() and not want_rescue(): return free_def(String(d().route))
 	if needs_route() and d().route == "danger": return _first(Data.turtle.danger, "danger")
-	if day() <= LAST: return _first(Data.turtle.days[maxi(1, day()) - 1], String(d().route))
+	if day() <= last(): return _first(Data.turtle.days[maxi(1, bal1()) - 1], String(d().route))
 	if not done(): return _first(Data.turtle.days[LAST - 1], "")  # chưa hạ trùm thì ngày nào cũng còn Đá Tim, không bao giờ kẹt
 	return _first(Data.turtle.days[3 if want_rescue() else 2], "")  # lỡ chưa cứu Bụp thì còn gặp lại lồng gỗ
 static func free_def(route: String) -> Dictionary: return _free(route, kind_of(route))
@@ -212,10 +227,10 @@ static func _free(route: String, kind: String) -> Dictionary:  # sau chặng 1: 
 	if kind != "": _by_kind(o, kind, _free("safe", ""), ["wild_boar", "wild_monkey"])
 	elif hard: _harder(o, _free("safe", ""), ["wild_boar", "wild_monkey"])
 	return o
-static func _route_def(route: String) -> Dictionary: return cave_def(route) if stage() in [2, 3, 4, 5] else _first(Data.turtle.danger if route == "danger" else Data.turtle.days[2], route) if day() <= LAST or not done() else free_def(route)
+static func _route_def(route: String) -> Dictionary: return cave_def(route) if stage() in [2, 3, 4, 5] else _first(Data.turtle.danger if route == "danger" else Data.turtle.days[2], route) if day() <= last() or not done() else free_def(route)
 static func want_rescue() -> bool: return captive() != ""
 static func heart_flag() -> String: return "heart" if stage() == 1 else "heart%d" % here()
-static func at_end() -> bool: return c() >= span() and stage() < 6 and not beaten(here())  # tới ngày trùm của vùng
+static func at_end() -> bool: return (c() >= span() or B4x.cal() and stage() < 5 and d().flags.has(heart_flag())) and stage() < 6 and not beaten(here())  # tới ngày trùm của vùng
 static func want_heart() -> bool: return at_end() and stage() < 5 and not d().flags.has(heart_flag())
 static func boss_night() -> bool: return at_end() and (stage() == 5 or d().flags.has(heart_flag()))
 static func won() -> void:
@@ -249,7 +264,7 @@ static func allies() -> Array:  # ai canh đêm cùng hero, từ vùng 4
 	if d().flags.get("gum", "") is String and d().flags.get("gum", "") == "keep": o.append("gum")
 	return o if not o.is_empty() else ["folk", "folk"]
 static func foe_k() -> Array:  # quái đêm khoẻ thêm bao nhiêu lần: [máu, đòn]
-	var h: Dictionary = Data.nights.hard; var n := day() if stage() <= 2 else mini(day(), int(h.cap)); var a := maxi(0, n - int(h.from)); var b := maxi(0, script_day() - int(h.cap)) if stage() > 2 else 0
+	var h: Dictionary = Data.nights.hard; var n := day() - shift() if stage() <= 2 else mini(day() - shift(), int(h.cap)); var a := maxi(0, n - int(h.from)); var b := maxi(0, bal() - int(h.cap)) if stage() > 2 else 0
 	var l: Array = h.land.get(str(stage()), [1.0, 1.0]); return [(1.0 + float(h.hp) * a + float(h.hp2) * b) * float(l[0]) * pow(float(h.tier), Progress.tier_open() - 1), (1.0 + float(h.hit) * a + float(h.hit2) * b) * float(l[1])]
 
 static func night_def() -> Array: return _grown(_night_def(), float(ev().foe)) if event() == "moon" and not boss_night() else _night_def()
@@ -262,9 +277,10 @@ static func _night_def() -> Array:
 	if n == 2: return Data.nights.cave[LAST2 - 1] if boss_night() else _grown(Data.nights.cave[mini(c2(), LAST2 - 1) - 1], nest_grow())
 	if boss_night():
 		return Data.nights.nights[LAST - 1]
-	if day() < LAST:
-		return Data.nights.nights[day() - 1]
-	return _grown(Data.nights.free, 1.0 + float(Data.nights.free_grow) * maxi(0, day() - LAST))  # ngày 5 chưa có Đá Tim, hoặc chưa cứu được Bụp
+	if Story.has(): return Story.night()
+	if day() < last():
+		return Data.nights.nights[mini(bal1(), LAST - 1) - 1]
+	return _grown(Data.nights.free, 1.0 + float(Data.nights.free_grow) * maxi(0, day() - last()))  # ngày 5 chưa có Đá Tim, hoặc chưa cứu được Bụp
 static func _grown(src: Array, k: float) -> Array:
 	var o: Array = []
 	for g: Dictionary in src:
@@ -285,6 +301,7 @@ static func opened(id: String) -> bool: return not bld(id).has("open") or d().fl
 static func locked(id: String) -> bool: return lv("bench") > 0 and not opened(id)  # đang khoá nhưng đã nhìn thấy ô
 
 static func shown(id: String) -> bool:  # bàn chế tạo trước, có bàn rồi mới tới các ô khác
+	if Story.on() and lv(id) == 0 and not Story.open(id): return false  # chưa tới lúc cần thì chưa bày ra
 	return id == "bench" and (day() >= 2 or have_wood()) or lv("bench") > 0 and opened(id)
 static func have_wood() -> bool: return Progress.have("wood") >= 10
 
@@ -510,7 +527,7 @@ static func plan_day(day_: int) -> Dictionary:  # {day, kinds: {safe, danger}, m
 	var slot := Progress.gear_slot(day_)
 	var o := {"day": day_, "kinds": {}, "mat": "wood" if Progress.have("wood") <= Progress.have("stone") else "stone", "slot": slot}
 	if not needs_route() or prepping(): return o
-	var code: String = String((Data.poi.free as Array)[posmod(day_ - 47, (Data.poi.free as Array).size())]) if stage() == 6 or stage() == 1 and done() and day() > LAST else String((Data.poi.days as Dictionary).get(str(script_day() + day_ - day()), ""))
+	var code: String = String((Data.poi.free as Array)[posmod(day_ - 47, (Data.poi.free as Array).size())]) if stage() == 6 or stage() == 1 and done() and day() > last() else String((Data.poi.days as Dictionary).get(str(bal() + day_ - day()), ""))
 	if code.length() != 2: return o
 	var k := [code[0], code[1]]
 	for i in 2:  # dự phòng D trước: hết thú thì thành mạch, lối kia đã là mạch thì thành rương. Không bao giờ thành A
@@ -541,7 +558,7 @@ static func node_n(o: Dictionary, kind: String, n: float) -> int: return roundi(
 static func few_n(o: Dictionary, kind: String, n: float) -> int: return node_n(o, kind, n * float((o.get("few", {}) as Dictionary).get(kind, 1.0)))  # số món của một mỏ nhỏ rải thêm
 static func night_kind(day_: int) -> String:  # "" | bat | fence | boss
 	if day_ == day() and boss_night(): return "boss"
-	return String((Data.nights.get("named", {}) as Dictionary).get(str(script_day() + day_ - day()), ""))
+	return String((Data.nights.get("named", {}) as Dictionary).get(str(bal() + day_ - day()), ""))
 static func _lay(o: Dictionary, route: String) -> Dictionary:  # bố cục gốc mới của ngày này, nếu có; rương, lồng, chia quái, lật và thưởng chạy sau trên đó
 	return HuntMap.lay(o, HuntMap.base(day(), route))
 static func _first(o: Dictionary, route: String) -> Dictionary:  # vùng đầu: bố cục viết tay từng ngày, khung mới (nếu có) rồi lật

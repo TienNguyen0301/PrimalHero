@@ -82,7 +82,7 @@ func _gears() -> void:  # cùng ô với tab Vũ khí: hình, viền bậc, cấ
 		if not own and open: (b.get_child(0) as CanvasItem).modulate = Color(0.78, 0.84, 0.82)  # chế được thì hình sáng hơn món còn khoá
 	note("Mỗi ô gắn một món. Chạm món để chế hoặc nâng cấp." if pick == "" else "Chạm lại ô đang chọn để xem hết.")
 func _short(d: Dictionary) -> String:  # chữ trên ô hẹp chừng một trăm rưỡi; câu đầy đủ nằm trong thẻ
-	if d.has("c2"): return "Ngày %d" % (int(Tribe.LENS[0]) + int(d.c2))
+	if d.has("c2"): return "Ngày %d" % (Tribe.last() + int(d.c2))
 	return "Ngày %d" % int(d.day) if d.has("day") else "Hạ trùm"
 
 func _who(b: String) -> void: gear = false; see = b; rebuild()  # xem một con ngay trên khung lớn

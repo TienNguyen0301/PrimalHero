@@ -521,7 +521,7 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày, rồi bài học lần đầu. Mỗi bài đúng một lần (cờ tip:*), không dải chữ hướng dẫn
 	var K: Dictionary = Data.turtle.talk; var f: Dictionary = Tribe.d().flags; var o: Array = []
 	var key := "m%d" % Tribe.day()
-	if Tribe.day() > Tribe.LAST and not Tribe.done(): key = "noheart"
+	if Tribe.day() > Tribe.last() and not Tribe.done(): key = "noheart"
 	if Tribe.stage() == 2:
 		var c := Tribe.c2(); key = "c%d" % c
 		if c == 3 and Tribe.works("pen") == 0 or c == 6 and Tribe.people().is_empty(): key += "no"

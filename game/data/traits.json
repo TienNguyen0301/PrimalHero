@@ -1,0 +1,14 @@
+{
+ "version": 1,
+ "order": ["da_chay", "dung_vung", "no_xac", "choang_lan", "ne_sat", "vet_do", "pha_don", "giu_leu"],
+ "items": {
+  "da_chay": {"name": "Đà chạy", "icon": "boot", "desc": "Chạy liền 2 giây: phát kế to và đau gấp đôi", "sec": 2.0, "mult": 2.0},
+  "dung_vung": {"name": "Đứng vững", "icon": "shield", "desc": "Đứng yên 1 giây: đỡ được một đòn", "sec": 1.0},
+  "no_xac": {"name": "Nổ xác", "icon": "fire", "desc": "Hạ con nào, con đó nổ ra quanh", "radius": 2.2, "k": 0.35},
+  "choang_lan": {"name": "Choáng lan", "icon": "bolt", "desc": "Con đang choáng mà gục thì con bên cạnh choáng theo", "radius": 3.0, "sec": 1.0},
+  "ne_sat": {"name": "Né sát", "icon": "target", "desc": "Thoát vùng đỏ sát giờ: kỹ năng hồi nhanh 3 giây", "back": 3.0},
+  "vet_do": {"name": "Vét đồ", "icon": "paw", "desc": "Mỗi món nhặt được: kỹ năng hồi nhanh hơn", "back": 0.35},
+  "pha_don": {"name": "Phá đòn", "icon": "hit", "desc": "Đòn nổ trúng lúc quái đang gồng thì huỷ đòn đó", "weapon": "spear"},
+  "giu_leu": {"name": "Giữ lều", "icon": "camp", "desc": "Đánh gần lều ban đêm thì mạnh hơn 40%", "radius": 5.0, "mult": 1.4}
+ }
+}

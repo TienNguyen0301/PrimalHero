@@ -24,6 +24,7 @@ case "$1" in
   b43_luat) co="anh";;
   b43_gateb|b43_qa5_cu|b44_*|b45_xuyen) co=".*";;  # gateb tự báo phần lạ; qa5_cu nhận thư mục; b44, b45_xuyen xét dưới
   b43_*|b45_*) co="";;
+  b4x_*) co=".*";;
   *) co=".*";;
 esac
 case "$1" in
@@ -44,7 +45,7 @@ case "$1" in
   b42) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b42.tscn;;
   b32) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . res://tests/test_b32.tscn -- "phan=${2:-}";;
   b43_*) run timeout "${T:-300}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${2:-}";;
-  b44_*|b45_*) run timeout "${T:-600}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${@:2}";;  # b44_ui <cỡ> <man|tran|boot>: đủ mọi tham số
+  b44_*|b45_*|b4x_*) run timeout "${T:-600}" "$G" --headless --fixed-fps 60 --path . "res://tests/test_$1.tscn" -- "${@:2}";;  # b44_ui <cỡ> <man|tran|boot>: đủ mọi tham số
   world) run timeout 60 "$G" --headless --fixed-fps 60 --path . res://tests/test_world.tscn;;
   play) run timeout "${T:-55}" "$G" --headless --fixed-fps 60 --path . res://tests/bot.tscn -- mode=play seed="${2:-7}" hero="${3:-roc}";;
   rua) run timeout "${T:-60}" "$G" --headless --fixed-fps 60 --path . res://tests/test_rua.tscn -- "${2:-}";;

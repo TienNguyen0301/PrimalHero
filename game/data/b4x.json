@@ -1,0 +1,6 @@
+{
+ "version": 1,
+ "note": "Công tắc của bản làm lại chương 1. Chỉ có tác dụng với lượt chơi ghi rua.cal = 2; bản lưu cũ không bao giờ đọc tới. Tắt cal thì lượt mới cũng chơi như bản 1.5.",
+ "on": {"cal": true, "story": true, "terrain": true, "traits": true, "juice": true, "quiet": true, "hud": true, "journey": true},
+ "stop": 3
+}

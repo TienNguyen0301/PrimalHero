@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "note": "Hành trình khai bằng dữ liệu. Thêm hành trình mới = thêm một phần tử vào journeys, không sửa mã. days là số ngày của chương; stops là các nơi dừng, day đếm từ 1 trong chương.",
+ "journeys": [
+  {
+   "id": "tim_dat_xanh", "name": "Đường tới Đất Xanh",
+   "why": "Núi lửa thức giấc, nhà cũ không về được nữa. Cụ Rùa chở cả làng đi tìm Đất Xanh.",
+   "need": "Cụ Rùa đang nguội dần. Có Đá Tim sưởi ấm thì cụ mới đi tiếp được.",
+   "from": {"name": "Nhà cũ", "icon": "fire", "note": "Chìm trong khói"},
+   "to": {"name": "Đất Xanh", "note": "Nơi cự thú sinh ra"},
+   "chapters": [
+    {
+     "id": "rung_soi", "land": 1, "days": 7, "name": "Rừng Sỏi", "title": "Viên đá đầu tiên", "goal": "Tìm Đá Tim trước khi Cụ Rùa nguội hẳn",
+     "stops": [
+      {"day": 1, "id": "bia_rung", "name": "Bìa Rừng", "icon": "wood", "wait": "Đêm nay có thứ leo lên lưng", "seek": "Gỗ để giữ lều", "done": "Đất rung dưới chân"},
+      {"day": 2, "id": "mo_da", "name": "Mỏ Đá Cũ", "icon": "stone", "wait": "Tường đá bịt lối lên mỏ", "seek": "Lối lên và đá chặn cổng", "done": "Mảnh sừng to hơn đầu người"},
+      {"day": 3, "id": "suoi", "name": "Suối Gãy Cầu", "icon": "boot", "wait": "Đàn lợn chắn bờ suối", "seek": "Đường qua suối cho cả làng", "done": "Bóng sừng trên gờ đá"},
+      {"day": 4, "id": "trang", "name": "Trảng Tê Giác", "icon": "chat", "wait": "Ai đó đang kêu cứu", "seek": "Người bị nhốt trong lồng", "done": ""},
+      {"day": 5, "id": "hem", "name": "Hẻm Đá Lở", "icon": "warn", "wait": "Đá trên vách sắp đổ", "seek": "Lối ra khỏi hẻm", "done": ""},
+      {"day": 6, "id": "doi", "name": "Đồi Có Đầu", "icon": "map", "wait": "Ngọn đồi này biết thở", "seek": "Thứ giúp được cho đêm mai", "done": ""},
+      {"day": 7, "id": "to_sung", "name": "Tổ Vua Sừng Đá", "icon": "trophy", "wait": "Kẻ giữ Đá Tim", "seek": "Đá Tim", "done": "", "boss": true}
+     ]
+    },
+    {"id": "hang_pha_le", "land": 2, "days": 8, "name": "Hang Pha Lê", "title": "Ánh sáng dưới đất", "goal": "Băng qua lòng núi", "tease": "Có ánh sáng xanh trong lòng núi", "stops": []},
+    {"id": "dong_tro", "land": 3, "days": 12, "name": "Đồng Tro", "title": "", "goal": "", "tease": "", "stops": []},
+    {"id": "tim_nui_lua", "land": 4, "days": 13, "name": "Tim Núi Lửa", "title": "", "goal": "", "tease": "", "stops": []},
+    {"id": "dat_xanh", "land": 5, "days": 5, "name": "Đất Xanh", "title": "", "goal": "", "tease": "", "stops": []}
+   ]
+  }
+ ]
+}

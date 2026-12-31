@@ -32,14 +32,16 @@ func set_mode(m: String) -> void:
 
 func load_game() -> void:
 	var r := store.load_save()
-	s = r.data; _auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true); _wait = {}
+	s = r.data
+	if r.source == "new" and mode == "rua": B4x.begin(s)  # chưa từng có bản lưu: lượt chơi mới theo lịch mới
+	_auto_equip(); _backfill(); load_source = r.source; pending_levels = int(s.rua.get("lv_wait", 0)) if mode == "rua" else 0; _snap = s.duplicate(true); _wait = {}
 	if load_source in ["backup", "partial", "reset"]:
 		save_problem.emit(load_source)
 
 func new_game() -> void:
 	var keep: Dictionary = s.settings.duplicate(); var who: Dictionary = s.profile.duplicate()  # tên và ảnh là của người chơi, chơi lại vẫn giữ
 	var hero: String = s.hero
-	s = SaveStore.fresh(); s.settings = keep; s.profile = who; s.hero = hero; pending_levels = 0; _wait = s.duplicate(true)
+	s = SaveStore.fresh(); B4x.begin(s); s.settings = keep; s.profile = who; s.hero = hero; pending_levels = 0; _wait = s.duplicate(true)
 	save()
 
 func save() -> bool:
@@ -673,7 +675,7 @@ func new_mounts() -> void:  # báo thú vừa mở. Chưa từng chọn tay thì
 func tg_max() -> int: return int(Data.tgear.cap[Tribe.here() - 1])  # trần theo vùng, không hạ cấp đã nâng
 func tg_open(id: String) -> bool:
 	var d: Dictionary = Data.tgear.items[id]
-	return Tribe.on("turtle_fight") and Tribe.script_day() >= int(d.get("day", 0)) and (not d.has("flag") or s.rua.flags.has(d.flag)) and (not d.has("c2") or Tribe.c2() >= int(d.c2))
+	return Tribe.on("turtle_fight") and Tribe.bal() >= int(d.get("day", 0)) and (not d.has("flag") or s.rua.flags.has(d.flag)) and (not d.has("c2") or Tribe.c2() >= int(d.c2))
 func tg_make(id: String) -> bool:  # chế món mới, có là gắn luôn nếu ô còn trống
 	if s.tgear.has(id) or not tg_open(id) or not pay(Data.tgear.items[id].cost): return false
 	s.tgear[id] = 1; var sl: String = Data.tgear.items[id].slot

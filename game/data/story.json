@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "note": "Chuyện từng ngày của chương 1. place: tên nơi. build: công trình được phép dựng từ ngày này. why: vì sao cần. talk: lời thoại theo lúc. steps: chuỗi việc trên đất săn, chạy lần lượt. night: đợt quái, 'if' là cờ trong rua.story.flags. boons: đồ mang về giúp giữ làng. travel: cự thú đi hay dừng buổi sáng. map: bố cục đất săn.",
+ "days": {
+  "1": {
+   "place": "Bìa Rừng", "sec": 100, "travel": "slow",
+   "build": [],
+   "talk": {
+    "open": [
+     ["turtle", "Núi thức giấc rồi. Bám chắc nhé, ta đưa cả làng tới Đất Xanh."],
+     ["chief", "Cụ ơi, sao lưng Cụ lạnh thế này…"],
+     ["turtle", "Ta già rồi. Không có Đá Tim sưởi, ta sẽ ngủ quên mất. Nó ở cuối Rừng Sỏi."]
+    ],
+    "morning": [["chief", "Đêm nay dừng ở đây. Xuống kiếm gỗ đi cháu, chuông reo thì chạy về."]],
+    "rumble": [["roc", "Đất rung… Không phải núi lửa. Có con gì đang đi."]],
+    "night": [["chief", "Chúng leo lên từ phía bụi cỏ! Giữ lấy lều!"]]
+   },
+   "steps": [
+    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung"},
+    {"id": "bui_2", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard"], "spread": true, "text": "Cẩn thận hai bên"},
+    {"id": "bui_3", "type": "ambush", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Cả đàn kìa!"},
+    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né"},
+    {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"},
+    {"id": "rung", "type": "scene", "scene": "rumble", "say": "rumble", "mark": "nghe_rung"}
+   ],
+   "after": "Về làng trước khi chuông reo",
+   "night": [
+    {"t": 1.0, "kind": "baby_lizard", "n": 3, "dir": "W", "gap": 1.0},
+    {"t": 12.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.8},
+    {"t": 24.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0}
+   ],
+   "boons": []
+  },
+  "2": {
+   "place": "Mỏ Đá Cũ", "sec": 120, "travel": "stop",
+   "build": ["bench"],
+   "why": {"bench": "Tường đá bịt lối lên mỏ. Có bàn mới vót được lao để phá."},
+   "talk": {
+    "morning": [
+     ["turtle", "Đá đổ chắn đường, ta không qua được. Phía trên còn một lối."],
+     ["chief", "Tường đá đó sỏi không ăn thua. Dựng Bàn chế tạo, ta vót cho cháu cây lao."]
+    ],
+    "track": [["roc", "Vết móng này to bằng cái lều."]],
+    "horn": [["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"]],
+    "wall": [["roc", "Lao cắm vào vết nứt là tường đổ!"]],
+    "night": [["chief", "Tối nay chúng đổi hướng, lên từ phía đông!"]],
+    "night_pile": [["chief", "Xếp đá cháu mang về chặn cổng đông rồi. Chúng sẽ phải trèo chậm lại!"]]
+   },
+   "steps": [
+    {"id": "vet_1", "type": "reach", "look": "track", "text": "Có vết móng ở kia", "say": "track"},
+    {"id": "tuong", "type": "break", "need": "strong", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam", "mark": "pha_tuong"},
+    {"id": "da", "type": "gather", "target": "stone", "n": 10, "text": "Gom 10 đá để chặn cổng", "mark": "du_da"},
+    {"id": "dau_dan", "type": "kill", "kind": "boar_alpha", "rock": 1, "text": "Lợn đầu đàn giữ lối lên"},
+    {"id": "sung", "type": "pick", "look": "horn", "text": "Có gì mắc trong đá trên cao", "say": "horn", "mark": "manh_sung"}
+   ],
+   "after": "Mang đá về chặn cổng",
+   "night": [
+    {"t": 1.0, "kind": "rock_lizard", "n": 5, "dir": "E", "gap": 0.7},
+    {"t": 12.0, "kind": "rock_lizard", "n": 5, "dir": "E", "gap": 0.7},
+    {"t": 23.0, "kind": "wild_boar", "n": 2, "dir": "E", "gap": 1.2}
+   ],
+   "boons": [{"id": "pile", "dir": "E", "slow": 0.55, "if": "chan_cong"}]
+  },
+  "3": {
+   "place": "Suối Gãy Cầu", "sec": 125, "travel": "turn",
+   "build": ["bench", "fence"],
+   "why": {"fence": "Đêm nay chúng tới từ hai phía. Rào giữ một bên để cháu lo bên kia."},
+   "talk": {
+    "morning": [
+     ["turtle", "Suối sâu, cầu gãy. Ta men theo bờ, cháu tìm chỗ qua nhé."],
+     ["chief", "Đêm nay chúng sẽ tới từ hai phía. Dựng rào một bên đi cháu."]
+    ],
+    "bridge": [["roc", "Gỗ đổ rồi! Cả làng qua được!"]],
+    "ford": [["roc", "Chỗ này lội được. Nhưng Cụ Rùa thì không qua nổi…"]],
+    "shadow": [["roc", "Nó đang nhìn mình. Sao nó không xuống?"]],
+    "cry": [["bup", "Cứu! Có ai không!"]],
+    "night": [["chief", "Hai phía! Rào giữ một bên, cháu giữ bên kia!"]],
+    "night_bridge": [["chief", "Qua suối rồi, đàn phía tây hết đường theo. Chỉ còn phía đông!"]]
+   },
+   "steps": [
+    {"id": "bo_suoi", "type": "reach", "text": "Tới bờ suối"},
+    {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "text": "Đứng trước thân gỗ, dụ lợn húc đổ làm cầu", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau"},
+    {"id": "qua", "type": "reach", "text": "Qua bờ bên kia", "mark": "qua_suoi"},
+    {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong"},
+    {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu"}
+   ],
+   "after": "Tối rồi, mai tìm người kêu cứu",
+   "night": [
+    {"t": 1.0, "kind": "rock_lizard", "n": 5, "dir": "E", "gap": 0.7},
+    {"t": 6.0, "kind": "wild_boar", "n": 2, "dir": "W", "gap": 1.2, "if": "!cau"},
+    {"t": 14.0, "kind": "wild_monkey", "n": 3, "dir": "E", "gap": 1.4},
+    {"t": 22.0, "kind": "rock_lizard", "n": 5, "dir": "W", "gap": 0.7, "if": "!cau"},
+    {"t": 25.0, "kind": "wild_boar", "n": 2, "dir": "E", "gap": 1.4}
+   ],
+   "boons": []
+  }
+ }
+}

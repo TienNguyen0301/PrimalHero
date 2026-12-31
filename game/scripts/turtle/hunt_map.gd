@@ -5,7 +5,7 @@ extends RefCounted
 const STEP := 1.5  # hai mỏ liền nhau trong rặng: khít tới mức không lách qua được, muốn qua thì chặt hoặc đi vòng
 
 static func code(day: int, route: String) -> String:  # mã khung của một lối: "C2'" = khung C, biến thể 2, lật; "" = bố cục cũ
-	var L: Dictionary = Data.layouts; var at := Tribe.script_day() + day - Tribe.day(); var late := day - at; var k := ""
+	var L: Dictionary = Data.layouts; var at := Tribe.bal() + day - Tribe.day(); var late := day - at; var k := ""
 	if not L.has("days"): return ""
 	if Tribe.stage() == 6 or Tribe.stage() == 1 and Tribe.done() and not Tribe.want_rescue():  # vùng tự do: xoay vòng
 		var q: Array = L.free[posmod(day, L.free.size())]; k = q[1] if route == "danger" else q[0]; late = 0
@@ -61,4 +61,4 @@ static func flip(o: Dictionary, old: bool) -> void:  # lật bắc nam, chạy s
 		if o.has(k): o[k] = [o[k][0], -float(o[k][1])]
 
 static func place(day: int, route: String) -> String:  # tên nơi của lối dữ, "" = tên cũ
-	return String((Data.layouts.get("days", {}) as Dictionary).get(str(Tribe.script_day() + day - Tribe.day()), {}).get("name", "")) if route == "danger" and code(day, route) != "" else ""
+	return String((Data.layouts.get("days", {}) as Dictionary).get(str(Tribe.bal() + day - Tribe.day()), {}).get("name", "")) if route == "danger" and code(day, route) != "" else ""
