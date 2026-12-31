@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Hành trình khai bằng dữ liệu. Thêm hành trình mới = thêm một phần tử vào journeys, không sửa mã. days là số ngày của chương; stops là các nơi dừng, day đếm từ 1 trong chương.",
+ "note": "Hành trình khai bằng dữ liệu. Thêm hành trình mới = thêm một phần tử vào journeys, không sửa mã. days là số ngày của chương; icons là [thứ đang chờ, thứ đi tìm], marks là [cờ chuyện, hình] đã làm được, view là cảnh nhỏ [model, x, z, hướng, cỡ] của nơi đó; stops là các nơi dừng, day đếm từ 1 trong chương.",
  "journeys": [
   {
    "id": "tim_dat_xanh", "name": "Đường tới Đất Xanh",
@@ -12,13 +12,27 @@
     {
      "id": "rung_soi", "land": 1, "days": 7, "name": "Rừng Sỏi", "title": "Viên đá đầu tiên", "goal": "Tìm Đá Tim trước khi Cụ Rùa nguội hẳn",
      "stops": [
-      {"day": 1, "id": "bia_rung", "name": "Bìa Rừng", "icon": "wood", "wait": "Đêm nay có thứ leo lên lưng", "seek": "Gỗ để giữ lều", "done": "Đất rung dưới chân"},
-      {"day": 2, "id": "mo_da", "name": "Mỏ Đá Cũ", "icon": "stone", "wait": "Tường đá bịt lối lên mỏ", "seek": "Lối lên và đá chặn cổng", "done": "Mảnh sừng to hơn đầu người"},
-      {"day": 3, "id": "suoi", "name": "Suối Gãy Cầu", "icon": "boot", "wait": "Đàn lợn chắn bờ suối", "seek": "Đường qua suối cho cả làng", "done": "Bóng sừng trên gờ đá"},
-      {"day": 4, "id": "trang", "name": "Trảng Tê Giác", "icon": "chat", "wait": "Ai đó đang kêu cứu", "seek": "Người bị nhốt trong lồng", "done": ""},
-      {"day": 5, "id": "hem", "name": "Hẻm Đá Lở", "icon": "warn", "wait": "Đá trên vách sắp đổ", "seek": "Lối ra khỏi hẻm", "done": ""},
-      {"day": 6, "id": "doi", "name": "Đồi Có Đầu", "icon": "map", "wait": "Ngọn đồi này biết thở", "seek": "Thứ giúp được cho đêm mai", "done": ""},
-      {"day": 7, "id": "to_sung", "name": "Tổ Vua Sừng Đá", "icon": "trophy", "wait": "Kẻ giữ Đá Tim", "seek": "Đá Tim", "done": "", "boss": true}
+      {"day": 1, "id": "bia_rung", "icons": ["mt_lizard", "wood"], "marks": [["cuu_dan", "heart"], ["manh_am", "fire"]],
+       "view": [["env/env_bush_berries", -0.8, 0, 0, 1.3], ["env/env_tree_fern", 0.9, -0.5, 40, 0.55], ["creatures/enemy_rock_lizard", 0.3, 0.7, 20, 0.9]],
+       "name": "Bìa Rừng", "icon": "wood", "wait": "Đêm nay có thứ leo lên lưng", "seek": "Gỗ để giữ lều", "done": "Đất rung dưới chân"},
+      {"day": 2, "id": "mo_da", "icons": ["gate", "stone"], "marks": [["pha_tuong", "hit"], ["du_da", "stone"], ["manh_sung", "tg_horn"]],
+       "view": [["env/env_rock_wall", -0.95, -0.2, 0, 0.8], ["env/env_rock_wall", 0.95, -0.2, 0, 0.8], ["env/env_stone_deposit", 0.3, 1.0, 30, 0.6]],
+       "name": "Mỏ Đá Cũ", "icon": "stone", "wait": "Tường đá bịt lối lên mỏ", "seek": "Lối lên và đá chặn cổng", "done": "Mảnh sừng to hơn đầu người"},
+      {"day": 3, "id": "suoi", "icons": ["mt_boar", "boot"], "marks": [["cau", "wood"], ["thay_tui", "bag"]],
+       "view": [["water", 0, 0, 0, 1.7, 5.0], ["env/env_hollow_log", -1.05, 0.5, 75, 0.62], ["env/env_fence", -0.5, -1.15, 0, 0.55], ["env/env_fence", 0.9, 1.25, 25, 0.55]],
+       "name": "Suối Gãy Cầu", "icon": "boot", "wait": "Đàn lợn chắn bờ suối", "seek": "Đường qua suối cho cả làng", "done": "Bóng sừng trên gờ đá"},
+      {"day": 4, "id": "trang", "icons": ["warn", "lock"], "marks": [],
+       "view": [["creatures/npc_villager_a", 0, 0, 0, 1.0], ["env/env_cage", 0, 0, 0, 1.0]],
+       "name": "Trảng Tê Giác", "icon": "chat", "wait": "Ai đó đang kêu cứu", "seek": "Người bị nhốt trong lồng", "done": ""},
+      {"day": 5, "id": "hem", "icons": ["warn", "exit"], "marks": [],
+       "view": [["env/env_rock_wall", -1.0, -0.3, 30, 0.9], ["env/env_rock_small", 0.6, 0.6, 0, 1.2]],
+       "name": "Hẻm Đá Lở", "icon": "warn", "wait": "Đá trên vách sắp đổ", "seek": "Lối ra khỏi hẻm", "done": ""},
+      {"day": 6, "id": "doi", "icons": ["warn", "camp"], "marks": [],
+       "view": [["env/env_boulder_moss", 0, 0, 0, 1.6]],
+       "name": "Đồi Có Đầu", "icon": "map", "wait": "Ngọn đồi này biết thở", "seek": "Thứ giúp được cho đêm mai", "done": ""},
+      {"day": 7, "id": "to_sung", "icons": ["boss", "heart_stone"], "marks": [],
+       "view": [["env/env_heart_stone", 0, 0, 0, 1.1]],
+       "name": "Tổ Vua Sừng Đá", "icon": "trophy", "wait": "Kẻ giữ Đá Tim", "seek": "Đá Tim", "done": "", "boss": true}
      ]
     },
     {"id": "hang_pha_le", "land": 2, "days": 8, "name": "Hang Pha Lê", "title": "Ánh sáng dưới đất", "goal": "Băng qua lòng núi", "tease": "Có ánh sáng xanh trong lòng núi", "stops": []},
