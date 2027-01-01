@@ -57,6 +57,7 @@ func _process(dt: float) -> void:
 		match kind:
 			"stream": wall = _river(-25.0, false); _wall_z = -25.0
 			"wall": _wall()
+			"gorge", "door", "nest": _gate_ahead()
 		_shot(ROAD); tw.snap_cine()
 	if _at(9.2, 7):  # chỉ bây giờ mới có tên nơi kế
 		var n := String((Story.rule("dawn", {}) as Dictionary).get("next", ""))
@@ -184,6 +185,30 @@ func _wall() -> void:
 		var k := absf(i - 3.0) / 3.0
 		StoryDay._halo(wall, Color(0.25, 0.95, 0.85, 0.5 - k * 0.25), 7.0 - k * 2.5, p + Vector3((i - 3) * 2.1, high * 0.35 + 2.5, -3.0), false)
 	for i in 3: StoryDay._halo(wall, Color(0.75, 1.0, 0.9, 0.9), 1.1, p + Vector3((i - 1) * 1.8, high * 0.35 + 0.9 + (i % 2) * 0.8, 1.2), false)
+
+func _gate_ahead() -> void:  # nơi kế của ngày 4, 5, 6: hẻm đá đang lở, cửa đá ba ấn, miệng ổ hắt hơi ấm
+	_wall_z = -27.0; var y := -tw._high(); var c := TurtleWorld.BACK + Vector3(0, y, _wall_z); wall = Node3D.new(); add_child(wall)
+	var rock := func(p: Vector3, sc: Vector3, yaw: float, tint: Color) -> void:
+		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); wall.add_child(n); Toon.apply(n, false, 0.8, false, tint); n.position = c + p; n.scale = sc; n.rotation.y = yaw
+	match kind:
+		"gorge":
+			for i in 5:
+				for s: float in [-1.0, 1.0]: rock.call(Vector3(s * (4.6 + (i % 2) * 0.8), 0, -i * 3.4), Vector3(2.2, 5.6 + (i % 3) * 0.7, 2.0), i * 1.1 + s, Color(1.18, 0.86, 0.68))
+			for i in 9:  # đá còn đang rơi trong khe
+				var r := TeachFx.stone(wall, 0.9 + 0.3 * (i % 3), "wall2"); var x := -2.4 + (i % 4) * 1.6; var z := -1.0 - (i % 3) * 2.2; r.position = c + Vector3(x, 11.0, z); r.visible = false
+				var tn := r.create_tween(); tn.tween_interval(0.35 + i * 0.28); tn.tween_callback(func() -> void: r.visible = true); tn.tween_property(r, "position:y", c.y + 0.4, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+				tn.tween_callback(func() -> void: FxFine.of(tw).dust(r.global_position, 0.9, 5, 2.0, 1.6, 0.8, 0.45); tw.shake(0.12); Audio.sfx("da_roi", 0.5, 0.1))
+		"door":
+			var g: Node3D = Data.model("env", "env_boss_gate").instantiate(); wall.add_child(g); Toon.apply(g, false, 0.8, false, Color(1.05, 1.0, 0.92)); g.position = c; g.scale = Vector3.ONE * 1.7
+			Terrain._box(wall, Terrain._mat("wall"), Vector3(7.4, 6.0, 1.0), c + Vector3(0, 2.8, 0.2))
+			for i in 3: StoryDay._halo(wall, Color(0.36, 0.94, 0.88, 0.85), 1.7, c + Vector3((i - 1) * 2.1, 3.6, 1.4), false); StoryDay._halo(wall, Color(0.36, 0.94, 0.88, 0.30), 4.0, c + Vector3((i - 1) * 2.1, 3.6, 1.3), false)
+			for s: float in [-1.0, 1.0]:
+				for i in 3: rock.call(Vector3(s * (7.6 + i * 3.4), 0, -0.6 - i), Vector3.ONE * (3.4 - i * 0.4), i * 1.7 + s, Color(0.92, 1.04, 0.84))
+		"nest":
+			for q: Array in [[-5.2, 0.0, 3.6], [5.2, 0.0, 3.6], [-3.4, 3.2, 2.8], [3.5, 3.2, 2.8], [0.0, 4.6, 3.3], [-9.0, 0.0, 3.0], [9.0, 0.0, 3.0]]: rock.call(Vector3(q[0], q[1], 0), Vector3.ONE * float(q[2]), float(q[0]), Color(0.92, 0.80, 0.72))
+			Terrain._box(wall, Terrain._mat("crack"), Vector3(7.0, 6.0, 0.4), c + Vector3(0, 2.6, -1.4))
+			StoryDay._halo(wall, Color(1.0, 0.62, 0.26, 0.85), 9.0, c + Vector3(0, 2.2, 0.2), false); StoryDay._halo(wall, Color(1.0, 0.86, 0.56, 0.9), 3.2, c + Vector3(0, 1.6, 0.6), false)
+	tw.vfx.burst(c + Vector3.UP * 2.0, Color("#d8c8a0"), 16, 5.0)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if t > 3.0 and (e is InputEventScreenTouch or e is InputEventMouseButton) and e.is_pressed(): get_viewport().set_input_as_handled(); _done()

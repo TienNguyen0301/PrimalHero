@@ -184,7 +184,7 @@ func _grow(dt: float) -> void:
 	_clock.offset_top = (116.0 if young else 192.0) + _sa.y; _clock.offset_bottom = _clock.offset_top + 64.0
 	var ph := tw.cyc.phase
 	_clock.visible = not HudGate.lite() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.total > 0.0 and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp; không giới hạn giờ thì ẩn hẳn
-	_tent.offset_top = (400.0 if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
+	_tent.offset_top = ((296.0 if _boss.visible else 400.0) if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
 	var y := _clock.offset_bottom + 12.0
 	var s := B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty() and tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and not fight and HudGate.tab("journey")
 	strip.visible = s; _appear("strip", strip, s)
@@ -193,9 +193,9 @@ func _grow(dt: float) -> void:
 	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
 	_home_task(); _count_pop(get_process_delta_time())
 	goal.wait = dusk.on() or _naming()
-	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and not _boss.visible
+	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and (young or not _boss.visible)
 	if goal.visible:
-		var gy := 250.0 + _sa.y if HudGate.lite() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
+		var gy := 530.0 + _sa.y if _boss.visible else 250.0 + _sa.y if HudGate.lite() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
 		goal.offset_top = gy; goal.offset_bottom = gy + 240.0; goal.modulate.a = 0.85 if fight else 1.0
 	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
 	_bag.modulate.a = 1.0

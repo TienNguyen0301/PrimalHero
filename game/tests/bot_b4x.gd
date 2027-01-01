@@ -24,7 +24,7 @@ var _duoc: Array = []
 var _thay: String = ""     # đang đi theo cái gì
 var mu: Dictionary = {}    # chỗ -> số giây trên màn không có gì để theo
 var _mu_t: float = 0.0
-const DAU := ["cuu_dan", "manh_am", "dung_tower", "nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu"]
+const DAU := ["cuu_dan", "manh_am", "dung_tower", "nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu", "giap_vo", "cuu_bup", "thoat_hem", "da_tang", "may_ban", "mo_cua", "con_non", "tru_da", "lay_da"]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -37,6 +37,13 @@ func _ready() -> void:
 	if int(a.get("tu", "1")) > 1:  # vào thẳng một ngày sau, đồ như người vừa qua các ngày trước
 		var n := int(a.tu); Tribe.d().day = n; Progress.s.stats.kills = 9; Progress.s.level = n; Progress.s.wallet.wood = 12; Traits.take("da_chay")
 		if n > 2: Tribe.st("bench")["lv"] = 1; Progress.unlock_weapons(); HudGate.see("lao"); HudGate.see("b:bench"); Story.mark("manh_sung"); Progress.s.wallet.wood = 15
+		if n > 3:  # sau ba ngày đầu: đủ chòi, rào, đồ như người làm hết việc
+			for id: String in ["tower", "fence"]: Tribe.st(id)["lv"] = 1; HudGate.see("b:" + id)
+			for k: String in ["cuu_dan", "manh_am", "dung_tower", "pha_tuong", "cau", "qua_suoi", "thay_tui", "thay_bong", "dung_fence", "nghe_keu"]: Story.mark(k)
+			if Traits.choices().size() > 0: Traits.take(String(Traits.choices()[0]))
+		if n > 4: Tribe.d().flags["bup"] = true; Tribe.d().jobs["bup"] = "tower"; Story.mark("cuu_bup")
+		if n > 5: Progress.s.tgear["back_catapult"] = 1; Progress.s.tworn["back"] = "back_catapult"; Story.mark("da_tang"); Story.mark("thoat_hem"); Story.mark("may_ban")
+		if n > 6: Story.mark("mo_cua"); Story.mark(a.get("chon", "tru") + ("_non" if a.get("chon", "tru") == "con" else "_da"))
 	Progress.load_source = "main"; _start()
 	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void:
 		if _id != "" and buoc.filter(func(q: Array) -> bool: return q[0] == _ngay and q[1] == _id).is_empty(): buoc.append([_ngay, _id, t - _b0, "không xong"])
@@ -60,6 +67,9 @@ func _goal(w: World, p: Player) -> Vector3:
 	if a.has("dungyen") and tw.cyc.phase == DayCycle.P.NIGHT:  # đo đêm đứng yên cạnh chòi: lều mất bao nhiêu
 		var side := TurtleWorld.BACK + Vector3(-4.6, 0, 3.0); rush = true; p.skill_left = 999.0  # không né, không giữ khoảng cách, không bấm kỹ năng
 		return side if p.global_position.distance_to(side) > 1.0 else p.global_position
+	if tw.at == "back" and tw.home and is_instance_valid(tw.home) and not a.has("dungyen") and kieu != "mo":  # ngày 5 tới 7: việc riêng trên lưng (lắp máy, nhử vào cọc, tới con non)
+		var h := tw.home.goal()
+		if h.has("p") and String(h.get("word", "")) != "Đánh!": rush = true; return h.p if p.global_position.distance_to(h.p) > 0.5 else p.global_position
 	if a.has("chan") and tw.cyc.phase == DayCycle.P.NIGHT:  # đo đêm làm theo mũi tên: chạy ra chặn đúng con được chỉ
 		var h := tw.home_goal()
 		if h.has("p"):
@@ -71,7 +81,11 @@ func _goal(w: World, p: Player) -> Vector3:
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
 	if kieu == "luoi": return pos if tw.cyc.left > 20.0 else super(w, p)
 	if gd.red: return super(w, p)
-	var s := tw.story.now(); rush = String(s.type) in ["lure", "break"]
+	var s := tw.story.now(); rush = String(s.type) in ["lure", "break", "chase", "cage", "choice", "heart"]
+	if String(s.type) == "kill" and tw.story._st.get("foes", []).any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).rock > 0): rush = true  # còn giáp: đứng sau đá như mũi tên chỉ
+	if String(s.type) == "choice" and tw.story.acts: var c: Dictionary = tw.story.acts._pick; var q: Vector3 = c.a if a.get("chon", "tru") == "con" else c.b; return q if pos.distance_to(q) > 1.2 else pos
+	if String(s.type) == "chase" and not a.has("khongda") and tw.story.acts and tw.story.acts.load_ == null:  # ôm tảng đá trong hốc
+		for q: Dictionary in tw.story.acts._halls: if q.p.z < pos.z + 1.0: return q.p if pos.distance_to(q.p) > 1.2 else pos
 	var to: Vector3 = Vector3.INF
 	if kieu == "vong" and rush:  # đi thẳng tới chỗ của bước có điểm đứng kế tiếp
 		for i in range(tw.story.idx + 1, tw.story.steps.size()):
@@ -120,6 +134,8 @@ func _mo(w: World, p: Player) -> Vector3:
 	if tw.story and tw.at == "hunt":  # đồ sáng của chuyện (mảnh sừng, túi): chỉ khi đang hiện
 		var d := _gan(tw.story._marks.values().filter(func(m: Variant) -> bool: return is_instance_valid(m) and (m as Node3D).is_visible_in_tree()).map(func(m: Node3D) -> Vector3: return _dat_(m.global_position)), pos)
 		if d != Vector3.INF and pos.distance_to(d) > 1.0: _thay = "đồ sáng"; return d
+	if tw.at == "hunt" and tw.story and not tw.story.done() and String(tw.story.now().get("type", "")) == "choice" and not gap:  # ngày 6: con non và trụ đá cùng sáng, không mũi tên; thấy cái nào gần thì tới cái đó
+		var hai: Dictionary = tw.story.now(); _thay = "một trong hai vật sáng"; return _toi(_gan([Vector3(hai.a[0], 0, hai.a[1]), Vector3(hai.b[0], 0, hai.b[1])], pos), pos)
 	if c != Vector3.INF: _thay = "cây/đá có hình"; return _toi(c, pos)
 	var q := _gan(quai.map(func(e: Enemy) -> Vector3: return e.global_position), pos)
 	if q != Vector3.INF: _thay = "quái"; return q
@@ -154,6 +170,9 @@ func _soi_ket() -> void:  # KET giây quanh quẩn một chỗ, không đánh, k
 
 func _physics_process(dt: float) -> void:
 	super(dt)
+	if a.has("soi") and tw and is_instance_valid(tw) and tw.player and int(t / 3.0) != _soi:  # in trạng thái mỗi 3 giây game
+		_soi = int(t / 3.0); var l: Array = tw.enemies.filter(func(e: Enemy) -> bool: return is_instance_valid(e) and e.flat_dist(tw.player.global_position) < 14.0).map(func(e: Enemy) -> String: return "%s(%.0f,%.0f)s%d r%d hp%d" % [e.kind, e.global_position.x, e.global_position.z - (TurtleWorld.BACK.z if tw.at == "back" else 0.0), e.state, e.rock, e.health.hp])
+		var q := tw.player.global_position - (TurtleWorld.BACK if tw.at == "back" else Vector3.ZERO); print("   soi %.0f %s (%.1f, %.1f) máu %d đích %s hụt %d %s màn %s" % [t, tw.at, q.x, q.z, tw.player.health.hp, tw.guide.goal.get("text", tw.guide.goal.get("p")), tw.story.misses if tw.story and is_instance_valid(tw.story) else -1, l, g.open])
 	_vuong = _vuong + dt if stuck > 0.25 else 0.0
 	if _vuong > 2.0: _vuong = 0.0; strafe = -strafe  # vướng lâu thì lách sang bên kia, không ép mãi vào một vật
 	if kieu == "mo" and tw and is_instance_valid(tw) and tw.player and not finished: _soi_ket()
@@ -188,3 +207,4 @@ func _het() -> void:
 var _o_dau: String = ""
 var _ra_vao: Dictionary = {}
 var _vuong: float = 0.0
+var _soi: int = -1

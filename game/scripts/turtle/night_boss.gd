@@ -16,13 +16,36 @@ func _ready() -> void:
 
 func prey() -> Node3D:
 	var tw := world as TurtleWorld
+	if not world.player.health.dead and not _bait().is_empty(): return world.player  # người chơi đứng sau cọc gọi nó: bỏ lều, lao vào người
 	if world.player.health.dead or _turns % 3 == 2:
 		var f := tw.fence_at("S", global_position)
 		return f if f and off(f).length() < 3.0 else tw.tent
 	return world.player
 
+var _post: Dictionary = {}       # cọc đang nằm trên đường lao
+var _calm := Vector3.INF         # đang nhìn về phía con non
+func _bait() -> Dictionary:  # cọc đang chắn giữa nó và người chơi, {} là không có
+	var h := _home()
+	if h == null or h.posts.is_empty(): return {}
+	var to := world.player.global_position - global_position; to.y = 0.0; var d := to.length()
+	return h.post_on(global_position, to / d, d, 1.3) if d > 3.5 and d < float(def.charge.len) + 1.5 else {}
+func _windup() -> float: return float(def[move].windup) if def.has(move) else 1.2
+func _home() -> StoryHome: var h: StoryHome = (world as TurtleWorld).home; return h if h and is_instance_valid(h) else null
+
+func hush(p: Vector3, sec: float) -> void:  # con non gọi: bỏ dở đòn, quay đầu nhìn
+	_calm = p; stagger(sec); play("idle", 0.7)
+
+func _on_died() -> void:
+	super()
+	if B4x.cal() and Tribe.stage() == 1 and kind == "stonehorn_night": play("recover", 0.5)  # không chết: quỵ xuống, cảnh sau nó đứng dậy bỏ đi
+
 func _new_chain() -> void:
 	super(); _turns += 1
+
+func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
+	if chain.is_empty() and state == St.CHASE: _new_chain()  # bị choáng đúng lúc vừa dùng hết chuỗi đòn
+	if state == St.CHASE and chain[0] != "charge" and not _bait().is_empty(): chain.erase("charge"); chain.push_front("charge")  # đứng sau cọc là nó húc, lần nào cũng vậy: làm đúng mũi tên thì phải ăn
+	super(dt, pl, to, d)
 
 func _physics_process(dt: float) -> void:
 	if _climb > 0.0:
@@ -32,10 +55,15 @@ func _physics_process(dt: float) -> void:
 			position.y = 0.0; _model.rotation = Vector3(0, _yaw, 0); collision_layer = 4; hidden_now = false; world.shake(0.5); world.vfx.ring(global_position, 5.0, Color("#e0a050")); world.vfx.burst(global_position, Color("#7a6a58"), 26, 7.0); Audio.sfx("bom_no_to"); start(); world.boss_started.emit(self)
 		return
 	super(dt)
+	if _calm != Vector3.INF:
+		if not staggered(): _calm = Vector3.INF
+		else: var d := _calm - global_position; _yaw = lerp_angle(_yaw, atan2(d.x, d.z), 1.0 - exp(-7.0 * dt)); _model.rotation.y = _yaw
 
 func _resolve(pl: Player) -> void:
 	super(pl); var c: Dictionary = def[move]
 	if move == "charge":
+		var h := _home(); _post = h.post_on(global_position, _dir, float(c.len) + 1.0, 1.5) if h else {}
+		if not _post.is_empty(): _left = maxf(0.6, StoryActs._flat(global_position, _post.p) - 1.3)
 		return
 	if move == "spikes":
 		for s in (world as TurtleWorld).structs():
@@ -48,6 +76,11 @@ func _resolve(pl: Player) -> void:
 			s.health.hit(float(def.attack) * float(def.tent), 1.0, 1.0, false)
 
 func _attacking_boss(dt: float, pl: Player) -> void:
+	if not _post.is_empty() and _left - float(def.charge.speed) * dt <= 0.4:  # đâm sầm vào cọc: mẻ thêm sừng, choáng
+		var q := _post; _post = {}; var h := _home(); velocity = Vector3.ZERO
+		if h and q in h.posts:
+			h.hit_post(q, true); FxHit.crash(world, (q.p as Vector3) - _dir * 0.7 + Vector3.UP * 1.2, _dir); FxImpact.of(world).debris("xuong", global_position + _dir * 1.4 + Vector3.UP * 2.4, -_dir, 6, 5.5, 0.4, 1.2, 0.8, 0.9, true); world.shake(0.6); Audio.sfx("bom_no_to", 1.0); Audio.buzz(80)
+			chain.clear(); _done(0.3); stagger(StoryHome.STUN); play("recover", 0.5); return
 	super(dt, pl)
 	for s in (world as TurtleWorld).structs():
 		if not _hits.has(s) and off(s).length() < 1.9:
@@ -55,3 +88,6 @@ func _attacking_boss(dt: float, pl: Player) -> void:
 
 func _start(m: String, pl: Node3D, to: Vector3) -> void:
 	_hits.clear(); super(m, pl, to if to.length() > 0.1 else -out)
+	if m == "charge" and _home() and _tg:  # vệt báo dừng ngay ở cọc: nhìn là biết nó sẽ đâm vào đâu
+		var q := _home().post_on(global_position, _dir, float(def.charge.len) + 1.0, 1.5)
+		if not q.is_empty(): _tg.line(global_position, _dir, StoryActs._flat(global_position, q.p), float(def.charge.width), float(def.charge.windup))

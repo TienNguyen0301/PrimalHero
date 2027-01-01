@@ -452,6 +452,7 @@ func _resolid() -> void:  # bản đồ tìm đường trên lưng rùa: tính c
 		if q.id != "fence" and Tribe.lv(q.id) > 0: _bsol.append([BACK + q.lp, Vector3(float(Tribe.bld(q.id).col) * 2, 2.5, 0), 0.0])
 	for f in fences:
 		if is_instance_valid(f) and f.id != "fence:S": _bsol.append([f.global_position, Vector3(2.5 * _w, 2.0, 0.4), f.rotation.y])
+	if home and is_instance_valid(home): _bsol.append_array(home.solids())
 	if at == "back": guide.build()
 
 func _pad(q: Dictionary, ic: String, prog: float, ok: bool, at_: Vector3) -> void:
@@ -675,6 +676,7 @@ func board(carried: bool = false) -> void:  # lên rùa, cất đồ
 		else: player.health.heal(9999)
 		if carry_heart: Tribe.d().flags[Tribe.heart_flag()] = true; carry_heart = false
 		if bup and is_instance_valid(bup) and bup.get_parent() == hunt and _following(): Tribe.d().flags[Tribe.captive()] = true; bup.queue_free(); bup = null; Progress.unlock_weapons()
+		if Story.has() and Tribe.flag_bup(): Tribe.d().jobs["bup"] = "tower"  # ngày chuyện: về là leo thẳng lên chòi, khỏi mở màn phân việc
 		if poi: poi.on_board(carried)
 		if story: _bank(); story.on_board()
 		var home := _homecoming() if Story.has() else {}
@@ -751,7 +753,10 @@ func begin_night(wait: float = 0.0) -> void:
 		Tribe.set_prep("fight")
 		if int(Tribe.d().prep.lost) > 0: Tribe.d().prep.s = "retry"
 		Progress.commit()
-	arms.ready_night(); power.ready_night(); siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
+	arms.ready_night(); power.ready_night()
+	if home and is_instance_valid(home): home.refill()
+	if StoryHome.silent(): arms._t["back"] = INF
+	siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
 	for g: Dictionary in Tribe.night_def():
 		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i, "big": float(g.get("big", 1.0)), "blind": bool(g.get("blind", false)), "atk": float(g.get("atk", 0.0))})
 	waves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.t < b.t)
@@ -765,12 +770,16 @@ const BUILD := {"tower": "Dựng chòi", "bench": "Dựng bàn", "fence": "Dựn
 func home_goal() -> Dictionary:
 	if not Story.has() or at != "back" or _busy: return {}
 	if awake or get_node_or_null("dawn") != null: return {}  # sáng đã thắng đêm (cảnh sáng, màn hết bản thử): không còn việc gì để chỉ
+	if home and is_instance_valid(home) and (cyc.phase == DayCycle.P.NIGHT or story != null and story.done()):
+		var q := home.goal()
+		if not q.is_empty(): return q
 	if cyc.phase == DayCycle.P.NIGHT: return _night_goal()
 	if cyc.phase not in [DayCycle.P.MORNING, DayCycle.P.DAY]: return {}
 	var free: Dictionary = Story.rule("free", {})
 	if free.is_empty(): return {}  # ngày không bày ô theo chuyện thì giữ luật chỉ đường cũ
 	var bm: Node = get_node_or_null("beast_mood")
 	if bm and bm.scene_t >= 0.0: return {"p": BACK + BeastMood.SPOT, "word": "Lửa về!", "pic": ["fire"]}
+	if Tribe.prepping() and cyc.phase == DayCycle.P.MORNING: return {"p": gate_mark(String(Story.rule("hold", "S"))), "word": "Đêm tới!", "pic": ["warn"]}
 	var out := {"p": exit_pos(), "word": "Đi tiếp" if story else String((Story.day().steps[0] as Dictionary).get("word", "")), "pic": ["go_village"]}
 	var lit := free.values().all(func(k: Variant) -> bool: return Story.ok(String(k)))
 	if not lit and (story == null or not story.done()): return out
@@ -782,10 +791,15 @@ func home_goal() -> Dictionary:
 		return {"p": exit_pos(), "word": "Cần gỗ" if k == "wood" else "Cần đá", "pic": [k]}
 	if story == null or not story.done(): return out
 	var auto: Dictionary = Story.rule("night_auto", {})
-	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0 and (night_warn > 0.0 or Tribe.day() > 1):  # ngày 1 chỉ khi đang báo đêm (thẻ đã chọn xong); ngày 2, 3 về tới làng là chỉ luôn, không để khoảng trống; trời sắp tự tối: đích là cổng hở cạnh đó, không phải chuông
+	if not auto.is_empty() and (String(auto.after) == "ve" or Tribe.lv(String(auto.after)) > 0) and (night_warn > 0.0 or Tribe.day() > 1):  # ngày 1 chỉ khi đang báo đêm (thẻ đã chọn xong); ngày 2, 3 về tới làng là chỉ luôn, không để khoảng trống; trời sắp tự tối: đích là cổng hở cạnh đó, không phải chuông
 		var g := String(Story.rule("hold", "W"))
-		return {"p": BACK + ZoneBuilder.v3(gates()[g].p) * _w + Vector3(1.6 if g == "W" else -1.6, 0, 0), "word": "Đêm tới!", "pic": ["warn"]}
+		return {"p": gate_mark(g), "word": "Đêm tới!", "pic": ["warn"]}
 	return {}
+
+## Chỗ đứng đợi ở một cổng. Cổng nam nằm ngay cầu thang xuống đất: đích phải lùi vào trong làng, nếu không đi theo mũi tên là lỡ chân xuống đất.
+func gate_mark(g: String) -> Vector3:
+	if g == "S": return exit_pos() - Vector3(-0.1, 0, 3.0)
+	return BACK + ZoneBuilder.v3(gates()[g].p) * _w + Vector3(1.6 if g == "W" else -1.6, 0, 0)
 
 ## Đêm: chỉ con gần lều nhất mà chòi chưa với tới (hoặc con to), để người chơi có việc chạy tới chặn. Chòi lo phần xa.
 func _night_goal() -> Dictionary:
@@ -796,7 +810,7 @@ func _night_goal() -> Dictionary:
 		var d: float = e.flat_dist(tent.global_position) - (6.0 if e is NightEnemy and (e as NightEnemy).big else 0.0) - (30.0 if e.has_meta("blind") else 0.0)
 		if d < bd: bd = d; best = e
 	var g := String(Story.rule("hold", "W"))
-	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()[g].p) * _w + Vector3(1.6 if g == "W" else -1.6, 0, 0), "word": "Chặn ở đây!", "pic": ["warn"]}
+	if best == null: return {"p": gate_mark(g), "word": "Chặn ở đây!", "pic": ["warn"]}
 	return {"p": best.global_position, "word": "Chặn!", "pic": ["warn"]}
 
 ## Máy quay đêm ngày chuyện: kéo về phía tây vừa đủ để thấy cổng và chòi mà hero vẫn ở trong khung.
@@ -817,7 +831,7 @@ func _tent_fade() -> void:  # hero đứng khuất sau lều thì lều chấm l
 	for m: GeometryInstance3D in tent.body.find_children("*", "GeometryInstance3D", true, false): m.transparency = 0.65 if hide_ else 0.0
 
 func _night_talk() -> void:  # đêm của ngày chuyện: việc đã làm được ban ngày thì lời cũng khác
-	for q: Array in [["chan_cong", "night_pile"], ["cau", "night_bridge"]]:
+	for q: Array in [["chan_cong", "night_pile"], ["cau", "night_bridge"], ["cuu_bup", "night_bup"], ["da_tang", "night_may"], ["con_non", "night_con"], ["tru_da", "night_tru"]]:
 		if Story.flag(q[0]) and not Story.pic(q[1]).is_empty(): tell(q[1]); return
 	tell("night")
 
@@ -834,7 +848,7 @@ func _spawn_wave(q: Dictionary) -> void:
 	if Data.enemy(q.kind).get("boss", false):
 		var b := NightBoss.new(); b.setup(q.kind, self, Vector3.ZERO); b.setup_gate(p + Vector3(0, 0, -0.4), n); back.add_child(b); enemies.append(b); boss = b; Audio.sfx("boss_xuat_hien")
 		return
-	var e := NightEnemy.new(); e.setup(q.kind, self, Vector3.ZERO); e.setup_gate(q.dir, p + side, n); back.add_child(e); enemies.append(e); Audio.sfx("canh_bao_bo", 0.4)
+	var e := NightEnemy.new(); e.setup(q.kind, self, Vector3.ZERO); e.setup_gate(q.dir, p + side, n); back.add_child(e); enemies.append(e); e.crashed.connect(_on_post.bind(e)); Audio.sfx("canh_bao_bo", 0.4)
 	if q.get("blind", false):  # ngày chuyện: lối chòi không với tới, người chơi phải ra chặn
 		e.set_meta("blind", true); (e as NightEnemy).route([BACK + Vector3(4.0, 0, 0.7), BACK + Vector3(1.9, 0, -2.4)]); vfx.ring(BACK + p + side, 1.8, Color("#ff5a3a"), false, 0.8)
 	if float(q.get("atk", 0.0)) > 0.0: e.def = e.def.duplicate(); e.def.attack = float(q.atk)
@@ -861,6 +875,11 @@ func _night(dt: float) -> void:
 		waves.clear()
 		for e in enemies:
 			if e is NightEnemy: e.dawn()
+
+func _on_post(_c: Object, p: Vector3, _e: Enemy) -> void:  # con húc đêm đâm trúng cọc đá
+	if home == null or not is_instance_valid(home): return
+	for q: Dictionary in home.posts:
+		if StoryActs._flat(q.p, p) < 2.2: home.hit_post(q, false); return
 
 var _quiet: float = 0.0
 func _hurry(dt: float) -> void:  # đêm 2, 3: dọn sạch đợt này rồi thì đợt sau tới luôn, không bắt đứng chờ. Số quái và máu giữ nguyên
@@ -1023,6 +1042,7 @@ func _hunting(dt: float) -> void:
 	if story: story.tick(dt, p)
 	if bup and is_instance_valid(bup) and bup.get_parent() == hunt: _bup_follow(dt)
 
+var bup_busy: float = 0.0  # Bụp đang làm động tác riêng (ném, mừng): bước chạy theo không đè lên
 var _lifting: bool = false
 func head_pos() -> Vector3: return shell.global_position - Vector3(0, 0, (float(_bd.front) + 1.0) * shell.scale.x)  # chỗ đầu vòi hoặc mõm chạm đất
 func _lift(hd: Vector3) -> void:
@@ -1142,15 +1162,16 @@ func _specials(p: Vector3) -> void:
 var _met_trader: bool = false
 func _following() -> bool: return not is_instance_valid(_cage)
 func _bup_follow(dt: float) -> void:
-	var to := player.global_position - bup.global_position; to.y = 0
+	var to := player.global_position - bup.global_position; to.y = 0; bup_busy = maxf(0.0, bup_busy - dt)
 	if not _following():
 		bup.rotation.y = lerp_angle(bup.rotation.y, atan2(to.x, to.z), 0.1)
-		if to.length() < 2.6 and (guide as TurtleGuide)._alive(Tribe.guard()) == null:
+		if not Story.has() and to.length() < 2.6 and (guide as TurtleGuide)._alive(Tribe.guard()) == null:
 			vfx.burst(_cage.global_position + Vector3.UP, Color("#9a6a40"), 24, 6.0); Audio.sfx("bom_no", 0.6); _unblock(_cage.position); _cage.queue_free(); _cage = null; count("rescue", Tribe.captive(), 1); _bup_ap.play("Celebrate"); say.emit(Data.turtle.talk["rescue" if Tribe.captive() == "bup" else "rescue_" + Tribe.captive()], Callable())
 		return
+	if bup_busy > 0.0: return
 	if to.length() > 14.0: bup.global_position = player.global_position + Vector3(1.0, 0, 3.0)
 	if to.length() > 1.9:
-		bup.global_position += to.normalized() * minf(4.6 * dt, to.length() - 1.8); bup.rotation.y = lerp_angle(bup.rotation.y, atan2(to.x, to.z), 1.0 - exp(-10.0 * dt))
+		bup.global_position += to.normalized() * minf((7.5 if to.length() > 4.0 else 4.6) * dt, to.length() - 1.8); bup.rotation.y = lerp_angle(bup.rotation.y, atan2(to.x, to.z), 1.0 - exp(-10.0 * dt))
 		if _bup_ap.current_animation != "Run": _bup_ap.play("Run", 0.12)
 	elif _bup_ap.current_animation != "Idle": _bup_ap.play("Idle", 0.2)
 
@@ -1541,17 +1562,19 @@ func _greet() -> void:  # vừa lấy được lửa: Cụ đứng dậy, gầm,
 
 # ---------------- B4X: việc ban ngày hiện lên lưng rùa ----------------
 var _props: Node3D
+var home: StoryHome         # cọc, con non, máy bắn đá của ngày 5 tới 7; null khi không có chuyện
 var _wake: Node3D           # con suối đã ở lại phía sau, hoặc đang men bên sườn
 var _pile: Dictionary = {}  # đống đá chặn cổng: {p, r, slow, dir}
 func _story_back() -> void:
 	if _props and is_instance_valid(_props): _props.queue_free()
-	_props = null; _wake = null; _pile = {}
+	_props = null; _wake = null; _pile = {}; home = null
 	if not Story.on() or back == null: return
 	_props = Node3D.new(); back.add_child(_props)
 	if Story.flag("manh_sung"):  # mảnh sừng bày cạnh lều
 		StoryDay.horn(_props, spot("tent", Vector3(0, 0, -5.4)) + Vector3(2.0, 0.05, 2.3), 0.8)
 	for q: Dictionary in Story.boons():
 		if String(q.id) == "pile": _make_pile(String(q.dir), float(q.slow))
+	home = StoryHome.new(); _props.add_child(home); home.setup(self); _resolid()
 	if Tribe.day() == 3: _make_wake(-20.0, Story.flag("cau"))
 	elif Tribe.day() == 4 and Story.flag("cau"): _make_wake(14.5, true)
 func _make_pile(dir: String, slow: float) -> void:

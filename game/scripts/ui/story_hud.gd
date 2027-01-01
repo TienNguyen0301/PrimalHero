@@ -50,8 +50,9 @@ class Goal extends Control:
 	func _count() -> String:
 		if step.has("have") and step.has("n"): return "%d/%d" % [int(step.have), int(step.n)] if int(step.n) > 1 else ""  # việc trên lưng tự mang số
 		var t := String(step.get("type", ""))
-		if not t in ["gather", "rescue"]: return ""
+		if not t in ["gather", "rescue", "smash"]: return ""
 		var g: Dictionary = tw.goal_now() if tw else {}
+		if t == "smash": return "%d/%d" % [int(g.get("have", 0)), int(g.n)] if int(g.get("n", 1)) > 1 else ""
 		var have := int(g.get("have", 0)) if g.get("type", "") == ("gather" if t == "gather" else "kill") else 0
 		var n := int(step.get("n", g.get("n", 0))) if t == "gather" else (step.get("kinds", []) as Array).size()
 		return "%d/%d" % [have, n] if n > 1 else ""

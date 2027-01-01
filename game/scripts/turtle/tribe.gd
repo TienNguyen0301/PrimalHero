@@ -10,6 +10,7 @@ const LENS := [5, 8, 12, 15, 5]  # số ngày của năm vùng: Rừng Sỏi, Ha
 const NIGHTS3 := 3  # ba đêm liền cuối cùng ở Đất Xanh
 const SAVED := {2: ["meo", 4], 3: ["veo", 6], 4: ["gam", 8]}  # vùng: ai bị nhốt, từ ngày thứ mấy của vùng
 
+static func flag_bup() -> bool: return bool(d().flags.get("bup", false)) and lv("tower") > 0 and not broken("tower") and worker("tower") == "" and not d().jobs.has("bup")
 static func won_flag(n: int) -> String: return "won" if n == 1 else "won%d" % n
 static func beaten(n: int) -> bool: return bool(d().flags.get(won_flag(n), false))  # đã hạ trùm vùng n
 static func last_won() -> int:  # trùm mới nhất đã hạ, 0 = chưa hạ ai
@@ -69,10 +70,12 @@ static func guard() -> String: return {"bup": "stone_rhino", "veo": "raptor_chie
 static func want_nest() -> bool: return stage() == 2 and c2() >= LAST2 and not d().flags.has("nest")
 static func bld(id: String) -> Dictionary: return Data.buildings.items[id]
 
+static func _open_day() -> int:  # lịch mới mượn ngày cũ có lúc lùi (ngày 6 mượn ngày 2): tính năng đã mở thì không đóng lại
+	return int(OLD_DAY.slice(0, clampi(day(), 1, OLD_DAY.size())).max()) if B4x.cal() and not done() else day() - shift()
 static func on(feature: String) -> bool:  # tính năng mở theo ngày, tắt được từng cái trong unlocks.json
 	for u: Dictionary in Data.unlocks.items:
 		if u.id == feature:
-			return bool(u.on) and (day() - shift() >= int(u.day) if int(u.day) <= LAST else (c2() >= int(u.day) - LAST if int(u.day) <= LAST + LAST2 else d().has("ch2") and bal() >= int(u.day)))
+			return bool(u.on) and (_open_day() >= int(u.day) if int(u.day) <= LAST else (c2() >= int(u.day) - LAST if int(u.day) <= LAST + LAST2 else d().has("ch2") and bal() >= int(u.day)))
 	return false
 
 # --- ngày ---

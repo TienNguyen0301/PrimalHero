@@ -167,7 +167,7 @@ func _alive(kind: String) -> Enemy:
 
 func _process(dt: float) -> void:
 	var hw := _home.visible; super(dt); _point(dt, hw)
-	if (world as TurtleWorld).hold_t > 0.0: _arrow.visible = false; _mark.visible = false; _ring.visible = false; _lab.visible = false  # đang ngắm Cụ mở mắt: không mũi tên, không vòng đích
+	if (world as TurtleWorld).hold_t > 0.0 or world.get_node_or_null("dawn") != null: _arrow.visible = false; _mark.visible = false; _ring.visible = false; _lab.visible = false  # đang ngắm Cụ mở mắt: không mũi tên, không vòng đích
 
 func _point(dt: float, hw: bool) -> void:  # chỉnh mũi tên cho chế độ Lưng Rùa, rồi mũi tên về rùa
 	var tw := world as TurtleWorld

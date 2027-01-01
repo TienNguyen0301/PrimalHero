@@ -155,7 +155,8 @@ func _mui() -> void:
 func _tat() -> void:
 	var goc: Dictionary = Data.b4x.on; Data.b4x["on"] = goc.duplicate(); Data.b4x.on.story = false
 	await _start(2); await wait(0.3); ok(g.teach == null or g.teach.get_child_count() == 0, "tắt công tắc story: không cảnh nào"); Data.b4x["on"] = goc
-	await _start(5); await wait(0.3); ok(g.teach.get_child_count() == 0, "qua ba ngày đầu: không cảnh nào")
+	var giu: Dictionary = Data.story.days; Data.story.days = giu.duplicate(); Data.story.days.erase("5")
+	await _start(5); await wait(0.3); ok(g.teach.get_child_count() == 0, "ngày không có chuyện: không cảnh nào"); Data.story.days = giu
 
 func wait(s: float) -> void: await get_tree().create_timer(s).timeout
 func snap(n: String) -> void:

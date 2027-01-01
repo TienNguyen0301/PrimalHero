@@ -323,7 +323,7 @@ func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 				_roam = home; _go(St.IDLE, 0.5)
 				return
 			var ai: String = def.ai
-			var los := _los(pl)
+			var los := _los(pl) or rock > 0 and has_meta("ram")  # "ram": con giáp đá đang bị nhử, thấy hero nấp sau đá vẫn lao tới
 			if d <= float(def.range) and los and _t <= 0.0 and (pl is Struct or world.sees(global_position)):  # ngoài khung hình thì không ra đòn, tránh bị húc mà không thấy
 				_begin(pl, to, d)
 				return
@@ -334,7 +334,7 @@ func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 				mv = Vector3.ZERO
 			elif d < float(def.radius) + KEEP + 0.1:  # đã sát hero, chờ hồi chiêu tại chỗ
 				mv = Vector3.ZERO
-			_move(mv, float(def.speed) * slow, dt)
+			_move(mv, float(def.speed) * slow * (2.0 if rock > 0 and has_meta("ram") and d > 5.0 else 1.0), dt)  # đang bị nhử: chạy tới cho kịp, khỏi bắt người chơi đứng chờ
 			_turn(to if mv == Vector3.ZERO or ai == "ranged" else mv, dt)
 		St.WINDUP:
 			if def.ai == "charge" and Juice.on():

@@ -6,7 +6,7 @@ var level: int = 2
 var fresh_id: String = ""  # thẻ vừa học khi đã đủ ba: đang hỏi bỏ thẻ nào
 var _done: bool = false
 
-static func turn(lv: int) -> bool: return B4x.on("traits") and (HudGate.young() or lv % 2 == 0) and not Traits.choices().is_empty()  # ba ngày đầu lần nào cũng là thẻ nét: đang học cách đánh, chưa phải lúc cộng số
+static func turn(lv: int) -> bool: return B4x.on("traits") and (HudGate.young() and Tribe.day() <= HudGate.DAYS or lv % 2 == 0) and not Traits.choices().is_empty()  # ba ngày đầu lần nào cũng là thẻ nét: đang học cách đánh, chưa phải lúc cộng số
 
 func build() -> void:
 	can_close = false

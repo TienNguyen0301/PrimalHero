@@ -6,6 +6,8 @@ extends Node3D
 ##   break {into, from, r}   reach {at, r, look}   gather {target, n}   kill {kind, rock, at, r}   pick {at, r, look}   scene {scene, at, near, flee}
 ##   rescue {who, kinds, at, r}: người bị vây đứng sẵn từ sáng, cứu lúc nào cũng tính.   lure "demo": [x, z] đá nhỏ con lợn húc hụt cho xem.
 ##   kill có thêm: "early" đứng sẵn từ đầu, "look_to" nhìn về đâu, "foe" chỉ số riêng của con này, "block" đá mốc húc vào thì choáng "stun" giây,
+##   "kinds": cả tốp; "word2"/"pic2": chữ và hình sau khi con giáp đá hết giáp; "block" nhận nhiều mã đá.
+##   cage, chase, smash, choice, heart: xem StoryActs.
 ##   "loot" {stone: n}: xong bước thì đá mốc vỡ, đồ bay vào bao. Bước nào cũng có "word" (chữ ngắn cho ô việc).
 ## Người được cứu: theo hero, hero đứng rảnh thì chạy trước vài mét theo đường tới việc kế và vẫy; ở trảng gỗ thì chặt cạnh (chỉ diễn).
 ## Việc ngoài chuỗi (người chạy theo, mảnh ấm trên lưng, đá lở, sỏi nảy, tường rơi vụn) chạy ở _actors, không chặn bước nào.
@@ -43,10 +45,12 @@ var _crumb: float = 0.0           # nhịp vụn rơi ở tường nứt
 var _pre: Dictionary = {}          # mã bước -> con đứng sẵn từ đầu ("early")
 var _idle: float = 0.0             # hero đứng rảnh bao lâu: đủ thì bạn chạy trước dẫn đường
 var _chop_t: float = 0.0
+var acts: StoryActs                # việc riêng của ngày 4 tới 7, null khi ngày này không có
 
 func setup(t: TurtleWorld, ter: Terrain, z: TurtleZones) -> void:
 	tw = t; terrain = ter; _rng.seed = 41; steps = (Story.day().get("steps", []) as Array).duplicate(true); name = "story"
 	for s: Dictionary in steps: _prop(s, z)
+	if steps.any(func(s: Dictionary) -> bool: return String(s.type) in StoryActs.TYPES): acts = StoryActs.new(); add_child(acts); acts.setup(self, z)
 	for s: Dictionary in steps:
 		if String(s.type) == "kill" and s.get("early", false): _pre[s.id] = _foe(s, false)
 	for q: Array in tw.def.get("tracks", []): _tracks({"at": [q[0], q[1]], "to": [q[2], q[3]], "size": q[4]}, z)  # vết móng rải thêm, to dần
@@ -82,6 +86,8 @@ func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, t
 		"reach": o.type = "reach"
 		"pick": o.type = "pick"
 		"scene": o.type = "scene"
+		_:
+			if acts and String(s.type) in StoryActs.TYPES: acts.goal(s, o)
 	return o
 
 func _got(s: Dictionary) -> int:  # "fill": tính cả đồ đã có ở kho và phần đã góp vào công trình ấy, khỏi bắt gom lại từ đầu
@@ -113,9 +119,13 @@ func aim() -> Dictionary:  # chỗ mũi tên chỉ, cùng dạng TurtleGuide.pic
 				var c := tw.special_pos("chest")
 				if Vector2(p.x - c.x, p.z - c.z).length() < CHEST_NEAR: return {"p": c}
 			return tw.nearest_node(String(s.target), p)
-		"kill": return {"p": e.global_position, "e": e} if e else {"p": _v(s.at)}
+		"kill":
+			if e and e.rock > 0 and s.has("block"):  # còn giáp: chỉ tới chỗ đứng sau tảng đá gần nhất, không chỉ vào con thú
+				var o := _block_near(s, p)
+				if not o.is_empty(): var d: Vector3 = o.solid[0] - e.global_position; d.y = 0.0; return {"p": o.solid[0] + d.normalized() * (float(o.solid[1].x) * 0.5 + 1.0)}
+			return {"p": e.global_position, "e": e} if e else {"p": _v(s.at)}
 		"reach", "pick": return {"p": _v(s.at)}
-	return {}
+	return acts.aim(s, p) if acts else {}
 
 func _stand(s: Dictionary, o: Dictionary) -> Vector3:  # chỗ đứng dụ húc: sát khối, phía con thú lao tới
 	var c: Vector3 = o.solid[0]; var e := _nearest(_st.get("foes", []), tw.player.global_position)
@@ -145,13 +155,25 @@ func _retire(l: Array) -> void:
 	for q: Variant in l:
 		if not is_instance_valid(q) or (q as Enemy).health.dead: continue
 		var e: Enemy = q
-		if e.rock > 0:
-			e.rock = 0; e.health.plate = 1.0; e.health.hold = false
-			for r: Node3D in e._plates: r.queue_free()
-			e._plates.clear(); tw.vfx.burst(e.global_position + Vector3.UP * e.mid, Color("#8d8a8e"), 12, 4.0)
+		_bare(e)
 		e.def = e.def.duplicate(); e.def["aggro"] = 0.0; e.set_meta("retired", true)
 		e.home = e.get_meta("from", e.global_position); e._roam = e.home
 		if e.state != Enemy.St.ATTACK: e._go(Enemy.St.IDLE, 0.5)
+
+func _bare(e: Enemy) -> void:  # giáp đá rơi hết
+	if e.rock <= 0: return
+	e.rock = 0; e.health.plate = 1.0; e.health.hold = false
+	for r: Node3D in e._plates: r.queue_free()
+	e._plates.clear(); tw.vfx.burst(e.global_position + Vector3.UP * e.mid, Color("#8d8a8e"), 12, 4.0)
+static func _blocks(s: Dictionary) -> Array: return s.block if s.get("block") is Array else ([s.block] if s.has("block") else [])  # đá mốc của bước "kill": một mã hoặc nhiều mã
+func _block_near(s: Dictionary, p: Vector3) -> Dictionary:  # tảng gần người chơi nhất; đã chỉ tảng nào thì giữ tới khi nó vỡ hoặc đã đi hẳn sang tảng khác, mũi tên không nhảy qua lại
+	var best := {}; var keep := terrain.find(String(_st.get("moc", ""))) if terrain and _st.has("moc") else {}
+	for id: String in _blocks(s):
+		var o := terrain.find(id) if terrain else {}
+		if not o.is_empty() and (best.is_empty() or terrain.dist(o, p) < terrain.dist(best, p)): best = o
+	if not keep.is_empty() and terrain.dist(keep, p) < terrain.dist(best, p) + 5.0: return keep
+	if not best.is_empty(): _st["moc"] = best.id
+	return best
 
 # ---------------- chạy chuỗi ----------------
 func tick(dt: float, p: Vector3) -> void:
@@ -174,7 +196,7 @@ func tick(dt: float, p: Vector3) -> void:
 			if _near(s, p, float(s.get("r", 3.0))) or s.has("beyond") and _past(s.beyond, p): _finish()  # "beyond": sang tới phía ấy bằng lối nào cũng tính
 		"gather":
 			if _got(s) >= int(s.n): _finish()
-		"kill": _kill(s, p)
+		"kill": _kill(s, p, dt)
 		"pick":
 			if String(s.get("look", "")) == "ember": _pick_ember(s, p)
 			elif _near(s, p, float(s.get("r", 1.8))):
@@ -182,6 +204,8 @@ func tick(dt: float, p: Vector3) -> void:
 				if m: tw.vfx.ring(m.position, 1.6, Color("#ffd35a")); tw.vfx.burst(m.position + Vector3.UP, Color("#fff0c8"), 16, 4.0); m.visible = false
 				Audio.sfx("jingle_mo_khoa", 0.8); _finish()
 		"scene": _scene(s, p, dt)
+		_:
+			if acts == null or acts.step(s, p, dt): _finish()
 
 func _enter() -> void:
 	_started = idx; _st = {}; misses = 0; tw.story_step.emit(now(), idx, steps.size())
@@ -262,7 +286,7 @@ func _on_crash(col: Object, p: Vector3, e: Enemy) -> void:
 			_push_log(id)
 		"boulder":
 			if mine: _finish()
-			elif steps.any(func(q: Dictionary) -> bool: return String(q.get("block", "")) == id): _ram(id, e)
+			elif steps.any(func(q: Dictionary) -> bool: return id in _blocks(q)): _ram(id, e)
 
 func _push_log(id: String) -> void:  # gỗ mục cần hai cú: cú đầu nghiêng và nứt, cú hai mới đổ
 	var k := terrain.hit_log(id)
@@ -388,6 +412,7 @@ func _demo(dt: float) -> void:  # cú húc hụt đầu tiên: gồng, lao vào 
 	var at: Vector3 = d.rock; Juice.crash(e, at.lerp(to, 0.5) + Vector3.UP * 0.8); e.stagger(2.6)
 	tw.vfx.burst(at + Vector3.UP * 0.8, Color("#e8dcc4"), 20, 5.0); tw.vfx.ring(at, 1.6, Color("#e8dcc4")); tw.shake(0.3); Audio.sfx("vo_da", 0.9); Audio.buzz(40)
 	if d.has("last"): _smash(String(d.last), e)
+	if d.has("cage"): acts.open_cage((to - from).normalized()); _bare(e)
 
 static func _fresh(from: Array, p: Vector3) -> Vector3:  # con mới chạy ra từ chỗ xa hero nhất
 	var best: Vector3 = from[0]
@@ -408,14 +433,36 @@ func _break(s: Dictionary, p: Vector3, dt: float) -> void:
 	if _alive(foes) == 0 and float(_st.t) > 3.0 and int(_st.get("sent", 0)) < MISSES:  # con lợn cho người chưa rèn được lao
 		_st["t"] = 0.0; _st["sent"] = int(_st.get("sent", 0)) + 1; _st["foes"] = [_spawn(String(s.get("kind", "wild_boar")), _v(s.from), int(s.get("rock", 1)))]
 
-func _kill(s: Dictionary, p: Vector3) -> void:
+func _kill(s: Dictionary, p: Vector3, dt: float) -> void:
 	if not _st.has("foes"):
 		if _pre.has(s.id):  # con đã đứng sẵn: gục từ trước (đánh sớm) thì bước xong ngay
 			_st["foes"] = [_pre[s.id]]
 		else:
 			if not _near(s, p, float(s.get("r", 12.0))): return
-			_st["foes"] = [_foe(s, true)]; Audio.sfx("canh_bao_bo", 0.9); tw.shake(0.15)
+			if s.has("kinds"):  # cả tốp, toả quanh chỗ đó
+				var l: Array = s.kinds; var at := _spots(s); _st["foes"] = []
+				for i in l.size(): var a := TAU * i / l.size() + 0.4; (_st.foes as Array).append(_spawn(String(l[i]), at[i % at.size()] + Vector3(cos(a), 0, sin(a)) * float(s.get("spread", 2.6))))
+			else: _st["foes"] = [_foe(s, true)]
+			Audio.sfx("canh_bao_bo", 0.9); tw.shake(0.15)
+	elif _st.has("demo"): _demo(dt)
 	elif _alive(_st.foes) == 0: _finish()
+	elif s.has("word2"): _armored(s, p)
+
+## Con giáp đá: húc trúng đá thì rơi từng lớp giáp; hết giáp thì ô việc đổi chữ. Húc hụt MISSES lần thì tự nó đâm sầm vào lồng, giáp rơi sạch.
+func _armored(s: Dictionary, p: Vector3) -> void:
+	var e := _nearest(_st.foes, p)
+	if e == null: return
+	if e.rock <= 0:
+		if not _st.has("bare"): _st["bare"] = true; s["word"] = s.word2; s["text"] = s.word2; s["pic"] = s.get("pic2", s.pic); tw.story_step.emit(s, idx, steps.size())
+		return
+	if e.state == Enemy.St.IDLE and e.flat_dist(p) < 15.0: e.home = p; e.alert()  # đứng đúng chỗ mũi tên chỉ thì nó phải tới, không đứng nhìn nhau
+	var id := e.get_instance_id(); var was := int(_st.get("was", -1)); _st["was"] = e.state
+	if was == Enemy.St.ATTACK and e.state != Enemy.St.ATTACK:
+		if int(_st.get("hit", 0)) == id: _st["hit"] = 0; misses = 0
+		else: misses += 1
+	if misses < MISSES or e.state == Enemy.St.ATTACK or acts == null or not is_instance_valid(tw._cage): return
+	e.set_physics_process(false); var at := e.global_position; var c: Vector3 = tw._cage.global_position; c.y = at.y
+	_st["demo"] = {"e": e, "t": 0.0, "from": at, "to": c + (at - c).normalized() * (1.6 + float(e.def.radius)), "rock": c, "cage": true}
 
 func _foe(s: Dictionary, wake: bool) -> Enemy:  # con của bước "kill": chỉ số riêng của con này, không đụng bảng chung
 	var e := _spawn(String(s.kind), _v(s.at), int(s.get("rock", 0)), false)
@@ -425,19 +472,20 @@ func _foe(s: Dictionary, wake: bool) -> Enemy:  # con của bước "kill": ch�
 		if f.has("scale"): e._base = float(f.scale); e._model.scale = Vector3.ONE * e._base; e.mid *= 1.3; e._bar.position.y *= 1.3
 	if s.has("look_to"):
 		var d := _v(s.look_to) - _v(s.at); e._yaw = atan2(d.x, d.z); e._model.rotation.y = e._yaw
+	if s.get("block") is Array: e.set_meta("ram", true)
 	if wake: e.alert()
 	return e
 
 func _ram(id: String, e: Enemy) -> void:  # lao trúng đá mốc: đá nứt thêm, con thú choáng lâu (phần thưởng cho ai né khéo)
 	var k := 0
 	for q: Dictionary in steps:
-		if String(q.get("block", "")) == id: e.stagger(float(q.get("stun", 3.0)))
+		if id in _blocks(q): e.stagger(float(q.get("stun", 3.0))); _st["hit"] = e.get_instance_id()
 	if terrain.has_method("hit_boulder"): k = int(terrain.call("hit_boulder", id))
 	else: terrain.shatter(id)
 	if k == 2: tw.vfx.ring(e.global_position, 3.0, Color("#ff9a3a"))
 
 func _blow(s: Dictionary) -> void:  # đá mốc vỡ tung: mở lối, lộ cục lửa, đá văng vào bao. Bao đầy cũng không mất phần này
-	var id := String(s.get("block", "")); var at := _v(s.at)
+	var id := String(s.block) if s.get("block") is String else ""; var at := _v(s.at)
 	if terrain and id != "":
 		var o := terrain.find(id)
 		if not o.is_empty(): at = o.solid[0]; terrain.shatter(id)
@@ -666,9 +714,11 @@ func _actors(dt: float, p: Vector3) -> void:
 		_ember_t += dt; ember.position.y = 0.55 + sin(_ember_t * 3.0) * 0.08; ember.scale = Vector3.ONE * (1.0 + 0.07 * sin(_ember_t * 6.0))
 		if Engine.get_physics_frames() % 20 == 0: tw.vfx.burst(ember.position + Vector3.UP * 0.4, Color("#ffb048"), 3, 1.5)
 	if terrain: _walls(dt, p)
+	if acts: acts.tick(dt, p)
 	if not slide.is_empty(): _slide(dt, p)
 
 func on_board() -> void:  # TurtleWorld gọi khi hero lên lưng: đồ mang theo ở dưới này thôi, trên lưng do Hành trình diễn
+	if acts: acts.on_board()
 	if is_instance_valid(ember) and ember.get_parent() != self: ember.queue_free(); ember = null
 	if res.get("state", "") == "theo": res.n.queue_free(); res.state = "ve"; res.erase("n")
 	for q: Array in slide.get("marks", []): q[2].queue_free()

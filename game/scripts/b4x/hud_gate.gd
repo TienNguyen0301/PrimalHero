@@ -1,10 +1,10 @@
 class_name HudGate
 extends RefCounted
-## HUD mọc dần (chủ: UI). Ba ngày đầu chỉ hiện thứ người chơi đã chạm tới; qua ba ngày, hoặc công tắc tắt, thì y như cũ.
+## HUD mọc dần (chủ: UI). Ba ngày đầu, và mọi ngày có chuyện của chương 1, chỉ hiện thứ người chơi đã chạm tới; qua ba ngày, hoặc công tắc tắt, thì y như cũ.
 ## Cờ "ui:*" nằm trong rua.flags, xuống đĩa cùng mốc sáng: mở lại game không mất nút nào đã mọc.
 const DAYS := 3
 
-static func young() -> bool: return B4x.on("hud") and Tribe.stage() == 1 and Tribe.day() <= DAYS
+static func young() -> bool: return B4x.on("hud") and Tribe.stage() == 1 and (Tribe.day() <= DAYS or Story.has())
 static func first() -> bool: return young() and Tribe.day() == 1  # ngày 1 bản mới: màn gần như trống, chỉ chuyện của hôm nay
 static func lite() -> bool: return young() and bool(Story.rule("lite", Tribe.day() == 1))  # ngày chuyện kiểu mới (1 tới 3): không đồng hồ cho tới lúc gấp, không bản đồ, không chuông
 static func seen(k: String) -> bool: return Tribe.d().flags.has("ui:" + k)
