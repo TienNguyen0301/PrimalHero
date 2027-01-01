@@ -123,7 +123,7 @@ func _release() -> void:
 	if dash: Juice.trait_fx(world, "da_chay", player.global_position)
 	if Traits.damage_mult(world) > 1.0: Juice.trait_fx(world, "giu_leu", player.global_position)
 	player._held.fire()
-	Audio.sfx(String(SHOT.get(id, "nem_vut")), 0.7)
+	if not Juice.own(id): Audio.sfx(String(SHOT.get(id, "nem_vut")), 0.7)
 	if id in ["fire_bomb", "stone_lava"] or String(Data.weapon(id).element) == "fire": Audio.sfx("ti_lua", 0.45)
 
 ## Tung kỹ năng khi trúng từ 2 con, hoặc trúng elite/boss, hoặc đang nguy.

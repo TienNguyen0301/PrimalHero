@@ -97,6 +97,8 @@ func _pull(d: Dictionary, n: Vector3, arrow: bool, shown: bool) -> void:
 	var s: Node3D = d.s; s.visible = shown
 	if shown: s.transform = Transform3D(Basis(Vector3.BACK, -PI * 0.5).scaled(Vector3.ONE * 0.90), n + Vector3(0.47, 0, 0)) if arrow else Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.42), n + Vector3(0, -0.07, 0))
 
+func _ready_for(id: String) -> float: return 0.55 if Juice.on() and _own[id].kind == "spear" else READY  # Lao nặng tay: giương sớm và lâu cho thấy đà
+
 func muzzle() -> Vector3:  # chỗ đạn rời tay
 	return _tip if _w > 0.5 else (_at["L" if _own.has(_id) and LEFT.has(_own[_id].kind) else "R"] as Node3D).global_position
 
@@ -114,14 +116,16 @@ func _process(dt: float) -> void:
 			for id: String in _own:
 				if id.begins_with("job:"): continue
 				var q := float(c.cd.get(id, 9.0))
-				if q < READY and float(Data.weapon(id).cooldown) > float(Data.weapon(nx).cooldown): nx = id; left = q
+				if q < _ready_for(id) and float(Data.weapon(id).cooldown) > float(Data.weapon(nx).cooldown): nx = id; left = q
 			if nx != _id: _draw = 0.0
-			_id = nx; want = 1.0; _draw = maxf(_draw, smoothstep(0.0, 1.0, 1.0 - left / READY) * 0.8) if left < READY else move_toward(_draw, 0.0, dt * 5.0)
+			var rd := _ready_for(nx); _id = nx; want = 1.0; _draw = maxf(_draw, smoothstep(0.0, 1.0, 1.0 - left / rd) * (1.0 if rd > READY else 0.8)) if left < rd else move_toward(_draw, 0.0, dt * 5.0)
 			_load = clampf(1.0 - left / maxf(0.3, Progress.weapon_cd(_id)), 0.0, 1.0)
 		elif _id.begins_with("job:"): _jt += dt  # xong việc: hạ rìu xuống rồi mới cầm lại vũ khí
 		else: _id = _main; _draw = move_toward(_draw, 0.0, dt * 5.0)
 		if charge > 0.01 and _after <= 0.0 and c._wind < 0.0 and not _busy() and _own[_main].kind == "spear": _id = _main; want = 1.0; _draw = maxf(_draw, charge)  # đang tích lực: giơ lao sẵn dù chưa có quái
 		if player._cast > 0.0 or player.health.dead: want = 0.0; fast = 14.0
+		var lao: bool = Juice.on() and _own.has(_id) and _own[_id].kind == "spear" and want > 0.0  # Lao: cả người ngả ra sau rồi chồm theo
+		player.coil = (-_after / FOLLOW if _after > 0.0 else _draw * _w) if lao else 0.0
 	var was := active; _w = move_toward(_w, want, dt * fast)
 	if _w <= 0.001:
 		if was: active = false; _slack(); _id = _main if _id.begins_with("job:") else _id; _show()  # vừa hạ tay: trả dây về chỗ cũ, từ đây không tính gì nữa
@@ -169,7 +173,7 @@ func _process_modification() -> void:
 		"sling": yaw = -0.62; pitch = -0.05 * d
 		"xbow": yaw = -0.30; pitch = 0.06 - 0.16 * kick
 		"blow": pitch = 0.22 * (1.0 - fo) if shot else -0.16 * d
-		"spear": yaw = lerpf(0.75, 0.2, fo) if shot else -0.75 * d - 0.25 * charge; pitch = 0.30 * (1.0 - fo * 0.7) if shot else -0.16 * d - 0.20 * charge
+		"spear": yaw = lerpf(0.95, 0.2, fo) if shot else -1.05 * d - 0.25 * charge; pitch = 0.42 * (1.0 - fo * 0.7) if shot else -0.26 * d - 0.16 * charge
 		"axe": yaw = lerpf(0.4, 0.1, fo) if shot else -0.35 * d; pitch = 0.36 * (1.0 - fo * 0.7) if shot else -0.22 * d
 		"rang": yaw = lerpf(1.0, 0.4, fo) if shot else -1.1 * d; pitch = 0.10
 		"chop":
@@ -194,7 +198,7 @@ func _process_modification() -> void:
 			var y := FWD + UP * (0.10 * d - 0.05); bs = _frame(y, SIDE); var mouth := sk.get_bone_global_pose(_b.Neck).origin + UP * 0.12 * k + FWD * (0.20 + 0.05 * kick) * k; o = mouth + y.normalized() * 0.44 * s
 			_place(Transform3D(bs.scaled(Vector3.ONE * s), o)); _reach(sk, "Right", mouth + y * 0.13 * k - UP * 0.03, Vector3(-0.8, -0.6, 0)); _reach(sk, "Left", mouth + y * 0.38 * k - UP * 0.03, Vector3(0.8, -0.6, 0)); _mark(sk, mouth + y.normalized() * 1.1 * s)
 		"spear":
-			var h := ra + UP * 0.24 * k + SIDE * 0.10 * k - FWD * 0.26 * k * d if not shot else ra + (UP * lerpf(0.22, -0.30, fo) + FWD * lerpf(0.52, 0.30, fo) - SIDE * 0.10 * fo) * k; var y := FWD + UP * (0.16 * d + (0.30 * charge if not shot else 0.0))
+			var h := ra + UP * 0.30 * k + SIDE * 0.16 * k - FWD * 0.46 * k * d if not shot else ra + (UP * lerpf(0.22, -0.30, fo) + FWD * lerpf(0.52, 0.30, fo) - SIDE * 0.10 * fo) * k; var y := FWD + UP * (0.16 * d + (0.30 * charge if not shot else 0.0))
 			if not shot: h += (UP * 0.18 - FWD * 0.16) * k * charge
 			o = h; bs = _frame(y, SIDE)
 			_place(Transform3D(bs.scaled(Vector3.ONE * s), o)); _reach(sk, "Right", h, Vector3(-0.7, -0.2, -0.7)); _reach(sk, "Left", la + (FWD * lerpf(0.35, 0.60, d) + UP * 0.10) * k if not shot else la + (Vector3(0.18, -0.35, -0.15) * k), Vector3(0.6, -0.7, 0)); _mark(sk, ra + FWD * 0.5 * k + UP * 0.2 * k)

@@ -106,9 +106,9 @@ func line(p: Vector3, v: Vector3, len_: float, wide: float, life: float, c: Colo
 	_ln.append([p, v, len_, wide, life, life, c])
 
 func lines_free() -> int: return LINES - _ln.size()
-func trail(a: Vector3, b: Vector3, c: Color, wide: float) -> void:  # một khúc vệt sau viên đá
+func trail(a: Vector3, b: Vector3, c: Color, wide: float, life: float = 0.20) -> void:  # một khúc vệt sau viên đá
 	var d := b - a
-	if d.length() > 0.01: line((a + b) * 0.5, d.normalized() * 0.001, d.length() * 1.03, wide * 1.35, 0.20, c)
+	if d.length() > 0.01: line((a + b) * 0.5, d.normalized() * 0.001, d.length() * 1.03, wide * 1.35, life, c)
 
 func sparks(p: Vector3, c: Color, n: int, v: float, wide: float = 0.10) -> void:  # tia tóe quanh chỗ trúng
 	for i in n:
