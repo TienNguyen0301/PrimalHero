@@ -17,7 +17,7 @@ const SIDE := Vector3.LEFT  # bên tay phải của hero
 var player: Player
 var mats: Array[ShaderMaterial] = []
 var demo: float = -1.0       # màn Nhân vật: tự diễn động tác
-var charge: float = 0.0      # B4x juice: đứng yên tích lực lao, 0..1 (FxReady đặt): đưa lao ra sau cao hơn
+var charge: float = 0.0      # B4x juice: đà của cú ném nặng sắp tới, 0..1: đưa lao ra sau cao hơn
 var _at := {}                # "L"/"R" -> BoneAttachment3D
 var _own := {}               # mã vũ khí -> {o, key, kind, str}
 var _main: String = ""
@@ -97,7 +97,7 @@ func _pull(d: Dictionary, n: Vector3, arrow: bool, shown: bool) -> void:
 	var s: Node3D = d.s; s.visible = shown
 	if shown: s.transform = Transform3D(Basis(Vector3.BACK, -PI * 0.5).scaled(Vector3.ONE * 0.90), n + Vector3(0.47, 0, 0)) if arrow else Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.42), n + Vector3(0, -0.07, 0))
 
-func _ready_for(id: String) -> float: return 0.55 if Juice.on() and _own[id].kind == "spear" else READY  # Lao nặng tay: giương sớm và lâu cho thấy đà
+func _ready_for(id: String) -> float: return 0.55 if Juice.on() and _own[id].kind == "spear" else READY  # Lao đứng ném: lấy đà 0,55 giây, thấy rõ cú sắp tới
 
 func muzzle() -> Vector3:  # chỗ đạn rời tay
 	return _tip if _w > 0.5 else (_at["L" if _own.has(_id) and LEFT.has(_own[_id].kind) else "R"] as Node3D).global_position
@@ -111,21 +111,29 @@ func _process(dt: float) -> void:
 		if _after > 0.0: _after -= dt; want = 1.0; _draw = 0.0 if _after <= 0.0 else _draw
 		elif c._wind >= 0.0: _job = ""; _id = c._wind_id; want = 1.0; fast = 16.0; _draw = lerpf(_draw, 1.0, 1.0 - exp(-24.0 * dt))
 		elif _busy(): _jt += dt; _id = "job:" + _job; want = 1.0; fast = 20.0
-		elif c.target != null:
+		elif c.target != null or Juice.on() and c.aiming():
 			var nx := _main; var left := float(c.cd.get(_main, 9.0))
 			for id: String in _own:
 				if id.begins_with("job:"): continue
 				var q := float(c.cd.get(id, 9.0))
 				if q < _ready_for(id) and float(Data.weapon(id).cooldown) > float(Data.weapon(nx).cooldown): nx = id; left = q
 			if nx != _id: _draw = 0.0
-			var rd := _ready_for(nx); _id = nx; want = 1.0; _draw = maxf(_draw, smoothstep(0.0, 1.0, 1.0 - left / rd) * (1.0 if rd > READY else 0.8)) if left < rd else move_toward(_draw, 0.0, dt * 5.0)
+			var rd := _ready_for(nx); _id = nx; want = 1.0
+			if Juice.on() and _own[nx].kind == "spear":  # Lao: chỉ giơ trong quãng ngắn trước khi ném; giữa hai phát tay buông xuôi
+				if c.moving(): rd = READY  # đang chạy: tay hạ êm trong 0,15 giây, sắp ném mới nhấc
+				if left < rd: _draw = maxf(_draw, smoothstep(0.0, 1.0, 1.0 - left / rd))
+				else: _draw = move_toward(_draw, 0.0, dt / 0.15); want = 1.0 if _draw > 0.01 else 0.0; fast = 6.7
+			else: _draw = maxf(_draw, smoothstep(0.0, 1.0, 1.0 - left / rd) * 0.8) if left < rd else move_toward(_draw, 0.0, dt * 5.0)
 			_load = clampf(1.0 - left / maxf(0.3, Progress.weapon_cd(_id)), 0.0, 1.0)
 		elif _id.begins_with("job:"): _jt += dt  # xong việc: hạ rìu xuống rồi mới cầm lại vũ khí
-		else: _id = _main; _draw = move_toward(_draw, 0.0, dt * 5.0)
-		if charge > 0.01 and _after <= 0.0 and c._wind < 0.0 and not _busy() and _own[_main].kind == "spear": _id = _main; want = 1.0; _draw = maxf(_draw, charge)  # đang tích lực: giơ lao sẵn dù chưa có quái
+		else:
+			_id = _main; _draw = move_toward(_draw, 0.0, dt * 5.0)
+			if Juice.on() and _own[_main].kind == "spear": fast = 6.7
 		if player._cast > 0.0 or player.health.dead: want = 0.0; fast = 14.0
 		var lao: bool = Juice.on() and _own.has(_id) and _own[_id].kind == "spear" and want > 0.0  # Lao: cả người ngả ra sau rồi chồm theo
 		player.coil = (-_after / FOLLOW if _after > 0.0 else _draw * _w) if lao else 0.0
+		var nang: bool = lao and Stance.kind() == "still" and Stance.k() >= 1.0  # cú sắp ném là cú nặng: đưa lao ra sau sâu hơn
+		charge = move_toward(charge, _draw if nang else 0.0, dt / 0.15)
 	var was := active; _w = move_toward(_w, want, dt * fast)
 	if _w <= 0.001:
 		if was: active = false; _slack(); _id = _main if _id.begins_with("job:") else _id; _show()  # vừa hạ tay: trả dây về chỗ cũ, từ đây không tính gì nữa

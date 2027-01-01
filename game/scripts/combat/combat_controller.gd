@@ -22,6 +22,8 @@ const NO_WALL := Vector3.INF
 var _wall: Vector3 = NO_WALL  # tường đang nhắm khi quanh đó không có quái
 var _sk_t: float = 0.0
 var _still_t: float = 0.0
+var _seen_t: float = 0.0     # còn "đang nhắm" thêm chừng này giây: quái ra vào mép tầm không làm tay giật
+const SEEN_HOLD := 0.25
 var _ward_cd: float = 0.0
 var _warding: bool = false  # lớp đỡ đang bật là của thẻ Đứng vững
 var _near: Dictionary = {}   # vùng đỏ đang phủ hero lúc sắp nổ
@@ -34,6 +36,7 @@ func _ready() -> void:
 		if _warding: _warding = false; _ward_cd = float(Traits.def("dung_vung").cd); Juice.trait_fx(world, "dung_vung", player.global_position))
 
 func moving() -> bool: return player.velocity.length() > 0.2
+func aiming() -> bool: return _seen_t > 0.0 or _wind >= 0.0  # có thứ để ném: chỉ lúc này người mới lấy đà
 
 func use(id: String) -> bool:  # người chơi chạm ô vũ khí: ném ngay món đó, không có quái thì ném thẳng về phía trước
 	if player.health.dead or not Progress.s.equipped.has(id) or float(cd.get(id, 0.3)) > EARLY: return false
@@ -41,10 +44,11 @@ func use(id: String) -> bool:  # người chơi chạm ô vũ khí: ném ngay m�
 
 func _begin(id: String, t: Enemy) -> void:
 	cd[id] = Progress.weapon_cd(id); _wind = WINDUP; _wind_id = id; _wind_target = t; aim_time = 0.45
+	if id == Progress.main_weapon() and Stance.kind() == "still" and Stance.k() >= 1.0: Juice.glint(player)  # ném nặng: mũi lao loé một nhịp trước khi rời tay
 const FIRE_WAIT := 0.7  # lửa chờ dầu tối đa chừng này giây để tự ra phản ứng
 
 func cancel() -> void:
-	Stance.reset(); _wall = NO_WALL; _sk_t = 0.0; _still_t = 0.0; _near.clear(); _pulled.clear()
+	Stance.reset(); _wall = NO_WALL; _sk_t = 0.0; _still_t = 0.0; _near.clear(); _pulled.clear(); _seen_t = 0.0
 	if _warding: player.health.ward = false; _warding = false
 	_wind = -1.0; _wind_id = ""; _wind_target = null; target = null; aim_time = 0.0; _want = ""
 
@@ -77,6 +81,7 @@ func _physics_process(dt: float) -> void:
 		return
 	var list := _reachable()
 	target = list[0] if not list.is_empty() else null
+	_seen_t = SEEN_HOLD if target != null else maxf(0.0, _seen_t - dt)
 	var mv := moving(); var mode := B4x.on("traits")
 	if mode: _nets(dt, mv)
 	for id: String in Progress.s.equipped:
@@ -170,7 +175,7 @@ func _aim_wall() -> void:  # không có quái mà đứng yên gần tường n�
 
 func _nets(dt: float, mv: bool) -> void:  # thế đánh và các thẻ cần nhìn từng nhịp
 	Stance.step(mv, dt)
-	if Stance.kind() != "": Juice.ready(player, Stance.kind(), Stance.k())
+	if Stance.kind() == "run" and aiming(): Juice.ready(player, "run", Stance.k())  # không có quái thì chạy bình thường; Lao không có dấu tích
 	if Traits.on("dung_vung"):
 		_ward_cd = maxf(0.0, _ward_cd - dt); _still_t = 0.0 if mv else _still_t + dt
 		if mv and _warding: player.health.ward = false; _warding = false
