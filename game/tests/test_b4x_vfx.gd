@@ -182,12 +182,12 @@ func _khong_chu() -> void:  # không đọc chữ vẫn hiểu: sỏi nảy, vò
 	b.give_rock(1)
 	var so := Dem.new(); w.vfx.add_child(so); var that: Nums = w.vfx.nums; w.vfx.nums = so
 	var sam := func(o: Node) -> bool: return (o.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_active_material(0).get_shader_parameter("tint") == Enemy.PLATE_TINT
-	ok(b.has_meta("fx_armor") and b._plates.size() == 3 and b._plates.all(sam), "giáp đá: có vành khiên dưới chân, phiến đá sẫm màu")
+	ok(not b.has_meta("fx_armor") and b._plates.size() == 3 and b._plates.all(sam), "giáp đá: ba phiến đá sẫm trên mình nói đủ, không vòng kẻ dưới chân")
 	ok(chung.get_shader_parameter("tint") != Enemy.PLATE_TINT, "không nhuộm lây đá ngoài bản đồ"); da.queue_free()
 	await wait(1.0); b.health.hit(100, 1.0, 1.0, false); await wait(0.12); b._physics_process(0.1)
 	ok(so.cuoi.size() == 2 and so.cuoi[0] == 40 and absf(so.cuoi[1].r - so.cuoi[1].b) < 0.1, "đánh vào giáp: số nhỏ và xám %s" % [so.cuoi])
-	var vanh: Node = b.get_meta("fx_armor"); var cac: Array = b._plates.duplicate(); b._crash(null, b.global_position + Vector3(1, 0, 0)); await get_tree().process_frame
-	ok(b.rock == 0 and not is_instance_valid(vanh) and b._plates.is_empty() and cac.all(func(o: Node) -> bool: return is_instance_valid(o) and o.get_parent() == f), "vỡ giáp: vành mất, chính các phiến đá bay ra khỏi lưng")
+	var cac: Array = b._plates.duplicate(); b._crash(null, b.global_position + Vector3(1, 0, 0)); await get_tree().process_frame
+	ok(b.rock == 0 and b._plates.is_empty() and cac.all(func(o: Node) -> bool: return is_instance_valid(o) and o.get_parent() == f), "vỡ giáp: chính các phiến đá bay ra khỏi lưng")
 	ok(_vong(b).size() == 1, "vỡ giáp xong choáng có sao")
 	b._sum = 0; b.health.hit(100, 1.0, 1.0, false); b._sum_t = 0.0; b._physics_process(0.01)
 	ok(so.cuoi[0] == 76, "đòn lúc choáng: số to (%d)" % so.cuoi[0]); w.vfx.nums = that; so.queue_free()

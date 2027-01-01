@@ -426,6 +426,7 @@ func _pin_spear(e: Enemy, d: Vector3, stay: float) -> void:
 	(s.o as Node3D).visible = true; _place_spear(s); _pinned_at = _now
 
 func armor_ring(e: Enemy) -> void:
+	if FxStrike.mode == 2: return  # bản ba tầng: những tảng đá ốp trên mình nó đã nói đủ, không vẽ thêm vòng dưới chân
 	var m := ShaderMaterial.new(); m.shader = (world.vfx._rings[0].material_override as ShaderMaterial).shader; m.set_shader_parameter("solid", 10.0); m.set_shader_parameter("a", Color("#c4cad8"))
 	var pl := PlaneMesh.new(); pl.size = Vector2(2, 2)
 	var o := MeshInstance3D.new(); o.mesh = pl; o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; e.add_child(o); e.set_meta("fx_armor", o)

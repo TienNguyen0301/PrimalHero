@@ -283,6 +283,11 @@ func _dem() -> void:
 	e.global_position = tw._pile.p + Vector3(-6, 0, 0); await sec(0.1)
 	ok(e.drag == 1.0, "ra khỏi đống đá thì nhanh lại như cũ")
 	ok(is_equal_approx(float(Data.enemy("rock_lizard").speed), v0), "số gốc trong dữ liệu không bị sửa")
+	for x: Enemy in tw.enemies.duplicate(): x.health.hit(99999, 1.0, 1.0, false)
+	tw.waves.clear(); tw.waves.append({"t": 24.0, "kind": "wild_monkey", "dir": "W", "i": 0, "big": 1.0, "blind": false, "atk": 0.0}); tw.night_t = 6.0
+	var cho := 0.0
+	while tw.waves.size() > 0 and cho < 12.0: await sec(0.1); cho += 0.1
+	ok(cho < 7.0, "dọn sạch đợt trước thì đợt sau tới luôn (chờ %.1f giây, lịch cũ 18)" % cho)
 
 func _qua_dem() -> void:  # đi qua đêm thật (không vào thẳng ngày): sáng ra phải có chỗ để đi, tên nơi chỉ báo một lần
 	for d in [1, 2]:

@@ -844,6 +844,7 @@ func _spawn_wave(q: Dictionary) -> void:
 func _night(dt: float) -> void:
 	night_t += dt
 	if not _pile.is_empty(): _slow_pile()
+	_hurry(dt)
 	while not waves.is_empty() and night_t >= float(waves[0].t): _spawn_wave(waves.pop_front())
 	if Tribe.tower_dps() > 0.0 and tower:
 		_tower_t -= dt
@@ -860,6 +861,13 @@ func _night(dt: float) -> void:
 		waves.clear()
 		for e in enemies:
 			if e is NightEnemy: e.dawn()
+
+var _quiet: float = 0.0
+func _hurry(dt: float) -> void:  # đêm 2, 3: dọn sạch đợt này rồi thì đợt sau tới luôn, không bắt đứng chờ. Số quái và máu giữ nguyên
+	if waves.is_empty() or Tribe.day() < 2 or not Story.has() or Story.rule("dawn") == null or not enemies.is_empty(): _quiet = 0.0; return
+	if night_t < 0.0: return
+	_quiet += dt
+	if _quiet > 1.0: night_t = maxf(night_t, float(waves[0].t) - 2.0)
 
 var _stall: float = 0.0
 var _stall_hp: int = 0
