@@ -558,6 +558,7 @@ func land(sid: String, p: Vector3, r: float) -> void:
 	match sid:
 		"boulder":  # một nhịp tối rồi loé ở giữa, đất nứt và đá vụn nằm lại chừng 2 giây, sóng bụi thấp
 			_big_ms = Time.get_ticks_msec()
+			if FxStrike.on(): FxStrike.heavy_hit(world, g, r); shake(0.30); return
 			if B4x.on("vfx2"): FxBlast.slam(world, g, r, func() -> void: scar(g, r * 0.95, Color("#c9a06a", 0.7), CRACK, 1.7)); shake(0.30); return
 			scar(g, r * 0.95, Color(0.10, 0.06, 0.05, 0.7), 5.0, 0.30)
 			world.vfx.flash(g + Vector3.UP * 2.1, 2.3, AMBER, 0.14, IVORY)

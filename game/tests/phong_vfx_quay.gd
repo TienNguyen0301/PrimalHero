@@ -15,6 +15,8 @@ var _bay := false
 var _song := false   # quái tự do đuổi hero
 
 func _ready() -> void:
+	for q in OS.get_cmdline_user_args(): if q.begins_with("kieu="): FxStrike.mode = int(q.right(1))
+	for q in OS.get_cmdline_user_args(): if q.begins_with("chup="): _chup = q.substr(5); RenderingServer.render_loop_enabled = false
 	process_priority = 100; seed(5)
 	var a := {}
 	for q in OS.get_cmdline_user_args(): var k := q.split("="); a[k[0]] = k[1] if k.size() > 1 else "1"
@@ -32,6 +34,12 @@ func _ready() -> void:
 	for d: Array in DOAN:
 		if not a.has("don") or String(a.don).split(",").has(d[0]): await _run(d)
 	get_tree().quit()
+
+var _chup := ""   # chup=<tiền tố>: chụp nhanh, chỉ vẽ đoạn tung chiêu rồi thoát (không dùng --write-movie)
+func _dai(n: int) -> void:
+	RenderingServer.render_loop_enabled = true; var dc := 0
+	for i in n: await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_jpg("%s_%03d.jpg" % [_chup, i], 0.95); dc = maxi(dc, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	print("DAI lượt vẽ nhiều nhất %d" % dc)
 
 func wait(s: float) -> void: await get_tree().create_timer(s, true).timeout
 func _dong() -> void:
@@ -96,7 +104,10 @@ func _run(d: Array) -> void:
 			_arm("sling"); _song = true; var t := [0.0]
 			for i in 7: var e := _foe(Vector3(-2.4 + (i % 4) * 1.6, 0, -4.6 - (i / 4) * 1.5)); e._stun = 0.0; e.alert()
 			_tick = func(dt: float) -> void: t[0] += dt; tw.player.move_input = Vector2(1, 0.25).rotated(t[0] * 1.3)
-			for i in 2: await wait(0.5); print("TUNG ", Engine.get_process_frames()); SkillFx.cast(tw, Progress.skill_id()); tw.player._held.fire(); await wait(1.5)
+			for i in 2:
+				await wait(0.5); print("TUNG ", Engine.get_process_frames()); SkillFx.cast(tw, Progress.skill_id()); tw.player._held.fire()
+				if _chup != "": await _dai(56); get_tree().quit(); return
+				await wait(1.5)
 			await wait(0.2); _song = false; return
 		"guc":
 			_arm("sling"); for i in 3: _foe(Vector3(-1.8 + i * 1.8, 0, -3.6 - (i % 2)), "rock_lizard", 12)
