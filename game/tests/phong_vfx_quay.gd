@@ -2,7 +2,7 @@ extends Node
 ## Quay phim so sánh VFX: đánh THẬT (combat tự ném), từng đoạn dài cố định để hai cây quay ra khớp nhau từng khung.
 ## xvfb-run ... --write-movie a.avi --fixed-fps 30 res://tests/phong_vfx_quay.tscn [-- don=na,lao]
 const AT := Vector3(12, 0, 24)
-const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6]]
+const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6], ["cho", "Cầm lao đứng chờ", 9.0]]
 var g: TurtleMain
 var tw: TurtleWorld
 var foes: Array[Enemy] = []
@@ -10,6 +10,8 @@ var _tick: Callable
 var _chu: Label
 var _t := 0.0
 var _tu_do: Enemy
+var a_log := true
+var _bay := false
 
 func _ready() -> void:
 	process_priority = 100; seed(5)
@@ -42,6 +44,15 @@ func _process(dt: float) -> void:
 	for e: Enemy in tw.enemies.duplicate():
 		if not foes.has(e): tw.enemies.erase(e); e.queue_free()
 	g.hud._loot.clear()
+	if a_log:  # mốc khung hình để cắt dải ảnh: trúng, gục, lao rời tay
+		for e in foes:
+			if not is_instance_valid(e): continue
+			var hp := float(e.health.hp)
+			if e.has_meta("hp") and hp < float(e.get_meta("hp")): print(("GUC " if e.health.dead else "TRUNG "), Engine.get_process_frames())
+			e.set_meta("hp", hp)
+		var bay := tw._proj.any(func(p: Projectile) -> bool: return p.active and not p.from_enemy and p.weapon == "spear")
+		if bay and not _bay: print("PHONG ", Engine.get_process_frames())
+		_bay = bay
 	if _tu_do != null and not is_instance_valid(_tu_do): _tick = Callable(); _tu_do = null; tw.player.move_input = Vector2.ZERO
 	if _tick.is_valid(): _tick.call(dt)
 
@@ -83,6 +94,8 @@ func _run(d: Array) -> void:
 		"guc":
 			_arm("sling"); for i in 3: _foe(Vector3(-1.8 + i * 1.8, 0, -3.6 - (i % 2)), "rock_lizard", 12)
 			c.set_physics_process(true); await wait(1.8); _arm("spear"); _foe(Vector3(0.3, 0, -3.8), "wild_boar", 20); _foe(Vector3(-2.0, 0, -4.6), "rock_lizard", 12); await wait(float(d[2]) - 1.8); return
+		"cho":  # đứng yên 3 giây không quái, quái tới, ném, rồi đứng tiếp
+			_arm("spear"); c.set_physics_process(true); await wait(3.0); _foe(Vector3(0.6, 0, -4.4), "wild_boar", 70); await wait(float(d[2]) - 3.0); return
 		"lon":  # lợn gồng, hero né, nó húc đá choáng, rồi bị hạ
 			_arm("sling")
 			var rock := Data.model("env", "env_rock_small").instantiate() as Node3D; tw.add_child(rock); Toon.apply(rock); rock.global_position = AT + Vector3(0, 0, 2.0); rock.scale = Vector3.ONE * 2.2

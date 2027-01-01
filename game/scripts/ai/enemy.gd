@@ -150,6 +150,24 @@ func freeze(sec: float, dir: Vector3, back: float = 0.0) -> void:
 	_freeze = maxf(_freeze, sec)  # nhiều đòn cùng lúc: lấy cái dài nhất, không cộng
 	if _ap and _freeze > 0.0: _ap.speed_scale = 0.0
 
+var _sq: float = 0.0          # bẹp theo hướng đòn rồi bật lại, 9 khung (chỉ hình)
+var _sq_dir := Vector3.BACK
+const SQ_SEC := 0.15
+
+func squash(dir: Vector3) -> void:
+	if def.get("boss", false) or health.dead: return
+	_sq = 1.0; _sq_dir = _flat(dir)
+	freeze(0.0, dir, clampf(float(def.radius) * 0.65, 0.32, 0.5))  # lùi thấy được chừng 0,3 thân
+
+static func _flat(d: Vector3) -> Vector3:
+	var q := d * Vector3(1, 0, 1)
+	return q.normalized() if q.length() > 0.01 else Vector3.BACK
+
+func _run_squash(dt: float) -> void:
+	_sq = maxf(0.0, _sq - dt / SQ_SEC); var u := 1.0 - _sq; var q := cos(u * PI * 1.5) * (1.0 - u)
+	var l := _sq_dir.rotated(Vector3.UP, -_yaw); var lx := absf(l.x); var lz := absf(l.z)
+	_model.scale = Vector3(1.0 - 0.36 * q * lx + 0.30 * q * lz, 1.0 + 0.08 * q, 1.0 - 0.36 * q * lz + 0.30 * q * lx) * _base
+
 func _held_still(dt: float) -> bool:  # true: nhịp này đứng yên hẳn
 	_freeze -= dt
 	var o := _side * sin(_freeze * 150.0) * 0.13 * float(def.radius) / 0.6
@@ -158,6 +176,9 @@ func _held_still(dt: float) -> bool:  # true: nhịp này đứng yên hẳn
 	if _freeze <= 0.0:
 		_punch = 1.0; _model.position.x = 0.0; _model.position.z = 0.0
 		if _ap: _ap.speed_scale = 0.0 if _iced else 1.0
+		if state == St.DEAD and Juice.on() and not FxLayer.big(self):
+			if _fling == Vector3.ZERO: _fling = _back_dir * 4.5
+			Juice.burst(self)
 	return not (state in [St.WINDUP, St.ATTACK])
 
 func _bounce_back(dt: float) -> void:
@@ -236,12 +257,14 @@ func _physics_process(dt: float) -> void:
 	if _punch > 0.0:
 		_punch = maxf(0.0, _punch - dt * 6.5); var q := sin(_punch * PI) * 0.28; _model.scale = Vector3(1.0 + q, 1.0 - q, 1.0 + q) * _base
 	if _crouched or (state == St.WINDUP and Juice.on()): _crouch()
+	if _sq > 0.0 and state != St.WINDUP and state != St.DEAD: _run_squash(dt)
 	if state == St.DEAD:
 		_t += dt
 		if _fling != Vector3.ZERO:  # văng một vòng cung rồi tan thành khói
 			var juice := Juice.on()
-			var bay := 0.42 if not juice or FxLayer.big(self) else 0.30  # quái nhỏ tan ở khoảng 24 khung (60 fps), lợn to khoảng 45
+			var bay := 0.42 if not juice or FxLayer.big(self) else 0.27  # quái nhỏ tan ở khoảng 24 khung (60 fps), lợn to khoảng 30
 			var k := minf(_t / bay, 1.0); _model.position.y = sin(k * PI) * (1.35 if juice else 0.9); _model.rotation.x = -k * (2.4 if juice else 1.1)
+			if juice and not FxLayer.big(self): _model.rotation.z = k * (3.2 if get_instance_id() % 2 == 0 else -3.2)  # lật cả người
 			if k < 1.0: global_position += _fling * dt * (1.0 - k * 0.5)
 			if juice:  # chạm đất là vỡ ngay thành bụi và mảnh
 				if k >= 1.0 and not _gone: _gone = true; Juice.shatter(self)
@@ -367,6 +390,7 @@ func _begin(pl: Node3D, to: Vector3, d: float) -> void:
 			play("attack", 1.1 / maxf(0.5, float(def.windup) * 2.0)); _tg = world.telegraph(self); _tg.fan(global_position, _dir, float(def.range) + 0.6, 90.0, float(def.windup))
 		"charge":
 			play("idle", 2.5); _tg = world.telegraph(self); _tg.line(global_position, _dir, minf(float(def.charge_len), world.free_len(global_position, _dir, float(def.charge_len))), float(def.charge_w), _windup())
+			if Juice.on() and B4x.on("traits"): Juice.charge_hint(self)
 		"ranged":
 			_aim = global_position + to; play("attack", 1.0); _tg = world.telegraph(self); _tg.circle(_aim, float(def.aoe), float(def.windup) + d / 9.0)
 

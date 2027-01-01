@@ -23,8 +23,30 @@ func _ready() -> void:
 	w.player = Player.new(); w.player.setup(w, "roc"); w.add_child(w.player); w.player.health.immune = true; w.player.combat.set_physics_process(false)
 	e = _quai(Vector3(0, 0, -3))
 	await wait(0.3)
-	await _im(); Juice.khong_man = true; await _tat(); await _ro(); await _choang(); await _tran(); await _the_dung(); await _bao_don(); await _chuyen(); await _khong_chu()
+	await _im(); Juice.khong_man = true; await _tat(); await _ro(); await _choang(); await _tran(); await _the_dung(); await _bao_don(); await _chuyen(); await _khong_chu(); await _lay_da()
 	DirAccess.remove_absolute("user://b4x_vfx.json"); print("B4X_VFX: %d test, %d hỏng" % [n, fails]); get_tree().quit(1 if fails else 0)
+
+## Chủ dự án chê "cầm lao cứ đứng lại là gồng": không có gì để ném thì người đứng bình thường.
+func _lay_da() -> void:
+	for q: Enemy in w.enemies.duplicate(): w.enemies.erase(q); q.queue_free()
+	var p := w.player; var h: Held = p._held; var c := p.combat
+	Progress.s.weapons = {"spear": 1}; Progress.s.load = {"stone": "spear", "b1": "", "b2": ""}; Progress.s.equipped = ["spear"]; Progress._fit(); Progress.weapons_changed.emit()
+	c.cancel(); c.cd = {}; p.velocity = Vector3.ZERO; p.move_input = Vector2.ZERO; p.skill_left = 999.0; c.set_physics_process(true); await wait(0.5)
+	var f: FxLayer = FxLayer.of(w); var cao := 0.0; var hien := false
+	for i in 180:
+		await get_tree().physics_frame
+		cao = maxf(cao, absf(h.charge) + absf(p.lean) + absf(p.coil)); hien = hien or (f.ready_fx().visible)
+	ok(cao == 0.0 and not hien and not h.active, "cầm Lao đứng yên 3 giây không có quái: không lấy đà, tay buông (%.2f)" % cao)
+	_quai(p.global_position + Vector3(0, 0, -4)); var nga := false; var som := 0; var nang := 0.0; var t0 := Time.get_ticks_msec(); var ban := c.shots
+	while Time.get_ticks_msec() - t0 < 5000:
+		await get_tree().process_frame
+		nang = maxf(nang, h.charge); hien = hien or f.ready_fx().visible
+		if p.coil > 0.15:
+			nga = true
+			if c._wind < 0.0 and h._after <= 0.0 and float(c.cd.get("spear", 0.0)) > 0.6: som += 1
+	ok(nga and som == 0 and c.shots >= ban + 2 and not hien, "có quái: chỉ ngả người trong quãng ngắn trước mỗi cú ném (%d khung ngả sớm, %d cú)" % [som, c.shots - ban])
+	ok(nang > 0.5, "đứng ném: cú nặng đưa lao ra sau sâu hơn (%.2f)" % nang)
+	c.set_physics_process(false); c.cancel()
 
 func wait(s: float) -> void: await get_tree().create_timer(s).timeout
 func _quai(p: Vector3) -> Enemy:
@@ -67,11 +89,12 @@ func _ro() -> void:
 	await wait(4.0)
 	ok(_dem() == moc, "gọi 200 lượt: không rò node (%d rồi %d)" % [moc, _dem()])
 	ok(f._scars.all(func(q: Dictionary) -> bool: return not q.o.visible) and f._spears.all(func(q: Dictionary) -> bool: return not q.live) and f._fly.is_empty() and w.vfx._gs.is_empty(), "sau vài giây sân sạch: vết, lao, mảnh đá, đạn theo dõi đều hết")
-	for i in 30: Juice.ready(w.player, "still", 0.7); await get_tree().process_frame
+	w.player.move_input = Vector2(1, 0)
+	for i in 30: Juice.ready(w.player, "run", 0.7); await get_tree().process_frame
 	var r: FxReady = f._ready_node; var vat := Performance.get_monitor(Performance.OBJECT_COUNT)
-	for i in 60: Juice.ready(w.player, "still", 0.7); await get_tree().process_frame
+	for i in 60: Juice.ready(w.player, "run", 0.7); await get_tree().process_frame
 	ok(r.visible and Performance.get_monitor(Performance.OBJECT_COUNT) == vat and _dem() == moc, "thế đang tích gọi mỗi khung hình: không đẻ vật hay node (%d rồi %d)" % [vat, Performance.get_monitor(Performance.OBJECT_COUNT)])
-	await wait(0.3); ok(not r.visible, "thôi gọi là thế tự tắt")
+	await wait(0.3); ok(not r.visible, "thôi gọi là thế tự tắt"); w.player.move_input = Vector2.ZERO
 	Juice.ready(w.player, "run", 0.0); Juice.ready(w.player, "", 1.0); ok(not r.visible, "k = 0 hay không có thế: không hiện")
 	ok(e.has_meta("fx_calm") and is_equal_approx(float(e._mats[0].get_shader_parameter("flash_k")), 0.45), "con bị đánh chớp nhẹ, không thành mảng trắng")
 	var q := _quai(Vector3(5, 0, -3)); await get_tree().process_frame; await get_tree().process_frame; ok(q.has_meta("fx_calm"), "con bị văng lây (không qua Juice.hit) cũng chớp nhẹ")
@@ -141,18 +164,13 @@ func _khong_chu() -> void:  # không đọc chữ vẫn hiểu: sỏi nảy, vò
 	var f: FxLayer = FxLayer.of(w); w.vfx._gs.clear(); w.vfx._ln.clear()
 	Juice.ping(Vector3(0, 1, -2)); ok(w.vfx._gs.size() == 1 and w.vfx._ln.size() >= 6, "sỏi nảy vào vật cứng: một viên văng ngược và tia trắng (%d đá, %d tia)" % [w.vfx._gs.size(), w.vfx._ln.size()])
 	ok(w.vfx._gs.size() == 1 and (w.vfx._gs[0][1] as Vector3).dot(w.player.global_position - Vector3(0, 0, -2)) > 0.0, "viên sỏi nảy về phía người ném")
-	for i in 6: Juice.ready(w.player, "still", 0.6); await get_tree().process_frame
-	var r: FxReady = f._ready_node
-	ok(r._pad.visible and float(r._pm.get_shader_parameter("solid")) == 8.0 and is_equal_approx(float(r._pm.get_shader_parameter("t")), 0.6), "đứng tích lao: vòng dưới chân đầy đúng theo vạch")
 	for i in 12: Juice.ready(w.player, "still", 1.0); await get_tree().physics_frame
-	ok(w.player.lean == 1.0 and w.player._held.charge == 1.0 and _nghieng() < -0.15, "tích lao: người ngả ra sau lấy đà (%.2f)" % _nghieng())
-	var vo := r.broke; w.vfx._gs.clear(); w.player.velocity = Vector3(3, 0, 0); r._process(0.016)
-	ok(r.broke == vo + 1 and not r.visible and w.vfx._gs.size() >= 6 and w.player.lean == 0.0 and w.player._held.charge == 0.0, "bỏ chạy giữa chừng: vòng vỡ vụn, thôi ngả người")
-	w.player.velocity = Vector3.ZERO; await wait(0.5); ok(_nghieng() == 0.0, "thân đứng thẳng lại (%.3f)" % _nghieng())
-	Juice.ready(w.player, "still", 0.1); w.player.velocity = Vector3(3, 0, 0); r._process(0.016); ok(r.broke == vo + 1, "mới nhúc nhích tích được tí thì không vỡ"); w.player.velocity = Vector3.ZERO
+	var r: FxReady = f.ready_fx()
+	ok(not r.visible and w.player.lean == 0.0 and w.player._held.charge == 0.0, "Lao không có dấu đứng chờ: không vòng, không hạt, không ngả người")
+	await wait(0.5); ok(_nghieng() == 0.0, "thân đứng thẳng (%.3f)" % _nghieng())
 	w.player.velocity = Vector3(4, 0, 0); w.player.move_input = Vector2(1, 0); Juice.ready(w.player, "run", 0.8)
 	for i in 12: Juice.ready(w.player, "run", 0.8); await wait(0.03)
-	ok(r.visible and not r._pad.visible and r._mm.visible_instance_count == 0 and f._ds.size() > 0 and w.player.lean == 0.0, "Ná đang chạy: bụi dưới gót, không vệt, không mũi mác, không vòng, không ngả người")
+	ok(r.visible and r._mm.visible_instance_count == 0 and f._ds.size() > 0 and w.player.lean == 0.0, "Ná đang chạy: bụi dưới gót, không vệt, không mũi mác, không vòng, không ngả người")
 	w.player.velocity = Vector3.ZERO; w.player.move_input = Vector2.ZERO; await wait(0.07); r._process(0.016); ok(not r.visible, "đứng lại là vệt gió tắt ngay")
 
 	var a := _quai(Vector3(6, 0, 4)); var b: Enemy = w.spawn("wild_boar", Vector3(10, 0, 4)); b.set_physics_process(false); b.health.max_hp = 999999; b.health.hp = 999999; await get_tree().process_frame
