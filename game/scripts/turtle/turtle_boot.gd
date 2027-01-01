@@ -7,6 +7,8 @@ func _ready() -> void:
 		return
 	if PhongThu.on(): PhongThu.open(get_tree()); return  # phòng thử hiệu ứng: mở trước khi đụng bản lưu
 	if SanVfx.on(): SanVfx.open(get_tree()); return  # phòng bày và sân giao tranh VFX (?vfxshow=1, ?vfxsan=1)
+	var vao := preload("res://scripts/b4x/vao_ngay.gd"); var n: int = vao.ngay()
+	if n > 0: vao.mo(n); _go(); return  # gói chơi thử: ?ngay=4 vào thẳng ngày 4, file lưu riêng
 	Progress.store.put_back("user://save_rua_that.json"); Progress.load_game()  # bản lưu thật từng được cất lúc còn mục chơi thử: trả lại
 	if Progress.store.locked: stop(self); return
 	_go()

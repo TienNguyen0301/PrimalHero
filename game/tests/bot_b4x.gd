@@ -35,15 +35,7 @@ func _ready() -> void:
 	if kieu == "mo": NoRead.force("khongchu", true); print("NGUOI KHONG DOC seed %s: chỉ kiểm không bị kẹt, KHÔNG chứng minh vui hay hiểu" % a.get("seed", "7"))
 	if not a.has("quay"): Progress.s.settings.music = 0.0; Progress.s.settings.sfx = 0.0
 	if int(a.get("tu", "1")) > 1:  # vào thẳng một ngày sau, đồ như người vừa qua các ngày trước
-		var n := int(a.tu); Tribe.d().day = n; Progress.s.stats.kills = 9; Progress.s.level = n; Progress.s.wallet.wood = 12; Traits.take("da_chay")
-		if n > 2: Tribe.st("bench")["lv"] = 1; Progress.unlock_weapons(); HudGate.see("lao"); HudGate.see("b:bench"); Story.mark("manh_sung"); Progress.s.wallet.wood = 15
-		if n > 3:  # sau ba ngày đầu: đủ chòi, rào, đồ như người làm hết việc
-			for id: String in ["tower", "fence"]: Tribe.st(id)["lv"] = 1; HudGate.see("b:" + id)
-			for k: String in ["cuu_dan", "manh_am", "dung_tower", "pha_tuong", "cau", "qua_suoi", "thay_tui", "thay_bong", "dung_fence", "nghe_keu"]: Story.mark(k)
-			if Traits.choices().size() > 0: Traits.take(String(Traits.choices()[0]))
-		if n > 4: Tribe.d().flags["bup"] = true; Tribe.d().jobs["bup"] = "tower"; Story.mark("cuu_bup")
-		if n > 5: Progress.s.tgear["back_catapult"] = 1; Progress.s.tworn["back"] = "back_catapult"; Story.mark("da_tang"); Story.mark("thoat_hem"); Story.mark("may_ban")
-		if n > 6: Story.mark("mo_cua"); Story.mark(a.get("chon", "tru") + ("_non" if a.get("chon", "tru") == "con" else "_da"))
+		preload("res://scripts/b4x/vao_ngay.gd").dung(int(a.tu), String(a.get("chon", "tru")))
 	Progress.load_source = "main"; _start()
 	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void:
 		if _id != "" and buoc.filter(func(q: Array) -> bool: return q[0] == _ngay and q[1] == _id).is_empty(): buoc.append([_ngay, _id, t - _b0, "không xong"])
