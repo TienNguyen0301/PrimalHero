@@ -8,6 +8,33 @@ var _lift_linger: float = 0.0
 var _lift_gap: float = 9.0
 var _k_was: float = 0.0
 var _shots_was: int = 0   # số phát đã rời tay: vạch thế tụt mà không có phát nào (dịch chỗ, lên rùa) thì không tính là đã ném
+## B4X ngày 1: dạy kéo để chạy. Ở yên tới khi hero thật sự chạy đủ RUN_SEC; đứng không quá IDLE_SEC (ngoài lúc đánh) thì nhắc lại.
+const RUN_SEC := 1.5
+const IDLE_SEC := 6.0
+var teach: bool = false
+var run_t: float = 0.0
+var idle_t: float = 0.0
+static var touch_: int = -1  # -1 chưa hỏi; 1 máy có cảm ứng; 0 máy bàn (test ghi đè được)
+## Không hỏi DisplayServer.is_touchscreen_available(): dự án bật emulate_touch_from_mouse nên nó luôn trả "có", kể cả máy bàn.
+static func touch() -> bool:
+	if touch_ < 0:
+		touch_ = int(JavaScriptBridge.eval("('ontouchstart' in window || navigator.maxTouchPoints > 0) ? 1 : 0")) if OS.has_feature("web") else int(OS.has_feature("mobile"))
+	return touch_ == 1
+func _day1() -> bool: return B4x.on("story") and HudGate.first()
+
+func _teach_run(dt: float, moved: float) -> void:
+	if not _day1(): teach = false; return
+	var tw := world as TurtleWorld; var input := tw.player.move_input.length()
+	if _step == 0 and run_t < RUN_SEC: teach = true
+	if input > 0.3 and moved > dt * 1.0: run_t += dt
+	if teach:
+		idle_t = 0.0
+		if run_t >= RUN_SEC:
+			teach = false; _ok("keo")
+			if _step == 0: _done("move", 1)
+		return
+	idle_t = idle_t + dt if input < 0.1 and not tw.in_fight() and not tw._busy and tw.pad_id == "" and tw.cyc.phase != DayCycle.P.NIGHT else 0.0
+	if idle_t > IDLE_SEC: teach = true; run_t = 0.0; idle_t = 0.0
 
 func say(t: String, hold: float = 0.0) -> void:  # giữ nhịp các bước, không hiện chữ
 	if t != "": _hold = hold
@@ -22,7 +49,7 @@ func _process(dt: float) -> void:
 	if not visible or world.player == null:
 		return
 	var p := world.player.global_position; var d := p.distance_to(_last) if _last != Vector3.ZERO else 0.0; _last = p; _run += d if d < 1.0 else 0.0; _hold = maxf(0.0, _hold - dt)
-	_teach_still(dt)
+	_teach_still(dt); _teach_run(dt, d if d < 1.0 else 0.0)
 	if _dodge(p): queue_redraw(); return
 	if _hold <= 0.0: say(_line())
 	queue_redraw()
@@ -30,7 +57,7 @@ func _process(dt: float) -> void:
 func _line() -> String:
 	var tw := world as TurtleWorld; var ph := tw.cyc.phase
 	if _step == 0:
-		if _run > 2.0: _done("move", 1)
+		if _run > 2.0 and not _day1(): _done("move", 1)
 		return "Giữ và kéo ngón tay để chạy"
 	if ph == DayCycle.P.DUSK:
 		return "" if _tip("dusk") else "Chuông reo! Chạy theo mũi tên về đuôi " + Beast.word()
@@ -84,8 +111,47 @@ func _teach_still(dt: float) -> void:
 	_gap_long = _lift_gap > 4.0
 var _gap_long: bool = true
 
+## Bàn tay kéo mẫu của ngày 1: kéo đúng về hướng phải đi, chữ ngắn; máy bàn thêm bốn phím. Đặt ở đáy màn, vướng vòng đích thì dời lên trên.
+func _drag_demo() -> void:
+	var tw := world as TurtleWorld; var k := size / get_viewport_rect().size
+	var me := tw.cam.unproject_position(tw.player.global_position) * k; var dir := Vector2.UP; var aim := Vector2.INF
+	var w: Vector3 = (tw.guide as TurtleGuide).way()
+	if w != Vector3.INF:
+		var d := tw.cam.unproject_position(w) * k - me
+		if d.length() > 20.0: dir = d.normalized()
+		if tw.guide.goal.has("p"): aim = tw.cam.unproject_position(tw.guide.goal.p) * k
+	var pc := not touch(); var c := Vector2(size.x * 0.5 - (230.0 if pc else 0.0), size.y - 440.0 - UiKit.safe(self).w)
+	var area := Rect2(70, c.y - 260, size.x - 140, 520)
+	if aim != Vector2.INF and area.grow(160.0).has_point(aim): c.y = 720.0 + UiKit.safe(self).y  # đích nằm dưới chân: dời cả cụm lên phía trên
+	var t := fmod(Time.get_ticks_msec() / 1500.0, 1.0); var go := smoothstep(0.18, 0.62, t); var a := smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(0.88, 1.0, t)); var o := dir * 125.0 * go
+	draw_circle(c, 172.0, Color(0.05, 0.08, 0.07, 0.42))
+	draw_texture_rect(Data.tex("kit/joy_base"), Rect2(c - Vector2(150, 150), Vector2(300, 300)), false, Color(1, 1, 1, 0.95))
+	for i in 3:  # ba mũi nhọn chạy theo chiều kéo, ngoài vòng cần
+		var q := c + dir * (188.0 + i * 42.0); var n := dir.orthogonal() * 30.0; var lit := 0.35 + 0.65 * clampf(1.0 - absf(fmod(t * 2.4, 1.0) * 3.0 - i), 0.0, 1.0)
+		draw_polyline(PackedVector2Array([q - dir * 22.0 + n, q, q - dir * 22.0 - n]), Color(0.1, 0.07, 0.02, 0.7 * lit), 22.0, true)
+		draw_polyline(PackedVector2Array([q - dir * 22.0 + n, q, q - dir * 22.0 - n]), Color(1.0, 0.84, 0.35, lit), 12.0, true)
+	draw_line(c, c + o, Color(1.0, 0.84, 0.35, 0.7 * a), 26.0, true)
+	draw_texture_rect(Data.tex("kit/joy_knob"), Rect2(c + o - Vector2(72, 72), Vector2(144, 144)), false)
+	draw_texture_rect(Data.tex("kit/hand"), Rect2(c + o + Vector2(-70, -6), Vector2(170, 198)), false, Color(1, 1, 1, maxf(0.25, a)))
+	var say_ := NoRead.t("Kéo chuột hoặc W A S D" if pc else "Kéo để chạy")
+	if say_ != "":
+		var fs := 62; var tw_ := UiKit.bold.get_string_size(say_, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var y := c.y - 262.0 if dir.y > -0.5 else c.y + 268.0  # kéo lên trên thì chữ xuống dưới, khỏi đè mũi nhọn
+		var at_ := Vector2((size.x - tw_) * 0.5, y)
+		draw_style_box(UiKit.box(Color(0.045, 0.08, 0.065, 0.90), 44, 0), Rect2(at_.x - 34, y - 66, tw_ + 68, 92))
+		draw_string(UiKit.bold, at_, say_, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.CREAM)  # chu-thiet-yeu
+	if pc:
+		var base := Vector2(c.x + 430.0, c.y - 30.0)
+		for q: Array in [["W", Vector2(0, -58), dir.y < -0.38], ["A", Vector2(-112, 54), dir.x < -0.38], ["S", Vector2(0, 54), dir.y > 0.38], ["D", Vector2(112, 54), dir.x > 0.38]]:
+			var on: bool = q[2]; var p := base + (q[1] as Vector2) + Vector2(0, 6.0 if on and go > 0.05 else 0.0); var r := Rect2(p - Vector2(50, 50), Vector2(100, 100))
+			draw_style_box(UiKit.box(Color(0.05, 0.06, 0.05, 0.85), 22, 0), Rect2(r.position + Vector2(0, 10), r.size))
+			draw_style_box(UiKit.box(Color("#ffd15a") if on else Color("#e9e2cc"), 22, 0), r)
+			draw_string(UiKit.bold, p + Vector2(-50, 20), String(q[0]), HORIZONTAL_ALIGNMENT_CENTER, 100, 56, Color("#2a1d0c"))  # chu-thiet-yeu
+
 func _hand() -> void:
-	super()
+	if _day1():
+		if teach: _drag_demo()
+	else: super()
 	if not lift_on: return
 	var joy: Joystick = get_parent().get("joy") if get_parent() else null
 	var c := Vector2(196, size.y - 231 - _lift())

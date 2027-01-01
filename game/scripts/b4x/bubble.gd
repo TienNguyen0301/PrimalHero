@@ -22,6 +22,7 @@ func put(d: Dictionary) -> void:
 func clear() -> void: q = {}; box = Rect2(); _line.clear(); queue_redraw()
 func _process(dt: float) -> void:
 	if not is_visible_in_tree() or get_tree().paused: return
+	if _hold(): queue_redraw(); return  # giữ lời lại, không mất: hết chen thì mới hiện
 	age += dt
 	if q.is_empty() or age > SEC:
 		var had := not q.is_empty(); q = _line.pop_front() if not _line.is_empty() else {}; age = 0.0; _side = -1; box = Rect2()
@@ -29,11 +30,20 @@ func _process(dt: float) -> void:
 		elif not had: return
 	queue_redraw()
 
+## Giữa màn đang có thứ to hơn (bàn tay dạy kéo, việc mới ra mắt, nhịp chuyển buổi) thì bong bóng đợi.
+func _hold() -> bool:
+	var hud := get_parent() as TurtleHud
+	if hud == null or not HudGate.young(): return false
+	return (hud._coach as TurtleCoach).teach or (hud.goal != null and hud.goal.visible and hud.goal.intro > 0.0) or (hud.dusk != null and hud.dusk.on())
+
 ## Vùng bong bóng không được che: hero và các mảnh HUD đang hiện. Toạ độ của chính bong bóng.
 func avoid() -> Array[Rect2]:
 	var out: Array[Rect2] = []; var k := size / get_viewport_rect().size
 	if tw.player and tw.player.is_inside_tree():
 		var h := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 1.1) * k; out.append(Rect2(h - Vector2(120, 130), Vector2(240, 270)))  # cả thanh máu trên đầu và mũi tên sát chân
+	var g := tw.guide as TurtleGuide
+	if g and HudGate.young() and g.beacon != Vector3.INF:  # đích đang được chỉ: lời nói không đè lên
+		var q := tw.cam.unproject_position(g.beacon + Vector3.UP * 0.8) * k; out.append(Rect2(q - Vector2(90, 150), Vector2(180, 220)))
 	var hud := get_parent() as TurtleHud
 	if hud:
 		out.append(Rect2(hud._hp.global_position, Vector2(600, 230)))
@@ -62,7 +72,7 @@ func _place(p: Vector2, w: float, h: float, no: Array[Rect2]) -> Rect2:
 	_side = pick; return best
 
 func _draw() -> void:
-	if q.is_empty() or tw == null or tw.cam == null: return
+	if q.is_empty() or tw == null or tw.cam == null or _hold(): return
 	var n := tw.speaker(String(q.who)); if n == null: return
 	if not get_tree().get_nodes_in_group("thoai").is_empty(): return  # đang kể chuyện thì không chen thêm hình
 	var k := size / get_viewport_rect().size; var head := n.global_position + Vector3.UP * 2.6; var p := tw.cam.unproject_position(head) * k
