@@ -4,9 +4,17 @@
  "days": {
   "1": {
    "place": "Bìa Rừng",
-   "sec": 100,
-   "travel": "slow",
-   "build": [],
+   "sec": 240,
+   "travel": "rest",
+   "build": ["tower"],
+   "free": {"tower": "lua_bep"},
+   "map_intro": false,
+   "card_after": "tower",
+   "night_auto": {"after": "tower", "wait": 8.0},
+   "dawn": {"next": "Ngày 2: Mỏ Đá Cũ"},
+   "weak_fire": true,
+   "deeds": ["cuu_dan", "manh_am", "dung_tower"],
+   "banner": {"morning": "Lửa sắp tắt", "hunt": "", "night": "Giữ làng!"},
    "map": {
     "seed": 101,
     "theme": "forest",
@@ -22,37 +30,31 @@
     "blocks": [{"type": "boulder", "id": "boulder", "p": [-4, 0], "sc": 1.7, "r": 1.9}, {"type": "boulder", "id": "da_nho", "p": [0, 6], "sc": 0.65, "r": 0.8}]
    },
    "steps": [
-    {"id": "bui_1", "type": "ambush", "kinds": ["baby_lizard"], "text": "Lại gần bụi cỏ đang rung", "at": [23, 24], "r": 7, "pic": ["mt_lizard", "target"]},
-    {"id": "cuu", "type": "rescue", "who": "a", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "text": "Dân làng bị vây", "pic": ["mt_lizard", "target"], "at": [7, 7], "r": 6.5, "learn": true, "mark": "cuu_dan", "say": "cuu"},
-    {"id": "lon", "type": "lure", "kind": "wild_boar", "rock": 1, "into": "boulder", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "at": [-4, 0], "from": [[-6, 9], [4, 9]], "r": 11, "demo": [0, 6], "pic": ["mt_boar", "stone"]},
-    {"id": "am", "type": "pick", "look": "ember", "text": "Mảnh đá ấm trong tảng đá vỡ", "pic": ["fire", "beast_turtle"], "at": [-4, 0], "r": 2.0, "mark": "manh_am", "say": "am"},
-    {"id": "go", "type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ", "pic": ["wood"]},
-    {"id": "rung", "type": "scene", "scene": "rumble", "say": "rung", "mark": "nghe_rung", "flee": true}
+    {"id": "cuu", "type": "rescue", "who": "a", "kinds": ["baby_lizard", "baby_lizard", "baby_lizard"], "word": "Cứu bạn!", "text": "Cứu bạn!", "pic": ["heart"], "at": [22, 27], "r": 6.5, "learn": true, "mark": "cuu_dan", "say": "cuu"},
+    {"id": "go", "type": "gather", "target": "wood", "n": 10, "grove": [12, 18], "word": "Chặt gỗ", "text": "Chặt gỗ", "pic": ["wood"]},
+    {"id": "da_lua", "type": "kill", "kind": "wild_boar", "at": [-1, 4], "look_to": [4, 11], "r": 15, "block": "boulder", "stun": 3.5, "early": true, "foe": {"hp": 680, "attack": 11, "scale": 1.75, "aggro": 9.0}, "loot": {"stone": 15}, "word": "Hạ lợn", "text": "Hạ lợn canh lửa", "pic": ["mt_boar", "fire"]},
+    {"id": "am", "type": "pick", "look": "ember", "word": "Lấy lửa", "text": "Lấy lửa", "pic": ["fire"], "at": [-6, 0], "r": 3.0, "mark": "manh_am", "say": "am"}
    ],
-   "after": "Về làng trước khi chuông reo",
+   "after": "Về làng",
    "night": [
-    {"t": 1.0, "kind": "baby_lizard", "n": 3, "dir": "W", "gap": 1.0},
-    {"t": 12.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.8},
-    {"t": 24.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0}
+    {"t": 1.0, "kind": "baby_lizard", "n": 4, "dir": "W", "gap": 0.7},
+    {"t": 9.0, "kind": "baby_lizard", "n": 5, "dir": "W", "gap": 0.6},
+    {"t": 17.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.6},
+    {"t": 26.0, "kind": "rock_lizard", "n": 5, "dir": "W", "gap": 0.5},
+    {"t": 34.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0, "big": 5.0}
    ],
    "boons": [],
    "diary": [
-    ["turtle", "Núi thức giấc rồi. Bám chắc nhé, ta đưa cả làng tới Đất Xanh."],
-    ["chief", "Cụ ơi, sao lưng Cụ lạnh thế này…"],
-    ["turtle", "Ta già rồi. Không có Đá Tim sưởi, ta sẽ ngủ quên mất. Nó ở cuối Rừng Sỏi."],
-    ["chief", "Đêm nay dừng ở đây. Xuống kiếm gỗ đi cháu, chuông reo thì chạy về."],
-    ["roc", "Đất rung… Không phải núi lửa. Có con gì đang đi."],
-    ["roc", "Cả đàn bỏ chạy… chúng sợ cái gì thế?"],
-    ["roc", "Cây gãy rạp cả một đường. Con gì đi qua đây?"]
+    ["chief", "Lửa làng sắp tắt rồi."],
+    ["roc", "Để cháu đi cứu bạn."],
+    ["roc", "Lửa đây rồi. Đá cũng đủ dựng chòi."],
+    ["chief", "Đêm nay có chòi gác, cả làng ngủ yên."]
    ],
-   "moment": {"open": [["turtle", "Ta lạnh quá… Đá Tim ở cuối rừng mới sưởi ấm được ta."]]},
+   "moment": {},
    "pics": {
-    "open": {"who": "turtle", "pics": ["ice", "map", "heart_stone"], "text": ""},
-    "morning": {"who": "chief", "pics": ["go_village", "wood"], "text": ""},
-    "cuu": {"who": "dan", "pics": ["heart", "go_village"], "text": ""},
+    "cuu": {"who": "dan", "pics": ["heart"], "text": ""},
     "am": {"who": "roc", "pics": ["fire", "beast_turtle"], "text": ""},
-    "rung": {"who": "roc", "pics": ["warn", "boss"], "text": ""},
-    "night": {"who": "chief", "pics": ["warn", "camp"], "text": "Giữ lều!"}
+    "night": {"who": "dan", "pics": ["warn"], "text": "Phía tây!"}
    }
   },
   "2": {
@@ -127,8 +129,7 @@
     ["chief", "Tường đá đó sỏi không ăn thua. Dựng Bàn chế tạo, ta vót cho cháu cây lao."],
     ["roc", "Vết móng này to bằng cái lều."],
     ["roc", "Lao cắm vào vết nứt là tường đổ!"],
-    ["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"],
-    ["roc", "Phía trước có suối. Cầu gãy mất rồi."]
+    ["roc", "Một mảnh sừng… nặng hơn cả đầu mình. Con gì làm nó mẻ được?"]
    ],
    "moment": {"horn": [["roc", "Sừng gì mà to hơn cả đầu mình?"]]},
    "pics": {
@@ -192,7 +193,7 @@
     {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [6, -24.6], "y": 2.6, "shown": false, "back": 4.0, "sc": 0.62, "near": [18, -19, 3.5]},
     {"id": "keu", "type": "scene", "scene": "cry", "say": "cry", "mark": "nghe_keu", "at": [26, -22]}
    ],
-   "after": "Tối rồi, mai tìm người kêu cứu",
+   "after": "Về làng trước khi trời tối",
    "night": [
     {"t": 1.0, "kind": "rock_lizard", "n": 2, "dir": "E", "gap": 0.1},
     {"t": 1.0, "kind": "wild_monkey", "n": 2, "dir": "E", "gap": 0.1},

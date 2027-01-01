@@ -25,8 +25,18 @@ func _nghi() -> void: await wait(0.15)
 
 func _kiem() -> void:
 	var nua := OS.get_cmdline_user_args()  # "sang" hoặc "san": chạy một nửa để hai nửa đi song song; không ghi gì thì chạy đủ
-	if not nua.has("san"): await _ban(); await _nhan(); await _rao(); await _dem()
+	if not nua.has("san"): await _choi(); await _ban(); await _nhan(); await _rao(); await _dem()
 	if not nua.has("sang"): await _ve(); await _huc(); await _tay(); await _mui(); await _tat()
+
+func _choi() -> void:  # ngày 1: ô chòi chỉ bày sau khi lửa vào bếp, có bóng chòi, vòng tầm và khấc cho từng món
+	await _start(1); await _nghi(); ok(not Tribe.shown("tower") and g.teach.tower_ghost == null, "chưa có lửa: chưa bày chòi")
+	Story.mark("manh_am"); await wait(2.5); ok(Story.flag("lua_bep") and Tribe.shown("tower") and not Tribe.shown("bench"), "lửa vào bếp: bày đúng một ô chòi")
+	var gh: Node3D = g.teach.tower_ghost
+	ok(gh != null and gh.get_node_or_null("tam") != null, "có bóng chòi và vòng tầm bắn")
+	ok(gh != null and gh.get_node_or_null("wood_9") != null and gh.get_node_or_null("stone_14") != null and gh.get_node_or_null("wood_10") == null, "đủ 10 khấc gỗ, 15 khấc đá")
+	Tribe.st("tower")["paid"] = {"wood": 3}; await _nghi()
+	ok((gh.get_node("wood_2") as Sprite3D).modulate == Color.WHITE and (gh.get_node("wood_3") as Sprite3D).modulate.a < 1.0, "góp tới đâu khấc sáng tới đó")
+	_lv("tower", 1); await _nghi(); ok(g.teach.tower_ghost == null, "dựng rồi: bóng thôi")
 
 func _ban() -> void:
 	await _start(1); await _nghi(); ok(g.teach.bench == null and g.teach.block == null and g.teach.fence == null, "ngày 1: chưa bày bài bàn, rào")
@@ -82,7 +92,7 @@ func _vao_san(day: int, type: String) -> Dictionary:
 	await _nghi(); await _shut(); await _hunt(); tw.player.combat.set_physics_process(false); return _step(type)
 
 func _huc() -> void:
-	var s := await _vao_san(1, "lure"); await _nghi(); ok(not _co("du_huc"), "chưa tới gần tảng đá: chưa dạy")
+	var s := await _vao_san(3, "lure"); await _nghi(); ok(not _co("du_huc"), "chưa tới gần tảng đá: chưa dạy")
 	_go(Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 4.0)); await wait(0.4)
 	ok(_co("du_huc") and g.teach.lure.get_node_or_null("bong") != null, "bước dụ húc bắt đầu: bóng hero đứng trước đá")
 	var h: Node3D = g.teach.lure.get_node("bong"); g.teach._lure_t = 0.5; await get_tree().process_frame; var a := h.position; g.teach._lure_t = 1.8; await get_tree().process_frame; await get_tree().process_frame
@@ -161,6 +171,9 @@ func _muon(k: String) -> bool: return chi.is_empty() or k in chi
 func _anh() -> void:
 	for q in OS.get_cmdline_user_args():
 		if q.begins_with("canh="): chi = q.trim_prefix("canh=").split(",")
+	if chi.has("n1"): await _anh_n1(); return
+	if chi.has("sang1"):  # chỉ cảnh sáng ngày 1
+		await _start(1); await wait(1.0); await _shut(); _lv("tower", 1); Story.mark("cuu_dan"); Story.mark("manh_am"); Story.mark("lua_bep"); Story.mark("dung_tower"); tw._show_built(); tw.begin_night(); await wait(1.0); tw.waves.clear(); await wait(TurtleMain.DAWN + 1.6); await snap("b8_viec"); await wait(3.6); await snap("b8_dung"); await wait(3.6); await snap("b8_tuong"); return
 	if _muon("sang"):
 		await _start(2); await wait(1.0); await _shut(); await snap("sang_0"); await wait(3.0); await _shut(); await snap("sang_1"); await wait(0.6); await snap("sang_2")
 		_go(tw.plot_pos("bench") + Vector3(1.6, 0, 1.2)); await wait(0.9); await snap("sang_3")
@@ -176,7 +189,7 @@ func _anh() -> void:
 		while i < 600 and absf(fmod(Time.get_ticks_msec() / 1700.0, 1.0) - 0.7) > 0.05: _drag(Vector2(cos(i * 0.1), sin(i * 0.1))); await get_tree().process_frame; i += 1
 		await snap("tay_3")
 	if _muon("huc"):
-		await _start(1); await wait(0.5); await _shut(); await _hunt(); var s := _step("lure"); _go(Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 4.0)); await wait(0.45); await _shut()
+		await _start(3); await wait(0.5); await _shut(); await _hunt(); var s := _step("lure"); _go(Vector3(float(s.at[0]) + 1.0, 0, float(s.at[1]) + 4.0)); await wait(0.45); await _shut()
 		for i in 4: await wait(0.4); await snap("huc_%d" % i)
 	if _muon("rao"):
 		await _start(3); _lv("bench", 1); await wait(0.5); await _shut(); tw._show_built(); await wait(3.0); await snap("rao_1"); _go(tw.plot_pos("fence") + Vector3(0, 0, -1.5)); await wait(1.2); await snap("rao_2"); await wait(0.5); await snap("rao_3")
@@ -187,3 +200,26 @@ func _anh() -> void:
 		await wait(0.5); await _shut(); tw._show_built(); await wait(0.5); tw.begin_night(); await wait(0.5); await snap(n + "_1"); await wait(0.45); await snap(n + "_2"); await wait(0.6); await snap(n + "_3")
 	if _muon("ve"):
 		await _start(2); Story.mark("chan_cong"); await wait(0.5); await _shut(); tw._show_built(); await wait(3.0); await _shut(); g.teach._home({"stone": 10, "wood": 8}); await wait(0.55); await snap("ve_1"); await wait(0.6); await snap("ve_2"); await wait(1.2); await snap("ve_3")
+
+
+func _anh_n1() -> void:  # các nhịp ngày 1: 0 làng lạnh, 1 cứu, 3 đá lửa, 5 làng đổi, 7 đêm, 8 sáng
+	await _start(1); Progress.s.wallet.wood = 0; Progress.s.level = 1; await wait(2.0); await _shut(); await snap("b0_lang")
+	await _hunt(); await wait(0.8); await snap("b1_xuong")
+	var dan := get_tree().get_first_node_in_group("noi:dan") as Node3D
+	_go(dan.global_position + Vector3(4.5, 0, 2.0)); await wait(0.5); await snap("b1_cuu")
+	tw.story.idx = 2; tw.player.combat.set_physics_process(false); tw.player.health.immune = true
+	_go(Vector3(1.5, 0, 9.0)); await wait(1.2); await snap("b3_lon")
+	for e: Enemy in tw.enemies.duplicate():
+		if e.kind == "wild_boar": e.health.hit(99999, 1.0, 1.0, false)
+	await wait(0.5); await snap("b3_vo"); await wait(1.6); await snap("b3_lua")
+	var em: Node3D = tw.story.ember
+	if em and is_instance_valid(em): _go(Vector3(em.global_position.x, 0, em.global_position.z + 0.3))
+	await wait(1.2); _go(tw.shell.tail() + Vector3(-1.5, 0, 5.0)); await wait(1.0); await snap("b4_cau_thang")
+	tw.bag = {"wood": 10, "stone": 15}; tw.board(); await wait(0.9); await snap("b5_bay"); await wait(0.8); await snap("b5_bung"); await wait(2.2); await _shut(); await snap("b5_bong_choi")
+	tw.player.combat.set_physics_process(true)
+	_go(tw.plot_pos("tower")); await wait(1.3); await snap("b5_gop"); await wait(3.0); await snap("b5_dung")
+	await wait(1.0); await snap("b6_the"); await _shut()
+	await wait(5.0); await snap("b7_bao_dem"); await wait(5.0); await wait(8.0); await snap("b7_dem_1"); await wait(8.0); await snap("b7_dem_2"); await wait(14.0); await snap("b7_dem_3")
+	tw.waves.clear()
+	for e: Enemy in tw.enemies.duplicate(): e.health.hit(99999, 1.0, 1.0, false)
+	await wait(TurtleMain.DAWN + 1.5); await snap("b8_viec"); await wait(3.6); await snap("b8_dung"); await wait(3.8); await snap("b8_tuong"); await wait(3.0); await snap("b9_het")
