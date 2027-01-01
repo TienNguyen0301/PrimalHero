@@ -42,6 +42,12 @@ func _ready() -> void:
 	ok(Story.flag("lua_bep") and tw.cyc.phase == DayCycle.P.DAY, "chơi chậm vẫn có cảnh lửa về bếp, chưa vào đêm")
 	p.global_position = tw.plot_pos("tower"); p.reset_physics_interpolation(); await canh(6.0)
 	ok(Tribe.lv("tower") == 1, "dựng được chòi")
+	for i in 80:
+		if tw.night_warn > 0.0: break
+		await sec(0.25)
+		if m.open: await shut()
+	var h := tw.home_goal(); var cong := TurtleWorld.BACK + ZoneBuilder.v3(tw.gates()["W"].p)
+	ok(h.get("word", "") == "Đêm tới!" and (h.p as Vector3).distance_to(cong) < 3.0, "đang báo đêm: đích là cổng tây cạnh chòi (%s)" % [h.get("word", "")])
 	await canh(14.0)
 	ok(tw.cyc.phase == DayCycle.P.NIGHT, "dựng chòi xong trời tự tối")
 	# đang đi mà hero đã tới đuôi: vẫn lên được

@@ -64,7 +64,7 @@ func _ngay1() -> void:
 	ok(Story.flag("manh_am") and tw.story.done() and ng.get_parent() == p._model, "nhặt cục lửa: hết chuỗi, lửa trên lưng hero")
 	tw.bag = {"wood": 10, "stone": 15}; await _len_rua()
 	ok(ve.size() == 1 and ve[0].ember and ve[0].npc, "về làng: báo mang lửa và bạn %s" % [ve])
-	await sec(3.0); xong_noi()
+	await sec(4.6); xong_noi()  # cảnh lửa và Cụ mở mắt dài hơn bốn giây
 	ok(Story.flag("lua_bep") and Tribe.shown("tower") and not Tribe.shown("bench") and not Tribe.shown("fence"), "lửa vào bếp: chỉ bày ô chòi")
 	var h := tw.home_goal(); ok(h.get("word", "") == "Dựng chòi", "đích trong làng là dựng chòi (%s)" % [h.get("word", "")])
 
@@ -236,12 +236,15 @@ func _phuc_kich(id: String, so: int) -> void:
 	ok(buoc() != id, "%s: hạ hết thì sang bước kế" % id)
 
 func _sang_sau(d: int) -> void:  # hoàng hôn hết giờ -> chim cõng về -> đêm -> sáng
-	tw.cyc.left = 0.05; await sec(0.3); tw.cyc.left = 0.05; await sec(5.0); await shut()
-	ok(tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT, "ngày %d: trễ giờ vẫn về được lưng rùa và vào đêm" % d)
+	if tw.cyc.total <= 0.0:  # ngày không giới hạn giờ: tự về rồi mới gọi đêm
+		tw.board(); await sec(1.5); await shut(); tw.ring_bell(); await sec(3.5); await shut()
+	else:
+		tw.cyc.left = 0.05; await sec(0.3); tw.cyc.left = 0.05; await sec(5.0); await shut()
+	ok(tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT, "ngày %d: về được lưng rùa và vào đêm" % d)
 	tw.waves.clear(); await sec(TurtleMain.DAWN + 0.5)
 	if d == 1:  # ngày chuyện: cảnh sáng (Cụ đứng dậy) rồi màn hết bản thử, không bảng tổng kết
 		ok(tw.get_node_or_null("dawn") != null and m.open == null, "ngày 1: qua đêm thì diễn cảnh sáng")
-		await sec(4.0); ok(tw.awake, "Cụ mở mắt đứng dậy"); await sec(7.0)
+		await sec(5.5); ok(tw.awake, "Cụ mở mắt đứng dậy"); await sec(7.5)
 		ok(m.open is StoryEnd and Tribe.day() == 1 and m.open.find_child("go", true, false) != null, "bản thử dừng sau đêm 1: có nút chơi lại")
 		(m.open.find_child("more", true, false) as Button).pressed.emit(); await sec(1.5); await shut()
 	else:
@@ -329,11 +332,11 @@ func _di_bo() -> void:  # đi thật bằng chân theo mũi tên, đánh bằng 
 			await get_tree().physics_frame; t += 1.0 / 60.0
 			ke[buoc()] = float(ke.get(buoc(), 0.0)) + 1.0 / 60.0
 		p.move_input = Vector2.ZERO; p.combat.set_physics_process(true)
-		var dung := float(tw.cyc.total - tw.cyc.left)
+		var dung := float(tw.cyc.total - tw.cyc.left) if tw.cyc.total > 0.0 else float(tw.cyc.went)
 		print("    ngày %d: %.0f s trên %.0f s, trận đầu %.1f s, từng bước %s" % [d, dung, tw.cyc.total, dau, ke.keys().map(func(k: String) -> String: return "%s %.0f" % [k, ke[k]])])
 		ok(tw.story.done(), "ngày %d: đi bộ làm trọn chuỗi" % d)
 		ok(dung >= 20.0 and dung <= 80.0, "ngày %d: chuỗi không cụt cũng không lê thê (%.0f s)" % [d, dung])
-		ok(dung <= tw.cyc.total - 15.0, "ngày %d: còn dư ít nhất 15 giây (dùng %.0f/%.0f)" % [d, dung, tw.cyc.total])
+		ok(tw.cyc.total <= 0.0 or dung <= tw.cyc.total - 15.0, "ngày %d: còn dư ít nhất 15 giây (dùng %.0f/%.0f)" % [d, dung, tw.cyc.total])
 		if d == 1: ok(dau >= 0.0 and dau <= 5.0, "ngày 1: trận đầu trong 5 giây (%.1f)" % dau)
 
 func _than() -> void:  # cự thú có hồn: buổi sáng đi chậm, dừng, rẽ; dưới đất dừng đúng chỗ

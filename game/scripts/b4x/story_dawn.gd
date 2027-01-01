@@ -33,7 +33,7 @@ func _process(dt: float) -> void:
 	if _at(5.4, 3):  # đứng dậy: đất tụt xuống (TurtleWorld._rest), bụi bốc quanh chân
 		tw.shake(0.4); tw._feet_dust(); Audio.sfx("da_roi", 0.6); Audio.buzz(60)
 	if _at(6.8, 4): tw.shake(0.3); tw._feet_dust(); Audio.sfx("rua_buoc", 1.0, 0.0)
-	if _at(8.0, 5): _wall(); _look = TurtleWorld.BACK + Vector3(0, 0, -29.0); tw.cine = {"pitch": 60.0, "dist": 25.0}
+	if _at(8.0, 5): _wall(); _look = TurtleWorld.BACK + Vector3(0, 0, -29.0); tw.cine = {"pitch": 68.0, "dist": 25.0}
 	if _at(8.5, 6):  # chỉ bây giờ mới có tên nơi kế
 		var n := String((Story.rule("dawn", {}) as Dictionary).get("next", ""))
 		var s := NoRead.t(n)

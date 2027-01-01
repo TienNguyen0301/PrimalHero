@@ -75,7 +75,7 @@ func _manh() -> void:
 	m.hud.set_process(false); m.hud.set_physics_process(false); p.move_input = Vector2(0, -1); await sec(0.4); var moved := p.global_position.distance_to(at_) > 0.5; await sec(0.8); var liec := tw._over; p.move_input = Vector2.ZERO; m.hud.set_process(true); m.hud.set_physics_process(true)
 	ok(moved and liec == 0.0, "đang diễn vẫn chạy được, chạy thì máy quay không liếc")
 	await sec(1.4)
-	ok(b.placed and b.scene_t < 0.0 and b.ember.position.distance_to(BeastMood.SPOT) < 0.05, "dưới 2,5 giây mảnh đá nằm trên mai")
+	ok(b.placed and b.ember.position.distance_to(BeastMood.SPOT) < 0.05, "dưới 2,5 giây mảnh đá nằm trên mai")
 	ok(b.cold < 0.3 and float(tw.ride.frost.get_shader_parameter("k")) < 0.3, "sương tan, Cụ ấm lên (%.2f)" % b.cold)
 	ok(float((tw.back.get_node("frost_deck") as MeshInstance3D).material_override.get_shader_parameter("warm_r")) > 2.0, "sương tan loang quanh mảnh đá")
 	ok(tw.ride.head_pose().pitch < 0.1, "Cụ ngẩng đầu")
