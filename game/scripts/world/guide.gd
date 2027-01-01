@@ -8,8 +8,9 @@ var half: float = 33.0  # nửa cạnh lưới tìm đường và tâm lưới
 var org: Vector3 = Vector3.ZERO
 var goal: Dictionary = {}  # p: vị trí, text: câu trên bảng nhiệm vụ (nếu khác nhiệm vụ), e: quái đang chỉ
 var dist: float = 0.0
-var route: PackedVector3Array  # đường đi tới đích của lần tính gần nhất, cho vệt dẫn đường
 var next: Vector3  # điểm sắp tới trên đường đi
+var lane: PackedVector3Array  # đường đã kéo thẳng: chỉ còn các góc phải vòng và đích ở cuối. Mũi tên và vệt sáng đi theo đường này
+const LOOK := 2.6  # mũi tên ngắm điểm cách hero chừng này mét dọc theo đường: qua góc thì xoay dần, không giật
 var _grid := AStarGrid2D.new()
 var _t: float = 0.0
 var _yaw: float = PI
@@ -41,7 +42,7 @@ func _flat(p: Node3D, pts: PackedVector2Array, grow: float, c: Color, y: float, 
 
 # ---------------- tìm đường ----------------
 func build() -> void:
-	var n := int(half * 2 / CELL); _grid.region = Rect2i(0, 0, n, n); _grid.cell_size = Vector2.ONE; _grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; _grid.update(); _grid.fill_solid_region(_grid.region, false); goal = {}; _t = 0.0
+	var n := int(half * 2 / CELL); _grid.region = Rect2i(0, 0, n, n); _grid.cell_size = Vector2.ONE; _grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES; _grid.update(); _grid.fill_solid_region(_grid.region, false); goal = {}; _t = 0.0; lane = PackedVector3Array()
 	for s: Array in world.solids: _block(s)
 
 func open(p: Vector3, r: float = 1.6) -> void:  # một vật cản vừa biến mất: chỉ tính lại mấy ô quanh đó, khỏi dựng lại cả bản đồ
@@ -98,6 +99,56 @@ func ahead(p: Vector3, r: PackedVector3Array) -> Vector3:  # điểm xa nhất (
 			free = free and not _grid.is_point_solid(_cell(p.lerp(r[k], float(i) / n)))
 		if free: return r[k]
 	return r[1]
+
+func _clear(a: Vector3, b: Vector3) -> bool:  # chạy thẳng từ a tới b được không
+	var n := ceili(a.distance_to(b) / (CELL * 0.5))
+	for i in range(2, n):
+		if _grid.is_point_solid(_cell(a.lerp(b, float(i) / n))): return false
+	return true
+
+func way_to(a: Vector3, b: Vector3) -> PackedVector3Array: return path(a, b)
+
+## Kéo thẳng đường lưới. Đường lưới chỉ có tám hướng, ngắm theo nó thì mũi tên lệch tới 45 độ và đổi hướng liên tục trên đất trống.
+func pull(p: Vector3, r: PackedVector3Array, goto: Vector3) -> PackedVector3Array:
+	var o := PackedVector3Array(); p.y = 0.0; goto.y = 0.0
+	if r.size() <= 2: return PackedVector3Array([goto])
+	var q := r.duplicate(); q.append(goto); var a := p; var i := 0; var last := q.size() - 1
+	while i < last and o.size() < 10:
+		var best := last if _clear(a, q[last]) else -1
+		if best < 0:
+			best = i + 1; var miss := 0; var k := i + 2
+			while k < last and miss < 7:
+				if _clear(a, q[k]): best = k; miss = 0
+				else: miss += 1
+				k += 1 if k - i < 12 else 3
+		o.append(q[best]); a = q[best]; i = best
+	return o
+
+static func lane_len(p: Vector3, l: PackedVector3Array) -> float:
+	var s := 0.0; var a := Vector3(p.x, 0, p.z)
+	for q in l: s += a.distance_to(q); a = q
+	return s
+
+static func along(p: Vector3, l: PackedVector3Array, m: float) -> Vector3:  # điểm cách p chừng m mét dọc theo đường
+	var a := Vector3(p.x, 0, p.z)
+	for q in l:
+		var d := a.distance_to(q)
+		if d >= m: return a.lerp(q, m / d)
+		m -= d; a = q
+	return a
+
+## Tính lại đường tới đích. Hai lối vòng dài gần bằng nhau thì giữ lối đang chỉ, mũi tên không nhảy qua nhảy lại.
+func plan(p: Vector3, goto: Vector3, old: PackedVector3Array) -> PackedVector3Array:
+	var l := pull(p, way_to(p, goto), goto)
+	if old.size() > 1 and old[-1].distance_to(l[-1]) < 0.8 and lane_len(p, old) <= lane_len(p, l) + 1.0 and _clear(p, old[0]): old[-1] = l[-1]; return old
+	return l
+
+static func trim(p: Vector3, l: PackedVector3Array) -> PackedVector3Array:  # bỏ góc đã tới
+	while l.size() > 1 and Vector2(l[0].x - p.x, l[0].z - p.z).length() < 0.9: l.remove_at(0)
+	return l
+
+static func turn(now: float, want: float, dt: float, fresh: bool) -> float:  # vừa hiện ra hoặc đích đổi hẳn phía: chỉ đúng ngay, không quét qua các hướng sai
+	return want if fresh or absf(angle_difference(now, want)) > 1.9 else lerp_angle(now, want, 1.0 - exp(-12.0 * dt))
 
 # ---------------- chọn mục tiêu ----------------
 func pick() -> Dictionary:
@@ -202,21 +253,18 @@ func _process(dt: float) -> void:
 	if _t <= 0.0:
 		_t = 0.3; goal = pick() if not pl.health.dead else {}
 		if goal.has("p"):
-			var r := path(p, goal.p); route = r; next = ahead(p, r) if r.size() > 2 else goal.p
-			if Vector2(next.x - p.x, next.z - p.z).length() < 2.2:  # lách góc: điểm ngắm sát quá thì hero vượt qua trước lần tính sau, mũi tên quay ngược
-				for q in r:
-					if Vector2(q.x - p.x, q.z - p.z).length() >= 2.2: next = q; break
-			dist = Vector2(goal.p.x - p.x, goal.p.z - p.z).length()
-			if r.size() > 12:  # xa thì báo độ dài đường đi thật
-				dist = maxf(dist, r.size() * CELL)
+			lane = plan(p, goal.p, lane); dist = lane_len(p, lane)
+		else: lane = PackedVector3Array()
 	var on := goal.has("p"); var e: Enemy = goal.get("e")
 	if e and not e.health.dead:
 		goal.p = e.seen()
+		if not lane.is_empty(): lane[-1] = goal.p * Vector3(1, 0, 1)
 	var far := on and Vector2(goal.p.x - p.x, goal.p.z - p.z).length() > NEAR; var beat := sin(Time.get_ticks_msec() * 0.006)
-	_arrow.visible = far; _lab.visible = far; _mark.visible = on; _ring.visible = on and e == null
+	var was := _arrow.visible; _arrow.visible = far; _lab.visible = far; _mark.visible = on; _ring.visible = on and e == null
 	if not on:
 		return
-	var d := next - p; _yaw = lerp_angle(_yaw, atan2(d.x, d.z), 1.0 - exp(-9.0 * dt)); var f := Vector3(sin(_yaw), 0, cos(_yaw))
+	if lane.is_empty(): lane = PackedVector3Array([goal.p * Vector3(1, 0, 1)])
+	lane = trim(p, lane); next = along(p, lane, LOOK); var d := next - p; _yaw = turn(_yaw, atan2(d.x, d.z), dt, not was); var f := Vector3(sin(_yaw), 0, cos(_yaw))
 	_arrow.global_position = p + f * ((2.5 if f.z < -0.5 else 1.6) + beat * 0.10) + Vector3.UP * 0.08; _arrow.rotation.y = _yaw
 	_lab.global_position = p + f * (3.35 if f.z < -0.5 else 2.5) + Vector3.UP * 0.25; _lab.text = "%d m" % roundi(dist)
 	var h := 1.9 if e == null else e.mid * 2.0 + 1.1
