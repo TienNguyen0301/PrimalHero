@@ -62,7 +62,7 @@ func _hanh_trinh() -> void:
 	_dat(2, 1, true); ok(Journey.chapter().id == "hang_pha_le" and Journey.stop().is_empty(), "chương chưa khai nơi dừng: không lỗi")
 func _chuyen() -> void:
 	_dat(1, 3, true); var a := Story.night().size(); Story.mark("cau"); ok(Story.night().size() < a, "hạ cầu thì đêm 3 bớt đợt quái"); ok(Story.ok("") and Story.ok("cau") and not Story.ok("!cau") and not Story.ok("cau&x") and Story.ok("cau&!x"), "luật cờ")
-	_dat(1, 1, true); ok(not Tribe.shown("bench"), "ngày 1 chưa bày bàn chế tạo"); _dat(1, 2, true); ok(Tribe.shown("bench") and Tribe.lv("fence") == 0, "ngày 2 bày bàn"); Tribe.st("bench").lv = 1; ok(not Tribe.shown("fence"), "ngày 2 chưa bày rào"); Progress.s.rua.day = 3; ok(Tribe.shown("fence"), "ngày 3 bày rào")
+	_dat(1, 1, true); ok(not Tribe.shown("bench"), "ngày 1 chưa bày bàn chế tạo"); _dat(1, 2, true); ok(Tribe.shown("bench") and Tribe.lv("fence") == 0, "ngày 2 bày bàn"); Tribe.st("bench").lv = 1; ok(not Tribe.shown("fence"), "ngày 2 chưa bày rào"); Progress.s.rua.day = 3; Progress.s.wallet.wood = 0; ok(not Tribe.shown("fence"), "ngày 3 chưa có gỗ: chưa bày rào"); Progress.s.wallet.wood = 3; ok(Tribe.shown("fence"), "ngày 3 có gỗ: bày rào")
 func _the() -> void:
 	_dat(1, 1, true); ok(Traits.choices().size() == 3, "có ba thẻ để chọn"); for id: String in ["da_chay", "dung_vung", "no_xac", "ne_sat"]: Traits.take(id)
 	ok(Traits.st().on.size() == Traits.MAX and Traits.st().own.size() == 4 and not Traits.on("ne_sat"), "mang tối đa ba, học thì giữ hết"); Traits.wear(["ne_sat", "khong_co", "da_chay"]); ok(Traits.on("ne_sat") and Traits.on("da_chay") and not Traits.on("no_xac"), "đổi thẻ: bỏ mã lạ, chỉ nhận thẻ đã học")

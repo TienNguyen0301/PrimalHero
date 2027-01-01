@@ -12,7 +12,7 @@ extends Node3D
 ## "pass": [a, b, c]: hero đã ở phía a·x + b·z > c (đi lối khác tới nơi) thì bỏ qua bước, KHÔNG đặt cờ.
 const MISSES := 3          # lợn húc hụt chừng này lần thì gỗ tự đổ, đá tự vỡ
 const POINT := ["ambush", "rescue", "reach", "pick"]  # bước có chỗ đứng rõ: tới chỗ của bước sau thì các bước trước coi như đã bỏ qua
-const SCENE := {"rumble": 2.4, "shadow": 3.6, "cry": 2.2}
+const SCENE := {"rumble": 2.4, "shadow": 3.6, "cry": 2.2, "open": 3.6}
 const FLEE := 3.6          # đất rung kèm đàn thú chạy
 const CHEST_NEAR := 12.0  # rương lộ ra ở bước gom mà gần chừng này thì mũi tên chỉ rương
 const CHEST_WOOD := 5      # rương mở trong bước gom nhả thêm ngần này gỗ
@@ -77,12 +77,18 @@ func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, t
 		return {} if q.is_empty() or q.res != "wood" else {"type": "gather", "target": q.res, "n": q.n, "have": q.have, "text": "Chặt gỗ", "word": "Chặt gỗ", "pic": [q.res]}
 	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.armed() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.armed() else s.get("pic", []), "word": String(s.get("word", ""))}  # chưa rèn được lao thì đừng bảo ném lao
 	match String(s.type):
-		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), int(gathered.get(s.target, 0)))
+		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), _got(s))
 		"rescue": o.type = "kill"; o.n = (s.kinds as Array).size(); o.have = o.n - _alive(res.get("foes", []))
 		"reach": o.type = "reach"
 		"pick": o.type = "pick"
 		"scene": o.type = "scene"
 	return o
+
+func _got(s: Dictionary) -> int:  # "fill": tính cả đồ đã có ở kho và phần đã góp vào công trình ấy, khỏi bắt gom lại từ đầu
+	var k := String(s.target)
+	if not s.has("fill"): return int(gathered.get(k, 0))
+	if Tribe.lv(String(s.fill)) > 0: return int(s.n)
+	return int(s.n) - int(Tribe.left(String(s.fill)).get(k, 0)) + Progress.have(k) + int(tw.bag.get(k, 0))
 
 func aim() -> Dictionary:  # chỗ mũi tên chỉ, cùng dạng TurtleGuide.pick()
 	var s := now()
@@ -167,7 +173,7 @@ func tick(dt: float, p: Vector3) -> void:
 		"reach":
 			if _near(s, p, float(s.get("r", 3.0))) or s.has("beyond") and _past(s.beyond, p): _finish()  # "beyond": sang tới phía ấy bằng lối nào cũng tính
 		"gather":
-			if int(gathered.get(s.target, 0)) >= int(s.n): _finish()
+			if _got(s) >= int(s.n): _finish()
 		"kill": _kill(s, p)
 		"pick":
 			if String(s.get("look", "")) == "ember": _pick_ember(s, p)
@@ -275,6 +281,11 @@ func on_strong_hit(p: Vector3, r: float) -> void:  # Combat gọi khi lao nặng
 	if terrain == null: return
 	var id := terrain.strong_hit(p, r)
 	if id != "": _opened("break", id)
+
+func on_light_hit(p: Vector3) -> void:  # lao thường chạm tường nứt: nứt dần, ba cú thì vỡ
+	if terrain == null: return
+	var r := terrain.chip(p)
+	if int(r[0]) == 2: _opened("break", String(r[1]))
 
 func _opened(type: String, id: String) -> void:  # tường vỡ, cầu hạ thật: đặt cờ dù đang ở bước nào, rồi xong bước ấy
 	if type == "lure": _walk_to_bridge()
@@ -457,8 +468,16 @@ func _scene(s: Dictionary, p: Vector3, dt: float) -> void:
 			if s.get("flee", false): _stampede(t - 0.5, p)
 		"shadow": _shadow(s, t)
 		"cry": _cry(s, t, p)
+		"open": _open_road(s, t, p)
 	if t >= (FLEE if s.get("flee", false) else float(SCENE.get(k, 1.0))):
 		look = Vector3.INF; _finish()
+
+func _open_road(s: Dictionary, t: float, p: Vector3) -> void:  # nhổ sừng ra thì cả vách chuyển mình: cắt sang đường cái, đống đá chắn mũi Cụ sập, Cụ gầm rồi bước lên
+	if _beat(0): tw.shake(0.45); tw.rumble.emit(0.8); Audio.sfx("da_roi", 1.0); Audio.buzz(70); FxFine.of(tw).dust(p, 1.2, 10, 2.2, 1.6, 0.9, 0.4)
+	if t >= 0.7 and _beat(1): look = _v(s.at); tw._snap_cam()
+	if t >= 1.25 and _beat(2): terrain.open_pile(String(s.into))
+	if t >= 2.1 and _beat(3): Story.mark(String(s.mark))  # từ đây Cụ tự đứng dậy, gầm và bước (TurtleWorld._greet)
+	if t >= float(SCENE.open) - 0.05 and _beat(4): look = Vector3.INF; tw._snap_cam()
 
 func _beat(n: int) -> bool:  # việc thứ n của cảnh, mỗi việc một lần
 	if int(_st.beat) > n: return false
@@ -503,9 +522,9 @@ func _shadow(s: Dictionary, t: float) -> void:  # bóng thú có sừng đứng 
 	var m: Node3D = _marks.get(s.id)
 	if m == null: return
 	var at := Vector3(m.position.x, 0, m.position.z)
-	if _beat(0): m.visible = true; look = at + Vector3(0, 0, float(s.get("back", 8.0))); tw.vfx.ring(at + Vector3(0, 0, 2.2), 2.5, Color("#3a2a44"))
+	if _beat(0): m.visible = true; look = at + Vector3(0, 0, float(s.get("back", 8.0)))
 	if t >= 1.2 and _beat(1):
-		Audio.sfx("boss_xuat_hien", 1.0, 0.0); tw.shake(0.45); Audio.buzz(80); tw.rumble.emit(0.7); tw.vfx.ring(at + Vector3(0, 0, 2.2), 6.0, Color("#ff7a4a"))
+		Audio.sfx("boss_xuat_hien", 1.0, 0.0); tw.shake(0.45); Audio.buzz(80); tw.rumble.emit(0.7); FxImpact.of(tw).debris("tang", at + Vector3(0, 1.6, 1.6), Vector3.BACK, 7, 3.4, 0.34, 1.1, 0.9, 0.7, true); tw.vfx.dust(at + Vector3(0, 0, 2.4), 2.4, 2)
 		var tn := m.create_tween(); tn.tween_method(func(k: float) -> void: _lit(m, k), 0.0, 1.0, 0.3); tn.tween_interval(0.5); tn.tween_method(func(k: float) -> void: _lit(m, k), 1.0, 0.15, 0.4)
 		var ap: AnimationPlayer = m.get_meta("ap")
 		if ap and ap.has_animation("stomp"): ap.play("stomp", 0.15)
@@ -806,7 +825,7 @@ func _walls(dt: float, p: Vector3) -> void:
 		if _peb <= 0.0: _peb = 1.5; _pebble(near, p)
 		return
 	var c: Variant = tw.player.combat  # có lao mà chưa tới việc phá tường (hốc bí mật): đứng yên thì vẫn ném được vào vách nứt
-	if String(now().get("into", "")) == String(near.id) or best > 5.0 or Stance.kind() != "still" or Stance.k() < 1.0 or c._wind >= 0.0 or float(c.cd.get(Progress.main_weapon(), 9.0)) > 0.0: return
+	if String(now().get("into", "")) == String(near.id) or best > 5.0 or Stance.kind() != "still" or c._wind >= 0.0 or float(c.cd.get(Progress.main_weapon(), 9.0)) > 0.0: return
 	var at: Vector3 = (near.solid[0] as Vector3) + Vector3(0, 0, 0.2)
 	c._wall = at; c._free = true; tw.player.face(at); c._begin(Progress.main_weapon(), null)
 

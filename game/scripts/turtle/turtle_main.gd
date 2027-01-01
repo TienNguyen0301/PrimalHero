@@ -63,16 +63,18 @@ func _end() -> void:  # hết bản thử: không sang ngày, không còn lối 
 
 ## Ngày chuyện: thẻ lên cấp đầu tiên đợi tới lúc yên sau khi dựng chòi, mỗi ngày ấy chỉ một thẻ.
 var _card_t: float = 0.0
+var _back_t: float = 0.0  # đã ở trong làng bao lâu
 func _hold_card() -> bool:
 	var k := String(Story.rule("card_after", ""))
 	if k == "": return false
+	if Tribe.day() > 1: return tw.at != "back" or Tribe.lv(k) == 0 and tw.cyc.phase == DayCycle.P.DAY and tw.story != null and tw.story.done() and Tribe.affordable(k) or _back_t < 2.2  # ngày 2, 3: thẻ chỉ mở lúc yên trong làng, sau khi đồ đã bay vào chỗ của nó
 	return Tribe.lv(k) == 0 or tw.at != "back" or Tribe.d().flags.has("card1") or _card_t < 1.8  # cho nhìn chòi vừa dựng đã, rồi mới mở thẻ
 
 var _night_t: float = 0.0
 func _auto_night(dt: float) -> void:  # dựng chòi (và chọn thẻ) xong: vài giây sau trời tự tối, khỏi bắt rung chuông
 	var q: Dictionary = Story.rule("night_auto", {})
 	if tw.night_warn > 0.0 and tw.at != "back" and tw.cyc.phase == DayCycle.P.DAY: tw.warn_off(); tw.mood("day")
-	if q.is_empty() or tw.at != "back" or tw.cyc.phase != DayCycle.P.DAY or Tribe.lv(String(q.after)) == 0 or open != null or not _wait.is_empty() or tw._busy or Progress.pending_levels > 0 and not (Tribe.d().flags as Dictionary).has("card1"): _night_t = 0.0; return
+	if q.is_empty() or tw.at != "back" or tw.cyc.phase != DayCycle.P.DAY or Tribe.lv(String(q.after)) == 0 or open != null or not _wait.is_empty() or tw._busy or Progress.pending_levels > 0 and (Tribe.day() > 1 or not (Tribe.d().flags as Dictionary).has("card1")) or Tribe.day() > 1 and (tw.story == null or not tw.story.done() or _back_t < 3.0): _night_t = 0.0; return
 	_night_t += dt
 	if _night_t < 1.5: return  # cho nhìn chòi vừa dựng đã
 	tw.warn_night(dt, float(q.wait))
@@ -81,11 +83,12 @@ func _auto_night(dt: float) -> void:  # dựng chòi (và chọn thẻ) xong: v�
 func _process(dt: float) -> void:
 	var nha := String(Story.rule("card_after", "")) if Story.has() else ""
 	_card_t = _card_t + dt if nha != "" and tw and is_instance_valid(tw) and tw.at == "back" and not tw._busy and Tribe.lv(nha) > 0 else 0.0
+	_back_t = _back_t + dt if tw and is_instance_valid(tw) and tw.at == "back" and not tw._busy else 0.0
 	if tw and tw.player: _moment(dt); _auto_night(dt)
 	_poll -= dt
 	if _poll > 0.0 or open != null or tw == null or tw.player == null or tw._busy or not B4x.cal(): return
 	_poll = 0.3
-	if B4x.on("story") and Tribe.day() == 2 and Tribe.lv("bench") > 0 and not HudGate.spear(): Progress.unlock_weapons()  # dựng bàn xong là có lao ngay, không đợi sáng mai
+	if B4x.on("story") and Tribe.day() in [2, 3] and Tribe.lv("bench") > 0 and not HudGate.spear(): Progress.unlock_weapons()  # dựng bàn xong là có lao ngay, không đợi sáng mai
 	if tw.in_fight(): return
 	if _wait.is_empty() and _unlock(): return
 	if Progress.pending_levels > 0: _try_level()
@@ -107,6 +110,7 @@ const DAWN := 1.9  # giây ngắm trăng lặn, nắng lên trước khi bảng 
 func _dawn(win: bool, bn: bool) -> void:
 	tw._busy = true; var d := create_tween(); d.tween_interval(DAWN); d.tween_callback(func() -> void:
 		if win and not bn and Story.rule("dawn") != null:  # ngày chuyện: dân reo, Cụ đứng dậy đi tiếp rồi mới tới bảng kết quả
+			bub.clear()  # lời đêm qua không được lọt sang sáng nay
 			var s := StoryDawn.new(); tw.add_child(s); s.play(tw, func() -> void: tw._busy = false; _later(_night.bind(win, bn)))
 		else: tw._busy = false; _later(_night.bind(win, bn)))
 
@@ -123,7 +127,7 @@ func _try_level() -> void:
 	if _hold_card(): return
 	var lv := int(Progress.s.level) - Progress.pending_levels + 1
 	if Progress.pending_levels > 0 and open == null and not world.player.health.dead and TraitScreen.turn(lv):
-		if Story.rule("card_after", "") != "": Tribe.d().flags["card1"] = true
+		if Story.rule("card_after", "") != "" and Tribe.day() == 1: Tribe.d().flags["card1"] = true
 		var s: Variant = Late.make("b4x/trait_screen"); s.level = lv; _show(s); return
 	super()
 
@@ -146,6 +150,7 @@ func ad(place: String, cb: Callable) -> void:  # xem quảng cáo nhận thưở
 
 func _night(win: bool, bn: bool) -> void:
 	if win and not bn and Story.rule("dawn") != null and B4x.stop() > 0 and Tribe.day() >= B4x.stop() and not Tribe.d().flags.has("xem_tiep"): _end(); return  # chỉ một lớp sau cảnh sáng: màn hết bản thử, không thêm bảng tổng kết
+	if win and not bn and Story.rule("dawn") != null: _quiet_fade(tw.morning); return  # cảnh sáng đã kể việc làm được và nơi kế: vào thẳng ngày mới, không bảng, không bản đồ
 	var s: Variant = Late.make("turtle/night_screen"); s.win = win; s.boss = bn; s.day = Tribe.day(); s.tw = tw; s.watch = ad
 	s.on_next = (func() -> void: _quiet_fade(tw.retry_boss) if bn and not win else (_after_night() if NightScreen.story_night(bn) else _quiet_fade(_new_day))); s.on_prep = (func() -> void: _quiet_fade(tw.prepare)); _show(s)
 

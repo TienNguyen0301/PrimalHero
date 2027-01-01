@@ -568,6 +568,7 @@ func fence_at(g: String, p: Vector3) -> Struct:
 
 # ---------------- pha trong ngày ----------------
 func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở lại sau khi hạ trùm, chưa sang ngày
+	awake = false; halt = false; _sit = -1.0  # cảnh sáng đã xong: hết cờ này thì việc trên lưng mới được chỉ
 	at = "back"; zone = "back"; _drop_hunt(); root = back; _doze(false); solids = _bsol; _fades = _bfade; tent.health.dead = false; tent.health.hp = tent.health.max_hp; tent.health.changed.emit()
 	if not first: Tasks.close_day(); Tribe.d().day = Tribe.day() + 1; Tribe.d().erase("prep")
 	night_look = Vector3.INF; _brought = {}
@@ -594,6 +595,10 @@ func morning(first: bool = false, quiet: bool = false) -> void:  # quiet: mở l
 		for i in int(Tribe.gifts()[0]): Progress.loot_gear(int(Tribe.gifts()[1]))  # thú tha đồ về
 		if Tribe.d().flags.get("nest") is String and Tribe.d().flags.nest == "keep":
 			var g: Dictionary = Data.turtle.nest.keep; Progress.s.wallet.wood = Progress.have("wood") + int(g.wood); Progress.s.wallet.stone = Progress.have("stone") + int(g.stone); Progress.loot.emit("paw", "Quái con tha đồ về", "+%d gỗ, +%d đá" % [int(g.wood), int(g.stone)], Color("#a7e06a"))
+	var gift: Dictionary = Story.rule("folk_gift", {})  # người mình cứu hôm qua chặt sẵn gỗ: bù cho vừa đủ dựng món ấy, không dư
+	if not first and not gift.is_empty() and Story.flag(String(gift["if"])):
+		var left := Tribe.left(String(gift.id))
+		for k: String in left: Progress.s.wallet[k] = maxi(Progress.have(k), int(left[k]))
 	Tribe.set_today()  # sau mọi quà sáng: ô rương và loại mạch tính theo kho thật lúc chốt mốc
 	var talk: Array = [] if quiet else (_goi_talk() if prep else _morning_talk())  # trước mốc ghi: cờ "đã nói" xuống đĩa cùng buổi sáng nên mở lại không nói lại
 	_show_built(); Progress.commit(); cyc.start(DayCycle.P.MORNING); mood("morning"); Audio.music("bgm_trai"); guide.org = BACK; guide.build(); _leave_ok = false; _snap_cam(true); zone_changed.emit("back"); bag_changed.emit()
@@ -755,6 +760,7 @@ func begin_night(wait: float = 0.0) -> void:
 	elif Tribe.day() == 1: say.emit(Data.turtle.talk.e1, Callable())
 	elif Tribe.boss_night(): say.emit(Data.turtle.talk["boss" if Tribe.stage() == 1 else "boss%d" % Tribe.here()], Callable())
 
+const BUILD := {"tower": "Dựng chòi", "bench": "Dựng bàn", "fence": "Dựng rào"}
 ## Đích trong làng ngày chuyện (hợp đồng mục 5): ra cổng, cục lửa đang bay vào bếp, dựng chòi, đi lấy đồ còn thiếu. {} là không có gì phải chỉ.
 func home_goal() -> Dictionary:
 	if not Story.has() or at != "back" or _busy: return {}
@@ -765,17 +771,20 @@ func home_goal() -> Dictionary:
 	if free.is_empty(): return {}  # ngày không bày ô theo chuyện thì giữ luật chỉ đường cũ
 	var bm: Node = get_node_or_null("beast_mood")
 	if bm and bm.scene_t >= 0.0: return {"p": BACK + BeastMood.SPOT, "word": "Lửa về!", "pic": ["fire"]}
-	var lit := free.values().all(func(k: Variant) -> bool: return Story.flag(String(k)))
-	if not lit and (story == null or not story.done()):
-		return {"p": exit_pos(), "word": "Đi tiếp" if story else "Cứu bạn!", "pic": ["go_village"]}
+	var out := {"p": exit_pos(), "word": "Đi tiếp" if story else String((Story.day().steps[0] as Dictionary).get("word", "")), "pic": ["go_village"]}
+	var lit := free.values().all(func(k: Variant) -> bool: return Story.ok(String(k)))
+	if not lit and (story == null or not story.done()): return out
 	for id: String in free:
-		if Tribe.lv(id) > 0 or not Tribe.shown(id): continue
-		if Tribe.affordable(id): return {"p": plot_pos(id), "word": "Dựng chòi", "pic": [String(Tribe.bld(id).icon)]}
+		if Tribe.lv(id) > 0 or not Story.ok(String(free[id])): continue
+		if Tribe.affordable(id): return {"p": plot_pos(id), "word": BUILD.get(id, "Dựng nhà"), "pic": [String(Tribe.bld(id).icon)]}
+		if story != null and not story.done(): return out  # còn việc ngoài kia, xong rồi mới tính chuyện thiếu đồ
 		var k := String(Tribe.left(id).keys()[0])
 		return {"p": exit_pos(), "word": "Cần gỗ" if k == "wood" else "Cần đá", "pic": [k]}
+	if story == null or not story.done(): return out
 	var auto: Dictionary = Story.rule("night_auto", {})
-	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0 and night_warn > 0.0:  # chỉ khi đang báo đêm (thẻ đã chọn xong); trời sắp tự tối: đích là cổng tây cạnh chòi, không phải chuông
-		return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Đêm tới!", "pic": ["warn"]}
+	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0 and (night_warn > 0.0 or Tribe.day() > 1):  # ngày 1 chỉ khi đang báo đêm (thẻ đã chọn xong); ngày 2, 3 về tới làng là chỉ luôn, không để khoảng trống; trời sắp tự tối: đích là cổng hở cạnh đó, không phải chuông
+		var g := String(Story.rule("hold", "W"))
+		return {"p": BACK + ZoneBuilder.v3(gates()[g].p) * _w + Vector3(1.6 if g == "W" else -1.6, 0, 0), "word": "Đêm tới!", "pic": ["warn"]}
 	return {}
 
 ## Đêm: chỉ con gần lều nhất mà chòi chưa với tới (hoặc con to), để người chơi có việc chạy tới chặn. Chòi lo phần xa.
@@ -786,7 +795,8 @@ func _night_goal() -> Dictionary:
 		if not is_instance_valid(e) or e.health.dead or e.hidden_now: continue
 		var d: float = e.flat_dist(tent.global_position) - (6.0 if e is NightEnemy and (e as NightEnemy).big else 0.0) - (30.0 if e.has_meta("blind") else 0.0)
 		if d < bd: bd = d; best = e
-	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Chặn ở đây!", "pic": ["warn"]}
+	var g := String(Story.rule("hold", "W"))
+	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()[g].p) * _w + Vector3(1.6 if g == "W" else -1.6, 0, 0), "word": "Chặn ở đây!", "pic": ["warn"]}
 	return {"p": best.global_position, "word": "Chặn!", "pic": ["warn"]}
 
 ## Máy quay đêm ngày chuyện: kéo về phía tây vừa đủ để thấy cổng và chòi mà hero vẫn ở trong khung.
@@ -839,7 +849,7 @@ func _night(dt: float) -> void:
 		_tower_t -= dt
 		if _tower_t <= 0.0: _tower_fire()
 	_spire(dt); _bronze(dt); arms.tick(dt); power.tick(dt)
-	if bool(Story.rule("weak_fire", false)): _no_stragglers(dt)
+	if HudGate.lite(): _no_stragglers(dt)
 	if player.health.dead:
 		_down_t += dt
 		if _down_t > 6.0: _down_t = 0.0; player.revive(BACK + spot("guard", Vector3(0, 0, -2.6))); player.health.hp = roundi(player.health.max_hp * 0.5); player.health.changed.emit(); vfx.ring(player.global_position, 2.4, Color("#37d0c2"))
@@ -1455,6 +1465,7 @@ func warn_off(all: bool = true) -> void:
 	if all: _warn.queue_free(); _warn = null
 
 var awake: bool = false        # sáng đã thắng đêm: Cụ mở mắt, đứng dậy, bước đi (StoryDawn bật)
+var told: bool = false         # cảnh sáng vừa đề tên nơi kế: HUD khỏi báo lại (HUD đọc xong thì tắt)
 var halt: bool = false         # đang đi thì đá chắn trước mũi: đứng lại (StoryDawn bật)
 var _sit: float = -1.0         # 1 là Cụ đang nằm nghỉ: đất dưới bụng cao lên, không trôi
 func _rest(dt: float) -> float:  # Cụ Rùa nằm nghỉ vì lạnh; trả hệ số đi 0..1
@@ -1508,10 +1519,10 @@ var _steps_n: Node3D   # cầu thang, đi theo đuôi
 var _coming: bool = false
 func come_left() -> float:  # Cụ còn phải bước chừng nào nữa mới tới chỗ đón; 0 là không đi
 	var to := float(Story.rule("come", -999.0)) if Story.has() else -999.0
-	return maxf(0.0, shell.position.z - to) if to > -900.0 and at == "hunt" and shell and String(Story.rule("travel", "")) == "rest" and Story.flag("manh_am") else 0.0
+	return maxf(0.0, shell.position.z - to) if to > -900.0 and at == "hunt" and shell and String(Story.rule("travel", "")) == "rest" and Story.flag(String(Story.rule("come_on", "manh_am"))) else 0.0
 func _greet() -> void:  # vừa lấy được lửa: Cụ đứng dậy, gầm, bước tới đón ở cửa lối tắt rồi nằm lại
 	var to := float(Story.rule("come", -999.0))
-	if to < -900.0 or not Story.flag("manh_am") or shell.position.z <= to: shell.speed = 0.0; _coming = false
+	if to < -900.0 or not Story.flag(String(Story.rule("come_on", "manh_am"))) or shell.position.z <= to: shell.speed = 0.0; _coming = false
 	else:
 		if not _coming:
 			_coming = true; shell.act("call"); shake(0.35); Audio.sfx("boss_xuat_hien", 0.7, 0.0); Audio.sfx("rua_buoc", 1.0, 0.0); shell.gaze(player.global_position, 3.0)
@@ -1533,7 +1544,8 @@ func _story_back() -> void:
 		StoryDay.horn(_props, spot("tent", Vector3(0, 0, -5.4)) + Vector3(2.0, 0.05, 2.3), 0.8)
 	for q: Dictionary in Story.boons():
 		if String(q.id) == "pile": _make_pile(String(q.dir), float(q.slow))
-	if Tribe.day() == 3 or Tribe.day() == 4 and Story.flag("cau"): _make_wake(Story.flag("cau"))
+	if Tribe.day() == 3: _make_wake(-20.0, Story.flag("cau"))
+	elif Tribe.day() == 4 and Story.flag("cau"): _make_wake(14.5, true)
 func _make_pile(dir: String, slow: float) -> void:
 	var g: Dictionary = gates().get(dir, {})
 	if g.is_empty(): return
@@ -1554,10 +1566,10 @@ func _slow_pile() -> void:  # quái đi qua đống đá thì chậm lại, ra k
 		var k: float = float(_pile.slow) if on else 1.0
 		if on and (e as NightEnemy).drag == 1.0: vfx.burst(e.global_position + Vector3.UP * 0.2, Color("#c9b48e"), 7, 2.5)
 		(e as NightEnemy).drag = k
-func _make_wake(behind: bool) -> void:  # suối sâu nhìn từ trên lưng: đã qua cầu thì nằm sau đuôi, chưa thì chạy dọc sườn tây
+func _make_wake(z: float, bridge: bool) -> void:  # suối sâu nhìn từ trên lưng: ngày 3 chắn ngay trước mũi, sáng ngày 4 đã nằm sau đuôi
 	_wake = Node3D.new(); _props.add_child(_wake); _wake.position.y = -_high() + 0.05
-	var a := Vector3(-45, 0, 14.5) if behind else Vector3(-13.0, 0, -45); var b := Vector3(45, 0, 14.5) if behind else Vector3(-13.0, 0, 45)
+	var a := Vector3(-45, 0, z); var b := Vector3(45, 0, z)
 	Terrain._mesh(_wake, Terrain._ribbon(a, b, 6.0, 0.02), Terrain.water_mat(true), false)
-	if not behind: return
+	if not bridge: return
 	for s: float in [-1.0, 1.0]:  # hai thân gỗ vừa làm cầu
-		var n: Node3D = Data.model("env", "env_hollow_log").instantiate(); _wake.add_child(n); Toon.apply(n, false, 0.8, false, Color(1.12, 1.0, 0.86)); n.position = Vector3(s * 1.4 - 2.0, 0.05, 14.5); n.rotation.y = PI * 0.5; n.scale = Vector3(2.6, 1.0, 1.0)
+		var n: Node3D = Data.model("env", "env_hollow_log").instantiate(); _wake.add_child(n); Toon.apply(n, false, 0.8, false, Color(1.12, 1.0, 0.86)); n.position = Vector3(s * 1.4 - 2.0, 0.05, z); n.rotation.y = PI * 0.5; n.scale = Vector3(2.6, 1.0, 1.0)

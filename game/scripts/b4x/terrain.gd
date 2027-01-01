@@ -20,7 +20,7 @@ var _rng := RandomNumberGenerator.new()
 static var _mats: Dictionary = {}
 
 static func _v(a: Array) -> Vector3: return Vector3(float(a[0]), 0, float(a[1]))
-static func solid_type(t: String) -> bool: return t in ["cliff", "perch", "wall", "water", "boulder", "log", "gate", "rocks"]
+static func solid_type(t: String) -> bool: return t in ["cliff", "perch", "wall", "water", "boulder", "log", "gate", "rocks", "pile"]
 
 ## Chừa chỗ trước khi rải bụi, cỏ, mỏ: không để gì mọc đè lên vách, suối.
 func reserve(z: ZoneBuilder, list: Array) -> void:
@@ -48,14 +48,19 @@ func build(t: TurtleWorld, z: TurtleZones, list: Array) -> void:
 			"step": _step(q)
 			"posts": _posts(q)
 			"gate": _gate(q)
+			"pile": _pile(q)
 			"rocks": _rock_line(q)
 	if made:
 		_cliffs.generate_normals(); _tops.generate_normals()
-		_mesh(root, _cliffs.commit(), _mat("cliff"), true); _mesh(root, _tops.commit(), _mat("moss"), false)
+		_mesh(root, _cliffs.commit(), _mat("cliff"), true); _mesh(root, _tops.commit(), _reu(t), false)
 	if not _rocks.is_empty(): z.mass("env_rock_wall", _rocks, false)
 	if not _line_rocks.is_empty(): z.mass("env_rock_wall", _line_rocks, false)
 	_line_rocks = []
 	_cliffs = null; _tops = null; _rocks = []
+
+func _reu(t: TurtleWorld) -> Material:  # rêu trên đỉnh vách: mỗi đất săn một sắc cho hợp cỏ quanh đó
+	var k := String((t.def.get("san", {}) as Dictionary).get("reu", "")); if k == "": return _mat("moss")
+	var m := Toon.make(null, 0.0); m.set_shader_parameter("tex", _tex(Color(k), 0.02, 0.10)); return m
 
 # ---------------- khối chặn ----------------
 func _body(p: Vector3, size: Vector3, yaw: float, layer: int) -> StaticBody3D:  # size.z == 0 → trụ tròn đường kính size.x, giống ZoneBuilder.wall
@@ -101,6 +106,21 @@ func strong_hit(p: Vector3, r: float) -> String:  # đòn mạnh chạm gần t�
 		if o.type == "wall" and dist(o, p) <= r + 0.4:
 			break_wall(o.id); return o.id
 	return ""
+
+## Lao thường cắm vào tường nứt: trả 1 là nứt thêm, 2 là đủ cú nên vỡ, 0 là không trúng tường nào. Ném nặng thì strong_hit cho vỡ ngay.
+const CHIP := 3
+func chip(p: Vector3) -> Array:
+	for o: Dictionary in blocks:
+		if o.type != "wall" or dist(o, p) > 0.7: continue
+		o["hits"] = int(o.get("hits", 0)) + 1
+		if int(o.hits) >= CHIP: break_wall(o.id); return [2, o.id]
+		var node: Node3D = o.node; var t := node.create_tween()
+		for d: float in [0.12, -0.09, 0.05, 0.0]: t.tween_property(node, "position", Vector3(d, 0, 0), 0.04)
+		var q := Vector3(p.x, 0.9, p.z)  # mảng tường bong ra ở đúng chỗ lao cắm, càng sát vỡ càng nhiều
+		FxImpact.of(tw).debris("tang", q, Vector3.ZERO, 2 + int(o.hits) * 2, 3.6, 0.34, 0.7, 1.0, 0.8, true); FxFine.of(tw).dust(q * Vector3(1, 0, 1), 0.3, 5, 1.4, 1.1, 0.5, 0.4)
+		tw.shake(0.12 * int(o.hits)); Audio.sfx("vo_da", 0.45 + 0.2 * int(o.hits)); Audio.buzz(18)
+		return [1, o.id]
+	return [0, ""]
 
 func break_wall(id: String) -> bool:
 	var o := find(id)
@@ -320,13 +340,38 @@ func _cliff(q: Dictionary) -> void:
 func _perch(q: Dictionary) -> void:  # mỏm đá cao cho bóng sừng đứng
 	var p := _v(q.p); var w := float(q.get("w", 7.0)); var t := float(q.get("t", 3.0)); var h := float(q.get("h", 2.4))
 	var a := p - Vector3(w * 0.5, 0, 0); var b := p + Vector3(w * 0.5, 0, 0)
-	_ridge(a, b, t, h); _ridge(a + Vector3(1.2, 0, -0.4), b - Vector3(1.2, 0, 0.4), t * 0.6, h * 1.12)
+	_ridge(a, b, t, h); _ridge(a + Vector3(1.2, 0, -0.4), b - Vector3(1.2, 0, 0.4), t * 0.6, h * 1.5)
 	_solid(q, a, b, t, 1, null)
 
 static func _box(parent: Node3D, mat: Material, size: Vector3, p: Vector3, yaw: float = 0.0, roll: float = 0.0, shadow: bool = false) -> MeshInstance3D:
 	var bm := BoxMesh.new(); bm.size = size; var o := _mesh(parent, bm, mat, shadow); o.position = p; o.rotation = Vector3(0, yaw, roll); return o
 
 ## Tường nứt: đá tảng vàng cát xếp chồng, vết nứt đen ngoằn ngoèo ở mặt trước và trên đỉnh. Màu ấm khác hẳn vách xám và mỏ đá để nhìn là biết phá được.
+## Đống đá lớn bịt ngang đường Cụ đi. open_pile: khối giữa bị hất tung sang hai bên, nằm lại ven đường, giữa trống cho Cụ bước qua.
+const PILE := [[-4.2, 0.0, 0.3, 2.9], [-1.5, 0.0, -0.2, 3.3], [1.6, 0.0, 0.2, 3.4], [4.3, 0.0, -0.1, 2.8], [-2.9, 1.7, 0.1, 2.5], [0.1, 2.0, 0.0, 2.9], [2.9, 1.7, -0.1, 2.4], [-0.9, 3.4, 0.1, 2.0], [1.5, 3.3, 0.0, 1.8]]
+func _pile(q: Dictionary) -> void:
+	var a := _v(q.a); var b := _v(q.b); var node := Node3D.new(); root.add_child(node); node.position = (a + b) * 0.5
+	for i in PILE.size():
+		var d: Array = PILE[i]; var n: Node3D = Data.model("env", "env_boulder_moss" if i % 3 else "env_rock_wall").instantiate(); node.add_child(n); Toon.apply(n, false, 0.8, i < 7, Color(1.1, 1.0, 0.9))
+		n.position = Vector3(d[0], d[1], d[2]); n.scale = Vector3.ONE * float(d[3]) * 0.72; n.rotation.y = i * 1.7
+	_solid(q, a, b, float(q.get("t", 2.8)), 1, node)
+
+func open_pile(id: String) -> bool:
+	var o := find(id)
+	if o.is_empty() or o.type != "pile": return false
+	var node: Node3D = o.node; var c: Vector3 = node.position; var half: float = o.solid[1].x * 0.5; _remove(o)
+	var l := node.get_children()
+	for i in l.size():
+		var n: Node3D = l[i]; var side := 1.0 if n.position.x >= 0.0 else -1.0; var from := n.position; var turn := n.rotation
+		var to := Vector3(side * (half - 0.3 - (i % 3) * 0.55), -0.15, lerpf(-3.4, 3.6, float(i) / l.size()))  # dồn sát hai mép, giữa trống hẳn
+		var wait := 0.05 * (l.size() - i); var t := n.create_tween(); t.tween_interval(wait)
+		t.tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3.UP * sin(k * PI) * (1.6 + from.y * 0.3); n.rotation = turn + Vector3(k * 2.1, k * 0.6, -side * k * 2.6), 0.0, 1.0, 0.62).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
+		t.tween_callback(func() -> void: FxFine.of(tw).dust(c + to, 0.5, 5, 1.8, 1.5, 0.7, 0.42); tw.shake(0.16); Audio.sfx("da_roi", 0.5))
+	FxFine.of(tw).dust(c, 2.4, 22, 3.4, 2.6, 1.3, 0.5); FxFine.of(tw).crack(c, 3.6, 2.2, 0.0)
+	for x: float in [-2.6, 0.0, 2.6]: FxImpact.of(tw).debris("tang", c + Vector3(x, 1.4, 0), Vector3.ZERO, 5, 6.5, 0.6, 1.1, 1.0, 1.1, true)
+	tw.shake(0.6); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.8); Audio.buzz(70)
+	return true
+
 func _wall(q: Dictionary) -> void:
 	var a := _v(q.a); var b := _v(q.b); var t := float(q.get("t", 1.5)); var h := float(q.get("h", 1.7)); var d := b - a; var len_ := d.length(); var ax := d / len_; var yaw := atan2(-ax.z, ax.x)
 	var face := Vector3(-ax.z, 0, ax.x)

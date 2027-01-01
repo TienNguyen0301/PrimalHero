@@ -98,10 +98,10 @@ func _bench(dt: float, live: bool) -> void:
 	var day := Tribe.day()
 	var want := live and tw.at == "back" and _day_time() and day in [2, 3] and Tribe.lv("bench") == 0 and Tribe.shown("bench") and not _plot("bench").is_empty()
 	bench = _keep(bench, want, _make_bench)
-	block = _keep(block, want and day == 2, _make_block)
+	block = _keep(block, live and tw.at == "back" and day == 2 and _day_time() and not Story.flag("mo_duong"), _make_block)
 	if bench:
 		var s: Node3D = bench.get_node("lao"); s.rotation.y += dt * 1.6; s.position.y = 3.0 + sin(_t * 2.4) * 0.18
-	if block == null: return
+	if block == null or not want: return
 	_throw_t -= dt
 	if _throw_t <= 0.0: _throw_t = 2.4; _throw()
 	if not _tip("block") and _peek_t >= 0.0:  # một lần: liếc ra trước cho thấy đường bị chặn

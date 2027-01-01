@@ -36,7 +36,7 @@ func auto() -> bool: return BEATS.has(mode)
 func shy() -> bool: return HudGate.young() and mode != "end"
 func build() -> void:
 	wallet = false; solid = true; _make_way()
-	if HudGate.first() and mode != "end":  # ngày 1 không có bản đồ nào cả: đóng ngay, việc xếp sau vẫn chạy
+	if HudGate.lite() and mode != "end":  # ngày 1 không có bản đồ nào cả: đóng ngay, việc xếp sau vẫn chạy
 		visible = false; walking = false; mode = "view"; body = UiKit.col(0); add_child(body); set_process(false); close.call_deferred(); return
 	var vs := get_viewport_rect().size; _z = vs.x / 1000.0; var i := Journey.at() - 1; var n := _at_len.size()
 	_to = float(_at_len[clampi(i, 0, n - 1)]); _from = _to

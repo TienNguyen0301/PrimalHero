@@ -9,7 +9,7 @@ var on_prep: Callable  # thua trùm vùng 1–4: về sáng cùng ngày chuẩn 
 var watch: Callable
 var tw: TurtleWorld
 ## Chuyện ba ngày đầu: một liếc là hiểu. Lều nguyên hay sứt, việc đã làm bằng hình, ngày mai tới đâu. Không quảng cáo, không nhân đôi.
-const DEEDS := {"cuu_dan": ["heart", "Cứu bạn"], "manh_am": ["fire", "Lửa"], "dung_tower": ["target", "Chòi gác"], "pha_tuong": ["hit", "Phá tường"], "du_da": ["stone", "Chặn cổng"], "manh_sung": ["tg_horn", "Mảnh sừng"], "cau": ["wood", "Bắc cầu"], "qua_suoi": ["boot", "Qua suối"], "thay_tui": ["bag", "Túi nhỏ"], "thay_bong": ["boss", "Bóng sừng"], "nghe_keu": ["heart", "Kêu cứu"]}
+const DEEDS := {"cuu_dan": ["heart", "Cứu bạn"], "manh_am": ["fire", "Lửa"], "dung_tower": ["target", "Chòi gác"], "pha_tuong": ["hit", "Phá tường"], "du_da": ["stone", "Chặn cổng"], "manh_sung": ["tg_horn", "Mảnh sừng"], "cau": ["wood", "Bắc cầu"], "qua_suoi": ["boot", "Qua suối"], "thay_tui": ["bag", "Túi nhỏ"], "thay_bong": ["boss", "Bóng sừng"], "nghe_keu": ["heart", "Kêu cứu"], "dung_fence": ["shield", "Hàng rào"]}
 static func deeds() -> Array:  # việc hôm nay đã làm xong, theo thứ tự các bước trong chuyện
 	var all: Array = Story.day().get("deeds", (Story.day().get("steps", []) as Array).map(func(q: Dictionary) -> String: return String(q.get("mark", ""))))
 	var l: Array = all.filter(func(m: String) -> bool: return DEEDS.has(m) and Story.flag(m))

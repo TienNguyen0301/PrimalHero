@@ -68,7 +68,8 @@ func _ban() -> void:
 	g.teach._throw_t = 0.0; var truoc := g.teach.block.get_child_count(); await get_tree().process_frame; await get_tree().process_frame
 	ok(g.teach.block.get_child_count() == truoc + 1, "tới nhịp thì một viên sỏi được ném ra")
 	var so := g.teach.find_children("*", "", true, false).size(); ok(so <= 60, "cảnh sáng ngày 2 thêm không quá 60 node (%d)" % so)
-	_lv("bench", 1); await _nghi(); ok(not _co("bong_ban") and not _co("da_chan"), "dựng Bàn rồi: bóng và đá thôi hẳn")
+	_lv("bench", 1); await _nghi(); ok(not _co("bong_ban") and _co("da_chan"), "dựng Bàn rồi: bóng bàn thôi, đá vẫn chắn đường")
+	Story.mark("mo_duong"); await _nghi(); ok(not _co("da_chan"), "đường đã thông: đá thôi chắn")
 
 func _nhan() -> void:
 	await _start(2); _spear(); tw._show_built(); await _nghi(); g.teach.made("spear"); await _nghi()

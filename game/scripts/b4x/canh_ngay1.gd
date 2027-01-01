@@ -24,6 +24,7 @@ var _src: Array = []       # chỗ nhả đốm lửa: [vị trí, hướng trô
 var _col: float = 1.0      # cột khói: 1 lúc còn Đá Lửa, nhỏ lại khi đã vỡ
 var _t: float = 0.0
 var _rng := RandomNumberGenerator.new()
+var dat := {"g1": "#35562a", "g2": "#3f6530", "d1": "#6b4d31", "d2": "#7a5a39"}  # màu cỏ, đất
 static var _soft: GradientTexture2D
 
 static func _p(a: Array) -> Vector2: return Vector2(float(a[0]), float(a[1]))
@@ -75,7 +76,7 @@ func ground() -> void:
 	var img := Image.create_from_data(RES, RES, false, Image.FORMAT_RGBA8, px)
 	var mi := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2.ONE * GROUND * 2.0; mi.mesh = pm; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var m := ShaderMaterial.new(); m.shader = preload("res://assets/shaders/ground.gdshader"); m.set_shader_parameter("mask", ImageTexture.create_from_image(img)); m.set_shader_parameter("half_size", GROUND); m.set_shader_parameter("canh", 1.0); m.set_shader_parameter("fire_at", Vector2(da.x, da.z))
-	m.set_shader_parameter("g1", Color("#35562a")); m.set_shader_parameter("g2", Color("#3f6530")); m.set_shader_parameter("d1", Color("#6b4d31")); m.set_shader_parameter("d2", Color("#7a5a39"))
+	for k: String in dat: m.set_shader_parameter(k, Color(dat[k]))
 	mi.material_override = m; z.root.add_child(mi)
 
 const MARK_GAP := 5.0

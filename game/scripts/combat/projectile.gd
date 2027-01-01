@@ -107,6 +107,7 @@ func _land() -> void:
 			_follow.health.hit(power, 1.0, 1.0, false, "fire" if hot else ""); _follow.knock(_a, 0.35)
 		return
 	if _heavy: _ground_hit()
+	elif weapon == Progress.main_weapon() and Stance.kind() == "still": _light_hit()
 	if _def.has("fam"): _land_fam(); return
 	var d := Data.weapon(weapon); var like := String(d.get("as", weapon))  # món ghép mượn hiệu ứng của món gốc
 	var mult := Progress.weapon_mult(weapon)
@@ -253,6 +254,10 @@ func _strike(e: Enemy, d: Dictionary, mult: float, crit: bool) -> void:
 func _ground_hit() -> void:  # B4X: Level quyết định tường nào vỡ, thân gỗ nào đổ
 	var st: Variant = world.get("story")
 	if st != null: st.on_strong_hit(_b, maxf(1.0, Progress.weapon_radius(weapon)))
+
+func _light_hit() -> void:  # lao thường vẫn làm tường nứt thêm, ném nặng chỉ là nhanh hơn
+	var st: Variant = world.get("story")
+	if st != null: st.on_light_hit(_b)
 
 func stop() -> void:
 	active = false; visible = false; scale = Vector3.ONE

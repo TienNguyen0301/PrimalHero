@@ -110,20 +110,20 @@ func _ban_do() -> void:
 	await sec(1.8); ok(con(s), "chưa đóng khi chưa kể xong"); await sec(1.6); ok(not con(s) and not get_tree().paused, "khoảng 3 giây thì tự đóng")
 	s = await ban_do("first"); await sec(0.5)
 	var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; s._gui_input(e)
-	ok(not con(s) and not s.walking and s.turtle_at().distance_to(s.spot(0)) < 1.0, "chạm là đóng ngay"); Data.b4x.on["hud"] = true
+	ok(not con(s) and not s.walking and s.turtle_at().distance_to(s.spot(0)) < 1.0, "chạm là đóng ngay")
 	Progress.s.rua.day = 2; s = await ban_do("move"); await sec(0.1)
 	ok(s.turtle_at().distance_to(s.spot(0)) < 120.0, "sáng: đi từ nơi cũ"); await sec(1.6); ok(con(s) and s.turtle_at().distance_to(s.spot(1)) < 1.0, "tới nơi mới"); await sec(0.8); ok(not con(s), "bản đồ sáng tự đóng trong khoảng 2 giây")
 	s = await ban_do("view"); await sec(3.5); ok(con(s) and s.find_child("go", true, false) != null and s.find_child("X", true, false) != null, "chế độ xem: không tự đóng"); s.close(); await sec(0.1)
 	Progress.s.rua.day = 3; s = await ban_do("end"); await sec(0.3)
 	ok(not s.can_close and (s.find_child("go", true, false) as Button).text.contains("Chơi lại") and s.find_child("next_view", true, false) != null, "hết bản thử: có nút chơi lại, hé cảnh ngày 4")
 	ok((Journey.next().view as Array).any(func(q: Array) -> bool: return String(q[0]).ends_with("env_cage")) and (Journey.next().view as Array).any(func(q: Array) -> bool: return String(q[0]).contains("villager")), "nơi ngày 4: người trong lồng")
-	s.queue_free(); m.open = null; get_tree().paused = false; await sec(0.1)
+	s.queue_free(); m.open = null; get_tree().paused = false; Data.b4x.on["hud"] = true; await sec(0.1)
 
 func _cham(s: JourneyMapScreen, at_: Vector2) -> void:
 	var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.position = at_; e.pressed = true; s._gui_input(e); e = e.duplicate(); e.pressed = false; s._gui_input(e)
 
 func _nhat_ky() -> void:
-	await moi(2); await shut(); var s := await ban_do("view"); await sec(0.2)
+	await moi(2); await shut(); Data.b4x.on["hud"] = false; var s := await ban_do("view"); await sec(0.2)
 	ok(s.diary_of(1).size() == Story.diary(1).size() and s.diary_of(1).size() > 3, "ngày đã qua: đủ lời")
 	ok(s.diary_of(2).size() == 2 and s.diary_of(3).is_empty(), "hôm nay chưa làm: chỉ lời mở đầu; ngày chưa tới: không lộ")
 	for q: Dictionary in Story.day(2).steps: if q.has("mark"): Story.mark(q.mark)
@@ -132,20 +132,20 @@ func _nhat_ky() -> void:
 	_cham(s, s._p(s.spot(2))); ok(s.find_child("diary", true, false) == null, "chạm nơi chưa tới: không mở")
 	_cham(s, s._p(s.spot(0))); await sec(0.2); var d := s.find_child("diary", true, false)
 	ok(d != null and d.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == String(Story.diary(1)[0][1])), "chạm nơi đã qua: hiện lời ngày đó")
-	s.shut_diary(); await sec(0.1); ok(s.find_child("diary", true, false) == null and con(s), "đóng nhật ký, bản đồ còn"); s.close()
+	s.shut_diary(); await sec(0.1); ok(s.find_child("diary", true, false) == null and con(s), "đóng nhật ký, bản đồ còn"); s.close(); Data.b4x.on["hud"] = true
 
 func _chu(root: Node) -> Array:  # chữ đang hiện, trừ nhãn nút và số
 	return root.find_children("*", "Label", true, false).filter(func(l: Label) -> bool: return l.is_visible_in_tree() and l.text.strip_edges() != "" and not l.get_parent() is Button).map(func(l: Label) -> String: return l.text)
 
 func _khong_chu() -> void:
 	NoRead.force("khongchu", true)
-	await moi(2, ["manh_am", "cuu_dan"])
+	await moi(2, ["manh_am", "cuu_dan"]); Data.b4x.on["hud"] = false
 	for mode: String in ["move", "view", "end"]:
 		var s := await ban_do(mode); await sec(0.2)
 		ok(_chu(s).is_empty(), "không đọc, bản đồ %s: không còn chữ %s" % [mode, _chu(s)])
 		if mode == "view": _cham(s, s._p(s.spot(0))); ok(s.find_child("diary", true, false) == null, "không đọc: không mở nhật ký")
 		s.queue_free(); m.open = null; get_tree().paused = false; await sec(0.1)
-	NoRead.force("khongchu", false)
+	Data.b4x.on["hud"] = true; NoRead.force("khongchu", false)
 
 # ---------------- chụp ảnh ----------------
 func _chup(ten: String, cho: float = 0.4) -> void:

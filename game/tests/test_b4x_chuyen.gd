@@ -1,7 +1,7 @@
 extends "res://tests/b4x_level.gd"
 ## Chạy trọn chuỗi ba ngày: cứu người, mảnh ấm, đá lở, hốc bí mật, lure trúng và hụt; đi vòng; hết giờ; đêm; bản lưu cũ.
 
-const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo", "_mui_goc", "_ve_xong"]}
+const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2", "_soi", "_cat_lao", "_tay"], "2b": ["_hoc", "_lo_da", "_vong2"], "3": ["_ngay3", "_hut3", "_vong3", "_ket"], "dem": ["_dem", "_qua_dem", "_bo", "_cu", "_than"], "gio": ["_gio"], "di": ["_di_bo", "_mui_goc", "_ve_xong"]}
 
 func _ready() -> void:  # tham số: 1 | 2 | 2b | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
 	var p_ := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
@@ -93,20 +93,26 @@ func _ngay2() -> void:
 	var ve := _nghe()
 	ok(buoc() == "tuong", "ngày 2 mở đầu ở tường nứt")
 	Progress.carry_at("stone", "sling"); var c0: String = tw.story.goal().text; Progress.carry_at("stone", "spear"); var c1: String = tw.story.goal().text
-	ok(not "lao" in c0 and "lợn" in c0 and "lao" in c1, "tay chưa cầm lao thì việc là nhử lợn, cầm rồi mới bảo ném")
+	ok(c0 == "Nhử lợn" and c1 == "Phá đá", "tay chưa cầm lao thì việc là nhử lợn, cầm rồi thì phá đá (%s, %s)" % [c0, c1])
 	var n0 := tw.solids.size()
-	await dat(Vector3(11.5, 0, 9.5)); await sec(9.0); ok(foes().is_empty(), "có lao thì không gọi lợn chen vào")
+	p.combat.set_physics_process(false); await dat(Vector3(11.5, 0, 9.5)); await sec(9.0); ok(foes().is_empty(), "có lao thì không gọi lợn chen vào"); p.combat.set_physics_process(true)
 	tw.story.on_strong_hit(Vector3(8, 0, 6), 1.2); await sec(0.3); xong_noi()
 	ok(tw.terrain.find("nut").is_empty() and tw.solids.size() == n0 - 1, "lao mạnh làm vỡ tường, gỡ khỏi vật cản")
 	ok(Story.flag("pha_tuong") and buoc() == "da", "cờ pha_tuong, sang việc gom đá")
 	ok(tw.guide.path(Vector3(11, 0, 9), Vector3(4, 0, 3)).size() < 24, "mũi tên dựng lại lưới, đi thẳng qua chỗ tường cũ")
-	await diet()
+	for e: Enemy in tw.enemies.duplicate():
+		if e.kind != "boar_alpha": e.health.hit(99999, 1.0, 1.0, false)
 	tw.count("gather", "stone", 10); await sec(0.3); ok(Story.flag("du_da") and buoc() == "dau_dan", "đủ đá: cờ du_da")
 	await dat(Vector3(-13.7, 0, -10.5))
 	ok(foes().size() == 1 and foes()[0].kind == "boar_alpha" and foes()[0].rock == 1, "lợn đầu đàn giáp đá ra chắn lối")
 	var cap := int(Progress.s.level); await diet(); ok(buoc() == "sung" and int(Progress.s.level) >= cap + 1, "hạ đầu đàn: lên cấp (%s)" % buoc()); xong_noi()
-	await dat(Vector3(-6, 0, -23)); ok(Story.flag("manh_sung") and tw.story.done(), "nhặt mảnh sừng: cờ manh_sung, hết chuỗi")
-	ok(not tw.story.slide.is_empty() and tw.story.slide.has("wait"), "đá chưa lở khi khoảnh khắc mảnh sừng chưa đóng")
+	await dat(Vector3(-6, 0, -23)); ok(Story.flag("manh_sung") and buoc() == "mo" and not tw.terrain.find("da_duong").is_empty(), "nhặt mảnh sừng: cờ manh_sung, tới cảnh mở đường (%s)" % buoc())
+	var z0 := tw.shell.position.z
+	for i in 60:
+		await sec(0.25); xong_noi()
+		if tw.story.done(): break
+	ok(tw.story.done() and Story.flag("mo_duong") and tw.terrain.find("da_duong").is_empty() and tw.story.look == Vector3.INF, "đống đá chắn đường sập, máy quay trả về, hết chuỗi")
+	await sec(1.5); ok(tw.shell.position.z < z0 - 1.0, "Cụ Rùa đứng dậy bước lên (%.1f → %.1f)" % [z0, tw.shell.position.z])
 	for i in 40:
 		await sec(0.25); xong_noi()
 		if tw.story.slide.has("t"): break
@@ -155,11 +161,11 @@ func _hoc() -> void:  # hốc bí mật: không bước, không mũi tên; ném 
 
 func _lo_da() -> void:  # đá lở: đứng ì thì trúng mà không chết, chạy thì thoát
 	for kieu in ["dung", "chay", "mau1"]:
-		await ngay(2); tw._clear_enemies(); tw._clusters.clear(); tw.story.idx = 3
+		await ngay(2); tw._clear_enemies(); tw._clusters.clear(); tw.story.idx = 4
 		await dat(Vector3(-6, 0, -23)); await sec(0.3); xong_noi(); tw._clear_enemies()
 		p.health.immune = false; p.combat.set_physics_process(false)
 		if kieu == "mau1": p.health.hp = 1
-		for i in 180:
+		for i in 420:
 			await get_tree().physics_frame
 			xong_noi()
 			if tw.story.slide.has("t"): break
@@ -183,7 +189,7 @@ func _vong2() -> void:
 	await dat(Vector3(-6, 0, 2))  # đi lối mòn phía nam tới bậc hai, không phá tường
 	ok(buoc() == "da", "đi vòng: bỏ qua tường (%s)" % buoc())
 	ok(not Story.flag("pha_tuong") and not tw.terrain.find("nut").is_empty(), "không phá thì không có cờ, tường còn nguyên")
-	await dat(Vector3(-6, 0, -23)); ok(Story.flag("manh_sung") and tw.story.done() and not Story.flag("du_da"), "lên thẳng gờ đá: nhặt sừng được, việc gom đá không tính")
+	await dat(Vector3(-6, 0, -23)); ok(Story.flag("manh_sung") and buoc() == "mo" and not Story.flag("du_da"), "lên thẳng gờ đá: nhặt sừng được, việc gom đá không tính")
 
 func _ngay3() -> void:
 	await ngay(3, {"bench": 1, "fence": 1})
@@ -198,22 +204,19 @@ func _ngay3() -> void:
 	await sec(0.8); var z0 := tw.shell.position.z; await _huc(l[1]); await sec(1.0)
 	ok(l.filter(func(e: Variant) -> bool: return is_instance_valid(e) and not e.health.dead).all(func(e: Enemy) -> bool: return e.rock == 0 and e.has_meta("retired") and e.health.plate == 1.0), "cầu đổ: đàn lợn còn lại rơi giáp, thôi bám theo")
 	ok(Story.flag("cau") and tw.terrain.find("log").is_empty() and tw.terrain.find("cau_nuoc").is_empty(), "lợn húc đổ gỗ: cầu hạ thật, cờ cau")
-	ok(float(tw.def.halt_z) == 9.5, "cầu hạ: Cụ đổi chỗ dừng về phía cầu")
-	await sec(5.0); ok(tw.shell.position.z < z0 - 1.0 and tw.shell.position.z >= 9.4, "Cụ Rùa bước lại cầu (%.1f → %.1f)" % [z0, tw.shell.position.z])
+	await sec(5.0); ok(tw.shell.position.z < z0 - 1.0 and tw.shell.position.z >= 12.9, "Cụ Rùa bước lại cầu (%.1f → %.1f)" % [z0, tw.shell.position.z])
 	ok(buoc() == "qua", "sang bước qua suối")
 	ok(Story.night().size() == 5 and Story.night().all(func(q: Dictionary) -> bool: return q.dir == "E"), "có cầu: đêm chỉ còn phía đông")
 	await diet(); xong_noi()
 	var cap := int(Progress.s.level); await dat(Vector3(2, 0, -5.5)); xong_noi()
 	ok(Story.flag("qua_suoi") and buoc() == "tui" and int(Progress.s.level) == cap + 1, "qua bờ bên kia: cờ qua_suoi, lên cấp (%s)" % buoc())
 	await dat(Vector3(-22, 0, -24)); xong_noi(); ok(buoc() == "bong" and Story.flag("thay_tui"), "nhặt được túi của Bụp (%s)" % buoc())
-	ok(tw.goal_now().type == "scene" and Vector2(tw.story.aim().p.x - 18.0, tw.story.aim().p.z + 19.0).length() < 0.1, "mũi tên chỉ tới chỗ xem bóng")
-	tw.cyc.left = 80.0; await sec(1.5); ok(tw.story.look == Vector3.INF and not Story.flag("thay_bong"), "còn ở xa thì chưa diễn")
-	await dat(Vector3(18, 0, -19)); xong_noi(); await sec(1.5); ok(tw.story.look != Vector3.INF, "tới gần: máy quay lướt tới bóng thú")
-	await canh(4.0); ok(Story.flag("thay_bong"), "cảnh bóng sừng xong")
-	await canh(4.0); ok(Story.flag("nghe_keu") and tw.story.done() and tw.story.look == Vector3.INF, "nghe tiếng kêu: chuỗi ngày 3 xong, máy quay trả về")
+	Tribe.st("fence").lv = 0; Progress.s.wallet.wood = 0; tw.bag.wood = 0
+	await sec(1.5); ok(tw.story.look != Vector3.INF, "vừa nhặt túi: máy quay lướt lên gờ đá, thấy bóng thú")
+	await canh(4.0); ok(Story.flag("thay_bong") and buoc() == "go" and tw.story.look == Vector3.INF, "cảnh bóng sừng xong, sang gom gỗ (%s)" % buoc())
+	Tribe.st("fence").lv = 0; Progress.s.wallet.wood = 4; tw.bag.wood = 3; ok(int(tw.story.goal().have) == 7 and int(tw.story.goal().n) == 15, "gom gỗ tính cả gỗ ở kho (%d/%d)" % [tw.story.goal().have, tw.story.goal().n])
+	tw.bag.wood = 11; await sec(0.3); ok(tw.story.done(), "đủ gỗ dựng rào thì hết chuỗi")
 	await sec(3.0); ok(tw.enemies.filter(func(e: Enemy) -> bool: return not e.health.dead and not e.has_meta("retired")).size() <= 9, "hết việc: không thêm tốp quái")
-	await ngay(3); tw.story.idx = 3; tw.cyc.left = 20.0; await sec(1.0); xong_noi(); await sec(1.0)
-	ok(tw.story._st.has("t"), "sắp hết ngày mà chưa tới gần thì vẫn diễn, không kẹt")
 
 func _hut3() -> void:
 	await ngay(3)
@@ -242,15 +245,15 @@ func _sang_sau(d: int) -> void:  # hoàng hôn hết giờ -> chim cõng về ->
 		tw.cyc.left = 0.05; await sec(0.3); tw.cyc.left = 0.05; await sec(5.0); await shut()
 	ok(tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT, "ngày %d: về được lưng rùa và vào đêm" % d)
 	tw.waves.clear(); await sec(TurtleMain.DAWN + 0.5)
-	if d == 1:  # ngày chuyện: cảnh sáng (Cụ đứng dậy) rồi màn hết bản thử, không bảng tổng kết
-		ok(tw.get_node_or_null("dawn") != null and m.open == null, "ngày 1: qua đêm thì diễn cảnh sáng")
+	ok(tw.get_node_or_null("dawn") != null and m.open == null, "ngày %d: qua đêm thì diễn cảnh sáng" % d)
+	if d < B4x.stop():  # cảnh sáng xong thì vào thẳng ngày mới
+		await sec(7.5); ok(tw.awake and tw.home_goal().is_empty(), "ngày %d: Cụ đứng dậy, không còn đích nào trong làng" % d); await sec(7.0); await shut()
+		ok(not m.open is NightScreen and not m.open is JourneyMapScreen and tw.cine.is_empty() and not tw.halt, "ngày %d: không bảng tổng kết, không bản đồ, máy đã trả" % d)
+	else:
 		await sec(7.5); ok(tw.awake and tw.home_goal().is_empty(), "Cụ mở mắt đứng dậy, không còn đích nào trong làng"); await sec(5.5)
-		ok(m.open is StoryEnd and Tribe.day() == 1 and m.open.find_child("go", true, false) != null, "bản thử dừng sau đêm 1: có nút chơi lại")
+		ok(m.open is StoryEnd and Tribe.day() == d and m.open.find_child("go", true, false) != null, "bản thử dừng sau đêm %d: có nút chơi lại" % d)
 		ok(tw.home_goal().is_empty() and tw.cine.is_empty() and not tw.halt, "màn hết bản thử: không đích Đêm tới!, máy đã trả")
 		(m.open.find_child("more", true, false) as Button).pressed.emit(); await sec(1.5); await shut()
-	else:
-		ok(m.open is NightScreen and m.open.win, "ngày %d: qua đêm" % d)
-		var s: NightScreen = m.open; s.close(); s.on_next.call(); await sec(1.5); await shut()
 	ok(Tribe.day() == d + 1 and tw.cyc.phase == DayCycle.P.MORNING, "sang được ngày %d" % (d + 1))
 	ok(tw.story == null and tw.terrain == null and tw.hunt == null, "đất săn hôm trước đã dọn")
 	tw.leave(); await sec(1.0); await shut(); ok(tw.at == "hunt" and (tw.story != null) == Story.has(), "ngày %d xuống đất được" % (d + 1))
@@ -280,6 +283,21 @@ func _dem() -> void:
 	e.global_position = tw._pile.p + Vector3(-6, 0, 0); await sec(0.1)
 	ok(e.drag == 1.0, "ra khỏi đống đá thì nhanh lại như cũ")
 	ok(is_equal_approx(float(Data.enemy("rock_lizard").speed), v0), "số gốc trong dữ liệu không bị sửa")
+
+func _qua_dem() -> void:  # đi qua đêm thật (không vào thẳng ngày): sáng ra phải có chỗ để đi, tên nơi chỉ báo một lần
+	for d in [1, 2]:
+		await ngay(d, {"tower": 1, "bench": 1}); Story.mark("mo_duong"); tw.board(); await sec(1.0); await shut(); tw.begin_night(); await shut(); tw.waves.clear()
+		for e: Enemy in tw.enemies.duplicate(): e.health.hit(99999, 1.0, 1.0, false)
+		tw.bubble.emit(Story.pic("night")); var xem := false
+		for i in 900:
+			var da: Node = tw.get_node_or_null("dawn"); xem = xem or da != null
+			if da and da.t > 10.0 and not da.is_queued_for_deletion(): da._done()
+			if Tribe.day() == d + 1 and tw.cyc.phase == DayCycle.P.MORNING and not tw._busy: break
+			await sec(0.1)
+		await sec(1.0); ok(xem and Tribe.day() == d + 1, "đêm %d thắng: có cảnh sáng rồi vào thẳng ngày %d" % [d, Tribe.day()])
+		var h := tw.home_goal(); ok(h.has("p") and String(h.get("word", "")) != "", "sáng ngày %d có việc và chỗ để đi: %s" % [d + 1, h.get("word", "KHÔNG")])
+		ok(not tw.awake and not tw.told and (m.hud as TurtleHud).note.now.get("kind", "") != "banner", "tên nơi chỉ báo một lần")
+		ok(m.bub.q.is_empty(), "lời đêm qua không lọt sang sáng")
 
 func _cu() -> void:  # bản lưu không có rua.cal: đúng như 1.5
 	for d in [1, 2, 3]:
@@ -346,22 +364,11 @@ func _than() -> void:  # cự thú có hồn: buổi sáng đi chậm, dừng, r
 		if d == 1:
 			await sec(1.0); ok(tw.ride.speed < 0.05, "ngày 1: Cụ nằm nghỉ, không đi (%.2f)" % tw.ride.speed)
 			tw.leave(); await sec(0.8); await shut(); var z := tw.shell.position.z; await sec(3.0); ok(tw.shell.position.z == z, "ngày 1: dưới đất Cụ cũng không trôi"); continue
-		if tw.cyc.phase != DayCycle.P.MORNING: tw.cyc.start(DayCycle.P.MORNING)
-		var v_: Array = []
-		for t: float in [0.5, 7.5, 13.0]:
-			while tw.cyc.went < t:
-				if m.open: m.open.close()
-				get_tree().paused = false; await get_tree().process_frame; tw.cyc.went += 0.25
-			await get_tree().process_frame; v_.append(tw.ride.speed)
-		if d == 1: ok(v_[0] > 0.8 and v_[1] < 0.05 and v_[2] > 0.4, "ngày 1: đi, nghỉ một nhịp, đi tiếp %s" % [v_])
-		if d == 2: ok(v_[0] > 0.8 and v_[1] < 0.05 and v_[2] < 0.05, "ngày 2: chậm lại rồi dừng hẳn %s" % [v_])
-		if d == 3: ok(tw._under_g != null and absf(tw._under_g.rotation.y - TurtleWorld.TURN) < 0.02 and v_[1] > 0.3, "ngày 3: cảnh dưới chân xoay đủ góc rẽ (%.2f)" % tw._under_g.rotation.y)
-		tw.leave(); await sec(0.8); await shut(); p.health.immune = true
-		var halt := float(tw.def.halt_z); tw.shell.position.z = halt + 0.4; await sec(6.0)
-		ok(is_equal_approx(tw.shell.position.z, halt) and tw.shell.speed == 0.0, "ngày %d: rùa dừng ở z=%.0f (%.2f)" % [d, halt, tw.shell.position.z])
-		tw.cyc.left = 0.02; await sec(8.0)
-		var end := float(tw.def.get("end_z", -999.0))
-		ok(tw.cyc.phase == DayCycle.P.DUSK and tw.shell.position.z >= end - 0.01 and (tw.shell.position.z < halt - 0.5 or end > -900.0), "ngày %d: hoàng hôn đi tiếp, không quá mốc (%.1f)" % [d, tw.shell.position.z])
+		await sec(1.0); ok(tw.ride.speed < 0.05, "ngày %d: Cụ nằm trước thứ chắn đường, không đi (%.2f)" % [d, tw.ride.speed])
+		tw.leave(); await sec(0.8); await shut(); p.health.immune = true; var z := tw.shell.position.z; await sec(2.0)
+		ok(tw.shell.position.z == z, "ngày %d: đường chưa thông thì Cụ nằm yên" % d)
+		Story.mark(String(Story.rule("come_on"))); await sec(8.0); var to := float(Story.rule("come"))
+		ok(absf(tw.shell.position.z - to) < 0.1 and tw.shell.speed == 0.0, "ngày %d: đường thông thì Cụ bước tới z=%.0f rồi dừng (%.2f)" % [d, to, tw.shell.position.z])
 
 func _ket() -> void:  # lợn giáp đá bên kia suối: không tới được thì không giữ "đang đánh", cảnh vẫn chạy
 	await ngay(3)
@@ -399,9 +406,8 @@ func _ve_xong() -> void:  # xong chuyện hôm nay, còn giờ mà về làng: m
 	ok(tw.guide.goal.has("p") and tw.guide.goal.p.distance_to(tw.exit_pos()) < 0.1 or tw.guide.goal.has("plot"), "chưa xong việc: trong làng vẫn chỉ ra cổng hoặc ô xây")
 	tw.story.idx = tw.story.steps.size(); Progress.s.wallet.wood = 0; Progress.s.wallet.stone = 0; await sec(0.6)
 	var g: Dictionary = tw.guide.goal
-	ok(g.has("p") and g.p.distance_to(tw.exit_pos()) > 2.0, "xong việc: không chỉ ra cổng nữa")
-	ok(g.has("p") and g.p.distance_to(tw.BACK + tw.bell_l) < 0.6, "xong việc: chỉ tới chuông")
-	tw.player.global_position = tw.BACK + tw.bell_l + Vector3(0, 0, 1.2); await sec(0.4)
-	ok(m.hud._act.visible and tw.near_spot == "bell", "tới chuông: hiện nút vào đêm")
-	tw.ring_bell(); await sec(1.0); await shut()
-	ok(tw.cyc.phase == DayCycle.P.NIGHT, "rung chuông: vào đêm ngay")
+	ok(not g.has("p") or g.p.distance_to(tw.exit_pos()) > 2.0 and g.p.distance_to(tw.BACK + tw.bell_l) > 1.0, "xong việc: không chỉ ra cổng, không chỉ tới chuông")
+	for i in 60:
+		await sec(0.25); await shut()
+		if tw.cyc.phase == DayCycle.P.NIGHT: break
+	ok(tw.cyc.phase == DayCycle.P.NIGHT, "xong việc ở làng: trời tự tối, khỏi rung chuông")

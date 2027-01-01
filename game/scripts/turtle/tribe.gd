@@ -303,7 +303,7 @@ static func locked(id: String) -> bool: return lv("bench") > 0 and not opened(id
 static func shown(id: String) -> bool:  # bàn chế tạo trước, có bàn rồi mới tới các ô khác
 	if Story.on() and lv(id) == 0:
 		var free: Dictionary = Story.day().get("free", {})  # ô bày thẳng theo chuyện, không cần bàn: {mã ô: cờ phải có}
-		if free.has(id): return Story.flag(String(free[id]))
+		if free.has(id): return Story.ok(String(free[id])) and (id != "fence" or Progress.have("wood") > 0 or not (st(id).paid as Dictionary).is_empty())  # "" là bày từ sáng; rào chỉ bày khi đã có gỗ để góp
 		if not Story.open(id): return false  # chưa tới lúc cần thì chưa bày ra
 	return id == "bench" and (day() >= 2 or have_wood()) or lv("bench") > 0 and opened(id)
 static func have_wood() -> bool: return Progress.have("wood") >= 10

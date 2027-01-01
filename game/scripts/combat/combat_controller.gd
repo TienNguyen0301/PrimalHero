@@ -166,9 +166,9 @@ func _break_at(reach: float) -> Vector3:  # tường nứt của bước chuyệ
 	var p := Vector3(float(q.at[0]), 0, float(q.at[1]))
 	return p if Vector2(p.x - player.global_position.x, p.z - player.global_position.z).length() <= reach else NO_WALL
 
-func _aim_wall() -> void:  # không có quái mà đứng yên gần tường nứt: lao vẫn ném được vào tường
+func _aim_wall() -> void:  # không có quái mà ở gần tường nứt: lao tự ném vào tường
 	var id := Progress.main_weapon()
-	if Stance.kind() != "still" or Stance.k() < 1.0 or float(cd.get(id, 9.0)) > 0.0: return
+	if Stance.kind() != "still" or float(cd.get(id, 9.0)) > 0.0: return  # tới gần là ném, không bắt đứng gồng; đứng yên thì ném nặng, vỡ ngay
 	var p := _break_at(float(Data.prog.target_range))
 	if p == NO_WALL: return
 	_wall = p; _free = true; player.face(p); _begin(id, null)

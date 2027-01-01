@@ -75,7 +75,7 @@ func _line() -> String:
 		if ph == DayCycle.P.MORNING and tw._in_t > 0.3: _ok("give")
 		if not _tip("give") and Tribe.shown("bench") and Tribe.lv("bench") == 0 and Tribe.have_wood(): return "Đứng yên trong ô vàng, gỗ tự bay vào"
 		if tw.bag_n() == 0 and not _tip("down"): return "Đi theo mũi tên xuống đuôi " + Beast.word()
-		if ph == DayCycle.P.DAY and not HudGate.first() and not _tip("bell") and _tip("night") and not tw.guide.goal.has("plot"):
+		if ph == DayCycle.P.DAY and not HudGate.lite() and not _tip("bell") and _tip("night") and not tw.guide.goal.has("plot"):
 			_bell_t += get_process_delta_time()
 			if _bell_t > 8.0: _ok("bell")
 			return "Hết việc thì tới chuông để vào đêm"

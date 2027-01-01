@@ -45,7 +45,8 @@ func toast(t: String, ic: String) -> void:
 func _banner(a: String, b: String) -> void:
 	if note == null: _big_a = a; _big_b = b; _big_t = 2.6; return
 	if a.begins_with("Ngày "):  # sáng nào cũng nói đang ở đâu, không nói phải làm gì
-		var p := place_name()
+		var p := place_name(); var old := tw.told; tw.told = false
+		if old: return
 		if HudGate.young() and NoRead.on(): Notice.say("pic", "map %d" % Tribe.day(), "", "map", 1); return  # không chữ: cuộn bản đồ và số ngày
 		Notice.say("banner", p if p != "" else a, a if p != "" else "", "map", 1); return
 	if HudGate.young():  # ba ngày đầu không báo bằng câu: mỗi tin một hình
@@ -182,7 +183,7 @@ func _grow(dt: float) -> void:
 	_purse.offset_bottom = _purse.offset_top + (68.0 if young else 144.0)
 	_clock.offset_top = (116.0 if young else 192.0) + _sa.y; _clock.offset_bottom = _clock.offset_top + 64.0
 	var ph := tw.cyc.phase
-	_clock.visible = not HudGate.first() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.total > 0.0 and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp; không giới hạn giờ thì ẩn hẳn
+	_clock.visible = not HudGate.lite() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.total > 0.0 and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp; không giới hạn giờ thì ẩn hẳn
 	_tent.offset_top = (400.0 if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
 	var y := _clock.offset_bottom + 12.0
 	var s := B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty() and tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and not fight and HudGate.tab("journey")
@@ -194,7 +195,7 @@ func _grow(dt: float) -> void:
 	goal.wait = dusk.on() or _naming()
 	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and not _boss.visible
 	if goal.visible:
-		var gy := 250.0 + _sa.y if HudGate.first() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
+		var gy := 250.0 + _sa.y if HudGate.lite() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
 		goal.offset_top = gy; goal.offset_bottom = gy + 240.0; goal.modulate.a = 0.85 if fight else 1.0
 	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
 	_bag.modulate.a = 1.0
@@ -552,7 +553,7 @@ func _draw_big() -> void:
 func _process(dt: float) -> void:
 	super(dt); _big_t -= dt; _coach.modulate.a = 0.0 if _big_t > 0.0 and _coach._step > 0 and tw.at == "back" else 1.0; _tent.visible = tw._night_view(); var sy := UiKit.safe(self).y; var cy := (620.0 if _boss.visible else (480.0 if _tent.visible else 380.0)) + sy; _card.offset_top = cy; _card.offset_bottom = cy + 176; _toasts.offset_top = maxf((640.0 if _big_t <= 0.0 or _boss.visible else 760.0) + sy, 0.0 if _loot.is_empty() else cy + 196.0)
 	var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var c := tw.cyc; var move := hunt and n >= cap or _bp > 0.0 or n > _bn or absf(_bk - (clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0)) > 0.002
-	var have: Array = [_sum(0), _sum(1), _sum(2), _sum(3)]; _run_air(dt); _run_rails(dt); _ad.queue_redraw(); _bag.visible = hunt and not (HudGate.first() and tw.bag_n() == 0)  # ngày 1: chưa có gì trong bao thì chưa bày ba lô
+	var have: Array = [_sum(0), _sum(1), _sum(2), _sum(3)]; _run_air(dt); _run_rails(dt); _ad.queue_redraw(); _bag.visible = hunt and not (HudGate.lite() and tw.bag_n() == 0)  # ngày 1: chưa có gì trong bao thì chưa bày ba lô
 	for i in 4:
 		_pp[i] = 0.0 if _pp[i] < 0.01 else _pp[i] * exp(-9.0 * dt)
 		if not _pn2.is_empty() and have[i] > _pn2[i]: _toss(i, have[i] - _pn2[i])

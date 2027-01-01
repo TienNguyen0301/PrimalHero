@@ -1,6 +1,6 @@
 class_name StoryEnd
 extends Screen
-## Hết bản thử ngày 1: kể bằng hình việc đã làm, chơi lại từ đầu, hoặc ngó tiếp ngày 2 (chưa làm lại). Không bản đồ, không trùm.
+## Hết bản thử (data/b4x.json "stop"): kể bằng hình việc đã làm, chơi lại từ đầu, hoặc ngó tiếp ngày sau (chưa làm lại). Không bản đồ, không trùm.
 var on_more: Callable
 
 func build() -> void:
@@ -13,7 +13,7 @@ func build() -> void:
 	if say != "": body.add_child(UiKit.label(say, 52, UiKit.CREAM, UiKit.title, true))
 	var b := UiKit.button("Chơi lại từ đầu", again, UiKit.AMBER); b.name = "go"; b.custom_minimum_size.y = 160; body.add_child(b)
 	if on_more.is_valid():
-		var c := UiKit.button("Xem tiếp ngày 2 (chưa làm lại)", func() -> void: close(); on_more.call()); c.name = "more"; c.custom_minimum_size.y = 110; body.add_child(c)
+		var c := UiKit.button("Xem tiếp ngày %d (chưa làm lại)" % (Tribe.day() + 1), func() -> void: close(); on_more.call()); c.name = "more"; c.custom_minimum_size.y = 110; body.add_child(c)
 
 func again() -> void:
 	Progress.new_game(); get_tree().paused = false; get_tree().change_scene_to_file("res://scenes/boot/rua.tscn")

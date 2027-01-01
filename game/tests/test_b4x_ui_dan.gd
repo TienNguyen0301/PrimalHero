@@ -78,10 +78,7 @@ func _ngay_mot() -> void:
 	await xuong(); await sec(0.3); tw.cyc.left = 80.0; await sec(0.2); ok(not h._clock.visible, "ngày 1 còn nhiều giờ: không đồng hồ")
 	tw.cyc.total = 0.0; tw.cyc.left = 0.0; await sec(0.2); ok(not h._clock.visible, "ngày 1 không giới hạn giờ: ẩn đồng hồ, không thanh trống")  # đổi có chủ ý
 	tw.cyc.total = 100.0; tw.cyc.left = 25.0; await sec(0.2); ok(h._clock.visible, "ngày có giờ, còn dưới 30 giây: đồng hồ hiện")
-	await moi(2); await shut(); var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.3)
-	ok(s.shy() and s.find_child("goal", true, false) == null and (s.find_child("next_name", true, false) as Label).text == String(Journey.stop().name), "ngày 2: bản đồ không Đá Tim, bảng dưới là nơi hôm nay")
-	ok(s.find_child("progress", true, false) == null, "không dải chấm đếm tới ngày sau")
-	s.close(); await sec(0.1)
+	await moi(2); await shut(); m.show_screen("journey"); await sec(0.2); ok(m.open == null and not hud().strip.visible, "ngày 2 màn gọn: gọi bản đồ cũng không mở, không dải đường đi")
 
 func _chuyen_buoi() -> void:
 	await moi(1); await sec(0.3); var h := hud(); Notice.q.clear(); tw.mood("night"); await sec(0.3)

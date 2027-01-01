@@ -48,6 +48,7 @@ func hunt(day: Dictionary) -> void:
 	var ter: Terrain = Terrain.new() if day.has("blocks") and B4x.on("terrain") else null
 	var canh: CanhNgay1 = null  # đất săn có dựng cảnh riêng (ngày 1): mặt đất, lối, mốc, đồ trang trí do canh_*.gd lo
 	if ter and day.has("canh"): canh = CanhNgay1.new(); canh.prepare(w as TurtleWorld, self, day.canh)
+	if ter and day.has("san"): canh = CanhSan.new(); canh.prepare(w as TurtleWorld, self, day)
 	if ter: ter.reserve(self, day.blocks)  # chừa chỗ cho vách, suối trước khi rải mỏ, bụi, cỏ
 	var blobs: Array = []
 	for c: Dictionary in day.clusters:

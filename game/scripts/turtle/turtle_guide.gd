@@ -5,6 +5,7 @@ extends Guide
 const TEAL := Color("#37d0c2")
 const HOT := Color("#ff4a36")
 const GOLD := Color("#ffd56a")
+const HOME_1 := 1.2     # đường về rùa: chỉ tới khi đã trong tầm bước lên (2,3 m, lúc rùa đang bước thì hẹp hơn), không để hở khoảng nào
 const NEAR_1 := 3.0     # còn xa đích hơn chừng này thì mũi tên vàng vẫn còn, kể cả đích đã nằm trong màn
 const TRAIL := 7.5      # vệt dẫn đường dài chừng này mét
 const GAP := 0.80       # khoảng giữa hai vạch sáng
@@ -95,7 +96,7 @@ func pick() -> Dictionary:
 			if h.has("p"):
 				var o := h.duplicate(); o["text"] = String(h.get("word", "")); return o
 			# Ngày 1 bản mới: việc trên lưng chỉ do chuyện đặt. Hết việc thì không chỉ đâu cả, trời tự tối, không dẫn tới chuông.
-			if HudGate.first() and tw.cyc.phase != DayCycle.P.NIGHT and not (Story.rule("free", {}) as Dictionary).is_empty(): return {}
+			if HudGate.lite() and tw.cyc.phase != DayCycle.P.NIGHT and not (Story.rule("free", {}) as Dictionary).is_empty(): return {}
 		if tw.cyc.phase == DayCycle.P.NIGHT:  # chỉ quái gần nhất khi quanh hero không có con nào
 			var best: Enemy = null; var bd := 1e9
 			for e in world.enemies:
@@ -209,7 +210,7 @@ func _one(dt: float) -> void:
 	homing = hunt and (red or tw.cyc.phase == DayCycle.P.DUSK or (tw.story != null and tw.story.done()) or (tw.bag_n() >= Tribe.cap() and (not has or tw.story == null or String(tw.story.now().get("type", "")) == "gather")) or (tw.story != null and String(tw.story.now().get("type", "")) == "home") or (has and goal.p.distance_to(tw.shell.tail()) < 2.5))
 	var on := has and not homing and to > (4.5 if tw.at == "back" else NEAR_1) and not (tw.at == "back" and tw.pad_id != "" and String(goal.get("plot", "")) == tw.pad_id)
 	_arrow.visible = on; _lab.visible = on and hunt and to > 5.0
-	_home.visible = homing and home_m > NEAR_1; _hlab.visible = _home.visible
+	_home.visible = homing and home_m > HOME_1; _hlab.visible = _home.visible
 	var fight := pl.combat.target != null
 	if homing or fight: _mark.visible = false; _ring.visible = false  # đang đánh: đừng che con quái và thanh máu
 	var col := HOT if homing and red else (TEAL.lightened(0.25) if homing else GOLD); (_ring.material_override as StandardMaterial3D).albedo_color = col

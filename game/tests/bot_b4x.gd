@@ -66,6 +66,7 @@ func _goal(w: World, p: Player) -> Vector3:
 			var r := (tw.guide as TurtleGuide).path(p.global_position, h.p); var to: Vector3 = (tw.guide as TurtleGuide).ahead(p.global_position, r) if r.size() > 2 else h.p
 			return to if p.global_position.distance_to(h.p) > 3.0 else p.global_position
 	if kieu == "mo": return _mo(w, p)
+	if tw.at == "hunt" and tw.story != null and tw.story.done() and (tw.guide as TurtleGuide)._home.visible: rush = true; return p.global_position + _phang((tw.guide as TurtleGuide)._home.global_position - p.global_position) * 3.0  # hết việc: theo mũi tên xanh như người chơi
 	if tw.at != "hunt" or tw.story == null or tw.story.done() or tw.cyc.phase == DayCycle.P.DUSK: return super(w, p)
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
 	if kieu == "luoi": return pos if tw.cyc.left > 20.0 else super(w, p)

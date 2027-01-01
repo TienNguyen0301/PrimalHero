@@ -54,7 +54,7 @@ func _hud() -> void:
 	ok((h._hp.get_child(0) as Button).visible == false, "ngày 1: chạm chân dung chưa mở hồ sơ")
 	ok(not h.strip.visible and not h._clock.visible and (not h.goal.visible or String(h.goal.step.id).begins_with("h:")), "ở làng ngày 1: không dải chương, không đồng hồ, ô việc chỉ là việc trên lưng")
 	Progress.s.wallet.wood = 3; await sec(0.3); ok(HudGate.res(2) and not HudGate.res(3), "nhặt gỗ lần đầu: ô gỗ mọc, ô đá chưa")
-	Progress.s.rua.day = 2; h.goal.put({}, false); await sec(0.1)  # ngày 2 không có việc trên lưng giành ô
+	Progress.s.rua.day = 4; h.goal.put({}, false); await sec(0.1)  # ba ngày đầu có việc trên lưng giành ô
 	tw.story_step.emit({"id": "a", "type": "lure", "text": "Đứng trước tảng đá, đợi lợn húc rồi né", "alt": "Hoặc đi vòng"}, 0, 3); await sec(0.4)
 	ok(not h.goal.visible, "đang ở làng: ô việc của đất săn không hiện"); tw.at = "hunt"; h._grow(0.0); tw.at = "back"
 	ok(h.goal.visible and h.goal.step.id == "a" and h.goal.age < h.goal.ALT_AT, "có việc: ô việc hiện")
@@ -64,13 +64,13 @@ func _hud() -> void:
 	danh(true); await sec(0.8); ok(h._tools.modulate.a < 0.5 and not h.strip.visible, "đang đánh: thanh dưới mờ, dải chương cất"); danh(false); await sec(0.5); Progress.s.rua.day = 1
 	giu = true; await moi(2, {"bench": 1}); giu = false; await het_thoai(); await sec(0.8)
 	ok(not m.open is UnlockScreen and HudGate.seen("lao"), "ngày 2 có lao: không mở màn che game, lao đã lên tay")
-	Tribe.d().flags.erase("ui:lao"); var sp := _spy(); await sec(0.8); ok(sp.got.count("spear") == 1, "phần dạy được báo đúng một lần: vừa có lao %s" % [sp.got]); ok(HudGate.tab("village"), "dựng công trình đầu: tab Làng mọc")
+	Tribe.d().flags.erase("ui:lao"); var sp := _spy(); await sec(0.8); ok(sp.got.count("spear") == 1, "phần dạy được báo đúng một lần: vừa có lao %s" % [sp.got]); ok(HudGate.lite() and not HudGate.tab("village") and not HudGate.tab("journey"), "ngày 2 màn gọn: chưa có tab Làng, Bản đồ")
 	await _xong_man(); await sec(0.5); ok("hero" in _tab_hien() and not "shop" in _tab_hien() and not "turtle" in _tab_hien(), "nhận lao: tab Nhân vật sáng, Cửa hàng Cự thú vẫn ẩn: %s" % [_tab_hien()])
 	ok(HudGate.slots() and m.open == null, "có lao: ô vũ khí hiện; cảnh không lặp lại")
 	m.show_screen("hero"); await sec(0.2); var nv := m.open.find_children("tab_shop", "Button", true, false); ok(nv.size() == 1 and not (nv[0] as Button).visible, "thanh tab trong màn cũng ẩn Cửa hàng"); ok(m.open.find_child("sum_gem", true, false) == null, "trong màn không có ô Ngọc"); await _xong_man()
-	m.show_screen("journey"); await sec(0.1); ok(m.open is JourneyMapScreen and (m.open as JourneyMapScreen).mode == "view", "ngày 2 bấm tab Bản đồ: bản đồ hành trình"); await _xong_man()
+	await _xong_man()
 	await moi(2); await _xong_man(); Tribe.st("bench").lv = 1; await sec(1.0); ok(HudGate.spear(), "dựng bàn ngày 2: có lao ngay")
-	await moi(4, {"bench": 1}); await _xong_man(); await sec(0.3); ok(_tab_hien().size() == 5 and HudGate.res(0) and not (m.hud as TurtleHud).gear.visible, "sau ba ngày: đủ tab, đủ ô")
+	await moi(4, {"bench": 1}); await _xong_man(); await sec(0.3); ok(_tab_hien().size() == 5 and HudGate.res(0) and not (m.hud as TurtleHud).gear.visible, "sau ba ngày: đủ tab, đủ ô"); m.show_screen("journey"); await sec(0.1); ok(m.open is JourneyMapScreen and (m.open as JourneyMapScreen).mode == "view", "ngày 4 bấm tab Bản đồ: bản đồ hành trình"); await _xong_man()
 
 func _bao() -> void:
 	await moi(1); await _xong_man(); var v := (m.hud as TurtleHud).note  # ngày 1 thẻ chỉ mở sau khi dựng chòi, phần thẻ thử ở ngày 2; Notice.q.clear(); v.now = {}
@@ -95,12 +95,13 @@ func _bando() -> void:
 	for k: String in ["title", "goal", "need", "next_name", "next_wait", "next_seek"]: ok(s.find_child(k, true, false) != null, "bản đồ có " + k)
 	ok((s.find_child("next_name", true, false) as Label).text == String(Journey.stop(1).name), "sáng ra bảng dưới báo nơi hôm nay, chữ đọc từ Journey")
 	ok(s._at_len.size() == Journey.stops().size() and range(1, s._at_len.size()).all(func(i: int) -> bool: return s.spot(i).y < s.spot(i - 1).y + 60.0 and s.spot(i).distance_to(s.spot(i - 1)) > 150.0), "bảy nơi cách nhau, đi dần lên trên")
-	await sec(0.2); await _xong_man(); Data.b4x.on["hud"] = true
+	await sec(0.2); await _xong_man()
 	await moi(1); await _xong_man(); Progress.s.rua.day = 2; var mv := JourneyMapScreen.new(); mv.mode = "move"; m._show(mv); await sec(0.1); ok(mv.turtle_at().distance_to(mv.spot(0)) < 120.0, "sau đêm: đi từ nơi cũ"); await sec(1.6); ok(not mv.walking and mv.turtle_at().distance_to(mv.spot(1)) < 1.0, "tới nơi mới"); await _xong_man()
+	Data.b4x.on["hud"] = true
 	ok(Late.SCREENS.has("b4x/journey_map_screen") and Late.SCREENS.has("b4x/trait_screen") and Late.SCREENS.has("b4x/unlock_screen"), "màn mới khai trong Late")
 
 func _net() -> void:
-	await moi(2); await _xong_man(); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); ok(m.open is TraitScreen, "cấp 2: thẻ nét")
+	await moi(2, {"bench": 1}); await _xong_man(); await sec(2.4); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); ok(m.open is TraitScreen, "cấp 2: thẻ nét")
 	var s := m.open as TraitScreen; ok(s.body.get_children().filter(func(c: Node) -> bool: return c.name.begins_with("trait_")).size() == 3 and s.find_child("trait_da_chay", true, false) != null, "ba thẻ, thẻ đầu trong danh sách")
 	var st := s.body.find_children("stage", "", true, false); ok(st.size() == 3 and st.all(func(x: Node) -> bool: return x is TraitScreen.TraitStage and x.hero != null), "mỗi thẻ một cảnh dựng từ model thật")
 	var a0: int = st[0].renders; var x0: float = st[0].hero.position.x; await sec(0.6); var dn: int = st[0].renders - a0
@@ -173,17 +174,14 @@ func _dem() -> void:
 	for q: Array in [[1.0, true, 0], [0.6, true, 1], [0.2, true, 2], [0.0, false, 3]]:
 		tw.tent.health.hp = roundi(tw.tent.health.max_hp * float(q[0])); var nk := NightScreen.new(); nk.win = q[1]; nk.tw = tw; m._show(nk); await get_tree().process_frame
 		ok(int(nk.body.find_child("tent", true, false).get_child(0).get_meta("cracks")) == int(q[2]), "lều còn %.1f: %d vết nứt" % [q[0], q[2]]); await _xong_man()
-	Data.b4x["stop"] = 3  # bản thử hiện dừng sau ngày 1; chuỗi màn nhiều ngày vẫn phải chạy đúng
-	await moi(2, {"bench": 1}); await _xong_man(); Story.mark("pha_tuong"); Story.mark("du_da")
-	m._night(true, false); await sec(0.2); var s := m.open as NightScreen
-	ok(s != null and s.find_child("tent", true, false) != null and s.find_child("deeds", true, false) != null and s.find_child("deeds", true, false).get_child_count() == 2, "tổng kết: lều, hai việc đã làm")
-	ok((s.find_child("next_name", true, false) as Label).text == "Suối Gãy Cầu" and s.find_child("ad", true, false) == null, "tổng kết: ngày mai là Suối Gãy Cầu, không quảng cáo")
-	(s.find_child("next", true, false) as Button).pressed.emit(); await sec(1.2); ok(Tribe.day() == 3 and m.open is JourneyMapScreen and (m.open as JourneyMapScreen).mode == "move", "đi tiếp: sang ngày rồi bản đồ nhích (%d)" % Tribe.day()); await _xong_man()
 	Data.b4x["stop"] = 3
-	m._night(false, false); await sec(0.2); s = m.open as NightScreen; (s.find_child("next", true, false) as Button).pressed.emit(); await sec(0.6)
-	ok(m.open is JourneyMapScreen and (m.open as JourneyMapScreen).mode == "end" and Tribe.day() == 3, "hết đêm 3: màn cảm ơn, không sang ngày 4")
-	var e := m.open as JourneyMapScreen; ok(not e.can_close and e.find_child("X", true, false) == null and (e.find_child("next_name", true, false) as Label).text == "Trảng Tê Giác", "màn hết: không đóng được, hé nơi kế")
-	var b := e.find_child("go", true, false) as Button; b.pressed.emit(); ok(b.text.contains("xoá") and Progress.s.rua.day == 3, "bấm một lần chưa xoá"); m.open.queue_free(); m.open = null; get_tree().paused = false
+	await moi(2, {"bench": 1}); await _xong_man(); m._night(true, false); await sec(1.4)
+	ok(Tribe.day() == 3 and not m.open is NightScreen and not m.open is JourneyMapScreen, "thắng đêm 2: cảnh sáng xong vào thẳng ngày 3, không bảng, không bản đồ (%d)" % Tribe.day()); await _xong_man()
+	await moi(2, {"bench": 1}); await _xong_man(); m._night(false, false); await sec(0.2); var s := m.open as NightScreen
+	ok(s != null and s.find_child("tent", true, false) != null and s.find_child("ad", true, false) == null, "thua đêm 2: có bảng tổng kết, không quảng cáo")
+	(s.find_child("next", true, false) as Button).pressed.emit(); await sec(1.2); ok(Tribe.day() == 3, "thua vẫn sang ngày 3 (%d)" % Tribe.day()); await _xong_man()
+	await moi(3, {"bench": 1}); await _xong_man(); m._night(true, false); await sec(0.3); ok(m.open is StoryEnd and not m.open.can_close and Tribe.day() == 3, "hết đêm 3: màn cảm ơn, không sang ngày 4")
+	ok((m.open.find_child("more", true, false) as Button).text.contains("ngày 4"), "nút xem tiếp ghi đúng ngày kế"); m.open.queue_free(); m.open = null; get_tree().paused = false
 	await moi(2); await _xong_man(); m._after_night(); await sec(1.0); ok(Tribe.day() == 3, "đêm 2: chưa dừng"); await _xong_man()
 	Data.b4x["stop"] = 0; await moi(3); await _xong_man(); m._after_night(); await sec(1.0); ok(Tribe.day() == 4, "stop = 0: không chặn"); Data.b4x["stop"] = 3; await _xong_man()
 
@@ -219,7 +217,7 @@ func _it_chu() -> void:
 		var nt := NightScreen.new(); nt.win = true; nt.day = d; nt.tw = tw; m._show(nt); await get_tree().process_frame; chu = _chu(nt); ok(chu == ["Đi tiếp"], "không chữ: tổng kết đêm %d chỉ còn nút %s" % [d, chu]); await _xong_man()
 		for k: String in (Story.day().moment as Dictionary).keys():
 			m._say(Story.moment(k), Callable()); await get_tree().process_frame; chu = _chu(m.open); ok(chu.is_empty() and m.open.find_child("who", true, false) != null, "không chữ: khoảnh khắc ngày %d chỉ có hình %s" % [d, chu]); await _xong_man()
-	await moi(2); await _xong_man(); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); await sec(0.2); var chu := _chu(m.open.body); ok(chu.is_empty(), "không chữ: ba thẻ không còn chữ %s" % [chu]); Progress.pending_levels = 0; await _xong_man()
+	await moi(2, {"bench": 1}); await _xong_man(); await sec(2.4); Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); await sec(0.2); var chu := _chu(m.open.body); ok(chu.is_empty(), "không chữ: ba thẻ không còn chữ %s" % [chu]); Progress.pending_levels = 0; await _xong_man()
 	NoRead.force("khongchu", false)
 
 # ---------------- năm cỡ máy ----------------
@@ -230,8 +228,8 @@ func _to48(root: Node, tag: String) -> void:  # nút của màn mới: cạnh ng
 		if minf(r.size.x, r.size.y) < 131.0: loi.get_or_add("vùng chạm [%s] %dx%d" % [_ten(b), r.size.x, r.size.y], tag)
 
 func _man_moi(tag: String) -> void:
-	await moi(2); await _xong_man(); var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.4); await _xem(s, tag + " bản đồ sáng"); _to48(s, tag + " bản đồ"); _trong(s, tag); await _xong_man()
-	await moi(2); await _xong_man()
+	await moi(4, {"bench": 1}); await _xong_man(); var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.4); await _xem(s, tag + " bản đồ sáng"); _to48(s, tag + " bản đồ"); _trong(s, tag); await _xong_man()
+	await moi(2, {"bench": 1}); await _xong_man(); await sec(2.4)
 	var h := m.hud as TurtleHud; Progress.s.wallet.wood = 98888; Progress.s.wallet.stone = 98888; Story.mark("nghe_rung")
 	tw.story_step.emit({"id": "x", "type": "lure", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam"}, 0, 3); h.goal.age = 13.0; await sec(0.8); await _hud_xem(tag + " HUD ngày 1"); _chong(h, tag); _to48(h, tag + " HUD")
 	Progress.s.level = 2; Progress.pending_levels = 1; m._try_level(); await sec(0.2); await _xem(m.open, tag + " thẻ nét"); _to48(m.open, tag + " thẻ nét"); Progress.pending_levels = 0; await _xong_man()
@@ -242,7 +240,9 @@ func _man_moi(tag: String) -> void:
 		for q: Dictionary in Story.day().steps: Story.mark(String(q.get("mark", "x")))
 		for win: bool in [true, false]:
 			var nt := NightScreen.new(); nt.win = win; nt.day = d; nt.tw = tw; await shut(); m._show(nt); await sec(0.3); await _xem(nt, tag + " đêm %d %s" % [d, win]); _to48(nt, tag + " đêm"); await _xong_man()
+		Data.b4x.on["hud"] = false  # ba ngày đầu màn gọn không có bản đồ; vẫn soi bố cục của nó
 		if d > 1: var mv := JourneyMapScreen.new(); mv.mode = "view"; await shut(); m._show(mv); await sec(0.3); await _xem(mv, tag + " bản đồ ngày %d" % d); _trong(mv, tag); await _xong_man()  # ngày 1 không có bản đồ
+		Data.b4x.on["hud"] = true
 	var e := JourneyMapScreen.new(); e.mode = "end"; m._show(e); await sec(0.3); await _xem(e, tag + " hết bản thử"); _to48(e, tag + " hết"); _trong(e, tag); m.open.queue_free(); m.open = null; get_tree().paused = false
 	for d in [1, 2, 3]:  # khoảnh khắc kể chuyện và bong bóng của từng ngày
 		await moi(d); await _xong_man(); await sec(0.3)
@@ -272,6 +272,7 @@ func _trong(s: Screen, tag: String) -> void:  # bảng trên và bảng dưới 
 
 func _chong(h: TurtleHud, tag: String) -> void:  # mảnh mới của HUD không đè nhau, không đè máu, đồng hồ, ô tiền
 	var L: Array = [["máu", Rect2(h._hp.global_position, Vector2(600, 230))], ["đồng hồ", _rect(h._clock)], ["gỗ đá", Rect2(_rect(h._purse).position, Vector2(424, 68))], ["bánh răng", _rect(h.gear)], ["dải", _rect(h.strip)], ["việc", Rect2(h.goal.global_position + h.goal.plate().position, h.goal.plate().size)]]
+	L = L.filter(func(q: Array) -> bool: return not (q[0] == "dải" and not h.strip.visible or q[0] == "đồng hồ" and not h._clock.visible))  # màn gọn: dải và đồng hồ tắt thì không đè được ai
 	var vr := get_viewport().get_visible_rect()
 	for i in L.size():
 		var a: Rect2 = L[i][1]
