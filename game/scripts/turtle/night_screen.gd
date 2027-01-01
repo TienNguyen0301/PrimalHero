@@ -9,9 +9,10 @@ var on_prep: Callable  # thua trùm vùng 1–4: về sáng cùng ngày chuẩn 
 var watch: Callable
 var tw: TurtleWorld
 ## Chuyện ba ngày đầu: một liếc là hiểu. Lều nguyên hay sứt, việc đã làm bằng hình, ngày mai tới đâu. Không quảng cáo, không nhân đôi.
-const DEEDS := {"cuu_dan": ["heart", "Cứu người"], "manh_am": ["fire", "Đá ấm"], "pha_tuong": ["hit", "Phá tường"], "du_da": ["stone", "Chặn cổng"], "manh_sung": ["tg_horn", "Mảnh sừng"], "cau": ["wood", "Bắc cầu"], "qua_suoi": ["boot", "Qua suối"], "thay_tui": ["bag", "Túi nhỏ"], "thay_bong": ["boss", "Bóng sừng"], "nghe_keu": ["heart", "Kêu cứu"]}
+const DEEDS := {"cuu_dan": ["heart", "Cứu bạn"], "manh_am": ["fire", "Lửa"], "dung_tower": ["target", "Chòi gác"], "pha_tuong": ["hit", "Phá tường"], "du_da": ["stone", "Chặn cổng"], "manh_sung": ["tg_horn", "Mảnh sừng"], "cau": ["wood", "Bắc cầu"], "qua_suoi": ["boot", "Qua suối"], "thay_tui": ["bag", "Túi nhỏ"], "thay_bong": ["boss", "Bóng sừng"], "nghe_keu": ["heart", "Kêu cứu"]}
 static func deeds() -> Array:  # việc hôm nay đã làm xong, theo thứ tự các bước trong chuyện
-	var l: Array = (Story.day().get("steps", []) as Array).map(func(q: Dictionary) -> String: return String(q.get("mark", ""))).filter(func(m: String) -> bool: return DEEDS.has(m) and Story.flag(m))
+	var all: Array = Story.day().get("deeds", (Story.day().get("steps", []) as Array).map(func(q: Dictionary) -> String: return String(q.get("mark", ""))))
+	var l: Array = all.filter(func(m: String) -> bool: return DEEDS.has(m) and Story.flag(m))
 	if "cau" in l: l.erase("qua_suoi")  # bắc cầu rồi thì qua suối là đương nhiên
 	return l
 func tent_k() -> float: return clampf(float(tw.tent.health.hp) / tw.tent.health.max_hp, 0.0, 1.0) if tw and is_instance_valid(tw.tent) else 1.0
@@ -48,10 +49,9 @@ func _story() -> void:
 			i.draw.connect(func() -> void: i.draw_texture_rect(Data.icon("check"), Rect2(i.size - Vector2(46, 46), Vector2(50, 50)), false))
 			var word := NoRead.t(DEEDS[m][1])
 			if word != "": v.add_child(UiKit.wrap(UiKit.label(word, 30, UiKit.CREAM, UiKit.bold, true)))
-	var N := Journey.next()
+	var N := {} if Story.rule("dawn") != null else Journey.next()  # ngày 1 đã lướt máy quay tới nơi kế lúc trời sáng
 	if not N.is_empty():
 		var v := UiKit.col(8); v.name = "tomorrow"; body.add_child(v)
-		var way := StoryHud.Strip.new(); way.name = "way"; way.custom_minimum_size.y = StoryHud.Strip.H; v.add_child(way)  # hành trình: đã đi tới đâu, sừng trùm ở cuối
 		var pic := Control.new(); pic.name = "next_pic"; pic.custom_minimum_size = Vector2(0, 260); pic.mouse_filter = Control.MOUSE_FILTER_IGNORE; var tex := JourneyMapScreen.view_of(int(N.day)); v.add_child(pic)
 		pic.draw.connect(func() -> void:
 			var r := Rect2(pic.size.x * 0.5 - 130, 0, 260, 260); pic.draw_texture_rect_region(Data.tex("art/" + String(RouteMap.region(0).art)), r, tex, Color(0.62, 0.66, 0.68))

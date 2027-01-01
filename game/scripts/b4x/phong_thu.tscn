@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/b4x/phong_thu.gd" id="1"]
+
+[node name="PhongThu" type="Node"]
+script = ExtResource("1")

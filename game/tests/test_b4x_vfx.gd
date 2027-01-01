@@ -151,7 +151,8 @@ func _khong_chu() -> void:  # không đọc chữ vẫn hiểu: sỏi nảy, vò
 	w.player.velocity = Vector3.ZERO; await wait(0.5); ok(_nghieng() == 0.0, "thân đứng thẳng lại (%.3f)" % _nghieng())
 	Juice.ready(w.player, "still", 0.1); w.player.velocity = Vector3(3, 0, 0); r._process(0.016); ok(r.broke == vo + 1, "mới nhúc nhích tích được tí thì không vỡ"); w.player.velocity = Vector3.ZERO
 	w.player.velocity = Vector3(4, 0, 0); w.player.move_input = Vector2(1, 0); Juice.ready(w.player, "run", 0.8)
-	ok(r.visible and not r._pad.visible and r._mm.visible_instance_count == FxReady.N and w.player.lean == 0.0, "Ná đang chạy: vệt gió và mũi mác, không vòng, không ngả người")
+	for i in 12: Juice.ready(w.player, "run", 0.8); await wait(0.03)
+	ok(r.visible and not r._pad.visible and r._mm.visible_instance_count == 0 and f._ds.size() > 0 and w.player.lean == 0.0, "Ná đang chạy: bụi dưới gót, không vệt, không mũi mác, không vòng, không ngả người")
 	w.player.velocity = Vector3.ZERO; w.player.move_input = Vector2.ZERO; await wait(0.07); r._process(0.016); ok(not r.visible, "đứng lại là vệt gió tắt ngay")
 
 	var a := _quai(Vector3(6, 0, 4)); var b: Enemy = w.spawn("wild_boar", Vector3(10, 0, 4)); b.set_physics_process(false); b.health.max_hp = 999999; b.health.hp = 999999; await get_tree().process_frame

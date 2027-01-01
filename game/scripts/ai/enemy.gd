@@ -40,6 +40,14 @@ var _punch: float = 0.0  # bẹp người khi trúng đòn
 var _stun: float = 0.0   # khựng lại một nhịp ngắn
 var _fling: Vector3 = Vector3.ZERO  # văng đi khi chết
 var _base: float = 1.0
+# --- B4X: khựng hình và giật người khi trúng đòn (chỉ hình, không đổi luật) ---
+var _freeze: float = 0.0   # còn đứng hình chừng này giây
+var _side: Vector3 = Vector3.RIGHT  # rung ngang theo phương này lúc đứng hình
+var _back_dir: Vector3 = Vector3.BACK
+var _back_amp: float = 0.0  # mô hình bị đẩy lùi chừng này mét rồi bật về
+var _back_t: float = 0.0
+var _gone: bool = false     # xác đã vỡ thành bụi
+var _paw: float = 0.0       # nhịp cào đất trước khi lao
 var _brood: int = 0  # đã gọi con mấy lần
 # --- B4X: giáp đá và choáng (chủ: Combat) ---
 signal crashed(col: Object, p: Vector3)  # con húc đâm vào vật cứng
@@ -134,6 +142,30 @@ func play(n: String, speed: float = 1.0, blend: float = 0.12) -> void:
 
 func flat_dist(p: Vector3) -> float: return Vector2(p.x - global_position.x, p.z - global_position.z).length()
 
+## Đứng hình một nhịp ngắn ngay khung trúng đòn rồi giật lùi. Đang gồng hay đang húc thì chỉ mô hình rung, nhịp đòn giữ nguyên để khỏi lệch vùng báo.
+func freeze(sec: float, dir: Vector3, back: float = 0.0) -> void:
+	if def.get("boss", false): sec = minf(sec, 0.05); back = 0.0
+	var d := dir * Vector3(1, 0, 1); _back_dir = d.normalized() if d.length() > 0.01 else Vector3.BACK
+	_side = _back_dir.cross(Vector3.UP); _back_amp = maxf(back, _back_amp if _back_t > 0.0 else 0.0); _back_t = 1.0
+	_freeze = maxf(_freeze, sec)  # nhiều đòn cùng lúc: lấy cái dài nhất, không cộng
+	if _ap and _freeze > 0.0: _ap.speed_scale = 0.0
+
+func _held_still(dt: float) -> bool:  # true: nhịp này đứng yên hẳn
+	_freeze -= dt
+	var o := _side * sin(_freeze * 150.0) * 0.13 * float(def.radius) / 0.6
+	_model.position.x = o.x; _model.position.z = o.z
+	_model.scale = Vector3(1.22, 0.80, 1.22) * _base
+	if _freeze <= 0.0:
+		_punch = 1.0; _model.position.x = 0.0; _model.position.z = 0.0
+		if _ap: _ap.speed_scale = 0.0 if _iced else 1.0
+	return not (state in [St.WINDUP, St.ATTACK])
+
+func _bounce_back(dt: float) -> void:
+	_back_t = maxf(0.0, _back_t - dt * 3.6)
+	var o := _back_dir * _back_amp * sin(PI * pow(1.0 - _back_t, 0.45)) if _back_t > 0.0 else Vector3.ZERO
+	_model.position.x = o.x; _model.position.z = o.z
+	if _back_t <= 0.0: _back_amp = 0.0
+
 func push(from: Vector3, k: float) -> void:
 	if health.dead: knock(from, k * 0.3); return
 	if def.get("boss", false):
@@ -199,15 +231,23 @@ func _physics_process(dt: float) -> void:
 		if _sum_t <= 0.0:
 			var read := Juice.on(); var cold := read and health.plate < 1.0; var big := _sum_crit or (read and health.stun_k > 1.0)
 			world.vfx.number(global_position + Vector3.UP * (mid * 2.0 + 0.5), _sum, Color("#aab0ba") if cold else (Color("#ffd35a") if big else Color("#fff4dc")), cold, big); _sum = 0; _sum_crit = false
+	if _freeze > 0.0 and _held_still(dt): return
+	if _back_t > 0.0: _bounce_back(dt)
 	if _punch > 0.0:
 		_punch = maxf(0.0, _punch - dt * 6.5); var q := sin(_punch * PI) * 0.28; _model.scale = Vector3(1.0 + q, 1.0 - q, 1.0 + q) * _base
 	if _crouched or (state == St.WINDUP and Juice.on()): _crouch()
 	if state == St.DEAD:
 		_t += dt
 		if _fling != Vector3.ZERO:  # văng một vòng cung rồi tan thành khói
-			var k := minf(_t / 0.42, 1.0); _model.position.y = sin(k * PI) * 0.9; _model.rotation.x = -k * 1.1
+			var juice := Juice.on()
+			var bay := 0.42 if not juice or FxLayer.big(self) else 0.30  # quái nhỏ tan ở khoảng 24 khung (60 fps), lợn to khoảng 45
+			var k := minf(_t / bay, 1.0); _model.position.y = sin(k * PI) * (1.35 if juice else 0.9); _model.rotation.x = -k * (2.4 if juice else 1.1)
 			if k < 1.0: global_position += _fling * dt * (1.0 - k * 0.5)
-			if _t > 0.62:
+			if juice:  # chạm đất là vỡ ngay thành bụi và mảnh
+				if k >= 1.0 and not _gone: _gone = true; Juice.shatter(self)
+				if _gone: _model.scale = Vector3.ONE * _base * maxf(0.01, 1.0 - (_t - bay) / 0.06)
+				if _t > bay + 0.08: queue_free()
+			elif _t > 0.62:
 				world.vfx.burst(global_position, Color("#e8dcc4"), 10, 3.5); queue_free()
 			return
 		if _t > 1.6:
@@ -274,6 +314,9 @@ func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 			_move(mv, float(def.speed) * slow, dt)
 			_turn(to if mv == Vector3.ZERO or ai == "ranged" else mv, dt)
 		St.WINDUP:
+			if def.ai == "charge" and Juice.on():
+				_paw -= dt
+				if _paw <= 0.0: _paw = 0.22; Juice.paw(self)
 			if def.ai != "charge" and rock == 0 and _t > float(def.windup) * 0.4:
 				_turn(to, dt, 6.0)
 			if _t <= 0.0:
@@ -314,7 +357,8 @@ func _move(dir: Vector3, spd: float, _dt: float, clip: String = "run") -> void:
 		var n := get_slide_collision(0).get_normal(); velocity = (Vector3(-n.z, 0, n.x) * (1.0 if sin(_seed) > 0.0 else -1.0) + dir * 0.3).normalized() * spd
 	play(clip, clampf(spd / 2.2, 0.7, 1.6))
 
-func _windup() -> float: return maxf(ROCK_WINDUP, float(def.windup)) if rock > 0 else float(def.windup)
+func _windup() -> float:  # ngày 1 bản mới: con húc nào cũng gồng đủ lâu để người mới đọc được dải báo
+	return maxf(ROCK_WINDUP, float(def.windup)) if rock > 0 or String(def.ai) == "charge" and B4x.on("story") and Tribe.day() == 1 else float(def.windup)
 
 func _begin(pl: Node3D, to: Vector3, d: float) -> void:
 	_go(St.WINDUP, _windup()); _struck = false; _hits.clear(); _dir = to.normalized(); _yaw = atan2(_dir.x, _dir.z)
@@ -376,7 +420,7 @@ func _on_damaged(n: int, crit: bool, k: String) -> void:
 		_hit_t = 0.8; play("hit", 1.6)
 
 func _on_died() -> void:
-	Audio.sfx("quai_guc", 0.6, 0.1); Juice.death(self)
+	Audio.sfx("quai_guc", 0.6, 0.1)
 	_go(St.DEAD, 0.0); _t = 0.0; velocity = Vector3.ZERO; collision_layer = 0; collision_mask = 0
 	if _tg and _tg.owner_id == get_instance_id():
 		_tg.stop()
@@ -386,7 +430,7 @@ func _on_died() -> void:
 		_bar.visible = false
 	if _fx:
 		_fx.visible = false
-	play("death"); world.on_enemy_died(self)
+	play("death"); world.on_enemy_died(self); Juice.death(self)
 	if B4x.on("traits"): Traits.on_death(self)
 
 func _status_fx() -> void:

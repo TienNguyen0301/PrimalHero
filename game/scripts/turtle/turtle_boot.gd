@@ -5,6 +5,7 @@ func _ready() -> void:
 	if Data.error != "":  # chưa có dữ liệu thì chưa đọc bản lưu
 		var l := UiKit.label(Data.error, 42); add_child(l)
 		return
+	if PhongThu.on(): PhongThu.open(get_tree()); return  # phòng thử hiệu ứng: mở trước khi đụng bản lưu
 	Progress.store.put_back("user://save_rua_that.json"); Progress.load_game()  # bản lưu thật từng được cất lúc còn mục chơi thử: trả lại
 	if Progress.store.locked: stop(self); return
 	_go()

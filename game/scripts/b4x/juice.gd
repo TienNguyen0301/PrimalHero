@@ -48,9 +48,21 @@ static func armor(e: Enemy) -> void:  # con đang mang giáp đá: vành khiên 
 static func stomp(e: Enemy) -> void:  # con to đặt chân: bụi và đất nứt nhẹ
 	var f := _foe(e)
 	if f: f.stomp(e)
+static func paw(e: Enemy) -> void:  # lợn cào đất lấy đà
+	var f := _foe(e)
+	if f: f.paw(e)
 static func death(e: Enemy) -> void:
 	var f := _foe(e)
 	if f: f.death(e)
+static func shatter(e: Enemy) -> void:  # xác chạm đất: vỡ thành bụi, đá, xương
+	var f := _foe(e)
+	if f: f.shatter(e)
+static func jolt(e: Enemy, from: Vector3, sec: float, back: float) -> void:  # kỹ năng nện trúng: đứng hình rồi giật ra xa tâm
+	if on() and is_instance_valid(e): e.freeze(sec, e.global_position - from, back)
+static func own(id: String) -> bool: return on() and (id == "sling" or id == "spear")  # hai món đã có hình, tiếng riêng do lớp này lo
+static func sound(w: World, n: String, vol: float, pitch: float) -> void:  # tiếng sẵn có, đổi cao độ
+	var f := _fx(w)
+	if f: f.snd(n, vol, pitch)
 
 static func calm(e: Enemy) -> void:  # chớp trúng đòn ngà ấm và nhẹ hơn: đứng giữa bầy vẫn thấy hình con vật, không thành mảng trắng
 	if not on() or not is_instance_valid(e) or e.has_meta("fx_calm"): return
