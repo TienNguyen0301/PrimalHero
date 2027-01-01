@@ -5,6 +5,9 @@ extends Node3D
 ##   ambush {at: [chỗ bụi], r, kinds, spread}   lure {kind, n, rock, into, at, from: [chỗ lợn], r}
 ##   break {into, from, r}   reach {at, r, look}   gather {target, n}   kill {kind, rock, at, r}   pick {at, r, look}   scene {scene, at, near, flee}
 ##   rescue {who, kinds, at, r}: người bị vây đứng sẵn từ sáng, cứu lúc nào cũng tính.   lure "demo": [x, z] đá nhỏ con lợn húc hụt cho xem.
+##   kill có thêm: "early" đứng sẵn từ đầu, "look_to" nhìn về đâu, "foe" chỉ số riêng của con này, "block" đá mốc húc vào thì choáng "stun" giây,
+##   "loot" {stone: n}: xong bước thì đá mốc vỡ, đồ bay vào bao. Bước nào cũng có "word" (chữ ngắn cho ô việc).
+## Người được cứu: theo hero, hero đứng rảnh thì chạy trước vài mét theo đường tới việc kế và vẫy; ở trảng gỗ thì chặt cạnh (chỉ diễn).
 ## Việc ngoài chuỗi (người chạy theo, mảnh ấm trên lưng, đá lở, sỏi nảy, tường rơi vụn) chạy ở _actors, không chặn bước nào.
 ## "pass": [a, b, c]: hero đã ở phía a·x + b·z > c (đi lối khác tới nơi) thì bỏ qua bước, KHÔNG đặt cờ.
 const MISSES := 3          # lợn húc hụt chừng này lần thì gỗ tự đổ, đá tự vỡ
@@ -35,10 +38,15 @@ var _ember_t: float = -1.0        # >= 0: đã lộ ra chừng này giây
 var slide: Dictionary = {}        # đá lở: {wait, t, next, marks, hits}
 var _peb: float = 0.6             # nhịp ném sỏi thử vào tường
 var _crumb: float = 0.0           # nhịp vụn rơi ở tường nứt
+var _pre: Dictionary = {}          # mã bước -> con đứng sẵn từ đầu ("early")
+var _idle: float = 0.0             # hero đứng rảnh bao lâu: đủ thì bạn chạy trước dẫn đường
+var _chop_t: float = 0.0
 
 func setup(t: TurtleWorld, ter: Terrain, z: TurtleZones) -> void:
 	tw = t; terrain = ter; _rng.seed = 41; steps = (Story.day().get("steps", []) as Array).duplicate(true); name = "story"
 	for s: Dictionary in steps: _prop(s, z)
+	for s: Dictionary in steps:
+		if String(s.type) == "kill" and s.get("early", false): _pre[s.id] = _foe(s, false)
 	for q: Array in tw.def.get("tracks", []): _tracks({"at": [q[0], q[1]], "to": [q[2], q[3]], "size": q[4]}, z)  # vết móng rải thêm, to dần
 
 func now() -> Dictionary: return steps[idx] if idx < steps.size() else {}
@@ -51,10 +59,21 @@ static func _spots(s: Dictionary, k: String = "at") -> Array:  # một điểm [
 func _near(s: Dictionary, p: Vector3, r: float) -> bool: return _spots(s).any(func(q: Vector3) -> bool: return Vector2(p.x - q.x, p.z - q.z).length() < r)
 
 # ---------------- cho HUD và mũi tên ----------------
+func need() -> Dictionary:  # hết việc mà ô bày theo chuyện còn thiếu đồ (rơi mất vì về trễ, chưa đủ gỗ): {res, n, have}
+	for id: String in Story.day().get("free", {}):
+		if Tribe.lv(id) > 0 or not Tribe.shown(id): continue
+		var left := Tribe.left(id)
+		for k: String in left:
+			var have := Progress.have(k) + int(tw.bag.get(k, 0))
+			if have < int(left[k]): return {"res": k, "n": int(left[k]), "have": have}
+	return {}
+
 func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, target, n, have, text}
 	var s := now()
-	if s.is_empty(): return {}
-	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.armed() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.armed() else s.get("pic", [])}  # chưa rèn được lao thì đừng bảo ném lao
+	if s.is_empty():
+		var q := need()
+		return {} if q.is_empty() or q.res != "wood" else {"type": "gather", "target": q.res, "n": q.n, "have": q.have, "text": "Chặt gỗ", "word": "Chặt gỗ", "pic": [q.res]}
+	var o := {"type": "kill", "target": "any", "n": 1, "have": 0, "text": String(s.text_tay if s.has("text_tay") and not HudGate.armed() else s.get("text", "")), "pic": s.pic_tay if s.has("pic_tay") and not HudGate.armed() else s.get("pic", []), "word": String(s.get("word", ""))}  # chưa rèn được lao thì đừng bảo ném lao
 	match String(s.type):
 		"gather": o.type = "gather"; o.target = String(s.target); o.n = int(s.n); o.have = mini(int(s.n), int(gathered.get(s.target, 0)))
 		"rescue": o.type = "kill"; o.n = (s.kinds as Array).size(); o.have = o.n - _alive(res.get("foes", []))
@@ -65,7 +84,9 @@ func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, t
 
 func aim() -> Dictionary:  # chỗ mũi tên chỉ, cùng dạng TurtleGuide.pick()
 	var s := now()
-	if s.is_empty(): return {}
+	if s.is_empty():
+		var q := need()
+		return {} if q.is_empty() else tw.nearest_node(String(q.res), tw.player.global_position)
 	var p := tw.player.global_position; var e := _nearest(_st.get("foes", []), p)
 	match String(s.type):
 		"ambush":
@@ -163,6 +184,7 @@ func _finish() -> void:  # bước làm xong: đặt cờ, nói câu của bư�
 	_reward(s)
 	if String(s.type) == "lure" and terrain and String(terrain.find(String(s.into)).get("type", "")) == "boulder": _split(String(s.into))
 	if s.has("slide"): slide = {"wait": 0.0, "len": float(s.slide)}
+	if s.has("loot"): _blow(s)
 	idx += 1; tw.story_done.emit(String(s.id))
 	if done(): tw.story_step.emit({}, idx, steps.size())
 
@@ -228,6 +250,7 @@ func _on_crash(col: Object, p: Vector3, e: Enemy) -> void:
 			_push_log(id)
 		"boulder":
 			if mine: _finish()
+			elif steps.any(func(q: Dictionary) -> bool: return String(q.get("block", "")) == id): _ram(id, e)
 
 func _push_log(id: String) -> void:  # gỗ mục cần hai cú: cú đầu nghiêng và nứt, cú hai mới đổ
 	var k := terrain.hit_log(id)
@@ -370,10 +393,49 @@ func _break(s: Dictionary, p: Vector3, dt: float) -> void:
 
 func _kill(s: Dictionary, p: Vector3) -> void:
 	if not _st.has("foes"):
-		if not _near(s, p, float(s.get("r", 12.0))): return
-		var e := _spawn(String(s.kind), _v(s.at), int(s.get("rock", 0)), false); _st["foes"] = [e]
-		Audio.sfx("canh_bao_bo", 0.9); tw.shake(0.15)
+		if _pre.has(s.id):  # con đã đứng sẵn: gục từ trước (đánh sớm) thì bước xong ngay
+			_st["foes"] = [_pre[s.id]]
+		else:
+			if not _near(s, p, float(s.get("r", 12.0))): return
+			_st["foes"] = [_foe(s, true)]; Audio.sfx("canh_bao_bo", 0.9); tw.shake(0.15)
 	elif _alive(_st.foes) == 0: _finish()
+
+func _foe(s: Dictionary, wake: bool) -> Enemy:  # con của bước "kill": chỉ số riêng của con này, không đụng bảng chung
+	var e := _spawn(String(s.kind), _v(s.at), int(s.get("rock", 0)), false)
+	if s.has("foe"):
+		var f: Dictionary = s.foe; e.def = e.def.duplicate(); e.def.merge(f, true)
+		if f.has("hp"): e.health.max_hp = int(f.hp); e.health.hp = e.health.max_hp; e.health.changed.emit()
+		if f.has("scale"): e._base = float(f.scale); e._model.scale = Vector3.ONE * e._base; e.mid *= 1.3; e._bar.position.y *= 1.3
+	if s.has("look_to"):
+		var d := _v(s.look_to) - _v(s.at); e._yaw = atan2(d.x, d.z); e._model.rotation.y = e._yaw
+	if wake: e.alert()
+	return e
+
+func _ram(id: String, e: Enemy) -> void:  # lao trúng đá mốc: đá nứt thêm, con thú choáng lâu (phần thưởng cho ai né khéo)
+	var k := 0
+	for q: Dictionary in steps:
+		if String(q.get("block", "")) == id: e.stagger(float(q.get("stun", 3.0)))
+	if terrain.has_method("hit_boulder"): k = int(terrain.call("hit_boulder", id))
+	else: terrain.shatter(id)
+	if k == 2: tw.vfx.ring(e.global_position, 3.0, Color("#ff9a3a"))
+
+func _blow(s: Dictionary) -> void:  # đá mốc vỡ tung: mở lối, lộ cục lửa, đá văng vào bao. Bao đầy cũng không mất phần này
+	var id := String(s.get("block", "")); var at := _v(s.at)
+	if terrain and id != "":
+		var o := terrain.find(id)
+		if not o.is_empty(): at = o.solid[0]; terrain.shatter(id)
+		if not terrain.has_method("hit_boulder") and not terrain.find(id).is_empty(): terrain.split(id)  # chưa có hàm vỡ của phần Bản đồ: nứt đôi cho lộ lối vào
+	tw.vfx.burst(at + Vector3.UP, Color("#ffb048"), 30, 7.0); tw.vfx.ring(at, 4.5, Color("#ff9a3a")); tw.shake(0.45); Audio.sfx("vo_da", 1.0)
+	if ember and is_instance_valid(ember) and _ember_t < 0.0: ember.visible = true; _ember_t = 0.0
+	for k: String in s.loot:
+		var n := int(s.loot[k]); tw.bag[k] = int(tw.bag.get(k, 0)) + n; tw.count("gather", k, n); tw.bag_changed.emit()
+		for i in n:
+			var r := TeachFx.stone(self, 0.5, "wall" if i % 2 else "wall2"); var from := at + Vector3(_rng.randf_range(-1.5, 1.5), 1.2, _rng.randf_range(-1.5, 1.5)); var out := at + Vector3(cos(i * 2.4) * 3.0, 0.2, sin(i * 2.4) * 3.0)
+			r.position = from
+			var t := r.create_tween(); t.tween_method(func(u: float) -> void: r.position = from.lerp(out, u) + Vector3.UP * sin(u * PI) * 2.0, 0.0, 1.0, 0.45)
+			t.tween_interval(0.25 + i * 0.05)
+			t.tween_method(func(u: float) -> void: r.position = out.lerp(tw.player.global_position + Vector3.UP * 1.2, u) + Vector3.UP * sin(u * PI) * 1.5, 0.0, 1.0, 0.35)
+			t.tween_callback(func() -> void: Audio.note("gop_da", i, 0.7, 62); r.queue_free())
 
 # ---------------- cảnh ----------------
 func _scene(s: Dictionary, p: Vector3, dt: float) -> void:
@@ -573,6 +635,7 @@ func _beast(s: Dictionary) -> Node3D:  # bóng Vua Sừng Đá: model trùm sẵ
 
 # ---------------- việc ngoài chuỗi ----------------
 func _actors(dt: float, p: Vector3) -> void:
+	if res.get("state", "") == "ve" and Tribe.lv("tower") == 0: _follow_again()  # về giữa chừng rồi xuống lại: bạn đi cùng tiếp
 	if not res.is_empty(): _rescue(dt, p)
 	if _ember_t >= 0.0 and is_instance_valid(ember) and ember.get_parent() == self:
 		_ember_t += dt; ember.position.y = 0.55 + sin(_ember_t * 3.0) * 0.08; ember.scale = Vector3.ONE * (1.0 + 0.07 * sin(_ember_t * 6.0))
@@ -582,7 +645,7 @@ func _actors(dt: float, p: Vector3) -> void:
 
 func on_board() -> void:  # TurtleWorld gọi khi hero lên lưng: đồ mang theo ở dưới này thôi, trên lưng do Hành trình diễn
 	if is_instance_valid(ember) and ember.get_parent() != self: ember.queue_free(); ember = null
-	if res.get("state", "") == "theo": res.n.queue_free(); res.state = "ve"
+	if res.get("state", "") == "theo": res.n.queue_free(); res.state = "ve"; res.erase("n")
 	for q: Array in slide.get("marks", []): q[2].queue_free()
 	slide = {}
 
@@ -595,6 +658,7 @@ func _make_rescue(s: Dictionary, z: TurtleZones) -> void:
 	var n := Node3D.new(); add_child(n); n.position = at; n.add_to_group("noi:dan")
 	var m: Node3D = Data.model("creatures", "npc_villager_" + String(s.get("who", "a"))).instantiate(); n.add_child(m); m.scale = Vector3.ONE * 1.1; Toon.calm(Toon.apply(m, true, 0.8))
 	var ap := Toon.anim(m); Toon.loops(ap, ["idle", "walk", "run"]); ap.play("idle")
+	if s.get("axe", true): axe(m)
 	for q: Array in [[Vector3(-0.9, 0.0, -0.55), 0.3, 0.55], [Vector3(-0.75, 0.32, -0.6), 0.55, 0.45], [Vector3(0.95, 0.0, -0.4), -0.9, 0.45]]:  # bó gỗ người ấy đang gom
 		var log_: Node3D = Data.model("env", "env_hollow_log").instantiate(); add_child(log_); Toon.apply(log_, false, 0.8, false, Color(1.1, 0.95, 0.8)); log_.position = at + q[0]; log_.rotation.y = q[1]; log_.scale = Vector3.ONE * float(q[2])
 	var mark := Sprite3D.new(); mark.texture = Data.icon("warn"); mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED; mark.no_depth_test = true; mark.render_priority = 6; mark.pixel_size = 0.9 / maxf(1.0, mark.texture.get_width()); mark.position.y = 2.7; n.add_child(mark)
@@ -604,8 +668,20 @@ func _make_rescue(s: Dictionary, z: TurtleZones) -> void:
 		var e := tw.spawn(l[i], at + Vector3(cos(i * TAU / l.size()), 0, sin(i * TAU / l.size())) * 2.3); e.set_meta("from", e.position); e.set_physics_process(false); foes.append(e)
 	res = {"s": s, "n": n, "m": m, "ap": ap, "mark": mark, "foes": foes, "state": "vay", "t": 0.0}
 
+static func axe(m: Node3D) -> void:  # người được cứu cầm rìu: gắn vào tay phải
+	for sk: Skeleton3D in m.find_children("*", "Skeleton3D", true, false):
+		if sk.find_bone("HandR") < 0: continue
+		var b := BoneAttachment3D.new(); b.bone_name = "HandR"; sk.add_child(b)
+		var a: Node3D = Data.model("weapons", "wp_tool_axe").instantiate(); b.add_child(a); Toon.apply(a, false, 0.9, false); a.position = Vector3(0, 0.18, 0.02); a.scale = Vector3.ONE * 0.9
+
+func _follow_again() -> void:
+	var s: Dictionary = res.s; var n := Node3D.new(); add_child(n); n.position = tw.player.global_position + Vector3(1.4, 0, 0.6); n.add_to_group("noi:dan")
+	var m: Node3D = Data.model("creatures", "npc_villager_" + String(s.get("who", "a"))).instantiate(); n.add_child(m); m.scale = Vector3.ONE * 1.1; Toon.calm(Toon.apply(m, true, 0.8)); axe(m)
+	var ap := Toon.anim(m); Toon.loops(ap, ["idle", "walk", "run"]); ap.play("idle")
+	res.merge({"n": n, "m": m, "ap": ap, "state": "theo", "t": 5.0}, true)
+
 func _rescue(dt: float, p: Vector3) -> void:
-	var n: Variant = res.n; res.t = float(res.t) + dt; var t: float = res.t
+	var n: Variant = res.get("n"); res.t = float(res.get("t", 0.0)) + dt; var t: float = res.t
 	if not is_instance_valid(n): return
 	var who: Node3D = n; var m: Node3D = res.m; var ap: AnimationPlayer = res.ap
 	var to := p - who.position; to.y = 0.0; var d := to.length()
@@ -627,14 +703,53 @@ func _rescue(dt: float, p: Vector3) -> void:
 					res["awake"] = true; Audio.sfx("canh_bao_bo", 0.8)
 					for v: Variant in foes:
 						if is_instance_valid(v) and not v.health.dead: v.set_physics_process(true); v.home = p; v.alert()
-		"theo":
-			m.position.y = absf(sin(t * 9.0)) * 0.4 if t < 1.6 else 0.0
-			m.rotation.y = lerp_angle(m.rotation.y, atan2(to.x, to.z), 0.2)
-			if d > 12.0: who.position = p - to.normalized() * 2.0
-			var v_ := 0.0 if d < 1.8 or t < 1.2 else minf(7.0, (d - 1.6) * 3.0)
-			who.position += to.normalized() * v_ * dt
-			var clip := "run" if v_ > 0.5 else "idle"
-			if ap.current_animation != clip: ap.play(clip, 0.15)
+		"theo": _friend(dt, p, who, m, ap, to, d, t)
+
+## Bạn dẫn đường: chạy trước vài mét, dừng đợi, ngoái lại vẫy; ở trảng gỗ thì đứng đúng cây kế cần tới và chặt (chỉ diễn); đang đánh nhau thì lùi theo sau.
+func _friend(dt: float, p: Vector3, who: Node3D, m: Node3D, ap: AnimationPlayer, to: Vector3, d: float, t: float) -> void:
+	var fight := tw.in_fight() or tw.enemies.any(func(e: Enemy) -> bool: return not e.health.dead and e.state != Enemy.St.IDLE and e.flat_dist(p) < 10.0)
+	var dest := Vector3.INF; var face := p; var wave := false; var chop := false; var s := now()
+	if not fight and not s.is_empty() and String(s.type) == "gather" and s.has("grove") and Vector2(p.x - float(s.grove[0]), p.z - float(s.grove[1])).length() < 9.0:
+		var tree := _tree_for(p)
+		if tree != Vector3.INF: dest = tree + (p - tree).normalized().rotated(Vector3.UP, 1.3) * 1.25; face = tree; chop = true
+	if dest == Vector3.INF and not fight and t > 1.5:
+		var a := aim()
+		if a.has("p") and p.distance_to(a.p) > 6.0:
+			var r := tw.guide.path(p, a.p); var far := 0.0; var q := p
+			for i in r.size():
+				var step := q.distance_to(r[i]); far += step; q = r[i]
+				if far >= 4.5: break
+			dest = q if far > 2.0 else p + (a.p - p).normalized() * 4.5; dest.y = 0.0; wave = true
+	if dest == Vector3.INF:  # theo sau
+		if d > 12.0: who.position = p - to.normalized() * 2.0
+		var v_ := 0.0 if d < 1.8 or t < 1.2 else minf(7.0, (d - 1.6) * 3.0)
+		who.position += to.normalized() * v_ * dt
+		m.position.y = absf(sin(t * 9.0)) * 0.4 if t < 1.6 else 0.0
+		m.rotation.y = lerp_angle(m.rotation.y, atan2(to.x, to.z), 0.2)
+		_clip(ap, "run" if v_ > 0.5 else "idle")
+		return
+	var go := dest - who.position; go.y = 0.0
+	if go.length() > 0.25:
+		who.position += go.normalized() * minf(go.length(), 6.5 * dt); m.rotation.y = lerp_angle(m.rotation.y, atan2(go.x, go.z), 0.3); m.position.y = 0.0; _clip(ap, "run")
+		return
+	var f := face - who.position; m.rotation.y = lerp_angle(m.rotation.y, atan2(f.x, f.z), 0.25)
+	if chop:
+		_chop_t -= dt; _clip(ap, "attack")
+		if _chop_t <= 0.0: _chop_t = 0.75; ap.stop(); ap.play("attack", 0.05, 1.3); tw.vfx.burst((who.position + face) * 0.5 + Vector3.UP * 0.9, Color("#d9a866"), 5, 2.5); Audio.sfx("chat_go", 0.35, 0.1)
+	elif wave:  # quay lại vẫy: nhảy hai cái, vung tay
+		var k := fmod(t, 2.2)
+		m.position.y = absf(sin(k * 7.0)) * 0.45 if k < 0.9 else 0.0
+		_idle = k
+		_clip(ap, "attack" if k < 0.9 else "idle")
+
+static func _clip(ap: AnimationPlayer, c: String) -> void:
+	if ap.current_animation != c: ap.play(c, 0.15)
+
+func _tree_for(p: Vector3) -> Vector3:  # cây thứ hai gần hero: bạn chặt cây bên cạnh, không giành cây của mình
+	var l: Array = tw._nodes.filter(func(n: Dictionary) -> bool: return n.kind == "wood" and int(n.left) > 0 and p.distance_to(n.p) < 8.0)
+	if l.is_empty(): return Vector3.INF
+	l.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return p.distance_squared_to(a.p) < p.distance_squared_to(b.p))
+	return l[mini(1, l.size() - 1)].p
 
 func _saved(who: Node3D) -> void:  # hạ hết: mừng, chạy theo, lên lưng cùng
 	res.state = "theo"; res.t = 0.0; res.mark.queue_free(); res.m.scale = Vector3.ONE * 1.1

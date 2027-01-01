@@ -1,14 +1,15 @@
 class_name BeastMood
 extends Node3D
 ## Cự thú lạnh hay ấm: kể mục đích hành trình bằng hình (chủ: Journey). Chỉ là hình, không cộng chỉ số.
-## Lạnh: sương trên mai, rìa đầu và nền làng, khói thở, gục đầu, mí mắt nặng, rùng mình. Mảnh đá ấm (cờ manh_am) làm ấm hẳn rồi nguội dần qua mỗi đêm.
+## Lạnh: sương trên mai, rìa đầu và nền làng, khói thở, gục đầu, mí mắt nặng, rùng mình. Có lửa (cờ manh_am) thì Cụ ấm hẳn và GIỮ ấm: sương tan, hoa văn mai sáng dần từ bếp ra, đó là thay đổi do chính người chơi làm được.
 ## Dân làng ở FolkVillage (con của tw.back), đọc cold từ đây.
 const EMBER := "manh_am"
-const SPOT := Vector3(-1.7, 0.0, 1.7)   # chỗ đặt mảnh đá trên lưng: giữa sân, chỗ vừa lên mai là thấy
+const SPOT := Vector3(0.0, 0.62, -1.3)  # cục lửa nằm trong bếp giữa làng (env_brazier của Cụ Rùa)
 const WARM_R := 3.3
 const FLY := 0.7       # giây mảnh đá bay
 const MELT := 1.3      # giây sương loang tan
 const PUFFS := 5
+const LOW := 0.9       # Cụ nằm rạp: hạ hình xuống ngần này
 const MIST := 5
 var tw: TurtleWorld
 var folk: FolkVillage
@@ -45,12 +46,37 @@ static func got_day() -> int:  # ngày nhặt được mảnh ấm, 0 là chưa 
 		if (Data.story.days[k].get("steps", []) as Array).any(func(q: Dictionary) -> bool: return String(q.get("mark", "")) == EMBER): return int(k)
 	return 1
 static func cold_of(day: int, got: int) -> float:  # got 0: chưa có mảnh. Không mảnh thì mỗi ngày lạnh thêm; có mảnh thì ấm hẳn rồi nguội dần, vẫn đỡ hơn không có
-	var bare := minf(1.0, 0.85 + 0.07 * (day - 1))
-	return bare if got <= 0 or day < got else minf(bare - 0.22, 0.2 + 0.2 * (day - got))
-static func ember_power(day: int, got: int) -> float: return clampf(1.0 - 0.3 * (day - got), 0.25, 1.0)  # mảnh đá sáng yếu dần
+	var bare := minf(1.0, 0.93 + 0.07 * (day - 1))
+	return bare if got <= 0 or day < got else 0.0
+static func ember_power(_day: int, _got: int) -> float: return 1.0  # lửa trong bếp không tàn
 func goal() -> float: return cold_of(Tribe.day(), got_day() if placed else 0)
 
 # ---------------- dựng ----------------
+## Hoa văn mai: gân sáng màu lửa lan từ bếp ra. Phủ làm lượt vẽ thêm sau lớp sương (cả mai rùa lẫn nền làng), không đụng shader chung.
+const GLOW_R := 16.0
+static var _vein: Shader
+var _veins: ShaderMaterial
+var _warm: float = -1.0      # bán kính đã sáng tới, -1 là chưa tính
+static func vein_mat() -> ShaderMaterial:
+	if _vein == null:
+		_vein = Shader.new(); _vein.code = """shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, shadows_disabled;
+uniform vec3 c = vec3(0.0);
+uniform float r = 0.0;
+uniform float k = 1.0;
+varying vec3 wp; varying float up;
+void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y; }
+float wave(vec2 p) { return sin(p.x * 1.15 + sin(p.y * 0.9) * 1.6) + sin(p.y * 1.25 + sin(p.x * 0.8) * 1.7); }
+void fragment() {
+	vec2 d = wp.xz - c.xz; float l = length(d);
+	float line = 1.0 - smoothstep(0.0, 0.12, abs(wave(wp.xz * 0.85)));
+	float ring = 1.0 - smoothstep(0.0, 0.12, abs(fract(l * 0.34) - 0.5));
+	float a = max(line, ring * 0.45) * (1.0 - smoothstep(r - 1.2, r, l)) * smoothstep(0.15, 0.6, up);
+	float front = (1.0 - smoothstep(0.0, 1.1, abs(l - r + 0.6))) * step(r, 15.5);
+	ALBEDO = vec3(1.0, 0.46, 0.08) * (a * (0.11 + 0.05 * sin(TIME * 2.0 - l * 0.8)) + front * 0.6 * smoothstep(0.15, 0.6, up)) * k;
+}"""
+	var m := ShaderMaterial.new(); m.shader = _vein; return m
+
 func _mat(sh: String) -> ShaderMaterial:
 	var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/%s.gdshader" % sh); return m
 func _quad(parent: Node3D, size: float) -> MeshInstance3D:
@@ -71,12 +97,39 @@ func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): 
 		var path := String(c.scene_file_path)
 		if "env_boulder" in path or "env_chief_tent" in path:
 			for q: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false): q.material_overlay = _prop
-	_ride = tw.ride; _ride.set_frost(_mat("frost"))
+	_veins = vein_mat(); _deck.next_pass = _veins
+	_ride = tw.ride; _ride.set_frost(_frost())
 	var mouth := Node3D.new(); mouth.name = "breath"; tw.add_child(mouth)  # nằm ngoài lưng và đất săn: đất săn bị dỡ mỗi tối, khói mà nằm trong đó thì mất theo
 	for i in PUFFS: _puffs.append(_quad(mouth, 1.0)); _puffs[i].set_meta("age", 9.0)
 	for i in MIST: _mist.append(_quad(mouth, 3.0))
 	folk = FolkVillage.new(); _back.add_child(folk); folk.setup(tw, self)
 	if placed: _make_ember(); ember.position = SPOT
+
+## Lửa bếp của ngày chuyện: chưa có cục lửa thì leo lét, chập chờn; lửa về thì bùng lớn. Chỉ là ba đốm sáng chồng nhau, không thêm đèn hay shader.
+var _fl: Array[Sprite3D] = []
+var _fk: float = 0.0
+func _flame(dt: float, got: int) -> void:
+	var weak := bool(Story.day().get("weak_fire", false))
+	if not weak and got <= 0:
+		for f in _fl: f.visible = false
+		return
+	if _fl.is_empty() or not is_instance_valid(_fl[0]):
+		_fl.clear()
+		for q: Array in [[Color(1.0, 0.35, 0.08, 0.75), 2.2, 0.95], [Color(1.0, 0.62, 0.12, 0.9), 1.25, 1.15], [Color(1.0, 0.9, 0.55, 0.95), 0.6, 1.05]]:
+			var s := StoryDay._halo(_back, q[0], q[1], Vector3(SPOT.x, q[2], SPOT.z), false); s.set_meta("y", q[2]); s.set_meta("sc", s.pixel_size); _fl.append(s)
+	var lit := placed or scene_t >= FLY
+	_fk = move_toward(_fk, 1.75 if lit else 0.55, dt * (3.0 if lit else 1.0))
+	if lit and scene_t >= FLY and scene_t < FLY + 0.12: _fk = 2.8; tw.vfx.burst(TurtleWorld.BACK + SPOT, Color("#ffb048"), 26, 6.0); tw.vfx.ring(TurtleWorld.BACK + SPOT, 8.0, Color("#ffd9a0"), false, 1.0)
+	var night := tw.cyc.phase == DayCycle.P.NIGHT
+	for i in _fl.size():
+		var s := _fl[i]; var jit := sin(_t * (9.0 + i * 4.0) + i) * 0.10 + sin(_t * 23.0 + i * 2.0) * 0.06
+		if not lit and i == 0: jit *= 2.0
+		s.visible = true; s.pixel_size = float(s.get_meta("sc")) * _fk * (1.0 + jit) * (0.8 if night and i == 0 else 1.0); s.position.y = float(s.get_meta("y")) + (_fk - 0.55) * 0.35 + jit * 0.2
+	if lit and Engine.get_process_frames() % 20 == 0 and tw.at == "back": tw.vfx.burst(TurtleWorld.BACK + SPOT + Vector3.UP * 0.9, Color("#ffb048"), 2, 1.6)
+	if not tw._fires.is_empty(): tw._fires[0].light_energy = maxf(0.0, _fk * (0.35 if not lit else 0.75) * (1.0 + 0.12 * sin(_t * 11.0)))
+
+func _frost() -> ShaderMaterial:  # sương trên rùa, kèm lượt hoa văn ấm
+	var m := _mat("frost"); m.next_pass = _veins; return m
 
 func _make_ember() -> void:
 	ember = Node3D.new(); ember.name = "ember"; _back.add_child(ember)
@@ -103,7 +156,7 @@ func _scene(dt: float) -> void:
 	if was < FLY and scene_t >= FLY:  # chạm mai: ấm lên
 		placed = true; var p := TurtleWorld.BACK + SPOT; tw.vfx.ring(p, 3.6, Color("#ffb050"), false, 0.7); tw.vfx.flash(p + Vector3.UP * 0.8, 1.8, Color("#ffc070"), 0.3, Color("#fff0d0")); tw.shake(0.15); Audio.sfx("jingle_mo_khoa", 0.7)
 	if was < FLY + 0.15 and scene_t >= FLY + 0.15:  # Cụ mở mắt, ngẩng đầu, ngoái lại
-		_ride.act("call")
+		_ride.act("call"); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.sfx("boss_xuat_hien", 0.3, 0.0); tw.shake(0.3); Audio.buzz(80)  # gầm khẽ
 		if tw.cyc.phase != DayCycle.P.NIGHT: tw._over = 1.5  # liếc trọn con rùa; chạm cần là máy quay về ngay
 	if scene_t >= FLY + MELT: scene_t = -1.0
 
@@ -122,7 +175,12 @@ func _process(dt: float) -> void:
 	if got <= 0 and placed: placed = false; if ember: ember.queue_free(); ember = null
 	if got > 0 and not placed and scene_t < 0.0 and tw.at == "back": give_ember()  # chưa có tín hiệu back_home thì vẫn diễn khi vừa lên lưng
 	if scene_t >= 0.0: _scene(dt)
-	var want := goal(); cold = want if absf(cold - want) > 0.5 and _t < 0.5 else move_toward(cold, want, dt * (0.6 if want < cold else 2.0))
+	if placed and Story.has() and not Story.flag("lua_bep"): Story.mark("lua_bep"); tw._show_built()  # lửa đã nằm trong bếp: giờ mới bày ô dựng chòi
+	_flame(dt, got)
+	if _warm < 0.0 or got <= 0: _warm = GLOW_R if placed else 0.0
+	elif scene_t >= FLY or placed: _warm = move_toward(_warm, GLOW_R, dt * 6.0)
+	if _veins: _veins.set_shader_parameter("c", TurtleWorld.BACK + SPOT); _veins.set_shader_parameter("r", _warm); _veins.set_shader_parameter("k", 1.0 if tw.cyc.phase != DayCycle.P.NIGHT else 0.6)
+	var want := 0.0 if tw.awake else goal(); cold = want if absf(cold - want) > 0.5 and _t < 0.5 else move_toward(cold, want, dt * (0.6 if want < cold else 2.0))
 	var pulse := 0.5 + 0.5 * sin(_t * TAU / 3.2)
 	_deck.set_shader_parameter("k", cold); _deck.set_shader_parameter("breath", pulse); _prop.set_shader_parameter("k", cold * 0.85)
 	var warm := WARM_R * clampf((scene_t - FLY) / MELT, 0.0, 1.0) if scene_t >= 0.0 else (WARM_R * (0.5 + 0.5 * ember_power(Tribe.day(), got)) if placed else 0.0)
@@ -135,22 +193,24 @@ func _process(dt: float) -> void:
 	folk.tick(dt, cold)
 
 func _turtles(dt: float) -> void:  # hai con Cụ Rùa (trên lưng và dưới đất) cùng một vẻ
-	if tw.shell != _shell and tw.shell and is_instance_valid(tw.shell): _shell = tw.shell; _shell.set_frost(_mat("frost"))
+	if tw.shell != _shell and tw.shell and is_instance_valid(tw.shell): _shell = tw.shell; _shell.set_frost(_frost())
+	if _shell and is_instance_valid(_shell): _shell.model.position.y = -LOW if String(Story.rule("travel", "")) == "rest" else 0.0  # dưới đất: ngày chuyện Cụ nằm rạp
 	_shiver_t -= dt
 	if _shiver_t <= 0.0: _shiver_t = lerpf(12.0, 5.0, cold); _shiver = 0.8 if cold > 0.45 else 0.0
 	_shiver = maxf(0.0, _shiver - dt)
 	var blink := fmod(_t, 4.6); var shut := clampf(1.0 - absf(blink - 0.45) / 0.45, 0.0, 1.0)  # chớp chậm, nặng
-	var want_lid := clampf((cold - 0.25) * 0.75, 0.0, 0.55) + shut * 0.5 * clampf(cold * 1.6, 0.0, 1.0)
-	_lid = 0.0 if scene_t >= FLY else lerpf(_lid, want_lid, 1.0 - exp(-14.0 * dt))
+	var asleep := bool(Story.rule("weak_fire", false)) and not placed  # chưa có lửa: nhắm nghiền
+	var want_lid := 1.0 if asleep else clampf((cold - 0.25) * 0.75, 0.0, 0.55) + shut * 0.5 * clampf(cold * 1.6, 0.0, 1.0)
+	_lid = 0.0 if scene_t >= FLY or tw.awake else lerpf(_lid, want_lid, 1.0 - exp(-14.0 * dt))
 	var jit := sin(_t * 48.0) * 0.11 * sin(PI * clampf(_shiver / 0.8, 0.0, 1.0))
 	for q: Variant in [_ride, _shell]:
 		if q == null or not is_instance_valid(q): continue
 		var t: Turtle = q
 		if t.frost: t.frost.set_shader_parameter("k", cold); t.frost.set_shader_parameter("lid", _lid)
 		t.model.position.x = jit
-		var h := t.head_pose(); var cheer := scene_t >= FLY
-		h.pitch = lerpf(h.pitch, -0.12 if cheer else 0.42 * clampf((cold - 0.3) * 1.5, 0.0, 1.0), 1.0 - exp(-3.0 * dt))
-		h.yaw = lerpf(h.yaw, 1.15 if cheer and t == _ride else 0.0, 1.0 - exp(-4.0 * dt))  # ngoái về phía mảnh đá
+		var h := t.head_pose(); var cheer := scene_t >= FLY or tw.awake
+		h.pitch = lerpf(h.pitch, -0.12 if cheer else (0.62 if asleep else 0.42) * clampf((cold - 0.3) * 1.5, 0.0, 1.0), 1.0 - exp(-3.0 * dt))
+		h.yaw = lerpf(h.yaw, 1.15 if scene_t >= FLY and t == _ride else 0.0, 1.0 - exp(-4.0 * dt))  # ngoái về phía mảnh đá
 
 func _breath(dt: float) -> void:
 	var src: Turtle = _ride if tw.at == "back" else _shell
