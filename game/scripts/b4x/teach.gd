@@ -61,24 +61,37 @@ func _make_tower() -> Node3D:
 	for i in 40:  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1; đêm có lối chòi không với tới thì chỉ vẽ phía tây
 		if blind and q.lp.x + cos(TAU * i / 40.0) * R > -0.8: continue
 		var d := MeshInstance3D.new(); d.mesh = dash; d.material_override = m; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ring.add_child(d); var a := TAU * i / 40.0; d.position = Vector3(cos(a) * R, 0.12, sin(a) * R); d.rotation.y = -a
-	var need := Tribe.need("tower"); var row := 0  # mỗi món một khấc tròn rỗng trên đất, trước ô: góp tới đâu hiện món tới đó
-	var dot := GradientTexture2D.new(); dot.width = 48; dot.height = 48; dot.fill = GradientTexture2D.FILL_RADIAL; dot.fill_from = Vector2(0.5, 0.5); dot.fill_to = Vector2(0.5, 0.0)
-	var gr := Gradient.new(); gr.offsets = PackedFloat32Array([0.0, 0.62, 0.72, 0.9, 1.0]); gr.colors = PackedColorArray([Color(0.1, 0.06, 0.02, 0.65), Color(0.1, 0.06, 0.02, 0.65), Color(1.0, 0.86, 0.45, 1.0), Color(1.0, 0.86, 0.45, 1.0), Color(1.0, 0.86, 0.45, 0.0)]); dot.gradient = gr
-	for k: String in need:
-		var tex := Data.icon(k); var n := int(need[k]); var per := 5
-		for i in n:
-			var at_ := Vector3((i % per - (per - 1) * 0.5) * 0.52, 0.16, 1.35 + (row + i / per) * 0.52)
-			var base := Sprite3D.new(); base.texture = dot; base.axis = Vector3.AXIS_Y; base.pixel_size = 0.46 / 48.0; base.position = at_; base.render_priority = 2; o.add_child(base)
-			var s := Sprite3D.new(); s.name = "%s_%d" % [k, i]; s.texture = tex; s.axis = Vector3.AXIS_Y; s.pixel_size = 0.44 / maxf(1.0, tex.get_width()); s.position = at_ + Vector3.UP * 0.02; s.render_priority = 3; o.add_child(s)
-		row += ceili(float(n) / per)
+	# tối đa 5 khấc to trước ô, mỗi khấc một bó gỗ hay đống đá: góp đủ phần nào thì khấc đó sáng
+	var dot := [_disc(Color(0.10, 0.06, 0.02, 0.72), Color(0.86, 0.76, 0.52, 0.9)), _disc(Color(1.0, 0.80, 0.30, 0.96), Color(1.0, 0.97, 0.78, 1.0))]
+	var l := notches(Tribe.need("tower"))
+	for i in l.size():
+		var k: String = l[i][0]; var at_ := Vector3((i - (l.size() - 1) * 0.5) * 1.04, 0.16, 1.85)
+		var base := Sprite3D.new(); base.name = "nen_%d" % i; base.texture = dot[0]; base.set_meta("tex", dot); base.axis = Vector3.AXIS_Y; base.pixel_size = 1.0 / 96.0; base.position = at_; base.render_priority = 2; o.add_child(base)
+		var tex := Data.icon(k); var s := Sprite3D.new(); s.name = "%s_%d" % [k, int(l[i][1])]; s.texture = tex; s.axis = Vector3.AXIS_Y; s.pixel_size = 0.86 / maxf(1.0, tex.get_width()); s.position = at_ + Vector3.UP * 0.02; s.render_priority = 3; o.add_child(s)
 	return o
 
-func _slots() -> void:
-	var need := Tribe.need("tower"); var left := Tribe.left("tower")
+const NOTCH := 5  # một khấc 5 món (cần nhiều hơn 25 món thì mỗi khấc to thêm, vẫn tối đa 5 khấc)
+static func notches(need: Dictionary) -> Array:  # [loại, thứ tự trong loại, góp tới đâu thì đầy]
+	var all := 0
+	for k: String in need: all += int(need[k])
+	var per := maxi(NOTCH, ceili(all / 5.0)); var out: Array = []
 	for k: String in need:
-		for i in int(need[k]):
-			var s: Sprite3D = tower_ghost.get_node_or_null("%s_%d" % [k, i])
-			if s: s.modulate = Color.WHITE if i < int(need[k]) - int(left.get(k, 0)) else Color(1, 1, 1, 0.38 if i % 5 == 2 else 0.0)
+		for i in ceili(float(need[k]) / per): out.append([k, i, mini(int(need[k]), (i + 1) * per), i * per])
+	return out
+
+static func _disc(fill: Color, rim: Color) -> GradientTexture2D:
+	var t := GradientTexture2D.new(); t.width = 96; t.height = 96; t.fill = GradientTexture2D.FILL_RADIAL; t.fill_from = Vector2(0.5, 0.5); t.fill_to = Vector2(0.5, 0.0)
+	var gr := Gradient.new(); gr.offsets = PackedFloat32Array([0.0, 0.78, 0.82, 0.94, 1.0]); gr.colors = PackedColorArray([fill, fill, rim, rim, Color(rim, 0.0)]); t.gradient = gr
+	return t
+
+func _slots() -> void:
+	var need := Tribe.need("tower"); var left := Tribe.left("tower"); var l := notches(need)
+	for i in l.size():
+		var k: String = l[i][0]; var s: Sprite3D = tower_ghost.get_node_or_null("%s_%d" % [k, int(l[i][1])]); var base: Sprite3D = tower_ghost.get_node_or_null("nen_%d" % i)
+		if s == null or base == null: continue
+		var have := int(need[k]) - int(left.get(k, 0)); var full := have >= int(l[i][2])
+		base.texture = (base.get_meta("tex") as Array)[1 if full else 0]
+		s.modulate = Color.WHITE if full else Color(1, 1, 1, 0.45 + 0.4 * clampf(float(have - int(l[i][3])) / maxi(1, int(l[i][2]) - int(l[i][3])), 0.0, 1.0))
 
 # ---------------- ngày 2: đá chắn đường, sỏi nảy, bóng bàn và lao ----------------
 func _bench(dt: float, live: bool) -> void:

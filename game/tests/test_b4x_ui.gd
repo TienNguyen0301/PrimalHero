@@ -144,7 +144,7 @@ func _viec() -> void:
 	g.put(wall); ok(not g.alt_on(), "mới vào chưa mách đường vòng"); g.age = 13.0; g.tick = 0.0; ok(g.alt_on(), "quá 12 giây: mách đường vòng bằng hình"); tw.at = "back"; tw.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _bong() -> void:
-	await moi(1); await _xong_man(); await sec(0.3); var b := m.bub as Bubble; b.clear(); Notice.q.clear(); (m.hud as TurtleHud).note.now = {}
+	await moi(1); await _xong_man(); await sec(2.8); var b := m.bub as Bubble; b.clear(); Notice.q.clear(); (m.hud as TurtleHud).note.now = {}
 	ok(b.mouse_filter == Control.MOUSE_FILTER_IGNORE, "bong bóng không chặn chạm")
 	b.put(Story.pic("am")); await sec(0.5)  # người nói là chính hero
 	var hero := b.avoid()[0]; ok(b.box.size.x > 100.0 and b.box.intersection(hero).get_area() <= 1.0, "bong bóng không che hero: %s / %s" % [b.box, hero])

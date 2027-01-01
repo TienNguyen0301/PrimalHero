@@ -134,12 +134,16 @@ func _grow_ready(sa: Vector4) -> void:
 	if tw.has_signal("night_soon"): tw.connect("night_soon", func(_sec: float) -> void: if HudGate.young(): _soon = true; dusk.play(true))  # "Đêm tới!" báo trước khi trời tối
 	move_child(_fly, -1)
 	if note: move_child(note, -1)
-	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s if not s.is_empty() or tw.story == null else _ve()))
+	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s if not s.is_empty() or tw.story == null else _ve(), not String(goal.step.get("id", "")).begins_with("h:")))  # xuống đất từ việc trên lưng: chưa làm gì thì không tích
 var _soon: bool = false   # đã báo "Đêm tới!" rồi thì lúc vào đêm không báo lần nữa
 func _on_sky(_a: String, b: String, _s: float) -> void:
 	if not HudGate.young(): return
 	if b == "night" and not _soon: dusk.play(true)
 	elif b == "morning": _soon = false; dusk.play(false)
+func _naming() -> bool:  # ba ngày đầu: băng tên nơi và ô việc hiện lần lượt, không đè nhau
+	if not HudGate.young() or note == null: return false
+	var ten := func(q: Dictionary) -> bool: return q.get("icon", "") == "map"
+	return ten.call(note.now) or not tw.in_fight() and Notice.q.any(ten)
 func _ve() -> Dictionary: return {"id": "ve", "type": "home", "word": "Về rùa", "text": String(tw.def.get("after", ""))}
 ## Trên lưng, ô việc đọc tw.home_goal() (mang lửa vào bếp, dựng chòi, ra cổng). Đổi chỗ đứng giữa lưng và đất thì không tính là "xong việc".
 func _home_task() -> void:
@@ -150,7 +154,7 @@ func _home_task() -> void:
 	var h: Dictionary = tw.call("home_goal") if tw.has_method("home_goal") and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY, DayCycle.P.NIGHT] else {}
 	var night := tw.cyc.phase == DayCycle.P.NIGHT
 	if h.is_empty():
-		if mine: goal.put({}, not night)  # việc trên lưng vừa xong; đêm thì cất lặng lẽ
+		if mine: goal.put({}, not night and goal.step.get("pic") != ["go_village"])  # ô "xuống đất" mất đi (đang chuyển cảnh) thì chưa làm gì: không tích; việc trên lưng vừa xong; đêm thì cất lặng lẽ
 		return
 	var s := h.duplicate(); s.erase("p"); s["id"] = "h:" + String(h.get("word", h.get("pic", ""))); s["pic"] = h.pic if h.get("pic") is Array else [h.get("pic", "quest")]
 	if String(goal.step.get("id", "")) != s.id:
@@ -178,7 +182,7 @@ func _grow(dt: float) -> void:
 	_purse.offset_bottom = _purse.offset_top + (68.0 if young else 144.0)
 	_clock.offset_top = (116.0 if young else 192.0) + _sa.y; _clock.offset_bottom = _clock.offset_top + 64.0
 	var ph := tw.cyc.phase
-	_clock.visible = not HudGate.first() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp
+	_clock.visible = not HudGate.first() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.total > 0.0 and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp; không giới hạn giờ thì ẩn hẳn
 	_tent.offset_top = (400.0 if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
 	var y := _clock.offset_bottom + 12.0
 	var s := B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty() and tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and not fight and HudGate.tab("journey")
@@ -187,7 +191,7 @@ func _grow(dt: float) -> void:
 		if b is Button: b.visible = not young and not s  # có dải chương thì dải là lối vào bản đồ, khỏi hai nút chồng nhau
 	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
 	_home_task(); _count_pop(get_process_delta_time())
-	goal.wait = dusk.on()
+	goal.wait = dusk.on() or _naming()
 	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and not _boss.visible
 	if goal.visible:
 		var gy := 250.0 + _sa.y if HudGate.first() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
@@ -364,9 +368,9 @@ var _bk: float = 0.0
 var _bn: int = 0
 var _bp: float = 0.0
 func _draw_bag() -> void:
-	var dt := get_process_delta_time(); var tm := Time.get_ticks_msec() * 0.001; var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var full := hunt and n >= cap
+	var dt := get_process_delta_time(); var tm := Time.get_ticks_msec() * 0.001; var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var full := hunt and n >= cap and not HudGate.first()  # ngày 1: đầy thì cứ hiện 30/30, không báo đỏ
 	if n > _bn: _bp = 1.0
-	_bn = n; _bp = move_toward(_bp, 0.0, dt * 4.0); _bk = lerpf(_bk, clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0, 1.0 - exp(-12.0 * dt)); var o := Vector2(88, 84); var z := 1.0 + 0.14 * _bp + (0.05 * sin(tm * 9.0) if full else 0.0); var col := Color("#ff8a3c") if full else Color("#ffd35a").lerp(Color("#ff8a3c"), smoothstep(0.6, 1.0, _bk))
+	_bn = n; _bp = move_toward(_bp, 0.0, dt * 4.0); _bk = lerpf(_bk, clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0, 1.0 - exp(-12.0 * dt)); var o := Vector2(88, 84); var z := 1.0 + 0.14 * _bp + (0.05 * sin(tm * 9.0) if full else 0.0); var col := Color("#ff8a3c") if full else Color("#ffd35a").lerp(Color("#ff8a3c"), 0.0 if HudGate.first() else smoothstep(0.6, 1.0, _bk))
 	_bag.draw_circle(o, 78, Color(0.045, 0.08, 0.065, 0.80)); _bag.draw_arc(o, 69, 0, TAU, 56, Color(1, 1, 1, 0.13), 11, true)
 	if _bk > 0.01: _bag.draw_arc(o, 69, -PI / 2, -PI / 2 + TAU * _bk, 56, col, 11, true)
 	if full:

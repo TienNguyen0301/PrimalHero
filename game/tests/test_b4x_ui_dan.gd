@@ -76,7 +76,8 @@ func _ngay_mot() -> void:
 	ok(not m.open is JourneyMapScreen and not h.strip.visible and not h._tools.visible, "ngày 1: không bản đồ, không thanh đường đi, không thanh đáy")
 	m.show_screen("journey"); await sec(0.2); ok(m.open == null, "ngày 1 gọi bản đồ cũng không mở")
 	await xuong(); await sec(0.3); tw.cyc.left = 80.0; await sec(0.2); ok(not h._clock.visible, "ngày 1 còn nhiều giờ: không đồng hồ")
-	tw.cyc.left = 25.0; await sec(0.2); ok(h._clock.visible, "còn dưới 30 giây: đồng hồ hiện")
+	tw.cyc.total = 0.0; tw.cyc.left = 0.0; await sec(0.2); ok(not h._clock.visible, "ngày 1 không giới hạn giờ: ẩn đồng hồ, không thanh trống")  # đổi có chủ ý
+	tw.cyc.total = 100.0; tw.cyc.left = 25.0; await sec(0.2); ok(h._clock.visible, "ngày có giờ, còn dưới 30 giây: đồng hồ hiện")
 	await moi(2); await shut(); var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.3)
 	ok(s.shy() and s.find_child("goal", true, false) == null and (s.find_child("next_name", true, false) as Label).text == String(Journey.stop().name), "ngày 2: bản đồ không Đá Tim, bảng dưới là nơi hôm nay")
 	ok(s.find_child("progress", true, false) == null, "không dải chấm đếm tới ngày sau")

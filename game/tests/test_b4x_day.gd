@@ -54,9 +54,9 @@ func _choi() -> void:  # ngày 1: ô chòi chỉ bày sau khi lửa vào bếp, 
 	Story.mark("manh_am"); await wait(2.5); ok(Story.flag("lua_bep") and Tribe.shown("tower") and not Tribe.shown("bench"), "lửa vào bếp: bày đúng một ô chòi")
 	var gh: Node3D = g.teach.tower_ghost
 	ok(gh != null and gh.get_node_or_null("tam") != null, "có bóng chòi và vòng tầm bắn")
-	ok(gh != null and gh.get_node_or_null("wood_9") != null and gh.get_node_or_null("stone_14") != null and gh.get_node_or_null("wood_10") == null, "đủ 10 khấc gỗ, 15 khấc đá")
-	Tribe.st("tower")["paid"] = {"wood": 3}; await _nghi()
-	ok((gh.get_node("wood_2") as Sprite3D).modulate == Color.WHITE and (gh.get_node("wood_3") as Sprite3D).modulate.a < 1.0, "góp tới đâu khấc sáng tới đó")
+	ok(gh != null and gh.get_node_or_null("wood_1") != null and gh.get_node_or_null("stone_2") != null and gh.get_node_or_null("wood_2") == null and gh.get_node_or_null("nen_4") != null and gh.get_node_or_null("nen_5") == null, "5 khấc to: 2 khấc gỗ, 3 khấc đá, mỗi khấc 5 món")  # đổi 25 vòng nhỏ thành 5 khấc theo góp ý người đánh giá
+	Tribe.st("tower")["paid"] = {"wood": 6}; await _nghi()
+	ok((gh.get_node("wood_0") as Sprite3D).modulate == Color.WHITE and (gh.get_node("wood_1") as Sprite3D).modulate.a < 1.0, "góp tới đâu khấc sáng tới đó: đủ 5 món mới sáng")
 	_lv("tower", 1); await _nghi(); ok(g.teach.tower_ghost == null, "dựng rồi: bóng thôi")
 
 func _ban() -> void:
