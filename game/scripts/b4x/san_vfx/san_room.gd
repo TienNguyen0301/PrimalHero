@@ -107,6 +107,8 @@ func _process(dt: float) -> void:
 	close()
 	tw.cyc.left = 9999.0; tw.player.skill_left = maxf(tw.player.skill_left, 1.0)  # kỹ năng chỉ tung khi bấm
 	tw.player.health.immune = bat_tu
+	for c: Node in g.hud.get_children():  # chỉ giữ cần điều khiển: thanh máu, ví, hàng nút dưới che mất sân thử
+		if c != g.hud.joy and c is CanvasItem: (c as CanvasItem).visible = false
 	if not bat_tu and tw.player.health.dead: tw.player.health.dead = false; tw.player.health.hp = tw.player.health.max_hp; bat_tu = true; _label()
 	if driving: tw.player.move_input = drive
 	g.hud._loot.clear(); tw._clusters.clear()
@@ -124,7 +126,7 @@ func _process(dt: float) -> void:
 func _ui() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 50; add_child(cl)
 	var root := Control.new(); root.theme = UiKit.theme(); root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE; cl.add_child(root)
-	var col := UiKit.col(6); col.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); col.offset_left = 10; col.offset_right = -10; col.offset_top = 190; root.add_child(col)
+	var col := UiKit.col(6); col.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); col.offset_left = 10; col.offset_right = -10; col.offset_top = 16; root.add_child(col)
 	_stat = UiKit.label("", 24, UiKit.CREAM, null, true); _out = UiKit.label("", 26, UiKit.AMBER, null, true); _out.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; _out.custom_minimum_size.x = 1000
 	for l: Label in [_stat, _out]: l.add_theme_color_override("font_outline_color", Color.BLACK); l.add_theme_constant_override("outline_size", 8); col.add_child(l)
 	var h0 := HBoxContainer.new(); col.add_child(h0)
@@ -172,9 +174,11 @@ func burst_all() -> void:
 # ---------------- bài thử ----------------
 func run(id: String) -> Dictionary:
 	if running != "": return {}
-	running = id; _out_text("Đang chạy %s..." % id)
+	running = id; _out_text("Đang chạy %s..." % id); var was := _panel != null and _panel.visible
+	if was: _panel.visible = false
 	var r: Dictionary = await VfxBai.chay(self, id)
 	driving = false; tw.player.move_input = Vector2.ZERO; running = ""
+	if was: _panel.visible = true
 	var kq := "ĐẠT" if r.ok == true else ("HỎNG" if r.ok == false else "CHỈ ĐO")
 	print("SAN %s | %s | %s" % [id, kq, r.text]); _out_text("%s %s: %s" % [id, kq, r.text]); _label()
 	return r

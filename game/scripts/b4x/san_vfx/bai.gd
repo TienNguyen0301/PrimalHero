@@ -56,10 +56,10 @@ static func _t3(r: VfxSan) -> Dictionary:  # 100 phát: khung trừ máu so vớ
 	e.health.damaged.connect(func(_n: int, _c: bool, _k: String) -> void: hit_f.append(Engine.get_process_frames()))
 	await r.wait(0.4); r.auto_hit(true)
 	var seen := 0; var worst := 0; var miss := 0; var t := 0.0
-	while seen < 100 and t < 90.0:
-		await RenderingServer.frame_post_draw if DisplayServer.get_name() != "headless" else await r.get_tree().process_frame
+	while seen < 100 and t < 150.0:
+		await r.get_tree().process_frame
 		t += r.get_process_delta_time()
-		if int(t * 60.0) % 12 == 0: r.tw.player.combat.cd = {}
+		e.global_position = r.AT + Vector3(0, 0, -4.0)  # đòn đẩy lùi dần sẽ đưa bia ra ngoài tầm ném
 		while hit_f.size() > seen:
 			var flash := 0.0
 			for m in e._mats: var q: Variant = m.get_shader_parameter("flash"); flash = maxf(flash, float(q) if q != null else 0.0)
