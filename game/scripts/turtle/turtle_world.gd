@@ -988,8 +988,8 @@ func _hunting(dt: float) -> void:
 	if _bd.has("lift") and _off and not _lifting:  # chạm vòi Ma Mút hay cổ Rồng: được nhấc lên lưng
 		var hd := head_pos()
 		if Vector2(p.x - hd.x, p.z - hd.z).length() < 2.5: _lift(hd); return
-	if d > 5.0 or _off_t > 4.0: _off = true  # vừa xuống mà đi ngang đuôi rùa thì không bị kéo lên lại, trừ khi chạm hẳn vào đuôi
 	var wide := Story.has() and String(Story.rule("travel", "")) == "rest"  # chân cầu thang rộng rãi: chạm là lên, đụng vào nửa sau của Cụ cũng lên
+	if d > 5.0 or _off_t > 4.0 and not wide: _off = true  # vừa xuống mà đi ngang đuôi rùa thì không bị kéo lên lại, trừ khi chạm hẳn vào đuôi; ngày chuyện thì phải thật sự rời chân cầu thang, đứng ngắm không bị kéo ngược lên
 	if d < ((3.4 if wide else 2.3) if _off else 1.2) or (_off and absf(p.x - t.x) < (3.4 if wide else 1.5) and p.z < t.z + 0.5 and p.z > c.z) or (wide and _off and o.length() < 1.04 and p.z > c.z and absf(p.x - t.x) < h.x * 0.55 and player.move_input.y < -0.85): board(); return  # đi thẳng vào đuôi Cụ mới tính, đi sượt thì không
 	if cyc.phase == DayCycle.P.DAY and cyc.rest() < 12.0 and not _warned: _warned = true; hint.emit("Sắp hoàng hôn rồi!"); Audio.sfx("chuong", 0.35, 0.0)
 	_packs(dt, p); _riding(dt, p)
@@ -1495,6 +1495,9 @@ func _turtle_stop() -> void:  # trên đất: Cụ dừng ở chỗ hợp chuy�
 const COME_V := 2.5
 var _steps_n: Node3D   # cầu thang, đi theo đuôi
 var _coming: bool = false
+func come_left() -> float:  # Cụ còn phải bước chừng nào nữa mới tới chỗ đón; 0 là không đi
+	var to := float(Story.rule("come", -999.0)) if Story.has() else -999.0
+	return maxf(0.0, shell.position.z - to) if to > -900.0 and at == "hunt" and shell and String(Story.rule("travel", "")) == "rest" and Story.flag("manh_am") else 0.0
 func _greet() -> void:  # vừa lấy được lửa: Cụ đứng dậy, gầm, bước tới đón ở cửa lối tắt rồi nằm lại
 	var to := float(Story.rule("come", -999.0))
 	if to < -900.0 or not Story.flag("manh_am") or shell.position.z <= to: shell.speed = 0.0; _coming = false

@@ -11,6 +11,7 @@ func dai(a: Vector3) -> Array:  # [số mét tới đuôi Cụ theo mũi tên, c
 func _ready() -> void:
 	bat_dau("test_b4x_tat"); await ngay(1)
 	ok(tw.cyc.total <= 0.0 and tw.cyc.phase == DayCycle.P.DAY, "ngày 1 không giới hạn giờ")
+	await sec(8.0); ok(tw.at == "hunt", "vừa xuống, đứng ngắm 8 giây ở chân cầu thang: không bị kéo ngược lên lưng Cụ")
 	p.global_position = Vector3(20, 0, 26); p.reset_physics_interpolation()  # đứng giữa rừng, xa cầu thang
 	Engine.time_scale = 10.0; await sec(300.0); Engine.time_scale = 1.0; await shut()
 	ok(tw.at == "hunt" and tw.cyc.phase == DayCycle.P.DAY and tw.slack(80.0) > 100.0, "đứng yên 300 giây dưới đất: vẫn là ban ngày, không báo trễ")
@@ -20,6 +21,9 @@ func _ready() -> void:
 	var dong: Array = dai(NGA)
 	ok(absf(tw.shell.position.z - z0) < 0.5, "chưa lấy lửa thì Cụ vẫn nằm yên (z %.1f)" % tw.shell.position.z)
 	Story.mark("cuu_dan"); tw.story.idx = tw.story.steps.size(); p.global_position = Vector3(-6, 0, 2); p.reset_physics_interpolation(); Story.mark("manh_am")
+	await sec(0.5); var gd := tw.guide as TurtleGuide; var ln: PackedVector3Array = gd.plan(NGA, gd._tail(), PackedVector3Array()); var qua := false
+	for q in ln: qua = qua or Vector2(q.x - 24.0, q.z - 11.0).length() < 6.0
+	ok(qua, "vừa lấy lửa: mũi tên chỉ ngay vào lối tắt, không đợi Cụ tới nơi")
 	await sec(1.0); ok(tw.shell.speed > 2.0, "lấy lửa: Cụ đứng dậy đi tới (%.1f m/s)" % tw.shell.speed)
 	await sec(9.0)
 	var t := tw.shell.tail()
@@ -29,6 +33,12 @@ func _ready() -> void:
 	var moi: Array = dai(NGA)
 	print("MÉT từ chỗ rẽ: đường cũ (Cụ nằm cũ, đá chưa vỡ) %.0f | đá vỡ, Cụ chưa đi %.0f (lối tắt: %s) | Cụ đã đón %.0f (lối tắt: %s)" % [cu[0], dong[0], dong[1], moi[0], moi[1]])
 	ok(moi[1] and moi[0] > 0.0 and moi[0] < cu[0] - 5.0, "mũi tên chọn lối tắt và ngắn hơn đường cũ")
+	var c0 := tw.shell.mid(); var h0 := tw.shell.half(); var gu := tw.guide as TurtleGuide; var sai := 0; var do_ := 0  # đứng sát quanh nửa sau thân Cụ: mũi tên luôn đi về phía đuôi
+	for g in range(10, 171, 10):
+		var q := Vector3(c0.x + cos(deg_to_rad(g)) * h0.x * 1.03, 0, c0.z + sin(deg_to_rad(g)) * h0.y * 1.03); var l: PackedVector3Array = gu.plan(q, tw.shell.tail(), PackedVector3Array())
+		var n := gu.along(q, l, TurtleGuide.LOOK) - q; do_ += 1
+		var v := (tw.shell.tail() - q) * Vector3(1, 0, 1); if rad_to_deg(Vector2(n.x, n.z).angle_to(Vector2(v.x, v.z))) > 75.0 or rad_to_deg(Vector2(n.x, n.z).angle_to(Vector2(v.x, v.z))) < -75.0: sai += 1; print("   SAI ở góc ", g, " chỉ ", n, " đích ", v)
+	ok(sai == 0, "sát thân Cụ ở %d chỗ: mũi tên không chỗ nào quay lưng lại cầu thang (%d sai)" % [do_, sai])
 	for q: Vector3 in [Vector3(29.5, 0, 13.5), Vector3(24, 0, 11), Vector3(33, 0, 16)]:  # cửa lối tắt giữa hai hàng đá
 		var c := tw.shell.mid(); var h := tw.shell.half()
 		ok(Vector2((q.x - c.x) / h.x, (q.z - c.z) / h.y).length() > 1.0, "thân Cụ không bít cửa lối tắt tại %s" % q)

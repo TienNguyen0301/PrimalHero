@@ -46,7 +46,7 @@ func build() -> void:  # làng nhỏ thì lưới dò đường cũng nhỏ
 func _body() -> Rect2:
 	var tw := world as TurtleWorld
 	if tw.at != "hunt" or tw.shell == null: return Rect2()
-	var c := tw.shell.mid(); var h := tw.shell.half() + Vector2(0.2, 0.2); return Rect2(c.x - h.x, c.z - h.y, h.x * 2.0, h.y * 2.0)
+	var c := tw.shell.mid(); var h := tw.shell.half() + Vector2(0.2, 0.2); return Rect2(c.x - h.x, c.z - h.y - _dz(), h.x * 2.0, h.y * 2.0)
 
 static func cuts(r: Rect2, a: Vector3, b: Vector3) -> bool:  # đoạn a-b có đi qua khối không
 	if r.size == Vector2.ZERO: return false
@@ -58,14 +58,23 @@ static func cuts(r: Rect2, a: Vector3, b: Vector3) -> bool:  # đoạn a-b có �
 			var u := (r.position[k] - p[k]) / d[k]; var v := (r.end[k] - p[k]) / d[k]; t0 = maxf(t0, minf(u, v)); t1 = minf(t1, maxf(u, v))
 	return t1 - t0 > 0.001
 
-func _out(r: Rect2, a: Vector3) -> Vector3:  # đang sát sườn rùa: đẩy điểm đầu ra khỏi khối để khỏi tưởng đang ở trong thân
+## Hero ở sát thân rùa vẫn có thể nằm trong khối chữ nhật (thân thật bầu dục, góc khối là chỗ trống): đẩy điểm đầu ra phía nào đi thẳng tới đích được,
+## ưu tiên đuôi hay đầu cùng phía; không được thì ra sườn.
+func _out(r: Rect2, a: Vector3, b: Vector3) -> Vector3:
 	if r.size == Vector2.ZERO or not r.has_point(Vector2(a.x, a.z)): return a
-	return Vector3(r.end.x + 0.05 if a.x > r.get_center().x else r.position.x - 0.05, 0, a.z)
+	var doc := Vector3(a.x, 0, r.end.y + 0.05 if a.z > r.get_center().y else r.position.y - 0.05)
+	return doc if not cuts(r, doc, b) else Vector3(r.end.x + 0.05 if a.x > r.get_center().x else r.position.x - 0.05, 0, a.z)
 
-func _clear(a: Vector3, b: Vector3) -> bool: var r := _body(); return not cuts(r, _out(r, a), b) and super(a, b)
+## Chỗ cầu thang sẽ đứng: Cụ đang bước tới đón thì dẫn tới nơi Cụ sẽ nằm, khỏi chỉ đường cũ rồi đổi ý giữa chừng. Lại gần rồi thì theo cầu thang thật.
+func _dz() -> float:
+	var tw := world as TurtleWorld; var dz := tw.come_left()
+	return 0.0 if dz <= 0.0 or world.player.seen().distance_to(tw.shell.tail()) < 9.0 else dz
+func _tail() -> Vector3: return (world as TurtleWorld).shell.tail() - Vector3(0, 0, _dz())
+
+func _clear(a: Vector3, b: Vector3) -> bool: var r := _body(); return not cuts(r, _out(r, a, b), b) and super(a, b)
 
 func way_to(a: Vector3, b: Vector3) -> PackedVector3Array:
-	var r := _body(); var a0 := _out(r, a)
+	var r := _body(); var a0 := _out(r, a, b)
 	if not cuts(r, a0, b): return path(a, b)
 	var best: Array = []; var bd := 1e9; var g := r.grow(1.0)
 	for x: float in [g.position.x, g.end.x]:
@@ -170,7 +179,7 @@ func _process(dt: float) -> void:
 		if one: _one(dt)
 		else: _ta = 0.0; _ba = 0.0; beacon = Vector3.INF; _tmesh.clear_surfaces()
 		return
-	var p := world.player.seen(); var t := tw.shell.tail(); _ht -= dt
+	var p := world.player.seen(); var t := _tail(); _ht -= dt
 	if _ht <= 0.0:
 		_ht = 0.3; _hlane = plan(p, t, _hlane); home_m = lane_len(p, _hlane); red = tw.slack(home_m) < 4.0
 	if _hlane.is_empty(): _hlane = PackedVector3Array([t * Vector3(1, 0, 1)])

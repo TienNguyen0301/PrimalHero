@@ -156,7 +156,8 @@ func _physics_process(dt: float) -> void:
 	_vuong = _vuong + dt if stuck > 0.25 else 0.0
 	if _vuong > 2.0: _vuong = 0.0; strafe = -strafe  # vướng lâu thì lách sang bên kia, không ép mãi vào một vật
 	if kieu == "mo" and tw and is_instance_valid(tw) and tw.player and not finished: _soi_ket()
-	if a.has("quay") and g and g.hud: g.hud.set_process(true)
+	if a.has("quay") and g and g.hud:  # đi qua cần điều khiển như người thật, không thì HUD tưởng chưa ai chạy và treo mãi bàn tay kéo
+		g.hud.joy.value = tw.player.move_input.limit_length(1.0) if tw and is_instance_valid(tw) and tw.player else Vector2.ZERO; g.hud.set_process(true)
 
 func _screen() -> void:
 	var s := g.open
