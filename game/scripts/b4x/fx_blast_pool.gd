@@ -17,9 +17,8 @@ var _lr: float = 1.0
 var _sp: Array = []      # tàn bay: vị trí, vận tốc, tuổi, đời, khoá vệt
 var _key: int = 1000
 
-func _sh(code: String) -> Shader: var s := Shader.new(); s.code = code; return s
 func _ready() -> void:
-	top_level = true; process_priority = 12; var pl := PlaneMesh.new(); pl.size = Vector2(2, 2); var ms := _sh(MARK); var ls := _sh(LOE)
+	top_level = true; process_priority = 12; var pl := PlaneMesh.new(); pl.size = Vector2(2, 2); var ms := FxFire.code("vet", MARK); var ls := FxFire.code("loe", LOE)
 	for i in 6: var m := ShaderMaterial.new(); m.shader = ms; m.render_priority = -2; m.set_shader_parameter("nhieu", FxFire.noise()); var o := MeshInstance3D.new(); o.mesh = pl; o.material_override = m; o.visible = false; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(o); _marks.append([o, m, 0.0, 1.0])
 	for i in 4: var m := ShaderMaterial.new(); m.shader = ls; m.render_priority = 5; var o := MeshInstance3D.new(); o.mesh = pl; o.material_override = m; o.visible = false; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(o); _lo.append([o, m, 9.0, 0.1, 1.0])
 	_lamp = OmniLight3D.new(); _lamp.light_color = Color("#ffb066"); _lamp.light_energy = 0.0; _lamp.visible = false; add_child(_lamp)

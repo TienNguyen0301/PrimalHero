@@ -1,4 +1,5 @@
 shader_type spatial;
+// Màu: unshaded trong Compatibility 4.7.2 ghi thẳng sRGB ra màn hình (đo bằng tests/vfx_lab/do_mau), nên alpha nhân trước chỉ là màu * a.
 render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never, blend_premul_alpha, fog_disabled, skip_vertex_transform;
 // Hai hình có hướng dùng chung một lượt vẽ. Trục X của hạt = hướng (độ dài là bề dài), trục Y = bề ngang.
 // CUSTOM = (tuổi 0..1, số ngẫu nhiên, mức nóng, kiểu): kiểu 0 vết toé ở chỗ trúng, 1 vệt khí sau đạn.
@@ -11,7 +12,6 @@ void vertex() {
 	if (cu.w < 0.5) x = vec3(d * max(length(x.xy), l * 0.72), 0.0);  // vết toé không bị lép khi đòn hướng vào máy quay
 	VERTEX = o + x * VERTEX.x + vec3(-d.y, d.x, 0.0) * w * VERTEX.y + vec3(0.0, 0.0, 0.25); NORMAL = vec3(0.0, 0.0, 1.0);
 }
-vec3 dau_ra(vec3 m, float a) { return pow((m * a + 0.055) / 1.055, vec3(2.4)) * step(0.001, a); }  // đảo đúng phép đổi màu cuối của Compatibility: mép trong suốt không bị sẫm
 void fragment() {
 	float t = cu.x; float s = cu.y * 7.0; float a; vec3 c;
 	if (cu.w < 0.5) {
@@ -29,5 +29,5 @@ void fragment() {
 		a = (1.0 - smoothstep(be * 0.3, be + 0.001, y)) * smoothstep(0.18, 0.55, n + x * 0.55 - t * 0.9) * co.a * (1.0 - t);
 		c = mix(co.rgb, vec3(1.0, 0.97, 0.88), smoothstep(0.55, 0.0, y / max(be, 0.01)) * cu.z);
 	}
-	ALBEDO = dau_ra(pow(max(c, vec3(0.0)), vec3(0.4545)), a); ALPHA = a;
+	ALBEDO = c * a; ALPHA = a;
 }

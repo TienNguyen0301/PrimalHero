@@ -17,6 +17,9 @@ var _big: bool = true
 static func sh(n: String) -> Shader:
 	if not _sh.has(n): _sh[n] = load("res://assets/shaders/%s.gdshader" % n)
 	return _sh[n]
+static func code(n: String, c: String) -> Shader:  # shader viết thẳng trong mã: mỗi đoạn chỉ dịch một lần cho cả game
+	if not _sh.has(n): var g := Shader.new(); g.code = c; _sh[n] = g
+	return _sh[n]
 static func noise() -> Texture2D: return load(DIR + "nhieu.png")
 
 const GLOW := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never, blend_add, fog_disabled;

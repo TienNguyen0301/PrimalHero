@@ -15,15 +15,22 @@ def kuwahara(im, r=3):  # nét cọ: mỗi điểm lấy trung bình của góc 
     i = np.argmin(np.array(V), 0); return np.take_along_axis(np.array(M), i[None, ..., None], 0)[0]
 def bac(x, n, mem=.25):  # gom thành n bậc nhưng mép giữa hai bậc vẫn mềm
     y = x * n; f = np.floor(y); return (f + ss(.5 - mem, .5 + mem, y - f)) / n
-fs = sorted(glob.glob(tm + '/k_*.exr')); F = [cv2.imread(f, cv2.IMREAD_UNCHANGED).astype(np.float32) for f in fs]; n = len(F); O = []
-if loai == 'lua':
-    G = np.array([f[..., 1] for f in F]); chuan = np.percentile(G[G > .02], 97)
+fs = sorted(glob.glob(tm + '/k_*.exr')); n = 0; F = [cv2.imread(f, cv2.IMREAD_UNCHANGED).astype(np.float32) for f in fs]; n = len(F); O = []
+if loai == 'lua' and glob.glob(tm + '/k_*.npy'):  # khung từ chieu_lua.py: kênh 0 bề dày lửa, 1 lớp vỏ cháy
+    from scipy.ndimage import gaussian_filter as GF, map_coordinates
+    G = np.array([np.load(f) for f in sorted(glob.glob(tm + '/k_*.npy'))]); lap = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+    if lap: m = len(G) - lap; w = ss(0, 1, (np.arange(lap) + .5) / lap)[:, None, None, None]; G[:lap] = (G[m:] ** 2 * (1 - w) + G[:lap] ** 2 * w) ** .5; G = G[:m]
+    n = len(G); S = G.shape[1]; yy, xx = np.mgrid[0:S, 0:S].astype(np.float32); cao = np.clip((S * .93 - yy) / (S * .86), 0, 1)
+    T0 = np.percentile(G[..., 0][G[..., 0] > .02], 96); V0 = np.percentile(G[..., 1][G[..., 1] > .02], 96); px = S / 512.
     for g in G:
-        h = np.clip(g / chuan, 0, 1.3)
-        if phong == 'mem': h = h ** .62; c = ramp(h, [(0, '#8a1c08'), (.22, '#e0420f'), (.42, '#ff7a1a'), (.66, '#ffb43a'), (.88, '#ffe28a'), (1.1, '#fff6d2')]); al = ss(.05, .50, h)
-        elif phong == 'tay': h = kuwahara(np.dstack([h ** .62] * 3), 3)[..., 0]; b = bac(np.clip(h, 0, 1), 5, .16); c = ramp(b, [(0, '#c2361a'), (.2, '#e8431c'), (.4, '#ff8a24'), (.6, '#ffc247'), (.8, '#ffeaa0'), (1, '#fff6d8')]); al = ss(.17, .25, h)
-        else: h = cv2.GaussianBlur(h, (0, 0), 1.2) ** .62; c = ramp(h, [(0, '#ff5a14'), (.24, '#ff5a14'), (.32, '#ffb648'), (.50, '#ffdb7c'), (.75, '#fff0b8'), (1.1, '#fffbe6')]); al = ss(.20, .29, h)  # kem đặc, mép cam mảnh
-        O.append(np.dstack([c, al]))
+        t, v = g[..., 0] / T0, g[..., 1] / V0
+        if phong == 'mem':   # bán thực: còn đủ nếp gập, mép tan mềm, ngọn mỏng
+            h = (GF(t, 1.2 * px) * .95 + GF(v, 1.0 * px) * .22); h = np.clip(h * (1.05 - .42 * cao), 0, 1.3) ** .92; al = ss(.02, .26, h); c = ramp(h, [(0, '#c22c08'), (.12, '#ea4a0c'), (.30, '#ff7412'), (.52, '#ff9d22'), (.76, '#ffca4e'), (1.0, '#ffeb9e'), (1.2, '#fff6cf')])
+        elif phong == 'tay':  # vẽ tay: làm trơn theo chiều đứng rồi gom bậc, mỗi bậc một mảng nét
+            h = GF(t, (5.5 * px, 2.6 * px)) * 1.25 + GF(v, (4 * px, 2 * px)) * .25; h = np.clip(h * (1.1 - .25 * cao), 0, 1.2) ** .72; al = ss(.155, .195, h); c = ramp(bac(np.clip(h / 1.0, 0, 1), 5, .10), [(0, '#d63b16'), (.2, '#f0561a'), (.4, '#ff8f27'), (.6, '#ffc247'), (.8, '#ffe893'), (1, '#fff7da')])
+        else:                 # khối dày: thân kem đặc, mép cam mảnh, mảng rời rõ
+            h = GF(t, (3.6 * px, 2.2 * px)) * 1.35 + GF(v, 2 * px) * .30; h = np.clip(h * (1.12 - .15 * cao), 0, 1.3) ** .70; al = ss(.17, .23, h); c = ramp(h, [(0, '#f2480f'), (.21, '#f2480f'), (.29, '#ff8a22'), (.37, '#ffc25a'), (.55, '#ffe08e'), (.8, '#fff2c6'), (1.1, '#fffbe8')])
+        al = al * ss(0, .03, cao) * (1 - ss(.94, 1, cao)); O.append(np.dstack([c, al]))
 else:
     day = np.concatenate([(f[..., 2] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F]); tro = np.concatenate([(f[..., 0] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F]); KN = .78 / np.percentile(day, 96); KT = .30 / np.percentile(tro, 80)  # tự cân sáng: mặt hứng nắng gần bậc sáng nhất, mặt khuất còn sáng trời
     nhiet = np.concatenate([(f[..., 1] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F[:max(2, n // 5)]]); NH = max(1e-3, np.percentile(nhiet, 85)) * float(os.environ.get('NH', '1'))

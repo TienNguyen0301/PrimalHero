@@ -1,5 +1,5 @@
 extends Node3D
-## Phòng thí nghiệm lửa trại: cùng bếp củi, ánh sáng, góc máy; mỗi lần một phương pháp. Tham số: pp=<shader|tay|sim1|sim2|sim3|hat|mesh|hybrid> nen=<dem|ngay> ra=<tiền tố ảnh> khung=<số> buoc=<giây> gan=1
+## Phòng thí nghiệm lửa trại: cùng bếp củi, ánh sáng, góc máy; mỗi lần một phương pháp. Tham số: pp=<shader|tay|sim1 (mô phỏng)|sim2 (vẽ tay, đủ lớp)|hat|mesh|hybrid> nen=<dem|ngay> ra=<tiền tố ảnh> khung=<số> buoc=<giây> gan=1
 ## Mỗi phương pháp là tests/vfx_lab/pp_<tên>.gd có: static func make(parent: Node3D, p: Vector3) -> Node3D (gốc lửa ở p, lửa cao khoảng 1,5 m).
 var a: Dictionary = {"pp": "hybrid", "nen": "dem", "ra": "user://lab", "khung": "12", "buoc": "0.1", "gan": "0", "cho": "3.0"}
 func _ready() -> void:
@@ -13,7 +13,7 @@ func _ready() -> void:
 		var r := MeshInstance3D.new(); r.mesh = FxRock.mesh(2, 0.3, 1); r.material_override = FxRock.mat(Color("#8f877d")); r.position = q[0]; r.scale = Vector3.ONE * q[1]; add_child(r)
 	var l := OmniLight3D.new(); l.position = Vector3(0, 1.3, 0); l.omni_range = 7.5; l.light_color = Color("#ffb877"); add_child(l)
 	var n: String = a.pp; var b: FxBonfire
-	if n.begins_with("sim") or n == "hybrid": b = FxBonfire.make(self, Vector3.ZERO, int(n.right(1)) if n.begins_with("sim") else 1)
+	if n.begins_with("sim") or n == "hybrid": b = FxBonfire.make(self, Vector3.ZERO, int(n.right(1)) if n.begins_with("sim") else 3)
 	else: b = FxBonfire.make(self, Vector3.ZERO, 1, 1.0, true); load("res://tests/vfx_lab/pp_%s.gd" % n).make(self, Vector3(0, 0.12, 0))
 	b.light = l; b.light_k = 1.7 if dem else 0.55
 	await get_tree().create_timer(float(a.cho)).timeout

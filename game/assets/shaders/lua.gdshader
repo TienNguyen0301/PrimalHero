@@ -1,4 +1,5 @@
 shader_type spatial;
+// Màu: unshaded trong Compatibility 4.7.2 ghi thẳng sRGB ra màn hình (đo bằng tests/vfx_lab/do_mau), nên alpha nhân trước chỉ là màu * a.
 render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never, blend_premul_alpha, fog_disabled;
 // Ngọn lửa: nhiễu trôi lên bẻ cong một bóng giọt nước, càng lên cao càng đứt thành lưỡi. Gốc đặc và sáng, ngọn mảnh và đỏ.
 uniform sampler2D nhieu : filter_linear, repeat_enable;
@@ -26,7 +27,6 @@ float luoi(vec2 p, float s, float t, float w, float h) {  // một lưỡi lửa
 	float day = smoothstep(-0.10, 0.03, p.y + 0.5 * (ben - abs(x)) * 0.25);
 	return (1.0 - abs(x) / max(ben, 0.004) + (a * 1.25 + b * 1.10) * smoothstep(0.12, 0.85, y) - 0.30 * y * y) * day;
 }
-vec3 dau_ra(vec3 m, float a) { return pow((m * a + 0.055) / 1.055, vec3(2.4)) * step(0.001, a); }  // đảo đúng phép đổi màu cuối của Compatibility: mép trong suốt không bị sẫm
 void fragment() {
 	float t = TIME * nhanh; vec2 p = vec2(q.x * hep, q.y - 0.06);
 	float a1 = luoi(p, seed, t, 0.235, 0.80);
@@ -44,6 +44,6 @@ void fragment() {
 	c = mix(c, vec3(1.0, 0.64, 0.14), smoothstep(0.44, 0.58, n));
 	c = mix(c, vec3(1.0, 0.95, 0.70), smoothstep(0.74, 0.90, n));
 	float a = smoothstep(0.02, 0.13, h) * min(1.0, k * 1.6);
-	ALBEDO = dau_ra(c * 1.06, a);  // nhân độ đục trong sRGB (Compatibility đổi màu sau shader)
+	ALBEDO = c * 1.06 * a;
 	ALPHA = a * mix(0.55, 0.92, smoothstep(0.1, 0.5, n));
 }
