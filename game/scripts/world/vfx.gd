@@ -113,15 +113,18 @@ func trail(a: Vector3, b: Vector3, c: Color, wide: float, life: float = 0.20) ->
 	if d.length() > 0.01: line((a + b) * 0.5, d.normalized() * 0.001, d.length() * 1.03, wide * 1.35, life, c)
 
 func sparks(p: Vector3, c: Color, n: int, v: float, wide: float = 0.10) -> void:  # tia tóe quanh chỗ trúng
+	if FxStrike.on(): FxFine.of(get_parent()).sparks(p, n, v, clampf(wide * 0.65, 0.04, 0.08), 0.28, Color(c, 1.0)); return
 	for i in n:
 		var a := TAU * (i + randf() * 0.7) / n; line(p, Vector3(cos(a), randf_range(-0.1, 1.0), sin(a)).normalized() * v * randf_range(0.6, 1.1), 0.55, wide, randf_range(0.14, 0.24), c)
 
 func flash(p: Vector3, r: float, c: Color, dur: float = 0.16, core: Color = Color.WHITE) -> void:  # chớp trúng đòn
+	if FxStrike.on(): FxFine.of(get_parent()).flare(p, r * 1.15, dur * 1.1, 0.9, c, 0.0, false, 0.5); return  # B4X: loé mềm có lõi, không còn sao phẳng
 	var o := _stars[_si]; _si = (_si + 1) % _stars.size(); var m: ShaderMaterial = o.material_override; _stop(o)
 	o.global_position = p; o.scale = Vector3(r, r, r); o.visible = true; m.set_shader_parameter("a", c); m.set_shader_parameter("core", core); m.set_shader_parameter("seed", randf() * 0.9 - 0.45); m.set_shader_parameter("t", 0.0)
 	var tw := create_tween(); o.set_meta("tw", tw); tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur); tw.tween_callback(func() -> void: o.visible = false)
 
 func impact(p: Vector3, big: bool, c: Color = Color("#fff0b8"), kind: String = "hit") -> void:  # đá trúng: chớp sao, tia và hiệu ứng riêng của từng loại đá
+	if kind == "hit" and Juice.on() and FxStrike.on(): flash(p, 0.6 if big else 0.4, c, 0.09); sparks(p, c, 7 if big else 4, 6.0); return
 	if kind == "hit" and Juice.on(): flash(p, 0.6 if big else 0.4, c, 0.09, Color("#fff4dc")); sparks(p, c, 4 if big else 3, 6.0, 0.06); return  # phần còn lại Juice.hit lo, khỏi chồng hai lớp
 	flash(p, 1.25 if big else 0.80, c, 0.18 if big else 0.13); sparks(p, c, 11 if big else 7, 9.5 if big else 7.0, 0.11 if big else 0.08)
 	if kind != "hit" or Progress.mode != "rua": play(kind, p, (1.35 if big else 0.95) * (1.25 if kind != "hit" else 1.0), true)  # ảnh "hit" là đá vỡ văng lên, chỉ còn dùng ở chế độ cũ
@@ -142,6 +145,7 @@ func quake(p: Vector3, r: float, c: Color = Color("#ffb648")) -> void:  # đá t
 	play("boulder", p, r * 1.15); rocks(p, ROCK, 6, 7.0, 0.55 + 0.16 * r)
 
 func smack(p: Vector3, r: float, c: Color, ground: bool = true) -> void:  # vũ khí của hero trúng cả vùng: vòng lan và tia quét ngang, không có đá văng
+	if FxStrike.on(): FxFine.of(get_parent()).dust(Vector3(p.x, 0.0, p.z), r * 0.65, 6, 1.4, 0.50, 0.40, 0.26); return  # chút bụi ở mép tầm trúng, không vòng kẻ; phần còn lại Juice.hit lo
 	ring(p, r, c, false, 0.28)
 	if ground and not Juice.on(): crack(p, r * 0.7, c, 0.5); dust(p, r * 0.7, 2)  # có lớp cảm giác đòn: nứt và bụi thấp để Juice.hit lo, khỏi hai lớp chồng nhau
 	var tia := 6 if Juice.on() else 10
@@ -253,6 +257,10 @@ func _mi(m: Mesh, s: Shader) -> MeshInstance3D:
 	return o
 
 func burst(p: Vector3, c: Color, n: int, v: float) -> void:  # mảnh vụn văng ra, mỗi mảnh một cỡ và một hướng riêng
+	if FxStrike.on():  # B4X: màu rực là tia sáng, màu đất đá là mảnh thật có nắng có bóng
+		if c.v > 0.85 and c.s > 0.42 or c.v > 0.97: FxFine.of(get_parent()).sparks(p + Vector3.UP * 0.15, FxTier.count(mini(n, 24)), v * 1.15, 0.06, 0.55, c, Vector2(0.25, 1.25))
+		else: FxImpact.of(get_parent()).debris("dat", p + Vector3.UP * 0.15, Vector3.ZERO, mini(n, 16), v * 0.8, 0.17, 0.75, 1.0, 1.0, false, c)
+		return
 	var cl := c.srgb_to_linear()
 	for i in maxi(1, n):
 		var a := 2.39996 * i + randf(); var up := randf_range(0.45, 1.15); var k := randf_range(0.10, 0.26); var life := randf_range(0.45, 0.75)

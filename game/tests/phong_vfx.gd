@@ -18,7 +18,7 @@ var _max := {"calls": 0, "lines": 0, "gems": 0, "fx": 0, "obj": 0}
 func _ready() -> void:
 	process_priority = 100
 	for q in OS.get_cmdline_user_args(): var k := q.split("="); a[k[0]] = k[1] if k.size() > 1 else "1"
-	a.out = a.get("out", "user://vfx"); DirAccess.make_dir_recursive_absolute(a.out); seed(3)
+	a.out = a.get("out", "user://vfx"); FxStrike.mode = int(a.get("kieu", "2")); DirAccess.make_dir_recursive_absolute(a.out); seed(3)
 	Progress.mode = "rua"; Progress.store = SaveStore.new("user://phong_vfx.json")
 	var on: Dictionary = (Data.b4x.on as Dictionary).duplicate(); for k: String in ["story", "terrain", "journey", "hud", "quiet"]: on[k] = false
 	on.juice = not a.has("cu"); Data.b4x["on"] = on
@@ -32,7 +32,8 @@ func _ready() -> void:
 	for d: String in list: await _run(d)
 	get_tree().quit()
 
-func wait(s: float) -> void: await get_tree().create_timer(s, true).timeout
+func wait(s: float) -> void:  # lúc chờ thì không vẽ: máy vẽ bằng phần mềm nhanh hơn hẳn
+	RenderingServer.render_loop_enabled = false; await get_tree().create_timer(s, true).timeout
 func _dong() -> void:
 	while g.open: g.open.close(); await wait(0.1)
 
@@ -55,6 +56,7 @@ func _clear() -> void:
 	tw.player.move_input = Vector2.ZERO; tw.player.combat.target = null; tw.player._yaw_to = PI
 
 func _foe(off: Vector3, kind: String = "rock_lizard") -> Enemy:
+	if kind == "rock_lizard": kind = a.get("con", kind)
 	var e := tw.spawn(kind, AT + off); e.health.max_hp = 999999; e.health.hp = 999999; e._stun = 9.0; e._yaw = atan2(-off.x, -off.z); foes.append(e); return e
 
 func _arm(id: String) -> void:
@@ -132,6 +134,8 @@ func _nem(id: String, e: Enemy, strong: bool) -> void:  # y như Combat sẽ là
 
 func _chup(d: String, go: Callable, idx: Array, mid: Vector3) -> void:
 	var tiles: Array[Image] = []; var c := tw.cam.unproject_position(mid + Vector3.UP * 0.8); var size := get_viewport().get_visible_rect().size
+	RenderingServer.render_loop_enabled = true
+	for i in 3: await RenderingServer.frame_post_draw
 	go.call()
 	var last: int = idx[-1]
 	for f in range(1, last + 1):

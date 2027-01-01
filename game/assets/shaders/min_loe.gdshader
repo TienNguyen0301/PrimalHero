@@ -10,6 +10,6 @@ void fragment() {
 	if (dat > 0.5) { float n = texture(nhieu, u * 0.5 + seed).r; a = exp(-r * r * 4.2) * (0.55 + 0.75 * n) * e * mep; loi = exp(-r * r * 22.0) * e * 0.35; }
 	else { float n = texture(nhieu, d * 0.55 + seed).r; float n2 = texture(nhieu, d * 1.6 - seed + t * 0.15).r; float dai = 0.16 + 0.95 * pow(smoothstep(0.42, 0.95, n * 0.6 + n2 * 0.5), 1.4); float tia = exp(-r / (dai * 0.34)) * smoothstep(0.0, 0.10, r) * smoothstep(0.35, 0.75, n2);
 		loi = exp(-r * r * (nguoc > 0.5 ? mix(120.0, 15.0, t * t) : mix(34.0, 90.0, t))) * (nguoc > 0.5 ? smoothstep(0.0, 0.5, t) * (1.0 - smoothstep(0.95, 1.0, t)) : sqrt(e)); a = loi * 1.25 + exp(-r * r * 9.0) * 0.55 * e + exp(-r * 3.2) * 0.30 * e + tia * 1.2 * (nguoc > 0.5 ? e * 0.5 : pow(1.0 - t, 1.3)); a *= mep; }
-	a = clamp(a * manh, 0.0, 1.0); vec3 c = mix(mau * vec3(1.0, 0.56, 0.26), mau, smoothstep(0.10, 0.55, a)); c = mix(c, vec3(1.0, 0.98, 0.91), smoothstep(0.22, 1.25, loi + a * 0.35)); ALBEDO = c * a; ALPHA = a * (dat > 0.5 ? 0.35 : mix(0.72, 0.95, loi));
+	a = clamp(a * manh, 0.0, 1.0); vec3 c = mix(mau * mix(vec3(1.0, 0.56, 0.26), vec3(0.45, 0.62, 0.78), step(mau.r, mau.b)), mau, smoothstep(0.10, 0.55, a)); c = mix(c, vec3(1.0, 0.98, 0.91), smoothstep(0.22, 1.25, loi + a * 0.35)); ALBEDO = c * a; ALPHA = a * (dat > 0.5 ? 0.35 : mix(0.72, 0.95, loi));
 	}
 }

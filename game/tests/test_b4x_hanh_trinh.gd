@@ -68,6 +68,7 @@ func _lanh() -> void:
 
 func _manh() -> void:
 	await moi(1); await sec(0.3); var b: BeastMood = m.beast; var at_ := p.global_position
+	FxFine.of(tw)  # bộ hạt dùng chung của cả thế giới (một đèn loé, tắt khi không đánh): không tính là đèn của cảnh này
 	var den := tw.find_children("*", "OmniLight3D", true, false).size()
 	Story.mark("cuu_dan"); Story.mark("manh_am"); b.on_back({"ember": true, "npc": true, "stone": 0, "wood": 10, "horn": false})
 	ok(b.scenes == 1 and b.ember != null and b.ember.position.distance_to(BeastMood.SPOT) > 1.0, "mảnh đá bay từ chỗ hero")

@@ -36,14 +36,14 @@ func _layer(m: Mesh, mt: Material, n: int, cu: bool) -> MultiMesh:
 	var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = mt; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); add_child(o); return mm
 
 ## Mảnh văng theo nón quanh dir (ZERO là toả tròn). spread 0..1 độ xoè; up độ hất lên. Cỡ mảnh lệch nhau nhiều: vài miếng to, còn lại vụn.
-func debris(kind: String, p: Vector3, dir: Vector3, n: int, speed: float, size: float, life: float = 0.9, spread: float = 0.5, up: float = 0.6, deu: bool = false) -> void:  # deu: mọi mảnh đều là khối vừa, không có vụn
+func debris(kind: String, p: Vector3, dir: Vector3, n: int, speed: float, size: float, life: float = 0.9, spread: float = 0.5, up: float = 0.6, deu: bool = false, mau: Color = Color.TRANSPARENT) -> void:  # deu: mọi mảnh đều là khối vừa, không có vụn. mau: màu riêng thay màu của chất
 	var m: Array = MAT.get(kind, MAT.da); var l: Array = _q[m[0]]; var d := Vector3(dir.x, 0, dir.z); var flat := d.length() < 0.01; d = d.normalized(); n = FxTier.count(n)
 	for i in n:
 		var g := TAU * (i + randf() * 0.8) / maxi(1, n); var go := Vector3(cos(g), 0, sin(g)) if flat else d.rotated(Vector3.UP, randf_range(-1.0, 1.0) * spread * 1.4)
 		var z := size * (randf_range(0.8, 1.25) if deu else randf_range(0.9, 1.35) if i % 4 == 0 else randf_range(0.35, 0.7)); var v := speed * randf_range(0.45, 1.0) * (0.8 if i % 4 == 0 else 1.1)
 		if l.size() >= CAP: l.pop_front()
 		l.append({"p": p, "v": go * v + Vector3.UP * speed * up * randf_range(0.5, 1.1), "s": Vector3(z, z * float(m[4]), z * float(m[5])), "t": 0.0, "d": life * randf_range(0.8, 1.2), "ax": Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)).normalized(),
-			"r": randf() * TAU, "w": randf_range(9.0, 20.0), "c": (m[1] as Color).lerp(m[2], randf()), "b": float(m[3]), "n": 0})
+			"r": randf() * TAU, "w": randf_range(9.0, 20.0), "c": (m[1] as Color).lerp(m[2], randf()) if mau.a == 0.0 else mau.darkened(randf() * 0.30), "b": float(m[3]), "n": 0})
 
 ## Vết toé ở chỗ trúng: xoè về phía dir. len_ là tầm với (m).
 func splat(p: Vector3, dir: Vector3, len_: float, c: Color, hot: float = 1.0, life: float = 0.11) -> void: _add(p + dir.normalized() * len_ * 0.30, dir.normalized() * len_, len_ * 0.9, life, c, hot, 0.0)

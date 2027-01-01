@@ -18,7 +18,7 @@ var _end: float = 0.0
 
 func _init() -> void:
 	if _sh == null: _sh = Shader.new(); _sh.code = CODE
-	_m = ShaderMaterial.new(); _m.shader = _sh; _m.set_shader_parameter("tex", load("res://assets/vfx/digits.png")); _m.render_priority = 1; var q := QuadMesh.new(); q.size = Vector2.ONE; q.material = _m
+	_m = ShaderMaterial.new(); _m.shader = _sh; _m.set_shader_parameter("tex", load("res://assets/vfx/digits.png")); _m.render_priority = 6 if B4x.on("vfx2") else 1; var q := QuadMesh.new(); q.size = Vector2.ONE; q.material = _m
 	multimesh = MultiMesh.new(); multimesh.transform_format = MultiMesh.TRANSFORM_3D; multimesh.use_colors = true; multimesh.use_custom_data = true; multimesh.mesh = q; multimesh.instance_count = CAP
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); visible = false
 

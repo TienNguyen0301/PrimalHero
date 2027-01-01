@@ -5,6 +5,7 @@ extends Node3D
 ## wait (giây) có ở mọi hàm: cả một cú đánh dàn xong bằng một lượt gọi, các lớp cùng một mốc giờ, không cần hẹn giờ ngoài.
 const DIR := "res://assets/vfx/b4x/"
 const CAP := {"hat": 420, "khoi": 56, "dai": 28}
+const NHIEU := {"loe": 14, "vanh": 5, "song": 4, "nut": 5}   # tấm đất, loé cùng lúc: đòn thường dồn dập hơn kỹ năng
 const GOLD := Color(1.0, 0.72, 0.30)    # năng lượng đất: hổ phách. Trắng ngà và đỏ nâu do shader suy ra theo nhiệt
 const DUST := Color("#cdb48c")
 var gio: float = 0.0
@@ -64,7 +65,7 @@ func _process(dt: float) -> void:
 		if on:
 			(q.m as ShaderMaterial).set_shader_parameter("t", t)
 			if q.k == "nut": (q.m as ShaderMaterial).set_shader_parameter("lan", minf(1.3, 0.15 + (gio - q.a) * 12.0))
-	if _duoi != null and _duoi.visible: _duoi.visible = gio - _duoi_t < 0.05; (_duoi.material_override as ShaderMaterial).set_shader_parameter("gio", gio)
+	_run_duoi()
 	var u: float = (gio - _la[0]) / maxf(0.01, _la[1]); _lamp.visible = u >= 0.0 and u < 1.0 and FxTier.level > 0
 	if _lamp.visible: _lamp.light_energy = _la[2] * pow(1.0 - u, 2.0) * minf(1.0, u * 12.0 + 0.4)
 
@@ -74,7 +75,7 @@ func _plate(k: String, x: Transform3D, d: float, wait: float, pr: int, par: Dict
 		if q.k != k: continue
 		n += 1
 		if c.is_empty() or q.a + q.d < c.a + c.d: c = q
-	if c.is_empty() or (c.a + c.d > gio and n < (6 if k == "loe" else 3)):
+	if c.is_empty() or (c.a + c.d > gio and n < int(NHIEU.get(k, 3))):
 		var m := ShaderMaterial.new(); m.shader = FxFire.sh("min_" + k); m.render_priority = pr; var ms: Mesh
 		if k == "loe": var qm := QuadMesh.new(); qm.size = Vector2(2, 2); ms = qm
 		elif k == "vanh": ms = _crown()
@@ -114,8 +115,9 @@ func ribbons(p: Vector3, n: int, tu: float, den: float, cao: Vector2, life: floa
 	for i in n:
 		_put("dai", p, Vector3(tu * randf_range(0.75, 1.15), den * randf_range(0.8, 1.2), quet * randf_range(0.7, 1.25)), Vector3(wait + randf() * life * 0.30, life * randf_range(0.75, 1.1), width * tier(i, n)), Vector3(cao.x * randf_range(0.5, 1.3), cao.y * randf_range(0.7, 1.2), dai * randf_range(0.7, 1.2)), c, Color(a0 + TAU * (i + randf() * 0.5) / n, randf(), randf_range(0.0, 0.5), randf_range(0.8, 1.6)))
 ## 6. Sóng xung kích trong mờ, nằm trên đất; mép dừng đúng bán kính r.
-func shock(p: Vector3, r: float, life: float = 0.45, k: float = 1.0, c1: Color = Color(1.0, 0.82, 0.48), c2: Color = Color(0.80, 0.42, 0.18), wait: float = 0.0) -> void:
-	_plate("song", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.14), Vector3(p.x, p.y + 0.06, p.z)), life, wait, -1, {"manh": k, "c1": c1, "c2": c2})
+func shock(p: Vector3, r: float, life: float = 0.45, k: float = 1.0, c1: Color = Color(1.0, 0.82, 0.48), c2: Color = Color(0.80, 0.42, 0.18), wait: float = 0.0, mem: float = 0.0) -> void:  # mem 1: luồng bụi lăn không có đường mép, cho đòn thường
+	_plate("song", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.14), Vector3(p.x, p.y + 0.06, p.z)), life, wait, -1, {"manh": k, "c1": c1, "c2": c2, "mem": mem})
+func haze(p: Vector3, r: float, life: float = 0.45, k: float = 1.0, c1: Color = Color(1.0, 0.82, 0.48), c2: Color = Color(0.80, 0.42, 0.18), wait: float = 0.0) -> void: shock(p, r, life * 0.85, k * 0.42, c1, c2, wait, 1.0)  # chỉ là hơi bụi loang: đậm hơn nữa thì thành cái đĩa màu trên cỏ
 ## 7. Nạp năng lượng: hạt và dải bị hút về p, lõi sáng dần. sec: đúng bằng lúc tung đòn.
 func charge(p: Vector3, r: float, sec: float, c: Color = GOLD, n: int = 34) -> void:
 	for i in FxTier.count(n):
@@ -129,14 +131,39 @@ func ground_light(p: Vector3, r: float, life: float = 0.35, k: float = 0.8, c: C
 func shade(p: Vector3, r: float, life: float = 1.2, k: float = 0.55, c: Color = Color("#2e1d14"), wait: float = 0.0) -> void:  # nền tối mềm trên đất: đỡ cho lõi sáng bật lên giữa ban ngày
 	_plate("loe", Transform3D(Basis.from_scale(Vector3(r, 1, r)), Vector3(p.x, p.y + 0.035, p.z)), life, wait, -3, {"manh": k, "mau": c, "dat": 1.0, "nguoc": 0.0, "toi": 1.0})
 ## HÌNH CHÍNH của cú nện: vương miện năng lượng loe ra từ chân vật. r: bán kính ngọn, cao: chiều cao so với r.
-func crown(p: Vector3, r: float, life: float = 0.42, cao: float = 0.8, k: float = 1.0, c: Color = Color(1.0, 0.58, 0.18), wait: float = 0.0) -> void:
-	_plate("vanh", Transform3D(Basis(Vector3.UP, randf() * TAU).scaled(Vector3.ONE * r), p), life, wait, 2, {"manh": k, "mau": c, "cao": cao})
+func crown(p: Vector3, r: float, life: float = 0.42, cao: float = 0.8, k: float = 1.0, c: Color = Color(1.0, 0.58, 0.18), wait: float = 0.0, truc: Vector3 = Vector3.UP, nong: float = 1.0) -> void:  # truc: hướng miệng vành. nong 0: bụi đá sáng, 1: lửa
+	var b := Basis(Vector3.UP, randf() * TAU)
+	if truc != Vector3.UP: b = Basis(Quaternion(Vector3.UP, truc.normalized())) * b
+	_plate("vanh", Transform3D(b.scaled(Vector3.ONE * r), p), life, wait, 2, {"manh": k, "mau": c, "cao": cao, "nong": nong})
 ## HÌNH CHÍNH lúc bay: gọi mỗi khung. duoi: vectơ từ đầu về đuôi (m).
-var _duoi: MeshInstance3D
-var _duoi_t: float = -1.0
-func tail(p: Vector3, duoi: Vector3, rong: float, k: float = 1.0, c: Color = Color(1.0, 0.58, 0.18)) -> void:
-	if _duoi == null: var q := QuadMesh.new(); q.size = Vector2(2, 2); var m := ShaderMaterial.new(); m.shader = FxFire.sh("min_duoi"); m.render_priority = 2; m.set_shader_parameter("nhieu", _noise()); _duoi = MeshInstance3D.new(); _duoi.mesh = q; _duoi.material_override = m; _duoi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _duoi.custom_aabb = AABB(Vector3(-9, -9, -9), Vector3(18, 18, 18)); add_child(_duoi)
-	_duoi.global_position = p; _duoi_t = gio; _duoi.visible = true; var mt: ShaderMaterial = _duoi.material_override; mt.set_shader_parameter("duoi", duoi); mt.set_shader_parameter("rong", rong); mt.set_shader_parameter("manh", k); mt.set_shader_parameter("mau", c)
+## khoa: mã của vật đang bay; mỗi vật một đuôi, tối đa DUOI đuôi cùng lúc, hết chỗ thì lấy đuôi cũ nhất.
+const DUOI := 12
+var _duoi: Array = []   # {o, m, khoa, t giờ gọi cuối, a mốc sinh, d đời (0: đuôi gọi mỗi khung), v hướng, l dài, k sức}
+func _cho_duoi(khoa: int) -> Dictionary:
+	var c: Dictionary = {}
+	for q: Dictionary in _duoi:
+		if khoa != 0 and q.khoa == khoa and (q.o as Node3D).visible: return q
+		if c.is_empty() or q.t < c.t: c = q
+	if c.is_empty() or ((c.o as Node3D).visible and _duoi.size() < DUOI):
+		var q := QuadMesh.new(); q.size = Vector2(2, 2); var m := ShaderMaterial.new(); m.shader = FxFire.sh("min_duoi"); m.render_priority = 2; m.set_shader_parameter("nhieu", _noise())
+		var o := MeshInstance3D.new(); o.mesh = q; o.material_override = m; o.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.custom_aabb = AABB(Vector3(-9, -9, -9), Vector3(18, 18, 18)); add_child(o); c = {"o": o, "m": m, "t": -1.0}; _duoi.append(c)
+	c.khoa = khoa; c.d = 0.0; (c.m as ShaderMaterial).set_shader_parameter("lech", randf()); return c
+func tail(p: Vector3, duoi: Vector3, rong: float, k: float = 1.0, c: Color = Color(1.0, 0.58, 0.18), khoa: int = 1, nong: float = 1.0) -> void:
+	var q := _cho_duoi(khoa); var o: Node3D = q.o; var mt: ShaderMaterial = q.m; o.global_position = p; q.t = gio; o.visible = true
+	mt.set_shader_parameter("duoi", duoi); mt.set_shader_parameter("rong", rong); mt.set_shader_parameter("manh", k); mt.set_shader_parameter("mau", c); mt.set_shader_parameter("nong", nong)
+## HÌNH CHÍNH của đòn xuyên: một ngọn lực có mũi ở p, thân kéo dài ngược hướng d; mũi trườn tới, đuôi rút theo rồi tắt trong life giây.
+func lance(p: Vector3, d: Vector3, dai: float, rong: float, life: float = 0.18, c: Color = Color(1.0, 0.58, 0.18), k: float = 1.15, nong: float = 1.0) -> void:
+	tail(p, -d * dai, rong, k, c, 0, nong); var q: Dictionary = _duoi[0]
+	for z: Dictionary in _duoi: if z.t == gio and z.khoa == 0 and float(z.d) == 0.0: q = z
+	q.a = gio; q.d = life; q.v = d; q.l = dai; q.k = k; q.p = p; q.t = gio + life
+func _run_duoi() -> void:
+	for q: Dictionary in _duoi:
+		var o: Node3D = q.o
+		if not o.visible: continue
+		var m: ShaderMaterial = q.m; m.set_shader_parameter("gio", gio)
+		if q.d <= 0.0: o.visible = gio - q.t < 0.05; continue
+		var u: float = (gio - q.a) / q.d; o.visible = u < 1.0
+		if u < 1.0: o.global_position = q.p + q.v * (1.0 - (1.0 - u) ** 3.0) * 0.5; m.set_shader_parameter("duoi", -q.v * q.l * (1.0 - 0.72 * u * u)); m.set_shader_parameter("manh", q.k * (1.0 - u * u))
 ## Vùng sắp nện (thay vòng kẻ đặc fall_mark). r đúng bằng bán kính trúng, sec đúng bằng giờ báo; hạt từ mép bị hút vào tâm.
 func zone(p: Vector3, r: float, sec: float, c: Color = Color(1.0, 0.62, 0.22)) -> void:
 	_plate("vung", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.12), Vector3(p.x, p.y + 0.055, p.z)), sec, 0.0, -1, {"manh": 1.0, "mau": c}); var n := FxTier.count(22)
@@ -146,11 +173,11 @@ func lamp(p: Vector3, r: float, life: float, k: float, wait: float = 0.0) -> voi
 func crack(p: Vector3, r: float, life: float = 1.6, hot: float = 1.0, c: Color = Color(1.0, 0.56, 0.18), wait: float = 0.0) -> void:  # nứt đất có nhiệt
 	_plate("nut", Transform3D(Basis(Vector3.UP, randf() * TAU).scaled(Vector3(r, 1, r)), Vector3(p.x, p.y + 0.04, p.z)), life, wait, -2, {"nong": hot, "mau": c})
 ## Bụi mềm: nhiều lớp mỏng. dir ZERO: toả vành từ r0; hot: ám màu lửa lúc mới bung.
-func dust(p: Vector3, r0: float, n: int, speed: float, size: float, life: float = 0.7, op: float = 0.42, hot: float = 0.0, c: Color = DUST, rise: float = 0.25, wait: float = 0.0, bo: Vector3 = Vector3.INF) -> void:
+func dust(p: Vector3, r0: float, n: int, speed: float, size: float, life: float = 0.7, op: float = 0.42, hot: float = 0.0, c: Color = DUST, rise: float = 0.25, wait: float = 0.0, bo: Vector3 = Vector3.INF, day: Vector3 = Vector3.ZERO) -> void:  # day: luồng gió đẩy cả cụm (m/s)
 	for i in n:
 		var a := TAU * (i + randf() * 0.8) / n; var h := Vector3(cos(a), 0, sin(a)); var g := p + h * r0 + Vector3.UP * size * 0.25
 		if bo != Vector3.INF and Vector2(g.x - bo.x, g.z - bo.z).length() < 1.4: continue  # chừa chỗ hero đứng
-		_put("khoi", g, h * speed * randf_range(0.6, 1.2) + Vector3.UP * 0.2, Vector3(wait + randf() * 0.03, life * randf_range(0.75, 1.2), size * (1.35 if i % 4 == 0 else randf_range(0.55, 0.95))), Vector3(4.2, rise, size * 0.35), Color(c, op * randf_range(0.8, 1.15)), Color(randi() % 4, randf(), randf_range(-0.9, 0.9), hot))
+		_put("khoi", g, h * speed * randf_range(0.6, 1.2) + day * randf_range(0.5, 1.15) + Vector3.UP * 0.2, Vector3(wait + randf() * 0.03, life * randf_range(0.75, 1.2), size * (1.35 if i % 4 == 0 else randf_range(0.55, 0.95))), Vector3(4.2, rise, size * 0.35), Color(c, op * randf_range(0.8, 1.15)), Color(randi() % 4, randf(), randf_range(-0.9, 0.9), hot))
 ## 8. Nổ năng lượng khi trúng: loé → tia lực → tia kim → hạt mềm → tàn. dir: hướng lực (ZERO toả tròn).
 func burst(p: Vector3, r: float, dir: Vector3 = Vector3.ZERO, c: Color = GOLD, k: float = 1.0, wait: float = 0.0) -> void:
 	# một: lõi loé và vương miện thấp; hai: vệt lớn, dải; ba: tia, hạt, tàn

@@ -23,10 +23,11 @@ func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_mm = MultiMesh.new(); _mm.transform_format = MultiMesh.TRANSFORM_3D; _mm.use_colors = true; _mm.mesh = world.vfx._lm.mesh; _mm.instance_count = N; _mm.visible_instance_count = 0
 	_lines = MultiMeshInstance3D.new(); _lines.multimesh = _mm; _lines.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _lines.custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); add_child(_lines)
-	_gm = ShaderMaterial.new(); _gm.shader = (world.vfx._stars[0].material_override as ShaderMaterial).shader
+	_gm = ShaderMaterial.new(); _gm.shader = FxFire.sh("min_loe") if FxStrike.on() else (world.vfx._stars[0].material_override as ShaderMaterial).shader
+	_gm.render_priority = 5; _gm.set_shader_parameter("nhieu", FxFine._noise()); _gm.set_shader_parameter("day", 0.3)
 	var q := QuadMesh.new(); q.size = Vector2(2, 2)
 	_glow = MeshInstance3D.new(); _glow.mesh = q; _glow.material_override = _gm; _glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_glow)
-	_gm.set_shader_parameter("seed", 0.0); _gm.set_shader_parameter("t", 0.25); _gm.set_shader_parameter("core", Color("#fff4dc"))
+	_gm.set_shader_parameter("seed", 0.0); _gm.set_shader_parameter("t", 0.30 if FxStrike.on() else 0.25); _gm.set_shader_parameter("core", Color("#fff4dc"))
 	visible = false; set_process(false)
 
 func feed(p: Player, kind: String, k: float) -> void:
@@ -48,8 +49,9 @@ func _draw(dt: float) -> void:
 	var base := _p.seen(); var full := _k >= 0.999
 	at = _tip()
 	_glow.global_position = at; var beat := 1.0 + (0.14 * sin(_t * 14.0) if full else 0.0)
-	_glow.scale = Vector3.ONE * (0.10 + 0.34 * _k * _k + (0.05 if full else 0.0)) * beat  # viên sỏi trong tay sáng to dần
-	_gm.set_shader_parameter("a", FxLayer.AMBER if _k > 0.45 else FxLayer.DUST); _gm.set_shader_parameter("seed", _t * (1.5 if full else 0.6))
+	_glow.scale = Vector3.ONE * (0.10 + 0.34 * _k * _k + (0.05 if full else 0.0)) * beat * (2.3 if FxStrike.on() else 1.0)  # viên sỏi trong tay sáng to dần
+	_gm.set_shader_parameter("mau", FxFine.GOLD); _gm.set_shader_parameter("manh", 0.45 + 0.6 * _k)
+	_gm.set_shader_parameter("a", FxLayer.AMBER if _k > 0.45 else FxLayer.DUST); _gm.set_shader_parameter("seed", _t * (0.05 if FxStrike.on() else 1.5 if full else 0.6))
 	var cam := get_viewport().get_camera_3d(); var eye := cam.global_position if cam else base + Vector3(0, 10, 6)
 	_mm.visible_instance_count = 0
 	_puff_t -= dt

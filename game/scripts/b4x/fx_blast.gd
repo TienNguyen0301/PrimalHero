@@ -20,6 +20,10 @@ static func explode(w: Node3D, p: Vector3, r: float, gon: bool = false) -> void:
 
 ## Bụi khi vật nặng nện đất. dir ZERO là toả tròn; có hướng thì đá văng về phía đó. tint: màu đất nơi đó.
 static func dust(w: Node3D, p: Vector3, r: float, dir: Vector3 = Vector3.ZERO, tint: Color = Color.WHITE, life: float = 0.66) -> void:
+	if FxStrike.on():
+		var f := FxFine.of(w); var q := Vector3(p.x, 0.0, p.z); var c := Color(FxFine.DUST * tint, 1.0); var i2 := FxImpact.of(w)
+		f.shade(q, r * 1.1, 0.6, 0.40); f.shock(q, r, 0.42, 0.6, Color(0.95, 0.82, 0.60), Color(0.66, 0.46, 0.28)); f.dust(q, r * 0.75, FxTier.count(int(7 + r * 3.0)), 2.2, clampf(r * 0.42, 0.45, 1.1), life, 0.36, 0.0, c, 0.3, 0.03, FxStrike._hero(w), dir * 2.0)
+		i2.debris("tang", q + Vector3.UP * 0.15, dir, 6, r * 3.2, r * 0.17, 0.9, 0.7, 0.95, true); i2.debris("dat", q + Vector3.UP * 0.12, dir, 8, r * 3.6, r * 0.10, 0.7, 0.8, 0.8); return
 	var im := FxImpact.of(w); var g := Vector3(p.x, 0.0, p.z); _kho(w).dent(g, r * 0.55)
 	if r <= 1.6: poof(w, g, r * 2.6, life, dir * r * 0.9, tint)
 	else: _kho(w).wave(g, r, 0.5, tint); _rim(w, g, r, tint)  # vùng rộng: sóng nằm dưới chân, bụi chỉ ở mép
@@ -27,6 +31,7 @@ static func dust(w: Node3D, p: Vector3, r: float, dir: Vector3 = Vector3.ZERO, t
 
 ## Một cụm bụi, không đá không vết đất: chân bước, quái nhỏ bật đi, chỗ xác rơi. co: bề ngang (m).
 static func poof(w: Node3D, p: Vector3, co: float, life: float = 0.45, v: Vector3 = Vector3.ZERO, tint: Color = Color.WHITE) -> void:
+	if FxStrike.on(): FxFine.of(w).dust(p, co * 0.16, 6, 1.0, co * 0.34, life * 1.2, 0.34 * tint.a, 0.0, Color(FxFine.DUST * tint, 1.0), 0.35, 0.0, Vector3.INF, v); return
 	co *= randf_range(0.94, 1.06); FxSheet.of(w).puff("bui", p + Vector3.UP * co * 0.12 + v * 0.1, v, co, life * randf_range(0.94, 1.08), tint, {"ease": 0.70, "hot": 0.0, "spin": 0.0, "rise": 0.0, "drag": 4.0, "rot": randf_range(-0.2, 0.2)})
 
 ## Vành bụi thấp ở MÉP vùng đánh, toả ra ngoài. Chừa chỗ hero đứng: không bao giờ phủ lên người chơi.

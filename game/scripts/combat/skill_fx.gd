@@ -117,7 +117,9 @@ func _step(q: Dictionary, dt: float, spin: float = 0.0) -> bool:  # true đúng 
 	if spin > 0.0:
 		var ax := ((q.b as Vector3) - (q.a as Vector3)).cross(Vector3.DOWN); o.global_rotate(ax.normalized() if ax.length() > 0.05 else Vector3.RIGHT, spin * dt)  # lăn về phía trước
 	elif p.distance_to(q.was) > 0.01: _point(o, p - (q.was as Vector3))
-	if not (q.has("nang") and FxStrike.on()): world.vfx.trail(q.was, p, Color(_col(), 0.7), wd)
+	if FxStrike.on() and id in ["boulder", "javelins"]:
+		if not q.has("nang") and p.distance_to(q.was) > 0.01: FxFine.of(world).tail(p, ((q.was as Vector3) - p).normalized() * (1.1 if id == "boulder" else 1.8 if q.has("up") else 3.0), 0.32 if id == "boulder" else 0.26 if q.has("up") else 0.40, 0.55 if id == "boulder" or q.has("up") else 0.8, FxHit.BUI if id == "boulder" else FxHit.NGA, o.get_instance_id(), 0.0 if id == "boulder" or q.has("up") else 0.35)
+	elif not (q.has("nang") and FxStrike.on()): world.vfx.trail(q.was, p, Color(_col(), 0.7), wd)
 	o.global_position = p; q.was = p
 	if q.has("nang") and FxStrike.on():  # kéo dài theo chiều rơi; đầu khung sau o.scale đặt lại từ đầu
 		var z := clampf((u - 0.76) / 0.24, 0.0, 1.0); o.global_basis = Basis.from_scale(Vector3(1.0 - 0.10 * z, 1.0 + 0.28 * z, 1.0 - 0.10 * z)) * o.global_basis
@@ -232,7 +234,7 @@ func _do_javelins(dt: float) -> void:  # ném một bó lên trời, lao cắm x
 		if Juice.on():  # lao đứng lại đủ một giây, rung cán rồi tan; mỗi cây một tiếng "phập" cao dần
 			var nhip := int(q.get("thu", 1)); _fade(q, 1.1); _rung_can(q.o); Juice.skill(world, "javelins", p, float(d.radius))
 			Juice.sound(world, "chat_go", 0.75, 0.62 + 0.06 * nhip); Juice.sound(world, "dap_da", 0.6, 0.6 + 0.04 * nhip); FxLayer.of(world).kick(Vector3.BACK, 0.10)
-			world.vfx.line(p + Vector3.UP * 1.5, Vector3.UP * 0.001, 2.6, 0.12, 0.18, Color("#fff4dc"))
+			if not FxStrike.on(): world.vfx.line(p + Vector3.UP * 1.5, Vector3.UP * 0.001, 2.6, 0.12, 0.18, Color("#fff4dc"))
 			for e in world.enemies_in(p, float(d.radius)): _nen(e, p, 0.05, 0.25)
 		else: _spark(p + Vector3.UP * 0.5); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3)
 		for e in world.enemies_in(p, float(d.radius)):

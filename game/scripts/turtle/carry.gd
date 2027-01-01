@@ -48,7 +48,7 @@ func _process(dt: float) -> void:
 		_n[k] = move_toward(_n[k], shown(_want(k)) if world.ham.is_empty() else minf(3.0, shown(_want(k))), dt * 26.0); var m: MultiMesh = _mm[k].multimesh; var c := ceili(_n[k]); m.visible_instance_count = c; var x := _x(k)
 		for i in c:
 			var t := float(i) / MAX; var o := _lean * t * t * 2.6; var tw := (sin(i * 2.4) * (0.22 if k == "wood" else 0.5))
-			m.set_instance_transform(i, Transform3D(Basis(Vector3.UP, tw), Vector3(x + o.x + sin(i * 4.1) * 0.018, i * STEP, o.y))); m.set_instance_color(i, Color.WHITE if i % 2 == 0 else Color(0.80, 0.80, 0.80))
+			m.set_instance_transform(i, Transform3D(Basis(Vector3.UP, tw), Vector3(x + o.x + sin(i * 4.1) * 0.018, i * STEP, o.y))); m.set_instance_color(i, (Color.WHITE if i % 2 == 0 else Color(0.80, 0.80, 0.80)) * (Color(0.62, 0.60, 0.60) if k == "stone" and B4x.on("vfx2") else Color.WHITE))  # đá tím nhạt ra nắng cháy thành cục trắng
 
 func fly(k: String, to: Vector3) -> void:  # một món rời đỉnh cột, bay vòng xuống ô
 	var o := MeshInstance3D.new(); o.mesh = mesh(k); o.material_override = mat(); world.add_child(o); var a := top(k); o.global_position = a; var r := randf() * TAU; var side := Vector3(cos(r), 0, sin(r) * 0.8); var tw := world.create_tween()

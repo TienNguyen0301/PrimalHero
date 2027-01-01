@@ -123,7 +123,9 @@ func _land() -> void:
 			else: world.vfx.ring(_b, sr, hc, false, 0.3); world.vfx.crack(_b, sr, hc, 0.9)
 			for o in world.enemies_in(_b, sr):
 				if o != e: _strike(o, d, mult * _k * 0.6, false); o.knock(_b, float(_def.get("knock", 0.4)))
-		world.vfx.impact(_b, crit or weapon == "stone_boulder", hc, String({"stone_ice": "icehit", "stone_thunder": "thunder", "stone_lava": "lava"}.get(like, "hit"))); Audio.sfx("da_trung_nguoi", 0.8, 0.10); _again(e if is_instance_valid(e) else null)
+		if not (FxStrike.on() and Juice.own(weapon)) or like in ["stone_ice", "stone_thunder", "stone_lava"]:  # Ná, Lao đã có Juice.hit vẽ ngay chỗ trúng: thêm chớp ở đây là hai điểm sáng lạc nhau
+			world.vfx.impact(_b, crit or weapon == "stone_boulder", hc, String({"stone_ice": "icehit", "stone_thunder": "thunder", "stone_lava": "lava"}.get(like, "hit")))
+		Audio.sfx("da_trung_nguoi", 0.8, 0.10); _again(e if is_instance_valid(e) else null)
 		if like in ["stone_ice", "stone_thunder"]: Audio.sfx("bang_vo" if like == "stone_ice" else "set_danh", 0.35, 0.1)
 		return
 	var r := Progress.weapon_radius(weapon)
