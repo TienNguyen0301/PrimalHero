@@ -36,6 +36,8 @@ func _ready() -> void:
 	Juice.khong_man = true; FxTier.force(2)
 	_ui(); show_item(0, 0)
 	if SanVfx.arg("kich") != "": _kich.call_deferred()
+	for i_ in 3: await get_tree().process_frame
+	WaitScreen.close()  # bản web: không ai khác gỡ màn chờ
 
 func _exit_tree() -> void: Engine.time_scale = 1.0; get_tree().paused = false
 
