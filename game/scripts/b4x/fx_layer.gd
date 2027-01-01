@@ -33,6 +33,13 @@ var _spi: int = 0
 var _fly: Array[Dictionary] = []  # đạn mạnh đang bay cần vẽ vệt gió
 var _bud: float = CHIP_CAP
 var _chip_t: Dictionary = {}      # mỗi con giáp đá mẻ tối đa một lần mỗi 0,12 giây
+var _au: Array[AudioStreamPlayer] = []  # tiếng sẵn có chơi ở cao độ khác (Audio chỉ cho nâng nốt)
+var _ai: int = 0
+var _snd_t: Dictionary = {}       # cùng một tiếng cách nhau ít nhất 45 ms, cả bầy trúng không vỡ tiếng
+var _kick := Vector2.ZERO         # máy quay bị đẩy theo hướng đòn rồi bật về (m)
+var _kick_w: float = 0.0          # biên độ còn lại
+var _pinned_ms: int = -1000       # lúc lao vừa găm vào một con, để khỏi cắm thêm cây dưới đất
+var _big_ms: int = -1000           # lúc Sỏi khổng lồ vừa nổ: đòn thường trong 1/3 giây sau bỏ mảnh cho đỡ rối
 
 static func of(w: World) -> FxLayer:
 	if w.has_meta("fx_layer"):
@@ -51,6 +58,27 @@ func _ready() -> void:
 	var q := QuadMesh.new(); q.size = Vector2.ONE; q.material = dust_mat()
 	_dm = MultiMesh.new(); _dm.transform_format = MultiMesh.TRANSFORM_3D; _dm.use_colors = true; _dm.mesh = q; _dm.instance_count = DUSTS; _dm.visible_instance_count = 0
 	var d := MultiMeshInstance3D.new(); d.multimesh = _dm; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; d.custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); add_child(d)
+	for i in 8: var a := AudioStreamPlayer.new(); add_child(a); _au.append(a)
+	process_priority = 10  # sau World: cộng cú giật máy lên trên cái rung sẵn có
+
+# ---------------- tiếng và cú giật máy ----------------
+func snd(n: String, vol: float, pitch: float) -> void:
+	var now := Time.get_ticks_msec(); var v := float(Progress.s.settings.sfx) * vol * 0.75
+	if v <= 0.001 or now - int(_snd_t.get(n, -1000)) < 45: return
+	_snd_t[n] = now
+	var i := randi() % int(Audio.VARS.get(n, 1)); var path := "res://assets/audio/sfx/%s.ogg" % (n if i == 0 else "%s_%d" % [n, i + 1])
+	if not ResourceLoader.exists(path): return
+	var p := _au[_ai]; _ai = (_ai + 1) % _au.size(); p.stream = load(path); p.volume_db = linear_to_db(v); p.pitch_scale = pitch * randf_range(0.97, 1.03); p.play()
+
+## Giật máy theo hướng đòn (ngược hướng khi rời tay), tắt trong chừng 0,18 giây. Không đụng vào độ rung của World.
+func kick(dir: Vector3, amp: float) -> void:
+	if amp < _kick_w: return
+	var d := Vector2(dir.x, -dir.z); _kick = d.normalized() if d.length() > 0.01 else Vector2.DOWN; _kick_w = amp
+
+func _run_kick(dt: float) -> void:
+	if _kick_w <= 0.0: return
+	_kick_w = _kick_w * exp(-16.0 * dt) if _kick_w > 0.004 else 0.0
+	if world.cam: var o := _kick * _kick_w; world.cam.h_offset += o.x; world.cam.v_offset += o.y
 
 static var _dust_mat: StandardMaterial3D
 static func dust_mat() -> StandardMaterial3D:  # đốm tròn mép mềm, luôn quay về máy quay (warm.gd vẽ thử một lần)
@@ -91,11 +119,11 @@ func scar(p: Vector3, r: float, c: Color, kind: float, dur: float) -> MeshInstan
 	q.t = 0.0; q.dur = dur; return o
 
 ## Mảnh đá có khối: văng theo hướng dir (ZERO là toả tròn), rơi, không nảy, nằm lại tới hết đời.
-func chips(p: Vector3, dir: Vector3, n: int, v: float, size: float, life: float, c: Color) -> void:
+func chips(p: Vector3, dir: Vector3, n: int, v: float, size: float, life: float, c: Color, spread: float = 0.55) -> void:
 	n = mini(n, int(_bud)); _bud -= n
 	var cl := c.srgb_to_linear(); var d := Vector3(dir.x, 0, dir.z).normalized()
 	for i in n:
-		var a := TAU * (i + randf() * 0.8) / maxi(1, n); var side := Vector3(cos(a), 0, sin(a)); var go := side if d == Vector3.ZERO else (d + side * 0.55).normalized()
+		var a := TAU * (i + randf() * 0.8) / maxi(1, n); var side := Vector3(cos(a), 0, sin(a)); var go := side if d == Vector3.ZERO else (d + side * spread).normalized()
 		var z := size * randf_range(0.7, 1.3); var l := life * randf_range(0.85, 1.15)
 		world.vfx._gem([p, go * v * randf_range(0.45, 1.0) + Vector3.UP * v * randf_range(0.35, 0.75), Vector3(z, z * randf_range(0.65, 0.95), z * randf_range(0.8, 1.2)), l, l, cl * randf_range(0.8, 1.12), world.vfx._rv().normalized(), 0.0, true])
 
@@ -105,24 +133,43 @@ func puff(p: Vector3, n: int, v: float, wide: float, life: float, c: Color) -> v
 		dust(p + go * 0.25, go * v * randf_range(0.5, 1.0), wide * randf_range(1.6, 2.6), life * randf_range(1.0, 1.5), c)
 
 # ---------------- đạn ----------------
+## Ná: "tách" cao, giòn. Lao: "vù" trầm. Đòn mạnh thêm bụi dưới chân, tiếng trầm và máy giật ngược.
 func shot(id: String, from: Vector3, to: Vector3, strong: bool) -> void:
 	var dir := (to - from) * Vector3(1, 0, 1); dir = dir.normalized() if dir.length() > 0.01 else Vector3.BACK
-	var spear := id == "spear"
-	if strong:
-		world.vfx.flash(from + dir * 0.35, 0.45, JADE if spear else AMBER, 0.10, IVORY)
-		for i in 5: world.vfx.line(from + Vector3(randf_range(-0.2, 0.2), randf_range(-0.2, 0.2), randf_range(-0.2, 0.2)), dir * randf_range(5.0, 9.0), 0.9, 0.09, 0.18, Color(IVORY, 0.85))
-		puff(Vector3(from.x, 0.15, from.z), 8, 3.0, 0.3, 0.3, Color(DUST, 0.75))
-	else: puff(from, 3, 1.6, 0.14, 0.16, Color(IVORY, 0.55))
-	_fly.append({"id": id, "from": from, "strong": strong, "q": null, "fid": 0, "was": from, "dir": dir, "t": 0.0})
+	var spear := id == "spear"; var feet := Vector3(from.x, 0.15, from.z) - dir * 0.6
+	if spear:
+		snd("nem_vut", 0.95, 0.66); snd("vut_lon", 0.35 if strong else 0.22, 1.25 if strong else 1.5)
+		puff(feet, 10 if strong else 5, 3.4 if strong else 2.0, 0.3, 0.3, Color(DUST, 0.75))
+		kick(-dir, 0.16 if strong else 0.08)
+		for i in 3: world.vfx.line(from + dir.cross(Vector3.UP) * (i - 1) * 0.35, dir * randf_range(6.0, 9.0), 1.2, 0.05, 0.16, Color(IVORY, 0.8))
+		if strong: snd("dap_da", 0.35, 0.55)
+	elif id == "sling":
+		if strong:
+			snd("ban_na", 0.95, 0.70); snd("vut_lon", 0.45, 1.2); snd("dap_da", 0.5, 0.6)
+			scar(feet, 1.5, Color(DUST, 0.9), 0.0, 0.34); puff(feet, 12, 4.2, 0.34, 0.34, Color(DUST, 0.8)); kick(-dir, 0.15)
+		else: snd("ban_na", 0.8, 1.18); puff(from, 2, 1.4, 0.12, 0.14, Color(IVORY, 0.5))
+	else:
+		if strong: puff(feet, 8, 3.0, 0.3, 0.3, Color(DUST, 0.75))
+		else: puff(from, 3, 1.6, 0.14, 0.16, Color(IVORY, 0.55))
+	if strong: world.vfx.flash(from + dir * 0.35, 0.5, JADE if spear else AMBER, 0.08, IVORY)
+	_fly.append({"id": id, "from": from, "strong": strong, "q": null, "fid": 0, "was": from, "dir": dir, "t": 0.0, "tint": Color(Data.weapon(id).get("trail", "#ffd98f"))})
 
 func _find(f: Dictionary) -> void:  # Combat gọi trước hay sau lúc phóng đều được: nhịp vẽ kế mới dò viên đạn vừa rời tay
 	for q: Projectile in world._proj:
 		if q.active and not q.from_enemy and not q.ally and q.weapon == f.id and q._t < 0.6 and q._a.distance_to(f.from) < 1.2:
 			f.q = q; f.fid = q.id; f.was = q.global_position
-			var m := 2.3 if f.strong else 1.45
-			if f.id != "spear" or f.strong:
-				for o: Node3D in q._models.values():
-					if o.visible: o.scale *= m if f.id != "spear" else 1.3
+			var m := 1.45
+			if f.id == "sling": m = 2.4 if f.strong else 2.1  # phát mạnh đã to sẵn 1,6 lần trong fire()
+			elif f.id == "spear": m = 1.6 if f.strong else 1.3
+			elif f.strong: m = 2.3
+			for o: Node3D in q._models.values():
+				if not o.visible: continue
+				o.scale *= m
+				if f.id == "sling":  # đá sẫm hơn nền đất: viên sỏi đặc và rõ giữa bầy
+					for mi: MeshInstance3D in o.find_children("*", "MeshInstance3D", true, false):
+						for i in mi.mesh.get_surface_count():
+							var sm := mi.get_active_material(i) as ShaderMaterial
+							if sm: sm.set_shader_parameter("tint", Color(0.66, 0.56, 0.50))
 			return
 
 func _run_shots(dt: float) -> void:
@@ -136,15 +183,23 @@ func _run_shots(dt: float) -> void:
 				continue
 		var q: Projectile = f.q
 		if not q.active or q.id != f.fid:
-			if f.id == "spear": stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong)  # cắm lùi về phía người ném để thân lao không chìm trong con vật
+			if f.id == "spear" and Time.get_ticks_msec() - _pinned_ms > 120:  # trượt: cắm xuống đất, "phập"
+				stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong); snd("chat_go", 0.5, 0.75)
 			continue
 		var p := q.global_position; var d: Vector3 = p - f.was
 		if d.length() > 0.02:
-			if f.strong:
-				world.vfx.trail(f.was, p, Color(JADE if f.id == "spear" else AMBER, 0.5), 0.30); world.vfx.trail(f.was, p, Color(IVORY, 0.9), 0.12)
-				var side := d.cross(Vector3.UP).normalized() * randf_range(0.3, 0.55) * (1.0 if randf() < 0.5 else -1.0)
-				world.vfx.line(p + side, -d.normalized() * 2.0, 1.4, 0.05, 0.22, Color(IVORY, 0.7))
-			elif f.id == "sling": world.vfx.trail(f.was, p, Color(STONE, 0.9), 0.30)
+			var side := d.cross(Vector3.UP).normalized()
+			if f.id == "sling":  # đuôi ngắn và đậm, tắt nhanh; bóng đậm trên đất cho thấy viên sỏi đang ở đâu
+				if f.strong: world.vfx.trail(f.was, p, Color(AMBER, 0.6), 0.30, 0.10)
+				world.vfx.trail(f.was, p, Color(IVORY, 0.95), 0.12 if f.strong else 0.09, 0.09)
+				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.42 if f.strong else 0.26, 0.05, Color(0.12, 0.08, 0.05, 0.55))
+				if f.strong: dust(p - d * 0.5, Vector3.ZERO, 0.4, 0.28, Color(DUST, 0.6))
+			elif f.id == "spear":  # lưỡi dao: một sống ngà rất mảnh và dài, hai mép mờ
+				world.vfx.trail(f.was, p, Color(IVORY, 1.0), 0.13, 0.30); world.vfx.trail(f.was, p, Color(f.tint, 0.45), 0.30, 0.20)
+				for s: float in [-1.0, 1.0]: world.vfx.trail(f.was + side * s * 0.22, p + side * s * 0.22, Color(IVORY, 0.35), 0.03, 0.16 if not f.strong else 0.30)
+				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.3, 0.05, Color(0.12, 0.08, 0.05, 0.45))
+			elif f.strong:
+				world.vfx.trail(f.was, p, Color(AMBER, 0.5), 0.30); world.vfx.trail(f.was, p, Color(IVORY, 0.9), 0.12)
 		f.was = p; keep.append(f)
 	_fly = keep
 
@@ -158,15 +213,19 @@ func _back(at: Vector3) -> float:  # cắm trước mặt con vật vừa trúng
 ## Cây lao cắm nghiêng xuống đất, rung đuôi wob giây, đứng đủ stay giây rồi tan thành bụi.
 func stick(at: Vector3, dir: Vector3, model: String, wob: float, stay: float, crack: bool) -> void:
 	var p := _clear_of_walls(Vector3(at.x, 0, at.z), Vector3(dir.x, 0, dir.z).normalized())
+	var s := _spear_slot(model)
+	s.t = 0.0; s.wob = wob; s.stay = stay; s.live = true; s["p"] = p; s["dir"] = Vector3(dir.x, 0, dir.z).normalized(); s["foe"] = null; (s.o as Node3D).visible = true; _place_spear(s)
+	if crack:
+		scar(p, 1.3, Color("#c9a06a", 0.75), CRACK, stay + 0.9); scar(p, 1.1, Color(DUST, 0.8), 0.0, 0.3)
+		chips(p + Vector3.UP * 0.15, s.dir, 7, 4.5, 0.17, 1.2, STONE); puff(p + Vector3.UP * 0.1, 8, 3.0, 0.3, 0.3, Color(DUST, 0.75)); shake(0.16)
+
+func _spear_slot(model: String) -> Dictionary:  # chỗ dùng lại, không đẻ thêm node
 	while _spears.size() < SPEARS: _spears.append({"o": null, "key": "", "t": 0.0, "wob": 0.0, "stay": 0.0, "live": false})
 	var s: Dictionary = _spears[_spi]; _spi = (_spi + 1) % SPEARS
 	if s.key != model:
 		if is_instance_valid(s.o): s.o.queue_free()
 		var o: Node3D = Data.model("weapons", model).instantiate(); o.top_level = true; add_child(o); Toon.apply(o, false, 0.9); s.o = o; s.key = model
-	s.t = 0.0; s.wob = wob; s.stay = stay; s.live = true; s["p"] = p; s["dir"] = Vector3(dir.x, 0, dir.z).normalized(); (s.o as Node3D).visible = true; _place_spear(s)
-	if crack:
-		scar(p, 1.3, Color("#c9a06a", 0.75), CRACK, stay + 0.9); scar(p, 1.1, Color(DUST, 0.8), 0.0, 0.3)
-		chips(p + Vector3.UP * 0.15, s.dir, 7, 4.5, 0.17, 1.2, STONE); puff(p + Vector3.UP * 0.1, 8, 3.0, 0.3, 0.3, Color(DUST, 0.75)); shake(0.16)
+	return s
 
 func _clear_of_walls(p: Vector3, d: Vector3) -> Vector3:  # chỗ cắm lọt trong vách, đá thì lùi về phía người ném tới khi ra ngoài
 	var space := world.get_world_3d().direct_space_state; var q := PhysicsShapeQueryParameters3D.new(); var ball := SphereShape3D.new(); ball.radius = 0.45; q.shape = ball; q.collision_mask = 1
@@ -180,31 +239,70 @@ func _place_spear(s: Dictionary) -> void:  # đuôi ngả sang ngang: máy quay 
 	var o: Node3D = s.o; var d: Vector3 = s.dir; var side := d.cross(Vector3.UP).normalized(); var sway := sin(s.t * 62.0) * 0.20 * maxf(0.0, 1.0 - s.t / maxf(0.01, s.wob))
 	if side.x < 0.0: side = -side
 	var y := (Vector3.DOWN * 0.82 + d * 0.30 - side * 0.52).normalized().rotated(Vector3.UP, sway * 0.6).rotated(d if d != Vector3.ZERO else Vector3.BACK, sway)
+	var pinned: bool = s.get("foe") != null
+	if pinned: y = (d * 0.45 + Vector3.DOWN * 0.75 - side * 0.48).normalized().rotated(Vector3.UP, sway * 1.4)  # cán chổng lên, ngả ngang để nhìn từ trên còn thấy cả cây
 	var x := y.cross(Vector3.UP).normalized() if absf(y.y) < 0.99 else Vector3.RIGHT
 	var k := clampf((s.stay - s.t) / 0.16, 0.01, 1.0) * 1.7
-	o.global_transform = Transform3D(Basis(x * k, y * k, x.cross(y) * k), s.p - y * (0.66 * k - SINK))  # chỉ mũi ngập xuống đất, cả cán còn trên mặt
+	o.global_transform = Transform3D(Basis(x * k, y * k, x.cross(y) * k), s.p - y * (0.66 * k - (0.35 if pinned else SINK)))  # chỉ mũi ngập xuống đất (hay trong con vật), cả cán còn trên mặt
 
 # ---------------- trúng đòn ----------------
+## Một chỗ duy nhất: hình, đứng hình, tiếng, giật máy, quái phản ứng cùng một khung.
 func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: bool) -> void:
 	var spear := id == "spear"; var ground := Vector3(p.x, 0, p.z)
 	var d := Vector3(dir.x, 0, dir.z); d = d.normalized() if d.length() > 0.01 else Vector3.BACK
 	var at := p - d * float(e.def.radius) * 0.6 + Vector3.UP * 0.15  # đúng chỗ chạm: mặt quái phía đạn tới
-	var accent := AMBER if crit or strong else (JADE if spear else Color("#ffd98f"))
-	world.vfx.flash(at, 0.95 if strong else (0.66 if crit else 0.52), accent, 0.08, IVORY)
-	if strong:
-		chips(at, d, 9, 7.0, 0.23, 1.6, BONE if spear else STONE); chips(at, d, 3, 4.0, 0.30, 1.8, DARK_STONE)
-		scar(ground, 1.7, Color("#c9a06a", 0.75), CRACK, 2.0); scar(ground, 1.6, Color(DUST, 0.85), 0.0, 0.32)
-		puff(ground + Vector3.UP * 0.12, 10, 3.5, 0.34, 0.34, Color(DUST, 0.75))
-		for i in 4: world.vfx.line(at, (d + d.cross(Vector3.UP) * (i - 1.5) * 0.55).normalized() * 8.0, 0.8, 0.14, 0.14, Color(IVORY, 0.95))
-		if spear:  # ném nặng phải nặng hơn sỏi mạnh: nứt rộng, đất văng dọc hướng ném, tiếng trầm. Không dừng hình: quay chậm chỉ dành cho hạ trùm
-			scar(ground + d * 0.5, 2.5, Color("#8f6a42", 0.85), CRACK, 2.4); scar(ground, 2.7, Color(DUST, 0.7), 0.0, 0.42); chips(ground + Vector3.UP * 0.2, d, 6, 9.0, 0.32, 2.2, STONE)
-			for i in 6: puff(ground + d * (0.5 + i * 0.45), 2, 1.8, 0.36, 0.4, Color(DUST, 0.7))
-			Audio.sfx("dap_da", 1.0, 0.04); Audio.buzz(26); shake(0.30)
-		else: shake(0.18)
+	if spear: _hit_spear(e, at, ground, d, strong, crit)
+	elif id == "sling": _hit_sling(e, at, ground, d, strong, crit)
 	else:
-		chips(at, d, 5 if crit else 3, 4.8, 0.23, 0.7, BONE if spear else STONE)
-		scar(ground - d * float(e.def.radius) * 1.5, 0.6, Color(DUST, 0.8), 5.0, 0.6); puff(at - Vector3.UP * 0.2, 4, 2.2, 0.2, 0.18, Color(DUST, 0.8))
-		if crit: shake(0.08)
+		world.vfx.flash(at, 0.95 if strong else 0.55, AMBER if crit or strong else Color("#ffd98f"), 0.08, IVORY)
+		chips(at, d, 9 if strong else 3, 5.0, 0.23, 0.8, STONE); puff(at - Vector3.UP * 0.2, 4, 2.2, 0.2, 0.18, Color(DUST, 0.8))
+		e.freeze(0.06 if strong else 0.035, d, 0.15)
+
+## Ná, nảy và giòn: sao ngà bốn cánh, đá vụn văng tiếp theo hướng bắn, viên sỏi nảy bổng lên.
+func _hit_sling(e: Enemy, at: Vector3, ground: Vector3, d: Vector3, strong: bool, crit: bool) -> void:
+	if not strong and Time.get_ticks_msec() - _big_ms < 330: snd("da_trung_nguoi", 0.5, 1.22); return
+	var top := Vector3(at.x, e.mid * 1.7 + 0.2, at.z)  # nhô khỏi lưng con vật, không bị thân che
+	world.vfx.flash(top, (1.6 if strong else (1.25 if crit else 1.0)), AMBER, 0.15 if strong else 0.11, IVORY)  # hình chính: sao bốn cánh lõi ngà viền hổ phách
+	if strong:  # đòn mạnh khác HÌNH: bốn tia quạt phóng tiếp theo hướng bắn
+		for a: float in [-0.5, -0.17, 0.17, 0.5]:
+			var go := d.rotated(Vector3.UP, a); world.vfx.line(at + go * 1.1, go * 5.0, 1.7, 0.13, 0.15, Color(IVORY, 0.95))
+	chips(top, d, 12 if strong else 5, 6.5 if strong else 5.5, 0.34 if strong else 0.25, 1.5 if strong else 0.75, DARK_STONE, 0.28)  # đá vụn văng tiếp theo hướng bắn
+	if _bud >= 1.0:  # viên sỏi nảy bổng ra: một viên to, thấy rõ đường cong; tính chung trần mảnh đá
+		_bud -= 1.0; var side := d.cross(Vector3.UP) * randf_range(-1.0, 1.0)
+		world.vfx._gem([at, -d * 1.6 + side * 2.0 + Vector3.UP * 6.0, Vector3(0.26, 0.22, 0.24) * (1.6 if strong else 1.0), 0.55, 0.55, STONE.lightened(0.25).srgb_to_linear(), world.vfx._rv().normalized(), 0.0, true])
+	snd("da_trung_nguoi", 0.8, 1.22); snd("dap_da", 0.5, 1.75)
+	e.freeze(0.067 if strong else (0.033 if crit else 0.0), d, 0.55 if strong else 0.28)  # Ná thường không khựng: nhịp giòn, quái chỉ giật
+	if strong:  # đòn đà chạy: thêm đúng một hình, vòng bụi đá nổ quanh chân; tiếng trầm
+		scar(ground, 2.1, Color(DUST, 0.95), 0.0, 0.36)
+		for i in 14:
+			var a := TAU * (i + randf()) / 14.0; var go := Vector3(cos(a), 0.08, sin(a)); dust(ground + go * 0.5 + Vector3.UP * 0.18, go * 7.0, 0.55, 0.4, Color(DUST, 0.75))
+		snd("da_roi", 1.0, 0.62); snd("bom_no", 0.3, 0.75); Audio.buzz(22); shake(0.12); kick(d, 0.16)
+	elif crit: kick(d, 0.07)
+
+## Lao, nặng và xuyên: một đường thẳng chọc qua con quái, cán lao găm lại rung, rãnh đất kéo dài sau lưng nó.
+func _hit_spear(e: Enemy, at: Vector3, ground: Vector3, d: Vector3, strong: bool, crit: bool) -> void:
+	var r := float(e.def.radius); var len_ := 3.6 if strong else 2.4
+	var top := Vector3(at.x, e.mid * 1.8 + 0.25, at.z); var mid := top + d * (len_ * 0.5 - 0.2)
+	world.vfx.line(mid, d * 0.001, len_ * 1.15, 0.55 if strong else 0.38, 0.22, Color(WOOD, 0.9))  # hình chính: vệt xuyên, viền gỗ sẫm, sống ngà
+	world.vfx.line(mid, d * 0.001, len_ * 1.35, 0.24 if strong else 0.16, 0.26, Color(IVORY, 1.0))
+	if crit: world.vfx.flash(top, 0.9, AMBER, 0.07, IVORY)
+	chips(at + d * r * 1.6, d, 7 if strong else 3, 7.5, 0.18, 0.9, WOOD, 0.25)  # dăm gỗ xuyên ra phía sau lưng
+	scar(ground + d * (r + 0.5), 0.95 if strong else 0.65, Color("#8f6a42", 0.8), CRACK, 1.5 if strong else 0.75)
+	snd("da_trung_nguoi", 0.9, 0.70); snd("dap_da", 0.65, 0.68)
+	e.freeze(0.10 if strong else 0.05, d, 0.80 if strong else 0.45)
+	_pin_spear(e, d, 1.1 if strong else 0.65)
+	if strong:  # ném nặng: đất cày dài dọc hướng ném, tiếng trầm, máy giật
+		for i in 7: dust(ground + d * (r + i * 0.42) + Vector3.UP * 0.12, d * 2.5 + Vector3.UP * 0.8, 0.40 + 0.05 * i, 0.45, Color(DUST, 0.8))
+		scar(ground + d * 1.9, 1.6, Color("#8f6a42", 0.85), CRACK, 1.5)
+		snd("bom_no", 0.4, 0.62); snd("chat_go", 0.7, 0.62); Audio.buzz(30); shake(0.22); kick(d, 0.28)
+	else: shake(0.10); kick(d, 0.10)
+
+## Lao găm trên mình con vật: mũi ngập trong thân, cán chìa ngược về phía người ném, rung rồi mới tan. Con đó đi đâu lao theo đó.
+func _pin_spear(e: Enemy, d: Vector3, stay: float) -> void:
+	var s := _spear_slot(Progress.weapon_shot("spear"))
+	s.t = 0.0; s.wob = minf(stay, 0.55); s.stay = stay; s.live = true; s["dir"] = d; s["foe"] = e
+	var r := float(e.def.radius); s["off"] = -d * r * 0.30 + Vector3.UP * (e.mid * 1.5 + 0.2); s["p"] = e.global_position + s.off
+	(s.o as Node3D).visible = true; _place_spear(s); _pinned_ms = Time.get_ticks_msec()
 
 func armor_ring(e: Enemy) -> void:
 	var m := ShaderMaterial.new(); m.shader = (world.vfx._rings[0].material_override as ShaderMaterial).shader; m.set_shader_parameter("solid", 10.0); m.set_shader_parameter("a", Color("#c4cad8"))
@@ -271,37 +369,64 @@ func _shed(e: Enemy) -> void:  # chính các phiến giáp trên lưng bay ra, n
 		i += 1
 	e._plates.clear()
 
-func crash(e: Enemy, p: Vector3) -> void:  # bụi lớn bốc theo hướng húc
-	var d := e._dir * Vector3(1, 0, 1); d = d.normalized() if d.length() > 0.01 else Vector3.BACK; var at := Vector3(p.x, 0.3, p.z)
-	chips(at, -d, 9, 6.0, 0.40, 1.8, STONE); chips(at, Vector3.ZERO, 7, 7.0, 0.24, 1.2, DARK_STONE)
-	for i in 22:  # hai luồng bụi toé sang hai bên chỗ đâm, sát đất
-		var go := (d.cross(Vector3.UP) * (1.0 if i % 2 == 0 else -1.0) - d * randf_range(-0.1, 0.9) + Vector3.UP * randf_range(0.05, 0.45)).normalized()
-		dust(at + go * randf_range(0.2, 0.7), go * randf_range(3.0, 7.0), randf_range(0.45, 0.85), randf_range(0.35, 0.65), Color(DUST, 0.75))
-	scar(Vector3(p.x, 0, p.z), 1.7, Color("#c9a06a", 0.75), CRACK, 1.8); scar(Vector3(p.x, 0, p.z) - d * 0.4, 1.3, Color(DUST, 0.55), 5.0, 0.5); scar(Vector3(p.x, 0, p.z), 1.9, Color(DUST, 0.9), 0.0, 0.36)
-	shake(0.24)
+func crash(e: Enemy, p: Vector3) -> void:  # con húc đâm vào đá: đứng hình dài, đá vụn bắn ngược, một vòng bụi; sao choáng do stagger gọi
+	var d := e._dir * Vector3(1, 0, 1); d = d.normalized() if d.length() > 0.01 else Vector3.BACK; var at := Vector3(p.x, 0.5, p.z)
+	_bud = CHIP_CAP
+	chips(at, -d, 12, 7.0, 0.44, 1.9, STONE, 0.8); chips(at, -d, 8, 9.0, 0.22, 1.3, DARK_STONE, 1.0)
+	world.vfx.flash(at + Vector3.UP * 0.4, 1.3, AMBER, 0.12, IVORY)
+	scar(Vector3(p.x, 0, p.z), 2.4, Color(DUST, 0.95), 0.0, 0.42)
+	for i in 14:  # hai luồng bụi toé sang hai bên chỗ đâm, sát đất
+		var go := (d.cross(Vector3.UP) * (1.0 if i % 2 == 0 else -1.0) - d * randf_range(0.0, 0.8) + Vector3.UP * randf_range(0.05, 0.35)).normalized()
+		dust(at + go * randf_range(0.2, 0.7), go * randf_range(4.0, 7.5), randf_range(0.5, 0.85), randf_range(0.4, 0.65), Color(DUST, 0.8))
+	e.freeze(0.24, -d, 0.6)
+	snd("dap_da", 1.0, 0.55); snd("da_roi", 1.0, 0.6); snd("bom_no", 0.35, 0.8); Audio.buzz(35)
+	shake(0.24); kick(d, 0.30)
 
-func death(e: Enemy) -> void:  # tro bụi nhẹ bay lên, không mảng trắng; cú văng cũ của quái giữ nguyên
-	var p := e.global_position + Vector3.UP * e.mid * 0.6; var r := float(e.def.radius)
+static func big(e: Enemy) -> bool: return e.kind == "wild_boar" or e.def.get("elite", false) or e.get("big") == true  # con đáng một cú kết liễu riêng
+
+## Lợn sắp lao: cào đất, bụi tung ra sau chân (dải báo trên đất do Enemy vẽ).
+func paw(e: Enemy) -> void:
+	var back := -e._dir * float(e.def.radius) * 1.4; var p := e.global_position + back
+	for i in 2: dust(p + e._dir.cross(Vector3.UP) * randf_range(-0.5, 0.5) + Vector3.UP * 0.15, -e._dir * randf_range(2.0, 3.5) + Vector3.UP * randf_range(0.8, 1.6), 0.36, 0.4, Color(DUST, 0.85))
+	snd("buoc_co", 0.6, 0.7)
+
+func death(e: Enemy) -> void:  # khoảnh khắc gục: đứng hình, loé ngà một cái, rồi bật cung (Enemy lo). Con to đứng hình lâu hơn hẳn
+	var p := e.global_position + Vector3.UP * e.mid; var r := float(e.def.radius)
 	if e.has_meta("fx_armor") and is_instance_valid(e.get_meta("fx_armor")): (e.get_meta("fx_armor") as Node3D).visible = false  # xác không còn vành khiên
-	for i in 10:
-		var go := Vector3(randf_range(-1, 1), randf_range(0.1, 0.8), randf_range(-1, 1))
-		dust(p + go * r * 0.8, go * 0.7 + Vector3.UP * randf_range(1.0, 2.0), 0.42, randf_range(0.5, 0.85), Color(0.66, 0.58, 0.50, 0.8))
-	scar(e.global_position, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1)
+	if e.def.get("boss", false): scar(e.global_position, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1); return
+	var to := big(e)
+	e.freeze(0.20 if to else 0.05, Vector3.BACK)
+	world.vfx.flash(p, 2.0 if to else 1.1 + r * 0.4, AMBER, 0.26 if to else 0.13, IVORY); world.vfx.ring(Vector3(p.x, 0.05, p.z), r * (4.0 if to else 2.4), Color(IVORY, 0.8), false, 0.34 if to else 0.22)
+	if to: snd("dap_da", 1.0, 0.5); snd("bom_no", 0.6, 0.6); snd("da_roi", 1.0, 0.5); Audio.buzz(45); shake(0.24); kick(Vector3.BACK, 0.26)
+	else: snd("dap_da", 0.6, 0.9)
+
+func shatter(e: Enemy) -> void:  # xác chạm đất: vỡ thành cụm bụi, mảnh đá và xương nảy ra
+	var p := e.global_position; var r := float(e.def.radius); var to := big(e); var n := 22 if to else 11
+	_bud = CHIP_CAP if to else minf(CHIP_CAP, _bud + 14.0)
+	var huong := Vector3.ZERO if to else e._back_dir  # quái nhỏ: phụt một hướng theo đòn vừa hạ nó; lợn to: vỡ tứ phía
+	chips(p + Vector3.UP * 0.4, huong, 14 if to else 6, 8.0 if to else 4.5, 0.40 if to else 0.26, 2.0 if to else 1.1, BONE); chips(p + Vector3.UP * 0.25, Vector3.ZERO, 12 if to else 7, 6.5 if to else 5.5, 0.22 if to else 0.18, 1.5 if to else 1.0, DARK_STONE)
+	for i in n:
+		var a := TAU * (i + randf()) / n; var go := Vector3(cos(a), randf_range(0.1, 0.9), sin(a))
+		dust(p + go * r * 0.6 + Vector3.UP * 0.25, go * (5.5 if to else 3.2), randf_range(0.6, 0.95) * (1.5 if to else 1.0), randf_range(0.4, 0.65) * (1.4 if to else 1.0), Color(0.80, 0.68, 0.50, 0.85))
+	scar(p, r * (4.0 if to else 2.2), Color(DUST, 0.9), 0.0, 0.48 if to else 0.34); scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1)
+	if to: scar(p, r * 2.8, Color("#c9a06a", 0.75), CRACK, 2.2); snd("da_roi", 1.0, 0.55); snd("bom_no_to", 0.5, 0.7); shake(0.22); kick(Vector3.BACK, 0.22)
+	else: snd("da_roi", 0.7, 0.85); kick(Vector3.BACK, 0.06)
 
 # ---------------- kỹ năng chạm đất ----------------
 func land(sid: String, p: Vector3, r: float) -> void:
 	var g := Vector3(p.x, 0, p.z)
 	match sid:
 		"boulder":  # một nhịp tối rồi loé ở giữa, đất nứt và đá vụn nằm lại chừng 2 giây, sóng bụi thấp
+			_big_ms = Time.get_ticks_msec()
 			scar(g, r * 0.95, Color(0.10, 0.06, 0.05, 0.7), 5.0, 0.30)
-			world.vfx.flash(g + Vector3.UP * 0.7, 1.35, AMBER, 0.09, IVORY)
+			world.vfx.flash(g + Vector3.UP * 2.1, 2.3, AMBER, 0.14, IVORY)
 			scar(g, r * 0.95, Color("#c9a06a", 0.7), CRACK, 2.4)
 			scar(g, r * 1.25, Color(DUST, 0.6), 0.0, 0.5)
 			_bud = CHIP_CAP
-			chips(g + Vector3.UP * 0.4, Vector3.ZERO, 10, 7.5, 0.55, 2.3, STONE); chips(g + Vector3.UP * 0.4, Vector3.ZERO, 18, 9.0, 0.24, 2.1, DARK_STONE); chips(g + Vector3.UP * 0.6, Vector3.ZERO, 8, 4.0, 0.34, 2.3, STONE)
-			for i in 34:
-				var a := TAU * (i + randf()) / 34.0; var go := Vector3(cos(a), randf_range(0.02, 0.14), sin(a))
-				dust(g + go * 0.6 + Vector3.UP * 0.15, go * r * randf_range(2.2, 3.6), 0.7, randf_range(0.3, 0.55), Color(DUST, 0.55))
+			chips(g + Vector3.UP * 0.4, Vector3.ZERO, 12, 8.5, 0.55, 2.3, STONE); chips(g + Vector3.UP * 0.4, Vector3.ZERO, 10, 10.0, 0.24, 2.1, DARK_STONE)
+			for i in 26:
+				var a := TAU * (i + randf()) / 26.0; var go := Vector3(cos(a), randf_range(0.02, 0.14), sin(a))
+				dust(g + go * 0.9 + Vector3.UP * (0.3 + 0.9 * (i % 2)), go * r * randf_range(2.2, 3.6), 0.9, randf_range(0.35, 0.6), Color(DUST, 0.75))
 			shake(0.30)
 		"javelins":  # mỗi cây một vết nứt nhỏ và vòng dây ngọc quấn chân
 			scar(g, 0.8, Color("#c9a06a"), CRACK, 1.1); scar(g, 1.0, Color(JADE, 0.9), 6.0, 0.9)
@@ -330,11 +455,11 @@ func _bolt(a: Vector3, b: Vector3, wide: float, life: float, c: Color) -> void: 
 func trait_mark(id: String, p: Vector3) -> void:
 	var g := Vector3(p.x, 0, p.z); var up := g + Vector3.UP * 1.0; var r := float(Traits.def(id).get("radius", 1.4))
 	match id:
-		"da_chay":  # đà chạy: ba vệt gió hình mũi mác chồng lên nhau
+		"da_chay":  # đà chạy: vòng bụi bung dưới chân và ba hòn sỏi bật quanh (không dùng hình mũi tên)
 			_icon(g, id, AMBER)
-			for i in 3:
-				var y := 0.35 + i * 0.45
-				_bolt(g + Vector3(-0.8, y, 0.35), g + Vector3(0, y + 0.35, -0.35), 0.16, 0.35, AMBER); _bolt(g + Vector3(0.8, y, 0.35), g + Vector3(0, y + 0.35, -0.35), 0.16, 0.35, AMBER)
+			scar(g, 1.5, Color(AMBER, 0.9), 0.0, 0.3)
+			for i in 8: var a := TAU * i / 8.0; var go := Vector3(cos(a), 0.1, sin(a)); dust(g + go * 0.6 + Vector3.UP * 0.2, go * 4.0, 0.4, 0.34, Color(DUST, 0.85))
+			chips(g + Vector3.UP * 0.3, Vector3.ZERO, 3, 4.0, 0.2, 0.6, STONE)
 		"dung_vung":  # đứng vững: năm phiến đá dựng quanh người đỡ đòn
 			_icon(g, id, IVORY)
 			for i in 5: var a := TAU * i / 5.0; world.vfx._gem_up(g + Vector3(cos(a), 0, sin(a)) * 0.95, Vector3(cos(a), 0, sin(a)) * 0.18, 0.85, 0.34, 0.6, STONE)
@@ -373,7 +498,7 @@ func trait_mark(id: String, p: Vector3) -> void:
 		_: scar(g, 1.0, Color(IVORY, 0.8), 0.0, 0.35)
 
 func _process(dt: float) -> void:
-	_run_dust(dt)
+	_run_kick(dt); _run_dust(dt)
 	_bud = minf(CHIP_CAP, _bud + CHIP_RATE * dt)
 	for e in world.enemies: Juice.calm(e)  # cả con bị văng lây cũng chớp nhẹ; gọi lại thì về ngay
 	if not _fly.is_empty(): _run_shots(dt)
@@ -386,5 +511,8 @@ func _process(dt: float) -> void:
 	for s in _spears:
 		if not s.live: continue
 		s.t += dt
-		if s.t >= s.stay: s.live = false; (s.o as Node3D).visible = false; puff(s.p + Vector3.UP * 0.3, 5, 1.2, 0.22, 0.35, Color(DUST, 0.7))
+		if s.get("foe") != null:  # găm trên con vật: đi theo nó; nó gục thì lao rơi ra
+			if is_instance_valid(s.foe) and not (s.foe as Enemy).health.dead: s.p = (s.foe as Enemy).global_position + s.off
+			else: s.t = maxf(s.t, s.stay - 0.16)
+		if s.t >= s.stay: s.live = false; s["foe"] = null; (s.o as Node3D).visible = false; puff(s.p + Vector3.UP * 0.3, 5, 1.2, 0.22, 0.35, Color(DUST, 0.7))
 		else: _place_spear(s)

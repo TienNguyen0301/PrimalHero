@@ -81,7 +81,8 @@ func _physics_process(dt: float) -> void:
 		_b = world.player.global_position + Vector3.UP * 0.9
 		for e in world.enemies_in(global_position, 0.9):
 			if not _hit.has(e.get_instance_id()): _strike(e, _def, Progress.weapon_mult(weapon) * float(_def.passive.mult), false); e.knock(_a, 0.3); world.vfx.impact(e.global_position + Vector3.UP * e.mid, false, Color(_def.hit))
-	if _def.has("fam"):  # vệt màu theo bậc, từ cấp 5 trở lên thì đậm và to hơn
+	if Juice.own(weapon): pass  # Ná, Lao: đuôi riêng do FxLayer vẽ
+	elif _def.has("fam"):  # vệt màu theo bậc, từ cấp 5 trở lên thì đậm và to hơn
 		var lit := Progress.sub_lv(weapon) >= int(Progress.rule().glow); var wd := (0.36 if lit else 0.24) * (1.15 if weapon == "xbow" else 1.0); world.vfx.trail(global_position, p, Color(Color(_def.trail), 0.85 if lit else 0.5), wd); world.vfx.trail(global_position, p, Color(1, 1, 0.94, 0.95), wd * 0.36)
 	elif weapon != "":  # đồ hero ném: vệt màu ngoài, lõi trắng trong cho dễ nhìn hướng bay
 		var wd := 0.40 if weapon in ["stone_boulder", "mix_xbow"] else (0.34 if big else 0.27); var tc := Color(_def.trail) if _def.has("trail") else (Color(1.0, 0.55, 0.18) if big else Color("#ffd98f")); world.vfx.trail(global_position, p, Color(tc, 0.80), wd); world.vfx.trail(global_position, p, Color(1, 1, 0.94, 0.95), wd * 0.38)
@@ -156,11 +157,14 @@ func _land_fam() -> void:
 	var d := _def; var t := int(d.tier); var hc := Color(d.hit); var mult := Progress.weapon_mult(weapon); var crit := randf() < Progress.crit(); var n := int(_shots.get(weapon, 0)) + (1 if _goc else 0); _shots[weapon] = n
 	var ps: Dictionary = d.passive; var kn := float(d.get("knock", 0.5)) + (float(ps.add) if ps.k == "push" else 0.0) + (0.25 if crit else 0.0); var r := Progress.weapon_radius(weapon) if float(d.radius) > 0.0 else 0.0; var e: Enemy = _follow if _follow != null and is_instance_valid(_follow) and not _follow.health.dead else null; var hits: Array[Enemy] = []
 	if _stone:
-		if e != null and e.flat_dist(_b) < float(e.def.radius) + 0.6: _strike(e, d, mult * _k, crit); e.knock(_a, kn); hits.append(e); world.shake(0.06 if crit else 0.025)
+		if e != null and e.flat_dist(_b) < float(e.def.radius) + 0.6:
+			_strike(e, d, mult * _k, crit); e.knock(_a, kn); hits.append(e)
+			if not Juice.own(weapon): world.shake(0.06 if crit else 0.025)  # Ná, Lao: rung do FxLayer quyết, lấy mức lớn nhất
 		if r > 0.0:
 			for o in world.enemies_in(_b, r):
 				if o != e: _strike(o, d, mult * _k * 0.6, false); o.knock(_b, kn * 0.8); hits.append(o)
-		world.vfx.impact(_b, crit or r > 0.0, hc, LOOK[t]); Audio.sfx("da_trung_nguoi", 0.8, 0.10)
+		if not Juice.own(weapon) or t > 2: world.vfx.impact(_b, crit or r > 0.0, hc, LOOK[t])
+		if not Juice.own(weapon): Audio.sfx("da_trung_nguoi", 0.8, 0.10)
 		if weapon == "xbow": world.vfx.smack(_b, r, hc); world.shake(0.05)
 		elif r > 0.0: world.vfx.ring(_b, r, hc, false, 0.3)
 	else:

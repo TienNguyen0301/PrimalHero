@@ -22,6 +22,7 @@ var _lure_t: float = 0.0
 var _lure_left: int = 0
 var _misses: int = 0
 var _hit_done: bool = false
+var tower_ghost: Node3D   # bóng chòi và vòng tầm bắn trước khi dựng
 
 func setup(t: TurtleWorld) -> void:
 	tw = t; name = "teach"
@@ -40,7 +41,42 @@ func _process(dt: float) -> void:
 	if tw == null or tw.player == null: return
 	_t += dt
 	var live := on() and tw.back != null and not tw._busy
-	_bench(dt, live); _fence(live); _lure(dt, live); _camera(dt)
+	_bench(dt, live); _fence(live); _lure(dt, live); _camera(dt); _tower(live)
+
+# ---------------- ngày chuyện: thấy chòi dùng làm gì trước khi dựng ----------------
+func _tower(live: bool) -> void:
+	var want := live and tw.at == "back" and _day_time() and Tribe.lv("tower") == 0 and Tribe.shown("tower") and (Story.rule("free", {}) as Dictionary).has("tower") and not _plot("tower").is_empty()
+	tower_ghost = _keep(tower_ghost, want, _make_tower)
+	if tower_ghost:
+		_slots()
+		var ring: Node3D = tower_ghost.get_node("tam"); ring.rotation.y += get_process_delta_time() * 0.25; ring.scale = Vector3.ONE * (1.0 + 0.02 * sin(_t * 4.0))
+
+func _make_tower() -> Node3D:
+	var q := _plot("tower"); var o := _node("bong_choi"); o.position = tw.BACK + q.lp
+	var h := TurtleZones.house(o, "tower", 1, Vector3.ZERO, float(q.yaw)); h.name = "choi"; TeachFx.ghost(h, GHOST)
+	var ring := Node3D.new(); ring.name = "tam"; o.add_child(ring); var R := float(Tribe.bld("tower").range)
+	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.albedo_color = Color(1.0, 0.82, 0.3, 0.75)
+	var dash := BoxMesh.new(); dash.size = Vector3(0.18, 0.04, TAU * R / 64.0)
+	for i in 40:  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1
+		var d := MeshInstance3D.new(); d.mesh = dash; d.material_override = m; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ring.add_child(d); var a := TAU * i / 40.0; d.position = Vector3(cos(a) * R, 0.12, sin(a) * R); d.rotation.y = -a
+	var need := Tribe.need("tower"); var row := 0  # mỗi món một khấc tròn rỗng trên đất, trước ô: góp tới đâu hiện món tới đó
+	var dot := GradientTexture2D.new(); dot.width = 48; dot.height = 48; dot.fill = GradientTexture2D.FILL_RADIAL; dot.fill_from = Vector2(0.5, 0.5); dot.fill_to = Vector2(0.5, 0.0)
+	var gr := Gradient.new(); gr.offsets = PackedFloat32Array([0.0, 0.62, 0.72, 0.9, 1.0]); gr.colors = PackedColorArray([Color(0.1, 0.06, 0.02, 0.65), Color(0.1, 0.06, 0.02, 0.65), Color(1.0, 0.86, 0.45, 1.0), Color(1.0, 0.86, 0.45, 1.0), Color(1.0, 0.86, 0.45, 0.0)]); dot.gradient = gr
+	for k: String in need:
+		var tex := Data.icon(k); var n := int(need[k]); var per := 5
+		for i in n:
+			var at_ := Vector3((i % per - (per - 1) * 0.5) * 0.52, 0.16, 1.35 + (row + i / per) * 0.52)
+			var base := Sprite3D.new(); base.texture = dot; base.axis = Vector3.AXIS_Y; base.pixel_size = 0.46 / 48.0; base.position = at_; base.render_priority = 2; o.add_child(base)
+			var s := Sprite3D.new(); s.name = "%s_%d" % [k, i]; s.texture = tex; s.axis = Vector3.AXIS_Y; s.pixel_size = 0.44 / maxf(1.0, tex.get_width()); s.position = at_ + Vector3.UP * 0.02; s.render_priority = 3; o.add_child(s)
+		row += ceili(float(n) / per)
+	return o
+
+func _slots() -> void:
+	var need := Tribe.need("tower"); var left := Tribe.left("tower")
+	for k: String in need:
+		for i in int(need[k]):
+			var s: Sprite3D = tower_ghost.get_node_or_null("%s_%d" % [k, i])
+			if s: s.modulate = Color.WHITE if i < int(need[k]) - int(left.get(k, 0)) else Color(1, 1, 1, 0.38 if i % 5 == 2 else 0.0)
 
 # ---------------- ngày 2: đá chắn đường, sỏi nảy, bóng bàn và lao ----------------
 func _bench(dt: float, live: bool) -> void:
@@ -252,7 +288,7 @@ func _phase(p: int) -> void:
 		var gp := ZoneBuilder.v3(g.p) * tw._w
 		l.append([each, tw.BACK + gp * 0.75])
 		_gate_show.call_deferred(gp, pile.has(d), each * i); i += 1
-	_peek(l)
+	if not bool(Story.rule("weak_fire", false)): _peek(l)  # ngày đầu máy quay đã tự giữ cả hero lẫn cổng (TurtleWorld._night_cam)
 
 func _gate_show(gp: Vector3, piled: bool, wait: float) -> void:
 	var o := _node("cong_dem_" + ("da" if piled else "ho")); var out := Vector3(signf(gp.x), 0, 0) if absf(gp.x) > 1.0 else Vector3(0, 0, 1)
@@ -268,6 +304,9 @@ func _gate_show(gp: Vector3, piled: bool, wait: float) -> void:
 			for s: Node3D in l:
 				var h := s.create_tween(); h.tween_property(s, "position:y", 1.5, 0.16).set_ease(Tween.EASE_OUT); h.tween_property(s, "position:y", 0.45, 0.22).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT))
 		t.tween_interval(0.9)
+	elif bool(Story.rule("weak_fire", false)):  # ngày đầu: vòng đỏ nhấp ở cổng, không bóng đen che màn
+		var c := at_ - out * 0.6
+		for i in 3: t.tween_callback(func() -> void: tw.vfx.ring(c, 2.2, Color("#ff5a3a"), false, 0.5); Audio.sfx("canh_bao_bo", 0.4)); t.tween_interval(0.55)
 	else:  # cổng hở: bóng con to lướt vào
 		var foe := Node3D.new(); o.add_child(foe); foe.position = at_ + out * 4.0; foe.rotation.y = atan2(-out.x, -out.z); foe.visible = false
 		var m := TeachFx.model(foe, "creatures", "enemy_wild_boar", Vector3.ZERO, 2.3); TeachFx.ghost(m, Color(0.08, 0.02, 0.1, 0.8)); TeachFx.play(m, ["run", "walk", "idle"])
@@ -322,7 +361,7 @@ func _stones_to_pile(n: int) -> void:
 
 func _wood_to_plot(n: int) -> void:
 	var id := ""
-	for q: String in ["bench", "fence", "store"]:
+	for q: String in ["tower", "bench", "fence", "store"]:
 		if tw.has_plot(q) and Tribe.shown(q) and not Tribe.full(q) and not _plot(q).is_empty(): id = q; break
 	if id == "": return
 	var o := _node("go_ve"); var end := tw.plot_pos(id) + Vector3.UP * 0.3; var from := tw.player.global_position + Vector3.UP * 1.5

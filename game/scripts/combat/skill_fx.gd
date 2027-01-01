@@ -18,6 +18,8 @@ var _n: int = 0          # đã tới nhịp thứ mấy
 var _dir := Vector3.BACK
 var _bits: Array[Dictionary] = []  # từng mũi tên, viên sỏi, boomerang đang bay
 var _cool: Dictionary = {}         # con nào vừa trúng thì chờ một nhịp
+var _bong: MeshInstance3D          # B4X: bóng sỏi khổng lồ trên đất
+var _gap: float = 0.10             # nhịp giữa hai cây lao
 
 static func sheets(_sid: String) -> Array: return []  # hình dùng thẳng model vũ khí, không cần nạp ảnh riêng
 static func cast(wd: World, sid: String) -> void:
@@ -30,11 +32,17 @@ func _ready() -> void:
 	match id:
 		"boulder":  # bắn thẳng từ ná vào giữa bầy, càng bay càng to
 			global_position = _crowd(float(d.use), r); _life = 1.3; Audio.sfx("ban_na", 1.0); Audio.sfx("vut_lon", 0.6); var from := me + (global_position - me).normalized() * 0.6 + Vector3.UP * 1.0
-			var bay := clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46); _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
-			if Juice.on(): world.vfx.fall_mark(global_position, r * 0.6, Color("#fff4dc"), bay)
+			var bay := clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46)
+			if Juice.on():  # bắn vồng lên trời rồi rơi: bóng đậm và to dần chỗ sắp nện, người xem chờ được cú chạm
+				bay = 0.72; _fly(1.4, from, global_position + Vector3.UP * 0.9, bay, 4.6); Juice.sound(world, "vut_lon", 0.5, 0.6)
+				_bong = FxLayer.of(world).scar(global_position, 0.3, Color(0.09, 0.06, 0.04, 0.2), 5.0, bay + 0.06); world.vfx.fall_mark(global_position, r * 0.75, Color("#fff4dc"), bay)
+			else: _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
 		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); world.vfx.ring(global_position, r, _col(), false, 0.5); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
 		"volley": global_position = me; _dir = _best_line(); _life = 0.09 * _count() + 0.75
-		"javelins": global_position = me; _life = 0.10 * _count() + (1.9 if Juice.on() else 1.6); _volley_up(3, 2.0); Audio.sfx("nem_vut", 1.0)
+		"javelins":
+			global_position = me; _gap = 0.17 if Juice.on() else 0.10; _life = _gap * _count() + (1.9 if Juice.on() else 1.6); _volley_up(3, 2.0)
+			if Juice.on(): Juice.sound(world, "nem_vut", 1.0, 0.65); Juice.sound(world, "vut_lon", 0.5, 1.3)
+			else: Audio.sfx("nem_vut", 1.0)
 		"whirl":
 			global_position = me; _life = float(d.time) + 0.3 * (lv - 1); Audio.sfx("nem_vut", 1.0)
 			for i in _count(): _bits.append({"o": _model(1.6), "a": TAU * i / _count(), "was": me + Vector3.UP * 0.8})
@@ -46,6 +54,7 @@ func _col() -> Color: return Color(w.trail)
 func _look() -> String: return Projectile.LOOK[int(w.tier)]
 func _model(sc: float) -> Node3D:
 	var o: Node3D = Data.model("weapons", Progress.weapon_shot(fam)).instantiate(); add_child(o); o.top_level = true; Toon.apply(o, false, 0.9); o.scale = Vector3.ONE * sc; return o
+func _nen(e: Enemy, tam: Vector3, sec: float, lui: float) -> void: Juice.jolt(e, tam, sec, lui)  # kỹ năng nện trúng: đứng hình rồi giật ra
 func _rung(k: float) -> void:  # có lớp cảm giác đòn thì rung theo cú mạnh nhất, không cộng dồn từng cây lao
 	if Juice.on(): FxLayer.of(world).shake(k)
 	else: world.shake(k)
@@ -118,20 +127,27 @@ func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tu
 	for i in _bits.size():
 		var q := _bits[i]; var o: Node3D = q.o
 		if i == 0 and not q.done:
-			o.scale = Vector3.ONE * lerpf(1.4, 4.0, minf(float(q.t) * 1.6, 1.0))
-			if Juice.on():  # bóng đè và bụi cuốn theo đường lăn
-				var f := FxLayer.of(world); var g := _flat(o.global_position); f.scar(g, 0.45 + 0.5 * minf(float(q.t), 1.0), Color(0.10, 0.06, 0.05, 0.6), 5.0, 0.22); f.puff(g + Vector3.UP * 0.1, 3, 1.8, 0.3, 0.3, Color(FxLayer.DUST, 0.7))
-		if not _step(q, dt, 16.0): continue
+			var u := minf(float(q.t), 1.0)
+			o.scale = Vector3.ONE * (lerpf(1.4, 4.6, minf(u * 1.4, 1.0)) if Juice.on() else lerpf(1.4, 4.0, minf(u * 1.6, 1.0)))
+			if Juice.on() and is_instance_valid(_bong):
+				var s := lerpf(0.4, float(d.radius) * 0.7, u * u); _bong.scale = Vector3(s, 1, s)
+				var m: ShaderMaterial = _bong.material_override; m.set_shader_parameter("op", 0.25 + 0.6 * u); m.set_shader_parameter("a", Color(0.09, 0.06, 0.04, 0.25 + 0.6 * u))
+		if not _step(q, dt, 12.0 if i == 0 else 16.0): continue
 		var p := _flat(q.b)
 		if i > 0:
 			if Juice.on(): _fade(q, 0.5)  # mảnh sỏi cắm vào con, nằm lại nửa giây
 			else: o.hide()
-			_spark(q.b); _area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
+			if not Juice.on(): _spark(q.b)
+			_area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
 		o.hide()
-		var r := float(d.radius); _area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _manh(p, r); _rung(0.30); Audio.sfx("bom_no_to"); Audio.buzz(50)
-		if Juice.on(): Juice.skill(world, "boulder", p, r)
+		var r := float(d.radius)
+		if Juice.on():
+			for e in world.enemies_in(p, r): _nen(e, p, 0.117 if e.flat_dist(p) < r * 0.5 else 0.067, 0.9)  # con giữa khựng lâu hơn con rìa
+		_area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _manh(p, r); _rung(0.30); Audio.buzz(50)
+		if Juice.on():
+			Juice.skill(world, "boulder", p, r); Juice.sound(world, "bom_no_to", 0.75, 0.8); Juice.sound(world, "dap_da", 1.0, 0.5); Juice.sound(world, "da_roi", 1.0, 0.55); FxLayer.of(world).kick(Vector3.BACK, 0.34)
 		else:
-			_spark(p + Vector3.UP * 0.8, true); world.vfx.crack(p, r * 0.75, _col(), 0.7); world.vfx.ring(p, r, _col(), false, 0.3); world.vfx.dust(p, r * 0.7, 3)
+			Audio.sfx("bom_no_to"); _spark(p + Vector3.UP * 0.8, true); world.vfx.crack(p, r * 0.75, _col(), 0.7); world.vfx.ring(p, r, _col(), false, 0.3); world.vfx.dust(p, r * 0.7, 3)
 			for j in 14: var a := TAU * (j + randf() * 0.6) / 14.0; world.vfx.line(p + Vector3.UP * 0.4, Vector3(cos(a), 0.06, sin(a)) * randf_range(9.0, 14.0), 0.7, 0.16, randf_range(0.18, 0.28), Color(_col(), 0.9))
 		var g := world.enemies_in(p, 5.5); var n := maxi(_count(), 6)
 		for j in n:
@@ -166,23 +182,34 @@ func _do_volley(dt: float) -> void:  # bắn liền một loạt, tên to xuyên
 			if q.hit.size() == 1: Audio.sfx("da_trung_nguoi", 0.7, 0.12); _ground(p, 1.3)
 		if end: _fade(q, 0.0)
 
+func _rung_can(o: Node3D) -> void:  # cán lao vừa găm rung vài nhịp quanh mũi
+	var goc := o.global_transform; var mui := goc * Vector3(0, 0.66, 0); var tw := o.create_tween()
+	tw.tween_method(func(u: float) -> void:
+		var r := Basis(Vector3.BACK, sin(u * 34.0) * 0.16 * (1.0 - u)); o.global_transform = Transform3D(r * goc.basis, mui + r * (goc.origin - mui)), 0.0, 1.0, 0.45)
+
 func _do_javelins(dt: float) -> void:  # ném một bó lên trời, lao cắm xuống từng con, ghim chân lại
 	var n := _count()
-	while _n < n and _t >= 0.28 + 0.10 * _n:
+	while _n < n and _t >= 0.28 + _gap * _n:
 		var g := _seen_foes(float(d.use)); var at := _flat(world.player.global_position); g.sort_custom(func(a: Enemy, b: Enemy) -> bool: return a.flat_dist(at) < b.flat_dist(at)); var to := at + Vector3(cos(TAU * _n / n), 0, sin(TAU * _n / n)) * 2.8
 		if not g.is_empty(): to = _flat(g[_n % g.size()].global_position) + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3))
-		_n += 1; _fly(2.5, to + (at - to).limit_length(2.4) + Vector3.UP * 9.0, to + Vector3.UP * 1.35, 0.30)
+		_n += 1; var lao := _fly(2.5, to + (at - to).limit_length(2.4) + Vector3.UP * 9.0, to + Vector3.UP * 1.8, 0.30)
+		if Juice.on(): lao["thu"] = _n; FxLayer.of(world).scar(to, 0.85, Color(0.09, 0.06, 0.04, 0.6), 5.0, 0.34)  # bóng báo chỗ cây kế tiếp cắm
 	for q in _bits:
 		if not _step(q, dt): continue
 		if q.has("up"): (q.o as Node3D).hide(); continue
-		var p := _flat(q.b); _spark(p + Vector3.UP * 0.5); _rung(0.09); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _ground(p, 1.3); _manh(p, float(d.radius))
-		if Juice.on(): _fade(q, 1.0); Juice.skill(world, "javelins", p, float(d.radius))  # lao đứng lại đủ một giây rồi tan
-		else: _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3)
+		var p := _flat(q.b); _rung(0.09); _ground(p, 1.3); _manh(p, float(d.radius))
+		if Juice.on():  # lao đứng lại đủ một giây, rung cán rồi tan; mỗi cây một tiếng "phập" cao dần
+			var nhip := int(q.get("thu", 1)); _fade(q, 1.1); _rung_can(q.o); Juice.skill(world, "javelins", p, float(d.radius))
+			Juice.sound(world, "chat_go", 0.75, 0.62 + 0.06 * nhip); Juice.sound(world, "dap_da", 0.6, 0.6 + 0.04 * nhip); FxLayer.of(world).kick(Vector3.BACK, 0.10)
+			world.vfx.line(p + Vector3.UP * 1.5, Vector3.UP * 0.001, 2.6, 0.12, 0.18, Color("#fff4dc"))
+			for e in world.enemies_in(p, float(d.radius)): _nen(e, p, 0.05, 0.25)
+		else: _spark(p + Vector3.UP * 0.5); Audio.sfx("da_trung_nguoi", 0.9, 0.15); _fade(q, 0.85); world.vfx.ring(p, 1.2, _col(), false, 0.3)
 		for e in world.enemies_in(p, float(d.radius)):
 			_hurt(e, float(d.damage))
 			if not e.def.get("boss", false):
 				var ghim := 0.5 if e.def.get("elite", false) else float(d.pin)
-				e._stun = maxf(e._stun, ghim); Juice.stun(e, ghim)
+				e._stun = maxf(e._stun, ghim)
+				if not Juice.on() or e.def.get("elite", false): Juice.stun(e, ghim)  # lao cắm và vòng dây đã nói "bị ghim"; sao choáng trên cả bầy chỉ thêm rối
 
 func _do_whirl(dt: float) -> void:  # boomerang bay vòng quanh mình, hết giờ thì bay về tay
 	var at := _flat(world.player.global_position); global_position = at; var r := float(d.radius) * minf(smoothstep(0.0, 0.35, _t), smoothstep(0.0, 0.35, _life))

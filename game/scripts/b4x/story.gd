@@ -5,6 +5,7 @@ extends RefCounted
 static func on() -> bool: return B4x.on("story") and Tribe.stage() == 1 and not Tribe.done()
 static func day(n: int = 0) -> Dictionary: return (Data.story.get("days", {}) as Dictionary).get(str(n if n > 0 else Tribe.day()), {})
 static func has() -> bool: return on() and not day().is_empty()
+static func rule(k: String, d: Variant = null) -> Variant: return day().get(k, d) if has() else d  # luật riêng của ngày chuyện (banner, ô bày sẵn, đêm tự tới...), ngày khác trả d
 static func st() -> Dictionary:
 	if not Tribe.d().get("story") is Dictionary: Tribe.d()["story"] = {"flags": {}}
 	if not Tribe.d().story.get("flags") is Dictionary: Tribe.d().story["flags"] = {}

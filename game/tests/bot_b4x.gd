@@ -5,6 +5,7 @@ extends "res://tests/bot_rua.gd"
 ## kieu=mo: "người không đọc" (chạy với khongchu=1). Không dùng story.aim() hay biết trước lời giải: chỉ đi theo thứ hiện trên màn (mũi tên, đồ sáng, ô xây, quái), thỉnh thoảng đi lạc và đứng ngắm.
 ## Bot này chỉ chứng minh người chơi không bị KẸT; nó KHÔNG chứng minh game vui hay dễ hiểu (việc đó ở docs/b4x/THU_KHONG_CHU.md).
 var kieu: String = "lam"
+var _n0: float = 0.0
 var _b0: float = 0.0
 var _d0: float = 0.0
 var _id: String = ""
@@ -23,7 +24,7 @@ var _duoc: Array = []
 var _thay: String = ""     # đang đi theo cái gì
 var mu: Dictionary = {}    # chỗ -> số giây trên màn không có gì để theo
 var _mu_t: float = 0.0
-const DAU := ["cuu_dan", "manh_am", "nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu"]
+const DAU := ["cuu_dan", "manh_am", "dung_tower", "nghe_rung", "pha_tuong", "du_da", "manh_sung", "chan_cong", "cau", "qua_suoi", "thay_bong", "nghe_keu"]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -45,7 +46,8 @@ func _ready() -> void:
 	tw.cyc.changed.connect(func(p: int) -> void:
 		var d := Tribe.day()
 		if p == DayCycle.P.DAY: _d0 = t; tong[d] = {"hp": 999, "trong": 0.0, "danh": 0.0}
-		elif p == DayCycle.P.NIGHT and tong.has(d): tong[d]["san"] = t - _d0; tong[d]["co"] = DAU.filter(func(k: String) -> bool: return Story.flag(k)))
+		elif p == DayCycle.P.NIGHT and tong.has(d): tong[d]["san"] = t - _d0; tong[d]["co"] = DAU.filter(func(k: String) -> bool: return Story.flag(k)); _n0 = t; print("   [%5.1f] vào đêm %d" % [t - _d0, d])
+		elif p == DayCycle.P.MORNING and tong.has(d) and _n0 > 0.0: print("   [%5.1f] hết đêm: %.1f giây, lều còn %d/%d, gục %d" % [t - _d0, t - _n0, tw.tent.health.hp, tw.tent.health.max_hp, Progress.s.stats.deaths]); tong[d]["het"] = t - _d0; _n0 = 0.0)
 
 func _o_xay() -> String: return "" if a.has("khongxay") else super()
 func _process(d: float) -> void:
@@ -55,6 +57,7 @@ func _process(d: float) -> void:
 		if tw.cyc.phase == DayCycle.P.DAY: o["danh" if tw.in_fight() else "trong"] += d
 
 func _goal(w: World, p: Player) -> Vector3:
+	if a.has("dungyen") and tw.cyc.phase == DayCycle.P.NIGHT: return p.global_position  # đo đêm không làm gì: lều mất bao nhiêu
 	if kieu == "mo": return _mo(w, p)
 	if tw.at != "hunt" or tw.story == null or tw.story.done() or tw.cyc.phase == DayCycle.P.DUSK: return super(w, p)
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
@@ -161,11 +164,12 @@ func _screen() -> void:
 		if s.mode == "end": _het(); return
 		s.close()
 	elif s is NightScreen: s.close(); s.on_next.call()
+	elif s is StoryEnd: _het(); return
 	else: super()
 
 func _het() -> void:
 	finished = true; print("B4X kiểu %s seed %s: hết bản thử ở t=%.0f, cấp %d, thẻ %s, gục %d, thua đêm %d, trễ %d" % [kieu, a.get("seed", "7"), t, Progress.s.level, Traits.st().on, Progress.s.stats.deaths, lose_n, late_n])
-	for d: int in tong: var o: Dictionary = tong[d]; print("  ngày %d: săn %.0f giây, có quái %.0f, yên %.0f, máu thấp nhất %d, cờ %s" % [d, o.get("san", 0.0), o.danh, o.trong, o.hp, o.get("co", [])])
+	for d: int in tong: var o: Dictionary = tong[d]; print("  ngày %d: tới hết đêm %.0f giây" % [d, o.get("het", 0.0)]); print("  ngày %d: săn %.0f giây, có quái %.0f, yên %.0f, máu thấp nhất %d, cờ %s" % [d, o.get("san", 0.0), o.danh, o.trong, o.hp, o.get("co", [])])
 	if kieu == "mo":
 		print("  thời gian từng bước (người không đọc):"); for q: Array in buoc: print("    ngày %d %-8s %5.1f giây %s" % q)
 		print("  loay hoay quá %d giây: %d lần" % [KET, ket.size()]); for q: String in ket: print("    " + q)
