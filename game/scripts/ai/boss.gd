@@ -104,3 +104,4 @@ func _attacking_boss(dt: float, pl: Player) -> void:
 		_struck = true; pl.health.hit(float(def.attack), 1.0, 1.0, false)
 	if _left <= 0.4 or _t <= 0.0:
 		world.vfx.burst(global_position + _dir * 1.6, Color("#8d8a8e"), 18, 5.0); world.shake(0.3); Audio.sfx("bom_no", 0.6); play("idle"); _done(0.8)
+func _rush_wide() -> float: return float(def.charge.width)

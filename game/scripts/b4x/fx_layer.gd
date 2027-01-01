@@ -273,6 +273,7 @@ func shot(id: String, from: Vector3, to: Vector3, strong: bool) -> void:
 		elif strong: snd("ban_na", 0.95, 0.70); snd("vut_lon", 0.45, 1.2); snd("dap_da", 0.5, 0.6); kick(-dir, 0.15)
 		else: snd("ban_na", 0.8, 1.18)
 		if spear and strong: snd("dap_da", 0.35, 0.55)
+	elif FxStrike.on(): FxHit.shot4(world, id, from, dir, strong, Color(Data.weapon(id).get("trail", "#ffd98f"))); kick(-dir, 0.10 if id == "xbow" else 0.04)
 	else: _shot_cu(id, from, dir, feet, strong)
 	_fly.append({"id": id, "from": from, "strong": strong, "q": null, "fid": 0, "was": from, "dir": dir, "t": 0.0, "tint": Color(Data.weapon(id).get("trail", "#ffd98f"))})
 
@@ -337,10 +338,22 @@ func _run_shots(dt: float) -> void:
 				if FxStrike.on(): f.was = p; keep.append(f); continue  # đuôi do FxHit.fly vẽ
 				var k := 1.35 if f.strong else 1.0; var u := Vector3.UP * 0.12; var a0: Vector3 = f.was - f.dir * 0.5 - u; var b0: Vector3 = p - f.dir * 0.5 - u
 				world.vfx.trail(a0, b0, Color(0.20, 0.11, 0.05, 0.38), 0.46 * k, 0.15); world.vfx.trail(a0, b0, Color(AMBER, 0.85), 0.27 * k, 0.17); world.vfx.trail(a0, b0, Color(IVORY, 0.95), 0.11 * k, 0.12)
+			elif FxStrike.on(): pass  # đuôi do _duoi4 vẽ cho mọi viên, kể cả lượt về
 			elif f.strong:
 				world.vfx.trail(f.was, p, Color(AMBER, 0.5), 0.30); world.vfx.trail(f.was, p, Color(IVORY, 0.9), 0.12)
 		f.was = p; keep.append(f)
 	_fly = keep
+
+## Đuôi của cung, nỏ, boomerang, ống thổi và viên sỏi nảy: đi theo chính viên đạn, nên lượt về, lượt nảy cũng có.
+func _duoi4() -> void:
+	for q: Projectile in world._proj:
+		if not q.active or q.from_enemy or q.ally or q.weapon == "" or q._bomblet: continue
+		var loai := q.weapon; if Juice.own(q.weapon) and (q._goc or loai != "sling"): continue
+		var p := q.get_global_transform_interpolated().origin; var was: Vector3 = q.get_meta("duoi_p", p) if int(q.get_meta("duoi_id", -1)) == q.id else q._a; var d := p - was
+		q.set_meta("duoi_id", q.id)
+		if d.length() < 0.02: d = q.get_meta("duoi_d", q._b - q._a)
+		d = d.normalized(); q.set_meta("duoi_p", p); q.set_meta("duoi_d", d)
+		FxHit.fly4(world, loai, p, d, p.distance_to(q._a), -q._t * q._dur * 24.0, q.boost > 1.0, 9000 + q.id % 500, Color(q._def.get("trail", "#ffd98f")))
 
 func _back(at: Vector3) -> float:  # cắm trước mặt con vật vừa trúng, con càng to càng lùi: không chìm vào hông nó
 	var back := 0.8
@@ -395,10 +408,22 @@ func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: boo
 	var at := p - d * float(e.def.radius) * 0.6 + Vector3.UP * 0.15  # đúng chỗ chạm: mặt quái phía đạn tới
 	if spear: _hit_spear(e, at, ground, d, strong, crit)
 	elif id == "sling": _hit_sling(e, at, ground, d, strong, crit)
+	elif FxStrike.on(): _hit4(e, id, d, strong, crit, Color(Data.weapon(id).get("trail", "#ffd98f")))
 	else:
 		world.vfx.flash(at, 0.95 if strong else 0.55, AMBER if crit or strong else Color("#ffd98f"), 0.08, IVORY)
 		chips(at, d, 9 if strong else 3, 5.0, 0.23, 0.8, STONE); puff(at - Vector3.UP * 0.2, 4, 2.2, 0.2, 0.18, Color(DUST, 0.8))
 		e.freeze(0.06 if strong else 0.035, d, 0.15)
+
+## Cung, nỏ, boomerang, ống thổi. Khựng giữ đúng mức cũ, tiếng vẫn do Projectile phát.
+var _tam4: float = -9.0  # lúc vừa vẽ hình chính
+func dau() -> bool:  # một phát trúng nhiều con thì chỉ con đầu nhận hình đầy đủ
+	var nay: float = FxFine.of(world).gio
+	if nay >= _tam4 and nay - _tam4 < 0.09: return false
+	_tam4 = nay; return true
+func _hit4(e: Enemy, id: String, d: Vector3, strong: bool, crit: bool, c: Color) -> void:
+	var r := float(e.def.radius); var mat := Vector3(e.global_position.x, e.mid * 0.8 + 0.25, e.global_position.z) - d * r * 1.05; var chinh: bool = id == "sling" or dau()
+	FxHit.hit4(world, id, mat, d, r, strong, crit, chinh, c); e.squash(d); e.freeze(0.06 if strong else 0.035, d, (0.35 if id == "xbow" else 0.15))
+	if chinh and (strong or crit or id == "xbow"): kick(d, 0.12 if strong else 0.07)
 
 ## Ná, nảy và giòn: sao bốn cánh đứng ở MẶT TRƯỚC con vật, mảnh sỏi dội ngược về phía người bắn, thân bẹp theo hướng đòn.
 func _hit_sling(e: Enemy, at: Vector3, ground: Vector3, d: Vector3, strong: bool, crit: bool) -> void:
@@ -696,6 +721,7 @@ func _process(dt: float) -> void:
 	_bud = minf(CHIP_CAP, _bud + CHIP_RATE * dt)
 	for e in world.enemies: Juice.calm(e)  # cả con bị văng lây cũng chớp nhẹ; gọi lại thì về ngay
 	if not _fly.is_empty(): _run_shots(dt)
+	if FxStrike.on(): _duoi4()
 	for q in _scars:
 		var o: MeshInstance3D = q.o
 		if not o.visible: continue

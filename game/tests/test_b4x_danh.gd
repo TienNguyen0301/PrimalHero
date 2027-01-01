@@ -27,7 +27,7 @@ func _ready() -> void:
 		if part in ["", "a"]: await _cu(); await _moi(); await _dem()
 		else: await _moi()
 		await _xuong()
-		var l := {"a": ["_na", "_lao", "_tuong", "_giap", "_hut", "_choang"], "b": ["_the_danh", "_the_dung", "_the_chet", "_the_ne", "_the_nhat", "_ky_nang", "_hinh"], "c": ["_50", "_do"]}
+		var l := {"a": ["_na", "_lao", "_tuong", "_giap", "_hut", "_choang", "_khung", "_vach_dan"], "b": ["_the_danh", "_the_dung", "_the_chet", "_the_ne", "_the_nhat", "_ky_nang", "_hinh"], "c": ["_50", "_do"]}
 		for k: String in l:
 			if part in ["", k]:
 				for f: String in l[k]: await call(f)
@@ -340,3 +340,30 @@ func _anh(dir: String) -> void:
 	var c := _bia("wild_boar", O + Vector3(0.0, 0, -5.5)); c.give_rock(1); c._model.rotation.y = 1.6
 	var d := _bia("boar_alpha", O + Vector3(0.3, 0, 2.2)); d.give_rock(1); d._model.rotation.y = -0.9
 	await sec(1.5); await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png(dir + "/giap_da.png")
+
+## Quái khựng giữa lúc gồng: vùng báo phải còn sáng tới đúng lúc đòn ra.
+func _khung() -> void:
+	for kind: String in ["rock_lizard", "wild_boar", "wild_monkey"]:
+		for muc: float in [0.15, 0.95]:  # khựng đầu lúc gồng, và khựng sát lúc ra đòn
+			await _don(); var e := _con(kind, O + Vector3(0, 0, -1.2 if kind == "rock_lizard" else -4.0)); p.combat.set_physics_process(false)
+			if not await _cho(func() -> bool: return e.state == Enemy.St.WINDUP, 8.0): ok(false, "%s không gồng" % kind); continue
+			var w := e._t; await _cho(func() -> bool: return e._t <= w * (1.0 - muc), 3.0); e._stun = 1.2; var tat := 0.0; var lau := 0.0
+			while e.state == Enemy.St.WINDUP and lau < 4.0:
+				await get_tree().physics_frame; lau += 1.0 / 60.0
+				var sang: bool = tw._tele.any(func(t: Telegraph) -> bool: return t.active and t.owner_id == e.get_instance_id()); tat = 0.0 if sang else tat + 1.0 / 60.0
+			ok(lau > 1.0 and tat <= 0.1, "%s khựng ở %d%% lúc gồng: vùng báo còn tới khi ra đòn (tắt trước %.2f s)" % [kind, muc * 100, tat])
+	await _don(); var l := _con("wild_boar", O + Vector3(0, 0, -6.0)); p.combat.set_physics_process(false)
+	ok(await _cho(func() -> bool: return l.state == Enemy.St.ATTACK, 8.0), "lợn lao tới"); await sec(0.06); l._stun = 0.8; await sec(0.3)
+	ok(l.state != Enemy.St.ATTACK or tw._tele.any(func(t: Telegraph) -> bool: return t.active and t.owner_id == l.get_instance_id()), "khựng giữa lúc húc: dải báo hiện lại cho quãng còn lại")
+	await sec(1.5); ok(not tw._tele.any(func(t: Telegraph) -> bool: return t.active and t.owner_id == l.get_instance_id() and l.state not in [Enemy.St.WINDUP, Enemy.St.ATTACK]), "hết đòn thì vùng báo tắt")
+
+## Vật ném gặp vách thì dừng ở mặt vách, kể cả lúc ném vu vơ không có quái.
+func _vach_dan() -> void:
+	await _don(); var wall := _vach(O + Vector3(0, 0, -2.5), Vector3(6, 2, 0.6)); await sec(0.1)
+	for id: String in ["spear", "rang", "blow"]:
+		tw.throw_ahead(id, O + Vector3.UP, O + Vector3(0, 0, -5)); var q: Projectile = tw._proj.filter(func(x: Projectile) -> bool: return x.active and not x.from_enemy and not x.ally)[0]
+		var xa := 0.0; var id0 := q.id
+		while q.active and q.id == id0: xa = minf(xa, q.global_position.z - O.z); await get_tree().physics_frame
+		ok(xa > -2.5 and xa < -1.5, "%s ném vào vách: dừng ở mặt vách (%.2f m, vách ở -2,2)" % [id, xa]); await sec(1.2)
+	wall.queue_free(); await sec(0.1)
+	tw.throw_ahead("spear", O + Vector3.UP, O + Vector3(0, 0, -5)); var q2: Projectile = tw._proj.filter(func(x: Projectile) -> bool: return x.active and not x.from_enemy and not x.ally)[0]; ok(absf(q2._b.z - O.z + 5.0) < 0.1, "hết vách thì bay đủ tầm")

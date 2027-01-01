@@ -210,7 +210,8 @@ func _ngay3() -> void:
 	await diet(); xong_noi()
 	var cap := int(Progress.s.level); await dat(Vector3(2, 0, -5.5)); xong_noi()
 	ok(Story.flag("qua_suoi") and buoc() == "tui" and int(Progress.s.level) == cap + 1, "qua bờ bên kia: cờ qua_suoi, lên cấp (%s)" % buoc())
-	await dat(Vector3(-22, 0, -24)); xong_noi(); ok(buoc() == "bong" and Story.flag("thay_tui"), "nhặt được túi của Bụp (%s)" % buoc())
+	await dat(Vector3(-13.5, 0, -23.6)); var dai := 0.0; var truoc := tw.player.global_position; for q: Vector3 in tw.guide.way_to(truoc, tw.guide._tail()): dai += q.distance_to(truoc); truoc = q
+	print("  đường về làng ngày 3: %.1f m " % dai, tw.guide.way_to(tw.player.global_position, tw.guide._tail()), " đuôi ", tw.guide._tail(), " Cụ ", tw.shell.position, tw.guide._body()); ok(dai > 20.0 and dai < 68.0, "đường về làng không lê thê (%.1f m)" % dai); xong_noi(); ok(buoc() == "bong" and Story.flag("thay_tui"), "nhặt được túi của Bụp (%s)" % buoc())
 	Tribe.st("fence").lv = 0; Progress.s.wallet.wood = 0; tw.bag.wood = 0
 	await sec(1.5); ok(tw.story.look != Vector3.INF, "vừa nhặt túi: máy quay lướt lên gờ đá, thấy bóng thú")
 	await canh(4.0); ok(Story.flag("thay_bong") and buoc() == "go" and tw.story.look == Vector3.INF, "cảnh bóng sừng xong, sang gom gỗ (%s)" % buoc())

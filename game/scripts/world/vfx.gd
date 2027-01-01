@@ -126,6 +126,7 @@ func flash(p: Vector3, r: float, c: Color, dur: float = 0.16, core: Color = Colo
 func impact(p: Vector3, big: bool, c: Color = Color("#fff0b8"), kind: String = "hit") -> void:  # đá trúng: chớp sao, tia và hiệu ứng riêng của từng loại đá
 	if kind == "hit" and Juice.on() and FxStrike.on(): flash(p, 0.6 if big else 0.4, c, 0.09); sparks(p, c, 7 if big else 4, 6.0); return
 	if kind == "hit" and Juice.on(): flash(p, 0.6 if big else 0.4, c, 0.09, Color("#fff4dc")); sparks(p, c, 4 if big else 3, 6.0, 0.06); return  # phần còn lại Juice.hit lo, khỏi chồng hai lớp
+	if kind != "hit" and FxStrike.on(): FxElem.cham(get_parent(), p, kind, big); return
 	flash(p, 1.25 if big else 0.80, c, 0.18 if big else 0.13); sparks(p, c, 11 if big else 7, 9.5 if big else 7.0, 0.11 if big else 0.08)
 	if kind != "hit" or Progress.mode != "rua": play(kind, p, (1.35 if big else 0.95) * (1.25 if kind != "hit" else 1.0), true)  # ảnh "hit" là đá vỡ văng lên, chỉ còn dùng ở chế độ cũ
 	else: ring(Vector3(p.x, maxf(0.05, p.y - 0.5), p.z), 1.1 if big else 0.7, c, false, 0.2)
@@ -161,11 +162,13 @@ func spikes(p: Vector3, r: float) -> void:  # gai đá trồi lên dưới chân
 func fall_mark(p: Vector3, r: float, c: Color, dur: float) -> void: _disc(p, r, c, 4.0, dur)  # vòng báo chỗ đá sắp rơi, tâm đầy dần
 
 func rock_hit(p: Vector3, r: float) -> void:  # đá lửa rơi
+	if FxStrike.on(): FxElem.no(get_parent(), p, r); return
 	play("meteor", p, r * 1.25); rocks(p, Color("#7d5a48"), 6, 7.0, 0.95)
 
 func crack(p: Vector3, r: float, c: Color, dur: float = 1.1) -> void: _disc(p, r, c, 2.0, dur)
 
 func lightning(a: Vector3, b: Vector3, c: Color) -> void:  # sét rẽ nhánh, chớp hai nhịp
+	if FxStrike.on(): FxElem.set_(get_parent(), a, b); return
 	_fork(a, b, c); create_tween().tween_callback(_fork.bind(a, b, c)).set_delay(0.07)
 
 func _fork(a: Vector3, b: Vector3, c: Color) -> void:
@@ -183,9 +186,11 @@ func _seg(p: Vector3, q: Vector3, c: Color, wide: float, core: float) -> void:
 	line((p + q) * 0.5, d.normalized() * 0.001, d.length() * 1.12, wide, 0.19, Color(c, 0.85)); line((p + q) * 0.5, d.normalized() * 0.001, d.length() * 1.12, core, 0.22, Color.WHITE)
 
 func frost(p: Vector3, r: float) -> void:  # bom băng: chùm băng mọc lên rồi vỡ thành vành sương
+	if FxStrike.on(): FxElem.bang(get_parent(), p, r); return
 	play("ice", p, r * 1.15); burst(p, Color("#c6f1ff"), 8, 6.5)
 
 func toxic(p: Vector3, r: float) -> void:  # bom độc: bóng khói xanh phình ra
+	if FxStrike.on(): FxElem.doc(get_parent(), p, r); return
 	ring(p, r * 1.1, Color("#a6e83a"), false, 0.4); play("toxic", p, r * 1.15); burst(p, Color("#a6e83a"), 8, 5.0)
 
 func forge(p: Vector3) -> void:  # rèn xong một món: hoa lửa phun lên khỏi bàn
@@ -282,10 +287,12 @@ func _disc(p: Vector3, r: float, c: Color, kind: float, dur: float, up: float = 
 	var tw := create_tween(); o.set_meta("tw", tw); tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur); tw.tween_callback(func() -> void: o.visible = false)
 
 func explosion(p: Vector3, r: float) -> void:  # bom nổ
+	if FxStrike.on(): FxElem.no(get_parent(), p, r, true); return
 	if B4x.on("vfx2"): FxBlast.explode(get_parent(), p, r, true); return
 	ring(p, r * 1.15, Color("#ffcf7a"), false, 0.32); play("bomb", p, r * 1.25); rocks(p, Color("#7a6458"), 5, 7.0, 0.85)
 
 func reaction(p: Vector3, r: float) -> void:  # dầu bén lửa: quả cầu lửa lớn rồi hoá khói
+	if FxStrike.on(): FxElem.no(get_parent(), p, r); return
 	if B4x.on("vfx2"): FxBlast.explode(get_parent(), p, r * 1.15); return
 	play("react", p, r * 1.35); rocks(p, Color("#5a4a46"), 8, 8.0, 0.9); burst(p, Color("#ffb030"), 8, 8.0)
 
@@ -296,6 +303,7 @@ func number(p: Vector3, n: int, c: Color, small: bool = false, big: bool = false
 	nums.add(str(n) + ("!" if big else ""), p + Vector3(randf_range(-0.25, 0.25), 0, 0), c, 40 if small else (76 if big else 56), 2.0 if big else 1.5, 0.7)
 
 func ember(p: Vector3) -> void:
+	if FxStrike.on(): FxFine.of(get_parent()).embers(p, 0.2, 2, 0.8, FxElem.LUA, 0.9, 0.065); return
 	var o := _embers[_ei]; _ei = (_ei + 1) % _embers.size(); o.visible = true; o.global_position = p; o.scale = Vector3.ONE
 	var tw := create_tween().set_parallel(); tw.tween_property(o, "global_position:y", p.y + 1.1, 0.5); tw.tween_property(o, "scale", Vector3.ONE * 0.1, 0.5); tw.chain().tween_callback(func() -> void: o.visible = false)
 

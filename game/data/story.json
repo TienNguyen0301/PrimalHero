@@ -191,33 +191,34 @@
    },
    "map": {
     "san": {
-      "main": [[36, 35], [24, 26], [12, 15], [5, 9], [2, 5], [2, -5], [-4, -11], [-6.5, -19], [-12, -24]],
-      "side": [[[12, 15], [25.5, 7], [25.5, -7], [14, -10], [3, -10]]],
+      "main": [[21, 30], [13.5, 24], [12, 15], [5, 9], [2, 5], [2, -5], [-4, -11], [-6.5, -19], [-12, -24]],
+      "side": [[[12, 13], [14, 6], [20, 4.4], [25.5, 3.6], [25.5, -7], [14, -10], [3, -10]]],
       "dat": {"g1": "#27482f", "g2": "#31563a", "d1": "#574a34", "d2": "#64573e", "r1": "#77694d", "r2": "#8a7b5c"},
-      "patches": [[2, 6, 3.4], [2, -4.5, 2.6], [-6.5, -19, 2.8], [-12, -24, 3.0], [15, 7, 1.8], [-8, 7, 1.8]],
+      "patches": [[2, 6, 3.4], [2, -4.5, 2.6], [-6.5, -19, 2.8], [-12, -24, 3.0], [12.5, 6, 1.8], [-8, 7, 1.8]],
       "giu": [[2, 5, 6.0], [2, -5, 3.0], [-6.5, -19, 3.0], [-12, -25, 4.0], [25.5, 0, 4.0]],
       "xe": [], "gian": [], "lau": true, "reu": "#567f3f",
       "cay": 0.72, "xa": 74, "bui_bay": "#bfe8a8"
     },
     "seed": 303,
     "theme": "stream",
+    "lane_x": 22, "start_z": 15.5,
     "halt_z": 13,
     "end_z": 11,
     "bridge_z": 9.5,
     "more": 8,
     "paths": [
-     [[34, 36], [24, 26], [12, 15], [5, 9], [2, 5]],
+     [[21, 30], [13.5, 24], [12, 15], [5, 9], [2, 5]],
      [[2, -4], [3, -10]],
-     [[12, 15], [25.5, 7], [25.5, -7], [14, -10], [3, -10]],
-     [[2, -5], [-4, -11], [-6.5, -19], [-13, -22.5], [-22, -24]]
+     [[12, 13], [14, 6], [20, 4.4], [25.5, 3.6], [25.5, -7], [14, -10], [3, -10]],
+     [[2, -5], [-4, -11], [-6.5, -19], [-13.5, -23.6]]
     ],
     "clusters": [
-     {"center": [17, 18], "radius": 2.2, "enemies": ["rock_lizard", "rock_lizard"]},
+     {"center": [11, 19], "radius": 2.2, "enemies": ["rock_lizard", "rock_lizard"]},
      {"center": [-12, 13], "radius": 2.6, "enemies": ["rock_lizard", "rock_lizard", "rock_lizard"]},
      {"center": [-9, -9], "radius": 2.5, "enemies": ["wild_monkey", "wild_monkey"]},
      {"center": [13, -10], "radius": 2.5, "enemies": ["wild_monkey", "rock_lizard"]}
     ],
-    "nodes": [["wood", 15, 7, 6], ["wood", -8, 7, 6], ["wood", -17, 4, 8], ["stone", 9, 20, 6], ["wood", -4, -12, 6], ["stone", 18, -8, 6]],
+    "nodes": [["wood", 12.5, 6, 6], ["wood", -8, 7, 6], ["wood", -17, 4, 8], ["stone", 4, 20, 6], ["wood", -4, -12, 6], ["stone", 18, -8, 6]],
     "goals": [{"type": "kill", "target": "wild_boar", "n": 1, "text": "Hạ 1 lợn rừng"}],
     "blocks": [
      {"type": "stream", "a": [-31, 0], "b": [23, 0], "w": 4},
@@ -236,7 +237,7 @@
    "steps": [
     {"id": "cau", "type": "lure", "kind": "wild_boar", "n": 3, "rock": 1, "into": "log", "word": "Nhử lợn", "text": "Nhử lợn", "alt": "Hoặc lội qua bãi cạn phía đông", "say": "bridge", "mark": "cau", "at": [2, 3.35], "from": [[10, 12], [-6, 11], [3, 16]], "r": 12, "pass": [0, -1, 3], "pass_say": "ford", "say_hit": "log1", "pic": ["mt_boar", "wood"]},
     {"id": "qua", "type": "reach", "word": "Qua suối", "text": "Qua suối", "mark": "qua_suoi", "at": [2, -6], "r": 4, "beyond": [0, -1, 3.2], "learn": true, "pic": ["boot"]},
-    {"id": "tui", "type": "pick", "look": "bag", "word": "Theo dấu", "text": "Theo dấu", "say": "tui", "mark": "thay_tui", "at": [-22, -24], "r": 2.2, "trail": [[2, -4.5], [-4, -11], [-6.5, -19], [-13, -22.5], [-20.8, -23.8]], "pic": ["paw", "bag"]},
+    {"id": "tui", "type": "pick", "look": "bag", "word": "Theo dấu", "text": "Theo dấu", "say": "tui", "mark": "thay_tui", "at": [-13.5, -23.6], "r": 2.2, "trail": [[2, -4.5], [-4, -11], [-6.5, -19], [-12.4, -22.9]], "pic": ["paw", "bag"]},
     {"id": "bong", "type": "scene", "scene": "shadow", "say": "shadow", "mark": "thay_bong", "at": [-12, -28.7], "y": 3.2, "shown": false, "back": 5.0, "sc": 0.62},
     {"id": "go", "type": "gather", "target": "wood", "n": 15, "fill": "fence", "word": "Gom gỗ", "text": "Gom gỗ", "pic": ["wood"]}
    ],

@@ -306,6 +306,12 @@ func blocked(a: Vector3, b: Vector3) -> bool:
 	_q.from = Vector3(a.x, 0.7, a.z); _q.to = Vector3(b.x, 0.7, b.z)
 	return not get_world_3d().direct_space_state.intersect_ray(_q).is_empty()
 
+func wall_stop(a: Vector3, b: Vector3) -> Vector3:  # vật ném gặp vách thì dừng ở mặt vách, không chui sang bên kia
+	if Vector2(a.x - b.x, a.z - b.z).length() < 0.05: return b
+	_q.from = Vector3(a.x, 0.7, a.z); _q.to = Vector3(b.x, 0.7, b.z); var r := get_world_3d().direct_space_state.intersect_ray(_q)
+	if r.is_empty(): return b
+	var d := (_q.to - _q.from).normalized(); return Vector3(r.position.x, b.y, r.position.z) - d * minf(0.3, _q.from.distance_to(r.position) * 0.5)
+
 func free_len(p: Vector3, d: Vector3, l: float) -> float:
 	_q.from = p + Vector3.UP * 0.7; _q.to = _q.from + d * l
 	var r := get_world_3d().direct_space_state.intersect_ray(_q)

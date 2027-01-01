@@ -70,6 +70,33 @@ func _run(d: String) -> void:
 			var sp := d.begins_with("lao"); var id := "spear" if sp else "sling"; var strong := d in ["na_manh", "lao_nang"]; _arm(id)
 			var e := _foe(Vector3(0.4, 0, -3.6)); _foe(Vector3(-1.5, 0, -4.4)); _foe(Vector3(2.4, 0, -4.6)); mid = AT + Vector3(0, 0, -2.0); idx = CHAM if sp else NHANH
 			await wait(0.6); go = func() -> void: _nem(id, e, strong)
+		"cung", "cung_manh", "no", "no_manh", "rang", "rang_manh", "thoi", "thoi_manh":  # bốn vũ khí còn lại, ném thật: tự bay, tự trúng, tự về tay
+			var id: String = {"cung": "bow", "no": "xbow", "rang": "rang", "thoi": "blow"}[d.trim_suffix("_manh")]; _arm(id)
+			var e := _foe(Vector3(0.4, 0, -3.8)); _foe(Vector3(-1.5, 0, -4.4)); _foe(Vector3(1.7, 0, -5.4)); mid = AT + Vector3(0, 0, -2.3); await wait(0.6)
+			idx = [1, 3, 5, 7, 9, 10, 11, 12, 13, 15, 17, 20, 24, 30, 38, 50]
+			go = func() -> void:
+				var from := tw.player.hand_pos(); Projectile.next = {"mult": 1.5} if d.ends_with("_manh") else {}; tw.throw_weapon(id, from, e); tw.player._held.fire(); Juice.shot(tw, id, from, e.global_position + Vector3.UP * e.mid, d.ends_with("_manh"))
+		"no_lua", "no_to", "bang", "doc", "set", "may_doc", "dat_nong", "hoi":  # nổ, băng, độc, sét giữa bầy quái
+			_arm("sling"); for i in 4: _foe(Vector3(-1.5 + (i % 2) * 2.6, 0, -2.6 - (i / 2) * 2.0))
+			var o := AT + Vector3(0, 0, -3.4); mid = AT + Vector3(0, 0, -2.6); idx = [1, 2, 3, 4, 6, 8, 10, 13, 16, 20, 25, 31, 38, 46, 56, 70]; await wait(0.6)
+			go = func() -> void:
+				match d:
+					"no_lua": tw.vfx.explosion(o, 2.0)
+					"no_to": tw.vfx.reaction(o, 2.4)
+					"bang": tw.vfx.frost(o, 2.0)
+					"doc": tw.vfx.toxic(o, 2.0)
+					"set": tw.vfx.impact(foes[0].global_position + Vector3.UP * 0.8, true, Color("#fff27a"), "thunder"); for i in 3: tw.vfx.lightning(foes[i].global_position + Vector3.UP * 0.8, foes[i + 1].global_position + Vector3.UP * 0.8, Color("#ffd93a"))
+					_: Cloud.drop(tw, o, 2.0, 1.9, {"may_doc": "poison", "dat_nong": "burn", "hoi": "steam"}[d])
+		"bang_cham", "lua_cham", "set_cham":  # chạm nguyên tố của vũ khí bậc 3, 4, 5
+			_arm("sling"); var e := _foe(Vector3(0.2, 0, -2.6)); idx = [1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 17, 20, 24, 28, 34, 40]; await wait(0.6)
+			go = func() -> void: tw.vfx.impact(e.global_position + Vector3(0, e.mid, 0.5), true, Color({"bang_cham": "#a8ecff", "lua_cham": "#ff9a3a", "set_cham": "#fff27a"}[d]), {"bang_cham": "icehit", "lua_cham": "lava", "set_cham": "thunder"}[d])
+		"dong", "chay", "ngam":  # trạng thái trên thân quái
+			_arm("sling"); for i in 2: _foe(Vector3(-1.5 + i * 2.6, 0, -2.8))
+			mid = AT + Vector3(0, 0, -2.0); idx = [1, 2, 4, 6, 9, 13, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72]; await wait(0.6)
+			go = func() -> void: for e: Enemy in foes: e.health.status.apply({"dong": "freeze", "chay": "burn", "ngam": "poison"}[d], 1.0)
+		"mua_ten", "loat_ten", "vong_xoay", "ba_hoi":  # kỹ năng của bốn vũ khí
+			_arm({"mua_ten": "bow", "loat_ten": "xbow", "vong_xoay": "rang", "ba_hoi": "blow"}[d]); for i in 7: _foe(Vector3(-1.8 + (i % 3) * 1.8, 0, -2.0 - (i / 3) * 1.5))
+			mid = AT + Vector3(0, 0, -2.0); idx = [2, 5, 8, 11, 14, 17, 20, 23, 26, 30, 34, 38, 42, 46, 52, 60]; await wait(0.6); go = func() -> void: SkillFx.cast(tw, Progress.skill_id()); tw.player._held.fire()
 		"choang":
 			var e := _foe(Vector3(-1.2, 0, -2.6)); var e2 := _foe(Vector3(1.8, 0, -3.2), "wild_boar"); idx = DEU; await wait(0.6)
 			go = func() -> void: Juice.stun(e, 2.0); Juice.stun(e2, 1.2); _sau(1.0, func() -> void: e.health.hit(9999999, 1.0, 1.0, false))

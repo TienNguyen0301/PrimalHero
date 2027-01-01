@@ -52,7 +52,8 @@ func fire(w: String, model: String, a: Vector3, b: Vector3, speed: float, arc: f
 	id = _next; _next += 1; weapon = w; _a = a; _b = b; _follow = follow; _t = 0.0; _arc = arc; _hit.clear(); active = true; visible = true; _back = false; tint = Color(1.0, 0.95, 0.80, 0.75)
 	_dur = clampf(a.distance_to(b) / speed, 0.12, 1.2); _spin = Vector3(randf_range(6, 11), randf_range(2, 5), 0)
 	boost = float(next.get("mult", 1.0)); _pin = float(next.get("pin", 0.0)); _heavy = bool(next.get("heavy", false)); next = {}
-	_k = 1.0; _goc = true; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85)) * (1.6 if boost > 1.0 else 1.0)); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
+	if w != "" and not from_enemy and not ally and not Data.is_stone(w) and B4x.cal(): b = world.wall_stop(a, b); _b = b; _dur = clampf(a.distance_to(b) / speed, 0.12, 1.2)
+	_k = 1.0; _goc = true; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85)) * (1.0 if boost <= 1.0 else 1.25 if FxStrike.on() and not Juice.own(w) else 1.6)); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
 
 func _aim(d: Vector3, dt: float) -> void:  # model vũ khí dựng với mũi ở trục Y
 	match _fly:
@@ -74,14 +75,16 @@ func _physics_process(dt: float) -> void:
 	var p := _a.lerp(_b, minf(_t, 1.0)); p.y += _arc * 4.0 * _t * (1.0 - _t)
 	if _side != 0.0: var q := _b - _a; p += Vector3(-q.z, 0, q.x).normalized() * _side * sin(PI * minf(_t, 1.0))
 	if _stone and world.stone_blocked(global_position, p):
-		world.vfx.burst(p, Color("#8d8a8e"), 5, 2.5); stop()
+		world.vfx.burst(world.wall_stop(global_position, p) if B4x.cal() else p, Color("#8d8a8e"), 5, 2.5); stop()
 		return
 	var big := weapon != "" and not _stone
 	if _back:  # lượt về: trúng thêm lần nữa trên đường bay
 		_b = world.player.global_position + Vector3.UP * 0.9
 		for e in world.enemies_in(global_position, 0.9):
-			if not _hit.has(e.get_instance_id()): _strike(e, _def, Progress.weapon_mult(weapon) * float(_def.passive.mult), false); e.knock(_a, 0.3); world.vfx.impact(e.global_position + Vector3.UP * e.mid, false, Color(_def.hit))
-	if Juice.own(weapon): pass  # Ná, Lao: đuôi riêng do FxLayer vẽ
+			if not _hit.has(e.get_instance_id()):
+				_strike(e, _def, Progress.weapon_mult(weapon) * float(_def.passive.mult), false); e.knock(_a, 0.3)
+				if not FxStrike.on(): world.vfx.impact(e.global_position + Vector3.UP * e.mid, false, Color(_def.hit))
+	if Juice.own(weapon) or weapon != "" and FxStrike.on() and not _bomblet: pass  # đuôi do FxLayer vẽ
 	elif _def.has("fam"):  # vệt màu theo bậc, từ cấp 5 trở lên thì đậm và to hơn
 		var lit := Progress.sub_lv(weapon) >= int(Progress.rule().glow); var wd := (0.36 if lit else 0.24) * (1.15 if weapon == "xbow" else 1.0); world.vfx.trail(global_position, p, Color(Color(_def.trail), 0.85 if lit else 0.5), wd); world.vfx.trail(global_position, p, Color(1, 1, 0.94, 0.95), wd * 0.36)
 	elif weapon != "":  # đồ hero ném: vệt màu ngoài, lõi trắng trong cho dễ nhìn hướng bay
@@ -166,10 +169,12 @@ func _land_fam() -> void:
 		if r > 0.0:
 			for o in world.enemies_in(_b, r):
 				if o != e: _strike(o, d, mult * _k * 0.6, false); o.knock(_b, kn * 0.8); hits.append(o)
-		if not Juice.own(weapon) or t > 2: world.vfx.impact(_b, crit or r > 0.0, hc, LOOK[t])
+		if t > 2 or not Juice.own(weapon) and not FxStrike.on(): world.vfx.impact(_b, crit or r > 0.0, hc, LOOK[t])
 		if not Juice.own(weapon): Audio.sfx("da_trung_nguoi", 0.8, 0.10)
 		if weapon == "xbow": world.vfx.smack(_b, r, hc); world.shake(0.05)
-		elif r > 0.0: world.vfx.ring(_b, r, hc, false, 0.3)
+		elif r > 0.0:
+			if FxStrike.on(): FxFine.of(world).haze(Vector3(_b.x, 0, _b.z), r, 0.30, 0.8, hc.lightened(0.3), hc.darkened(0.25))
+			else: world.vfx.ring(_b, r, hc, false, 0.3)
 	else:
 		for o in world.enemies_in(_b, r):
 			var big: bool = ps.k == "big" and (o.def.get("elite", false) or o.def.get("boss", false)); _strike(o, d, mult * (float(ps.mult) if big else 1.0), crit); o.knock(_b, kn); hits.append(o)
@@ -200,7 +205,9 @@ func _pierce(e: Enemy, d: Dictionary, mult: float) -> void:  # tên xuyên qua, 
 		var v := o.global_position - _b; v.y = 0.0
 		if o != e and not _hit.has(o.get_instance_id()) and not o.hidden_now and v.length() < bd and v.normalized().dot(dir) > 0.6: bd = v.length(); best = o
 	if best == null: return
-	var to := best.global_position + Vector3.UP * best.mid; world.vfx.trail(_b, to, Color(Color(d.trail), 0.9), 0.24); world.vfx.trail(_b, to, Color(1, 1, 0.94, 0.95), 0.09); _strike(best, d, mult, false); best.knock(_b, 0.3); world.vfx.impact(to, false, Color(d.hit))
+	var to := best.global_position + Vector3.UP * best.mid; _strike(best, d, mult, false); best.knock(_b, 0.3)
+	if FxStrike.on(): FxFine.of(world).lance(to, (to - _b).normalized(), _b.distance_to(to) * 1.1, 0.24, 0.20, FxHit._mau(Color(d.trail)), 1.1, 0.0); return
+	world.vfx.trail(_b, to, Color(Color(d.trail), 0.9), 0.24); world.vfx.trail(_b, to, Color(1, 1, 0.94, 0.95), 0.09); world.vfx.impact(to, false, Color(d.hit))
 
 func _jade(e: Enemy, n: float) -> void:  # viên ngọc bay theo, tự tìm con gần nhất khác con vừa trúng
 	var best: Enemy = e if e != null and not e.health.dead else null; var bd := 6.0
@@ -212,7 +219,7 @@ func _jade(e: Enemy, n: float) -> void:  # viên ngọc bay theo, tự tìm con 
 		q.from_enemy = false; q.ally = true; q.hot = false; q.power = n; q.fire("", "pr_ball_7", _b + Vector3.UP * 0.5, best.global_position + Vector3.UP * best.mid, 11.0, 1.1, best); q.tint = Color(0.37, 0.90, 0.72, 0.85); return
 
 func _go_home() -> void:  # boomerang quay về tay
-	var from := _b; var w := weapon; fire(w, Progress.weapon_shot(w), from + Vector3.UP * 0.5, world.player.global_position + Vector3.UP * 0.9, 13.0, 0.4); _back = true
+	var from := _b; var w := weapon; fire(w, Progress.weapon_shot(w), from + Vector3.UP * 0.5, world.player.global_position + Vector3.UP * 0.9, 13.0, 3.0 if B4x.cal() and world.stone_blocked(from, world.player.global_position) else 0.4); _back = true  # có vách chắn giữa thì bay vồng qua đỉnh vách
 
 func _chain(e: Enemy, mult: float) -> void:  # đá sét: giật lần lượt sang con gần nhất
 	var from := e; var at := _b

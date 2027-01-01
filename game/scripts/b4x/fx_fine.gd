@@ -4,14 +4,15 @@ extends Node3D
 ## CPU chỉ ghi một lần lúc sinh; shader tự tính mọi khung từ giờ trong game (gio), nên khựng hình hay chạy chậm thì hạt chậm theo.
 ## wait (giây) có ở mọi hàm: cả một cú đánh dàn xong bằng một lượt gọi, các lớp cùng một mốc giờ, không cần hẹn giờ ngoài.
 const DIR := "res://assets/vfx/b4x/"
-const CAP := {"hat": 420, "khoi": 56, "dai": 28}
+const CAP := {"hat": 420, "khoi": 56, "dai": 28, "bang": 96}
 const NHIEU := {"loe": 14, "vanh": 5, "song": 4, "nut": 5}   # tấm đất, loé cùng lúc: đòn thường dồn dập hơn kỹ năng
 const GOLD := Color(1.0, 0.72, 0.30)    # năng lượng đất: hổ phách. Trắng ngà và đỏ nâu do shader suy ra theo nhiệt
 const DUST := Color("#cdb48c")
 var gio: float = 0.0
+var no_cuoi: float = -9.0  # lúc vụ nổ gần nhất, FxElem dùng để không chồng hai vụ sát nhau
 var _mm: Dictionary = {}
-var _i: Dictionary = {"hat": 0, "khoi": 0, "dai": 0}
-var _het: Dictionary = {"hat": 0.0, "khoi": 0.0, "dai": 0.0}
+var _i: Dictionary = {"hat": 0, "khoi": 0, "dai": 0, "bang": 0}
+var _het: Dictionary = {"hat": 0.0, "khoi": 0.0, "dai": 0.0, "bang": 0.0}
 var _nd: Dictionary = {}
 var _tam: Array = []   # tấm đất và loé: {o, m, a mốc sinh, d đời, k loại}
 var _lamp: OmniLight3D
@@ -30,6 +31,17 @@ static func _strip(n: int = 22) -> ArrayMesh:  # lưới dải chung: chỉ có 
 		if i < n: var b := i * 2; ix.append_array([b, b + 1, b + 2, b + 1, b + 3, b + 2])
 	var a := []; a.resize(Mesh.ARRAY_MAX); a[Mesh.ARRAY_VERTEX] = v; a[Mesh.ARRAY_TEX_UV] = u; a[Mesh.ARRAY_INDEX] = ix; var m := ArrayMesh.new(); m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a); return m
 
+static func _gai() -> ArrayMesh:  # gai lục giác: thân phình ở lưng chừng, mũi nhọn; mỗi mặt phẳng một pháp tuyến
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); st.set_smooth_group(-1); var vong: Array = []
+	for h: Array in [[0.0, 0.34], [0.62, 0.50]]:
+		var l: Array[Vector3] = []
+		for i in 6: l.append(Vector3(cos(TAU * i / 6.0) * h[1] * (1.0 if i % 2 else 0.84), h[0], sin(TAU * i / 6.0) * h[1]))
+		vong.append(l)
+	for i in 6:
+		var j := (i + 1) % 6; var a: Vector3 = vong[0][i]; var b: Vector3 = vong[0][j]; var c: Vector3 = vong[1][i]; var e: Vector3 = vong[1][j]
+		for v: Vector3 in [a, b, c, b, e, c, c, e, Vector3(0.04, 1.0, 0.02)]: st.add_vertex(v)
+	st.generate_normals(); return st.commit()
+
 static func _crown(n: int = 48, m: int = 9) -> ArrayMesh:  # lưới vương miện: chỉ UV, dáng do shader
 	var v := PackedVector3Array(); var u := PackedVector2Array(); var ix := PackedInt32Array()
 	for i in n + 1:
@@ -43,8 +55,8 @@ static func tier(i: int, n: int) -> float: var k := fposmod(i * 0.618034 + 0.07,
 func _ready() -> void:
 	top_level = true; global_transform = Transform3D.IDENTITY; process_priority = 13
 	for k: String in CAP:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := QuadMesh.new(); q.size = Vector2(2, 2); mm.mesh = _strip() if k == "dai" else q; mm.instance_count = CAP[k]
-		var m := ShaderMaterial.new(); m.shader = FxFire.sh("min_" + k); m.render_priority = {"khoi": 1, "dai": 3, "hat": 4}[k]
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := QuadMesh.new(); q.size = Vector2(2, 2); mm.mesh = _strip() if k == "dai" else (_gai() if k == "bang" else q); mm.instance_count = CAP[k]
+		var m := ShaderMaterial.new(); m.shader = FxFire.sh("min_" + k); m.render_priority = {"khoi": 1, "dai": 3, "hat": 4, "bang": 0}[k]
 		if k != "hat": m.set_shader_parameter("nhieu", _noise())
 		if k == "khoi": m.set_shader_parameter("tex", load(DIR + "min_khoi.png"))
 		for i in mm.instance_count: mm.set_instance_transform(i, Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO))  # đời = 0: shader bỏ
@@ -86,6 +98,9 @@ func _plate(k: String, x: Transform3D, d: float, wait: float, pr: int, par: Dict
 	c.a = gio + wait; c.d = d; (c.o as Node3D).global_transform = x; (c.o as Node3D).visible = false; (c.m as ShaderMaterial).set_shader_parameter("seed", randf())
 	for p: String in par: (c.m as ShaderMaterial).set_shader_parameter(p, par[p])
 
+## Gai băng 3D: mọc từ p theo hướng d, cao (m), ngang (m). Vọt lên trong 85 ms, đứng, rồi vỡ ở cuối đời.
+func ice(p: Vector3, d: Vector3, cao: float, ngang: float, life: float = 0.55, c: Color = Color("#8fdcff"), wait: float = 0.0) -> void:
+	_put("bang", p, d.normalized() * cao, Vector3(wait, life, ngang), Vector3(randf(), randf() * TAU, 0.0), Color(c, randf()), Color.BLACK)
 # ---------- TÁM HIỆU ỨNG NỀN ----------
 ## 1. Tia kim vàng: phóng nhanh, hãm gấp, rơi cong. lift: góc ngẩng nhỏ nhất..lớn nhất (rad). Cỡ rải lệch: nhiều tia nhỏ, vài tia to.
 func sparks(p: Vector3, n: int, speed: float, size: float = 0.065, life: float = 0.5, c: Color = GOLD, lift: Vector2 = Vector2(0.1, 1.2), dir: Vector3 = Vector3.ZERO, spread: float = 0.5, wait: float = 0.0) -> void:
@@ -137,7 +152,8 @@ func crown(p: Vector3, r: float, life: float = 0.42, cao: float = 0.8, k: float 
 	_plate("vanh", Transform3D(b.scaled(Vector3.ONE * r), p), life, wait, 2, {"manh": k, "mau": c, "cao": cao, "nong": nong})
 ## HÌNH CHÍNH lúc bay: gọi mỗi khung. duoi: vectơ từ đầu về đuôi (m).
 ## khoa: mã của vật đang bay; mỗi vật một đuôi, tối đa DUOI đuôi cùng lúc, hết chỗ thì lấy đuôi cũ nhất.
-const DUOI := 12
+const DUOI := 18
+var cuoi: Dictionary = {}   # đuôi vừa gọi
 var _duoi: Array = []   # {o, m, khoa, t giờ gọi cuối, a mốc sinh, d đời (0: đuôi gọi mỗi khung), v hướng, l dài, k sức}
 func _cho_duoi(khoa: int) -> Dictionary:
 	var c: Dictionary = {}
@@ -149,7 +165,7 @@ func _cho_duoi(khoa: int) -> Dictionary:
 		var o := MeshInstance3D.new(); o.mesh = q; o.material_override = m; o.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.custom_aabb = AABB(Vector3(-9, -9, -9), Vector3(18, 18, 18)); add_child(o); c = {"o": o, "m": m, "t": -1.0}; _duoi.append(c)
 	c.khoa = khoa; c.d = 0.0; (c.m as ShaderMaterial).set_shader_parameter("lech", randf()); return c
 func tail(p: Vector3, duoi: Vector3, rong: float, k: float = 1.0, c: Color = Color(1.0, 0.58, 0.18), khoa: int = 1, nong: float = 1.0) -> void:
-	var q := _cho_duoi(khoa); var o: Node3D = q.o; var mt: ShaderMaterial = q.m; o.global_position = p; q.t = gio; o.visible = true
+	var q := _cho_duoi(khoa); cuoi = q; var o: Node3D = q.o; var mt: ShaderMaterial = q.m; o.global_position = p; q.t = gio; o.visible = true
 	mt.set_shader_parameter("duoi", duoi); mt.set_shader_parameter("rong", rong); mt.set_shader_parameter("manh", k); mt.set_shader_parameter("mau", c); mt.set_shader_parameter("nong", nong)
 ## HÌNH CHÍNH của đòn xuyên: một ngọn lực có mũi ở p, thân kéo dài ngược hướng d; mũi trườn tới, đuôi rút theo rồi tắt trong life giây.
 func lance(p: Vector3, d: Vector3, dai: float, rong: float, life: float = 0.18, c: Color = Color(1.0, 0.58, 0.18), k: float = 1.15, nong: float = 1.0) -> void:

@@ -36,14 +36,20 @@ func covers(p: Vector3) -> bool:
 
 func _process(dt: float) -> void:
 	if not active:
+		_t += dt
 		if _chop > 0.0:
 			_chop -= dt
 			if _chop <= 0.0: visible = false
 		return
 	_t += dt; _m.set_shader_parameter("prog", clampf(_t / _dur, 0.0, 1.0))
 	if _t >= _dur:
-		stop()
+		stop(); _t = _dur
 		if Juice.on(): _chop = 0.08; visible = true; _m.set_shader_parameter("chop", 1.0)
 
 func stop() -> void:
-	active = false; visible = false; _chop = 0.0
+	active = false; visible = false; _chop = 0.0; _t = INF
+
+## Con quái đang gồng thì khựng: vùng báo đứng lại cùng nó, khỏi tắt trước khi đòn ra. Vừa tắt trong 0,1 giây (khựng đúng khung cuối) thì sáng lại.
+func hold(dt: float) -> void:
+	if active: _t = maxf(0.0, _t - dt)
+	elif _t < _dur + 0.1: active = true; visible = true; _chop = 0.0; _m.set_shader_parameter("chop", 0.0); _t = _dur - dt

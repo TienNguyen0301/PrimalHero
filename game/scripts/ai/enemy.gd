@@ -294,13 +294,16 @@ func _physics_process(dt: float) -> void:
 		if ice: _stagger = 0.0; health.stun_k = 1.0
 		if _ap: _ap.speed_scale = 0.0 if ice else 1.0
 		if _block: _block.queue_free(); _block = null
-		if ice:
+		if ice and FxStrike.on(): FxElem.dong(world, global_position, float(def.radius), mid * 1.5 + 0.3, float(health.status.left.freeze))
+		elif ice:
 			_block = Data.model("weapons", "wp_stone_ice").instantiate(); Toon.apply(_block, false, 0.9); add_child(_block); var bs := float(def.radius) * 4.2; _block.scale = Vector3(bs, bs * 0.8, bs * 1.2); _block.position.y = -0.12 * bs; _block.rotation.y = _seed
-			if state in [St.WINDUP, St.ATTACK]:
-				_go(St.CHASE, 0.4)
-				if _tg and _tg.owner_id == get_instance_id(): _tg.stop()
-		else: world.vfx.burst(global_position + Vector3.UP * mid, Color("#c8f2ff"), 8, 4.0)
-	if _stun <= 0.0 and _stagger <= 0.0 and not ice: _think(dt, pl, to, d)
+		if ice and state in [St.WINDUP, St.ATTACK]:
+			_go(St.CHASE, 0.4)
+			if _tg and _tg.owner_id == get_instance_id(): _tg.stop()
+		if not ice and FxStrike.on(): FxElem.vo(world, global_position + Vector3.UP * mid, float(def.radius))
+		elif not ice: world.vfx.burst(global_position + Vector3.UP * mid, Color("#c8f2ff"), 8, 4.0)
+	if _stun <= 0.0 and _stagger <= 0.0 and not ice: _think(dt, pl, to, d); _paused = false
+	elif B4x.cal(): _hold_warning(dt)
 	if _push.length() > 0.1:
 		velocity += _push; _push = _push.lerp(Vector3.ZERO, 1.0 - exp(-8.0 * dt))
 	if velocity.length_squared() > 0.0001:
@@ -309,6 +312,17 @@ func _physics_process(dt: float) -> void:
 	_model.rotation.y = _yaw
 	_status_fx()
 func seen() -> Vector3: return get_global_transform_interpolated().origin
+
+## Khựng giữa lúc gồng: vùng báo chờ cùng. Khựng giữa lúc đang húc: nó sẽ húc tiếp, nên vẽ lại dải báo cho quãng còn lại, đầy đúng lúc hết khựng.
+var _paused: bool = false
+func _hold_warning(dt: float) -> void:
+	if state == St.WINDUP:
+		for t in world._tele: if t.owner_id == get_instance_id(): t.hold(dt)
+	elif state == St.ATTACK and _stun > 0.1 and not _paused:
+		_paused = true; _tg = world.telegraph(self); var l := _rush_left()
+		if l > 0.5: _tg.line(global_position, _dir, world.free_len(global_position, _dir, l), _rush_wide(), _stun)
+func _rush_left() -> float: return _left
+func _rush_wide() -> float: return float(def.get("charge_w", 1.0))
 
 func _think(dt: float, pl: Node3D, to: Vector3, d: float) -> void:
 	_t -= dt
@@ -463,9 +477,12 @@ func _status_fx() -> void:
 		return
 	var b := health.status.has("burn"); var o := health.status.has("oil")
 	var st := health.status; var cold := Color(0.45, 0.85, 1.6) if st.has("freeze") else (Color(0.72, 0.92, 1.25) if st.has("ice") else (Color(0.72, 1.15, 0.45) if st.has("poison") else Color.WHITE))
+	if FxStrike.on(): cold = Color(0.74, 0.98, 1.24) if st.has("freeze") else (Color(0.86, 0.97, 1.14) if st.has("ice") else (Color(0.84, 1.06, 0.62) if st.has("poison") else Color.WHITE))  # sương phủ nhẹ, không nhuộm nhựa
 	for m in _mats:
 		m.set_shader_parameter("tint", cold if cold != Color.WHITE and not b else (Color(1.03, 0.97, 0.92) if self == world.boss else Color(1.12, 0.92, 0.80)) if b else (Color(0.55, 0.48, 0.52) if o else Color.WHITE))
-	if st.has("poison"): world.vfx.line(global_position + Vector3(randf_range(-0.4, 0.4), mid, randf_range(-0.4, 0.4)), Vector3.UP * 1.4, 0.16, 0.15, 0.5, Color(0.72, 1.0, 0.25, 0.8))
-	if b:
+	if FxStrike.on():
+		if b or st.has("poison"): FxElem.am(world, global_position, float(def.radius), mid, b)
+	elif st.has("poison"): world.vfx.line(global_position + Vector3(randf_range(-0.4, 0.4), mid, randf_range(-0.4, 0.4)), Vector3.UP * 1.4, 0.16, 0.15, 0.5, Color(0.72, 1.0, 0.25, 0.8))
+	if b and not FxStrike.on():
 		world.vfx.ember(global_position + Vector3(randf_range(-0.4, 0.4), mid + randf_range(0, 0.6), randf_range(-0.4, 0.4)))
 	_bar.set_status(b, o)

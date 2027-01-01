@@ -15,6 +15,7 @@ void fragment() { float d = length(lp.xz); float w = atan(lp.x, lp.z); float e =
  float b = sin(lp.x * 9.0 + TIME * 1.7) * sin(lp.z * 8.0 - TIME * 1.3); ALBEDO = mix(dark, lit, smoothstep(e - 0.14, e, d) + 0.35 * step(0.55, b)); ALPHA = 0.62 * a; }"""
 static var _sh: Shader
 var _m: ShaderMaterial
+var _min: bool = false  # bản mịn của B4X
 
 static func drop(w: World, p: Vector3, r_: float, sec: float, g: String, k: float = 1.0) -> void:  # chỗ đó đã có đám cùng loại, cùng lực thì chỉ kéo dài thêm; khác nguồn thì mỗi đám giữ lực và thời gian của mình
 	for o: Node in w.get_tree().get_nodes_in_group("cloud"):
@@ -25,7 +26,11 @@ static func drop(w: World, p: Vector3, r_: float, sec: float, g: String, k: floa
 func _ready() -> void:
 	add_to_group("cloud")
 	if _sh == null: _sh = Shader.new(); _sh.code = DECAL
-	_m = ShaderMaterial.new(); _m.shader = _sh; for q: Array in [["dark", GAS[gas][1]], ["lit", GAS[gas][2]]]: _m.set_shader_parameter(q[0], Vector3(q[1].r, q[1].g, q[1].b))
+	_min = FxStrike.on(); _m = ShaderMaterial.new(); _m.shader = FxFire.sh("min_khi") if _min else _sh
+	if _min:
+		var t: Array = {"poison": [0.0, Color("#2c4210"), Color("#a4d83c")], "steam": [1.0, Color("#7f9aa6"), Color("#e2f2f8")], "burn": [2.0, Color("#2a1610"), Color("#ff6a1c")]}[gas]
+		_m.set_shader_parameter("nhieu", FxFine._noise()); _m.set_shader_parameter("kieu", t[0]); _m.set_shader_parameter("toi", t[1]); _m.set_shader_parameter("mau", t[2]); _m.set_shader_parameter("seed", randf())
+	else: for q: Array in [["dark", GAS[gas][1]], ["lit", GAS[gas][2]]]: _m.set_shader_parameter(q[0], Vector3(q[1].r, q[1].g, q[1].b))
 	var o := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(2, 2); o.mesh = pm; o.material_override = _m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.position.y = 0.05; add_child(o)
 	scale = Vector3(0.2, 1, 0.2); create_tween().tween_property(self, "scale", Vector3(r, 1, r), 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -34,8 +39,18 @@ func _physics_process(dt: float) -> void:
 	if _t <= 0.0:
 		_t = 0.25
 		for e in world.enemies_in(global_position, r): _soak(e)
-	if _p <= 0.0:
+	if _p <= 0.0 and _min: _p = 0.11 / maxf(0.7, r * 0.5); _khi()
+	elif _p <= 0.0:
 		_p = 0.16; var a := randf() * TAU; var q := global_position + Vector3(cos(a), 0, sin(a)) * r * sqrt(randf()); world.vfx.line(q + Vector3.UP * 0.2, Vector3.UP * randf_range(1.0, 2.0), 0.26, 0.24, 0.7, GAS[gas][3])
 	if left <= 0.0: queue_free()
+func _khi() -> void:  # khí, tàn bốc lên từ cả vùng, thưa dần khi sắp hết
+	if left < 0.35 or randf() > FxTier.count(10) / 10.0: return
+	var f := FxFine.of(world); var g := randf() * TAU; var q := global_position + Vector3(cos(g), 0, sin(g)) * r * sqrt(randf()) * 0.9
+	match gas:
+		"burn":
+			f.embers(q, 0.25, 2, 1.0, FxElem.LUA, 0.8, 0.060)
+			if randf() < 0.35: f.crown(q, 0.42, 0.45, 1.5, 0.75, FxElem.LUA)
+		"steam": f.dust(q, 0.1, 1, 0.3, r * 0.46, 1.2, 0.58, 0.0, FxElem.SUONG, 0.9)
+		_: f.dust(q, 0.1, 1, 0.25, r * 0.48, 1.5, 0.60, 0.0, Color("#9cc748"), 0.40); f.embers(q, 0.3, 1, 1.3, FxElem.DOC, 0.40, 0.080)
 func _soak(e: Enemy) -> void:
 	for q: String in GAS[gas][0]: e.health.status.apply(q, k)

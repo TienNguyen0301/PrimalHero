@@ -38,7 +38,11 @@ static func all() -> Array:
 		["Lao bay và cắm đất", "Vũ khí", ["bậc 1", "bậc 4", "bậc 8"], 2.4, false, func(r: VfxShow, v: int) -> void: r.ban("spear", [1, 31, 71][v], false)],
 		["Ná trúng", "Vũ khí", ["thường", "đà chạy", "chí mạng"], 1.4, false, func(r: VfxShow, v: int) -> void: var e := r.bia("wild_boar"); Juice.hit(e, "sling", GOC + UP, Vector3.RIGHT, v == 1, v == 2)],
 		["Lao trúng và găm", "Vũ khí", ["thường", "nặng", "chí mạng"], 1.8, false, func(r: VfxShow, v: int) -> void: var e := r.bia("wild_boar"); Juice.hit(e, "spear", GOC + UP, Vector3.RIGHT, v == 1, v == 2)],
-		["Vũ khí khác trúng", "Vũ khí", ["thường", "mạnh", "chí mạng"], 1.4, false, func(r: VfxShow, v: int) -> void: var e := r.bia("wild_boar"); Juice.hit(e, "bow", GOC + UP, Vector3.RIGHT, v == 1, v == 2)],
+		["Bốn vũ khí khác trúng", "Vũ khí", ["cung", "nỏ", "boomerang", "ống thổi"], 1.4, false, func(r: VfxShow, v: int) -> void: var e := r.bia("wild_boar"); Juice.hit(e, ["bow", "xbow", "rang", "blow"][v], GOC + UP, Vector3.RIGHT, false, false)],
+		["Bốn vũ khí khác, đòn mạnh", "Vũ khí", ["cung", "nỏ", "boomerang", "ống thổi"], 1.4, false, func(r: VfxShow, v: int) -> void: var e := r.bia("wild_boar"); Juice.hit(e, ["bow", "xbow", "rang", "blow"][v], GOC + UP, Vector3.RIGHT, true, false)],
+		["Bốn vũ khí khác bay", "Vũ khí", ["cung", "nỏ", "boomerang", "ống thổi"], 1.8, false, func(r: VfxShow, v: int) -> void: r.ban(["bow", "xbow", "rang", "blow"][v], 1, false)],
+		["Nguyên tố chạm", "Nguyên tố", ["băng", "lửa", "sét"], 1.2, false, func(r: VfxShow, v: int) -> void: r.bia("wild_boar"); FxElem.cham(r.w, GOC + UP, ["icehit", "lava", "thunder"][v], true)],
+		["Vùng đọng trên đất", "Nguyên tố", ["khí độc", "đất nóng", "hơi nước"], 3.4, false, func(r: VfxShow, v: int) -> void: Cloud.drop(r.w, GOC, 2.0, 3.0, ["poison", "burn", "steam"][v])],
 		["Giáp đá", "Quái", ["mẻ", "vỡ", "cạch"], 1.8, false, func(r: VfxShow, v: int) -> void:
 			var e := r.bia("wild_boar", true, 2)
 			if v == 0: Juice.chip(e, GOC + UP)
@@ -57,11 +61,11 @@ static func all() -> Array:
 			elif v == 1: Juice.paw(e)
 			else: Juice.stomp(e)],
 		["Kỹ năng chạm đất", "Kỹ năng", ["Sỏi khổng lồ", "Rừng lao", "khác"], 2.8, false, func(r: VfxShow, v: int) -> void: Juice.skill(r.w, ["boulder", "javelins", "rain"][v], GOC, [3.2, 1.2, 3.2][v])],
-		["Nổ lửa / phản ứng", "Eteru", ["nổ", "dầu bén lửa", "đá lửa rơi"], 2.0, false, func(r: VfxShow, v: int) -> void:
+		["Nổ lửa / phản ứng", "Nguyên tố", ["nổ", "dầu bén lửa", "đá lửa rơi"], 2.0, false, func(r: VfxShow, v: int) -> void:
 			if v == 0: r.w.vfx.explosion(GOC, 2.0)
 			elif v == 1: r.w.vfx.reaction(GOC, 2.0)
 			else: r.w.vfx.rock_hit(GOC, 2.0)],
-		["Băng / độc / sét", "Eteru", ["băng", "độc", "sét"], 2.0, false, func(r: VfxShow, v: int) -> void:
+		["Băng / độc / sét", "Nguyên tố", ["băng", "độc", "sét"], 2.0, false, func(r: VfxShow, v: int) -> void:
 			if v == 0: r.w.vfx.frost(GOC, 2.0)
 			elif v == 1: r.w.vfx.toxic(GOC, 2.0)
 			else: r.w.vfx.lightning(GOC + Vector3(-2, 2.5, 0), GOC + Vector3(1.5, 0.5, 0), Color("#ffd93a"))],

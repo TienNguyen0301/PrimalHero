@@ -38,7 +38,7 @@ func put(id: String, p: Vector3, yaw: float = 0.0, sc: float = 1.0, col: float =
 	return n
 func hunt(day: Dictionary) -> void:
 	_wild = true
-	rng.seed = int(day.seed); var lane := float(Data.turtle.lane_x); paths = [[[lane - 3, 62], [lane - 3, -62]], [[lane, 62], [lane, -62]], [[lane + 3, 62], [lane + 3, -62]]]
+	rng.seed = int(day.seed); var lane := float(day.get("lane_x", Data.turtle.lane_x)); paths = [[[lane - 3, 62], [lane - 3, -62]], [[lane, 62], [lane, -62]], [[lane + 3, 62], [lane + 3, -62]]]
 	for l: Array in day.paths: paths.append(l)
 	th = Data.turtle.themes.get(day.get("theme", "forest"), {})
 	for k: String in ["g1", "g2", "d1", "d2"]:

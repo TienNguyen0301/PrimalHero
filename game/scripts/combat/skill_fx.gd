@@ -43,7 +43,7 @@ func _ready() -> void:
 				if FxStrike.mode == 2 and FxStrike.on(): FxFine.of(world).zone(global_position, r, bay)
 				else: world.vfx.fall_mark(global_position, r if B4x.on("vfx2") else r * 0.75, Color("#fff4dc", 0.5 if B4x.on("vfx2") else 1.0), bay)
 			else: _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
-		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); world.vfx.ring(global_position, r, _col(), false, 0.5); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
+		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); _bao(r); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
 		"volley": global_position = me; _dir = _best_line(); _life = 0.09 * _count() + 0.75
 		"javelins":
 			global_position = me; _gap = 0.17 if Juice.on() else 0.10; _life = _gap * _count() + (1.9 if Juice.on() else 1.6); _volley_up(3, 2.0)
@@ -53,6 +53,10 @@ func _ready() -> void:
 			global_position = me; _life = float(d.time) + 0.3 * (lv - 1); Audio.sfx("nem_vut", 1.0)
 			for i in _count(): _bits.append({"o": _model(1.6), "a": TAU * i / _count(), "was": me + Vector3.UP * 0.8})
 		"darts": global_position = me; _life = 0.30 * int(d.count) + 0.75
+
+func _bao(r: float) -> void:  # vùng mưa tên
+	if FxStrike.on(): FxFine.of(world).zone(global_position, r, 1.45, FxHit._mau(_col()))
+	else: world.vfx.ring(global_position, r, _col(), false, 0.5)
 
 static func _flat(v: Vector3) -> Vector3: return Vector3(v.x, 0, v.z)
 func _count() -> int: return int(d.count) + int((lv - 1) * float(d.get("more", 0.0)))
@@ -119,7 +123,9 @@ func _step(q: Dictionary, dt: float, spin: float = 0.0) -> bool:  # true đúng 
 	elif p.distance_to(q.was) > 0.01: _point(o, p - (q.was as Vector3))
 	if FxStrike.on() and id in ["boulder", "javelins"]:
 		if not q.has("nang") and p.distance_to(q.was) > 0.01: FxFine.of(world).tail(p, ((q.was as Vector3) - p).normalized() * (1.1 if id == "boulder" else 1.8 if q.has("up") else 3.0), 0.32 if id == "boulder" else 0.26 if q.has("up") else 0.40, 0.55 if id == "boulder" or q.has("up") else 0.8, FxHit.BUI if id == "boulder" else FxHit.NGA, o.get_instance_id(), 0.0 if id == "boulder" or q.has("up") else 0.35)
-	elif not (q.has("nang") and FxStrike.on()): world.vfx.trail(q.was, p, Color(_col(), 0.7), wd)
+	elif FxStrike.on():
+		if not q.has("nang") and p.distance_to(q.was) > 0.01: FxHit.fly4(world, {"rain": "bow", "volley": "xbow", "darts": "blow"}.get(id, "bow"), p, (p - (q.was as Vector3)).normalized(), p.distance_to(q.a), 0.0, false, o.get_instance_id(), _col())
+	else: world.vfx.trail(q.was, p, Color(_col(), 0.7), wd)
 	o.global_position = p; q.was = p
 	if q.has("nang") and FxStrike.on():  # kéo dài theo chiều rơi; đầu khung sau o.scale đặt lại từ đầu
 		var z := clampf((u - 0.76) / 0.24, 0.0, 1.0); o.global_basis = Basis.from_scale(Vector3(1.0 - 0.10 * z, 1.0 + 0.28 * z, 1.0 - 0.10 * z)) * o.global_basis
@@ -129,7 +135,13 @@ func _volley_up(n: int, sc: float) -> void:  # bắn hoặc ném lên trời tr�
 	var a := _flat(world.player.global_position) + Vector3.UP * 1.2; var to := (_crowd(float(d.use), 2.0) - _flat(a)) * 0.45
 	for i in n: var side := (i - (n - 1) * 0.5) * 0.5; var q := _fly(sc, a, a + to + to.normalized().cross(Vector3.UP) * side + Vector3.UP * 9.0, 0.26 + 0.03 * i); q["up"] = true
 	world.vfx.flash(a, 0.9, _col(), 0.12)
-func _spark(p: Vector3, big: bool = false) -> void:  # chớp và tia theo bậc, không tung bụi đất che mất vũ khí
+func _spark(p: Vector3, big: bool = false, dir: Vector3 = Vector3.ZERO) -> void:  # chớp và tia theo bậc, không tung bụi đất che mất vũ khí
+	if FxStrike.on():
+		var chinh := FxLayer.of(world).dau(); var h := dir if dir != Vector3.ZERO else _dir
+		if id == "rain": FxHit.arrow_ground(world, p, _col(), true)
+		else: FxHit.hit4(world, fam, p - h * 0.5, h, 0.5, false, false, chinh, _col())
+		if chinh and _look() != "hit": FxElem.cham(world, p, _look(), false)
+		return
 	world.vfx.flash(p, 1.0 if big else 0.65, Color(w.hit), 0.13); world.vfx.sparks(p, Color(w.hit), 7 if big else 4, 7.0, 0.09)
 	if _look() != "hit": world.vfx.play(_look(), p, 1.2 if big else (0.42 if id in ["whirl", "volley"] else 0.6), true)
 func _fade(q: Dictionary, wait: float) -> void:  # cắm lại một chút rồi thu nhỏ
@@ -200,18 +212,21 @@ func _do_rain(dt: float) -> void:  # bắn một chùm lên trời, rồi mỗi 
 		if q.has("up"): (q.o as Node3D).hide(); continue
 		_fade(q, 0.55)
 		if q.hit: _area(global_position, r, float(d.damage), 0.12); _spark(q.b); _rung(0.05); Audio.sfx("da_trung_nguoi", 0.7, 0.15)
+		elif FxStrike.on(): FxHit.arrow_ground(world, q.b, _col(), false)
 	if _n >= n and not has_meta("dat"): set_meta("dat", true); _ground(global_position, r * 0.7)
 
 func _do_volley(dt: float) -> void:  # bắn liền một loạt, tên to xuyên qua cả hàng
 	var n := _count(); var l := float(d.reach)
 	while _n < n and _t >= 0.09 * _n:
-		var from := _flat(world.player.global_position) + Vector3.UP * 0.9; var dir := _dir.rotated(Vector3.UP, deg_to_rad([0.0, 5.0, -5.0, 9.0, -9.0][_n % 5])); _n += 1; var q := _fly(1.25, from + dir * 0.7, from + dir * l, l / 23.0); q["hit"] = {}; Audio.sfx("ban_no", 0.9, 0.06); _rung(0.05); world.vfx.flash(from + dir * 0.9, 0.8, _col(), 0.10)
+		var from := _flat(world.player.global_position) + Vector3.UP * 0.9; var dir := _dir.rotated(Vector3.UP, deg_to_rad([0.0, 5.0, -5.0, 9.0, -9.0][_n % 5])); _n += 1; var q := _fly(1.25, from + dir * 0.7, from + dir * l, l / 23.0); q["hit"] = {}; Audio.sfx("ban_no", 0.9, 0.06); _rung(0.05)
+		if FxStrike.on(): FxHit.shot4(world, "xbow", from, dir, false, _col())
+		else: world.vfx.flash(from + dir * 0.9, 0.8, _col(), 0.10)
 	for q in _bits:
 		if q.done: continue
 		var end := _step(q, dt); var p: Vector3 = q.was
 		for e in world.enemies_in(p, float(d.radius)):
 			if q.hit.has(e.get_instance_id()): continue
-			q.hit[e.get_instance_id()] = true; _hurt(e, float(d.damage)); e.push(p - _dir, float(d.knock)); _spark(e.global_position + Vector3.UP * e.mid)
+			q.hit[e.get_instance_id()] = true; _hurt(e, float(d.damage)); e.push(p - _dir, float(d.knock)); _spark(e.global_position + Vector3.UP * e.mid, false, _flat((q.b as Vector3) - (q.a as Vector3)).normalized())
 			if q.hit.size() == 1: Audio.sfx("da_trung_nguoi", 0.7, 0.12); _ground(p, 1.3)
 		if end: _fade(q, 0.0)
 
@@ -250,22 +265,31 @@ func _do_whirl(dt: float) -> void:  # boomerang bay vòng quanh mình, hết gi�
 	for q in _bits:
 		q.a = float(q.a) + 7.2 * dt; var p := at + Vector3(cos(q.a) * r, 0.8, sin(q.a) * r); var o: Node3D = q.o; o.global_position = p; o.rotation = Vector3(-PI * 0.5, _t * 24.0, 0)
 		if _t < 0.05: o.reset_physics_interpolation()
+		elif FxStrike.on(): FxFine.of(world).tail(p, Vector3(sin(q.a), 0, -cos(q.a)) * minf(1.9, r * 1.1) + (at - p) * 0.12, 0.34, 0.95, FxHit._mau(_col()), o.get_instance_id(), 0.0)
 		else: world.vfx.trail(q.was, p, Color(_col(), 0.9), 0.46)
 		q.was = p
 		for e in world.enemies_in(p, 0.85):
 			var i := e.get_instance_id()
 			if float(_cool.get(i, 0.0)) > 0.0: continue
-			_cool[i] = 0.34; _hurt(e, float(d.damage)); e.knock(at, 0.5); _spark(e.global_position + Vector3.UP * e.mid); Audio.sfx("da_trung_nguoi", 0.6, 0.15)
+			_cool[i] = 0.34; _hurt(e, float(d.damage)); e.knock(at, 0.5); _spark(e.global_position + Vector3.UP * e.mid, false, _flat(e.global_position - at).normalized()); Audio.sfx("da_trung_nguoi", 0.6, 0.15)
 	if fmod(_t, 0.45) < dt: Audio.sfx("nem_vut", 0.35, 0.1)
 	if world.player.health.dead: _life = 0.0
 
 func _do_darts(dt: float) -> void:  # mỗi hơi thổi một chùm phi tiêu xoè quạt, hơi cuối để lại khói độc
 	while _n < int(d.count) and _t >= 0.30 * _n:
-		var from := _flat(world.player.global_position); global_position = from; _dir = _best_line(); _n += 1; var n := int(d.fan) + lv - 1; Audio.sfx("thoi_ten", 1.0, 0.08); world.vfx.toxic(from + _dir * 1.2, 0.6)
+		var from := _flat(world.player.global_position); global_position = from; _dir = _best_line(); _n += 1; var n := int(d.fan) + lv - 1; Audio.sfx("thoi_ten", 1.0, 0.08); _hoi(from)
 		for j in n: var dir := _dir.rotated(Vector3.UP, deg_to_rad(lerpf(-32.0, 32.0, float(j) / (n - 1)))); _fly(1.2, from + dir * 0.7 + Vector3.UP * 0.8, from + dir * float(d.reach) + Vector3.UP * 0.4, float(d.reach) / 17.0)
 		if _n == int(d.count): Cloud.drop(world, _crowd(float(d.use), 2.0), 2.2, float(d.gas), "poison", _ngam); Audio.sfx("no_doc", 0.8)
 	for q in _bits:
 		if q.done: continue
 		var end := _step(q, dt); var g := world.enemies_in(q.was, float(d.radius))
-		if not g.is_empty(): _hurt(g[0], float(d.damage)); world.vfx.flash(q.was, 0.6, Color("#c8f060"), 0.12); world.vfx.sparks(q.was, Color("#a6e83a"), 4, 5.5, 0.08); q.done = true; end = true; Audio.sfx("da_trung_nguoi", 0.45, 0.15)
+		if not g.is_empty(): _hurt(g[0], float(d.damage)); _cham_kim(q.was); q.done = true; end = true; Audio.sfx("da_trung_nguoi", 0.45, 0.15)
 		if end: _fade(q, 0.0)
+
+func _hoi(from: Vector3) -> void:  # một hơi thổi: khói độc phụt ra theo hướng quạt
+	if not FxStrike.on(): world.vfx.toxic(from + _dir * 1.2, 0.6); return
+	var f := FxFine.of(world); var m := from + _dir * 0.8 + Vector3.UP * 0.8; f.flare(m, 0.6, 0.10, 0.8, FxElem.DOC, 0.0, false, 0.4); f.streaks(m, _dir, FxTier.count(6), 13.0, 0.10, 0.16, FxElem.DOC, 0.5)
+	for i in 3: f.dust(m + _dir * 0.4 * i, 0.2, 2, 0.8, 0.55 + 0.15 * i, 0.65, 0.46, 0.0, Color("#a9cf48"), 0.3, 0.02 * i, Vector3.INF, _dir.rotated(Vector3.UP, (i - 1) * 0.45) * 4.0)
+func _cham_kim(p: Vector3) -> void:
+	if FxStrike.on(): FxHit.hit4(world, "blow", p, _dir, 0.5, false, false, FxLayer.of(world).dau(), _col()); return
+	world.vfx.flash(p, 0.6, Color("#c8f060"), 0.12); world.vfx.sparks(p, Color("#a6e83a"), 4, 5.5, 0.08)

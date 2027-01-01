@@ -42,6 +42,7 @@ func _mark(p: Vector3, r: float, late: float) -> void:
 func _land(p: Vector3, r: float) -> void:
 	hits += 1
 	if d.kind == "ash": tw.vfx.rock_hit(p, r)
+	elif FxStrike.on(): FxElem.no(tw, p, r)
 	else: tw.vfx.play("lava", p, r * 1.5); tw.vfx.burst(p, Color("#ff8a3c"), 10, 6.0)
 	tw.shake(0.06); Audio.sfx("bom_no", 0.35); _hurt(p, r, 1.0)
 	if _hot.size() < 14: _hot.append([p, r, BURN, _disc(p, r)])

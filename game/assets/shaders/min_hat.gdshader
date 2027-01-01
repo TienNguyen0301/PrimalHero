@@ -26,8 +26,9 @@ void vertex() {
 		mau.a *= smoothstep(0.0, 0.10, p1.y + 0.06) * (0.72 + 0.28 * sin(gio * (31.0 + 23.0 * c.y) + c.y * 40.0));  // lấp lánh lệch nhịp từng hạt
 	}
 }
+float lanh(vec3 m) { return max(smoothstep(0.19, 0.26, m.b - m.r), smoothstep(0.10, 0.18, m.g - m.r)); }  // 1: màu lạnh, độc
 vec3 nhiet(vec3 m, float h) { // h 1 trắng ngà → 0 nguội: màu đậm dần và ngả ấm, không chỉ tối đi
-	float l = step(m.r, m.b); vec3 n = m * mix(mix(vec3(0.80, 0.30, 0.10), vec3(0.30, 0.42, 0.55), l), mix(mix(vec3(1.0, 0.68, 0.34), vec3(0.70, 0.85, 0.95), l), vec3(1.0), smoothstep(0.22, 0.5, h)), smoothstep(0.0, 0.24, h)); return mix(n, vec3(1.0, 0.985, 0.90), smoothstep(0.50, 0.92, h)); }
+	float l = max(step(m.r, m.b), lanh(m)); vec3 n = m * mix(mix(vec3(0.80, 0.30, 0.10), vec3(0.30, 0.42, 0.55), l), mix(mix(vec3(1.0, 0.68, 0.34), vec3(0.70, 0.85, 0.95), l), vec3(1.0), smoothstep(0.22, 0.5, h)), smoothstep(0.0, 0.24, h)); return mix(n, vec3(1.0, 0.985, 0.90), smoothstep(0.50, 0.92, h)); }
 void fragment() {
 	float x = tt.x; float sang; float loi;
 	if (tt.z > 1.3) { // tia kim: đầu sáng, đuôi thuôn về không, lõi mảnh nằm trong quầng

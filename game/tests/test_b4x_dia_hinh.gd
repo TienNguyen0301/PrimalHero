@@ -78,7 +78,7 @@ func _rong(d: int, tt: String, tu: Vector3) -> void:  # lối ≥ 3,5 m: phình 
 		for i in range(-62, 98):
 			for j in range(-62, 98):
 				if tw.terrain.dist(o, Vector3(i * c, 0, j * c)) < 1.7: g.set_point_solid(Vector2i(i, j))
-	var chinh: Dictionary = {1: [Vector3(22, 0, 27), Vector3(13, 0, 19), Vector3(4, 0, 11), Vector3(-1, 0, 4)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14), Vector3(-7, 0, -20), Vector3(-22, 0, -24)]}
+	var chinh: Dictionary = {1: [Vector3(22, 0, 27), Vector3(13, 0, 19), Vector3(4, 0, 11), Vector3(-1, 0, 4)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14), Vector3(-7, 0, -20), Vector3(-13.5, 0, -23.6)]}
 	var hong: Array = []
 	for q: Vector3 in chinh[d]:
 		var a := Vector2i(roundi(tu.x / c), roundi(tu.z / c)); var b := Vector2i(roundi(q.x / c), roundi(q.z / c))

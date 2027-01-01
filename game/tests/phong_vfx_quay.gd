@@ -2,7 +2,7 @@ extends Node
 ## Quay phim so sánh VFX: đánh THẬT (combat tự ném), từng đoạn dài cố định để hai cây quay ra khớp nhau từng khung.
 ## xvfb-run ... --write-movie a.avi --fixed-fps 30 res://tests/phong_vfx_quay.tscn [-- don=na,lao]
 const AT := Vector3(12, 0, 24)
-const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6], ["cho", "Cầm lao đứng chờ", 9.0], ["soi_chay", "Sỏi khổng lồ khi đang chạy", 4.2]]
+const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6], ["cho", "Cầm lao đứng chờ", 9.0], ["soi_chay", "Sỏi khổng lồ khi đang chạy", 4.2], ["bow", "Cung", 3.4], ["xbow", "Nỏ", 3.4], ["rang", "Boomerang", 3.6], ["blow", "Ống thổi", 3.8]]
 var g: TurtleMain
 var tw: TurtleWorld
 var foes: Array[Enemy] = []
@@ -87,6 +87,7 @@ func _run(d: Array) -> void:
 	await wait(0.6); _chu.text = d[1]
 	var c := tw.player.combat
 	match String(d[0]):
+		"bow", "xbow", "rang", "blow": _arm(d[0]); _foe(Vector3(0.6, 0, -4.2)); _foe(Vector3(-1.6, 0, -5.0), "wild_boar"); _foe(Vector3(2.4, 0, -5.4)); c.set_physics_process(true)
 		"na": _arm("sling"); _foe(Vector3(0.6, 0, -4.2)); _foe(Vector3(-1.6, 0, -5.0), "wild_boar"); _foe(Vector3(2.4, 0, -5.4)); c.set_physics_process(true)
 		"na_manh":  # chạy qua chạy lại cho đầy đà
 			_arm("sling"); _the(["da_chay"]); _foe(Vector3(0.0, 0, -4.0), "wild_boar"); _foe(Vector3(-2.0, 0, -4.6)); _foe(Vector3(2.0, 0, -4.6))

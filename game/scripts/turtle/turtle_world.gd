@@ -268,7 +268,7 @@ func _build_hunt() -> void:
 	def = Tribe.prep_def(Tribe.day_def()) if Tribe.prepping() else Tribe.day_def(); goal_n = {}; _nodes.clear(); _clusters.clear(); _special.clear(); _hsol = []; carry_heart = false; bag = {"wood": 0, "stone": 0}
 	_pack_t = 5.0; _alpha = false; combo = 0; work.clear(); crew_got = {"wood": 0, "stone": 0}; dropped = 0; _drop_of.clear(); _wk = {}; _wait_t = 0.0; hunt = Node3D.new(); add_child(hunt); root = hunt; solids = _hsol; terrain = null; var b := TurtleZones.new(self, hunt); b.hunt(def); _hfade = b.fades
 	_begin_story(b)
-	shell = Turtle.new(); shell.bd = _bd; shell.world = self; shell.scale = Vector3.ONE * float(_bd.get("hunt", Data.turtle.model_scale)); hunt.add_child(shell); hazard = null; TurtleArms.wear(shell); shell.position = Vector3(float(Data.turtle.lane_x), 0, float(Data.turtle.start_z)); shell.speed = float(Data.turtle.speed_day); smooth(shell); shell.reset_physics_interpolation()
+	shell = Turtle.new(); shell.bd = _bd; shell.world = self; shell.scale = Vector3.ONE * float(_bd.get("hunt", Data.turtle.model_scale)); hunt.add_child(shell); hazard = null; TurtleArms.wear(shell); shell.position = Vector3(float(def.get("lane_x", Data.turtle.lane_x)), 0, float(def.get("start_z", Data.turtle.start_z))); shell.speed = float(Data.turtle.speed_day); smooth(shell); shell.reset_physics_interpolation()
 	if _bd.is_empty(): TurtleZones.surface(shell.deck, 0, Vector2(13.4, 19.0))
 	var t: Node3D = Data.model("env", "env_chief_tent").instantiate(); shell.deck.add_child(t); t.position = spot("tent", Vector3(0, 0, -5.4)); t.scale = Vector3.ONE * 0.85; Toon.apply(t)
 	var hs := Node3D.new(); shell.deck.add_child(hs); hs.scale = Vector3.ONE / _w
@@ -559,6 +559,7 @@ func structs() -> Array[Struct]:
 		if is_instance_valid(f) and not f.health.dead: o.append(f)
 	return o
 func stone_blocked(a: Vector3, b: Vector3) -> bool: return at != "back" and super(a, b)
+func wall_stop(a: Vector3, b: Vector3) -> Vector3: return b if at == "back" else super(a, b)
 func can_throw(a: Vector3, b: Vector3) -> bool: return at == "back" or super(a, b)  # trên lưng rùa ném vòng qua rào và nhà, khỏi đứng nhìn
 
 func fence_at(g: String, p: Vector3) -> Struct:
