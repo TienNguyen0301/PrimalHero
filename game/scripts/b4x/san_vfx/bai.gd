@@ -130,28 +130,38 @@ static func _t6(r: VfxSan) -> Dictionary:  # đổi vùng giữa lúc kỹ năng
 	return {"ok": fx == 0 and cl == 0 and pr == 0 and sp == 0, "text": "0,25 s sau khi sang vùng mới còn: kỹ năng %d, đám khói %d, đạn %d, lao cắm %d, hạt %d" % [fx, cl, pr, sp, hat]}
 
 static func _t7(r: VfxSan) -> Dictionary:  # 12 quái, nổ, vùng đỏ dưới chân: viền đỏ còn thấy không
+	var rad := 2.6; var head := DisplayServer.get_name() == "headless"; var ground: Array[float] = []
+	await r.wait(0.5)
+	if not head: ground = await _do_vien(r, rad)  # đất trống, chưa có vùng báo
+	r.tw.telegraph(r).circle(r.AT, rad, 30.0); await r.wait(0.4)
+	var alone := 0.0
+	if not head: alone = _do(await _do_vien(r, rad), ground)
 	for i in 12:
 		var a := TAU * i / 12.0; r.put("rock_lizard", r.AT + Vector3(cos(a), 0, sin(a)) * (1.8 + 0.6 * (i % 2)), true, 999999)
-	await r.wait(0.6)
-	var rad := 2.6; r.tw.telegraph(r).circle(r.AT, rad, 3.5)
-	await r.wait(0.3)
-	var head := DisplayServer.get_name() == "headless"; var base := -1.0; var worst := 1.0; var t := 0.0; var next := 0.4
-	while t < 3.0:
+	await r.wait(0.5)
+	var crowd := 0.0; var worst := 1.0; var t := 0.0; var next := 0.0
+	if not head: crowd = _do(await _do_vien(r, rad), ground)
+	while t < 2.5:
 		await r.get_tree().process_frame; t += r.get_process_delta_time()
-		if not head:
-			await RenderingServer.frame_post_draw
-			var img := r.get_viewport().get_texture().get_image(); var k := Vector2(img.get_size()) / r.get_viewport().get_visible_rect().size; var red := 0
-			for i in 48:
-				var a := TAU * i / 48.0; var p := Vector2i(r.tw.cam.unproject_position(r.AT + Vector3(cos(a), 0, sin(a)) * rad * 0.96 + Vector3.UP * 0.06) * k)
-				if p.x >= 0 and p.y >= 0 and p.x < img.get_width() and p.y < img.get_height():
-					var c := img.get_pixelv(p)
-					if c.r > c.g * 1.2 and c.r > c.b * 1.2: red += 1
-			if base < 0.0: base = red / 48.0
-			else: worst = minf(worst, red / 48.0)
 		if t >= next:
 			next += 0.6; FxBlast.explode(r.tw, r.AT + Vector3(randf_range(-1.5, 1.5), 0, randf_range(0.3, 1.8)), 1.8)
+		if not head: worst = minf(worst, _do(await _do_vien(r, rad), ground))
+	for x: Telegraph in r.tw._tele: x.stop()
 	if head: return {"ok": null, "text": "không màn hình: không đo được điểm ảnh, chạy lại có màn hình"}
-	return {"ok": base > 0.15 and worst >= base * 0.5, "text": "điểm viền vùng báo còn đỏ: lúc đầu %d%%, thấp nhất khi nổ %d%% (ngưỡng nửa ban đầu); hero cần người xem" % [base * 100, worst * 100]}
+	return {"ok": alone > 0.5 and worst >= alone * 0.5, "text": "phần viền vùng báo còn đọc được: chỉ vùng %d%%, thêm 12 quái %d%%, thấp nhất khi nổ %d%% (ngưỡng đạt: nửa mức chỉ vùng); nổ đang thiếu ảnh bui_/no_ trên nhánh này; hero cần người xem" % [alone * 100, crowd * 100, worst * 100]}
+
+static func _do_vien(r: VfxSan, rad: float) -> Array[float]:  # độ ngả đỏ tại 48 điểm trên viền
+	await RenderingServer.frame_post_draw
+	var img := r.get_viewport().get_texture().get_image(); var k := Vector2(img.get_size()) / r.get_viewport().get_visible_rect().size; var o: Array[float] = []
+	for i in 48:
+		var a := TAU * i / 48.0; var p := Vector2i(r.tw.cam.unproject_position(r.AT + Vector3(cos(a), 0, sin(a)) * rad * 0.96 + Vector3.UP * 0.06) * k)
+		var c := img.get_pixelv(p.clamp(Vector2i.ZERO, img.get_size() - Vector2i.ONE)); o.append(c.r - c.g)
+	return o
+static func _do(now: Array[float], ground: Array[float]) -> float:
+	var n := 0
+	for i in now.size():
+		if now[i] - ground[i] > 0.07: n += 1
+	return n / float(now.size())
 
 static func _t8(r: VfxSan) -> Dictionary:  # 30 quái, mọi vũ khí bậc 8, mọi kỹ năng, 20 giây
 	r.still = false

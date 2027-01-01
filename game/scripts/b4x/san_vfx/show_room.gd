@@ -8,7 +8,7 @@ const GOCMAY := [["Game 57°", 57.0, 13.0], ["Gần", 57.0, 7.0], ["Ngang", 10.0
 const NEN := [["Đất", Color("#9c6b48")], ["Cỏ", Color("#6f8f4a")], ["Tuyết", Color("#dfe6ea")]]
 const XEM := ["Thường", "Bóng đen", "Xám"]
 const FILTER := """shader_type canvas_item; uniform sampler2D scr : hint_screen_texture, filter_nearest; uniform int mode = 0; uniform vec3 bg : source_color;
-void fragment() { vec3 c = texture(scr, SCREEN_UV).rgb; if (mode == 2) { COLOR = vec4(vec3(dot(c, vec3(0.299, 0.587, 0.114))), 1.0); } else { COLOR = vec4(vec3(distance(c, bg) > 0.07 ? 0.04 : 0.8), 1.0); } }"""
+void fragment() { vec3 c = texture(scr, SCREEN_UV).rgb; if (mode == 2) { COLOR = vec4(vec3(dot(c, vec3(0.299, 0.587, 0.114))), 1.0); } else { COLOR = vec4(vec3(distance(c, bg) > 0.2 ? 0.04 : 0.8), 1.0); } }"""
 var list: Array = VfxBang.all()
 var w: San
 var i: int = 0
@@ -50,7 +50,7 @@ func _build() -> void:
 	w._light.light_color = Color("#8ea4e8") if dem else Color("#fff0d6"); w._light.light_energy = 0.45 if dem else 1.12
 	(_flt.material as ShaderMaterial).set_shader_parameter("bg", bg)
 	if xem != 1:
-		var gr := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(40, 40); gr.mesh = pm; var gm := StandardMaterial3D.new(); gm.albedo_color = NEN[nen][1]; gm.roughness = 1.0; gr.material_override = gm; gr.position.y = -0.01; w.add_child(gr)
+		var gr := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(40, 40); gr.mesh = pm; var gm := StandardMaterial3D.new(); gm.albedo_color = (NEN[nen][1] as Color).darkened(0.18); gm.roughness = 1.0; gr.material_override = gm; gr.position.y = -0.01; w.add_child(gr)
 	if ruler: _thuoc()
 	_cam()
 
@@ -115,6 +115,7 @@ func _ui() -> void:
 		for q: Array in row:
 			var b := SanVfx.btn(q[1], q[2], UiKit.AMBER if q[0] in ["prev", "next", "replay"] else UiKit.MOSS); h.add_child(b); _btn[q[0]] = b
 	var sc := ScrollContainer.new(); sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); sc.offset_left = 140; sc.offset_right = -140; sc.offset_top = 190; sc.offset_bottom = -620; sc.visible = false; root.add_child(sc); _menu = sc
+	var back := ColorRect.new(); back.color = Color(0.08, 0.12, 0.1, 0.9); back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); back.offset_left = 120; back.offset_right = -120; back.offset_top = 180; back.offset_bottom = -610; back.visible = false; root.add_child(back); root.move_child(back, sc.get_index()); sc.visibility_changed.connect(func() -> void: back.visible = sc.visible)
 	var col := UiKit.col(6); col.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sc.add_child(col)
 	var nhom := ""
 	for k in list.size():
