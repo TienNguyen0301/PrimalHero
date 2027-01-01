@@ -12,7 +12,8 @@ void vertex() {
 }
 vec4 o_(float f) { f = clamp(f, 0.0, khung - 1.0); return texture(tex, (vec2(mod(f, luoi.x), floor(f / luoi.x)) + clamp(u, vec2(0.004), vec2(0.996))) / luoi); }
 void fragment() {
-	float f = floor(cu.x); vec4 a0 = o_(f); vec4 b0 = o_(f + 1.0); float t = fract(cu.x); vec4 c; c.a = mix(a0.a, b0.a, t); c.rgb = mix(a0.rgb * a0.a, b0.rgb * b0.a, t) / max(c.a, 0.001);
+	float f = floor(cu.x); vec4 a0 = o_(f); vec4 b0 = o_(f + 1.0); float t = smoothstep(0.75, 1.0, fract(cu.x));  // ảnh vẽ tay: giữ nguyên từng khung, chỉ hoà ở cuối; trộn đều hai khung sinh bóng đôi
+	 vec4 c; c.a = mix(a0.a, b0.a, t); c.rgb = mix(a0.rgb * a0.a, b0.rgb * b0.a, t) / max(c.a, 0.001);
 	float n = texture(nhieu, u * 0.9 + id * 5.0).r; float mon = smoothstep(cu.z * 1.3 - 0.20, cu.z * 1.3 + 0.02, n);
 	float a = c.a * co.a * mon; vec3 m = c.rgb * mix(co.rgb, vec3(1.0), cu.w);
 	ALBEDO = m * a; ALPHA = a;

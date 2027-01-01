@@ -13,9 +13,18 @@ func _ready() -> void:
 		var r := MeshInstance3D.new(); r.mesh = FxRock.mesh(2, 0.3, 1); r.material_override = FxRock.mat(Color("#8f877d")); r.position = q[0]; r.scale = Vector3.ONE * q[1]; add_child(r)
 	var l := OmniLight3D.new(); l.position = Vector3(0, 1.3, 0); l.omni_range = 7.5; l.light_color = Color("#ffb877"); add_child(l)
 	var n: String = a.pp; var b: FxBonfire
+	if n in ["no", "bui"]: await _mot_lan(n); return
 	if n.begins_with("sim") or n == "hybrid": b = FxBonfire.make(self, Vector3.ZERO, int(n.right(1)) if n.begins_with("sim") else 3)
 	else: b = FxBonfire.make(self, Vector3.ZERO, 1, 1.0, true); load("res://tests/vfx_lab/pp_%s.gd" % n).make(self, Vector3(0, 0.12, 0))
 	b.light = l; b.light_k = 1.7 if dem else 0.55
 	await get_tree().create_timer(float(a.cho)).timeout
 	for i in int(a.khung): await get_tree().create_timer(float(a.buoc)).timeout; await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_jpg("%s_%02d.jpg" % [a.ra, i], 0.95)
 	print("LAB %s | lượt vẽ %d | tam giác %d | ảnh %.1f MB" % [n, Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME), Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0]); get_tree().quit()
+
+func _mot_lan(n: String) -> void:  # hiệu ứng nổ một lần: nổ rồi chụp đều tay
+	await get_tree().create_timer(0.6).timeout; var r := 1.5
+	if n == "no": FxBlast.explode(self, Vector3.ZERO, r)
+	else: FxBlast.dust(self, Vector3.ZERO, r * 0.8)
+	var dc := 0
+	for i in int(a.khung): await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_jpg("%s_%02d.jpg" % [a.ra, i], 0.95); dc = maxi(dc, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))); await get_tree().create_timer(float(a.buoc)).timeout
+	print("LAB %s | lượt vẽ %d | ảnh %.1f MB" % [n, dc, Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0]); get_tree().quit()

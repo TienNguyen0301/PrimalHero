@@ -10,7 +10,7 @@ const LOOKS := {
 	2: [["lua_tay", 0.0, 2.5, 1.0, 1.0, 16.0, 0.75, 0.0], ["lua_tay", 11.0, 2.1, -1.0, 1.0, 13.0, 0.3, 0.14]],
 	3: [["lua_tay", 0.0, 2.05, 1.0, 1.0, 16.0, 0.75, 0.0], ["lua_a", 9.0, 2.45, -1.0, 0.85, 24.0, 0.3, 0.05]]}
 const DIR := "res://assets/vfx/b4x/"
-static var pick: int = 1   # phương án đang dùng trong game, ?lua=1|2|3 để so
+static var pick: int = 2   # phương án đang dùng trong game, ?lua=1|2|3 để so
 var k: float = 1.0   # 0: chỉ còn than hồng và khói mảnh
 var bare: bool = false   # chỉ bếp củi và quầng đất: phòng thí nghiệm gắn ngọn lửa của từng phương pháp vào
 var style: int = 1
@@ -56,6 +56,6 @@ func _apply() -> void:
 func _process(dt: float) -> void:
 	if not is_visible_in_tree(): return
 	_t += dt; _apply(); _puff -= dt
-	if _puff <= 0.0 and not bare and FxTier.smoke():
-		_puff = 0.62; var w := get_parent_node_3d(); var s := scale.x
-		FxSheet.of(w).puff("khoi", global_position + Vector3(randf_range(-0.12, 0.12), 1.75 * s, -0.25 * s), Vector3(FxFire.wind * 0.9, 1.15, -0.25), 2.5 * s, 2.7, Color(1, 1, 1, 0.42 * clampf(k, 0.35, 1.0)), {"drag": 0.25, "rise": 0.1, "grow": 0.55, "spin": randf_range(-0.25, 0.25), "f0": 3.0, "f1": 31.0, "rot": randf_range(-0.4, 0.4)})
+	if _puff <= 0.0 and not bare and FxTier.smoke():  # khói: từng cụm nối nhau từ ngọn lửa, nghiêng theo gió, lệch pha nên thành một dải
+		_puff = randf_range(0.34, 0.46); var s := scale.x; var q := clampf(k, 0.45, 1.0)
+		FxSheet.of(get_parent_node_3d()).puff("khoi", global_position + Vector3(randf_range(-0.10, 0.10), 1.35 * s, -0.30 * s), Vector3(0.30 + FxFire.wind * 0.9, 1.25, -0.30), randf_range(1.15, 1.55) * s, randf_range(2.1, 2.7), Color(1, 1, 1, 0.62 * q), {"drag": 0.15, "rise": 0.0, "grow": 0.45, "spin": randf_range(-0.2, 0.2), "ease": 0.9, "hot": 0.0, "rot": randf_range(-0.5, 0.5)})

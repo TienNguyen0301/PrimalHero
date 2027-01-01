@@ -2,7 +2,7 @@ extends Node
 ## Quay phim so sánh VFX: đánh THẬT (combat tự ném), từng đoạn dài cố định để hai cây quay ra khớp nhau từng khung.
 ## xvfb-run ... --write-movie a.avi --fixed-fps 30 res://tests/phong_vfx_quay.tscn [-- don=na,lao]
 const AT := Vector3(12, 0, 24)
-const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6], ["cho", "Cầm lao đứng chờ", 9.0]]
+const DOAN := [["na", "Ná", 3.4], ["na_manh", "Ná: đòn đà chạy", 3.6], ["lao", "Lao", 3.6], ["lao_nang", "Lao nặng", 3.6], ["soi", "Sỏi khổng lồ", 2.8], ["rung", "Rừng lao", 3.2], ["guc", "Quái gục", 4.0], ["lon", "Lợn rừng: lao, húc đá, gục", 5.6], ["cho", "Cầm lao đứng chờ", 9.0], ["soi_chay", "Sỏi khổng lồ khi đang chạy", 4.2]]
 var g: TurtleMain
 var tw: TurtleWorld
 var foes: Array[Enemy] = []
@@ -12,6 +12,7 @@ var _t := 0.0
 var _tu_do: Enemy
 var a_log := true
 var _bay := false
+var _song := false   # quái tự do đuổi hero
 
 func _ready() -> void:
 	process_priority = 100; seed(5)
@@ -40,7 +41,7 @@ func _process(dt: float) -> void:
 	if tw == null or not is_instance_valid(tw): return
 	_t += dt
 	for e in foes:
-		if is_instance_valid(e) and e != _tu_do and not e.health.dead: e._stun = maxf(e._stun, 5.0)
+		if is_instance_valid(e) and e != _tu_do and not e.health.dead and not _song: e._stun = maxf(e._stun, 5.0)
 	for e: Enemy in tw.enemies.duplicate():
 		if not foes.has(e): tw.enemies.erase(e); e.queue_free()
 	g.hud._loot.clear()
@@ -91,6 +92,12 @@ func _run(d: Array) -> void:
 			var id := "sling" if d[0] == "soi" else "spear"; _arm(id)
 			for i in 7: _foe(Vector3(-1.8 + (i % 3) * 1.8, 0, -3.4 - (i / 3) * 1.5))
 			await wait(0.4); SkillFx.cast(tw, Progress.skill_id()); tw.player._held.fire()
+		"soi_chay":  # tốc độ thật: hero chạy vòng, bầy quái đuổi theo, tung hai lần
+			_arm("sling"); _song = true; var t := [0.0]
+			for i in 7: var e := _foe(Vector3(-2.4 + (i % 4) * 1.6, 0, -4.6 - (i / 4) * 1.5)); e._stun = 0.0; e.alert()
+			_tick = func(dt: float) -> void: t[0] += dt; tw.player.move_input = Vector2(1, 0.25).rotated(t[0] * 1.3)
+			for i in 2: await wait(0.5); print("TUNG ", Engine.get_process_frames()); SkillFx.cast(tw, Progress.skill_id()); tw.player._held.fire(); await wait(1.5)
+			await wait(0.2); _song = false; return
 		"guc":
 			_arm("sling"); for i in 3: _foe(Vector3(-1.8 + i * 1.8, 0, -3.6 - (i % 2)), "rock_lizard", 12)
 			c.set_physics_process(true); await wait(1.8); _arm("spear"); _foe(Vector3(0.3, 0, -3.8), "wild_boar", 20); _foe(Vector3(-2.0, 0, -4.6), "rock_lizard", 12); await wait(float(d[2]) - 1.8); return

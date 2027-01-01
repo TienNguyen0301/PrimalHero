@@ -136,6 +136,7 @@ func dust(p: Vector3, r: float, n: int = 1) -> void:  # bụi cuộn sát đất
 	for i in n: var a := TAU * (i + randf() * 0.7) / n; play("dust", p + Vector3(cos(a), 0, sin(a)) * (r * 0.55 if n > 1 else 0.0), r * (0.55 if n > 1 else 1.0), false, randf_range(0.85, 1.2))
 
 func quake(p: Vector3, r: float, c: Color = Color("#ffb648")) -> void:  # đá tảng nện xuống: đất nứt, đá hộc bật lên
+	if B4x.on("vfx2"): FxBlast.dust(get_parent(), p, r, Vector3.ZERO, Color.WHITE, 0.55); return
 	play("boulder", p, r * 1.15); rocks(p, ROCK, 6, 7.0, 0.55 + 0.16 * r)
 
 func smack(p: Vector3, r: float, c: Color, ground: bool = true) -> void:  # vũ khí của hero trúng cả vùng: vòng lan và tia quét ngang, không có đá văng
@@ -145,6 +146,7 @@ func smack(p: Vector3, r: float, c: Color, ground: bool = true) -> void:  # vũ 
 	for i in tia: var a := TAU * (i + randf() * 0.6) / tia; line(p * Vector3(1, 0, 1) + Vector3.UP * 0.35, Vector3(cos(a), 0.05, sin(a)) * r * randf_range(4.5, 6.5), 0.55, 0.12, randf_range(0.16, 0.24), Color(c, 0.9))
 
 func stomp(p: Vector3, r: float) -> void:  # dậm đất: vành bụi và đá lan ra
+	if B4x.on("vfx2"): FxBlast.dust(get_parent(), p, r); return
 	play("slam", p, r * 1.10); rocks(p, ROCK, 9, 7.5, 1.0); sparks(p + Vector3.UP * 0.2, Color("#ffd98a"), 10, 11.0, 0.11)
 
 func spikes(p: Vector3, r: float) -> void:  # gai đá trồi lên dưới chân quái
@@ -270,9 +272,11 @@ func _disc(p: Vector3, r: float, c: Color, kind: float, dur: float, up: float = 
 	var tw := create_tween(); o.set_meta("tw", tw); tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur); tw.tween_callback(func() -> void: o.visible = false)
 
 func explosion(p: Vector3, r: float) -> void:  # bom nổ
+	if B4x.on("vfx2"): FxBlast.explode(get_parent(), p, r, true); return
 	ring(p, r * 1.15, Color("#ffcf7a"), false, 0.32); play("bomb", p, r * 1.25); rocks(p, Color("#7a6458"), 5, 7.0, 0.85)
 
 func reaction(p: Vector3, r: float) -> void:  # dầu bén lửa: quả cầu lửa lớn rồi hoá khói
+	if B4x.on("vfx2"): FxBlast.explode(get_parent(), p, r * 1.15); return
 	play("react", p, r * 1.35); rocks(p, Color("#5a4a46"), 8, 8.0, 0.9); burst(p, Color("#ffb030"), 8, 8.0)
 
 func splash(p: Vector3, r: float) -> void:

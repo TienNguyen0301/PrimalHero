@@ -34,8 +34,8 @@ func _ready() -> void:
 			global_position = _crowd(float(d.use), r); _life = 1.3; Audio.sfx("ban_na", 1.0); Audio.sfx("vut_lon", 0.6); var from := me + (global_position - me).normalized() * 0.6 + Vector3.UP * 1.0
 			var bay := clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46)
 			if Juice.on():  # bắn vồng lên trời rồi rơi: bóng đậm và to dần chỗ sắp nện, người xem chờ được cú chạm
-				bay = 0.72; _fly(1.4, from, global_position + Vector3.UP * 0.9, bay, 4.6); Juice.sound(world, "vut_lon", 0.5, 0.6)
-				_bong = FxLayer.of(world).scar(global_position, 0.3, Color(0.09, 0.06, 0.04, 0.2), 5.0, bay + 0.06); world.vfx.fall_mark(global_position, r * 0.75, Color("#fff4dc"), bay)
+				bay = 0.72; var q0 := _fly(1.4, from, global_position + Vector3.UP * 0.9, bay, 4.6); q0.merge({"nang": true} if B4x.on("vfx2") else {}); Juice.sound(world, "vut_lon", 0.5, 0.6)
+				_bong = FxLayer.of(world).scar(global_position, 0.3, Color(0.09, 0.06, 0.04, 0.2), 5.0, bay + 0.06); world.vfx.fall_mark(global_position, r if B4x.on("vfx2") else r * 0.75, Color("#fff4dc", 0.5 if B4x.on("vfx2") else 1.0), bay)
 			else: _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
 		"rain": global_position = _crowd(float(d.use), r); _life = 2.3; _volley_up(5, 1.4); world.vfx.ring(global_position, r, _col(), false, 0.5); Audio.sfx("ban_cung", 1.0); Audio.sfx("vut_lon", 0.6)
 		"volley": global_position = me; _dir = _best_line(); _life = 0.09 * _count() + 0.75
@@ -103,6 +103,9 @@ func _step(q: Dictionary, dt: float, spin: float = 0.0) -> bool:  # true đúng 
 	var f: Enemy = q.foe if is_instance_valid(q.get("foe")) else null
 	if f != null and not f.health.dead: q.b = _flat(f.global_position) + Vector3.UP * 0.4  # sỏi nhỏ đuổi theo con bị hất đi
 	q.t = float(q.t) + dt / float(q.dur); var u := minf(float(q.t), 1.0); var p: Vector3 = (q.a as Vector3).lerp(q.b, u); p.y += float(q.arc) * 4.0 * u * (1.0 - u); var o: Node3D = q.o; var wd := 0.7 if id == "boulder" else 0.26
+	if q.has("nang"):  # vật nặng: vọt lên, khựng trên đầu bầy quái, rồi lao xuống nhanh dần. Giờ chạm đất không đổi
+		var h := 1.0 - (1.0 - minf(1.0, u / 0.66)) ** 2.0; var roi := clampf((u - 0.68) / 0.32, 0.0, 1.0); p = (q.a as Vector3).lerp(q.b, h); p.y = lerpf(lerpf(float(q.a.y), 4.4, 1.0 - (1.0 - minf(1.0, u / 0.60)) ** 2.0), float(q.b.y), roi ** 2.4); wd = 0.45; spin *= 1.0 - 0.75 * roi
+		if roi > 0.05: FxImpact.of(world).streak(77, p + Vector3.UP * (0.6 + 3.4 * roi), p, 1.5, Color("#f3dfb4", 0.75), 0.5, 0.05)
 	if spin > 0.0:
 		var ax := ((q.b as Vector3) - (q.a as Vector3)).cross(Vector3.DOWN); o.global_rotate(ax.normalized() if ax.length() > 0.05 else Vector3.RIGHT, spin * dt)  # lăn về phía trước
 	elif p.distance_to(q.was) > 0.01: _point(o, p - (q.was as Vector3))
@@ -139,10 +142,13 @@ func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tu
 			else: o.hide()
 			if not Juice.on(): _spark(q.b)
 			_area(p, 0.7, float(d.chip)); Audio.sfx("da_trung_nguoi", 0.5, 0.15); continue
-		o.hide()
 		var r := float(d.radius)
+		if q.has("nang"): _dung(o, p)
+		else: o.hide()
 		if Juice.on():
-			for e in world.enemies_in(p, r): _nen(e, p, 0.117 if e.flat_dist(p) < r * 0.5 else 0.067, 0.9)  # con giữa khựng lâu hơn con rìa
+			for e in world.enemies_in(p, r):
+				_nen(e, p, 0.117 if e.flat_dist(p) < r * 0.5 else 0.067, 0.9)
+				if q.has("nang"): e.squash(e.global_position - p)  # con giữa khựng lâu hơn con rìa
 		_area(p, r, float(d.damage), float(d.knock)); _ground(p, 2.0); _manh(p, r); _rung(0.30); Audio.buzz(50)
 		if Juice.on():
 			Juice.skill(world, "boulder", p, r); Juice.sound(world, "bom_no_to", 0.75, 0.8); Juice.sound(world, "dap_da", 1.0, 0.5); Juice.sound(world, "da_roi", 1.0, 0.55); FxLayer.of(world).kick(Vector3.BACK, 0.34)
@@ -153,6 +159,12 @@ func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tu
 		for j in n:
 			var c := _fly(1.5, p + Vector3.UP * 0.6, p + Vector3(cos(TAU * j / n), 0, sin(TAU * j / n)) * 4.2 + Vector3.UP * 0.5, 0.20 + 0.02 * (j % 3))
 			if j < g.size(): c["foe"] = g[j]
+
+func _dung(o: Node3D, p: Vector3) -> void:  # tảng đá ĐỨNG LẠI trong hõm: bẹp, nảy về, nằm đó cho mắt thấy sức nặng, rồi mới vỡ
+	var s := o.scale; o.global_position = p + Vector3.UP * 0.42; var tw := o.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	o.global_basis = Basis(Vector3.UP, randf() * TAU).scaled(Vector3(s.x * 1.22, s.y * 0.74, s.z * 1.22)); o.reset_physics_interpolation(); tw.tween_interval(0.05)
+	tw.tween_method(func(k_: float) -> void: o.scale = Vector3(s.x * lerpf(1.22, 1.0, k_), s.y * lerpf(0.74, 1.0, k_), s.z * lerpf(1.22, 1.0, k_)), 0.0, 1.0, 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.27); tw.tween_callback(func() -> void: o.hide(); FxBlast.crumble(world, p, 0.75))
 
 func _do_rain(dt: float) -> void:  # bắn một chùm lên trời, rồi mỗi nhịp bốn mũi tên cắm xuống, cả vùng dính đòn
 	var n := _count(); var r := float(d.radius)

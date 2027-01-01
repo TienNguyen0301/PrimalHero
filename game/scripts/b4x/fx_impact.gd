@@ -24,7 +24,7 @@ static func va_mat() -> ShaderMaterial:
 	return _vmat
 
 func _ready() -> void:
-	top_level = true; process_priority = 11
+	top_level = true; global_transform = Transform3D.IDENTITY; process_priority = 11
 	for k: String in _q: _mm[k] = _layer(FxRock.mesh(3, 0.34, 0) if k == "da" else FxRock.mesh(5, 0.22, 0), FxRock.mat(Color.WHITE), CAP, false)
 	_vm = _layer(QuadMesh.new(), va_mat(), CAP_VA, true)
 

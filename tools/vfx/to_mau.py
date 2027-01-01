@@ -31,6 +31,13 @@ if loai == 'lua' and glob.glob(tm + '/k_*.npy'):  # khung từ chieu_lua.py: kê
         else:                 # khối dày: thân kem đặc, mép cam mảnh, mảng rời rõ
             h = GF(t, (3.6 * px, 2.2 * px)) * 1.35 + GF(v, 2 * px) * .30; h = np.clip(h * (1.12 - .15 * cao), 0, 1.3) ** .70; al = ss(.17, .23, h); c = ramp(h, [(0, '#f2480f'), (.21, '#f2480f'), (.29, '#ff8a22'), (.37, '#ffc25a'), (.55, '#ffe08e'), (.8, '#fff2c6'), (1.1, '#fffbe8')])
         al = al * ss(0, .03, cao) * (1 - ss(.94, 1, cao)); O.append(np.dstack([c, al]))
+elif loai == 'khoi' and glob.glob(tm + '/k_*.npy'):  # dải khói liền từ chieu_khoi.py
+    G = np.array([np.load(f) for f in sorted(glob.glob(tm + '/k_*.npy'))]); lap = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+    if lap: m = len(G) - lap; w = ss(0, 1, (np.arange(lap) + .5) / lap)[:, None, None, None]; G[:lap] = G[m:] * (1 - w) + G[:lap] * w; G = G[:m]
+    n = len(G); S = G.shape[1]; cao = np.clip((S * .97 - np.mgrid[0:S, 0:S][0]) / (S * .94), 0, 1)
+    for g in G:
+        a = cv2.GaussianBlur(g[..., 0], (0, 0), S / 200.); L = cv2.GaussianBlur(g[..., 1], (0, 0), S / 200.) / np.maximum(a, .02)
+        c = ramp(np.clip(L * 1.25, 0, 1.2), [(0, '#6b6468'), (.35, '#8f888a'), (.7, '#bdb5b0'), (1.1, '#e6ded4')]); O.append(np.dstack([c, np.clip(a * 1.15, 0, 1) * ss(0, .16, cao) * (1 - ss(.50, .99, cao))]))
 else:
     day = np.concatenate([(f[..., 2] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F]); tro = np.concatenate([(f[..., 0] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F]); KN = .78 / np.percentile(day, 96); KT = .30 / np.percentile(tro, 80)  # tự cân sáng: mặt hứng nắng gần bậc sáng nhất, mặt khuất còn sáng trời
     nhiet = np.concatenate([(f[..., 1] / np.maximum(f[..., 3], .04))[f[..., 3] > .6] for f in F[:max(2, n // 5)]]); NH = max(1e-3, np.percentile(nhiet, 85)) * float(os.environ.get('NH', '1'))

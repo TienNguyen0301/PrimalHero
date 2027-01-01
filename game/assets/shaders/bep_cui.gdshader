@@ -11,4 +11,4 @@ void fragment() {
 	vec3 e = mix(vec3(0.0), vec3(0.62, 0.028, 0.002), smoothstep(0.04, 0.30, h)); e = mix(e, vec3(1.0, 0.17, 0.010), smoothstep(0.30, 0.62, h)); e = mix(e, vec3(1.0, 0.62, 0.16), smoothstep(0.66, 1.05, h));
 	ALBEDO = texture(mau, UV).rgb * mix(1.0, 0.55, smoothstep(0.1, 0.5, h)); EMISSION = e * 1.15;
 }
-void light() { float r = min(smoothstep(0.39, 0.81, dot(NORMAL, LIGHT) * 0.5 + 0.5), ATTENUATION); DIFFUSE_LIGHT += mix(vec3(0.50, 0.42, 0.44), vec3(1.0), r) * LIGHT_COLOR / PI * (LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION); }
+void light() { float r = min(smoothstep(0.39, 0.81, dot(NORMAL, LIGHT) * 0.5 + 0.5), ATTENUATION); DIFFUSE_LIGHT += mix(vec3(0.50, 0.42, 0.44), vec3(1.0), r) * LIGHT_COLOR / PI * (LIGHT_IS_DIRECTIONAL ? 1.0 : ATTENUATION * 0.30); }  // đèn bếp đặt ngay trên củi: bớt phần của nó kẻo đá và củi trắng bệch

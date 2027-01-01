@@ -495,8 +495,11 @@ func crash(e: Enemy, p: Vector3) -> void:  # con húc đâm vào đá: đứng h
 	_bud = CHIP_CAP
 	chips(at, -d, 12, 7.0, 0.44, 1.9, STONE, 0.8); chips(at, -d, 8, 9.0, 0.22, 1.3, DARK_STONE, 1.0)
 	world.vfx.flash(at + Vector3.UP * 0.4, 1.3, AMBER, 0.12, IVORY)
-	scar(Vector3(p.x, 0, p.z), 2.4, Color(DUST, 0.95), 0.0, 0.42)
-	for i in 14:  # hai luồng bụi toé sang hai bên chỗ đâm, sát đất
+	if B4x.on("vfx2"):  # bụi vẽ tay: một cụm lớn hắt ngược, hai cụm nhỏ toé hai bên
+		FxBlast.dust(world, Vector3(p.x, 0, p.z), 1.15, -d); var ngang := d.cross(Vector3.UP)
+		for k: float in [1.0, -1.0]: FxBlast.poof(world, Vector3(p.x, 0, p.z) + ngang * k * 0.8, 1.5, 0.42, ngang * k * 3.0)
+	else: scar(Vector3(p.x, 0, p.z), 2.4, Color(DUST, 0.95), 0.0, 0.42)
+	for i in (0 if B4x.on("vfx2") else 14):  # hai luồng bụi toé sang hai bên chỗ đâm, sát đất
 		var go := (d.cross(Vector3.UP) * (1.0 if i % 2 == 0 else -1.0) - d * randf_range(0.0, 0.8) + Vector3.UP * randf_range(0.05, 0.35)).normalized()
 		dust(at + go * randf_range(0.2, 0.7), go * randf_range(4.0, 7.5), randf_range(0.5, 0.85), randf_range(0.4, 0.65), Color(DUST, 0.8))
 	e.freeze(0.24, -d, 0.6)
@@ -526,21 +529,26 @@ func burst(e: Enemy) -> void:  # quái nhỏ bật đi: phụt một chùm xươ
 	_bud = minf(CHIP_CAP, _bud + 11.0)
 	var ra := p + Vector3.UP * e.mid * 0.8 + d * float(e.def.radius)  # phụt ra từ phía trước hướng văng, cao hơn lưng: không bị thân che
 	chips(ra, d, 6, 8.0, 0.44, 0.9, BONE, 0.4); chips(ra, d, 5, 6.5, 0.32, 0.8, SOIL, 0.5)
-	for i in 10: dust(ra, d * randf_range(6.0, 13.0) + side * randf_range(-3.0, 3.0) + Vector3.UP * randf_range(0.0, 1.6), randf_range(0.6, 0.95), randf_range(0.3, 0.45), Color((DUST if i % 2 == 0 else SOIL).lightened(0.18), 0.95))
+	if B4x.on("vfx2"): FxBlast.poof(world, ra - Vector3.UP * 0.2, 1.3, 0.34, d * 4.5)
+	for i in (0 if B4x.on("vfx2") else 10): dust(ra, d * randf_range(6.0, 13.0) + side * randf_range(-3.0, 3.0) + Vector3.UP * randf_range(0.0, 1.6), randf_range(0.6, 0.95), randf_range(0.3, 0.45), Color((DUST if i % 2 == 0 else SOIL).lightened(0.18), 0.95))
 	e._fling *= 1.7  # bay khoảng một thân
 	snd("bom_no", 0.55, 1.75)
 
 func shatter(e: Enemy) -> void:  # xác chạm đất: vỡ thành cụm bụi, mảnh đá và xương nảy ra
 	var p := e.global_position; var r := float(e.def.radius); var to := big(e); var n := 22 if to else 11
 	if not to:  # đã phụt mảnh lúc bật đi: chỗ rơi chỉ còn chút bụi và vệt đất
-		puff(p + Vector3.UP * 0.15, 5, 2.0, 0.22, 0.25, Color(DUST, 0.8)); scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 0.8); return
+		if B4x.on("vfx2"): FxBlast.poof(world, p, r * 2.6, 0.36)
+		else: puff(p + Vector3.UP * 0.15, 5, 2.0, 0.22, 0.25, Color(DUST, 0.8)); scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 0.8)
+		return
 	_bud = CHIP_CAP if to else minf(CHIP_CAP, _bud + 14.0)
 	var huong := Vector3.ZERO if to else e._back_dir  # quái nhỏ: phụt một hướng theo đòn vừa hạ nó; lợn to: vỡ tứ phía
 	chips(p + Vector3.UP * 0.4, huong, 14 if to else 6, 8.0 if to else 4.5, 0.40 if to else 0.26, 2.0 if to else 1.1, BONE); chips(p + Vector3.UP * 0.25, Vector3.ZERO, 12 if to else 7, 6.5 if to else 5.5, 0.22 if to else 0.18, 1.5 if to else 1.0, DARK_STONE)
+	if B4x.on("vfx2"): FxBlast.dust(world, p, r * 1.9); n = 0
 	for i in n:
 		var a := TAU * (i + randf()) / n; var go := Vector3(cos(a), randf_range(0.1, 0.9), sin(a))
 		dust(p + go * r * 0.6 + Vector3.UP * 0.25, go * (5.5 if to else 3.2), randf_range(0.6, 0.95) * (1.5 if to else 1.0), randf_range(0.4, 0.65) * (1.4 if to else 1.0), Color(0.80, 0.68, 0.50, 0.85))
-	scar(p, r * (4.0 if to else 2.2), Color(DUST, 0.9), 0.0, 0.48 if to else 0.34); scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1)
+	if n > 0: scar(p, r * (4.0 if to else 2.2), Color(DUST, 0.9), 0.0, 0.48 if to else 0.34)
+	scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1)
 	if to: scar(p, r * 2.8, Color("#c9a06a", 0.75), CRACK, 2.2); snd("da_roi", 1.0, 0.55); snd("bom_no_to", 0.5, 0.7); shake(0.22); kick(Vector3.BACK, 0.22)
 	else: snd("da_roi", 0.7, 0.85); kick(Vector3.BACK, 0.06)
 
@@ -550,13 +558,15 @@ func land(sid: String, p: Vector3, r: float) -> void:
 	match sid:
 		"boulder":  # một nhịp tối rồi loé ở giữa, đất nứt và đá vụn nằm lại chừng 2 giây, sóng bụi thấp
 			_big_ms = Time.get_ticks_msec()
+			if B4x.on("vfx2"): FxBlast.slam(world, g, r, func() -> void: scar(g, r * 0.95, Color("#c9a06a", 0.7), CRACK, 1.7)); shake(0.30); return
 			scar(g, r * 0.95, Color(0.10, 0.06, 0.05, 0.7), 5.0, 0.30)
 			world.vfx.flash(g + Vector3.UP * 2.1, 2.3, AMBER, 0.14, IVORY)
 			scar(g, r * 0.95, Color("#c9a06a", 0.7), CRACK, 2.4)
-			scar(g, r * 1.25, Color(DUST, 0.6), 0.0, 0.5)
+			if B4x.on("vfx2"): FxBlast.dust(world, g, r * 0.95)
+			else: scar(g, r * 1.25, Color(DUST, 0.6), 0.0, 0.5)
 			_bud = CHIP_CAP
 			chips(g + Vector3.UP * 0.4, Vector3.ZERO, 12, 8.5, 0.55, 2.3, STONE); chips(g + Vector3.UP * 0.4, Vector3.ZERO, 10, 10.0, 0.24, 2.1, DARK_STONE)
-			for i in 26:
+			for i in (0 if B4x.on("vfx2") else 26):
 				var a := TAU * (i + randf()) / 26.0; var go := Vector3(cos(a), randf_range(0.02, 0.14), sin(a))
 				dust(g + go * 0.9 + Vector3.UP * (0.3 + 0.9 * (i % 2)), go * r * randf_range(2.2, 3.6), 0.9, randf_range(0.35, 0.6), Color(DUST, 0.75))
 			shake(0.30)

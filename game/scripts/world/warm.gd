@@ -66,6 +66,11 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 		v.number(p, 123, Color.WHITE)
 		for i in 3: await w.get_tree().process_frame
 		if not is_instance_valid(w): Flip.busy = false; return
+	if B4x.on("vfx2"):  # khói và vật lửa chưa nằm trong các lượt trên; xong thì bỏ kho đã vẽ thử, trận sẽ mở kho mới
+		FxSheet.of(w).puff("khoi", p, Vector3.ZERO, 1.0, 0.1); FxBonfire.make(bin, p); for i in 3: await w.get_tree().process_frame
+		if not is_instance_valid(w): Flip.busy = false; return
+		for n: String in ["fx_sheet", "fx_blast", "fx_impact"]:
+			if w.has_meta(n): (w.get_meta(n) as Node).queue_free(); w.remove_meta(n)
 	if w.has_meta("fx_layer"): (w.get_meta("fx_layer") as Node).queue_free(); w.remove_meta("fx_layer")
 	Flip.busy = false; bin.queue_free(); v.nums.clear()  # số vẽ thử còn sống 0,7 giây, không bỏ thì lọt ra màn chơi
 	for o: OmniLight3D in others: o.visible = true

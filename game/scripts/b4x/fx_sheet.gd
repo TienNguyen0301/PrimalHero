@@ -4,8 +4,8 @@ extends Node3D
 ## puff() cho một hạt; burst() cho cả chùm toả ra. Giờ là giờ trong game: khựng hình hay chạy chậm thì hạt chậm theo.
 const DIR := "res://assets/vfx/b4x/"   # ảnh chuỗi bake bằng Blender, xem tools/vfx/
 const CAP := 72   # hạt cùng lúc mỗi loại; đầy thì bỏ hạt già nhất
-## tên: [số khung, cột, hàng, đẩy về phía máy quay (phần của cỡ)]
-const KINDS := {"bui_1": [32, 8, 4, 0.16], "bui_2": [32, 8, 4, 0.16], "bui_3": [32, 8, 4, 0.16], "no_1": [32, 8, 4, 0.34], "no_2": [32, 8, 4, 0.34], "no_3": [32, 8, 4, 0.34], "khoi": [32, 8, 4, 0.2]}
+## tên: [số khung, cột, hàng, đẩy về phía máy quay (phần của cỡ), thứ tự vẽ: bụi dưới, khói giữa, lửa trên]
+const KINDS := {"bui": [24, 8, 3, 0.16, 1], "no": [24, 8, 3, 0.34, 3], "khoi": [32, 8, 4, 0.2, 2]}  # ảnh <tên>_tay.webp, vẽ bằng tools/vfx/ve_khoi_cau.py
 var _q: Dictionary = {}   # loại -> danh sách hạt
 var _mm: Dictionary = {}
 static var _mat: Dictionary = {}
@@ -16,12 +16,12 @@ static func of(w: Node3D) -> FxSheet:
 
 static func mat(kind: String) -> ShaderMaterial:
 	if not _mat.has(kind):
-		var m := ShaderMaterial.new(); m.shader = FxFire.sh("hat_chuoi"); m.render_priority = 2; m.set_shader_parameter("tex", load(DIR + kind + ".webp")); m.set_shader_parameter("nhieu", FxFire.noise())
+		var m := ShaderMaterial.new(); m.shader = FxFire.sh("hat_chuoi"); m.render_priority = KINDS[kind][4]; m.set_shader_parameter("tex", load(DIR + kind + "_tay.webp")); m.set_shader_parameter("nhieu", FxFire.noise())
 		m.set_shader_parameter("khung", float(KINDS[kind][0])); m.set_shader_parameter("luoi", Vector2(KINDS[kind][1], KINDS[kind][2])); m.set_shader_parameter("day", KINDS[kind][3]); _mat[kind] = m
 	return _mat[kind]
 
 func _ready() -> void:
-	top_level = true; process_priority = 11
+	top_level = true; global_transform = Transform3D.IDENTITY; process_priority = 11
 
 func _open(k: String) -> void:  # lần đầu dùng loại nào mới dựng loại đó
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := QuadMesh.new(); mm.mesh = q; mm.instance_count = CAP; mm.visible_instance_count = 0
@@ -35,7 +35,7 @@ func puff(kind: String, p: Vector3, v: Vector3, size: float, life: float, c: Col
 	var l: Array = _q[kind]
 	if l.size() >= CAP: l.pop_front()
 	l.append({"p": p, "v": v, "s": size, "t": -float(opt.get("wait", 0.0)), "d": maxf(0.03, life), "c": c, "a": c.a, "r": float(opt.get("rot", randf() * 0.9 - 0.45)), "w": float(opt.get("spin", randf_range(-0.6, 0.6))),
-		"f0": float(opt.get("f0", 0.0)), "f1": float(opt.get("f1", 31.0)), "g": float(opt.get("grow", 1.0)), "k": float(opt.get("drag", 4.0)), "gr": float(opt.get("grav", 0.0)), "up": float(opt.get("rise", 0.25)), "h": float(opt.get("hot", 1.0)), "ease": float(opt.get("ease", 1.0)), "e": float(opt.get("ero", 0.0))})
+		"f0": float(opt.get("f0", 0.0)), "f1": float(opt.get("f1", float(KINDS[kind][0]) - 1.0)), "g": float(opt.get("grow", 1.0)), "k": float(opt.get("drag", 4.0)), "gr": float(opt.get("grav", 0.0)), "up": float(opt.get("rise", 0.25)), "h": float(opt.get("hot", 1.0)), "ease": float(opt.get("ease", 1.0)), "e": float(opt.get("ero", 0.0))})
 
 ## Cả chùm toả ra từ một điểm. dir ZERO là toả tròn sát đất; có hướng thì phụt theo hướng, spread là độ xoè.
 func burst(kind: String, p: Vector3, dir: Vector3, n: int, speed: float, size: float, life: float, c: Color, spread: float = 0.6, opt: Dictionary = {}) -> void:

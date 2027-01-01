@@ -11,7 +11,7 @@ void vertex() {
 }
 vec4 o_(float f) { f = mod(f, khung); return texture(tex, (vec2(mod(f, luoi.x), floor(f / luoi.x)) + u) / luoi); }
 void fragment() {
-	float f = TIME * fps + pha; float i = floor(f); vec4 a = o_(i); vec4 b = o_(i + 1.0); float t = f - i; vec4 c; c.a = mix(a.a, b.a, t); c.rgb = mix(a.rgb * a.a, b.rgb * b.a, t) / max(c.a, 0.001);  // trộn hai khung theo độ đục, không thì mép khung này nhuộm khung kia
+	float f = TIME * fps + pha; float i = floor(f); vec4 a = o_(i); vec4 b = o_(i + 1.0); float t = smoothstep(0.55, 1.0, f - i); vec4 c; c.a = mix(a.a, b.a, t); c.rgb = mix(a.rgb * a.a, b.rgb * b.a, t) / max(c.a, 0.001);  // trộn hai khung theo độ đục, không thì mép khung này nhuộm khung kia
 	
 	float al = c.a * smoothstep(0.0, 0.25, k) * manh; 
 	ALBEDO = c.rgb * nhuom * al; ALPHA = al * 0.92;   // hơi cộng sáng: lửa là nguồn sáng, không phải miếng dán
