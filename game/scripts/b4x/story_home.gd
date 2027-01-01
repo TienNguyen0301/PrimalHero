@@ -9,7 +9,7 @@ const POST_HP := 2
 const CALLS := 2
 const CALL_CD := 12.0
 const STUN := 3.0
-const POSTS := [Vector3(-1.9, 0, 4.7), Vector3(2.1, 0, 5.0)]
+const POSTS := [Vector3(-2.2, 0, 5.3), Vector3(2.1, 0, 5.0)]
 const CUB := Vector3(1.75, 0, 0.5)
 const RIG := Vector3(3.5, 0, -1.6)     # ô Kho: chương 1 chưa bày nên còn trống
 var tw: TurtleWorld
