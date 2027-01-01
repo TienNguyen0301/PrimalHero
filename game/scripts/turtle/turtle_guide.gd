@@ -45,10 +45,12 @@ func build() -> void:  # làng nhỏ thì lưới dò đường cũng nhỏ
 func pick() -> Dictionary:
 	var tw := world as TurtleWorld; var p := world.player.global_position
 	if tw.at == "back":
-		if tw.cyc.phase != DayCycle.P.NIGHT and B4x.on("story") and tw.has_method("home_goal"):  # việc trên lưng do chuyện đặt (mang lửa vào bếp, dựng chòi, ra cổng)
+		if B4x.on("story") and tw.has_method("home_goal"):  # việc trên lưng do chuyện đặt, cả ban đêm (mang lửa vào bếp, dựng chòi, ra cổng, chặn quái)
 			var h: Dictionary = tw.call("home_goal")
 			if h.has("p"):
 				var o := h.duplicate(); o["text"] = String(h.get("word", "")); return o
+			# Ngày 1 bản mới: việc trên lưng chỉ do chuyện đặt. Hết việc thì không chỉ đâu cả, trời tự tối, không dẫn tới chuông.
+			if HudGate.first() and tw.cyc.phase != DayCycle.P.NIGHT and not (Story.rule("free", {}) as Dictionary).is_empty(): return {}
 		if tw.cyc.phase == DayCycle.P.NIGHT:  # chỉ quái gần nhất khi quanh hero không có con nào
 			var best: Enemy = null; var bd := 1e9
 			for e in world.enemies:
@@ -167,8 +169,8 @@ func _one(dt: float) -> void:
 		var beat := sin(Time.get_ticks_msec() * 0.006); _ring.visible = true; _ring.global_position = tw.shell.tail() * Vector3(1, 0, 1) + Vector3.UP * 0.08; _ring.scale = Vector3(1.9 + beat * 0.18, 0.2, 1.9 + beat * 0.18)
 	var e: Enemy = goal.get("e")
 	if e and not e.health.dead and e.flat_dist(p) < 6.0: _mark.visible = false  # tới gần con quái rồi thì chính nó là đích
-	# Đích sát bên thì hai mũi tên chồng nhau trên màn, đọc thành hai lời chỉ: bỏ cái ở đích, vành và cột sáng vẫn còn.
-	if _arrow.visible and _mark.visible and tw.cam.unproject_position(_arrow.global_position).distance_to(tw.cam.unproject_position(_mark.global_position)) < 90.0: _mark.visible = false
+	# Mỗi lúc một mũi tên: còn mũi tên dưới chân thì đích chỉ đánh dấu bằng vành và cột sáng.
+	if _arrow.visible or _home.visible: _mark.visible = false
 	var night := tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT
 	var show := (_arrow.visible or _home.visible) and not fight and not night
 	_ta = move_toward(_ta, 1.0 if show and (has or homing) else 0.0, dt * (4.0 if show else 8.0))

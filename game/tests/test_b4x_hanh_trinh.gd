@@ -27,11 +27,11 @@ func con(s: Variant) -> bool: return is_instance_valid(s) and not (s as Node).is
 func _luat() -> void:
 	var bare: Array = [1, 2, 3, 4].map(func(d: int) -> float: return BeastMood.cold_of(d, 0))
 	var warm: Array = [1, 2, 3, 4].map(func(d: int) -> float: return BeastMood.cold_of(d, 1))
-	ok(bare[0] >= 0.8 and bare[1] > bare[0] and bare[2] > bare[1], "không mảnh: ngày 1 lạnh rõ, mỗi ngày lạnh thêm %s" % [bare])
-	ok(warm[0] <= 0.25 and warm[1] > warm[0] and warm[2] > warm[1], "có mảnh: ấm hẳn rồi nguội dần %s" % [warm])
+	ok(bare[0] >= 0.8 and bare[1] >= bare[0] and bare[2] >= bare[1], "không mảnh: ngày 1 lạnh rõ, ngày sau không đỡ hơn %s" % [bare])
+	ok(warm.all(func(v: float) -> bool: return v <= 0.25), "có mảnh: Cụ ấm hẳn và giữ ấm %s" % [warm])
 	ok(range(4).all(func(i: int) -> bool: return warm[i] < bare[i] - 0.15), "ngày nào có mảnh cũng đỡ lạnh hơn thấy rõ")
 	ok(BeastMood.cold_of(1, 2) == bare[0], "chưa tới ngày nhặt thì chưa ấm")
-	ok(BeastMood.ember_power(2, 1) < BeastMood.ember_power(1, 1) and BeastMood.ember_power(3, 1) < BeastMood.ember_power(2, 1) and BeastMood.ember_power(40, 1) > 0.0, "mảnh đá sáng yếu dần, không tắt hẳn")
+	ok(BeastMood.ember_power(40, 1) >= BeastMood.ember_power(1, 1) and BeastMood.ember_power(1, 1) > 0.0, "lửa trong bếp không tàn")
 	for c: Dictionary in Journey.now().chapters:
 		for s: Dictionary in c.stops:
 			var thieu: bool = (s.get("icons", []) as Array).size() != 2 or (s.get("view", []) as Array).is_empty() or (s.get("icons", []) as Array).any(func(i: String) -> bool: return not ResourceLoader.exists("res://assets/ui/icons2/%s.png" % i))
@@ -93,7 +93,7 @@ func _qua_dem() -> void:
 	ok(b.placed and b.scenes == 0 and b.ember != null and b.ember.position.distance_to(BeastMood.SPOT) < 0.05, "mở lại game: mảnh đá đã nằm sẵn, không diễn lại")
 	var e2: float = b._light.light_energy
 	await moi(3, ["manh_am"]); await sec(0.6); b = m.beast
-	ok(absf(c2 - 0.4) < 0.05 and b.cold > c2 + 0.1 and b._light.light_energy < e2, "ngày 3 lạnh hơn ngày 2 (%.2f, %.2f), đá sáng yếu hơn" % [c2, b.cold])
+	ok(c2 < 0.05 and b.cold < 0.05 and b._light.light_energy > e2 * 0.7, "ngày 3 Cụ vẫn ấm như ngày 2 (%.2f, %.2f), lửa không tàn" % [c2, b.cold])
 	await moi(3); await sec(0.6); ok((m.beast as BeastMood).cold > 0.9, "không mảnh: ngày 3 lạnh buốt")
 
 func _ban_do() -> void:

@@ -154,7 +154,8 @@ class Beat extends Control:
 		var s := NoRead.t("Đêm tới!" if night else "Trời sáng!"); var a := clampf(t / 0.16, 0.0, 1.0) * clampf((SEC - t) / 0.28, 0.0, 1.0)
 		var tw_ := UiKit.title.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 92).x if s != "" else 0.0; var w := 250.0 + (tw_ + 40.0 if s != "" else 0.0)
 		var k := clampf(t / 0.3, 0.0, 1.0); var z := 1.0 + 2.2 * pow(k - 1.0, 3.0) + 1.2 * pow(k - 1.0, 2.0); var mid := Vector2(size.x * 0.5, 100.0)
-		draw_set_transform(mid * (1.0 - lerpf(0.6, 1.0, z)), 0.0, Vector2.ONE * lerpf(0.6, 1.0, z))
+		var zk := 0.66 * lerpf(0.6, 1.0, z)  # nhỏ gọn, nằm trên đầu hero
+		draw_set_transform(mid * (1.0 - zk), 0.0, Vector2.ONE * zk)
 		var x := mid.x - w * 0.5; var bg := Color(0.07, 0.09, 0.22) if night else Color(1.0, 0.86, 0.50); var box := UiKit.box(Color(bg, 0.96 * a), 60, 0); box.set_border_width_all(6); box.border_color = Color(0.66, 0.75, 1.0, a) if night else Color(0.85, 0.48, 0.12, a)
 		draw_style_box(box, Rect2(x, 10, w, 180))
 		var e := ease(clampf((t - 0.1) / 0.7, 0.0, 1.0), 0.4); var c := Vector2(x + 128.0, 100.0) + (Vector2(-70.0 * (1.0 - e), -14.0 * sin(e * PI)) if night else Vector2(0, 66.0 * (1.0 - e)))

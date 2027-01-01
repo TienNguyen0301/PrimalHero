@@ -174,7 +174,7 @@ func _du_lieu() -> void:
 		ok(thieu.is_empty(), "ngày %d: bước nào cũng có hình và khoá lời khớp %s" % [d, thieu])
 		var mo_coi: Array = (mo.keys() + P.keys()).filter(func(k: String) -> bool: return not dung.has(k) and not goi.has(k))
 		ok(mo_coi.is_empty(), "ngày %d: không khoá moment/pics mồ côi %s" % [d, mo_coi])
-		ok(["morning", "night"].all(func(k: String) -> bool: return P.has(k)), "ngày %d: có hình cho buổi sáng và đầu đêm" % d)
+		ok((["night"] if d == 1 else ["morning", "night"]).all(func(k: String) -> bool: return P.has(k)), "ngày %d: có hình cho buổi sáng (từ ngày 2) và đầu đêm" % d)
 		var xau: Array = []
 		for k: String in P:
 			var q: Dictionary = P[k]; var chu_ := String(q.get("text", "")).split(" ", false).size()

@@ -25,7 +25,9 @@ func _day1() -> bool: return B4x.on("story") and HudGate.first()
 func _teach_run(dt: float, moved: float) -> void:
 	if not _day1(): teach = false; return
 	var tw := world as TurtleWorld; var input := tw.player.move_input.length()
+	var dark := tw.cyc.phase == DayCycle.P.NIGHT or tw.night_warn > 0.0   # đang báo đêm hay đánh đêm: không bày bàn tay ra giữa
 	if _step == 0 and run_t < RUN_SEC: teach = true
+	elif dark: teach = false; idle_t = 0.0; return
 	if input > 0.3 and moved > dt * 1.0: run_t += dt
 	if teach:
 		idle_t = 0.0
@@ -33,7 +35,7 @@ func _teach_run(dt: float, moved: float) -> void:
 			teach = false; _ok("keo")
 			if _step == 0: _done("move", 1)
 		return
-	idle_t = idle_t + dt if input < 0.1 and not tw.in_fight() and not tw._busy and tw.pad_id == "" and tw.cyc.phase != DayCycle.P.NIGHT else 0.0
+	idle_t = idle_t + dt if input < 0.1 and not tw.in_fight() and not tw._busy and tw.pad_id == "" else 0.0
 	if idle_t > IDLE_SEC: teach = true; run_t = 0.0; idle_t = 0.0
 
 func say(t: String, hold: float = 0.0) -> void:  # giữ nhịp các bước, không hiện chữ
@@ -69,7 +71,7 @@ func _line() -> String:
 		if ph == DayCycle.P.MORNING and tw._in_t > 0.3: _ok("give")
 		if not _tip("give") and Tribe.shown("bench") and Tribe.lv("bench") == 0 and Tribe.have_wood(): return "Đứng yên trong ô vàng, gỗ tự bay vào"
 		if tw.bag_n() == 0 and not _tip("down"): return "Đi theo mũi tên xuống đuôi " + Beast.word()
-		if ph == DayCycle.P.DAY and not _tip("bell") and _tip("night") and not tw.guide.goal.has("plot"):
+		if ph == DayCycle.P.DAY and not HudGate.first() and not _tip("bell") and _tip("night") and not tw.guide.goal.has("plot"):
 			_bell_t += get_process_delta_time()
 			if _bell_t > 8.0: _ok("bell")
 			return "Hết việc thì tới chuông để vào đêm"
@@ -97,7 +99,7 @@ func _teach_still(dt: float) -> void:
 	var k := Stance.k() if Stance.kind() == "still" else 0.0
 	var moving := tw.player.move_input.length() > 0.3
 	var shot := tw.player.combat.shots != _shots_was; _shots_was = tw.player.combat.shots
-	if not (B4x.on("story") and HudGate.young() and HudGate.spear()) or _tip("lift"): lift_on = false; _k_was = k; return
+	if not (B4x.on("story") and HudGate.young() and HudGate.spear()) or HudGate.first() or _tip("lift"): lift_on = false; _k_was = k; return
 	if shot and _k_was >= 1.0 and k < 0.5 and not moving and tw.at == "hunt" or Story.flag("pha_tuong"): _ok("lift"); lift_on = false; _k_was = k; return  # đã ném nặng được
 	_k_was = k
 	var want := Stance.kind() == "still" and _near_wall(tw) and moving
