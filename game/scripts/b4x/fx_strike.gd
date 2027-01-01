@@ -23,7 +23,7 @@ static func heavy_hit(w: Node3D, p: Vector3, r: float) -> void:
 		# MỘT: lõi cháy và vương miện, trên một nền đất tối
 		f.shade(g, r * 1.15, 1.3, 0.60); f.flare(g + Vector3.UP * 0.35, r * 0.95, 0.17, 1.2, Color(1.0, 0.64, 0.24), 0.0, false, 0.75); f.crown(g, r * 0.95, 0.46, 0.62, 1.0, Color(1.0, 0.68, 0.27)); f.ground_light(g, r * 1.05, 0.50, 0.85, Color(1.0, 0.50, 0.16)); f.lamp(g + Vector3.UP * 1.4, r * 1.05, 0.30, 0.6)
 		# HAI: sóng, nứt nóng, vệt lớn, dải cuốn
-		f.shock(g, r, 0.44, 1.0, Color(1.0, 0.80, 0.46), Color(0.88, 0.40, 0.14), 0.02); f.crack(g, r * 0.84, 1.7, 1.15, Color(1.0, 0.52, 0.15)); f.ribbons(g, FxTier.count(8), 0.6, r * 0.95, Vector2(0.2, 0.7), 0.50, 0.26, Color(1.0, 0.66, 0.26), 1.5, 0.5, 0.05)
+		f.shock(g, r, 0.44, 1.0, Color(1.0, 0.80, 0.46), Color(0.88, 0.40, 0.14), 0.02); f.crack(g, r * 0.84, 1.7, 1.15, Color(1.0, 0.52, 0.15)); f.ribbons(g, FxTier.count(7), 0.9, r * 1.12, Vector2(0.15, 0.55), 0.36, 0.34, Color(1.0, 0.66, 0.26), 0.9, 0.6, 0.03)
 		f.streaks(g + Vector3.UP * 0.35, Vector3.ZERO, FxTier.count(18), r * 10.0, 0.20, 0.22, A)
 		# BA: chi tiết
 		f.sparks(g + Vector3.UP * 0.4, FxTier.count(34), r * 3.6, 0.085, 0.60, A, Vector2(0.15, 1.15), Vector3.ZERO, 0.5, 0.02)

@@ -30,6 +30,7 @@ func _ready() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 100; add_child(cl); _chu = Label.new(); _chu.position = Vector2(16, 120); _chu.add_theme_font_size_override("font_size", 30); _chu.add_theme_color_override("font_outline_color", Color.BLACK); _chu.add_theme_constant_override("outline_size", 10); cl.add_child(_chu)
 	await wait(1.0); await _dong(); tw.leave(); await wait(2.0); await _dong()
 	tw.player.health.immune = true; tw.cyc.left = 9999.0; tw.player.skill_left = 9999.0; tw.player.combat.set_physics_process(false)
+	if a.get("buoi", "") == "dem": tw.mood("night"); await wait(4.0); await _dong()
 	print("BATDAU ", Engine.get_process_frames())
 	for d: Array in DOAN:
 		if not a.has("don") or String(a.don).split(",").has(d[0]): await _run(d)
