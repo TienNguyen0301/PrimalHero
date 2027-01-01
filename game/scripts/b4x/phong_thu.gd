@@ -46,7 +46,7 @@ func _cam(id: String) -> void:  # cầm đúng một món
 
 func _nut() -> void:
 	var cl := CanvasLayer.new(); cl.layer = 50; add_child(cl)
-	var h := HBoxContainer.new(); h.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); h.offset_left = 16; h.offset_right = -16; h.offset_top = 215; h.offset_bottom = 325; h.add_theme_constant_override("separation", 12); cl.add_child(h)
+	var h := HBoxContainer.new(); h.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); h.offset_left = 16; h.offset_right = -16; h.offset_top = 262; h.offset_bottom = 372; h.add_theme_constant_override("separation", 12); cl.add_child(h)
 	for q: Array in [["Ná", _cam.bind("sling")], ["Lao", _cam.bind("spear")], ["Kỹ năng", _tung]]:
 		var b := UiKit.button(q[0], q[1], UiKit.AMBER); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.custom_minimum_size = Vector2(0, 110); b.focus_mode = Control.FOCUS_NONE; b.add_theme_font_size_override("font_size", 34); h.add_child(b)
 

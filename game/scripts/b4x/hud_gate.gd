@@ -5,6 +5,7 @@ extends RefCounted
 const DAYS := 3
 
 static func young() -> bool: return B4x.on("hud") and Tribe.stage() == 1 and Tribe.day() <= DAYS
+static func first() -> bool: return young() and Tribe.day() == 1  # ngày 1 bản mới: màn gần như trống, chỉ chuyện của hôm nay
 static func seen(k: String) -> bool: return Tribe.d().flags.has("ui:" + k)
 static func see(k: String) -> void: Tribe.d().flags["ui:" + k] = true
 static func spear() -> bool: return Progress.s.weapons.has("spear")
@@ -12,6 +13,7 @@ static func armed() -> bool: return Progress.main_weapon() == "spear"  # đang c
 static func built() -> bool: return Data.buildings.items.keys().any(func(id: String) -> bool: return Tribe.lv(id) > 0)
 static func tab(n: String) -> bool:  # tab ở thanh dưới; các lối khác ngoài Cài đặt ẩn suốt ba ngày
 	if not young(): return true
+	if first(): return false  # ngày 1 không có thanh đáy: không Bản đồ, không màn có thứ chưa xây được
 	match n:
 		"hero": return spear() and (seen("lao") or Tribe.day() > 2)
 		"journey": return seen("map") or Tribe.day() > 1 or not B4x.on("journey")

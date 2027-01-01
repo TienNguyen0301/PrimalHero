@@ -13,6 +13,9 @@ static func ready(p: Player, kind: String, k: float) -> void:  # đang tích th�
 	if k <= 0.01 or kind == "" or not is_instance_valid(p): return
 	var f := _fx(p.world)
 	if f: f.ready_fx().feed(p, kind, clampf(k, 0.0, 1.0))
+static func glint(p: Player) -> void:
+	var f := _fx(p.world) if is_instance_valid(p) else null
+	if f and p._held: f.world.vfx.flash(p._held.muzzle(), 0.75, FxLayer.JADE, 0.18, FxLayer.IVORY); f.snd("nhat_soi", 0.6, 0.8)
 static var san: World  # sân hero đang đứng: ping() chỉ có toạ độ (CombatController và FxLayer ghi vào)
 static func ping(p: Vector3) -> void:  # sỏi nảy khỏi vật quá cứng: tia trắng, vành xám, viên sỏi văng ngược
 	var f := _fx(san) if is_instance_valid(san) else null
@@ -54,6 +57,12 @@ static func paw(e: Enemy) -> void:  # lợn cào đất lấy đà
 static func death(e: Enemy) -> void:
 	var f := _foe(e)
 	if f: f.death(e)
+static func burst(e: Enemy) -> void:  # quái nhỏ bật khỏi chỗ sau nhịp khựng
+	var f := _foe(e)
+	if f: f.burst(e)
+static func charge_hint(e: Enemy) -> void:  # đường lao đâm vào vật cứng: viền vàng
+	var f := _foe(e)
+	if f: f.charge_hint(e)
 static func shatter(e: Enemy) -> void:  # xác chạm đất: vỡ thành bụi, đá, xương
 	var f := _foe(e)
 	if f: f.shatter(e)

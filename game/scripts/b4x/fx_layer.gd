@@ -10,6 +10,12 @@ const DARK_STONE := Color("#948577")
 const BONE := Color("#efe2c0")
 const WOOD := Color("#a8763f")
 const DUST := Color("#d9b98c")
+const EDGE := Color("#2e2016")    # mép sẫm của sỏi, vệt bay và sao trúng: đọc được trên cả cỏ lẫn đất
+const PEBBLE := Color("#efe4cc")  # lõi đá sáng
+const SOIL := Color("#8a6640")
+const GOLD := Color("#ffc31f")
+const STAR_HOLD := 0.10           # sao trúng giữ nguyên cỡ đủ 6 khung (60 khung/giây)
+const STAR_FADE := 0.05
 const SHAKE_MAX := 0.30
 const CRACK_K := 0.62
 const CRACK := 9.0  # kiểu "đất vỡ mảng" trong shader mặt đất
@@ -40,6 +46,10 @@ var _kick := Vector2.ZERO         # máy quay bị đẩy theo hướng đòn r�
 var _kick_w: float = 0.0          # biên độ còn lại
 var _pinned_ms: int = -1000       # lúc lao vừa găm vào một con, để khỏi cắm thêm cây dưới đất
 var _big_ms: int = -1000           # lúc Sỏi khổng lồ vừa nổ: đòn thường trong 1/3 giây sau bỏ mảnh cho đỡ rối
+var _bolts: Array[Node3D] = []     # thân sỏi và vệt bay tự vẽ, đặc, dùng lại
+var _saos: Array[Dictionary] = []  # sao trúng: một lớp viền sẫm, một lớp sáng
+var _hints: Array[Dictionary] = [] # viền vàng của dải báo lao khi đường lao đâm vào vật cứng
+static var _solid: Dictionary = {}
 
 static func of(w: World) -> FxLayer:
 	if w.has_meta("fx_layer"):
@@ -102,6 +112,117 @@ func _run_dust(dt: float) -> void:
 		_dm.set_instance_transform(n, Transform3D(Basis.IDENTITY.scaled(Vector3(s, s, s)), q[0])); _dm.set_instance_color(n, c); n += 1
 	_ds = keep; _dm.visible_instance_count = n
 
+# ---------------- khối đặc: sỏi, vệt bay, sao trúng, viền vàng ----------------
+static func solid(c: Color, edge: bool = false) -> StandardMaterial3D:  # không trong suốt, không đèn; edge: vỏ lật trong làm mép
+	var k := c.to_html() + str(edge)
+	if not _solid.has(k):
+		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = c; m.disable_fog = true
+		if edge: m.cull_mode = BaseMaterial3D.CULL_FRONT
+		_solid[k] = m
+	return _solid[k]
+
+static func _part(root: Node3D, mesh: Mesh, c: Color, edge: bool, at: Vector3, sc: Vector3) -> MeshInstance3D:
+	var o := MeshInstance3D.new(); o.mesh = mesh; o.material_override = solid(c, edge); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.position = at; o.scale = sc; root.add_child(o); return o
+
+func _bolt_slot() -> Node3D:
+	for b in _bolts:
+		if not b.visible: return b
+	if _bolts.size() >= 6: return null
+	var root := Node3D.new(); root.top_level = true; root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(root)
+	var ball := SphereMesh.new(); ball.radius = 0.5; ball.height = 1.0; ball.radial_segments = 7; ball.rings = 3
+	var cone := CylinderMesh.new(); cone.top_radius = 0.0; cone.bottom_radius = 0.5; cone.height = 1.0; cone.radial_segments = 6; cone.rings = 1
+	var da := Node3D.new(); root.add_child(da)  # viên sỏi: méo, có vân, nên thấy được nó xoay
+	_part(da, ball, EDGE, true, Vector3.ZERO, Vector3(1.48, 1.22, 1.36)); _part(da, ball, PEBBLE, false, Vector3.ZERO, Vector3(1.12, 0.86, 1.0))
+	_part(da, ball, SOIL, false, Vector3(0.30, 0.26, 0.14), Vector3.ONE * 0.40); _part(da, ball, Color.WHITE, false, Vector3(-0.24, 0.30, -0.16), Vector3.ONE * 0.30)
+	var tail := Node3D.new(); root.add_child(tail)
+	_part(tail, cone, EDGE, true, Vector3.ZERO, Vector3(1.75, 1.08, 1.75)); _part(tail, cone, PEBBLE, false, Vector3.ZERO, Vector3.ONE)
+	root.visible = false; _bolts.append(root); return root
+
+func _bolt_move(f: Dictionary, p: Vector3, dt: float) -> void:  # đặt sỏi (nếu là Ná) và vệt hình nêm chỉ ngược hướng bay
+	var root: Node3D = f.bolt; var sling: bool = f.id == "sling"; var d: Vector3 = f.dir
+	var da: Node3D = root.get_child(0); var tail: Node3D = root.get_child(1); var side := d.cross(Vector3.UP).normalized()
+	da.visible = sling
+	if sling:
+		var s := 0.58 if f.strong else 0.40
+		f.spin = float(f.get("spin", 0.0)) + dt * 22.0
+		da.position = p; da.basis = Basis(side, f.spin).scaled(Vector3.ONE * s)
+	var flown := Vector2(p.x - f.from.x, p.z - f.from.z).length()
+	var lg := minf((1.4 if f.strong else 0.68) if sling else (3.4 if f.strong else 2.6), flown)
+	var w := (0.30 if f.strong else 0.17) if sling else (0.36 if f.strong else 0.28)
+	tail.visible = lg > 0.15
+	if tail.visible:
+		var head := p - d * (0.12 if sling else 0.55) - Vector3.UP * (0.0 if sling else 0.12)
+		tail.transform = Transform3D(Basis(side * w, -d * lg, side.cross(-d) * w), head - d * lg * 0.5)
+	root.visible = true
+
+func sao(p: Vector3, r: float, dir: Vector3) -> void:  # sao trúng đứng yên đủ 6 khung, kèm một nêm chỉ về phía đòn tới
+	var slot: Dictionary = {}
+	for q in _saos:
+		if q.left <= 0.0: slot = q; break
+	if slot.is_empty():
+		if _saos.size() >= 6: slot = _saos[0]; _saos.push_back(_saos.pop_front())
+		else:
+			var src: MeshInstance3D = world.vfx._stars[0]
+			slot = {"left": 0.0, "o": []}
+			for i in 2:
+				var m := ShaderMaterial.new(); m.shader = (src.material_override as ShaderMaterial).shader; m.render_priority = 2 + i
+				m.set_shader_parameter("a", EDGE if i == 0 else AMBER); m.set_shader_parameter("core", EDGE if i == 0 else IVORY)
+				var o := MeshInstance3D.new(); o.mesh = src.mesh; o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.visible = false; add_child(o); slot.o.append(o)
+			var nem := Node3D.new(); add_child(nem); var cone := CylinderMesh.new(); cone.top_radius = 0.0; cone.bottom_radius = 0.5; cone.height = 1.0; cone.radial_segments = 6; cone.rings = 1
+			_part(nem, cone, EDGE, true, Vector3.ZERO, Vector3(1.6, 1.08, 1.6)); _part(nem, cone, IVORY, false, Vector3.ZERO, Vector3.ONE); slot["nem"] = nem
+			_saos.append(slot)
+	var seed_ := randf() * 0.5 - 0.25
+	for i in 2:
+		var o: MeshInstance3D = slot.o[i]; var k := r * (1.32 if i == 0 else 1.0)
+		o.global_position = p; o.scale = Vector3(k, k, k); o.visible = true; o.reset_physics_interpolation()
+		var m: ShaderMaterial = o.material_override; m.set_shader_parameter("seed", seed_); m.set_shader_parameter("t", 0.25)
+	slot.left = STAR_HOLD + STAR_FADE
+	var n: Node3D = slot.nem; var side := dir.cross(Vector3.UP).normalized(); var lg := r * 2.4; var w := r * 0.46  # gốc to ở chỗ chạm, đuôi nhọn về phía người ném
+	n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	n.global_transform = Transform3D(Basis(side * w, -dir * lg, side.cross(-dir) * w), p - dir * (r * 0.3 + lg * 0.5)); n.visible = true
+
+## Dải báo lao mà đường lao đâm vào đá, vách: viền vàng (chỉ là hình), gợi ý dụ nó húc vào đó.
+func charge_hint(e: Enemy) -> void:
+	var l := float(e.def.charge_len); var from := e.global_position + Vector3.UP * 0.7
+	var ray := PhysicsRayQueryParameters3D.create(from, from + e._dir * l, 1)
+	var hit_ := world.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit_.is_empty() or not hit_.collider is StaticBody3D: return
+	_hint_show(e, e.global_position, e._dir, maxf(1.0, from.distance_to(hit_.position) - 0.6), float(e.def.charge_w))
+
+func _hint_show(e: Enemy, p: Vector3, dir: Vector3, l: float, w: float) -> void:
+	var slot: Dictionary = {}
+	for q in _hints:
+		if not (q.o as Node3D).visible: slot = q; break
+	if slot.is_empty():
+		var root := Node3D.new(); root.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF; add_child(root)
+		var box := BoxMesh.new(); box.size = Vector3.ONE
+		for i in 10: _part(root, box, GOLD if i % 2 == 0 else EDGE, false, Vector3.ZERO, Vector3.ONE)
+		slot = {"o": root, "e": null}; _hints.append(slot)
+	var root2: Node3D = slot.o; slot.e = e; slot["live"] = e != null
+	# hai cạnh bên, cạnh cuối và hai vạch chụm ở chỗ đâm; lớp sẫm nằm dưới, rộng hơn một chút
+	var segs := [[Vector3(-w * 0.5, 0, 0), Vector3(-w * 0.5, 0, l)], [Vector3(w * 0.5, 0, 0), Vector3(w * 0.5, 0, l)], [Vector3(-w * 0.5, 0, l), Vector3(w * 0.5, 0, l)], [Vector3(-w * 0.85, 0, l - 0.7), Vector3(-w * 0.5, 0, l)], [Vector3(w * 0.85, 0, l - 0.7), Vector3(w * 0.5, 0, l)]]
+	for i in 5:
+		var a: Vector3 = segs[i][0]; var b: Vector3 = segs[i][1]; var v := b - a; var y := Basis(Vector3.UP, atan2(v.x, v.z))
+		for k in 2:
+			var o: MeshInstance3D = root2.get_child(i * 2 + k)
+			o.transform = Transform3D(y * Basis.from_scale(Vector3(0.17 if k == 0 else 0.29, 0.03, v.length() + (0.1 if k == 0 else 0.22))), (a + b) * 0.5 + Vector3.UP * (0.02 if k == 0 else 0.0))
+	root2.global_transform = Transform3D(Basis(Vector3.UP, atan2(dir.x, dir.z)), Vector3(p.x, 0.085, p.z)); root2.visible = true
+
+func _run_marks(dt: float) -> void:
+	for q in _saos:
+		if q.left <= 0.0: continue
+		q.left -= dt
+		for o: MeshInstance3D in q.o:
+			if q.left <= 0.0: o.visible = false; (q.nem as Node3D).visible = false
+			else: (o.material_override as ShaderMaterial).set_shader_parameter("t", 0.25 + 0.75 * clampf(1.0 - q.left / STAR_FADE, 0.0, 1.0))
+	for q in _hints:
+		if (q.o as Node3D).visible and q.live and (not is_instance_valid(q.e) or (q.e as Enemy).state != Enemy.St.WINDUP): (q.o as Node3D).visible = false
+
+func warm(p: Vector3) -> void:  # vẽ thử một lần dưới mặt đất cho trình duyệt dịch xong shader
+	var b := _bolt_slot(); _bolt_move({"bolt": b, "id": "sling", "strong": true, "from": p + Vector3.LEFT * 3.0, "dir": Vector3.RIGHT}, p, 0.1)
+	sao(p, 1.0, Vector3.BACK); _hint_show(null, p, Vector3.BACK, 2.0, 1.0)
+	var tw := create_tween(); tw.tween_interval(1.0); tw.tween_callback(func() -> void: b.visible = false; _hints[0].o.visible = false)
+
 func ready_fx() -> FxReady:
 	if _ready_node == null: _ready_node = FxReady.new(); _ready_node.world = world; add_child(_ready_node)
 	return _ready_node
@@ -159,17 +280,16 @@ func _find(f: Dictionary) -> void:  # Combat gọi trước hay sau lúc phóng 
 		if q.active and not q.from_enemy and not q.ally and q.weapon == f.id and q._t < 0.6 and q._a.distance_to(f.from) < 1.2:
 			f.q = q; f.fid = q.id; f.was = q.global_position
 			var m := 1.45
-			if f.id == "sling": m = 2.4 if f.strong else 2.1  # phát mạnh đã to sẵn 1,6 lần trong fire()
-			elif f.id == "spear": m = 1.6 if f.strong else 1.3
+			if f.id == "spear": m = 1.9 if f.strong else 1.56  # chỉ là hình
 			elif f.strong: m = 2.3
+			if f.id == "sling" or f.id == "spear":
+				f["bolt"] = _bolt_slot()
+				if f.id == "sling" and f.bolt != null:  # viên sỏi do lớp này tự vẽ
+					for o: Node3D in q._models.values(): o.visible = false
+					return
 			for o: Node3D in q._models.values():
 				if not o.visible: continue
 				o.scale *= m
-				if f.id == "sling":  # đá sẫm hơn nền đất: viên sỏi đặc và rõ giữa bầy
-					for mi: MeshInstance3D in o.find_children("*", "MeshInstance3D", true, false):
-						for i in mi.mesh.get_surface_count():
-							var sm := mi.get_active_material(i) as ShaderMaterial
-							if sm: sm.set_shader_parameter("tint", Color(0.66, 0.56, 0.50))
 			return
 
 func _run_shots(dt: float) -> void:
@@ -183,21 +303,18 @@ func _run_shots(dt: float) -> void:
 				continue
 		var q: Projectile = f.q
 		if not q.active or q.id != f.fid:
+			if f.get("bolt") != null: (f.bolt as Node3D).visible = false
 			if f.id == "spear" and Time.get_ticks_msec() - _pinned_ms > 120:  # trượt: cắm xuống đất, "phập"
 				stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong); snd("chat_go", 0.5, 0.75)
 			continue
 		var p := q.global_position; var d: Vector3 = p - f.was
+		if f.get("bolt") != null: _bolt_move(f, q.get_global_transform_interpolated().origin, dt)
 		if d.length() > 0.02:
-			var side := d.cross(Vector3.UP).normalized()
-			if f.id == "sling":  # đuôi ngắn và đậm, tắt nhanh; bóng đậm trên đất cho thấy viên sỏi đang ở đâu
-				if f.strong: world.vfx.trail(f.was, p, Color(AMBER, 0.6), 0.30, 0.10)
-				world.vfx.trail(f.was, p, Color(IVORY, 0.95), 0.12 if f.strong else 0.09, 0.09)
-				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.42 if f.strong else 0.26, 0.05, Color(0.12, 0.08, 0.05, 0.55))
+			if f.id == "sling":  # bóng đậm trên đất cho thấy viên sỏi đang ở đâu
+				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.42 if f.strong else 0.24, 0.05, Color(0.12, 0.08, 0.05, 0.55))
 				if f.strong: dust(p - d * 0.5, Vector3.ZERO, 0.4, 0.28, Color(DUST, 0.6))
-			elif f.id == "spear":  # lưỡi dao: một sống ngà rất mảnh và dài, hai mép mờ
-				world.vfx.trail(f.was, p, Color(IVORY, 1.0), 0.13, 0.30); world.vfx.trail(f.was, p, Color(f.tint, 0.45), 0.30, 0.20)
-				for s: float in [-1.0, 1.0]: world.vfx.trail(f.was + side * s * 0.22, p + side * s * 0.22, Color(IVORY, 0.35), 0.03, 0.16 if not f.strong else 0.30)
-				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.3, 0.05, Color(0.12, 0.08, 0.05, 0.45))
+			elif f.id == "spear":
+				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.34, 0.05, Color(0.12, 0.08, 0.05, 0.45))
 			elif f.strong:
 				world.vfx.trail(f.was, p, Color(AMBER, 0.5), 0.30); world.vfx.trail(f.was, p, Color(IVORY, 0.9), 0.12)
 		f.was = p; keep.append(f)
@@ -258,20 +375,21 @@ func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: boo
 		chips(at, d, 9 if strong else 3, 5.0, 0.23, 0.8, STONE); puff(at - Vector3.UP * 0.2, 4, 2.2, 0.2, 0.18, Color(DUST, 0.8))
 		e.freeze(0.06 if strong else 0.035, d, 0.15)
 
-## Ná, nảy và giòn: sao ngà bốn cánh, đá vụn văng tiếp theo hướng bắn, viên sỏi nảy bổng lên.
+## Ná, nảy và giòn: sao bốn cánh đứng ở MẶT TRƯỚC con vật, mảnh sỏi dội ngược về phía người bắn, thân bẹp theo hướng đòn.
 func _hit_sling(e: Enemy, at: Vector3, ground: Vector3, d: Vector3, strong: bool, crit: bool) -> void:
 	if not strong and Time.get_ticks_msec() - _big_ms < 330: snd("da_trung_nguoi", 0.5, 1.22); return
-	var top := Vector3(at.x, e.mid * 1.7 + 0.2, at.z)  # nhô khỏi lưng con vật, không bị thân che
-	world.vfx.flash(top, (1.6 if strong else (1.25 if crit else 1.0)), AMBER, 0.15 if strong else 0.11, IVORY)  # hình chính: sao bốn cánh lõi ngà viền hổ phách
+	var r := float(e.def.radius)
+	var front := Vector3(e.global_position.x, e.mid * 0.8 + 0.2, e.global_position.z) - d * r * 1.15
+	var guc: bool = e.health.dead and not big(e)  # cú hạ gục quái nhỏ không loé sao, không dội sỏi: "gục" khác hẳn "trúng"
+	if not guc: sao(front, 1.35 if strong else (1.0 if crit else 0.78), d)
+	e.squash(d)
 	if strong:  # đòn mạnh khác HÌNH: bốn tia quạt phóng tiếp theo hướng bắn
 		for a: float in [-0.5, -0.17, 0.17, 0.5]:
 			var go := d.rotated(Vector3.UP, a); world.vfx.line(at + go * 1.1, go * 5.0, 1.7, 0.13, 0.15, Color(IVORY, 0.95))
-	chips(top, d, 12 if strong else 5, 6.5 if strong else 5.5, 0.34 if strong else 0.25, 1.5 if strong else 0.75, DARK_STONE, 0.28)  # đá vụn văng tiếp theo hướng bắn
-	if _bud >= 1.0:  # viên sỏi nảy bổng ra: một viên to, thấy rõ đường cong; tính chung trần mảnh đá
-		_bud -= 1.0; var side := d.cross(Vector3.UP) * randf_range(-1.0, 1.0)
-		world.vfx._gem([at, -d * 1.6 + side * 2.0 + Vector3.UP * 6.0, Vector3(0.26, 0.22, 0.24) * (1.6 if strong else 1.0), 0.55, 0.55, STONE.lightened(0.25).srgb_to_linear(), world.vfx._rv().normalized(), 0.0, true])
+	if strong: chips(front, d, 12, 6.5, 0.34, 1.5, DARK_STONE, 0.28)  # phát mạnh: đá văng tiếp theo hướng bắn
+	elif not guc: chips(front - d * 0.55, -d, 4, 7.5, 0.30, 0.7, PEBBLE, 0.7)  # mảnh sỏi dội ngược
 	snd("da_trung_nguoi", 0.8, 1.22); snd("dap_da", 0.5, 1.75)
-	e.freeze(0.067 if strong else (0.033 if crit else 0.0), d, 0.55 if strong else 0.28)  # Ná thường không khựng: nhịp giòn, quái chỉ giật
+	if strong or crit: e.freeze(0.067 if strong else 0.033, d, 0.55 if strong else 0.0)  # Ná thường không khựng: nhịp giòn, quái bẹp rồi bật
 	if strong:  # đòn đà chạy: thêm đúng một hình, vòng bụi đá nổ quanh chân; tiếng trầm
 		scar(ground, 2.1, Color(DUST, 0.95), 0.0, 0.36)
 		for i in 14:
@@ -394,14 +512,25 @@ func death(e: Enemy) -> void:  # khoảnh khắc gục: đứng hình, loé ngà
 	var p := e.global_position + Vector3.UP * e.mid; var r := float(e.def.radius)
 	if e.has_meta("fx_armor") and is_instance_valid(e.get_meta("fx_armor")): (e.get_meta("fx_armor") as Node3D).visible = false  # xác không còn vành khiên
 	if e.def.get("boss", false): scar(e.global_position, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 1.1); return
-	var to := big(e)
-	e.freeze(0.20 if to else 0.05, Vector3.BACK)
-	world.vfx.flash(p, 2.0 if to else 1.1 + r * 0.4, AMBER, 0.26 if to else 0.13, IVORY); world.vfx.ring(Vector3(p.x, 0.05, p.z), r * (4.0 if to else 2.4), Color(IVORY, 0.8), false, 0.34 if to else 0.22)
-	if to: snd("dap_da", 1.0, 0.5); snd("bom_no", 0.6, 0.6); snd("da_roi", 1.0, 0.5); Audio.buzz(45); shake(0.24); kick(Vector3.BACK, 0.26)
-	else: snd("dap_da", 0.6, 0.9)
+	if not big(e): e.freeze(0.05, e._back_dir); return  # quái nhỏ: khựng 3 khung, không sao, không vòng; hết khựng thì burst()
+	e.freeze(0.20, Vector3.BACK)
+	world.vfx.flash(p, 2.0, AMBER, 0.26, IVORY); world.vfx.ring(Vector3(p.x, 0.05, p.z), r * 4.0, Color(IVORY, 0.8), false, 0.34)
+	snd("dap_da", 1.0, 0.5); snd("bom_no", 0.6, 0.6); snd("da_roi", 1.0, 0.5); Audio.buzz(45); shake(0.24); kick(Vector3.BACK, 0.26)
+
+func burst(e: Enemy) -> void:  # quái nhỏ bật đi: phụt một chùm xương và đất MỘT hướng, một tiếng "bụp"
+	var d := e._fling.normalized() if e._fling.length() > 0.1 else e._back_dir
+	var p := e.global_position + Vector3.UP * e.mid; var side := d.cross(Vector3.UP)
+	_bud = minf(CHIP_CAP, _bud + 11.0)
+	var ra := p + Vector3.UP * e.mid * 0.8 + d * float(e.def.radius)  # phụt ra từ phía trước hướng văng, cao hơn lưng: không bị thân che
+	chips(ra, d, 6, 8.0, 0.44, 0.9, BONE, 0.4); chips(ra, d, 5, 6.5, 0.32, 0.8, SOIL, 0.5)
+	for i in 10: dust(ra, d * randf_range(6.0, 13.0) + side * randf_range(-3.0, 3.0) + Vector3.UP * randf_range(0.0, 1.6), randf_range(0.6, 0.95), randf_range(0.3, 0.45), Color((DUST if i % 2 == 0 else SOIL).lightened(0.18), 0.95))
+	e._fling *= 1.7  # bay khoảng một thân
+	snd("bom_no", 0.55, 1.75)
 
 func shatter(e: Enemy) -> void:  # xác chạm đất: vỡ thành cụm bụi, mảnh đá và xương nảy ra
 	var p := e.global_position; var r := float(e.def.radius); var to := big(e); var n := 22 if to else 11
+	if not to:  # đã phụt mảnh lúc bật đi: chỗ rơi chỉ còn chút bụi và vệt đất
+		puff(p + Vector3.UP * 0.15, 5, 2.0, 0.22, 0.25, Color(DUST, 0.8)); scar(p, r * 1.4, Color(0.55, 0.43, 0.32, 0.6), 5.0, 0.8); return
 	_bud = CHIP_CAP if to else minf(CHIP_CAP, _bud + 14.0)
 	var huong := Vector3.ZERO if to else e._back_dir  # quái nhỏ: phụt một hướng theo đòn vừa hạ nó; lợn to: vỡ tứ phía
 	chips(p + Vector3.UP * 0.4, huong, 14 if to else 6, 8.0 if to else 4.5, 0.40 if to else 0.26, 2.0 if to else 1.1, BONE); chips(p + Vector3.UP * 0.25, Vector3.ZERO, 12 if to else 7, 6.5 if to else 5.5, 0.22 if to else 0.18, 1.5 if to else 1.0, DARK_STONE)
@@ -498,7 +627,7 @@ func trait_mark(id: String, p: Vector3) -> void:
 		_: scar(g, 1.0, Color(IVORY, 0.8), 0.0, 0.35)
 
 func _process(dt: float) -> void:
-	_run_kick(dt); _run_dust(dt)
+	_run_kick(dt); _run_dust(dt); _run_marks(dt)
 	_bud = minf(CHIP_CAP, _bud + CHIP_RATE * dt)
 	for e in world.enemies: Juice.calm(e)  # cả con bị văng lây cũng chớp nhẹ; gọi lại thì về ngay
 	if not _fly.is_empty(): _run_shots(dt)

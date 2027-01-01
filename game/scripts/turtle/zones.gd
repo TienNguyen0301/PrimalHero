@@ -26,9 +26,11 @@ static func house(parent: Node3D, id: String, level: int, p: Vector3, yaw: float
 # ---------------- rừng săn ----------------
 const FLAT := ["env_boulder_moss", "env_crystal_rock", "env_rock_wall", "env_rock_small", "env_hollow_log", "env_monolith", "env_tree_canopy_a", "env_tree_canopy_b", "env_tree_fern"]
 var _wild: bool = false
+var dull: Color = Color.WHITE  # đất săn dựng cảnh: đồ nền trầm hẳn để cây, mỏ lấy được nổi lên
 func _tone(id: String) -> Color:  # cây đá chỉ để ngắm thì trầm xuống, nhường mắt cho thứ khai thác được
 	var c := super(id)
-	return c * (Color(0.80, 0.82, 0.86) if id.contains("tree") else Color(0.66, 0.67, 0.72)) if _wild and id in FLAT else c
+	if _wild and id in FLAT: return c * (Color(0.80, 0.82, 0.86) if id.contains("tree") else Color(0.66, 0.67, 0.72)) * dull
+	return c * dull if _wild and (id.contains("fern") or id.contains("grass")) else c
 func put(id: String, p: Vector3, yaw: float = 0.0, sc: float = 1.0, col: float = 0.0, shadow: bool = true, fade: bool = false) -> Node3D:
 	var n := super(id, p, yaw, sc, col, shadow, fade)
 	if _wild and id in FLAT:
@@ -44,6 +46,8 @@ func hunt(day: Dictionary) -> void:
 	for k: String in ["leaf", "rock"]:
 		if th.has(k): tone[k] = Color(th[k][0], th[k][1], th[k][2])
 	var ter: Terrain = Terrain.new() if day.has("blocks") and B4x.on("terrain") else null
+	var canh: CanhNgay1 = null  # đất săn có dựng cảnh riêng (ngày 1): mặt đất, lối, mốc, đồ trang trí do canh_*.gd lo
+	if ter and day.has("canh"): canh = CanhNgay1.new(); canh.prepare(w as TurtleWorld, self, day.canh)
 	if ter: ter.reserve(self, day.blocks)  # chừa chỗ cho vách, suối trước khi rải mỏ, bụi, cỏ
 	var blobs: Array = []
 	for c: Dictionary in day.clusters:
@@ -56,7 +60,8 @@ func hunt(day: Dictionary) -> void:
 	if not pl.is_empty():
 		keep(v3(pl.pos), 2.5)  # chừa chỗ cho mục tiêu (lồng, mỏ mạch, rương, đầu đàn) và dấu chân, mỏ nhỏ rải thêm không mọc đè lên
 		for q: Array in pl.get("steps", []): keep(v3(q), 1.0)
-	ground(62.0, blobs)
+	if canh: canh.ground()
+	else: ground(62.0, blobs)
 	if th.get("river", false) and not day.has("blocks"): _river(day)
 	if ter: ter.build(w as TurtleWorld, self, day.blocks); (w as TurtleWorld).terrain = ter
 	_ns = day.nodes + _more(day)
@@ -65,6 +70,7 @@ func hunt(day: Dictionary) -> void:
 		var lk: Array = th.get("leaf" if q[0] == "wood" else "rock", [0.80, 1.0, 0.74] if q[0] == "wood" else [1, 1, 1]); n.tint = Color.WHITE.lerp(Color(lk[0], lk[1], lk[2]), 0.65 if q[0] == "wood" else 0.25)
 		(w as TurtleWorld).add_node(q[0], n, Tribe.node_n(day, q[0], float(q[3])) if i < day.nodes.size() else Tribe.few_n(day, q[0], float(q[3])))
 	_work()
+	if canh: canh.build(); return
 	if cave: _cave(day); return
 	if th.get("kit", "") == "fire": _fire(day); return
 	_hedge(["env_bush_berries", "env_fern_cluster", "env_bush_berries"], 2.3, 1.35, 1.9, 0.0)

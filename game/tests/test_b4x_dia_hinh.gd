@@ -1,11 +1,12 @@
 extends "res://tests/b4x_level.gd"
 ## Địa hình ba ngày đầu: đích nào cũng tới được ở mọi trạng thái cầu/tường, không gì sinh trong khối, giới hạn node và khối.
-const HARD := ["cliff", "wall", "water", "boulder", "log"]
+const HARD := ["cliff", "wall", "water", "boulder", "log", "gate", "rocks"]
 
 func _ready() -> void:
 	bat_dau("b4x_dia_hinh")
 	for d in [1, 2, 3]: await _ngay(d)
 	await _va_cham()
+	await _ngay_mot()
 	het("B4X_DIA_HINH")
 
 func _ngay(d: int) -> void:
@@ -13,6 +14,7 @@ func _ngay(d: int) -> void:
 	ok(tw.story != null and tw.terrain != null, "ngày %d: có chuyện và địa hình" % d)
 	var so := tw.terrain.blocks.filter(func(o: Dictionary) -> bool: return o.type in HARD).size()
 	ok(so >= 1 and so <= 20, "ngày %d: %d khối chắn (tối đa 20)" % [d, so])
+	if d == 1: for q: Vector2 in [Vector2(22, 27), Vector2(12, 18), Vector2(5, 13), Vector2(-1, 4)]: ok(not tw.terrain.inside(Vector3(q.x, 0, q.y), 0.6), "chỗ trong hợp đồng %s không nằm trong khối" % q)
 	var nn := dem_node(tw.hunt)
 	ok(nn < 700, "ngày %d: %d node dưới đất (< 700)" % [d, nn])
 	var nha := tw.player.global_position
@@ -37,9 +39,9 @@ func _ngay(d: int) -> void:
 	for o: Dictionary in tw.terrain.blocks.duplicate():
 		if o.type == "wall": tw.terrain.break_wall(o.id)
 		elif o.type == "log": tw.terrain.drop_log(o.id)
-		elif o.id == "boulder": tw.terrain.split(o.id)
+		elif o.id == "boulder": ok(tw.terrain.hit_boulder(o.id) == 1 and not tw.terrain.find(o.id).is_empty(), "cú húc đầu: đá nứt, còn đứng"); await sec(0.5); ok(tw.terrain.hit_boulder(o.id) == 2, "cú thứ hai: đá vỡ")
 	await sec(1.2)
-	if d == 1: dich.append(["mảnh ấm", Vector3(-4, 0, 0)]); ok(tw.terrain.find("boulder").is_empty() and not tw.terrain.inside(Vector3(-4, 0, 0), 0.6), "đá nứt đôi: giữa hai nửa đứng được")
+	if d == 1: dich.append(["cục lửa", Vector3(-6, 0, 0)]); ok(tw.terrain.find("boulder").is_empty() and tw.terrain.find("chan_tat").is_empty() and not tw.terrain.inside(Vector3(-6, 0, 0), 0.6) and tw.terrain.hit_boulder("boulder") == 0, "đá vỡ tung: giữa sân đứng được, đống đá chặn đường tắt cũng mở")
 	if d == 2: dich.append(["mỏ trong hốc", Vector3(-23, 0, -14.3)])
 	_toi(d, "sau khi vỡ/đổ", nha, dich)
 	_rong(d, "sau khi vỡ/đổ", nha)
@@ -61,7 +63,7 @@ func _rong(d: int, tt: String, tu: Vector3) -> void:  # lối ≥ 3,5 m: phình 
 		for i in range(-62, 98):
 			for j in range(-62, 98):
 				if tw.terrain.dist(o, Vector3(i * c, 0, j * c)) < 1.7: g.set_point_solid(Vector2i(i, j))
-	var chinh: Dictionary = {1: [Vector3(23, 0, 24), Vector3(7, 0, 7), Vector3(-4, 0, 4)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14), Vector3(-7, 0, -20), Vector3(-22, 0, -24)]}
+	var chinh: Dictionary = {1: [Vector3(22, 0, 27), Vector3(13, 0, 19), Vector3(4, 0, 11), Vector3(-1, 0, 4)], 2: [Vector3(17, 0, 15), Vector3(-6, 0, 2), Vector3(-13.7, 0, -12), Vector3(-6, 0, -24)], 3: [Vector3(2, 0, 9), Vector3(25.5, 0, 6), Vector3(25.5, 0, -6), Vector3(6, 0, -14), Vector3(-7, 0, -20), Vector3(-22, 0, -24)]}
 	var hong: Array = []
 	for q: Vector3 in chinh[d]:
 		var a := Vector2i(roundi(tu.x / c), roundi(tu.z / c)); var b := Vector2i(roundi(q.x / c), roundi(q.z / c))
@@ -98,3 +100,45 @@ func _va_cham() -> void:
 	tw.terrain.drop_log("log"); await sec(1.2)
 	q = await _di(Vector3(2, 0, 5), Vector2(0, -1), 2.0)
 	ok(q.z < -2.5, "cầu hạ thì đi qua được (z=%.1f)" % q.z)
+
+func _dai(a: Vector3, b: Vector3) -> float:  # độ dài đường tìm được, vô cực nếu không tới
+	var r := tw.guide.path(a, b)
+	if r.is_empty() or r[-1].distance_to(b) > 2.6: return INF
+	var s := 0.0
+	for i in r.size() - 1: s += r[i].distance_to(r[i + 1])
+	return s
+func _ho(l: Array, r: float) -> Array:  # các điểm dọc đường có vật chặn gần hơn r mét
+	var o: Array = []; var pts := PackedVector2Array()
+	for a: Array in l: pts.append(Vector2(a[0], a[1]))
+	for q: Array in CanhNgay1.along(pts, 0.6, 1.0):
+		var p := Vector3(q[0].x, 0, q[0].y)
+		if p.x > 31.0 or p.distance_to(Vector3(-6, 0, 0)) < 4.5 or p.distance_to(Vector3(23, 0, 17.5)) < 2.0: continue  # cuối đường là mốc: Đá Lửa, gò đá
+		for s: Array in tw.solids:
+			var d: Vector3 = p - (s[0] as Vector3); d.y = 0.0; var k := 0.0
+			if s[1].z == 0.0: k = d.length() - s[1].x * 0.5
+			else: d = d.rotated(Vector3.UP, -float(s[2])); k = Vector2(maxf(0.0, absf(d.x) - s[1].x * 0.5), maxf(0.0, absf(d.z) - s[1].z * 0.5)).length()
+			if k < r: o.append([snappedf(p.x, 0.1), snappedf(p.z, 0.1), s[0]]); break
+	return o
+
+func _ngay_mot() -> void:  # đất săn ngày 1 dựng cảnh riêng
+	await ngay(1)
+	var c: Dictionary = tw.def.canh
+	ok(float(tw.def.halt_z) == 6.0, "rùa dừng ở z = 6")
+	ok(_ho(c.main, 1.7).is_empty(), "đường chính thông rộng từ 3,4 m, không vật chặn lấn vào %s" % [_ho(c.main, 1.7).slice(0, 4)])
+	for l: Array in c.side: ok(_ho(l.slice(0, l.size()), 0.7).filter(func(q: Array) -> bool: return Vector2(q[0] - l[-1][0], q[1] - l[-1][1]).length() > 3.5).is_empty(), "đường phụ đi được %s" % [_ho(l, 0.7).slice(0, 4)])
+	var dong := _dai(Vector3(-2, 0, 3.5), Vector3(12, 0, 5))
+	ok(dong > 22.0, "chưa vỡ đá: đường tắt bị chặn, phải đi vòng (%.0f m)" % dong)
+	tw.terrain.shatter("boulder"); tw.terrain.shatter("boulder"); await sec(1.2)
+	var mo := _dai(Vector3(-2, 0, 3.5), Vector3(12, 0, 5))
+	ok(mo < 17.0, "vỡ đá: đường tắt mở (%.0f m)" % mo)
+	ok(_ho(c.tat, 1.2).is_empty(), "đường tắt thông %s" % [_ho(c.tat, 1.2).slice(0, 4)])
+	tw.shell.position.z = 6.0; tw.shell.reset_physics_interpolation(); await sec(0.2)
+	ok(_dai(Vector3(34, 0, 16), tw.shell.tail()) < 30.0, "từ cuối đường tắt tới đuôi rùa được %s" % tw.shell.tail())
+	await ngay(1)
+	var go: CanhGo = tw.story.terrain.root.find_children("*", "", true, false).filter(func(q: Node) -> bool: return q is CanhGo)[0]
+	ok(not go.awake and not tw._special.has("chest"), "gò đá đang ngủ, chưa thấy rương")
+	await dat(Vector3(21.5, 0, 21.5)); await sec(7.0)
+	ok(go.awake and tw._special.has("chest") and go.position.distance_to(go.at) > 3.0, "tới gần thì gò đứng dậy bỏ đi, lộ rương")
+	var truoc := tw.bag_n()
+	await dat(go.at + Vector3(-1.2, 0, 0.6)); await sec(2.5)
+	ok(not tw._special.has("chest"), "tới nơi thì mở được rương (túi %d → %d)" % [truoc, tw.bag_n()])

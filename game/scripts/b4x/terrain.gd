@@ -2,21 +2,25 @@ class_name Terrain
 extends RefCounted
 ## Khối chắn khai trong story.json "map.blocks" (chủ: Level). Đất vẫn phẳng: vách, tường, nước chỉ là hình + khối chặn.
 ## Loại có khối chặn: cliff, perch (vách liền, chặn cả đạn), wall (tường nứt phá được), water (nước sâu, lớp 16: chặn đi, không chặn đạn), boulder, log.
+## gate: đống đá lấp đường tắt, tự mở khi khối "open_with" vỡ. boulder có "look": "da_lua" là mốc Đá Lửa của ngày 1.
 ## Loại chỉ để nhìn: stream, ford, step (nền bậc trên), posts (cọc cầu gãy).
 const WATER := 16          # lớp va chạm của nước sâu; hero và quái trên đất săn thêm bit này vào mask
 const DROP := 0.9          # giây thân gỗ đổ
+const CHAR := Color(0.50, 0.38, 0.36)  # đá bị lửa ám
+signal blasted(id: String, p: Vector3)  # tảng đá mốc vừa vỡ tung: cảnh dựng quanh nó (khói, đuốc) đổi theo
 var tw: TurtleWorld
 var root: Node3D
 var blocks: Array = []     # mỗi khối chặn: {type, id, solid: Array, body, node, def}
 var _cliffs: SurfaceTool
 var _tops: SurfaceTool
 var _rocks: Array = []
+var _line_rocks: Array = []
 var _rng := RandomNumberGenerator.new()
 
 static var _mats: Dictionary = {}
 
 static func _v(a: Array) -> Vector3: return Vector3(float(a[0]), 0, float(a[1]))
-static func solid_type(t: String) -> bool: return t in ["cliff", "perch", "wall", "water", "boulder", "log"]
+static func solid_type(t: String) -> bool: return t in ["cliff", "perch", "wall", "water", "boulder", "log", "gate", "rocks"]
 
 ## Chừa chỗ trước khi rải bụi, cỏ, mỏ: không để gì mọc đè lên vách, suối.
 func reserve(z: ZoneBuilder, list: Array) -> void:
@@ -43,10 +47,14 @@ func build(t: TurtleWorld, z: TurtleZones, list: Array) -> void:
 			"log": _log(q)
 			"step": _step(q)
 			"posts": _posts(q)
+			"gate": _gate(q)
+			"rocks": _rock_line(q)
 	if made:
 		_cliffs.generate_normals(); _tops.generate_normals()
 		_mesh(root, _cliffs.commit(), _mat("cliff"), true); _mesh(root, _tops.commit(), _mat("moss"), false)
 	if not _rocks.is_empty(): z.mass("env_rock_wall", _rocks, false)
+	if not _line_rocks.is_empty(): z.mass("env_rock_wall", _line_rocks, false)
+	_line_rocks = []
 	_cliffs = null; _tops = null; _rocks = []
 
 # ---------------- khối chặn ----------------
@@ -148,14 +156,104 @@ func _deck(p: Vector3, dir: Vector3, len_: float) -> void:  # thân thứ ba và
 		var b := _box(root, _mat("wood_end" if i % 3 else "wall"), Vector3(2.7 + (0.25 if i % 2 else 0.0), 0.1, 0.46), p + dir * (0.45 + i * 0.6) + Vector3.UP * 0.14, yaw + _rng.randf_range(-0.07, 0.07), _rng.randf_range(-0.03, 0.03), true)
 		b.scale = Vector3(0.01, 1, 1); var t := b.create_tween(); t.tween_interval(i * 0.03); t.tween_property(b, "scale", Vector3.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-func shatter(id: String) -> void:  # tảng đá lớn nứt toác (hụt ba lần): vẫn đứng đó, chỉ văng mảnh cho thấy
+## Một cú húc vào tảng đá mốc. Trả 1: nứt thêm, rung, vụn rơi; 2: vỡ (tự gọi shatter); 0: đã vỡ rồi, hoặc hai cú sát nhau tính một.
+func hit_boulder(id: String) -> int:
 	var o := find(id)
-	if o.is_empty(): return
-	var c: Vector3 = o.solid[0]; tw.vfx.burst(c + Vector3.UP, Color("#8d8a8e"), 30, 7.0); tw.vfx.burst(c + Vector3.UP * 0.4, Color("#e8dcc4"), 14, 4.0); tw.shake(0.35); Audio.sfx("vo_da", 1.0)
+	if o.is_empty() or o.type != "boulder": return 0
+	var now := Engine.get_physics_frames()
+	if now - int(o.get("hit_at", -999)) < 20: return 0
+	o["hit_at"] = now; o["hits"] = int(o.get("hits", 0)) + 1
+	if int(o.hits) >= int(o.def.get("hits", 2)): shatter(id); return 2
+	var c: Vector3 = o.solid[0]; var node: Node3D = o.node
+	if node:
+		var t := node.create_tween()
+		for d: float in [0.24, -0.18, 0.12, -0.07, 0.0]: t.tween_property(node, "position", c + Vector3(d, 0, 0), 0.05)
+		if node.has_method("crack"): node.call("crack")
+	tw.vfx.burst(c + Vector3(0, 2.6, 1.6), Color("#ffb048"), 22, 6.0); tw.vfx.burst(c + Vector3(0, 1.0, 2.6), Color("#8d8a8e"), 18, 5.0); tw.vfx.rocks(c + Vector3(0, 2.4, 1.4), Color("#6a5550"), 10, 5.5, 0.9); tw.vfx.dust(c + Vector3(0, 0, 2.4), 2.2, 2)
+	tw.shake(0.35); Audio.sfx("vo_da", 1.0); Audio.buzz(30)
+	return 1
+
+## Vỡ tung: mảnh to bay ra nằm lại hai bên (mỗi mảnh vẫn chặn), khối chặn đường tắt ("open_with" trỏ tới id này) mở theo, lưới tìm đường tính lại.
+## Gọi lại khi đã vỡ thì không làm gì.
+func shatter(id: String) -> void:
+	var o := find(id)
+	if o.is_empty() or o.type != "boulder": return
+	var c: Vector3 = o.solid[0]; var def: Dictionary = o.def
+	if o.node: o.node.queue_free()
+	_remove(o)
+	var i := 0
+	for m: Array in def.get("chunks", []):  # [x, z, cỡ]
+		var to := Vector3(float(m[0]), 0, float(m[1])); var sc := float(m[2]); var chunk := Node3D.new(); root.add_child(chunk); chunk.position = to
+		var n: Node3D = Data.model("env", "env_boulder_moss" if i % 2 == 0 else "env_lava_wall").instantiate(); chunk.add_child(n); n.scale = Vector3.ONE * sc; n.rotation.y = i * 2.3; Toon.apply(n, false, 0.8, true, CHAR if i % 2 == 0 else Color(0.92, 0.80, 0.78))
+		_fly(n, c + Vector3(0, 2.0, 0) - to, i * 0.02)
+		_add({"type": "boulder", "id": "manh"}, to, Vector3(sc * 1.1, 2.5, 0), 0.0, 1, chunk); i += 1
+	if String(def.get("look", "")) == "da_lua":
+		var core := DaLua.Core.new(); root.add_child(core); core.position = c * Vector3(1, 0, 1)
+		_burst(c)
+	for g: Dictionary in blocks.duplicate():
+		if g.type == "gate" and String(g.def.get("open_with", "")) == id: _open_gate(g)
+	if tw.at == "hunt": tw.guide.build()
+	for k in 3: tw.vfx.burst(c + Vector3(0, 1.0 + k, 0), Color("#ffb048"), 18, 8.0); tw.vfx.burst(c + Vector3(k - 1.0, 0.5, 0), Color("#6a5550"), 14, 6.0)
+	tw.vfx.rocks(c + Vector3.UP * 2.0, Color("#6a5550"), 24, 8.0, 1.4); tw.vfx.dust(c, 4.5, 3); tw.vfx.ring(c, 6.5, Color("#ff9a3a")); tw.shake(0.65); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.9); Audio.buzz(70)
+	blasted.emit(id, c)
+
+func _burst(c: Vector3) -> void:  # thêm bốn mảng to bung ra rồi lún mất (bốn mảnh kia nằm lại)
+	for i in 4:
+		var a := 0.35 + i * 1.6; var to := c * Vector3(1, 0, 1) + Vector3(cos(a), 0, sin(a)) * 5.2
+		var n: Node3D = Data.model("env", "env_lava_wall" if i % 2 else "env_boulder_moss").instantiate(); root.add_child(n); n.scale = Vector3.ONE * (1.15 if i % 2 else 0.95); Toon.apply(n, false, 0.8, false, CHAR)
+		var from := c * Vector3(1, 0, 1) + Vector3.UP * 1.5
+		var t := n.create_tween()
+		t.tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3.UP * sin(k * PI) * 3.6; n.rotation = Vector3(k * 2.6, i * 1.9, k * 1.4), 0.0, 1.0, 0.6)
+		t.tween_interval(1.8); t.tween_property(n, "position:y", -2.5, 0.8); t.tween_callback(n.queue_free)
+
+func _fly(n: Node3D, from: Vector3, wait: float) -> void:  # mảnh bay vòng cung từ lõi tảng đá ra chỗ nằm
+	var lay := func(k: float) -> void: n.position = from * (1.0 - k) + Vector3.UP * sin(k * PI) * 2.2
+	lay.call(0.0); var t := n.create_tween(); t.tween_interval(wait); t.tween_method(lay, 0.0, 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+## Gộp nhiều bản của một model thành một lưới liền (một lượt vẽ): at là các vị trí, xoay, cỡ.
+static func merged(parent: Node3D, id: String, at: Array, shadow: bool, tint: Color) -> Array:  # trả [MeshInstance3D, vật liệu]
+	var src: Node3D = Data.model("env", id).instantiate(); var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var mat: Material
+	for q in Toon.meshes(src):
+		var own := q.transform; var up := q.get_parent()
+		while up != src and up is Node3D: own = (up as Node3D).transform * own; up = up.get_parent()
+		for x: Transform3D in at: st.append_from(q.mesh, 0, x * own)
+		mat = q.mesh.surface_get_material(0)
+	src.free()
+	var mesh := st.commit(); mesh.surface_set_material(0, mat); var o := MeshInstance3D.new(); o.mesh = mesh; parent.add_child(o)
+	return [o, Toon.apply(o, false, 0.8, shadow, tint)]
+static func _xf(p: Vector3, rot: Vector3, sc: float) -> Transform3D: return Transform3D(Basis.from_euler(rot).scaled(Vector3.ONE * sc), p)
+
+## Rặng đá thấp viền đường tắt: đá tảng rời, không mặt phẳng, hero đứng sau vẫn thấy.
+func _rock_line(q: Dictionary) -> void:
+	var a := _v(q.a); var b := _v(q.b); var len_ := a.distance_to(b); var ax := (b - a) / len_; var yaw := atan2(-ax.z, ax.x); var k := 0.5
+	while k < len_:
+		_line_rocks.append(_xf(a + ax * k + Vector3(0, -0.12, 0), Vector3(0, yaw + _rng.randf_range(-0.4, 0.4), 0), _rng.randf_range(0.62, 0.92)))
+		k += 1.25
+	_solid(q, a, b, float(q.get("t", 1.2)), 1, null)
+
+## Đống đá và thân cây cháy lấp ngang đường tắt: nhìn là biết chặn.
+func _gate(q: Dictionary) -> void:
+	var a := _v(q.a); var b := _v(q.b); var d := b - a; var len_ := d.length(); var ax := d / len_; var node := Node3D.new(); root.add_child(node)
+	var n := maxi(2, ceili(len_ / 1.1)); var at: Array = []; var logs: Array = []
+	for i in n:
+		for j in (2 if i % 2 == 0 else 1):
+			at.append(_xf(a + ax * (len_ * (i + 0.5) / n) + Vector3(_rng.randf_range(-0.25, 0.25), j * 0.75, _rng.randf_range(-0.2, 0.2)), Vector3(0, _rng.randf() * TAU, 0), _rng.randf_range(0.75, 0.95) * (1.0 - j * 0.3)))
+	for s: Array in [[0.3, 0.5, 1.35], [0.68, -0.6, 1.0]]: logs.append(_xf(a + ax * len_ * float(s[0]) + Vector3(0, float(s[2]), 0), Vector3(0, atan2(-ax.z, ax.x) + float(s[1]), 0), 1.1))
+	merged(node, "env_boulder_moss", at, true, CHAR.lerp(Color.WHITE, 0.35)); merged(node, "env_burnt_trunk", logs, false, Color.WHITE)
+	_solid(q, a, b, float(q.get("t", 1.6)), 1, node)
+
+func _open_gate(o: Dictionary) -> void:  # đống đá bị sức vỡ hất tung rồi lún mất
+	var node: Node3D = o.node; var c: Vector3 = o.solid[0]
+	_remove(o)
+	if node == null: return
+	var t := node.create_tween(); t.tween_property(node, "position:y", 0.5, 0.15); t.tween_property(node, "position:y", -2.4, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN); t.tween_callback(node.queue_free)
+	for i in 4: tw.vfx.rocks(c + Vector3(0, 1.0, -2.1 + i * 1.4), Color("#8d8a8e"), 6, 6.0, 1.1)
+	tw.vfx.dust(c, 3.0, 3)
 
 func split(id: String) -> void:  # tảng đá lớn nứt đôi: hai nửa đổ ra hai bên, giữa hở lối vào chỗ mảnh đá ấm
 	var o := find(id)
 	if o.is_empty() or o.type != "boulder": return
+	if String(o.def.get("look", "")) == "da_lua": shatter(id); return
 	var c: Vector3 = o.solid[0]; var sc := float(o.def.get("sc", 1.2))
 	if o.node: o.node.queue_free()
 	_remove(o)
@@ -264,6 +362,9 @@ func _wall(q: Dictionary) -> void:
 
 func _boulder(z: TurtleZones, q: Dictionary) -> void:  # tảng đá lớn đơn độc: điểm dụ húc
 	var p := _v(q.p); var sc := float(q.get("sc", 1.2))
+	if String(q.get("look", "")) == "da_lua":
+		var d := DaLua.new(); root.add_child(d); d.position = p; d.build(sc)
+		_add(q, p, Vector3(float(q.get("r", 2.8)) * 2.0, 2.5, 0), 0.0, 1, d); return
 	var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); root.add_child(n); n.position = p; n.scale = Vector3.ONE * sc; Toon.apply(n, false, 0.8, true, Color(1.08, 1.04, 0.98))
 	_add(q, p, Vector3(float(q.get("r", 1.35)) * 2.0, 2.5, 0), 0.0, 1, n)
 

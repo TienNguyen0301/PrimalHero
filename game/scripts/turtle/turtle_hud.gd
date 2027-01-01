@@ -50,7 +50,7 @@ func _banner(a: String, b: String) -> void:
 		Notice.say("banner", p if p != "" else a, a if p != "" else "", "map", 1); return
 	if HudGate.young():  # ba ngày đầu không báo bằng câu: mỗi tin một hình
 		if a.begins_with("Hoàng hôn"): Notice.say("pic", "cooldown|go_village", "", "warn", 2)
-		elif a.begins_with("Đêm "): Notice.say("pic", "warn|camp", "", "camp", 2)
+		elif a.begins_with("Đêm "): return  # đã có nhịp chuyển buổi (trăng trượt + "Đêm tới!")
 		elif a.begins_with("Lợn đầu đàn"): Notice.say("pic", "warn|mt_boar", "", "warn", 2)
 		elif a.contains(" · Cấp ") or a.begins_with("Đã sửa"): Notice.say("pic", "hammer|check", "", "hammer", 1)
 		elif Story.has() and a == String(Story.day().get("place", "")): return  # tên nơi đã báo lúc sáng
@@ -86,6 +86,39 @@ func _lost_items(n: int, why: String) -> void:
 # ---------------- B4X: HUD mọc dần ----------------
 var strip: StoryHud.Strip
 var goal: StoryHud.Goal
+var dusk: StoryHud.Beat
+var pop: Control           # "7/10" nảy trên đầu hero khi nhặt đúng thứ đang gom
+var pop_text: String = ""  # chữ đang hiện ("" là không), "ok" là đủ rồi
+var _gk: String = ""       # thứ đang gom
+var _gn: int = 0
+var _gv: int = 0
+var _gt: float = 0.0
+const POP := 1.1
+func _count_pop(dt: float) -> void:
+	_gt = maxf(0.0, _gt - dt)
+	if _gt <= 0.0: pop_text = ""
+	if tw.at == "hunt" and tw.story and HudGate.young():
+		var s := tw.story.now()
+		if String(s.get("type", "")) == "gather" and (String(s.target) != _gk or int(s.n) != _gn): _gk = String(s.target); _gn = int(s.n); _gv = int(tw.story.gathered.get(_gk, 0))
+		if _gk != "":
+			var v := int(tw.story.gathered.get(_gk, 0))
+			if v > _gv:
+				_gv = v; _gt = POP; pop_text = "ok" if v >= _gn else "%d/%d" % [v, _gn]
+				if v >= _gn: _gt = POP + 0.3; _gk = ""
+	_live(pop, pop_text != "")
+func _draw_pop() -> void:
+	if pop_text == "" or tw.player == null: return
+	var age := POP - minf(_gt, POP); var a := clampf(_gt / 0.25, 0.0, 1.0); var z := 1.0 + 0.35 * sin(clampf(age / 0.22, 0.0, 1.0) * PI)
+	var at_ := tw.cam.unproject_position(tw.player.global_position + Vector3.UP * 3.0) * (pop.size / get_viewport_rect().size) + Vector2(0, -30.0 * minf(age, 0.6))
+	var ic: String = "stone" if _gk == "stone" else "wood"; var done := pop_text == "ok"
+	var w := 130.0 if done else 110.0 + UiKit.bold.get_string_size(pop_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 62).x
+	pop.draw_set_transform(at_ * (1.0 - z), 0.0, Vector2(z, z))
+	pop.draw_style_box(UiKit.box(Color(0.36, 0.70, 0.22, 0.96 * a) if done else Color(0.045, 0.08, 0.065, 0.86 * a), 50, 0), Rect2(at_ - Vector2(w * 0.5, 52), Vector2(w, 100)))
+	if done: pop.draw_texture_rect(Data.icon("check"), Rect2(at_ - Vector2(46, 48), Vector2(92, 92)), false, Color(1, 1, 1, a))
+	else:
+		pop.draw_texture_rect(Data.icon(ic), Rect2(at_ + Vector2(-w * 0.5 + 12, -44), Vector2(84, 84)), false, Color(1, 1, 1, a))
+		pop.draw_string(UiKit.bold, at_ + Vector2(-w * 0.5 + 100, 20), pop_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 62, Color("#ffd35a", a))  # chu-thiet-yeu
+	pop.draw_set_transform(Vector2.ZERO)
 var gear: Button
 var _sa := Vector4.ZERO
 var _had := {}  # thứ đã hiện ở khung trước: từ ẩn sang hiện thì nảy ra
@@ -94,10 +127,36 @@ func _grow_ready(sa: Vector4) -> void:
 	gear = UiKit.icon_button("gear", func() -> void: open_screen.emit("settings"), 132); gear.name = "gear"; gear.add_theme_constant_override("icon_max_width", 96); add_child(gear); gear.position = Vector2(12 + sa.x, 244 + sa.y); gear.size = Vector2(132, 132); gear.visible = false
 	strip = StoryHud.Strip.new(); add_child(strip); strip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(strip, -440 - sa.z, 268 + sa.y, 424, StoryHud.Strip.H); strip.visible = false
 	var b := _zone(strip, Rect2(0, -12, 424, 132), "journey"); b.name = "strip_tap"
-	goal = StoryHud.Goal.new(); goal.tw = tw; add_child(goal); goal.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(goal, -536 - sa.z, 268 + sa.y, 520, 240); goal.visible = false
+	goal = StoryHud.Goal.new(); goal.tw = tw; add_child(goal); goal.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); goal.offset_top = 250 + sa.y; goal.offset_bottom = goal.offset_top + 240.0; goal.visible = false
+	pop = _pane(Control.PRESET_FULL_RECT, 0, 0, 0, 0, _draw_pop)
+	dusk = StoryHud.Beat.new(); add_child(dusk); dusk.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE); dusk.offset_top = 470 + sa.y; dusk.offset_bottom = dusk.offset_top + 200.0
+	tw.sky_shift.connect(_on_sky)
+	if tw.has_signal("night_soon"): tw.connect("night_soon", func(_sec: float) -> void: if HudGate.young(): _soon = true; dusk.play(true))  # "Đêm tới!" báo trước khi trời tối
 	move_child(_fly, -1)
 	if note: move_child(note, -1)
-	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s if not s.is_empty() or tw.story == null else {"id": "ve", "type": "home", "text": String(tw.def.get("after", ""))}))
+	tw.story_step.connect(func(s: Dictionary, _i: int, _n: int) -> void: goal.put(s if not s.is_empty() or tw.story == null else _ve()))
+var _soon: bool = false   # đã báo "Đêm tới!" rồi thì lúc vào đêm không báo lần nữa
+func _on_sky(_a: String, b: String, _s: float) -> void:
+	if not HudGate.young(): return
+	if b == "night" and not _soon: dusk.play(true)
+	elif b == "morning": _soon = false; dusk.play(false)
+func _ve() -> Dictionary: return {"id": "ve", "type": "home", "word": "Về rùa", "text": String(tw.def.get("after", ""))}
+## Trên lưng, ô việc đọc tw.home_goal() (mang lửa vào bếp, dựng chòi, ra cổng). Đổi chỗ đứng giữa lưng và đất thì không tính là "xong việc".
+func _home_task() -> void:
+	var mine := String(goal.step.get("id", "")).begins_with("h:")
+	if tw.at != "back":
+		if mine: goal.put({} if tw.story == null else (_ve() if tw.story.done() else tw.story.now()), false)
+		return
+	var h: Dictionary = tw.call("home_goal") if tw.has_method("home_goal") and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY, DayCycle.P.NIGHT] else {}
+	var night := tw.cyc.phase == DayCycle.P.NIGHT
+	if h.is_empty():
+		if mine: goal.put({}, not night)  # việc trên lưng vừa xong; đêm thì cất lặng lẽ
+		return
+	var s := h.duplicate(); s.erase("p"); s["id"] = "h:" + String(h.get("word", h.get("pic", ""))); s["pic"] = h.pic if h.get("pic") is Array else [h.get("pic", "quest")]
+	if String(goal.step.get("id", "")) != s.id:
+		goal.put(s, not night and (mine or goal.step.get("id", "") == "ve"))
+		if night: goal.intro = 0.0  # đang đánh đêm: không bày chữ to giữa màn
+	elif goal.step != s: goal.step = s; goal.queue_redraw()
 func _appear(k: String, c: Control, on: bool) -> void:  # hiện lần đầu thì nảy một cái cho người chơi thấy có thứ mới
 	var was: bool = _had.get(k, on); _had[k] = on
 	if not on or was: return
@@ -118,6 +177,8 @@ func _grow(dt: float) -> void:
 		if b is Button: b.visible = not young
 	_purse.offset_bottom = _purse.offset_top + (68.0 if young else 144.0)
 	_clock.offset_top = (116.0 if young else 192.0) + _sa.y; _clock.offset_bottom = _clock.offset_top + 64.0
+	var ph := tw.cyc.phase
+	_clock.visible = not HudGate.first() or ph == DayCycle.P.DUSK or ph == DayCycle.P.NIGHT or ph == DayCycle.P.DAY and tw.cyc.left <= 30.0  # ngày 1: không đồng hồ đếm ngược cho tới lúc gấp
 	_tent.offset_top = (400.0 if young else 280.0) + _sa.y; _tent.offset_bottom = _tent.offset_top + 96.0
 	var y := _clock.offset_bottom + 12.0
 	var s := B4x.on("journey") and Tribe.stage() == 1 and not Journey.stops().is_empty() and tw.at == "back" and tw.cyc.phase in [DayCycle.P.MORNING, DayCycle.P.DAY] and not fight and HudGate.tab("journey")
@@ -125,8 +186,12 @@ func _grow(dt: float) -> void:
 	for b: Node in _clock.get_children():
 		if b is Button: b.visible = not young and not s  # có dải chương thì dải là lối vào bản đồ, khỏi hai nút chồng nhau
 	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
-	goal.visible = tw.at == "hunt" and not goal.idle() and not night and not _boss.visible
-	if goal.visible: goal.offset_top = y; goal.offset_bottom = y + 240.0; goal.modulate.a = 0.75 if fight else 1.0
+	_home_task(); _count_pop(get_process_delta_time())
+	goal.wait = dusk.on()
+	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and not _boss.visible
+	if goal.visible:
+		var gy := 250.0 + _sa.y if HudGate.first() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
+		goal.offset_top = gy; goal.offset_bottom = gy + 240.0; goal.modulate.a = 0.85 if fight else 1.0
 	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
 	_bag.modulate.a = 1.0
 
@@ -217,7 +282,7 @@ func _drain(dt: float) -> void:
 func _spot_of(i: int) -> Vector2: return Vector2(12.0 + 216.0 * (i % 2), 5.0 + 76.0 * (0.0 if HudGate.young() else floorf(i / 2.0)))  # ba ngày đầu không có Vỏ Sò, Ngọc: gỗ đá lên hàng trên
 func _draw_purse() -> void:
 	for i in 4:
-		if not HudGate.res(i): continue
+		if not HudGate.res(i) or HudGate.first() and _sum(i) == 0: continue
 		var o := _spot_of(i); _chip(_purse, Rect2(o - Vector2(12, 5), Vector2(208, 68)))
 		if float(_pp[i]) > 0.05: _purse.draw_circle(o + Vector2(30, 30), 44, Color(1.0, 0.86, 0.45, 0.45 * float(_pp[i])))
 		_purse.draw_texture_rect(Data.icon(Data.RES_ICON[RES[i]]), Rect2(o, Vector2(58, 58)).grow(10.0 * float(_pp[i])), false); var t := _short(ceili(_vw[i])); var fs := 38
@@ -483,12 +548,13 @@ func _draw_big() -> void:
 func _process(dt: float) -> void:
 	super(dt); _big_t -= dt; _coach.modulate.a = 0.0 if _big_t > 0.0 and _coach._step > 0 and tw.at == "back" else 1.0; _tent.visible = tw._night_view(); var sy := UiKit.safe(self).y; var cy := (620.0 if _boss.visible else (480.0 if _tent.visible else 380.0)) + sy; _card.offset_top = cy; _card.offset_bottom = cy + 176; _toasts.offset_top = maxf((640.0 if _big_t <= 0.0 or _boss.visible else 760.0) + sy, 0.0 if _loot.is_empty() else cy + 196.0)
 	var hunt := tw.at == "hunt"; var n := tw.bag_n(); var cap := Tribe.cap(); var c := tw.cyc; var move := hunt and n >= cap or _bp > 0.0 or n > _bn or absf(_bk - (clampf(float(n) / maxi(1, cap), 0, 1) if hunt else 0.0)) > 0.002
-	var have: Array = [_sum(0), _sum(1), _sum(2), _sum(3)]; _run_air(dt); _run_rails(dt); _ad.queue_redraw(); _bag.visible = hunt
+	var have: Array = [_sum(0), _sum(1), _sum(2), _sum(3)]; _run_air(dt); _run_rails(dt); _ad.queue_redraw(); _bag.visible = hunt and not (HudGate.first() and tw.bag_n() == 0)  # ngày 1: chưa có gì trong bao thì chưa bày ba lô
 	for i in 4:
 		_pp[i] = 0.0 if _pp[i] < 0.01 else _pp[i] * exp(-9.0 * dt)
 		if not _pn2.is_empty() and have[i] > _pn2[i]: _toss(i, have[i] - _pn2[i])
 	_pn2 = have; _drain(dt); if strip: _grow(dt)
-	if note: note.top = (500.0 if _boss.visible or _tent.visible else 440.0) + sy + (100.0 if goal and goal.visible else 0.0)
+	if note: note.top = (500.0 if _boss.visible or _tent.visible else 440.0) + sy + (100.0 if goal and goal.visible else 0.0) + (230.0 if dusk and dusk.on() else 0.0)
+	if (_coach as TurtleCoach).teach: joy.hint = false  # đang diễn bàn tay kéo thì thôi vòng cần mờ, khỏi hai cái cần
 	_paint(_purse, _vw.map(func(v: float) -> int: return ceili(v)) + _pp + [_mo_nap(), HudGate.young(), HudGate.res(2), HudGate.res(3)]); _paint(_bag, [Engine.get_process_frames()] if move else [hunt, n, cap]); _live(_fly, not _air.is_empty())
 	_paint(_clock, [c.phase, ceili(c.left), Tribe.day(), roundi(c.left / c.total * 90.0) if c.total > 0.0 else 0, _foes() if c.phase == DayCycle.P.NIGHT else 0])
 	if _tent.visible and tw.tent: _paint(_tent, [tw.tent.health.hp, tw.tent.health.max_hp, tw.fences[0].health.hp if not tw.fences.is_empty() else -1])

@@ -32,8 +32,12 @@ var _ox: float = 0.0       # lề trái khi phải thu nhỏ bản đồ cho v�
 var _diary: Control
 
 func auto() -> bool: return BEATS.has(mode)
+## Ba ngày đầu bản đồ chỉ kể chuyện đã tới: nơi đã qua và nơi hôm nay. Không Đá Tim, không bóng trùm, không tên nơi kế (trừ màn hết bản thử, mở sau đêm cuối).
+func shy() -> bool: return HudGate.young() and mode != "end"
 func build() -> void:
 	wallet = false; solid = true; _make_way()
+	if HudGate.first() and mode != "end":  # ngày 1 không có bản đồ nào cả: đóng ngay, việc xếp sau vẫn chạy
+		visible = false; walking = false; mode = "view"; body = UiKit.col(0); add_child(body); set_process(false); close.call_deferred(); return
 	var vs := get_viewport_rect().size; _z = vs.x / 1000.0; var i := Journey.at() - 1; var n := _at_len.size()
 	_to = float(_at_len[clampi(i, 0, n - 1)]); _from = _to
 	if mode == "first": _from = maxf(0.0, _to - BACKWAY)
@@ -65,6 +69,7 @@ func _cam_max() -> float: return maxf(0.0, TALL - (_low() + 100.0) / _z)  # mép
 func _frame() -> void:  # cả chặng rừng, từ chỗ đang đứng tới Đá Tim, gọn giữa hai bảng: nhìn một cái thấy đích
 	var vs := get_viewport_rect().size; var top_ := _head_h(); var low := _low()
 	var a := spot(_at_len.size() - 1).y - 250.0; var b := spot(0).y + 190.0
+	if shy(): a = spot(Journey.at() - 1).y - 330.0; b = maxf(b, a + 900.0)
 	_z = minf(vs.x / 1000.0, maxf(200.0, low - top_) / maxf(1.0, b - a)); _ox = (vs.x - 1000.0 * _z) * 0.5
 	_cam = clampf((a + b) * 0.5 - (top_ + low) * 0.5 / _z, 0.0, _cam_max())
 
@@ -75,7 +80,7 @@ func _build_head() -> void:
 	var name_ := NoRead.t(String(C.get("name", "")))  # khi có chữ cũng chỉ giữ tên chương, tên nơi
 	if mode == "end": name_ = NoRead.t("Cảm ơn bạn đã chơi!")
 	var h := UiKit.one(name_, 76, w - (240 if can_close else 88), UiKit.CREAM, UiKit.title, false); h.name = "title"; h.visible = name_ != ""; _head.add_child(UiKit.outlined(h, 14))
-	if mode != "end":  # hai hình nói thay hai câu: Cụ đang lạnh (need) → Đá Tim ở cuối đường (goal)
+	if mode != "end" and not shy():  # hai hình nói thay hai câu: Cụ đang lạnh (need) → Đá Tim ở cuối đường (goal)
 		var r := UiKit.row(14); r.alignment = BoxContainer.ALIGNMENT_CENTER; _head.add_child(r)
 		var tu := UiKit.icon(StoryHud.beast_icon(), 100); tu.modulate = Color.WHITE.lerp(Color(0.55, 0.85, 1.6), _cold()); r.add_child(tu)
 		var ice := UiKit.icon("ice", 84); ice.name = "need"; r.add_child(ice)
@@ -88,7 +93,7 @@ func _build_head() -> void:
 	if can_close and mode == "view": var c := UiKit.icon_button("close", close, 144); c.name = "X"; c.position = Vector2(x + w - 164, 24 + sa.y); c.size = Vector2(144, 144); add_child(c)
 
 func _progress() -> Control:  # đã đi được bao xa: mỗi nơi một chấm, nơi đã qua sáng, nơi đang ở to và nhấp nháy
-	var n := Journey.stops().size(); var c := Control.new(); c.name = "progress"; c.custom_minimum_size = Vector2(n * 46, 60); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var n := Journey.at() if shy() else Journey.stops().size(); var c := Control.new(); c.name = "progress"; c.custom_minimum_size = Vector2(n * 46, 60); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	c.draw.connect(func() -> void:
 		var at_ := Journey.at()
 		for i in n:
@@ -119,7 +124,7 @@ func _view(S: Dictionary, size_: Vector2i) -> Control:  # cảnh nhỏ dựng t�
 	return sc
 
 func _build_foot() -> void:  # nơi kế tiếp bằng hình: cảnh nhỏ, thứ đang chờ → thứ đi tìm
-	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var N := Journey.next(); var H := Journey.stop(); var S: Dictionary = N if not auto() and not N.is_empty() else H  # sáng ra báo nơi hôm nay; xem lại hoặc hết bản thử thì báo nơi kế
+	var sa := UiKit.safe(self); var vs := get_viewport_rect().size; var w := minf(MAX_W, vs.x); var N := Journey.next(); var H := Journey.stop(); var S: Dictionary = N if not auto() and not N.is_empty() and not shy() else H  # sáng ra báo nơi hôm nay; xem lại hoặc hết bản thử thì báo nơi kế
 	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", UiKit.box(Color(0.055, 0.095, 0.075, 0.96), 44, 0, UiKit.CREAM, 26)); p.mouse_filter = Control.MOUSE_FILTER_IGNORE; _foot = p; add_child(p)
 	var v := UiKit.col(14); p.add_child(v)
 	if not S.is_empty():
@@ -245,13 +250,14 @@ func _draw_map() -> void:
 	for i in 7:  # sương ở cửa hang
 		var u := Vector2(fmod(i * 197.0 + now * 14.0, 1200.0) - 100.0, FAR + 190.0 + fmod(i * 71.0, 150.0)); _map.draw_circle(_p(u), (70.0 + fmod(i * 23.0, 40.0)) * _z, Color(0.82, 0.86, 0.96, 0.07))
 	_trail()
-	_disc(_p(Vector2(500, 150)), 56.0 * _z, Color("#2f7a45"), Color("#bff29a")); _icon("flag", _p(Vector2(500, 148)), 46.0 * _z)
-	_label(Vector2(500, 244), String(goal_.get("name", "")), int(46 * _z), Color("#d8ffb8"))
+	if not shy():
+		_disc(_p(Vector2(500, 150)), 56.0 * _z, Color("#2f7a45"), Color("#bff29a")); _icon("flag", _p(Vector2(500, 148)), 46.0 * _z)
+		_label(Vector2(500, 244), String(goal_.get("name", "")), int(46 * _z), Color("#d8ffb8"))
 	var hm := _way.sample_baked(0.0); _disc(_p(hm), 46.0 * _z, Color("#4a2620"), Color("#e07a4a")); _icon(String(from.get("icon", "fire")), _p(hm), 40.0 * _z)
 	_stops(now); _walker(now)
 
 func _trail() -> void:
-	var l := _way.get_baked_length(); var d := 0.0
+	var l := _s if shy() else _way.get_baked_length(); var d := 0.0
 	while d < l:
 		var u := _way.sample_baked(d); var done := d <= _s
 		if u.y > FAR + 120.0:
@@ -281,6 +287,7 @@ func _stops(now: float) -> void:
 	var l := Journey.stops(); var at_ := Journey.at()
 	for i in range(l.size() - 1, -1, -1):
 		var s: Dictionary = l[i]; var day_ := i + 1; var u := spot(i); var p := _p(u); var side := 1 if u.x < 500.0 else -1
+		if shy() and day_ > at_: continue
 		var past := day_ < at_ or day_ == at_ and mode == "end"; var here := day_ == at_ and not past; var next := day_ == at_ + 1 and not auto()  # tự chạy thì chỉ một nơi sáng: nơi đang đi tới
 		if s.get("boss", false):
 			_heart(u, now); _label(u + Vector2(-110, 40), String(s.name), int(34 * _z), Color("#ffd2c4"), Color(0.25, 0.07, 0.05, 0.9), -1)
