@@ -9,7 +9,7 @@ const NEAR_1 := 3.0     # còn xa đích hơn chừng này thì mũi tên vàng 
 const TRAIL := 7.5      # vệt dẫn đường dài chừng này mét
 const GAP := 0.80       # khoảng giữa hai vạch sáng
 var homing: bool = false        # đang dẫn về rùa: mũi tên xanh thay chỗ mũi tên vàng
-var _hway: PackedVector3Array   # đường về đuôi rùa
+var _hlane: PackedVector3Array  # đường về đuôi rùa, đã kéo thẳng
 var _trail: MeshInstance3D
 var _vat: StandardMaterial3D
 var _bmat: StandardMaterial3D   # như vệt nhưng không bị vật che
@@ -41,6 +41,42 @@ func _ready() -> void:
 
 func build() -> void:  # làng nhỏ thì lưới dò đường cũng nhỏ
 	half = 50.0 if (world as TurtleWorld).at == "hunt" else (ceilf(15.0 * Tribe.wide()) if (world as TurtleWorld)._bd.is_empty() else ceilf(float((world as TurtleWorld)._bd.rim[1]) + 4.0)); super()
+
+# Thân rùa không nằm trong lưới dò đường vì rùa còn bước đi: coi như một khối chữ nhật, đường nào cắt qua thì vòng theo góc thân.
+func _body() -> Rect2:
+	var tw := world as TurtleWorld
+	if tw.at != "hunt" or tw.shell == null: return Rect2()
+	var c := tw.shell.mid(); var h := tw.shell.half() + Vector2(0.2, 0.2); return Rect2(c.x - h.x, c.z - h.y, h.x * 2.0, h.y * 2.0)
+
+static func cuts(r: Rect2, a: Vector3, b: Vector3) -> bool:  # đoạn a-b có đi qua khối không
+	if r.size == Vector2.ZERO: return false
+	var p := Vector2(a.x, a.z); var d := Vector2(b.x, b.z) - p; var t0 := 0.0; var t1 := 1.0
+	for k in 2:
+		if absf(d[k]) < 0.0001:
+			if p[k] <= r.position[k] or p[k] >= r.end[k]: return false
+		else:
+			var u := (r.position[k] - p[k]) / d[k]; var v := (r.end[k] - p[k]) / d[k]; t0 = maxf(t0, minf(u, v)); t1 = minf(t1, maxf(u, v))
+	return t1 - t0 > 0.001
+
+func _out(r: Rect2, a: Vector3) -> Vector3:  # đang sát sườn rùa: đẩy điểm đầu ra khỏi khối để khỏi tưởng đang ở trong thân
+	if r.size == Vector2.ZERO or not r.has_point(Vector2(a.x, a.z)): return a
+	return Vector3(r.end.x + 0.05 if a.x > r.get_center().x else r.position.x - 0.05, 0, a.z)
+
+func _clear(a: Vector3, b: Vector3) -> bool: var r := _body(); return not cuts(r, _out(r, a), b) and super(a, b)
+
+func way_to(a: Vector3, b: Vector3) -> PackedVector3Array:
+	var r := _body(); var a0 := _out(r, a)
+	if not cuts(r, a0, b): return path(a, b)
+	var best: Array = []; var bd := 1e9; var g := r.grow(1.0)
+	for x: float in [g.position.x, g.end.x]:
+		var truoc := Vector3(x, 0, g.position.y); var sau := Vector3(x, 0, g.end.y)
+		for w: Array in [[sau], [truoc], [truoc, sau], [sau, truoc]]:
+			var l := 0.0; var q := a0; var hong := false
+			for k: Vector3 in w + [b]: hong = hong or cuts(r, q, k); l += q.distance_to(k); q = k
+			if not hong and l < bd: bd = l; best = w
+	var o := PackedVector3Array(); var q := a0
+	for k: Vector3 in best + [b]: o.append_array(path(q, k)); q = k
+	return o
 
 func pick() -> Dictionary:
 	var tw := world as TurtleWorld; var p := world.player.global_position
@@ -120,7 +156,7 @@ func _alive(kind: String) -> Enemy:
 	return null
 
 func _process(dt: float) -> void:
-	super(dt); var tw := world as TurtleWorld; var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
+	var hw := _home.visible; super(dt); var tw := world as TurtleWorld; var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
 	_home.visible = show; _hlab.visible = show
 	var one := B4x.on("story") and HudGate.young()
 	if tw.at == "back" and not one and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
@@ -136,13 +172,11 @@ func _process(dt: float) -> void:
 		return
 	var p := world.player.seen(); var t := tw.shell.tail(); _ht -= dt
 	if _ht <= 0.0:
-		_ht = 0.35; var c := tw.shell.mid(); var h := tw.shell.half(); var goto := t; var extra := 0.0
-		if p.z < c.z + h.y * 0.8 and absf(p.x - c.x) < h.x + 4.0:  # đang ở ngang thân rùa: vòng ra sau rồi mới tới đuôi
-			goto = Vector3(c.x + (h.x + 1.2) * (1.0 if p.x > c.x else -1.0), 0, c.z + h.y); extra = goto.distance_to(t)
-		var r := path(p, goto); _hway = r; _hnext = ahead(p, r) if r.size() > 4 else goto
-		home_m = extra + maxf(Vector2(goto.x - p.x, goto.z - p.z).length(), r.size() * CELL if r.size() > 12 else 0.0); red = tw.slack(home_m) < 4.0
-	var d := _hnext - p; _hyaw = lerp_angle(_hyaw, atan2(d.x, d.z), 1.0 - exp(-9.0 * dt)); var f := Vector3(sin(_hyaw), 0, cos(_hyaw)); var beat := sin(Time.get_ticks_msec() * (0.014 if red else 0.005)); var k := 1.25 if red else 0.9
-	var same := _arrow.visible and absf(angle_difference(_hyaw, _yaw)) < 0.6  # trùng hướng với mũi tên vàng thì đẩy ra xa hơn
+		_ht = 0.3; _hlane = plan(p, t, _hlane); home_m = lane_len(p, _hlane); red = tw.slack(home_m) < 4.0
+	if _hlane.is_empty(): _hlane = PackedVector3Array([t * Vector3(1, 0, 1)])
+	_hlane = trim(p, _hlane); _hlane[-1] = t * Vector3(1, 0, 1); _hnext = along(p, _hlane, LOOK)  # rùa còn đang bước thì đích đi theo
+	var d := _hnext - p; _hyaw = turn(_hyaw, atan2(d.x, d.z), dt, not hw); var f := Vector3(sin(_hyaw), 0, cos(_hyaw)); var beat := sin(Time.get_ticks_msec() * (0.014 if red else 0.005)); var k := 1.25 if red else 0.9
+	var same := not one and _arrow.visible and absf(angle_difference(_hyaw, _yaw)) < 0.6  # trùng hướng với mũi tên vàng thì đẩy ra xa hơn
 	var rad := (3.3 if f.z < -0.5 else 2.3) + (1.5 if same else 0.0) + beat * 0.12; rad = minf(rad, 2.25 / maxf(0.01, absf(f.x)))  # không để chạm mép màn hình dọc
 	_home.global_position = p + f * rad + Vector3(0, 0.09, 1.1 if same and absf(f.x) > 0.75 else 0.0); _home.rotation.y = _hyaw; _home.scale = Vector3.ONE * k; _hm.albedo_color = HOT if red else TEAL
 	_hlab.global_position = _home.global_position + Vector3(0, 0.2, -1.15 if f.z < -0.5 else 1.15); _hlab.global_position.x = clampf(_hlab.global_position.x, p.x - 1.7, p.x + 1.7); _hlab.text = "%s%d m" % [NoRead.t(("Rùa" if tw._bd.is_empty() else String(tw._bd.short)) + " "), roundi(home_m)]; _hlab.modulate = Color("#ffb3a6") if red else Color("#c9fff8")
@@ -181,7 +215,7 @@ func _one(dt: float) -> void:
 	_tmesh.clear_surfaces()
 	if _ta <= 0.01 and _ba <= 0.01: beacon = Vector3.INF; return
 	if _ta > 0.01:
-		_tway = _smooth(p, _hway if homing else route, _hnext if homing else (goal.p if has else p))
+		_tway = _smooth(p, _hlane if homing else lane)
 		_tmesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _vat); _dab(p, Vector3.RIGHT, 0.001, 0.001, Color(0, 0, 0, 0))  # lưới không được rỗng
 		_draw_way(p.y + 0.07, col); _tmesh.surface_end()
 	if _ba > 0.01: _tmesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _bmat); _draw_beacon(col); _tmesh.surface_end()  # cột sáng xuyên qua tán cây: đích không bị che mất
@@ -200,14 +234,11 @@ func _card(c: Vector3, half_w: float, half_h: float, col: Color) -> void:
 	var q := [c - s - u, c + s - u, c + s + u, c - s + u]; var uv := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
 	for i: int in [0, 1, 2, 0, 2, 3]: _tmesh.surface_set_color(col); _tmesh.surface_set_uv(uv[i]); _tmesh.surface_add_vertex(q[i])
 
-## Đường lưới thì gấp khúc: bỏ đoạn đã đi qua rồi lấy trung bình hai lượt cho thành đường cong mềm.
-func _smooth(p: Vector3, r: PackedVector3Array, goto: Vector3) -> PackedVector3Array:
-	var o := PackedVector3Array([Vector3(p.x, 0, p.z)]); var from := 0; var best := 1e9
-	for i in mini(r.size(), 24):
-		var d := Vector2(r[i].x - p.x, r[i].z - p.z).length_squared()
-		if d < best: best = d; from = i
-	for i in range(from + 1, mini(r.size(), from + 22)): o.append(Vector3(r[i].x, 0, r[i].z))
-	if o.size() < 3: o = PackedVector3Array([Vector3(p.x, 0, p.z), Vector3(goto.x, 0, goto.z)])
+## Rải điểm cách nửa mét dọc đường đã kéo thẳng, bo mềm các góc.
+func _smooth(p: Vector3, l: PackedVector3Array) -> PackedVector3Array:
+	var o := PackedVector3Array([Vector3(p.x, 0, p.z)]); var all := lane_len(p, l); var m := 0.5
+	while m < minf(all, TRAIL + 2.0): o.append(along(p, l, m)); m += 0.5
+	o.append(along(p, l, m))
 	for pass_ in 3:
 		var q := o.duplicate()
 		for i in range(1, o.size() - 1): q[i] = (o[i - 1] + o[i] * 2.0 + o[i + 1]) * 0.25
