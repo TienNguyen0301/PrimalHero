@@ -1,8 +1,23 @@
 class_name TurtleGuide
 extends Guide
 ## Hai mũi tên: vàng chỉ việc nên làm, xanh ngọc luôn chỉ về đuôi rùa kèm số mét và đổi đỏ khi giờ còn lại chỉ vừa đủ chạy về.
+## B4X ba ngày đầu: mỗi lúc chỉ MỘT mũi tên dưới chân (xanh chỉ thế chỗ vàng khi việc là về làng hoặc sắp hết giờ), kèm vệt sáng chạy trên đất theo đường đi thật.
 const TEAL := Color("#37d0c2")
 const HOT := Color("#ff4a36")
+const GOLD := Color("#ffd56a")
+const NEAR_1 := 3.0     # còn xa đích hơn chừng này thì mũi tên vàng vẫn còn, kể cả đích đã nằm trong màn
+const TRAIL := 7.5      # vệt dẫn đường dài chừng này mét
+const GAP := 0.80       # khoảng giữa hai vạch sáng
+var homing: bool = false        # đang dẫn về rùa: mũi tên xanh thay chỗ mũi tên vàng
+var _hway: PackedVector3Array   # đường về đuôi rùa
+var _trail: MeshInstance3D
+var _vat: StandardMaterial3D
+var _bmat: StandardMaterial3D   # như vệt nhưng không bị vật che
+var _tmesh: ImmediateMesh
+var _tway: PackedVector3Array   # đoạn đường đã làm mượt để rải vạch
+var _ta: float = 0.0            # độ hiện của vệt
+var _ba: float = 0.0            # độ hiện của quầng sáng ở đích
+var beacon := Vector3.INF       # chỗ quầng sáng đang đứng, INF là không có
 var red: bool = false
 var home_m: float = 0.0
 var _home: Node3D
@@ -17,6 +32,12 @@ func _ready() -> void:
 	_home = Node3D.new(); add_child(_home); var pts := PackedVector2Array([Vector2(0, 0.62), Vector2(0.50, 0.02), Vector2(0.20, 0.02), Vector2(0.20, -0.42), Vector2(-0.20, -0.42), Vector2(-0.20, 0.02), Vector2(-0.50, 0.02)])
 	_flat(_home, pts, 0.10, Color("#0d2a27"), 0.0, 3); _flat(_home, pts, 0.0, TEAL, 0.01, 4); _hm = _mats[-1]
 	_hlab = _lab.duplicate(); add_child(_hlab)
+	var g := Gradient.new(); g.offsets = PackedFloat32Array([0.0, 0.55, 1.0]); g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.75), Color(1, 1, 1, 0.0)])
+	var tex := GradientTexture2D.new(); tex.gradient = g; tex.fill = GradientTexture2D.FILL_RADIAL; tex.fill_from = Vector2(0.5, 0.5); tex.fill_to = Vector2(1.0, 0.5); tex.width = 32; tex.height = 32
+	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.albedo_texture = tex; m.cull_mode = BaseMaterial3D.CULL_DISABLED; m.disable_fog = true
+	_bmat = m.duplicate(); _bmat.no_depth_test = true; _bmat.render_priority = 1
+	_tmesh = ImmediateMesh.new(); _trail = MeshInstance3D.new(); _trail.name = "trail"; _trail.mesh = _tmesh; _trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_trail)
+	_vat = m
 
 func build() -> void:  # làng nhỏ thì lưới dò đường cũng nhỏ
 	half = 50.0 if (world as TurtleWorld).at == "hunt" else (ceilf(15.0 * Tribe.wide()) if (world as TurtleWorld)._bd.is_empty() else ceilf(float((world as TurtleWorld)._bd.rim[1]) + 4.0)); super()
@@ -24,6 +45,12 @@ func build() -> void:  # làng nhỏ thì lưới dò đường cũng nhỏ
 func pick() -> Dictionary:
 	var tw := world as TurtleWorld; var p := world.player.global_position
 	if tw.at == "back":
+		if B4x.on("story") and tw.has_method("home_goal"):  # việc trên lưng do chuyện đặt, cả ban đêm (mang lửa vào bếp, dựng chòi, ra cổng, chặn quái)
+			var h: Dictionary = tw.call("home_goal")
+			if h.has("p"):
+				var o := h.duplicate(); o["text"] = String(h.get("word", "")); return o
+			# Ngày 1 bản mới: việc trên lưng chỉ do chuyện đặt. Hết việc thì không chỉ đâu cả, trời tự tối, không dẫn tới chuông.
+			if HudGate.first() and tw.cyc.phase != DayCycle.P.NIGHT and not (Story.rule("free", {}) as Dictionary).is_empty(): return {}
 		if tw.cyc.phase == DayCycle.P.NIGHT:  # chỉ quái gần nhất khi quanh hero không có con nào
 			var best: Enemy = null; var bd := 1e9
 			for e in world.enemies:
@@ -95,29 +122,115 @@ func _alive(kind: String) -> Enemy:
 func _process(dt: float) -> void:
 	super(dt); var tw := world as TurtleWorld; var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
 	_home.visible = show; _hlab.visible = show
-	if tw.at == "back" and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
+	var one := B4x.on("story") and HudGate.young()
+	if tw.at == "back" and not one and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ
 	if tw.at == "back": _lab.visible = false  # làng nhỏ, không cần số mét
-	if B4x.on("story") and HudGate.young() and _mark.visible and goal.has("p"):  # B4X ba ngày đầu: chỉ một mũi tên vàng. Đích còn trong màn thì dấu trên đích, ngoài màn mới có mũi tên dưới chân
-		var me := world.player.seen(); var to := Vector2(goal.p.x - me.x, goal.p.z - me.z); var go := Vector2(next.x - me.x, next.z - me.z)
-		var bend := to.length() > 2.5 and go.length() > 0.5 and absf(go.angle_to(to)) > 0.45  # đường tới đích phải vòng: đích ở ngay trước mắt vẫn cần mũi tên chỉ lối
-		var seen := _on_screen(_mark.global_position) and not bend; _mark.visible = seen; _arrow.visible = _arrow.visible and not seen; _lab.visible = _lab.visible and not seen
-	if B4x.on("story") and HudGate.young() and show and _arrow.visible and not red and home_m < 14.0: _home.visible = false; _hlab.visible = false  # còn quanh rùa thì chỉ một mũi tên: việc đang làm
 	if goal.has("plot") and _mark.visible: _mark.visible = Vector2(goal.p.x - world.player.global_position.x, goal.p.z - world.player.global_position.z).length() > 1.3  # vào ô rồi thì thôi chỉ
 	var small := 0.68 if tw.at == "back" else 1.0; _arrow.scale = Vector3.ONE * small; _mark.scale = Vector3.ONE * small  # làng nhỏ, mũi tên cũng nhỏ
 	if goal.has("plot"): _ring.visible = false  # ô xây tự có vành sáng
 	if tw.at == "hunt" and _mark.visible and goal.has("p") and tw.hinted(goal.p): _mark.visible = false  # trên cây, đá đã có icon thì thôi mũi tên
 	if not show:
-		red = false
+		red = false; homing = false
+		if one: _one(dt)
+		else: _ta = 0.0; _ba = 0.0; beacon = Vector3.INF; _tmesh.clear_surfaces()
 		return
 	var p := world.player.seen(); var t := tw.shell.tail(); _ht -= dt
 	if _ht <= 0.0:
 		_ht = 0.35; var c := tw.shell.mid(); var h := tw.shell.half(); var goto := t; var extra := 0.0
 		if p.z < c.z + h.y * 0.8 and absf(p.x - c.x) < h.x + 4.0:  # đang ở ngang thân rùa: vòng ra sau rồi mới tới đuôi
 			goto = Vector3(c.x + (h.x + 1.2) * (1.0 if p.x > c.x else -1.0), 0, c.z + h.y); extra = goto.distance_to(t)
-		var r := path(p, goto); _hnext = ahead(p, r) if r.size() > 4 else goto
+		var r := path(p, goto); _hway = r; _hnext = ahead(p, r) if r.size() > 4 else goto
 		home_m = extra + maxf(Vector2(goto.x - p.x, goto.z - p.z).length(), r.size() * CELL if r.size() > 12 else 0.0); red = tw.slack(home_m) < 4.0
 	var d := _hnext - p; _hyaw = lerp_angle(_hyaw, atan2(d.x, d.z), 1.0 - exp(-9.0 * dt)); var f := Vector3(sin(_hyaw), 0, cos(_hyaw)); var beat := sin(Time.get_ticks_msec() * (0.014 if red else 0.005)); var k := 1.25 if red else 0.9
 	var same := _arrow.visible and absf(angle_difference(_hyaw, _yaw)) < 0.6  # trùng hướng với mũi tên vàng thì đẩy ra xa hơn
 	var rad := (3.3 if f.z < -0.5 else 2.3) + (1.5 if same else 0.0) + beat * 0.12; rad = minf(rad, 2.25 / maxf(0.01, absf(f.x)))  # không để chạm mép màn hình dọc
 	_home.global_position = p + f * rad + Vector3(0, 0.09, 1.1 if same and absf(f.x) > 0.75 else 0.0); _home.rotation.y = _hyaw; _home.scale = Vector3.ONE * k; _hm.albedo_color = HOT if red else TEAL
 	_hlab.global_position = _home.global_position + Vector3(0, 0.2, -1.15 if f.z < -0.5 else 1.15); _hlab.global_position.x = clampf(_hlab.global_position.x, p.x - 1.7, p.x + 1.7); _hlab.text = "%s%d m" % [NoRead.t(("Rùa" if tw._bd.is_empty() else String(tw._bd.short)) + " "), roundi(home_m)]; _hlab.modulate = Color("#ffb3a6") if red else Color("#c9fff8")
+	if one: _one(dt)
+	else: _ta = 0.0; _ba = 0.0; beacon = Vector3.INF; _tmesh.clear_surfaces()
+
+## Chỗ sắp phải bước tới theo mũi tên đang hiện, INF là không có (cho bàn tay dạy kéo cần).
+func way() -> Vector3:
+	if homing: return _hnext
+	return next if goal.has("p") else Vector3.INF
+
+## B4X ba ngày đầu: chỉ một mũi tên dưới chân, dấu trên đích tắt khi đang đánh, vệt sáng theo đường đi thật.
+func _one(dt: float) -> void:
+	var tw := world as TurtleWorld; var pl := world.player; var p := pl.seen(); var hunt := tw.at == "hunt" and tw.shell != null and not pl.health.dead
+	var has := goal.has("p"); var to := Vector2(goal.p.x - p.x, goal.p.z - p.z).length() if has else 0.0
+	homing = hunt and (red or tw.cyc.phase == DayCycle.P.DUSK or (tw.story != null and tw.story.done()) or (tw.bag_n() >= Tribe.cap() and (not has or tw.story == null or String(tw.story.now().get("type", "")) == "gather")) or (tw.story != null and String(tw.story.now().get("type", "")) == "home") or (has and goal.p.distance_to(tw.shell.tail()) < 2.5))
+	var on := has and not homing and to > NEAR_1 and not (tw.at == "back" and tw.pad_id != "" and String(goal.get("plot", "")) == tw.pad_id)
+	_arrow.visible = on; _lab.visible = on and hunt and to > 5.0
+	_home.visible = homing and home_m > NEAR_1; _hlab.visible = _home.visible
+	var fight := pl.combat.target != null
+	if homing or fight: _mark.visible = false; _ring.visible = false  # đang đánh: đừng che con quái và thanh máu
+	var col := HOT if homing and red else (TEAL.lightened(0.25) if homing else GOLD); (_ring.material_override as StandardMaterial3D).albedo_color = col
+	if homing and not fight:  # về làng: một vòng sáng to ở đúng chân cầu thang đuôi rùa
+		var beat := sin(Time.get_ticks_msec() * 0.006); _ring.visible = true; _ring.global_position = tw.shell.tail() * Vector3(1, 0, 1) + Vector3.UP * 0.08; _ring.scale = Vector3(1.9 + beat * 0.18, 0.2, 1.9 + beat * 0.18)
+	var e: Enemy = goal.get("e")
+	if e and not e.health.dead and e.flat_dist(p) < 6.0: _mark.visible = false  # tới gần con quái rồi thì chính nó là đích
+	# Mỗi lúc một mũi tên: còn mũi tên dưới chân thì đích chỉ đánh dấu bằng vành và cột sáng.
+	if _arrow.visible or _home.visible: _mark.visible = false
+	var night := tw.at == "back" and tw.cyc.phase == DayCycle.P.NIGHT
+	var show := (_arrow.visible or _home.visible) and not fight and not night
+	_ta = move_toward(_ta, 1.0 if show and (has or homing) else 0.0, dt * (4.0 if show else 8.0))
+	# Quầng sáng đứng tại đích, còn nguyên khi mũi tên đã tắt lúc sát đích. Không đặt lên con quái đang đánh, không đặt trong đêm.
+	var lit := (homing or has) and not night and not (e and not e.health.dead and (fight or e.flat_dist(p) < 6.0))
+	if lit: beacon = (tw.shell.tail() if homing else goal.p) * Vector3(1, 0, 1)
+	_ba = move_toward(_ba, (0.45 if fight else 1.0) if lit else 0.0, dt * 4.0)
+	_tmesh.clear_surfaces()
+	if _ta <= 0.01 and _ba <= 0.01: beacon = Vector3.INF; return
+	if _ta > 0.01:
+		_tway = _smooth(p, _hway if homing else route, _hnext if homing else (goal.p if has else p))
+		_tmesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _vat); _dab(p, Vector3.RIGHT, 0.001, 0.001, Color(0, 0, 0, 0))  # lưới không được rỗng
+		_draw_way(p.y + 0.07, col); _tmesh.surface_end()
+	if _ba > 0.01: _tmesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES, _bmat); _draw_beacon(col); _tmesh.surface_end()  # cột sáng xuyên qua tán cây: đích không bị che mất
+
+## Quầng trên đất và cột sáng mảnh: tấm đứng quay mặt về máy quay (máy quay không xoay ngang).
+func _draw_beacon(col: Color) -> void:
+	var t := Time.get_ticks_msec() * 0.001; var beat := 0.5 + 0.5 * sin(t * 3.2); var c := beacon + Vector3.UP * 0.05
+	_dab(c, Vector3.RIGHT, 1.45 + 0.12 * beat, 1.45 + 0.12 * beat, Color(col, (0.34 + 0.12 * beat) * _ba))
+	_card(c + Vector3.UP * 2.6, 0.70 + 0.06 * beat, 3.4, Color(col, 0.50 * _ba))
+	_card(c + Vector3.UP * 2.3, 0.24, 2.8, Color(col.lerp(Color.WHITE, 0.75), (0.55 + 0.2 * beat) * _ba))
+	for i in 4:  # đốm sáng bay lên, cho thấy đây là chỗ sống chứ không phải vệt sơn
+		var k := fmod(t * 0.45 + i * 0.25, 1.0); _card(c + Vector3(sin(i * 2.4 + t) * 0.5, 0.2 + k * 2.8, cos(i * 1.7) * 0.4), 0.11, 0.11, Color(col.lerp(Color.WHITE, 0.6), sin(k * PI) * _ba))
+
+func _card(c: Vector3, half_w: float, half_h: float, col: Color) -> void:
+	var s := Vector3.RIGHT * half_w; var u := Vector3.UP * half_h
+	var q := [c - s - u, c + s - u, c + s + u, c - s + u]; var uv := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+	for i: int in [0, 1, 2, 0, 2, 3]: _tmesh.surface_set_color(col); _tmesh.surface_set_uv(uv[i]); _tmesh.surface_add_vertex(q[i])
+
+## Đường lưới thì gấp khúc: bỏ đoạn đã đi qua rồi lấy trung bình hai lượt cho thành đường cong mềm.
+func _smooth(p: Vector3, r: PackedVector3Array, goto: Vector3) -> PackedVector3Array:
+	var o := PackedVector3Array([Vector3(p.x, 0, p.z)]); var from := 0; var best := 1e9
+	for i in mini(r.size(), 24):
+		var d := Vector2(r[i].x - p.x, r[i].z - p.z).length_squared()
+		if d < best: best = d; from = i
+	for i in range(from + 1, mini(r.size(), from + 22)): o.append(Vector3(r[i].x, 0, r[i].z))
+	if o.size() < 3: o = PackedVector3Array([Vector3(p.x, 0, p.z), Vector3(goto.x, 0, goto.z)])
+	for pass_ in 3:
+		var q := o.duplicate()
+		for i in range(1, o.size() - 1): q[i] = (o[i - 1] + o[i] * 2.0 + o[i + 1]) * 0.25
+		o = q
+	return o
+
+## Một lưới tam giác duy nhất: mỗi vạch là một đốm bầu dục mềm trên quầng tối, trôi dần về phía đích, mờ ở hai đầu.
+func _draw_way(y: float, col: Color) -> void:
+	var total := 0.0
+	for i in range(1, _tway.size()): total += _tway[i - 1].distance_to(_tway[i])
+	var far := minf(TRAIL, total - 0.5); var t := Time.get_ticks_msec() * 0.001; var d := 0.9 + fmod(t * 1.5, GAP)
+	if far <= d: return
+	var seg := 1; var run := 0.0
+	while d < far:
+		while seg < _tway.size() - 1 and run + _tway[seg - 1].distance_to(_tway[seg]) < d: run += _tway[seg - 1].distance_to(_tway[seg]); seg += 1
+		var a := _tway[seg - 1]; var b := _tway[seg]; var len_ := maxf(0.001, a.distance_to(b)); var f := (b - a) / len_; var c := a + f * clampf(d - run, 0.0, len_); c.y = y
+		var k := _ta * clampf((d - 0.9) / 0.6, 0.0, 1.0) * clampf((TRAIL + 0.4 - d) / 2.8, 0.0, 1.0) * clampf((far - d) / 0.5, 0.0, 1.0)
+		var wave := 0.5 + 0.5 * sin(d * 1.9 - t * 7.0)  # nhịp sáng chạy dọc vệt về phía đích
+		_dab(c, f, 0.40, 0.27, Color(0.12, 0.07, 0.02, 0.55 * k))
+		_dab(c + Vector3.UP * 0.01, f, 0.31 + 0.06 * wave, 0.18 + 0.04 * wave, Color(col.lerp(Color.WHITE, 0.25 + 0.45 * wave), k * (0.85 + 0.15 * wave)))
+		d += GAP
+
+func _dab(c: Vector3, f: Vector3, long: float, wide: float, col: Color) -> void:
+	var s := Vector3(f.z, 0, -f.x) * wide; var l := f * long
+	var q := [c - l - s, c + l - s, c + l + s, c - l + s]; var uv := [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]
+	for i: int in [0, 1, 2, 0, 2, 3]: _tmesh.surface_set_color(col); _tmesh.surface_set_uv(uv[i]); _tmesh.surface_add_vertex(q[i])

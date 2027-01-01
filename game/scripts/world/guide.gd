@@ -8,6 +8,7 @@ var half: float = 33.0  # nửa cạnh lưới tìm đường và tâm lưới
 var org: Vector3 = Vector3.ZERO
 var goal: Dictionary = {}  # p: vị trí, text: câu trên bảng nhiệm vụ (nếu khác nhiệm vụ), e: quái đang chỉ
 var dist: float = 0.0
+var route: PackedVector3Array  # đường đi tới đích của lần tính gần nhất, cho vệt dẫn đường
 var next: Vector3  # điểm sắp tới trên đường đi
 var _grid := AStarGrid2D.new()
 var _t: float = 0.0
@@ -201,7 +202,7 @@ func _process(dt: float) -> void:
 	if _t <= 0.0:
 		_t = 0.3; goal = pick() if not pl.health.dead else {}
 		if goal.has("p"):
-			var r := path(p, goal.p); next = ahead(p, r) if r.size() > 2 else goal.p
+			var r := path(p, goal.p); route = r; next = ahead(p, r) if r.size() > 2 else goal.p
 			if Vector2(next.x - p.x, next.z - p.z).length() < 2.2:  # lách góc: điểm ngắm sát quá thì hero vượt qua trước lần tính sau, mũi tên quay ngược
 				for q in r:
 					if Vector2(q.x - p.x, q.z - p.z).length() >= 2.2: next = q; break

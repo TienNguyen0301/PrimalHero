@@ -27,11 +27,11 @@ func con(s: Variant) -> bool: return is_instance_valid(s) and not (s as Node).is
 func _luat() -> void:
 	var bare: Array = [1, 2, 3, 4].map(func(d: int) -> float: return BeastMood.cold_of(d, 0))
 	var warm: Array = [1, 2, 3, 4].map(func(d: int) -> float: return BeastMood.cold_of(d, 1))
-	ok(bare[0] >= 0.8 and bare[1] > bare[0] and bare[2] > bare[1], "không mảnh: ngày 1 lạnh rõ, mỗi ngày lạnh thêm %s" % [bare])
-	ok(warm[0] <= 0.25 and warm[1] > warm[0] and warm[2] > warm[1], "có mảnh: ấm hẳn rồi nguội dần %s" % [warm])
+	ok(bare[0] >= 0.8 and bare[1] >= bare[0] and bare[2] >= bare[1], "không mảnh: ngày 1 lạnh rõ, ngày sau không đỡ hơn %s" % [bare])
+	ok(warm.all(func(v: float) -> bool: return v <= 0.25), "có mảnh: Cụ ấm hẳn và giữ ấm %s" % [warm])
 	ok(range(4).all(func(i: int) -> bool: return warm[i] < bare[i] - 0.15), "ngày nào có mảnh cũng đỡ lạnh hơn thấy rõ")
 	ok(BeastMood.cold_of(1, 2) == bare[0], "chưa tới ngày nhặt thì chưa ấm")
-	ok(BeastMood.ember_power(2, 1) < BeastMood.ember_power(1, 1) and BeastMood.ember_power(3, 1) < BeastMood.ember_power(2, 1) and BeastMood.ember_power(40, 1) > 0.0, "mảnh đá sáng yếu dần, không tắt hẳn")
+	ok(BeastMood.ember_power(40, 1) >= BeastMood.ember_power(1, 1) and BeastMood.ember_power(1, 1) > 0.0, "lửa trong bếp không tàn")
 	for c: Dictionary in Journey.now().chapters:
 		for s: Dictionary in c.stops:
 			var thieu: bool = (s.get("icons", []) as Array).size() != 2 or (s.get("view", []) as Array).is_empty() or (s.get("icons", []) as Array).any(func(i: String) -> bool: return not ResourceLoader.exists("res://assets/ui/icons2/%s.png" % i))
@@ -93,12 +93,14 @@ func _qua_dem() -> void:
 	ok(b.placed and b.scenes == 0 and b.ember != null and b.ember.position.distance_to(BeastMood.SPOT) < 0.05, "mở lại game: mảnh đá đã nằm sẵn, không diễn lại")
 	var e2: float = b._light.light_energy
 	await moi(3, ["manh_am"]); await sec(0.6); b = m.beast
-	ok(absf(c2 - 0.4) < 0.05 and b.cold > c2 + 0.1 and b._light.light_energy < e2, "ngày 3 lạnh hơn ngày 2 (%.2f, %.2f), đá sáng yếu hơn" % [c2, b.cold])
+	ok(c2 < 0.05 and b.cold < 0.05 and b._light.light_energy > e2 * 0.7, "ngày 3 Cụ vẫn ấm như ngày 2 (%.2f, %.2f), lửa không tàn" % [c2, b.cold])
 	await moi(3); await sec(0.6); ok((m.beast as BeastMood).cold > 0.9, "không mảnh: ngày 3 lạnh buốt")
 
 func _ban_do() -> void:
-	giu = true; await moi(1); giu = false; var s := m.open as JourneyMapScreen
-	ok(s != null and s.mode == "first" and s.walking, "ngày 1 mở bản đồ, Cụ đang đi")
+	giu = true; await moi(1); giu = false; ok(not m.open is JourneyMapScreen, "ngày 1 bản mới: không bản đồ nào tự mở")
+	await shut(); Data.b4x.on["hud"] = false  # bản đồ đầy đủ (sau ba ngày đầu) vẫn phải chạy đúng
+	var s := await ban_do("first"); await sec(0.1)
+	ok(s.mode == "first" and s.walking, "bản đồ mở đầu, Cụ đang đi")
 	ok(s.find_child("go", true, false) == null, "tự chạy thì không có nút phải bấm")
 	await sec(0.3); var vs := get_viewport().get_visible_rect().size
 	var tim := s._p(s.spot(Journey.stops().size() - 1) + Vector2(0, -105)); var cu := s._p(s.turtle_at())
@@ -108,7 +110,7 @@ func _ban_do() -> void:
 	await sec(1.8); ok(con(s), "chưa đóng khi chưa kể xong"); await sec(1.6); ok(not con(s) and not get_tree().paused, "khoảng 3 giây thì tự đóng")
 	s = await ban_do("first"); await sec(0.5)
 	var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = true; s._gui_input(e)
-	ok(not con(s) and not s.walking and s.turtle_at().distance_to(s.spot(0)) < 1.0, "chạm là đóng ngay")
+	ok(not con(s) and not s.walking and s.turtle_at().distance_to(s.spot(0)) < 1.0, "chạm là đóng ngay"); Data.b4x.on["hud"] = true
 	Progress.s.rua.day = 2; s = await ban_do("move"); await sec(0.1)
 	ok(s.turtle_at().distance_to(s.spot(0)) < 120.0, "sáng: đi từ nơi cũ"); await sec(1.6); ok(con(s) and s.turtle_at().distance_to(s.spot(1)) < 1.0, "tới nơi mới"); await sec(0.8); ok(not con(s), "bản đồ sáng tự đóng trong khoảng 2 giây")
 	s = await ban_do("view"); await sec(3.5); ok(con(s) and s.find_child("go", true, false) != null and s.find_child("X", true, false) != null, "chế độ xem: không tự đóng"); s.close(); await sec(0.1)
@@ -150,7 +152,7 @@ func _chup(ten: String, cho: float = 0.4) -> void:
 	await sec(cho); await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/%s.png" % [shots, ten]); print("ANH ", ten)
 func _anh() -> void:
 	DirAccess.make_dir_recursive_absolute(shots)
-	giu = true; await moi(1); giu = false; var s := m.open as JourneyMapScreen; await _chup("01_mo_dau", 0.3); await _chup("02_mo_dau_di", 1.0); s.dismiss(); await shut()
+	await moi(2); var s := await ban_do("move"); await _chup("01_mo_dau", 0.3); await _chup("02_mo_dau_di", 1.0); s.dismiss(); await shut()
 	await sec(0.2); tw._over = 30.0; await sec(2.0); (m.beast as BeastMood)._breath_t = 0.0; await _chup("03_ngay1_ca_con", 1.0)
 	tw._over = 0.0; await _chup("04_ngay1_lang", 1.5)
 	Story.mark("cuu_dan"); Story.mark("manh_am"); await _chup("05_manh_bay", 0.45); await _chup("06_suong_tan", 0.8); await _chup("07_cu_ngang_dau", 0.8); await _chup("08_am", 2.5)
