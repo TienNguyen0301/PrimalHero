@@ -57,7 +57,9 @@ func _make_tower() -> Node3D:
 	var ring := Node3D.new(); ring.name = "tam"; o.add_child(ring); var R := float(Tribe.bld("tower").range)
 	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.albedo_color = Color(1.0, 0.82, 0.3, 0.75)
 	var dash := BoxMesh.new(); dash.size = Vector3(0.18, 0.04, TAU * R / 64.0)
-	for i in 40:  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1
+	var blind := Story.night().any(func(g: Dictionary) -> bool: return bool(g.get("blind", false)))
+	for i in 40:  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1; đêm có lối chòi không với tới thì chỉ vẽ phía tây
+		if blind and q.lp.x + cos(TAU * i / 40.0) * R > -0.8: continue
 		var d := MeshInstance3D.new(); d.mesh = dash; d.material_override = m; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ring.add_child(d); var a := TAU * i / 40.0; d.position = Vector3(cos(a) * R, 0.12, sin(a) * R); d.rotation.y = -a
 	var need := Tribe.need("tower"); var row := 0  # mỗi món một khấc tròn rỗng trên đất, trước ô: góp tới đâu hiện món tới đó
 	var dot := GradientTexture2D.new(); dot.width = 48; dot.height = 48; dot.fill = GradientTexture2D.FILL_RADIAL; dot.fill_from = Vector2(0.5, 0.5); dot.fill_to = Vector2(0.5, 0.0)

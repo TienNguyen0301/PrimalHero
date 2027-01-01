@@ -94,4 +94,6 @@ func _move(dir: Vector3, spd: float, dt: float, clip: String = "run") -> void:  
 		if _still > 6.0: _way.clear(); _still = 0.0
 	super(dir, spd, dt, clip)
 
+func route(w: Array) -> void: _way = PackedVector3Array(w); _still = -4.0  # lối định sẵn, khỏi kẹt sau nhà
+
 func alert() -> void: pass

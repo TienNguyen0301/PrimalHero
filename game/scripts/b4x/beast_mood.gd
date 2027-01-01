@@ -7,6 +7,7 @@ const EMBER := "manh_am"
 const SPOT := Vector3(0.0, 0.62, -1.3)  # cục lửa nằm trong bếp giữa làng (env_brazier của Cụ Rùa)
 const WARM_R := 3.3
 const FLY := 0.7       # giây mảnh đá bay
+const EYE := 1.6       # giây máy áp vào đầu Cụ; mí mở ngay sau đó
 const MELT := 1.3      # giây sương loang tan
 const PUFFS := 5
 const LOW := 0.9       # Cụ nằm rạp: hạ hình xuống ngần này
@@ -57,6 +58,7 @@ const GLOW_R := 16.0
 static var _vein: Shader
 var _veins: ShaderMaterial
 var _warm: float = -1.0      # bán kính đã sáng tới, -1 là chưa tính
+var _looked: bool = false
 static func vein_mat() -> ShaderMaterial:
 	if _vein == null:
 		_vein = Shader.new(); _vein.code = """shader_type spatial;
@@ -64,6 +66,7 @@ render_mode unshaded, blend_add, depth_draw_never, shadows_disabled;
 uniform vec3 c = vec3(0.0);
 uniform float r = 0.0;
 uniform float k = 1.0;
+uniform float zmin = -9.0;   // không phủ lên đầu Cụ: đầu sáng chói thì mất nét mắt
 varying vec3 wp; varying float up;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; up = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz).y; }
 float wave(vec2 p) { return sin(p.x * 1.15 + sin(p.y * 0.9) * 1.6) + sin(p.y * 1.25 + sin(p.x * 0.8) * 1.7); }
@@ -73,6 +76,8 @@ void fragment() {
 	float ring = 1.0 - smoothstep(0.0, 0.12, abs(fract(l * 0.34) - 0.5));
 	float a = max(line, ring * 0.45) * (1.0 - smoothstep(r - 1.2, r, l)) * smoothstep(0.15, 0.6, up);
 	float front = (1.0 - smoothstep(0.0, 1.1, abs(l - r + 0.6))) * step(r, 15.5);
+	float body = smoothstep(zmin - 1.0, zmin + 1.0, wp.z - c.z);
+	a *= body; front *= body;
 	ALBEDO = vec3(1.0, 0.46, 0.08) * (a * (0.11 + 0.05 * sin(TIME * 2.0 - l * 0.8)) + front * 0.6 * smoothstep(0.15, 0.6, up)) * k;
 }"""
 	var m := ShaderMaterial.new(); m.shader = _vein; return m
@@ -85,7 +90,7 @@ func _quad(parent: Node3D, size: float) -> MeshInstance3D:
 func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): dựng lại mọi hình trên đó
 	_back = tw.back; _ride = null
 	if not _puffs.is_empty() and is_instance_valid(_puffs[0]): _puffs[0].get_parent().queue_free()
-	_puffs.clear(); _mist.clear(); ember = null; _light = null
+	_puffs.clear(); _mist.clear(); ember = null; _light = null; _pit = null
 	if folk and is_instance_valid(folk): folk.queue_free()
 	folk = null
 	if not Story.on(): return
@@ -98,7 +103,7 @@ func _build() -> void:  # lưng vừa dựng lại (vào game, rùa rộng ra): 
 		if "env_boulder" in path or "env_chief_tent" in path:
 			for q: MeshInstance3D in c.find_children("*", "MeshInstance3D", true, false): q.material_overlay = _prop
 	_veins = vein_mat(); _deck.next_pass = _veins
-	_ride = tw.ride; _ride.set_frost(_frost())
+	_ride = tw.ride; _ride.set_frost(_frost()); _dim_head(_ride)
 	var mouth := Node3D.new(); mouth.name = "breath"; tw.add_child(mouth)  # nằm ngoài lưng và đất săn: đất săn bị dỡ mỗi tối, khói mà nằm trong đó thì mất theo
 	for i in PUFFS: _puffs.append(_quad(mouth, 1.0)); _puffs[i].set_meta("age", 9.0)
 	for i in MIST: _mist.append(_quad(mouth, 3.0))
@@ -110,6 +115,7 @@ var _fl: Array[Sprite3D] = []
 var _fk: float = 0.0
 func _flame(dt: float, got: int) -> void:
 	var weak := bool(Story.day().get("weak_fire", false))
+	_hearth_cold(weak and not (placed or scene_t >= FLY))
 	if not weak and got <= 0:
 		for f in _fl: f.visible = false
 		return
@@ -118,15 +124,53 @@ func _flame(dt: float, got: int) -> void:
 		for q: Array in [[Color(1.0, 0.35, 0.08, 0.75), 2.2, 0.95], [Color(1.0, 0.62, 0.12, 0.9), 1.25, 1.15], [Color(1.0, 0.9, 0.55, 0.95), 0.6, 1.05]]:
 			var s := StoryDay._halo(_back, q[0], q[1], Vector3(SPOT.x, q[2], SPOT.z), false); s.set_meta("y", q[2]); s.set_meta("sc", s.pixel_size); _fl.append(s)
 	var lit := placed or scene_t >= FLY
-	_fk = move_toward(_fk, 1.75 if lit else 0.55, dt * (3.0 if lit else 1.0))
+	for f in _fl: f.visible = lit
+	_fk = move_toward(_fk, 1.75 if lit else 0.3, dt * (3.0 if lit else 1.0))
+	if not lit:
+		if not tw._fires.is_empty(): tw._fires[0].light_color = Color("#ff4a20"); tw._fires[0].light_energy = 0.16 + 0.05 * sin(_t * 2.3)
+		return
+	if not tw._fires.is_empty(): tw._fires[0].light_color = Color("#ffcf96")
 	if lit and scene_t >= FLY and scene_t < FLY + 0.12: _fk = 2.8; tw.vfx.burst(TurtleWorld.BACK + SPOT, Color("#ffb048"), 26, 6.0); tw.vfx.ring(TurtleWorld.BACK + SPOT, 8.0, Color("#ffd9a0"), false, 1.0)
 	var night := tw.cyc.phase == DayCycle.P.NIGHT
 	for i in _fl.size():
 		var s := _fl[i]; var jit := sin(_t * (9.0 + i * 4.0) + i) * 0.10 + sin(_t * 23.0 + i * 2.0) * 0.06
-		if not lit and i == 0: jit *= 2.0
 		s.visible = true; s.pixel_size = float(s.get_meta("sc")) * _fk * (1.0 + jit) * (0.8 if night and i == 0 else 1.0); s.position.y = float(s.get_meta("y")) + (_fk - 0.55) * 0.35 + jit * 0.2
 	if lit and Engine.get_process_frames() % 20 == 0 and tw.at == "back": tw.vfx.burst(TurtleWorld.BACK + SPOT + Vector3.UP * 0.9, Color("#ffb048"), 2, 1.6)
-	if not tw._fires.is_empty(): tw._fires[0].light_energy = maxf(0.0, _fk * (0.35 if not lit else 0.75) * (1.0 + 0.12 * sin(_t * 11.0)))
+	if not tw._fires.is_empty(): tw._fires[0].light_energy = maxf(0.0, _fk * 0.75 * (1.0 + 0.12 * sin(_t * 11.0)))
+
+var _pit: Node3D
+var _smoke: Array[Sprite3D] = []
+var _coal: Array[Sprite3D] = []
+func _hearth_cold(cold_: bool) -> void:
+	var braziers: Array = _back.get_children().filter(func(c: Node) -> bool: return "env_brazier" in String(c.scene_file_path))
+	for c: Node3D in braziers:
+		if c.visible == cold_ and (cold_ or _pit != null): c.visible = not cold_
+	if not cold_:
+		if _pit and is_instance_valid(_pit): _pit.queue_free()
+		_pit = null; return
+	if _pit == null or not is_instance_valid(_pit) or _pit.get_parent() != _back:
+		_pit = Node3D.new(); _pit.name = "bep_tat"; _back.add_child(_pit); _pit.position = Vector3(SPOT.x, 0, SPOT.z); _smoke.clear(); _coal.clear()
+		for i in 8:  # vòng đá và mấy khúc than
+			var a := TAU * i / 8.0; Terrain._box(_pit, Terrain._mat("cliff"), Vector3(0.38, 0.26, 0.32), Vector3(cos(a) * 0.72, 0.12, sin(a) * 0.72), -a, 0.0, true)
+		for i in 4: Terrain._box(_pit, Terrain._mat("crack"), Vector3(0.16, 0.14, 0.75), Vector3(0, 0.1 + i * 0.015, 0), i * 0.8, 0.0)
+		for q: Array in [[Vector3(0.12, 0.3, 0.1), 0.62], [Vector3(-0.2, 0.28, -0.08), 0.42], [Vector3(0.05, 0.26, -0.22), 0.3]]:
+			var s := StoryDay._halo(_pit, Color(1.0, 0.16, 0.03, 0.95), float(q[1]), q[0], false); s.set_meta("sc", s.pixel_size); _coal.append(s)
+		for i in 5:
+			var s := StoryDay._halo(_pit, Color(0.90, 0.89, 0.92, 0.95), 0.8, Vector3.ZERO, false); s.render_priority = 1; _smoke.append(s)
+	for i in _coal.size(): _coal[i].pixel_size = float(_coal[i].get_meta("sc")) * (0.8 + 0.3 * absf(sin(_t * 1.7 + i * 2.1)))
+	for i in _smoke.size():  # khói mảnh bốc lên, loãng dần
+		var u := fmod(_t * 0.22 + i * 0.2, 1.0); var s := _smoke[i]
+		s.position = Vector3(sin(u * 5.0 + i) * 0.35 * u + u * 0.5, 0.7 + u * 3.6, 0); s.pixel_size = (0.5 + u * 0.9) * 0.8 / 64.0; s.modulate.a = sin(PI * u) * 0.9
+
+func _dim_head(t: Turtle) -> void:  # đầu Cụ hứng nắng và lửa: hạ sáng để thấy mắt
+	if not Story.has(): return
+	for mi: MeshInstance3D in t.model.find_children("Neck_part", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var m := mi.get_surface_override_material(i) as ShaderMaterial
+			if m == null: m = mi.material_override as ShaderMaterial
+			if m: m.set_shader_parameter("out_k", Vector3(0.66, 0.64, 0.66))
+
+func _face() -> Vector3: return _ride.mouth() + Vector3(-1.6, 1.0, 1.8)  # giữa mặt, nhìn chéo từ phía trước
 
 func _frost() -> ShaderMaterial:  # sương trên rùa, kèm lượt hoa văn ấm
 	var m := _mat("frost"); m.next_pass = _veins; return m
@@ -157,8 +201,14 @@ func _scene(dt: float) -> void:
 		placed = true; var p := TurtleWorld.BACK + SPOT; tw.vfx.ring(p, 3.6, Color("#ffb050"), false, 0.7); tw.vfx.flash(p + Vector3.UP * 0.8, 1.8, Color("#ffc070"), 0.3, Color("#fff0d0")); tw.shake(0.15); Audio.sfx("jingle_mo_khoa", 0.7)
 	if was < FLY + 0.15 and scene_t >= FLY + 0.15:  # Cụ mở mắt, ngẩng đầu, ngoái lại
 		_ride.act("call"); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.sfx("boss_xuat_hien", 0.3, 0.0); tw.shake(0.3); Audio.buzz(80)  # gầm khẽ
-		if tw.cyc.phase != DayCycle.P.NIGHT: tw._over = 1.5  # liếc trọn con rùa; chạm cần là máy quay về ngay
-	if scene_t >= FLY + MELT: scene_t = -1.0
+		if tw.cyc.phase != DayCycle.P.NIGHT and not Story.rule("weak_fire", false): tw._over = 1.5  # liếc trọn con rùa; chạm cần là máy quay về ngay
+	var close := bool(Story.rule("weak_fire", false)) and tw.cyc.phase != DayCycle.P.NIGHT
+	if close and was < EYE and scene_t >= EYE: tw.cine = {"look": _face(), "pitch": 27.0, "dist": 19.0, "yaw": -142.0}; _looked = true  # khoảnh khắc chính: áp vào mắt Cụ
+	if _looked and not tw.cine.is_empty(): tw.cine.look = _face()  # đầu Cụ còn đang ngẩng: máy bám theo
+	if close and was < EYE + 1.0 and scene_t >= EYE + 1.0: Audio.sfx("rua_buoc", 0.9, 0.0); tw.shake(0.2); tw.vfx.ring(_ride.mouth(), 2.6, Color("#ffd9a0"), false, 0.8)
+	if scene_t >= (EYE + 2.4 if close else FLY + MELT):
+		scene_t = -1.0
+		if _looked: tw.cine = {}; _looked = false
 
 # ---------------- mỗi khung hình ----------------
 func _sync() -> void:
@@ -201,7 +251,9 @@ func _turtles(dt: float) -> void:  # hai con Cụ Rùa (trên lưng và dưới 
 	var blink := fmod(_t, 4.6); var shut := clampf(1.0 - absf(blink - 0.45) / 0.45, 0.0, 1.0)  # chớp chậm, nặng
 	var asleep := bool(Story.rule("weak_fire", false)) and not placed  # chưa có lửa: nhắm nghiền
 	var want_lid := 1.0 if asleep else clampf((cold - 0.25) * 0.75, 0.0, 0.55) + shut * 0.5 * clampf(cold * 1.6, 0.0, 1.0)
-	_lid = 0.0 if scene_t >= FLY or tw.awake else lerpf(_lid, want_lid, 1.0 - exp(-14.0 * dt))
+	var opening := scene_t >= 0.0 and bool(Story.rule("weak_fire", false)) and tw.cyc.phase != DayCycle.P.NIGHT
+	if opening: _lid = clampf(1.0 - (scene_t - EYE - 0.6) / 0.7, 0.0, 1.0)  # nhắm cho tới khi máy đã áp vào, rồi mở từ từ
+	else: _lid = 0.0 if scene_t >= FLY or tw.awake or placed else lerpf(_lid, want_lid, 1.0 - exp(-14.0 * dt))
 	var jit := sin(_t * 48.0) * 0.11 * sin(PI * clampf(_shiver / 0.8, 0.0, 1.0))
 	for q: Variant in [_ride, _shell]:
 		if q == null or not is_instance_valid(q): continue

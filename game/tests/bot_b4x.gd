@@ -57,7 +57,16 @@ func _process(d: float) -> void:
 		if tw.cyc.phase == DayCycle.P.DAY: o["danh" if tw.in_fight() else "trong"] += d
 
 func _goal(w: World, p: Player) -> Vector3:
-	if a.has("dungyen") and tw.cyc.phase == DayCycle.P.NIGHT: return p.global_position  # đo đêm không làm gì: lều mất bao nhiêu
+	if a.has("log") and tw.cyc.phase == DayCycle.P.NIGHT and Engine.get_physics_frames() % 30 == 0 and tw.enemies.any(func(e: Enemy) -> bool: return e.has_meta("blind") and e.flat_dist(tw.tent.global_position) < 6.0):
+		print("  LOG lều %d hero %s | " % [tw.tent.health.hp, p.global_position - TurtleWorld.BACK], tw.enemies.map(func(e: Enemy) -> String: return "%s%s hp%d d%.1f" % [e.id if "id" in e else "", ("(E) st%d %s" % [e.state, (e.global_position - TurtleWorld.BACK).snappedf(0.1)]) if e.has_meta("blind") else "", e.health.hp, e.flat_dist(tw.tent.global_position)]))
+	if a.has("dungyen") and tw.cyc.phase == DayCycle.P.NIGHT:  # đo đêm đứng yên cạnh chòi: lều mất bao nhiêu
+		var side := TurtleWorld.BACK + Vector3(-4.6, 0, 3.0); rush = true  # không né, không giữ khoảng cách
+		return side if p.global_position.distance_to(side) > 1.0 else p.global_position
+	if a.has("chan") and tw.cyc.phase == DayCycle.P.NIGHT:  # đo đêm làm theo mũi tên: chạy ra chặn đúng con được chỉ
+		var h := tw.home_goal()
+		if h.has("p"):
+			var r := (tw.guide as TurtleGuide).path(p.global_position, h.p); var to: Vector3 = (tw.guide as TurtleGuide).ahead(p.global_position, r) if r.size() > 2 else h.p
+			return to if p.global_position.distance_to(h.p) > 3.0 else p.global_position
 	if kieu == "mo": return _mo(w, p)
 	if tw.at != "hunt" or tw.story == null or tw.story.done() or tw.cyc.phase == DayCycle.P.DUSK: return super(w, p)
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
