@@ -6,7 +6,7 @@ const CAP := 90        # mảnh cùng lúc cho mỗi khối; đầy thì bỏ m�
 const CAP_VA := 40
 ## Chất: [khối, màu tối, màu sáng, nảy, cỡ dẹt ngang, cỡ dẹt dọc]
 const MAT := {
-	"da": ["da", Color("#6f675f"), Color("#d2c2ab"), 0.36, 0.85, 0.9], "dat": ["da", Color("#5e4128"), Color("#9a7248"), 0.10, 0.8, 1.0],
+	"da": ["da", Color("#5d564f"), Color("#a3968a"), 0.36, 0.85, 0.9], "dat": ["da", Color("#5e4128"), Color("#9a7248"), 0.10, 0.8, 1.0],
 	"go": ["dam", Color("#8a5c2e"), Color("#e0b878"), 0.25, 0.20, 0.13], "xuong": ["dam", Color("#c9b88f"), Color("#f4ead0"), 0.30, 0.30, 0.20], "giap": ["dam", Color("#55606a"), Color("#aab4b8"), 0.45, 0.60, 0.16],
 }
 var _mm: Dictionary = {}

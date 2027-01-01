@@ -68,7 +68,7 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 		if not is_instance_valid(w): Flip.busy = false; return
 	if B4x.on("vfx2"):  # khói và vật lửa chưa nằm trong các lượt trên; xong thì bỏ kho đã vẽ thử, trận sẽ mở kho mới
 		FxSheet.of(w).puff("khoi", p, Vector3.ZERO, 1.0, 0.1); FxBonfire.make(bin, p)
-		var ff := FxFine.of(w); ff.burst(p, 1.0); ff.charge(p, 1.0, 0.2); ff.crown(p, 1.0); ff.tail(p, Vector3.UP * 2.0, 1.0); ff.zone(p, 1.0, 0.2); ff.crack(p, 1.0); ff.dust(p, 0.5, 2, 1.0, 0.5)  # bộ hạt mịn: mỗi shader min_* một lượt
+		var ff := FxFine.of(w); ff.burst(p, 1.0); ff.charge(p, 1.0, 0.2); ff.crown(p, 1.0); ff.tail(p, Vector3.UP * 2.0, 1.0); ff.zone(p, 1.0, 0.2); ff.shock(p, 1.0); ff.crack(p, 1.0); ff.dust(p, 0.5, 2, 1.0, 0.5)  # bộ hạt mịn: mỗi shader min_* một lượt
 		for i in 3: await w.get_tree().process_frame
 		if not is_instance_valid(w): Flip.busy = false; return
 		for n: String in ["fx_sheet", "fx_blast", "fx_impact", "fx_fine"]:
