@@ -13,6 +13,7 @@
    "night_auto": {"after": "tower", "wait": 8.0},
    "dawn": {"next": "Ngày 2: Mỏ Đá Cũ"},
    "weak_fire": true,
+   "come": 4.0,
    "deeds": ["cuu_dan", "manh_am", "dung_tower"],
    "banner": {"morning": "Lửa sắp tắt", "hunt": "", "night": "Giữ làng!"},
    "map": {

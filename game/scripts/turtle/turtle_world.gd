@@ -246,7 +246,7 @@ func _glint() -> void:  # viền nắng phập phồng chậm; mỏ trong khung 
 	for n in _nodes: (n.n as Harvest).hint(int(n.left) > 0 and not full and n != _wk and Vector2(p.x - n.p.x, p.z - n.p.z).length() < 18.0)
 func hinted(p: Vector3) -> bool: return _nodes.any(func(n: Dictionary) -> bool: return (n.n as Harvest).tip.visible and Vector2(n.p.x - p.x, n.p.z - p.z).length() < 0.3)
 func _stair() -> void:  # cầu thang ở đuôi Cụ: bậc gỗ, cột sáng, vòng vàng dưới chân. Đây là đích "về làng"
-	var o := Node3D.new(); o.name = "cau_thang"; hunt.add_child(o); o.position = shell.tail(); o.position.y = 0.0
+	var o := Node3D.new(); o.name = "cau_thang"; hunt.add_child(o); o.position = shell.tail(); o.position.y = 0.0; _steps_n = o; _coming = false
 	for i in 5: Terrain._box(o, Terrain._mat("wood"), Vector3(2.2, 0.22, 0.6), Vector3(0, 0.15 + i * 0.42, -0.2 - i * 0.55), 0.0, 0.0, true)
 	for s: float in [-1.35, 1.35]:
 		Terrain._box(o, Terrain._mat("wood"), Vector3(0.22, 1.5, 0.22), Vector3(s, 0.75, 0.1), 0.0, 0.0, true)
@@ -1482,7 +1482,7 @@ func _feet_dust() -> void:
 	for x: float in [-6.0, 6.0]:
 		for z: float in [-5.0, 5.0]: vfx.burst(BACK + Vector3(x * _w, -_high() + 0.3, z * _w), Color("#d8c8a0"), 14, 4.0)
 func _turtle_stop() -> void:  # trên đất: Cụ dừng ở chỗ hợp chuyện; hoàng hôn vẫn đi nhưng không quá mốc (đá chắn, mép suối)
-	if Story.has() and String(Story.rule("travel", "")) == "rest": shell.speed = 0.0; return  # ngày chuyện Cụ nằm nghỉ: dưới đất cũng không tự trôi, về lúc nào Cụ vẫn ở đó
+	if Story.has() and String(Story.rule("travel", "")) == "rest": _greet(); return  # ngày chuyện Cụ nằm nghỉ: dưới đất cũng không tự trôi, về lúc nào Cụ vẫn ở đó
 	var halt := float(def.get("halt_z", -999.0)); var end := float(def.get("end_z", -999.0))
 	if cyc.phase == DayCycle.P.DAY and halt > -900.0:
 		var left := shell.position.z - halt
@@ -1491,6 +1491,20 @@ func _turtle_stop() -> void:  # trên đất: Cụ dừng ở chỗ hợp chuy�
 			if not _halted: _halted = true; shell.gaze(shell.position + Vector3(-6, 0, -10), 3.0); vfx.burst(shell.position + Vector3(-4, 0.3, -5), Color("#d8c8a0"), 14, 4.0); vfx.burst(shell.position + Vector3(-4, 0.3, 4), Color("#d8c8a0"), 14, 4.0); Audio.sfx("rua_buoc", 0.8)
 		else: shell.speed = float(Data.turtle.speed_day) * clampf(left / 3.0, 0.3, 1.0)
 	elif cyc.phase == DayCycle.P.DUSK and shell.position.z <= end: shell.position.z = end; shell.speed = 0.0
+
+const COME_V := 2.5
+var _steps_n: Node3D   # cầu thang, đi theo đuôi
+var _coming: bool = false
+func _greet() -> void:  # vừa lấy được lửa: Cụ đứng dậy, gầm, bước tới đón ở cửa lối tắt rồi nằm lại
+	var to := float(Story.rule("come", -999.0))
+	if to < -900.0 or not Story.flag("manh_am") or shell.position.z <= to: shell.speed = 0.0; _coming = false
+	else:
+		if not _coming:
+			_coming = true; shell.act("call"); shake(0.35); Audio.sfx("boss_xuat_hien", 0.7, 0.0); Audio.sfx("rua_buoc", 1.0, 0.0); shell.gaze(player.global_position, 3.0)
+			for x: float in [-5.0, 5.0]:
+				for z: float in [-5.0, 5.0]: vfx.burst(shell.position + Vector3(x, 0.3, z), Color("#d8c8a0"), 12, 4.0)
+		shell.speed = COME_V * clampf((shell.position.z - to) / 2.0, 0.35, 1.0)
+	if _steps_n and is_instance_valid(_steps_n): _steps_n.position = shell.tail() * Vector3(1, 0, 1)
 
 # ---------------- B4X: việc ban ngày hiện lên lưng rùa ----------------
 var _props: Node3D

@@ -1,0 +1,56 @@
+extends "res://tests/b4x_level.gd"
+## Ngày 1 chơi chậm (không giới hạn giờ) và Cụ Rùa đi đón ở cửa lối tắt sau khi lấy lửa.
+const NGA := Vector3(-4, 0, 3)  # chỗ lối tắt rẽ khỏi đường cũ
+
+func dai(a: Vector3) -> Array:  # [số mét tới đuôi Cụ theo mũi tên, có đi lối tắt không]
+	var gu := tw.guide as TurtleGuide; var t := tw.shell.tail() * Vector3(1, 0, 1); var r := gu.path(a, t); var o := 0.0; var cu := a; var tat := false
+	for q in r:
+		o += Vector2(q.x - cu.x, q.z - cu.z).length(); cu = q; tat = tat or Vector2(q.x - 24.0, q.z - 11.0).length() < 3.5
+	return [o + Vector2(t.x - cu.x, t.z - cu.z).length() if not r.is_empty() else -1.0, tat]
+
+func _ready() -> void:
+	bat_dau("test_b4x_tat"); await ngay(1)
+	ok(tw.cyc.total <= 0.0 and tw.cyc.phase == DayCycle.P.DAY, "ngày 1 không giới hạn giờ")
+	p.global_position = Vector3(20, 0, 26); p.reset_physics_interpolation()  # đứng giữa rừng, xa cầu thang
+	Engine.time_scale = 10.0; await sec(300.0); Engine.time_scale = 1.0; await shut()
+	ok(tw.at == "hunt" and tw.cyc.phase == DayCycle.P.DAY and tw.slack(80.0) > 100.0, "đứng yên 300 giây dưới đất: vẫn là ban ngày, không báo trễ")
+	var z0 := tw.shell.position.z; var cu: Array = dai(NGA)
+	for i in 2: tw.terrain.call("hit_boulder", "boulder"); await sec(0.8)
+	await sec(1.5); await shut()
+	var dong: Array = dai(NGA)
+	ok(absf(tw.shell.position.z - z0) < 0.5, "chưa lấy lửa thì Cụ vẫn nằm yên (z %.1f)" % tw.shell.position.z)
+	Story.mark("cuu_dan"); tw.story.idx = tw.story.steps.size(); p.global_position = Vector3(-6, 0, 2); p.reset_physics_interpolation(); Story.mark("manh_am")
+	await sec(1.0); ok(tw.shell.speed > 2.0, "lấy lửa: Cụ đứng dậy đi tới (%.1f m/s)" % tw.shell.speed)
+	await sec(9.0)
+	var t := tw.shell.tail()
+	ok(tw.shell.speed == 0.0 and absf(tw.shell.position.z - 4.0) < 0.3, "tới cửa lối tắt thì nằm lại (z %.1f, đuôi %.1f, %.1f)" % [tw.shell.position.z, t.x, t.z])
+	var st := tw.hunt.get_node_or_null("cau_thang") as Node3D
+	ok(st != null and st.position.distance_to(t * Vector3(1, 0, 1)) < 0.2, "cầu thang đi theo đuôi")
+	var moi: Array = dai(NGA)
+	print("MÉT từ chỗ rẽ: đường cũ (Cụ nằm cũ, đá chưa vỡ) %.0f | đá vỡ, Cụ chưa đi %.0f (lối tắt: %s) | Cụ đã đón %.0f (lối tắt: %s)" % [cu[0], dong[0], dong[1], moi[0], moi[1]])
+	ok(moi[1] and moi[0] > 0.0 and moi[0] < cu[0] - 5.0, "mũi tên chọn lối tắt và ngắn hơn đường cũ")
+	for q: Vector3 in [Vector3(29.5, 0, 13.5), Vector3(24, 0, 11), Vector3(33, 0, 16)]:  # cửa lối tắt giữa hai hàng đá
+		var c := tw.shell.mid(); var h := tw.shell.half()
+		ok(Vector2((q.x - c.x) / h.x, (q.z - c.z) / h.y).length() > 1.0, "thân Cụ không bít cửa lối tắt tại %s" % q)
+	tw.bag = {"wood": 10, "stone": 15}; p.global_position = Vector3(31, 0, 15.5); p.reset_physics_interpolation(); await sec(0.3)
+	for i in 60:
+		if tw.at == "back": break
+		var d := tw.shell.tail() - p.global_position; m.hud.joy.value = Vector2(d.x, d.z).normalized(); await sec(0.1)
+	m.hud.joy.value = Vector2.ZERO
+	ok(tw.at == "back", "đi theo lối tắt là lên được lưng Cụ")
+	await canh(8.0)
+	ok(Story.flag("lua_bep") and tw.cyc.phase == DayCycle.P.DAY, "chơi chậm vẫn có cảnh lửa về bếp, chưa vào đêm")
+	p.global_position = tw.plot_pos("tower"); p.reset_physics_interpolation(); await canh(6.0)
+	ok(Tribe.lv("tower") == 1, "dựng được chòi")
+	await canh(14.0)
+	ok(tw.cyc.phase == DayCycle.P.NIGHT, "dựng chòi xong trời tự tối")
+	# đang đi mà hero đã tới đuôi: vẫn lên được
+	await ngay(1); Story.mark("cuu_dan"); Story.mark("manh_am"); await sec(2.0)
+	ok(tw.shell.speed > 1.0, "Cụ đang đi")
+	p.global_position = tw.shell.tail() * Vector3(1, 0, 1) + Vector3(0, 0, 6.0); p.reset_physics_interpolation(); await sec(0.3)
+	for i in 60:
+		if tw.at == "back": break
+		var d := tw.shell.tail() - p.global_position; m.hud.joy.value = Vector2(d.x, d.z).normalized(); await sec(0.1)
+	m.hud.joy.value = Vector2.ZERO
+	ok(tw.at == "back", "Cụ đang đi vẫn lên được")
+	het("B4X_TAT")
