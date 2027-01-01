@@ -116,6 +116,7 @@ var _fl: Array[Sprite3D] = []
 var _fk: float = 0.0
 func _flame(dt: float, got: int) -> void:
 	var weak := bool(Story.day().get("weak_fire", false))
+	if B4x.on("vfx2"): _bonfire(dt, not weak or placed or scene_t >= FLY); return
 	_hearth_cold(weak and not (placed or scene_t >= FLY))
 	if not weak and got <= 0:
 		for f in _fl: f.visible = false
@@ -138,6 +139,16 @@ func _flame(dt: float, got: int) -> void:
 		s.visible = true; s.pixel_size = float(s.get_meta("sc")) * _fk * (1.0 + jit) * (0.8 if night and i == 0 else 1.0); s.position.y = float(s.get_meta("y")) + (_fk - 0.55) * 0.35 + jit * 0.2
 	if lit and Engine.get_process_frames() % 20 == 0 and tw.at == "back": tw.vfx.burst(TurtleWorld.BACK + SPOT + Vector3.UP * 0.9, Color("#ffb048"), 2, 1.6)
 	if not tw._fires.is_empty(): tw._fires[0].light_energy = maxf(0.0, _fk * 0.75 * (1.0 + 0.12 * sin(_t * 11.0)))
+
+## Bếp làng mới: một đống củi thật thay cho cái bếp đá và mấy đốm sáng. Tắt khoá vfx2 thì về cách cũ.
+var _bon: FxBonfire
+func _bonfire(dt: float, lit: bool) -> void:
+	if tw.hearth == null or not is_instance_valid(tw.hearth): return
+	if _bon == null or not is_instance_valid(_bon) or _bon.get_parent() != _back: FxTier.start(); _bon = FxBonfire.make(_back, tw.hearth.position, FxBonfire.pick); _fk = 1.0 if lit else 0.0
+	_bon.visible = tw.hearth.visible or _bon.get_meta("an", false); tw.hearth.visible = false; _bon.set_meta("an", true)
+	if lit and scene_t >= FLY and scene_t < FLY + 0.12: _fk = 1.55; FxBlast._kho(tw).sparks(TurtleWorld.BACK + SPOT + Vector3.UP * 0.5, 1.0, 26)
+	_fk = move_toward(_fk, 1.0 if lit else 0.0, dt * (0.5 if _fk > 1.0 else 1.6)); _bon.k = _fk
+	if not tw._fires.is_empty(): _bon.light = tw._fires[0]; _bon.light.light_color = Color("#ffb877") if lit else Color("#ff4a20"); _bon.light_k = maxf(0.30, tw._fire_k * 1.05) if lit else 0.0
 
 var _pit: Node3D
 var _smoke: Array[Sprite3D] = []
@@ -240,7 +251,9 @@ func _process(dt: float) -> void:
 	for m: ShaderMaterial in [_deck, _prop]: m.set_shader_parameter("warm_c", TurtleWorld.BACK + SPOT); m.set_shader_parameter("warm_r", warm)
 	if ember:
 		var pw := ember_power(Tribe.day(), got) * (1.0 + 0.12 * sin(_t * 3.1))
-		_light.light_energy = 1.5 * pw; _glow.set_shader_parameter("c", Color("#ff8a30") * Color(pw, pw, pw))
+		_light.light_energy = (0.45 if B4x.on("vfx2") and scene_t < 0.0 else 1.5) * pw;  # bếp mới tự có đèn và quầng: đá lửa chỉ góp thêm một chút
+		if B4x.on("vfx2"): (ember.get_node("stone") as Node3D).visible = scene_t >= 0.0 and scene_t < FLY + 0.3; _glow.set_shader_parameter("c", Color("#ff8a30") * (0.45 * pw))
+		else: _glow.set_shader_parameter("c", Color("#ff8a30") * Color(pw, pw, pw))
 	_turtles(dt)
 	_breath(dt)
 	folk.tick(dt, cold)
