@@ -23,7 +23,7 @@
     "more": 0,
     "paths": [],
     "clusters": [],
-    "nodes": [["wood", 9, 21, 5], ["wood", 6.5, 16.5, 5], ["wood", 15.5, 13.5, 5], ["wood", 10.5, 12.5, 5], ["wood", 18, 18.5, 5], ["wood", 12.5, 24.5, 5]],
+    "nodes": [["wood", 9, 21, 5], ["wood", 6.5, 16.5, 5], ["wood", 15.5, 13.5, 5], ["wood", 10.5, 12.5, 5], ["wood", 19.8, 20.6, 5], ["wood", 12.5, 24.5, 5]],
     "goals": [
      {"type": "kill", "target": "baby_lizard", "n": 3, "text": "Hạ 3 thằn lằn con"},
      {"type": "gather", "target": "wood", "n": 10, "text": "Gom 10 gỗ"}

@@ -14,6 +14,8 @@ const MISSES := 3          # lợn húc hụt chừng này lần thì gỗ tự 
 const POINT := ["ambush", "rescue", "reach", "pick"]  # bước có chỗ đứng rõ: tới chỗ của bước sau thì các bước trước coi như đã bỏ qua
 const SCENE := {"rumble": 2.4, "shadow": 3.6, "cry": 2.2}
 const FLEE := 3.6          # đất rung kèm đàn thú chạy
+const CHEST_NEAR := 12.0  # rương lộ ra ở bước gom mà gần chừng này thì mũi tên chỉ rương
+const CHEST_WOOD := 5      # rương mở trong bước gom nhả thêm ngần này gỗ
 const REVEAL := 1.2        # đá vừa nứt đôi: chừng này giây sau mới nhặt được, cho kịp nhìn
 const SLIDE := 5.5         # đá lở dọc đường về
 const WARN := 1.3          # vòng đỏ báo trước chừng này giây
@@ -100,7 +102,11 @@ func aim() -> Dictionary:  # chỗ mũi tên chỉ, cùng dạng TurtleGuide.pic
 			if _st.has("demo") and e == null: return {}
 			var o := terrain.find(String(s.into)) if terrain else {}
 			return {} if o.is_empty() else {"p": _stand(s, o)}  # đứng trước khối, để con húc và khối thẳng hàng
-		"gather": return tw.nearest_node(String(s.target), p)
+		"gather":
+			if tw._special.has("chest"):  # gò vừa lộ rương: còn đó mà ở gần thì rủ người ta mở
+				var c := tw.special_pos("chest")
+				if Vector2(p.x - c.x, p.z - c.z).length() < CHEST_NEAR: return {"p": c}
+			return tw.nearest_node(String(s.target), p)
 		"kill": return {"p": e.global_position, "e": e} if e else {"p": _v(s.at)}
 		"reach", "pick": return {"p": _v(s.at)}
 	return {}

@@ -4,7 +4,7 @@ extends Node3D
 ## Tới gần thì gò rung, thò đầu ra: một con rùa đá con đang ngủ. Nó đứng dậy, lạch bạch bỏ sang bên, để lộ cái rương nó nằm đè lên,
 ## rồi lại thu mình thành gò đá. Không thêm thưởng mới: rương là rương sẵn có của vùng săn.
 signal woke(p: Vector3)  # gò vừa cựa mình
-const NEAR := 5.6   # hero tới chừng này thì nó thức: còn đủ xa để nó kịp đứng dậy trước khi người chơi áp sát
+const NEAR := 6.2   # hero tới chừng này thì nó thức: còn đủ xa để nó kịp đứng dậy, và chặt cây gỗ kề bên là đánh thức
 var tw: TurtleWorld
 var z: TurtleZones
 var at: Vector3
