@@ -121,7 +121,7 @@ func charge(p: Vector3, r: float, sec: float, c: Color = GOLD, n: int = 34) -> v
 	for i in FxTier.count(n):
 		var h := Vector3(randfn(0, 1), absf(randfn(0, 0.7)), randfn(0, 1)).normalized() * r * randf_range(0.6, 1.1); var w := sec * 0.62 * randf()
 		_put("hat", p, h, Vector3(w, maxf(0.12, (sec - w) * randf_range(0.8, 1.0)), randf_range(0.045, 0.085)), Vector3(0, 0, 0.11), c, Color(2, randf(), 0.35, randf_range(1.2, 2.6)))
-	ribbons(p, FxTier.count(7), r, 0.08, Vector2(0.15, 0.0), sec * 0.75, 0.20, c, 2.6, 0.55); flare(p, r * 0.85, sec, 0.95, c, 0.0, true, 0.3); ground_light(Vector3(p.x, 0, p.z), r * 1.1, sec * 0.8, 0.35, c, sec * 0.25)
+	ribbons(p, FxTier.count(7), r, 0.08, Vector2(0.15, 0.0), sec * 0.75, 0.20, c, 2.6, 0.55); flare(p, r * 1.15, sec, 1.1, c, 0.0, true, 0.3); shade(Vector3(p.x, 0, p.z), r * 0.9, sec * 0.75, 0.20, Color("#2e1d14"), sec * 0.35)
 func flare(p: Vector3, r: float, life: float = 0.16, k: float = 1.0, c: Color = GOLD, wait: float = 0.0, nguoc: bool = false, day: float = 0.15) -> void:  # loé quay mặt về máy. day: kéo về phía máy quay (phần của r), để bầy quái không che lõi
 	_plate("loe", Transform3D(Basis.from_scale(Vector3.ONE * r), p), life, wait, 5, {"manh": k, "mau": c, "dat": 0.0, "nguoc": 1.0 if nguoc else 0.0, "day": day, "toi": 0.0})
 func ground_light(p: Vector3, r: float, life: float = 0.35, k: float = 0.8, c: Color = GOLD, wait: float = 0.0) -> void:  # hắt sáng lên đất
@@ -154,6 +154,6 @@ func dust(p: Vector3, r0: float, n: int, speed: float, size: float, life: float 
 ## 8. Nổ năng lượng khi trúng: loé → tia lực → tia kim → hạt mềm → tàn. dir: hướng lực (ZERO toả tròn).
 func burst(p: Vector3, r: float, dir: Vector3 = Vector3.ZERO, c: Color = GOLD, k: float = 1.0, wait: float = 0.0) -> void:
 	# một: lõi loé và vương miện thấp; hai: vệt lớn, dải; ba: tia, hạt, tàn
-	var g := Vector3(p.x, 0, p.z); shade(g, r * 1.3, 0.6, 0.38, Color("#2e1d14"), wait); flare(p, r * 1.25, 0.24, 1.35 * k, c, wait, false, 0.5); crown(Vector3(p.x, p.y - 0.25, p.z), r * 1.05, 0.34, 0.45, k, Color(c.r, c.g * 0.80, c.b * 0.62), wait); ground_light(g, r * 1.5, 0.32, 0.55 * k, c, wait)
+	var g := Vector3(p.x, 0, p.z); shade(g, r * 1.3, 0.40, 0.38, Color("#2e1d14"), wait); flare(p, r * 1.25, 0.24, 1.35 * k, c, wait, false, 0.5); crown(Vector3(p.x, p.y - 0.25, p.z), r * 1.05, 0.34, 0.45, k, Color(c.r, c.g * 0.80, c.b * 0.62), wait); ground_light(g, r * 1.5, 0.32, 0.55 * k, c, wait)
 	streaks(p, dir, FxTier.count(14), r * 15.0, 0.17 * sqrt(r), 0.19, c, 0.40, wait); ribbons(Vector3(p.x, p.y - 0.2, p.z), FxTier.count(5), 0.2, r, Vector2(0.1, 0.35), 0.34, 0.17 * sqrt(r), c, 1.1, 0.5, wait + 0.01)
-	sparks(p, FxTier.count(24), r * 8.0, 0.075 * sqrt(r), 0.48, c, Vector2(0.05, 1.15), dir, 0.7, wait + 0.01); motes(p, r * 0.6, FxTier.count(8), 0.50, c, 0.16 * r, 1.0, wait + 0.02); embers(p, r * 0.5, FxTier.count(8), 1.1, c, 0.5, 0.055, wait + 0.08)
+	sparks(p, FxTier.count(24), r * 8.0, 0.075 * sqrt(r), 0.48, c, Vector2(0.05, 1.15), dir, 0.7, wait + 0.01); motes(p, r * 0.6, FxTier.count(8), 0.50, c, 0.16 * r, 1.0, wait + 0.02); embers(p, r * 0.6, FxTier.count(16), 1.1, c, 0.7, 0.07, wait + 0.05)

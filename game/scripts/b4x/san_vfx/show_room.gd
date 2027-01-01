@@ -42,7 +42,7 @@ func _exit_tree() -> void: Engine.time_scale = 1.0; get_tree().paused = false
 # ---------------- sân ----------------
 func _build() -> void:
 	if w: remove_child(w); w.queue_free()
-	_bia = null; w = San.new(); w.process_mode = Node.PROCESS_MODE_PAUSABLE; add_child(w); move_child(w, 0)
+	FxStrike.mode = 2; _bia = null; w = San.new(); w.process_mode = Node.PROCESS_MODE_PAUSABLE; add_child(w); move_child(w, 0)
 	w.zone = "forest"; w.guide.process_mode = Node.PROCESS_MODE_DISABLED; w.guide.visible = false; w.root = Node3D.new(); w.add_child(w.root)
 	var bg := Color(0.5, 0.5, 0.5) if xem == 1 else (Color("#1b1a3c") if dem else Color("#7fa6b8"))
 	w._env.background_color = bg; w._env.fog_enabled = false
@@ -62,7 +62,7 @@ func _thuoc() -> void:  # lưới 1 m và hình người cao bằng hero
 			for p: Vector3 in [Vector3(k, 0.01, -6), Vector3(k, 0.01, 6), Vector3(-6, 0.01, k), Vector3(6, 0.01, k)]: im.surface_add_vertex(p)
 		im.surface_end()
 		var o := MeshInstance3D.new(); o.mesh = im; w.add_child(o)
-	var h: Node3D = Data.model("heroes", "hero_roc").instantiate(); w.add_child(h); h.position = Vector3(-2.4, 0, -0.6); Toon.apply(h, false)
+	var h: Node3D = Data.model("heroes", "hero_roc").instantiate(); w.add_child(h); h.name = "thuoc_nguoi"; h.position = Vector3(-2.4, 0, -0.6); Toon.apply(h, false)
 	var ap := Toon.anim(h)
 	if ap and ap.has_animation("Idle"): Toon.loops(ap, ["Idle"]); ap.play("Idle")
 
@@ -85,6 +85,17 @@ func ban(fam: String, lv: int, hit: bool) -> void:  # đạn thật bay ngang s�
 	var a := Vector3(-3.5, 1.2, 0.8); var b := Vector3(2.5, 0.15, -0.4); var d := Data.weapon(fam)
 	p.fire(fam, Progress.weapon_shot(fam), a, b, float(d.speed) * 0.6, float(d.arc))
 	Juice.shot(w, fam, a, b, hit)
+
+## Kỹ năng thật (giờ bay, trừ máu, rung như trong trận) nện vào bầy bia. kieu: FxStrike.mode
+func da_roi(kieu: int) -> void:
+	FxStrike.mode = kieu; Progress.s.weapons = {"sling": 31}; Progress._fit()
+	if w.has_node("thuoc_nguoi"): w.get_node("thuoc_nguoi").hide()
+	if w.player == null:
+		var pl := Player.new(); pl.setup(w, "roc"); w.player = pl; pl.position = Vector3(-2.4, 0, 2.4); w.add_child(pl); pl.health.immune = true; pl.set_physics_process(false); pl.combat.set_physics_process(false); w.set_process(false); w.set_physics_process(false)
+	for e: Enemy in w.enemies.duplicate(): w.enemies.erase(e); e.queue_free()
+	for k in 5:
+		var e: Enemy = w.spawn("rock_lizard", Vector3(cos(TAU * k / 5.0) * 1.7, 0, sin(TAU * k / 5.0) * 1.3)); e.set_physics_process(false); e.health.max_hp = 999999; e.health.hp = 999999; e.reset_physics_interpolation()
+	SkillFx.cast(w, "boulder")
 
 func show_item(n: int, variant: int) -> void:
 	i = posmod(n, list.size()); v = variant % (list[i][2] as Array).size(); _build(); replay(); _label()
@@ -160,7 +171,7 @@ func _kich() -> void:
 	if SanVfx.arg("xem") != "": xem = int(SanVfx.arg("xem")); _flt.visible = xem != 0; (_flt.material as ShaderMaterial).set_shader_parameter("mode", xem)
 	if SanVfx.arg("cam") != "": cam_i = int(SanVfx.arg("cam"))
 	show_item(n, int(SanVfx.arg("bt")))
-	var secs := maxf(1.0, float(SanVfx.arg("quay"))); var ra := SanVfx.arg("ra"); var t := 0.0; var shot := 0.3; var c := 0
+	var secs := maxf(1.0, float(SanVfx.arg("quay"))); var ra := SanVfx.arg("ra"); var t := 0.0; var shot := 0.3 if SanVfx.arg("buoc") == "" else 0.0; var c := 0
 	while t < secs:
 		await get_tree().process_frame; t += get_process_delta_time()
 		if ra != "" and t >= shot:

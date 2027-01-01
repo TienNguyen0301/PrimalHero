@@ -7,13 +7,28 @@ const UP := Vector3.UP
 
 static func all() -> Array:
 	return [
+		["Cú đá rơi", "Chiến đấu 3D mịn", ["bản lai", "chỉ hạt mịn", "cartoon cũ"], 2.6, false, func(r: VfxShow, v: int) -> void: r.da_roi([2, 1, 0][v])],
+		["Nổ năng lượng", "Chiến đấu 3D mịn", ["vừa", "lớn", "có hướng"], 1.6, false, func(r: VfxShow, v: int) -> void: FxFine.of(r.w).burst(GOC + UP * 0.6, [1.2, 2.0, 1.4][v], Vector3.RIGHT if v == 2 else Vector3.ZERO)],
+		["Tụ năng lượng", "Chiến đấu 3D mịn", ["hổ phách", "ngọc", "lớn"], 1.5, false, func(r: VfxShow, v: int) -> void: FxFine.of(r.w).charge(GOC + UP * 1.1, [1.5, 1.5, 2.2][v], 0.8, [FxFine.GOLD, Color("#4fe3d0"), FxFine.GOLD][v])],
+		["Vùng báo của ta", "Chiến đấu 3D mịn", ["r 3,2 m", "r 2 m", "chậm"], 1.8, false, func(r: VfxShow, v: int) -> void: FxFine.of(r.w).zone(GOC, [3.2, 2.0, 2.6][v], [0.72, 0.72, 1.5][v])],
+		["Sóng và nứt đất", "Chiến đấu 3D mịn", ["sóng", "nứt nóng", "cả hai"], 2.0, false, func(r: VfxShow, v: int) -> void:
+			if v != 1: FxFine.of(r.w).shock(GOC, 2.6)
+			if v != 0: FxFine.of(r.w).crack(GOC, 2.2)],
+		["Dải và vệt", "Chiến đấu 3D mịn", ["dải cuốn", "vệt có hướng", "vương miện"], 1.3, false, func(r: VfxShow, v: int) -> void:
+			if v == 0: FxFine.of(r.w).ribbons(GOC, 8, 0.3, 1.7, Vector2(0.1, 1.3), 0.75, 0.2)
+			elif v == 1: FxFine.of(r.w).streaks(GOC + UP * 0.8, Vector3.RIGHT, 14, 22.0)
+			else: FxFine.of(r.w).crown(GOC, 2.2)],
+		["Tia, hạt, tàn", "Chiến đấu 3D mịn", ["tia vàng", "hạt năng lượng", "tàn bay"], 1.8, false, func(r: VfxShow, v: int) -> void:
+			if v == 0: FxFine.of(r.w).sparks(GOC + UP * 0.7, 46, 9.0)
+			elif v == 1: FxFine.of(r.w).motes(GOC + UP * 0.9, 1.2, 22, 0.9)
+			else: FxFine.of(r.w).embers(GOC, 1.3, 34, 1.7)],
 		["Lửa trại", "Lửa", ["bán thực", "vẽ tay", "khối dày"], 4.0, true, func(r: VfxShow, v: int) -> void: FxBonfire.make(r.w, GOC, v + 1)],
 		["Lửa trại yếu/mạnh", "Lửa", ["tàn than", "vừa", "bùng"], 4.0, true, func(r: VfxShow, v: int) -> void: FxBonfire.make(r.w, GOC, 1).k = [0.0, 0.7, 1.6][v]],
 		["Lửa đuốc/đống", "Lửa", ["đuốc", "đống nhỏ", "đống lớn"], 4.0, true, func(r: VfxShow, v: int) -> void: FxFire.make(r.w, GOC + UP * (1.1 if v == 0 else 0.05), [0.6, 1.2, 2.2][v], v > 0)],
-		["Nổ", "Nổ, bụi", ["1", "2", "3"], 2.4, false, func(r: VfxShow, v: int) -> void: FxBlast.explode(r.w, GOC, 1.8, v + 1)],
-		["Bụi nện đất", "Nổ, bụi", ["toả tròn", "hướng phải", "kiểu 3"], 1.6, false, func(r: VfxShow, v: int) -> void: FxBlast.dust(r.w, GOC, 1.4, [1, 1, 3][v], Vector3.RIGHT if v == 1 else Vector3.ZERO)],
+		["Nổ vẽ tay (cũ)", "Nổ, bụi", ["thường", "gọn"], 2.4, false, func(r: VfxShow, v: int) -> void: FxBlast.explode(r.w, GOC, 1.8, v == 1)],
+		["Bụi nện đất", "Nổ, bụi", ["toả tròn", "hướng phải", "rộng"], 1.6, false, func(r: VfxShow, v: int) -> void: FxBlast.dust(r.w, GOC, [1.4, 1.4, 2.4][v], Vector3.RIGHT if v == 1 else Vector3.ZERO)],
 		["Khói bốc", "Nổ, bụi", ["thưa", "vừa", "dày"], 2.8, false, func(r: VfxShow, v: int) -> void: for i in [1, 3, 7][v]: FxSheet.of(r.w).puff("khoi", GOC + UP * (0.5 + 0.2 * i), UP * 0.8, 1.8, 2.6, Color(1, 1, 1, 0.7))],
-		["Chùm bụi", "Nổ, bụi", ["bui_1", "bui_2", "bui_3"], 1.4, false, func(r: VfxShow, v: int) -> void: FxSheet.of(r.w).burst("bui_%d" % (v + 1), GOC + UP * 0.15, Vector3.ZERO, 7, 3.0, 1.1, 0.8, Color.WHITE)],
+		["Chùm bụi", "Nổ, bụi", ["thấp", "cao", "nhiều"], 1.4, false, func(r: VfxShow, v: int) -> void: FxSheet.of(r.w).burst("bui", GOC + UP * [0.15, 0.6, 0.15][v], Vector3.ZERO, [7, 7, 12][v], 3.0, 1.1, 0.8, Color.WHITE)],
 		["Mảnh đá/đất", "Mảnh", ["đá", "đất", "đá có hướng"], 1.6, false, func(r: VfxShow, v: int) -> void: FxImpact.of(r.w).debris(["da", "dat", "da"][v], GOC + UP * 0.5, Vector3.RIGHT if v == 2 else Vector3.ZERO, 16, 5.0, 0.28, 1.4)],
 		["Mảnh gỗ/xương/giáp", "Mảnh", ["gỗ", "xương", "giáp"], 1.6, false, func(r: VfxShow, v: int) -> void: FxImpact.of(r.w).debris(["go", "xuong", "giap"][v], GOC + UP * 0.6, Vector3.ZERO, 14, 5.0, 0.35, 1.4)],
 		["Vết toé và vệt khí", "Mảnh", ["toé", "vệt", "cả hai"], 0.6, false, func(r: VfxShow, v: int) -> void:
