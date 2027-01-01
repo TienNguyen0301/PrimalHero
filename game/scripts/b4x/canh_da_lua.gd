@@ -20,6 +20,6 @@ func crack() -> void:  # cú húc đầu: khe sáng rực hẳn lên, khối ngh
 	var mm := CanhNgay1.billboards(self, 9, true)  # lửa phụt ra từ các kẽ vừa nứt, cháy tiếp tới lúc vỡ
 	var at := [Vector3(0.2, 2.2, 3.4), Vector3(-2.2, 1.9, 2.5), Vector3(2.4, 1.7, 2.4), Vector3(0.1, 4.9, 1.9), Vector3(-1.3, 3.8, 2.4), Vector3(1.6, 3.4, 2.6), Vector3(-3.3, 1.2, 1.2), Vector3(3.4, 1.2, 1.1), Vector3(0.0, 1.0, 3.9)]
 	for i in 9:
-		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(1.15, 2.2, 1.0)), at[i]))
-		mm.set_instance_color(i, Color(1.0, 0.55 + (i % 3) * 0.14, 0.12, 0.9))
+		mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(0.55, 1.35, 1.0)), at[i]))
+		mm.set_instance_color(i, Color(1.0, 0.5 + (i % 3) * 0.12, 0.1, 0.75))
 	var fl := (get_child(get_child_count() - 1) as Node3D).create_tween().set_loops(); fl.tween_property(get_child(get_child_count() - 1), "scale", Vector3(1.0, 1.07, 1.0), 0.11); fl.tween_property(get_child(get_child_count() - 1), "scale", Vector3.ONE, 0.09)
