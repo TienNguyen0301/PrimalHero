@@ -6,7 +6,7 @@ uniform sampler2D nhieu : filter_linear_mipmap, repeat_enable; uniform float t =
 varying vec2 u;
 void vertex() {
 	u = UV; float e = 1.0 - pow(1.0 - t, 3.2); float w = UV.x * 6.2832; float lo = textureLod(nhieu, vec2(UV.x * 2.0 + seed, seed * 3.0), 2.0).a; float v = UV.y; float dai = e * (0.62 + 0.75 * lo);
-	float r = 0.20 + 0.10 * e + v * dai * (0.42 + 0.58 * v); float y = cao * dai * sin(min(v, 1.0) * 1.9) * (1.0 - 0.45 * t); VERTEX = vec3(cos(w) * r, y, sin(w) * r);
+	float r = 0.29 + 0.08 * e + v * dai * (0.42 + 0.58 * v); float y = cao * dai * sin(min(v, 1.0) * 1.9) * (1.0 - 0.45 * t); VERTEX = vec3(cos(w) * r, y, sin(w) * r);
 }
 void fragment() {
 	float n = texture(nhieu, vec2(u.x * 3.0 + seed, u.y * 0.55 - t * 0.9 + seed)).r; float s = texture(nhieu, vec2(u.x * 7.0 - seed, u.y * 0.35 - t * 1.4)).r; float n2 = n * 0.65 + s * 0.35;

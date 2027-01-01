@@ -35,11 +35,11 @@ func _ready() -> void:
 			global_position = _crowd(float(d.use), r); _life = 1.3; Audio.sfx("ban_na", 1.0); Audio.sfx("vut_lon", 0.6); var from := me + (global_position - me).normalized() * 0.6 + Vector3.UP * 1.0
 			var bay := clampf(from.distance_to(global_position) / 15.0, 0.16, 0.46)
 			if Juice.on():  # bắn vồng lên trời rồi rơi: bóng đậm và to dần chỗ sắp nện, người xem chờ được cú chạm
-				bay = 0.72; var q0 := _fly(1.4, from, global_position + Vector3.UP * 0.9, bay, 4.6); q0.merge({"nang": true} if B4x.on("vfx2") else {}); Juice.sound(world, "vut_lon", 0.5, 0.6)
+				bay = 0.72; var q0 := _fly(1.7 if FxStrike.on() else 1.4, from, global_position + Vector3.UP * 0.9, bay, 4.6); q0.merge({"nang": true} if B4x.on("vfx2") else {}); Juice.sound(world, "vut_lon", 0.5, 0.6)
 				if FxStrike.on():
 					FxStrike.heavy_rise(world, from, global_position + Vector3.UP * DINH, r, bay)
 					for m: ShaderMaterial in Toon.apply(q0.o, true, 0.9): m.set_shader_parameter("out_k", Vector3(0.70, 0.65, 0.63)); m.set_shader_parameter("rim", 0.55)  # đá sẫm hơn nền đất, nằm xuống vẫn tách khỏi đường
-				_bong = FxLayer.of(world).scar(global_position, 0.3, Color(0.09, 0.06, 0.04, 0.2), 5.0, bay + 0.06)
+				_bong = FxLayer.of(world).scar(global_position, 0.3, Color(0.09, 0.06, 0.04, 0.4 if FxStrike.on() else 0.2), 5.0, bay + 0.06)
 				if FxStrike.mode == 2 and FxStrike.on(): FxFine.of(world).zone(global_position, r, bay)
 				else: world.vfx.fall_mark(global_position, r if B4x.on("vfx2") else r * 0.75, Color("#fff4dc", 0.5 if B4x.on("vfx2") else 1.0), bay)
 			else: _fly(1.2, from, global_position + Vector3.UP * 0.9, bay)
@@ -172,8 +172,11 @@ func _do_boulder(dt: float) -> void:  # sỏi to lao thẳng vào bầy, vỡ tu
 			if j < g.size(): c["foe"] = g[j]
 
 func _dung(o: Node3D, p: Vector3) -> void:  # tảng đá ĐỨNG LẠI trong hõm: bẹp, nảy về, nằm đó cho mắt thấy sức nặng, rồi mới vỡ
-	var s := o.scale; o.global_position = p + Vector3.UP * (0.18 if FxStrike.on() else 0.42); var tw := o.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	o.global_basis = Basis(Vector3.UP, randf() * TAU).scaled(Vector3(s.x * 1.22, s.y * 0.74, s.z * 1.22)); o.reset_physics_interpolation(); tw.tween_interval(0.05)
+	var s := o.scale; o.global_position = p + Vector3.UP * (0.12 if FxStrike.on() else 0.42); var tw := o.create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	if FxStrike.on():
+		for mi: MeshInstance3D in Toon.meshes(o):  # nằm trong khói lửa: tối hẳn đi để bóng đen của đá cắt lên quầng sáng, bớt viền
+			for i in mi.mesh.get_surface_count(): var m := mi.get_active_material(i) as ShaderMaterial; if m: m.set_shader_parameter("out_k", Vector3(0.50, 0.44, 0.41)); m.set_shader_parameter("rim", 0.22)
+	o.global_basis = Basis(Vector3.UP, randf() * TAU).scaled(Vector3(s.x * 1.22, s.y * 0.74, s.z * 1.22)) * (Basis(Vector3.RIGHT, 0.38) if FxStrike.on() else Basis.IDENTITY); o.reset_physics_interpolation(); tw.tween_interval(0.05)
 	tw.tween_method(func(k_: float) -> void: o.scale = Vector3(s.x * lerpf(1.22, 1.0, k_), s.y * lerpf(0.74, 1.0, k_), s.z * lerpf(1.22, 1.0, k_)), 0.0, 1.0, 0.11).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(0.27); tw.tween_callback(_vo.bind(o, p))
 
