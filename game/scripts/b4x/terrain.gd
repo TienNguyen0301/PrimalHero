@@ -187,12 +187,24 @@ func shatter(id: String) -> void:
 		var n: Node3D = Data.model("env", "env_boulder_moss" if i % 2 == 0 else "env_lava_wall").instantiate(); chunk.add_child(n); n.scale = Vector3.ONE * sc; n.rotation.y = i * 2.3; Toon.apply(n, false, 0.8, true, CHAR if i % 2 == 0 else Color(0.92, 0.80, 0.78))
 		_fly(n, c + Vector3(0, 2.0, 0) - to, i * 0.02)
 		_add({"type": "boulder", "id": "manh"}, to, Vector3(sc * 1.1, 2.5, 0), 0.0, 1, chunk); i += 1
+	if String(def.get("look", "")) == "da_lua":
+		var core := DaLua.Core.new(); root.add_child(core); core.position = c * Vector3(1, 0, 1)
+		_burst(c)
 	for g: Dictionary in blocks.duplicate():
 		if g.type == "gate" and String(g.def.get("open_with", "")) == id: _open_gate(g)
 	if tw.at == "hunt": tw.guide.build()
 	for k in 3: tw.vfx.burst(c + Vector3(0, 1.0 + k, 0), Color("#ffb048"), 18, 8.0); tw.vfx.burst(c + Vector3(k - 1.0, 0.5, 0), Color("#6a5550"), 14, 6.0)
 	tw.vfx.rocks(c + Vector3.UP * 2.0, Color("#6a5550"), 24, 8.0, 1.4); tw.vfx.dust(c, 4.5, 3); tw.vfx.ring(c, 6.5, Color("#ff9a3a")); tw.shake(0.65); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.9); Audio.buzz(70)
 	blasted.emit(id, c)
+
+func _burst(c: Vector3) -> void:  # thêm bốn mảng to bung ra rồi lún mất (bốn mảnh kia nằm lại)
+	for i in 4:
+		var a := 0.35 + i * 1.6; var to := c * Vector3(1, 0, 1) + Vector3(cos(a), 0, sin(a)) * 5.2
+		var n: Node3D = Data.model("env", "env_lava_wall" if i % 2 else "env_boulder_moss").instantiate(); root.add_child(n); n.scale = Vector3.ONE * (1.15 if i % 2 else 0.95); Toon.apply(n, false, 0.8, false, CHAR)
+		var from := c * Vector3(1, 0, 1) + Vector3.UP * 1.5
+		var t := n.create_tween()
+		t.tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3.UP * sin(k * PI) * 3.6; n.rotation = Vector3(k * 2.6, i * 1.9, k * 1.4), 0.0, 1.0, 0.6)
+		t.tween_interval(1.8); t.tween_property(n, "position:y", -2.5, 0.8); t.tween_callback(n.queue_free)
 
 func _fly(n: Node3D, from: Vector3, wait: float) -> void:  # mảnh bay vòng cung từ lõi tảng đá ra chỗ nằm
 	var lay := func(k: float) -> void: n.position = from * (1.0 - k) + Vector3.UP * sin(k * PI) * 2.2

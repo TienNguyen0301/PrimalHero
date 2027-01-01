@@ -2,7 +2,7 @@ class_name CanhNgay1
 extends Node3D
 ## Dựng đất săn NGÀY 1 (chủ: Level), toạ độ ở data/story.json "days.1.map.canh". Con của hunt nên hết ngày là mất theo.
 ## Đường chính rộng, sáng, có đuốc; đường phụ hẹp, tối; ba chỗ khác hẳn nhau (xe gãy, trảng gỗ, sân Đá Lửa);
-## càng gần Đá Lửa thì tro, ánh cam và đốm lửa trên đường càng dày: mỗi khung hình dọc đường đều có một dấu của đích.
+## càng gần Đá Lửa thì vệt tro và than hồng trên mặt đường càng to, càng sáng: mỗi khung hình có ít nhất hai dấu.
 ## Luật màu: đồ trang trí trầm; màu nóng chỉ ở đích, đồ lấy được và dấu của Đá Lửa.
 const GROUND := 62.0
 const RES := 220           # số điểm mặt nạ đất mỗi chiều
@@ -38,7 +38,7 @@ func prepare(world: TurtleWorld, zones: TurtleZones, q: Dictionary) -> void:  # 
 	main = _line(q.main); tat = _line(q.tat); da = ZoneBuilder.v3(q.da)
 	for l: Array in q.side: sides.append(_line(l))
 	for l: Array in [q.main, q.tat] + (q.side as Array): z.paths.append(l)
-	z.keep(da, 5.0); z.keep(ZoneBuilder.v3(q.xe), 2.6); z.keep(ZoneBuilder.v3(q.go_da), 3.0); z.keep(ZoneBuilder.v3(q.hang), 3.2); z.keep(ZoneBuilder.v3(q.cuu), 3.0)
+	z.keep(da, 5.0); z.keep(ZoneBuilder.v3(q.xe), 2.6); z.keep(ZoneBuilder.v3(q.go_da), 3.0); z.keep(ZoneBuilder.v3(q.cuu), 3.0)
 	for g: Array in q.get("logs", []): z.keep(ZoneBuilder.v3(g), 1.8)
 
 # ---------------- mặt đất ----------------
@@ -69,23 +69,47 @@ func ground() -> void:
 		for i in l.size() - 1: _paint(px, 0, l[i], l[i + 1], W_SIDE); _paint(px, 3, l[i], l[i + 1], W_SIDE + 0.25)
 	var o := _p(c.da); _paint(px, 2, o, o, float(c.da_r) + 0.5)
 	for q: Array in c.get("patches", []): _paint(px, 0, _p(q), _p(q), float(q[2]))
-	for q: Array in along(main, 1.4, 3.0):  # tro trên đường: càng gần Đá Lửa càng nhiều, càng to
-		var f: float = q[2]
-		for i in 2:
-			if _rng.randf() > f * 1.1: continue
-			var at: Vector2 = q[0] + Vector2(_rng.randf_range(-2.4, 2.4), _rng.randf_range(-1.2, 1.2))
-			_paint(px, 2, at, at + q[1] * _rng.randf_range(0.0, 1.1) * f, 0.15 + f * f * 0.9)
+	for q: Array in marks():  # dấu Đá Lửa: vệt tro giữa đường, càng gần càng to
+		var at: Vector2 = q[0]; var f: float = q[2]; var d: Vector2 = q[1]
+		_paint(px, 2, at - d * (0.4 + f * 0.9), at + d * (0.4 + f * 0.9), 0.65 + f * 0.85)
 	var img := Image.create_from_data(RES, RES, false, Image.FORMAT_RGBA8, px)
 	var mi := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2.ONE * GROUND * 2.0; mi.mesh = pm; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var m := ShaderMaterial.new(); m.shader = preload("res://assets/shaders/ground.gdshader"); m.set_shader_parameter("mask", ImageTexture.create_from_image(img)); m.set_shader_parameter("half_size", GROUND); m.set_shader_parameter("canh", 1.0)
+	var m := ShaderMaterial.new(); m.shader = preload("res://assets/shaders/ground.gdshader"); m.set_shader_parameter("mask", ImageTexture.create_from_image(img)); m.set_shader_parameter("half_size", GROUND); m.set_shader_parameter("canh", 1.0); m.set_shader_parameter("fire_at", Vector2(da.x, da.z))
 	m.set_shader_parameter("g1", Color("#35562a")); m.set_shader_parameter("g2", Color("#3f6530")); m.set_shader_parameter("d1", Color("#6b4d31")); m.set_shader_parameter("d2", Color("#7a5a39"))
 	mi.material_override = m; z.root.add_child(mi)
+
+const MARK_GAP := 5.0
+func marks() -> Array:  # [điểm, hướng, 0..1 càng gần Đá Lửa càng lớn]: cách nhau 5 m dọc đường chính, so le hai bên tim đường
+	var o: Array = []; var i := 0
+	for q: Array in along(main, MARK_GAP, 2.5):
+		var p: Vector2 = q[0] + Vector2(-q[1].y, q[1].x) * (0.9 if i % 2 else -0.9)
+		if p.distance_to(_p(c.da)) < float(c.da_r) - 2.0 or p.x > 31.0: continue
+		o.append([p, q[1], float(q[2])]); i += 1
+	return o
+
+static func coals(parent: Node3D, l: Array, rng: RandomNumberGenerator) -> MultiMesh:  # than hồng trên đất: [x, z, số hòn, tản, cỡ] — hòn méo, đen, chỉ hở lõi đỏ
+	var sm := SphereMesh.new(); sm.radius = 0.5; sm.height = 1.0; sm.radial_segments = 5; sm.rings = 2
+	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; sm.material = m
+	var xf: Array = []; var col: Array = []
+	for q: Array in l:
+		for i in int(q[2]):
+			var a := rng.randf() * TAU; var r := sqrt(rng.randf()) * float(q[3]); var sz := float(q[4]) * rng.randf_range(0.6, 1.5)
+			var p := Vector3(float(q[0]) + cos(a) * r, 0.05, float(q[1]) + sin(a) * r); var yaw := rng.randf() * TAU
+			var b := Basis.from_euler(Vector3(rng.randf_range(-0.4, 0.4), yaw, rng.randf_range(-0.4, 0.4)))
+			xf.append(Transform3D(b * Basis.from_scale(Vector3(sz * 2.1, sz * 1.1, sz * 1.25)), p)); col.append(Color("#1d1210"))
+			xf.append(Transform3D(b * Basis.from_scale(Vector3(sz * 1.25, sz * 0.8, sz * 0.55)), p + Vector3(0, sz * 0.5, 0))); col.append(Color(1.0, rng.randf_range(0.28, 0.62), 0.06))
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = sm; mm.instance_count = xf.size()
+	for i in xf.size(): mm.set_instance_transform(i, xf[i]); mm.set_instance_color(i, col[i])
+	var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; parent.add_child(o); return mm
 
 # ---------------- dựng cảnh ----------------
 func build() -> void:
 	z.root.add_child(self)
 	_torches(); _verges(); _side_edges()
-	_cart(ZoneBuilder.v3(c.xe)); _grove(ZoneBuilder.v3(c.go)); _yard(); _hollow(ZoneBuilder.v3(c.hang)); _far()
+	_cart(ZoneBuilder.v3(c.xe)); _grove(ZoneBuilder.v3(c.go)); _yard(); _far(); _low()
+	var l: Array = []
+	for q: Array in marks(): l.append([q[0].x, q[0].y, 3 + int(q[2] * 5.0), 0.55 + q[2] * 0.6, 0.18 + q[2] * 0.06])
+	coals(z.root, l, _rng)
 	var go := CanhGo.new(); add_child(go); go.setup(tw, z, ZoneBuilder.v3(c.go_da))
 	for id: String in _by: z.mass(id, _by[id][1], _by[id][0])
 	_by.clear(); _fire(); _lights()
@@ -99,6 +123,11 @@ func _near(l: PackedVector2Array, p: Vector2) -> float:
 	var d := 1e9
 	for i in l.size() - 1: d = minf(d, p.distance_to(Geometry2D.get_closest_point_to_segment(p, l[i], l[i + 1])))
 	return d
+func _in_front(p: Vector2) -> bool:  # phía máy quay của đường (phía +z), trong tầm tán cây che được người đi trên đường
+	for l: PackedVector2Array in [main, tat] + sides:
+		for dy: float in [2.0, 4.0, 6.0, 8.0, 10.0]:
+			if _near(l, p - Vector2(0, dy)) < 3.6: return true
+	return false
 func _clear(p: Vector2, gm: float = 3.2, gs: float = 1.9) -> bool:  # chỗ này không lấn đường, sân, khối chắn hay mỏ
 	if _near(main, p) < gm or _near(tat, p) < minf(gm, 2.4): return false
 	for l: PackedVector2Array in sides:
@@ -159,9 +188,8 @@ func _verges() -> void:
 			p = q[0] + side * s * _rng.randf_range(3.8, 4.5)
 			if i % 3 == (0 if s > 0 else 1) and _clear(p, 3.5): _mix(fern if i % 2 == 0 else rock, _v3(p), _rng.randf() * TAU, _rng.randf_range(0.8, 1.15))
 			p = q[0] + side * s * _rng.randf_range(5.6, 6.6)
-			if side.y * s > 0.0: p += side * s * 0.9  # phía gần máy quay: lùi thêm để tán không che đường
 			if i % 8 == (2 if s > 0 else 6) and _clear(p, 5.2, 3.0):
-				if i % 4 == 0: _mix(wall_, _v3(p), atan2(-q[1].y, q[1].x), _rng.randf_range(0.75, 0.95))
+				if i % 4 == 0 or _in_front(p): _mix(wall_, _v3(p), atan2(-q[1].y, q[1].x), _rng.randf_range(0.75, 0.95))
 				else: _mix(tree[i % 2], _v3(p), _rng.randf() * TAU, _rng.randf_range(0.66, 0.82))
 				z.keep(_v3(p), 1.4)
 	_one("env_grass_tuft", tuft); _one("env_fern_cluster", fern); _one("env_rock_small", rock); _one("env_rock_wall", wall_, 0.75)
@@ -215,36 +243,21 @@ func _cart(at: Vector3) -> void:
 	var cage: Node3D = z.put("env_cage", at + Vector3(2.4, 0.5, -1.5), 0.7, 0.62, 0.55); cage.rotation.z = 1.25
 	var l: Array = []
 	for q: Array in [[2.6, -1.0, 0.8], [-2.8, 1.4, 0.65], [0.3, -1.9, 0.6]]: l.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * float(q[2])), at + Vector3(q[0], 0, q[1])))
-	_one("env_hollow_log", [l[2]]); _one("env_wood_pile", [l[0], l[1]])
+	_dead([l[2]])
 
-## Trảng gỗ: gốc cây vừa chặt, hai chồng khúc gỗ, nắng rọi; cây nền quây vòng ngoài.
+## Trảng gỗ: nắng rọi, cây đổ mục phủ rêu xám (nhìn là biết không nhặt được), cây nền quây phía sau. Cây chặt được là mỏ sáng ở map.nodes.
 func _grove(g: Vector3) -> void:
-	var src: Node3D = Data.model("env", "env_chop_tree").instantiate(); Toon.apply(src, false, 0.8, false, Color(1.12, 1.02, 0.86))
-	for n: String in ["top", "cut"]:
-		var d: Node = src.find_child(n, true, false)
-		if d: d.get_parent().remove_child(d); d.free()
-	var stumps: Array = []
-	for q: Array in c.stumps: _mix(stumps, ZoneBuilder.v3(q), _rng.randf() * TAU, _rng.randf_range(0.8, 1.05)); z.wall(ZoneBuilder.v3(q), Vector3(0.7, 2.0, 0), 0.0); z.keep(ZoneBuilder.v3(q), 1.0)
-	for q in Toon.meshes(src):
-		var own := q.transform; var up := q.get_parent()
-		while up != src and up is Node3D: own = (up as Node3D).transform * own; up = up.get_parent()
-		_group(q.mesh, q.get_surface_override_material(0), stumps.map(func(x: Transform3D) -> Transform3D: return x * own), false)
-	src.free()
-	var bark := _new_st(); var cap := _new_st()
-	for q: Array in c.logs:  # chồng ba tầng: 3-2-1
-		var at := ZoneBuilder.v3(q); var yaw := float(q[2]); var ax := Vector3.RIGHT.rotated(Vector3.UP, yaw); var side := Vector3(-ax.z, 0, ax.x); var lie := Basis(Vector3.UP, yaw) * Basis(Vector3.BACK, PI * 0.5)
-		for j in 3:
-			for i in 3 - j:
-				var o := at + side * ((i - (2 - j) * 0.5) * 0.52) + Vector3.UP * (0.26 + j * 0.43) + ax * _rng.randf_range(-0.12, 0.12)
-				_log(bark, 0.26, 2.1, Transform3D(lie, o))
-				for s: float in [-1.0, 1.0]: _log(cap, 0.22, 0.05, Transform3D(lie, o + ax * s * 1.06))
-		z.wall(at, Vector3(2.3, 2.0, 1.6), yaw)
-	_solid_mesh(bark, Terrain._mat("wood")); _solid_mesh(cap, Terrain._mat("wood_end"))
+	var l: Array = []
+	for q: Array in c.logs: var at := ZoneBuilder.v3(q); _mix(l, at, float(q[2]), 1.05); z.wall(at, Vector3(2.2, 2.0, 0.9), float(q[2]))
+	_dead(l)
 	var ring: Array = [[], []]
 	for i in 26:
 		var a := TAU * i / 26.0 + _rng.randf_range(-0.08, 0.08); var p := Vector2(g.x, g.z) + Vector2.from_angle(a) * _rng.randf_range(8.2, 10.2)
-		if _clear(p, 5.0, 2.8): _mix(ring[i % 2], _v3(p), _rng.randf() * TAU, _rng.randf_range(0.7, 0.9)); z.keep(_v3(p), 1.4)
+		if _clear(p, 5.0, 2.8) and not _in_front(p): _mix(ring[i % 2], _v3(p), _rng.randf() * TAU, _rng.randf_range(0.7, 0.9)); z.keep(_v3(p), 1.4)
 	_one("env_tree_canopy_b", ring[0], 0.5, true); _one("env_tree_canopy_a", ring[1], 0.5, true)
+
+func _dead(l: Array) -> void:  # thân cây mục: xám rêu, khác hẳn gỗ lấy được
+	if not l.is_empty(): Terrain.merged(z.root, "env_hollow_log", l, false, Color(0.50, 0.58, 0.52))
 
 ## Sân Đá Lửa: đất cháy (kênh mặt nạ), cột đá đen quây vòng, thân cây cháy.
 func _yard() -> void:
@@ -261,30 +274,43 @@ func _yard() -> void:
 	for x: Transform3D in spire: z.wall(x.origin, Vector3(x.basis.get_scale().x * 1.1, 2.5, 0), 0.0)
 	_one("env_burnt_trunk", trunk, 0.45)
 
-## Hang nhỏ cuối đường phụ thứ hai: vòm đá, ổ trứng, mỏ đá lớn (mỏ khai trong map.nodes).
-func _hollow(h: Vector3) -> void:
-	var rocks: Array = []; var big: Array = []
-	for q: Array in [[-2.6, -0.4, 1.35], [-2.2, -2.2, 1.6], [-0.4, -2.9, 1.5], [1.4, -2.6, 1.2], [-2.5, 1.5, 1.05]]:
-		_mix(big, h + Vector3(q[0], 0, q[1]), _rng.randf() * TAU, float(q[2]))
-	_one("env_boulder_moss", big, 0.62, true)
-	for q: Array in [[-1.2, 2.4, 1.0], [2.4, -1.4, 0.9], [-1.6, -0.9, 0.7]]: _mix(rocks, h + Vector3(q[0], 0, q[1]), _rng.randf() * TAU, float(q[2]))
-	_one("env_rock_small", rocks)
-	var egg := SphereMesh.new(); egg.radius = 0.26; egg.height = 0.68; egg.radial_segments = 10; egg.rings = 6
-	var shell := _new_st(); var nest := h + Vector3(-1.1, 0, 1.1)
-	for i in 4: shell.append_from(egg, 0, Transform3D(Basis.from_euler(Vector3(_rng.randf_range(-0.5, 0.5), 0, _rng.randf_range(-0.5, 0.5))), nest + Vector3(cos(i * 1.7), 0, sin(i * 1.7)) * 0.34 + Vector3.UP * 0.3))
-	var em := Toon.make(null, 0.0); em.set_shader_parameter("tex", Terrain._tex(Color("#cfd6c2"), 0.0, 0.14)); _solid_mesh(shell, em)
-	var straw := TorusMesh.new(); straw.inner_radius = 0.48; straw.outer_radius = 0.86; straw.rings = 14; straw.ring_segments = 5
-	var st := _new_st(); st.append_from(straw, 0, Transform3D(Basis.from_scale(Vector3(1, 0.55, 1)), nest + Vector3.UP * 0.1)); _solid_mesh(st, Terrain._mat("wood_end"))
-	z.wall(nest, Vector3(1.5, 2.0, 0), 0.0)
+func _decor_ok(p: Vector2) -> bool:  # cảnh thấp không chặn ai: được ra tới sát viền vùng săn
+	return _near(main, p) > 3.3 and _near(tat, p) > 2.4 and sides.all(func(l: PackedVector2Array) -> bool: return _near(l, p) > 1.9) and p.distance_to(_p(c.da)) > float(c.da_r) + 0.6 and p.x < 31.0 and p.y < 31.6 and not tw.terrain.inside(_v3(p), 0.5)
+
+## Lớp cảnh thấp hai bên đường chính: cụm hoa dại nhạt và đá dẹt, không che ai, dày hơn phía gần máy quay (nửa dưới khung hình).
+func _low() -> void:
+	var st := _new_st()
+	for i in 5:
+		var a := TAU * i / 5.0
+		for p: Vector3 in [Vector3.ZERO, Vector3(cos(a - 0.5), 0.1, sin(a - 0.5)) * 0.8, Vector3(cos(a), 0.15, sin(a)) * 1.15, Vector3.ZERO, Vector3(cos(a), 0.15, sin(a)) * 1.15, Vector3(cos(a + 0.5), 0.1, sin(a + 0.5)) * 0.8]:
+			st.set_normal(Vector3.UP); st.set_color(Color(0.75, 0.62, 0.35) if p == Vector3.ZERO else Color.WHITE); st.add_vertex(p)
+	var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.cull_mode = BaseMaterial3D.CULL_DISABLED; m.roughness = 1.0
+	var mesh := st.commit(); var xf: Array = []; var col: Array = []; var rock: Array = []
+	for q: Array in along(main, 1.9, 0.5):
+		if float(q[2]) > 0.72: continue  # gần Đá Lửa là đất cháy
+		var side := Vector2(-q[1].y, q[1].x)
+		for s: float in [-1.0, 1.0]:
+			var front := side.y * s > 0.0
+			for n in (4 if front else 1):
+				var p: Vector2 = q[0] + side * s * _rng.randf_range(3.9, 9.5 if front else 5.0) + q[1] * _rng.randf_range(-0.9, 0.9)
+				if not _decor_ok(p): continue
+				if _rng.randf() < 0.3: _mix(rock, _v3(p), _rng.randf() * TAU, _rng.randf_range(0.4, 0.75)); continue
+				var tint := Color(0.66, 0.64, 0.54) if _rng.randf() < 0.6 else Color(0.54, 0.50, 0.64)
+				for k in _rng.randi_range(3, 5):
+					xf.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.14, 0.24)), _v3(p, 0.16) + Vector3(_rng.randf_range(-0.6, 0.6), 0, _rng.randf_range(-0.6, 0.6)))); col.append(tint)
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = mesh; mm.instance_count = xf.size()
+	for i in xf.size(): mm.set_instance_transform(i, xf[i]); mm.set_instance_color(i, col[i])
+	var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; z.root.add_child(o)
+	_one("env_rock_small", rock)
 
 ## Nền xa: rừng và đá thưa lấp các khoảng trống ngoài lối, đều chặn thật, đều trầm màu.
 func _far() -> void:
 	var by: Array = [[], [], [], []]; var n := 0; var t := 0
 	while n < 70 and t < 1500:
 		t += 1; var p := Vector2(_rng.randf_range(-28, 29), _rng.randf_range(-29, 29))
-		if not _clear(p, 7.0, 4.5) or p.distance_to(_p(c.go)) < 9.0 or p.distance_to(_p(c.hang)) < 7.0 or p.distance_to(_p(c.go_da)) < 7.0: continue
+		if not _clear(p, 7.0, 4.5) or p.distance_to(_p(c.go)) < 9.0 or p.distance_to(_p(c.go_da)) < 7.0: continue
 		var k := _rng.randi_range(0, 3) if t % 3 else 3
-		if k < 2 and _near(main, p) < 11.0 and _near(main, p - Vector2(0, 4.0)) < _near(main, p): k = 3  # phía gần máy quay trong tầm che đường: chỉ bụi thấp
+		if k < 2 and _in_front(p): k = 3  # phía gần máy quay trong tầm che đường: chỉ bụi thấp
 		_mix(by[k], _v3(p), _rng.randf() * TAU, _rng.randf_range(0.7, 0.92)); z.keep(_v3(p), 2.0); n += 1
 	_one("env_tree_canopy_a", by[0], 0.5); _one("env_tree_canopy_b", by[1], 0.5); _one("env_rock_wall", by[2], 0.75); _one("env_fern_cluster", by[3])
 	var edge: Array = [[], [], []]  # viền vùng săn: cây, đá, dương xỉ (không bụi quả)
@@ -292,7 +318,9 @@ func _far() -> void:
 		var a := Vector3(l[0], 0, l[1]); var b := Vector3(l[2], 0, l[3]); var k := int(a.distance_to(b) / 2.6)
 		for i in k:
 			var m := 0 if i % 3 == 0 else (1 if i % 3 == 1 else 2)
-			_mix(edge[m], a.lerp(b, (i + 0.5) / k) + Vector3(_rng.randf_range(-0.6, 0.6), 0, _rng.randf_range(-0.6, 0.6)), _rng.randf() * TAU, _rng.randf_range(1.0, 1.35))
+			var at := a.lerp(b, (i + 0.5) / k) + Vector3(_rng.randf_range(-0.6, 0.6), 0, _rng.randf_range(-0.6, 0.6)); var front := _in_front(Vector2(at.x, at.z))
+			if front and m < 2: m = 2  # viền phía gần máy quay của đường: chỉ bụi thấp
+			_mix(edge[m], at, _rng.randf() * TAU, _rng.randf_range(0.6, 0.85) if front else _rng.randf_range(1.0, 1.35))
 	_one("env_tree_canopy_a", edge[0]); _one("env_rock_wall", edge[1]); _one("env_fern_cluster", edge[2]); z._walls()
 
 # ---------------- ánh sáng, khói, đốm lửa ----------------
@@ -302,18 +330,14 @@ static func glow_quads(parent: Node3D, col: Color, l: Array) -> MultiMeshInstanc
 	var o := MultiMeshInstance3D.new(); o.multimesh = mm; var m := ShaderMaterial.new(); m.shader = TurtleZones._glow_sh(); m.set_shader_parameter("c", col); o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; parent.add_child(o); return o
 
 func _lights() -> void:
-	var weak: Array = []; var strong: Array = [[da.x, da.z + 1.5, 9.0], [da.x - 3.5, da.z + 3.0, 3.5], [da.x + 3.8, da.z + 2.6, 3.5]]
-	for q: Array in along(main, 2.6, 6.0):
+	var weak: Array = []; var strong: Array = [[da.x, da.z + 1.5, 8.0], [da.x - 3.5, da.z + 3.0, 3.5], [da.x + 3.8, da.z + 2.6, 3.5]]
+	for q: Array in marks():
 		var f: float = q[2]
-		if f < 0.3: continue
-		var p: Vector2 = q[0] + Vector2(-q[1].y, q[1].x) * _rng.randf_range(-1.8, 1.8)
-		(strong if f > 0.72 else weak).append([p.x, p.y, 0.5 + f * f * 1.7])
-	for s: Array in _src:
-		if int(s[4]) == 2: weak.append([s[0].x, s[0].z, 1.5])
-	glow_quads(z.root, Color(0.20, 0.085, 0.02), weak); glow_quads(z.root, Color(0.42, 0.15, 0.025), strong)
+		(strong if f > 0.75 else weak).append([q[0].x, q[0].y, 1.1 + f * 1.0])
+	glow_quads(z.root, Color(0.24, 0.085, 0.015), weak); glow_quads(z.root, Color(0.40, 0.14, 0.022), strong)
 	var sun: Array = []
 	for q: Array in c.sun: sun.append(q)
-	glow_quads(z.root, Color(0.46, 0.42, 0.19), sun)
+	glow_quads(z.root, Color(0.24, 0.24, 0.14), sun)
 
 static func soft() -> GradientTexture2D:  # đốm tròn mờ dần
 	if _soft == null:
@@ -330,12 +354,7 @@ static func billboards(parent: Node3D, n: int, add: bool) -> MultiMesh:  # một
 	return mm
 
 const PUFF := 22
-func _fire() -> void:  # cột khói, đốm lửa bốc từ Đá Lửa; đốm tàn trôi dọc đường chính về phía đích, càng gần càng dày
-	for q: Array in along(main, 2.6, 1.5):
-		var f: float = q[2]; var side := Vector2(-q[1].y, q[1].x)
-		for i in 1 + int(f * f * 6.0):
-			var p: Vector2 = q[0] + side * _rng.randf_range(-3.0, 3.0) + q[1] * _rng.randf_range(-1.3, 1.3)
-			_src.append([_v3(p, _rng.randf_range(0.3, 1.2)), _v3(q[1], 0.0) * 1.6 + Vector3.UP * 1.3, 0.16 + 0.08 * f, _rng.randf(), 1, 0.0])
+func _fire() -> void:  # cột khói, đốm lửa bốc từ Đá Lửa; dọc đường không thả hạt bay, dấu nằm trên mặt đất
 	for i in 46:
 		var a := _rng.randf() * TAU; var r := _rng.randf_range(0.4, 3.4)
 		_src.append([da + Vector3(cos(a) * r, _rng.randf_range(0.8, 4.0), sin(a) * r), Vector3(cos(a) * 0.7, _rng.randf_range(2.5, 5.0), sin(a) * 0.7), _rng.randf_range(0.14, 0.30), _rng.randf(), 0, 0.0])
