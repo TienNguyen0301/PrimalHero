@@ -10,7 +10,9 @@ var _k_was: float = 0.0
 var _shots_was: int = 0   # số phát đã rời tay: vạch thế tụt mà không có phát nào (dịch chỗ, lên rùa) thì không tính là đã ném
 ## B4X ngày 1: dạy kéo để chạy. Ở yên tới khi hero thật sự chạy đủ RUN_SEC; đứng không quá IDLE_SEC (ngoài lúc đánh) thì nhắc lại.
 const RUN_SEC := 1.5
-const IDLE_SEC := 6.0
+const IDLE_SEC := 12.0   # đã biết kéo rồi: chỉ nhắc khi đứng thật lâu mà không đánh, không chặt, không nhặt
+const AGAIN_SEC := 0.35  # lần nhắc lại: nhúc nhích là cất ngay
+var _bag_was: int = 0
 var teach: bool = false
 var run_t: float = 0.0
 var idle_t: float = 0.0
@@ -28,13 +30,15 @@ func _teach_run(dt: float, moved: float) -> void:
 	var dark := tw.cyc.phase == DayCycle.P.NIGHT or tw.night_warn > 0.0   # đang báo đêm hay đánh đêm: không bày bàn tay ra giữa
 	if _step == 0 and run_t < RUN_SEC: teach = true
 	elif dark: teach = false; idle_t = 0.0; return
-	if input > 0.3 and moved > dt * 1.0: run_t += dt
+	if input > 0.3 and (moved > dt * 1.0 or _step != 0): run_t += dt
 	if teach:
 		idle_t = 0.0
-		if run_t >= RUN_SEC:
+		if run_t >= (RUN_SEC if _step == 0 else AGAIN_SEC):
 			teach = false; _ok("keo")
 			if _step == 0: _done("move", 1)
 		return
+	var n := tw.bag_n()
+	if n != _bag_was: _bag_was = n; idle_t = 0.0  # đang chặt, đang nhặt: đứng yên là đúng
 	idle_t = idle_t + dt if input < 0.1 and not tw.in_fight() and not tw._busy and tw.pad_id == "" else 0.0
 	if idle_t > IDLE_SEC: teach = true; run_t = 0.0; idle_t = 0.0
 

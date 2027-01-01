@@ -54,7 +54,7 @@ func _day_keo() -> void:
 	await moi(1); await xuong(); var c := hud()._coach as TurtleCoach; c._step = 0; c.run_t = 0.0; await sec(0.4)
 	ok(c.teach, "ngày 1 chưa chạy: có bàn tay kéo")
 	m.hud.set_process(false); p.move_input = Vector2(0, -1); await sec(0.7); ok(c.teach, "mới chạy chưa đủ: bàn tay còn đó"); await sec(1.2); ok(not c.teach and c._step != 0, "chạy đủ 1,5 giây: cất bàn tay (%.2f)" % c.run_t)
-	p.move_input = Vector2.ZERO; tw._clear_enemies(); tw._clusters.clear(); await sec(7.0); ok(c.teach, "đứng yên quá 6 giây: nhắc lại")
+	p.move_input = Vector2.ZERO; tw._clear_enemies(); tw._clusters.clear(); await sec(7.0); ok(not c.teach, "đứng 7 giây: chưa nhắc"); await sec(6.5); ok(c.teach, "đứng yên quá 12 giây: nhắc lại"); p.move_input = Vector2(0, -1); await sec(0.6); ok(not c.teach, "nhúc nhích là cất ngay"); p.move_input = Vector2.ZERO
 	m.hud.set_process(true)
 	await moi(2); await xuong(); c = hud()._coach as TurtleCoach; await sec(7.0); ok(not c.teach, "ngày 2 không nhắc")
 

@@ -44,7 +44,8 @@ var _ai: int = 0
 var _snd_t: Dictionary = {}       # cùng một tiếng cách nhau ít nhất 45 ms, cả bầy trúng không vỡ tiếng
 var _kick := Vector2.ZERO         # máy quay bị đẩy theo hướng đòn rồi bật về (m)
 var _kick_w: float = 0.0          # biên độ còn lại
-var _pinned_ms: int = -1000       # lúc lao vừa găm vào một con, để khỏi cắm thêm cây dưới đất
+var _pinned_at: float = -9.0  # giờ trong game, không lấy giờ máy: khựng hình hay chạy nhanh đều đúng
+var _now: float = 0.0
 var _big_ms: int = -1000           # lúc Sỏi khổng lồ vừa nổ: đòn thường trong 1/3 giây sau bỏ mảnh cho đỡ rối
 var _bolts: Array[Node3D] = []     # thân sỏi và vệt bay tự vẽ, đặc, dùng lại
 var _saos: Array[Dictionary] = []  # sao trúng: một lớp viền sẫm, một lớp sáng
@@ -149,7 +150,7 @@ func _bolt_move(f: Dictionary, p: Vector3, dt: float) -> void:  # đặt sỏi (
 	var flown := Vector2(p.x - f.from.x, p.z - f.from.z).length()
 	var lg := minf((1.4 if f.strong else 0.68) if sling else (3.4 if f.strong else 2.6), flown)
 	var w := (0.30 if f.strong else 0.17) if sling else (0.36 if f.strong else 0.28)
-	tail.visible = lg > 0.15
+	tail.visible = sling and lg > 0.15  # lao: vệt mềm vẽ ở _run_shots, nêm đặc viền đen trông như lưỡi dao
 	if tail.visible:
 		var head := p - d * (0.12 if sling else 0.55) - Vector3.UP * (0.0 if sling else 0.12)
 		tail.transform = Transform3D(Basis(side * w, -d * lg, side.cross(-d) * w), head - d * lg * 0.5)
@@ -304,7 +305,7 @@ func _run_shots(dt: float) -> void:
 		var q: Projectile = f.q
 		if not q.active or q.id != f.fid:
 			if f.get("bolt") != null: (f.bolt as Node3D).visible = false
-			if f.id == "spear" and Time.get_ticks_msec() - _pinned_ms > 120:  # trượt: cắm xuống đất, "phập"
+			if f.id == "spear" and _now - _pinned_at > 0.12:  # trượt: cắm xuống đất, "phập"
 				stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong); snd("chat_go", 0.5, 0.75)
 			continue
 		var p := q.global_position; var d: Vector3 = p - f.was
@@ -315,6 +316,8 @@ func _run_shots(dt: float) -> void:
 				if f.strong: dust(p - d * 0.5, Vector3.ZERO, 0.4, 0.28, Color(DUST, 0.6))
 			elif f.id == "spear":
 				dust(Vector3(p.x, 0.08, p.z), Vector3.ZERO, 0.34, 0.05, Color(0.12, 0.08, 0.05, 0.45))
+				var k := 1.35 if f.strong else 1.0; var u := Vector3.UP * 0.12; var a0: Vector3 = f.was - f.dir * 0.5 - u; var b0: Vector3 = p - f.dir * 0.5 - u
+				world.vfx.trail(a0, b0, Color(0.20, 0.11, 0.05, 0.38), 0.46 * k, 0.15); world.vfx.trail(a0, b0, Color(AMBER, 0.85), 0.27 * k, 0.17); world.vfx.trail(a0, b0, Color(IVORY, 0.95), 0.11 * k, 0.12)
 			elif f.strong:
 				world.vfx.trail(f.was, p, Color(AMBER, 0.5), 0.30); world.vfx.trail(f.was, p, Color(IVORY, 0.9), 0.12)
 		f.was = p; keep.append(f)
@@ -420,7 +423,7 @@ func _pin_spear(e: Enemy, d: Vector3, stay: float) -> void:
 	var s := _spear_slot(Progress.weapon_shot("spear"))
 	s.t = 0.0; s.wob = minf(stay, 0.55); s.stay = stay; s.live = true; s["dir"] = d; s["foe"] = e
 	var r := float(e.def.radius); s["off"] = -d * r * 0.30 + Vector3.UP * (e.mid * 1.5 + 0.2); s["p"] = e.global_position + s.off
-	(s.o as Node3D).visible = true; _place_spear(s); _pinned_ms = Time.get_ticks_msec()
+	(s.o as Node3D).visible = true; _place_spear(s); _pinned_at = _now
 
 func armor_ring(e: Enemy) -> void:
 	var m := ShaderMaterial.new(); m.shader = (world.vfx._rings[0].material_override as ShaderMaterial).shader; m.set_shader_parameter("solid", 10.0); m.set_shader_parameter("a", Color("#c4cad8"))
@@ -627,6 +630,7 @@ func trait_mark(id: String, p: Vector3) -> void:
 		_: scar(g, 1.0, Color(IVORY, 0.8), 0.0, 0.35)
 
 func _process(dt: float) -> void:
+	_now += dt
 	_run_kick(dt); _run_dust(dt); _run_marks(dt)
 	_bud = minf(CHIP_CAP, _bud + CHIP_RATE * dt)
 	for e in world.enemies: Juice.calm(e)  # cả con bị văng lây cũng chớp nhẹ; gọi lại thì về ngay

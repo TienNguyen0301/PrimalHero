@@ -128,8 +128,11 @@ func _tran() -> void:
 	Juice.hit(e, "sling", e.global_position, Vector3.FORWARD, true, false); ok(w._shake > 0.0 and w.vfx._gs.size() - nhe > nhe * 2, "phát mạnh rung và tung đá hơn hẳn (%d so với %d)" % [w.vfx._gs.size() - nhe, nhe])
 	await wait(3.0)
 	Juice.shot(w, "spear", w.player.global_position + Vector3.UP, e.global_position, true); w.throw_weapon("spear", w.player.global_position + Vector3.UP, e)
-	await wait(0.5); ok(f._spears.any(func(q: Dictionary) -> bool: return q.live), "lao mạnh tới nơi thì cắm lại (Juice.shot gọi trước lúc phóng vẫn bắt được đạn)")
-	await wait(1.2); ok(not f._spears.any(func(q: Dictionary) -> bool: return q.live), "lao cắm rồi tan")
+	for z in 90:  # đợi tới lúc lao tới nơi, xa gần gì cũng đúng
+		await get_tree().process_frame
+		if f._fly.is_empty(): break
+	ok(f._spears.any(func(q: Dictionary) -> bool: return q.live), "lao mạnh tới nơi thì cắm lại (Juice.shot gọi trước lúc phóng vẫn bắt được đạn)")
+	await wait(1.4); ok(not f._spears.any(func(q: Dictionary) -> bool: return q.live), "lao cắm rồi tan")
 
 func _the_dung() -> void:  # mỗi thẻ một dấu riêng: khác nhau ở bộ (mảnh đá, vệt, vết đất, hình)
 	var f: FxLayer = w.get_meta("fx_layer"); var thay: Dictionary = {}

@@ -138,7 +138,7 @@ func _clear(p: Vector2, gm: float = 3.2, gs: float = 1.9) -> bool:  # chỗ này
 
 static func _mix(l: Array, p: Vector3, yaw: float, sc: float) -> void: l.append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), p))
 
-## Đuốc lấy lửa từ Đá Lửa: cọc gỗ, dải vải đỏ, chậu lửa trên đầu. So le hai bên đường chính.
+## Đuốc lấy lửa từ Đá Lửa: cọc gỗ, dải vải đỏ, chậu lửa trên đầu. So le hai bên đường chính. Cọc KHÔNG chặn: hero cắt góc hay vướng vào.
 func _torches() -> void:
 	var post := CylinderMesh.new(); post.bottom_radius = 0.15; post.top_radius = 0.11; post.height = 1.5; post.radial_segments = 7; post.rings = 1
 	var flag := _pennant(); var posts: Array = []; var flags: Array = []; var bowls: Array = []; var i := 0
@@ -148,7 +148,6 @@ func _torches() -> void:
 			var p: Vector2 = q[0] + side * s * (W_MAIN + 0.35)
 			if p.distance_to(_p(c.da)) < 4.5 or tw.terrain.inside(_v3(p), 0.4) or not sides.all(func(l: PackedVector2Array) -> bool: return _near(l, p) > 1.3) or _near(tat, p) < 1.6 or p.x > 31.0: continue
 			posts.append(Transform3D(Basis(), _v3(p, 0.75))); flags.append(Transform3D(Basis(Vector3.UP, _rng.randf_range(-0.4, 0.4)), _v3(p, 1.38))); _mix(bowls, _v3(p, 1.42), _rng.randf() * TAU, 0.55)
-			z.wall(_v3(p), Vector3(0.4, 2.0, 0), 0.0)
 			_src.append([_v3(p, 1.9), Vector3.UP * 0.9, 0.09, _rng.randf(), 2, 0.12])
 			break
 		i += 1
