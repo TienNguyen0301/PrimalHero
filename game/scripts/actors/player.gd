@@ -24,6 +24,7 @@ var _worn: Array[Node] = []
 var _look: String = ""
 var _aura: float = 0.0
 var lean: float = 0.0  # B4x juice: 0..1 ngả người lấy đà ném lao (FxReady đặt)
+var coil: float = 0.0  # B4x juice: dương là ngả ra sau giương lao, âm là chồm theo cú ném (Held đặt)
 
 const UPPER := ["Spine", "Spine1", "Spine2", "Neck", "Head", "head", "RightShoulder", "RightArm", "RightForeArm", "RightHand", "hand_r", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "hand_l"]
 
@@ -176,8 +177,8 @@ func _physics_process(dt: float) -> void:
 	elif moving:
 		_yaw_to = atan2(velocity.x, velocity.z)
 	_model.rotation.y = lerp_angle(_model.rotation.y, _yaw_to, 1.0 - exp(-14.0 * dt))
-	if lean > 0.0 or _model.rotation.x != 0.0:  # cưỡi thú thì thân đã ngồi, không nghiêng
-		var want := -0.24 * lean if mount == null else 0.0
+	if lean > 0.0 or coil != 0.0 or _model.rotation.x != 0.0:  # cưỡi thú thì thân đã ngồi, không nghiêng
+		var want := -(0.24 * lean if coil == 0.0 else 0.36 * coil) if mount == null else 0.0
 		_model.rotation.x = want if absf(_model.rotation.x - want) < 0.005 else lerpf(_model.rotation.x, want, 1.0 - exp(-18.0 * dt))
 	if moving and Progress.mode == "rua" and Progress.s.skin != "base":  # skin có vệt sáng theo chân
 		_aura -= dt
