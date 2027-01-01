@@ -107,9 +107,15 @@ assets/fonts/OFL-BeVietnamPro.txt
 assets/models/creatures/enemy_rock_lizard.glb
 assets/models/creatures/enemy_rock_lizard_enemy_rock_lizard_albedo.jpg
 assets/models/creatures/enemy_rock_lizard_enemy_rock_lizard_glow.jpg
+assets/models/creatures/enemy_wild_boar.glb
+assets/models/creatures/enemy_wild_boar_enemy_wild_boar_albedo.jpg
+assets/models/creatures/enemy_wild_boar_enemy_wild_boar_glow.jpg
 assets/models/creatures/npc_chief_guide.glb
 assets/models/creatures/npc_chief_guide_npc_chief_guide_albedo.jpg
 assets/models/creatures/npc_chief_guide_npc_chief_guide_glow.jpg
+assets/models/creatures/npc_villager_a.glb
+assets/models/creatures/npc_villager_a_npc_villager_a_albedo.jpg
+assets/models/creatures/npc_villager_a_npc_villager_a_glow.jpg
 assets/models/creatures/npc_villager_b.glb
 assets/models/creatures/npc_villager_b_npc_villager_b_albedo.jpg
 assets/models/creatures/npc_villager_b_npc_villager_b_glow.jpg
