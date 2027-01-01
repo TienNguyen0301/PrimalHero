@@ -84,7 +84,7 @@ func _line() -> String:
 	if int(Progress.s.stats.kills) == 0: return "Lại gần quái là Róc tự đánh"
 	if int(tw.bag.wood) > 3: _ok("chop")
 	if not _tip("chop"): return "Đứng cạnh cây, Róc tự chặt"
-	if Tribe.day() == 1 and not _tip("teal") and tw.cyc.left < 32.0:
+	if Tribe.day() == 1 and not _tip("teal") and tw.cyc.rest() < 32.0:
 		_ok("teal"); say("Mũi tên xanh luôn chỉ về rùa", 4.0)
 		return "Mũi tên xanh luôn chỉ về rùa"
 	if (tw.guide as TurtleGuide).red and not _tip("red"): _ok("red"); say("Mũi tên đỏ: về ngay kẻo trễ!", 3.0); return "Mũi tên đỏ: về ngay kẻo trễ!"

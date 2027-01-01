@@ -103,6 +103,8 @@ func _on_tower(dt: float, q: Dictionary) -> bool:  # chòi dựng rồi: ngườ
 	if night():
 		face = Vector3(-1, 0, 0.15)  # phía tây
 		var e: Enemy = tw._tower_last
+		for q2: Enemy in tw.enemies:  # có con mò vào lối chòi không với tới: ngoái về phía nó mà gọi
+			if is_instance_valid(q2) and q2.has_meta("blind") and not q2.health.dead and not q2.hidden_now: e = q2; break
 		if is_instance_valid(e) and not e.health.dead: face = e.global_position - (TurtleWorld.BACK + top); face.y = 0.0
 		if tw.shots != _shots: _shots = tw.shots; ap.stop(); ap.play("attack", 0.05, 1.6)
 		act = "attack" if ap.current_animation == "attack" and ap.is_playing() else ("attack" if fmod(_t, 2.6) < 0.5 else "idle")

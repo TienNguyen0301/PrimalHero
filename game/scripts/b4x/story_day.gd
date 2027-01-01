@@ -216,7 +216,7 @@ func _flush() -> void:  # không mở thoại giữa lúc đang đánh
 
 func _after() -> void:  # hết việc: nhiều nhất một tốp nhỏ, nếu dữ liệu bảo
 	var l: Array = tw.def.get("extra", [])
-	if _extra or l.is_empty() or tw.in_fight() or tw.cyc.phase != DayCycle.P.DAY or tw.cyc.left < 25.0: return
+	if _extra or l.is_empty() or tw.in_fight() or tw.cyc.phase != DayCycle.P.DAY or tw.cyc.rest() < 25.0: return
 	var o := tw._spot_near(tw.player.global_position)
 	if o == Vector3.INF: return
 	_extra = true
@@ -442,7 +442,7 @@ func _scene(s: Dictionary, p: Vector3, dt: float) -> void:
 	var k := String(s.scene)
 	if not _st.has("t"):
 		if tw.in_fight() or not _says.is_empty(): return
-		if s.has("near") and tw.cyc.left > 25.0 and Vector2(p.x - float(s.near[0]), p.z - float(s.near[1])).length() > float(s.near[2]): return  # tới gần mới diễn; sắp hết ngày thì diễn luôn
+		if s.has("near") and tw.cyc.rest() > 25.0 and Vector2(p.x - float(s.near[0]), p.z - float(s.near[1])).length() > float(s.near[2]): return  # tới gần mới diễn; sắp hết ngày thì diễn luôn
 		_st["t"] = 0.0; _st["beat"] = 0
 	var t: float = float(_st.t) + dt; _st["t"] = t
 	match k:

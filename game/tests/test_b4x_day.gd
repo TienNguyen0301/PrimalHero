@@ -25,8 +25,29 @@ func _nghi() -> void: await wait(0.15)
 
 func _kiem() -> void:
 	var nua := OS.get_cmdline_user_args()  # "sang" hoặc "san": chạy một nửa để hai nửa đi song song; không ghi gì thì chạy đủ
+	if nua.has("nut"): await _nut(); return
 	if not nua.has("san"): await _choi(); await _ban(); await _nhan(); await _rao(); await _dem()
 	if not nua.has("sang"): await _ve(); await _huc(); await _tay(); await _mui(); await _tat()
+
+func _nut() -> void:  # hai nút ở màn hết bản thử, và bản lưu cũ không dính gì
+	var cu := SaveStore.fresh(); cu.rua.day = 3; cu.wallet.wood = 77
+	Progress.s = cu; ok(not B4x.on("story") and B4x.stop() == 0 and Story.rule("dawn") == null, "bản lưu cũ: không chuyện, không dừng, không màn hết bản thử")
+	await _start(1); Progress.s.wallet.wood = 5; g._end(); await wait(0.5)
+	ok(g.open is StoryEnd, "màn hết bản thử mở")
+	(g.open.find_child("more", true, false) as Button).pressed.emit(); await wait(3.0); await _shut()
+	ok(Tribe.day() == 2 and Tribe.d().flags.has("xem_tiep"), "Xem tiếp ngày 2: sang ngày 2 (%d)" % Tribe.day())
+	Progress.load_game(); ok(Tribe.day() == 2 and Progress.s.wallet.wood == 5, "mở lại: đúng ngày 2, đồ còn nguyên")
+	Progress.s.settings.music = 0.0
+	await _start(1); Progress.s.settings.music = 0.25; g._end(); await wait(0.5)
+	var root := get_tree().root; get_tree().current_scene = null  # đổi cảnh không được dỡ luôn test
+	(g.open.find_child("go", true, false) as Button).pressed.emit(); g.queue_free(); g = null
+	await wait(8.0)
+	var sc := get_tree().current_scene
+	ok(sc != null and sc != self and not get_tree().paused, "Chơi lại từ đầu: nạp lại game (%s)" % (sc.scene_file_path if sc else "trống"))
+	ok(Tribe.day() == 1 and B4x.cal() and not Story.flag("cuu_dan") and not Tribe.d().flags.has("xem_tiep") and is_equal_approx(float(Progress.s.settings.music), 0.25), "bản mới ở ngày 1, giữ cài đặt")
+	Progress.load_game(); ok(Tribe.day() == 1 and B4x.cal(), "ghi đĩa đúng: mở lại vẫn là lượt mới ngày 1")
+	if sc and sc != self: sc.queue_free()
+	await wait(0.5)
 
 func _choi() -> void:  # ngày 1: ô chòi chỉ bày sau khi lửa vào bếp, có bóng chòi, vòng tầm và khấc cho từng món
 	await _start(1); await _nghi(); ok(not Tribe.shown("tower") and g.teach.tower_ghost == null, "chưa có lửa: chưa bày chòi")
@@ -172,8 +193,22 @@ func _anh() -> void:
 	for q in OS.get_cmdline_user_args():
 		if q.begins_with("canh="): chi = q.trim_prefix("canh=").split(",")
 	if chi.has("n1"): await _anh_n1(); return
-	if chi.has("sang1"):  # chỉ cảnh sáng ngày 1
-		await _start(1); await wait(1.0); await _shut(); _lv("tower", 1); Story.mark("cuu_dan"); Story.mark("manh_am"); Story.mark("lua_bep"); Story.mark("dung_tower"); tw._show_built(); tw.begin_night(); await wait(1.0); tw.waves.clear(); await wait(TurtleMain.DAWN + 1.6); await snap("b8_viec"); await wait(3.6); await snap("b8_dung"); await wait(3.6); await snap("b8_tuong"); return
+	if chi.has("mat"):  # chỉ cảnh Cụ mở mắt
+		await _start(1); await wait(1.0); await _shut(); Story.mark("cuu_dan"); Story.mark("manh_am"); await _hunt(); tw.story.idx = 9; await wait(0.5); tw.bag = {"wood": 10, "stone": 15}; tw.board()
+		await wait(1.5)
+		for q: Array in [[2.1, "b5_mat"], [3.5, "b5_mat_mo"]]:  # dựng máy thẳng vào chỗ đích: máy ảo vẽ chậm, chờ máy lướt tới thì cảnh đã qua
+			g.beast.scene_t = q[0] - 0.05; await wait(0.25); g.beast.set_process(false); tw.cam.position = tw._cam_goal(); tw._pitch = tw._tilt(); tw._dist = tw._far(); tw.cam.position = tw._cam_goal(); tw.cam.rotation_degrees = Vector3(-tw._pitch, float(tw.cine.get("yaw", 0.0)), 0); tw.process_mode = Node.PROCESS_MODE_DISABLED; await snap(q[1]); tw.process_mode = Node.PROCESS_MODE_INHERIT; g.beast.set_process(true)
+		await wait(2.5); await snap("b5_bong_choi"); return
+	if chi.has("b0"):
+		await _start(1); Progress.s.wallet.wood = 0; await wait(2.0); await _shut(); await snap("b0_lang"); return
+	if chi.has("sang1") or chi.has("dem1"):  # chỉ đêm hoặc chỉ sáng ngày 1
+		await _start(1); await wait(1.0); await _shut(); _lv("tower", 1); Story.mark("cuu_dan"); Story.mark("manh_am"); Story.mark("lua_bep"); Story.mark("dung_tower"); tw._show_built(); tw.player.health.immune = true; Progress.s.level = 30; Progress.pending_levels = 0
+		if chi.has("dem1"):
+			tw.player.global_position = TurtleWorld.BACK + Vector3(-1.5, 0, 1.6); tw.warn_night(0.1, 8.0); await wait(0.2)
+			while tw.night_warn > 0.6: tw.warn_night(0.4, 8.0); await wait(0.4)
+			await snap("b7_bao_dem"); tw.warn_off(true); tw.begin_night()
+			await wait(9.0); await snap("b7_dem_1"); await wait(9.0); await snap("b7_sau"); await wait(6.0); await snap("b7_dem_2"); await wait(6.0); await snap("b7_sau2"); return
+		tw.begin_night(); await wait(1.0); tw.waves.clear(); await wait(TurtleMain.DAWN + 1.5); await snap("b8_viec"); await wait(2.1); await snap("b8_so_sang"); await wait(3.8); await snap("b8_dung"); await wait(3.8); await snap("b8_tuong"); return
 	if _muon("sang"):
 		await _start(2); await wait(1.0); await _shut(); await snap("sang_0"); await wait(3.0); await _shut(); await snap("sang_1"); await wait(0.6); await snap("sang_2")
 		_go(tw.plot_pos("bench") + Vector3(1.6, 0, 1.2)); await wait(0.9); await snap("sang_3")
@@ -215,11 +250,11 @@ func _anh_n1() -> void:  # các nhịp ngày 1: 0 làng lạnh, 1 cứu, 3 đá 
 	var em: Node3D = tw.story.ember
 	if em and is_instance_valid(em): _go(Vector3(em.global_position.x, 0, em.global_position.z + 0.3))
 	await wait(1.2); _go(tw.shell.tail() + Vector3(-1.5, 0, 5.0)); await wait(1.0); await snap("b4_cau_thang")
-	tw.bag = {"wood": 10, "stone": 15}; tw.board(); await wait(0.9); await snap("b5_bay"); await wait(0.8); await snap("b5_bung"); await wait(2.2); await _shut(); await snap("b5_bong_choi")
+	tw.bag = {"wood": 10, "stone": 15}; tw.board(); await wait(0.9); await snap("b5_bay"); await wait(0.8); await snap("b5_bung"); await wait(1.5); await snap("b5_mat"); await wait(1.6); await _shut(); await snap("b5_bong_choi")
 	tw.player.combat.set_physics_process(true)
 	_go(tw.plot_pos("tower")); await wait(1.3); await snap("b5_gop"); await wait(3.0); await snap("b5_dung")
 	await wait(1.0); await snap("b6_the"); await _shut()
-	await wait(5.0); await snap("b7_bao_dem"); await wait(5.0); await wait(8.0); await snap("b7_dem_1"); await wait(8.0); await snap("b7_dem_2"); await wait(14.0); await snap("b7_dem_3")
+	await wait(5.0); await snap("b7_bao_dem"); await wait(5.0); await wait(8.0); await snap("b7_dem_1"); await wait(5.0); await snap("b7_sau"); await wait(3.0); await snap("b7_dem_2"); await wait(3.0); await snap("b7_sau2"); await wait(11.0); await snap("b7_dem_3")
 	tw.waves.clear()
 	for e: Enemy in tw.enemies.duplicate(): e.health.hit(99999, 1.0, 1.0, false)
-	await wait(TurtleMain.DAWN + 1.5); await snap("b8_viec"); await wait(3.6); await snap("b8_dung"); await wait(3.8); await snap("b8_tuong"); await wait(3.0); await snap("b9_het")
+	await wait(TurtleMain.DAWN + 1.5); await snap("b8_viec"); await wait(2.1); await snap("b8_so_sang"); await wait(3.8); await snap("b8_dung"); await wait(3.8); await snap("b8_tuong"); await wait(3.6); await snap("b9_het")

@@ -9,6 +9,8 @@ var left: float = 0.0
 var total: float = 0.0  # 0 = pha không giới hạn giờ
 var went: float = 0.0
 
+func rest() -> float: return left if total > 0.0 else INF  # còn bao nhiêu giây; pha không giới hạn thì không bao giờ "sắp hết"
+
 func start(p: int, sec: float = 0.0) -> void:
 	phase = p; left = sec; total = sec; went = 0.0; changed.emit(p)
 

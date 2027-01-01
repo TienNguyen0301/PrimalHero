@@ -4,7 +4,7 @@
  "days": {
   "1": {
    "place": "Bìa Rừng",
-   "sec": 240,
+   "sec": 0,
    "travel": "rest",
    "build": ["tower"],
    "free": {"tower": "lua_bep"},
@@ -13,6 +13,7 @@
    "night_auto": {"after": "tower", "wait": 8.0},
    "dawn": {"next": "Ngày 2: Mỏ Đá Cũ"},
    "weak_fire": true,
+   "come": 4.0,
    "deeds": ["cuu_dan", "manh_am", "dung_tower"],
    "banner": {"morning": "Lửa sắp tắt", "hunt": "", "night": "Giữ làng!"},
    "map": {
@@ -57,11 +58,11 @@
    ],
    "after": "Về làng",
    "night": [
-    {"t": 1.0, "kind": "baby_lizard", "n": 4, "dir": "W", "gap": 0.7},
-    {"t": 9.0, "kind": "baby_lizard", "n": 5, "dir": "W", "gap": 0.6},
-    {"t": 17.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.6},
-    {"t": 26.0, "kind": "rock_lizard", "n": 5, "dir": "W", "gap": 0.5},
-    {"t": 34.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0, "big": 5.0}
+    {"t": 2.5, "kind": "baby_lizard", "n": 4, "dir": "W", "gap": 0.8},
+    {"t": 13.0, "kind": "baby_lizard", "n": 5, "dir": "W", "gap": 0.6},
+    {"t": 14.0, "kind": "rock_lizard", "n": 3, "dir": "E", "gap": 0.8, "blind": true, "atk": 5.5},
+    {"t": 25.0, "kind": "rock_lizard", "n": 4, "dir": "W", "gap": 0.6},
+    {"t": 33.0, "kind": "wild_boar", "n": 1, "dir": "W", "gap": 1.0, "big": 5.0}
    ],
    "boons": [],
    "diary": [

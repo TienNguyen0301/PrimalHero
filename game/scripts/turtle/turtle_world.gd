@@ -215,7 +215,25 @@ func land_look() -> Dictionary: return Tribe.land(Tribe.here()) if Tribe.stage()
 func set_tent(n: Node3D) -> void:
 	_tent_m = Toon.calm(Toon.apply(n, true), 0.76)
 	var h := Health.new(); n.add_child(h); h.setup(Progress.tent_hp(), 0.0); tent = Struct.new(); n.add_sibling(tent); tent.position = n.position; tent.body = n; tent.setup("tent", h, 2.1); h.died.connect(func() -> void: end_night(false))
-	h.damaged.connect(func(k: int, _c: bool, _s: String) -> void: vfx.number(tent.global_position + Vector3(0, 2.6, 1.6), k, Color("#ff9a7a"), true))
+	h.damaged.connect(func(k: int, _c: bool, _s: String) -> void: vfx.number(tent.global_position + Vector3(0, 2.6, 1.6), k, Color("#ff9a7a"), true); _tent_hit())
+var _tent_at: float = -9.0
+var _tent_tw: Tween
+func _tent_hit() -> void:  # ngày chuyện: lều rung, mảnh cọc và da lều rơi, không chỉ tụt thanh máu
+	if not Story.has() or tent == null or not is_instance_valid(tent.body) or _clock - _tent_at < 0.35: return
+	_tent_at = _clock
+	var n: Node3D = tent.body; var base := tent.position
+	if _tent_tw and _tent_tw.is_valid(): _tent_tw.kill()
+	_tent_tw = n.create_tween()
+	for k: float in [1.0, -0.8, 0.55, -0.3, 0.0]:
+		_tent_tw.tween_property(n, "position:x", base.x + 0.22 * k, 0.05); _tent_tw.parallel().tween_property(n, "rotation:z", 0.06 * k, 0.05)
+	var top := tent.global_position + Vector3(randf_range(-1.0, 1.0), 2.0, 1.4)
+	vfx.burst(top, Color("#c9733a"), 9, 4.0); vfx.burst(top + Vector3.DOWN, Color("#e8dcc4"), 5, 3.0); Audio.sfx("do_go", 0.6, 0.12); shake(0.08)
+	for i in 3:  # mảnh gỗ văng ra rồi nằm lại một lúc
+		var o := Terrain._box(back, Terrain._mat("wood"), Vector3(0.12, 0.12, randf_range(0.35, 0.65)), top - BACK, randf() * TAU, randf_range(-0.6, 0.6))
+		var from := o.position; var to := Vector3(from.x + randf_range(-1.4, 1.4), 0.08, from.z + randf_range(0.3, 1.5))
+		var t := o.create_tween(); t.tween_method(func(u: float) -> void: o.position = from.lerp(to, u) + Vector3.UP * sin(u * PI) * 1.1; o.rotation.x = u * 7.0, 0.0, 1.0, 0.45)
+		t.tween_interval(2.5); t.tween_callback(o.queue_free)
+
 func add_fire(p: Vector3, r: float) -> void:
 	var o := OmniLight3D.new(); back.add_child(o); o.position = p; o.omni_range = r; o.light_color = Color("#ffcf96"); o.light_energy = 0.0; _fires.append(o)
 
@@ -228,7 +246,7 @@ func _glint() -> void:  # viền nắng phập phồng chậm; mỏ trong khung 
 	for n in _nodes: (n.n as Harvest).hint(int(n.left) > 0 and not full and n != _wk and Vector2(p.x - n.p.x, p.z - n.p.z).length() < 18.0)
 func hinted(p: Vector3) -> bool: return _nodes.any(func(n: Dictionary) -> bool: return (n.n as Harvest).tip.visible and Vector2(n.p.x - p.x, n.p.z - p.z).length() < 0.3)
 func _stair() -> void:  # cầu thang ở đuôi Cụ: bậc gỗ, cột sáng, vòng vàng dưới chân. Đây là đích "về làng"
-	var o := Node3D.new(); o.name = "cau_thang"; hunt.add_child(o); o.position = shell.tail(); o.position.y = 0.0
+	var o := Node3D.new(); o.name = "cau_thang"; hunt.add_child(o); o.position = shell.tail(); o.position.y = 0.0; _steps_n = o; _coming = false
 	for i in 5: Terrain._box(o, Terrain._mat("wood"), Vector3(2.2, 0.22, 0.6), Vector3(0, 0.15 + i * 0.42, -0.2 - i * 0.55), 0.0, 0.0, true)
 	for s: float in [-1.35, 1.35]:
 		Terrain._box(o, Terrain._mat("wood"), Vector3(0.22, 1.5, 0.22), Vector3(s, 0.75, 0.1), 0.0, 0.0, true)
@@ -637,7 +655,7 @@ func leave() -> void:  # xuống đất
 		if new_day: _build_hunt(); Warm.models(Tribe.night_def().map(func(g: Dictionary) -> String: return g.kind))  # quái đêm nay cũng nạp luôn lúc màn hình đang đen
 		at = "hunt"; zone = "hunt"; root = hunt; _doze(true); solids = _hsol; _fades = _hfade; guide.org = Vector3(8, 0, 5); guide.build()
 		player.global_position = shell.tail() + Vector3(-1.0, 0, 2.9); player.combat.cancel(); player.set_mount(Tribe.mounted()); _leave_ok = true; _off = false; _off_t = 0.0; _snap_cam(); mood("day"); Audio.music("bgm_rung"); zone_changed.emit("hunt")
-		if new_day: cyc.start(DayCycle.P.DAY, float(def.sec) + Beast.day_more()); _warned = false; banner.emit(def.name, String((Story.rule("banner", {}) as Dictionary).get("hunt", "Gom đồ rồi về trước khi chuông reo")))
+		if new_day: cyc.start(DayCycle.P.DAY, float(def.sec) + Beast.day_more() if float(def.sec) > 0.0 else 0.0); _warned = false; banner.emit(def.name, String((Story.rule("banner", {}) as Dictionary).get("hunt", "Gom đồ rồi về trước khi chuông reo")))
 		_busy = false)
 
 func board(carried: bool = false) -> void:  # lên rùa, cất đồ
@@ -707,6 +725,7 @@ func pick_lost() -> void:
 	dropped = 0; _drop_of.clear(); Progress.wallet_changed.emit()
 
 func slack(m: float) -> float:  # còn dư mấy giây nếu bắt đầu chạy về ngay bây giờ
+	if cyc.phase == DayCycle.P.DAY and cyc.total <= 0.0: return INF  # ngày không giới hạn giờ: không bao giờ trễ
 	var day := cyc.left if cyc.phase == DayCycle.P.DAY else 0.0; var all := day + (Beast.dusk() if cyc.phase == DayCycle.P.DAY else cyc.left); var v := Progress.move_speed() * 0.92; var t := 0.0; var gap := m
 	while gap > 1.5 and t < 60.0:
 		t += 0.5; gap -= (v - (float(Data.turtle.speed_dusk) if t > day else float(Data.turtle.speed_day))) * 0.5
@@ -715,7 +734,7 @@ func slack(m: float) -> float:  # còn dư mấy giây nếu bắt đầu chạy
 func ring_bell() -> void:  # xong việc trên lưng rùa thì gọi đêm tới luôn, khỏi chờ
 	Tribe.d().flags["tip:bell"] = true
 	if at != "back" or _busy: return
-	if cyc.phase == DayCycle.P.DAY: cyc.left = 0.01
+	if cyc.phase == DayCycle.P.DAY: cyc.left = 0.01; cyc.total = maxf(cyc.total, 0.01)  # ngày không giới hạn vẫn phải hết khi gọi đêm
 	elif cyc.phase == DayCycle.P.MORNING and Tribe.prepping():
 		Late.flush(); Warm.models(Tribe.night_def().map(func(g: Dictionary) -> String: return g.kind))  # đánh sớm thì không qua leave(), phải nạp quái đêm ở đây
 		begin_night(2.0)
@@ -729,7 +748,7 @@ func begin_night(wait: float = 0.0) -> void:
 		Progress.commit()
 	arms.ready_night(); power.ready_night(); siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
 	for g: Dictionary in Tribe.night_def():
-		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i, "big": float(g.get("big", 1.0))})
+		for i in int(g.n): waves.append({"t": float(g.t) + i * float(g.gap), "kind": g.kind, "dir": g.dir, "i": i, "big": float(g.get("big", 1.0)), "blind": bool(g.get("blind", false)), "atk": float(g.get("atk", 0.0))})
 	waves.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.t < b.t)
 	cyc.start(DayCycle.P.NIGHT, 0.0 if Tribe.boss_night() else float(Data.nights.dawn) - night_t); mood("night"); Audio.music("bgm_boss"); Audio.sfx("dem_toi", 0.8); _show_built(); banner.emit("Đêm %d" % Tribe.day(), Tribe.boss_name() + " đang tới!" if Tribe.boss_night() else ("Đêm %d trong ba đêm cuối" % Tribe.siege_n() if Tribe.siege() else ("Trăng đỏ! Quái đông hơn, thưởng gấp đôi" if Tribe.event() == "moon" else String((Story.rule("banner", {}) as Dictionary).get("night", "Giữ Lều trưởng tới sáng"))))); Services.track("night_start", {"day": Tribe.day()})
 	if Story.has(): _night_talk()
@@ -753,6 +772,9 @@ func home_goal() -> Dictionary:
 		if Tribe.affordable(id): return {"p": plot_pos(id), "word": "Dựng chòi", "pic": [String(Tribe.bld(id).icon)]}
 		var k := String(Tribe.left(id).keys()[0])
 		return {"p": exit_pos(), "word": "Cần gỗ" if k == "wood" else "Cần đá", "pic": [k]}
+	var auto: Dictionary = Story.rule("night_auto", {})
+	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0:  # trời sắp tự tối: đích là cổng tây cạnh chòi, không phải chuông
+		return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Đêm tới!", "pic": ["warn"]}
 	return {}
 
 ## Đêm: chỉ con gần lều nhất mà chòi chưa với tới (hoặc con to), để người chơi có việc chạy tới chặn. Chòi lo phần xa.
@@ -761,7 +783,7 @@ func _night_goal() -> Dictionary:
 	var best: Enemy = null; var bd := 999.0
 	for e in enemies:
 		if not is_instance_valid(e) or e.health.dead or e.hidden_now: continue
-		var d: float = e.flat_dist(tent.global_position) - (6.0 if e is NightEnemy and (e as NightEnemy).big else 0.0)
+		var d: float = e.flat_dist(tent.global_position) - (6.0 if e is NightEnemy and (e as NightEnemy).big else 0.0) - (30.0 if e.has_meta("blind") else 0.0)
 		if d < bd: bd = d; best = e
 	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Chặn cổng!", "pic": ["warn"]}
 	return {"p": best.global_position, "word": "Chặn!", "pic": ["warn"]}
@@ -771,6 +793,7 @@ func _night_cam(c: Vector3) -> Vector3:
 	var hero := player.global_position; var gx := BACK.x - 3.0
 	var x := clampf(lerpf(hero.x, gx, 0.45), hero.x - 3.6, hero.x + 3.6)
 	var z := clampf(lerpf(hero.z, BACK.z + 0.8, 0.35), hero.z - 2.5, hero.z + 2.5)
+	if enemies.any(func(e: Enemy) -> bool: return is_instance_valid(e) and e.has_meta("blind") and not e.health.dead): x = hero.x + 3.6  # có con ở lối phía đông: ngó sang, hero vẫn trong khung
 	return Vector3(clampf(x, BACK.x - 3.5, BACK.x + 3.0), c.y, z)
 
 var _tent_clear: bool = false
@@ -801,6 +824,9 @@ func _spawn_wave(q: Dictionary) -> void:
 		var b := NightBoss.new(); b.setup(q.kind, self, Vector3.ZERO); b.setup_gate(p + Vector3(0, 0, -0.4), n); back.add_child(b); enemies.append(b); boss = b; Audio.sfx("boss_xuat_hien")
 		return
 	var e := NightEnemy.new(); e.setup(q.kind, self, Vector3.ZERO); e.setup_gate(q.dir, p + side, n); back.add_child(e); enemies.append(e); Audio.sfx("canh_bao_bo", 0.4)
+	if q.get("blind", false):  # ngày chuyện: lối chòi không với tới, người chơi phải ra chặn
+		e.set_meta("blind", true); (e as NightEnemy).route([BACK + Vector3(4.0, 0, 0.7), BACK + Vector3(1.9, 0, -2.4)]); vfx.ring(BACK + p + side, 1.8, Color("#ff5a3a"), false, 0.8)
+	if float(q.get("atk", 0.0)) > 0.0: e.def = e.def.duplicate(); e.def.attack = float(q.atk)
 	if float(q.get("big", 1.0)) > 1.0:  # B4X: con to của đợt này, lì đòn và to xác hơn. Khai từng đợt trong story.json, không phải luật chung
 		e.health.max_hp = roundi(e.health.max_hp * float(q.big)); e.health.hp = e.health.max_hp; e._model.scale *= 1.3
 
@@ -866,7 +892,7 @@ func _tower_fire(second: bool = false) -> void:
 	var from := tower.global_position + Vector3.UP * (float(Tribe.bld("tower").deck[Tribe.works("tower") - 1]) * 0.8 * TurtleZones.grow(Tribe.works("tower")) + 1.2); var best: Enemy = null; var bd := float(Tribe.bld("tower").range) * Beast.reach_k()
 	for e in enemies:
 		if second and e == _tower_last and enemies.size() > 1: continue
-		if not e.health.dead and not e.hidden_now and e.flat_dist(tower.global_position) < bd: bd = e.flat_dist(tower.global_position); best = e
+		if not e.health.dead and not e.hidden_now and not e.has_meta("blind") and e.flat_dist(tower.global_position) < bd: bd = e.flat_dist(tower.global_position); best = e
 	var p := _free_proj()
 	if best == null or p == null: return
 	_tower_last = best; var two := Tribe.works("tower") >= 5; shots += 1
@@ -965,7 +991,7 @@ func _hunting(dt: float) -> void:
 	if d > 5.0 or _off_t > 4.0: _off = true  # vừa xuống mà đi ngang đuôi rùa thì không bị kéo lên lại, trừ khi chạm hẳn vào đuôi
 	var wide := Story.has() and String(Story.rule("travel", "")) == "rest"  # chân cầu thang rộng rãi: chạm là lên, đụng vào nửa sau của Cụ cũng lên
 	if d < ((3.4 if wide else 2.3) if _off else 1.2) or (_off and absf(p.x - t.x) < (3.4 if wide else 1.5) and p.z < t.z + 0.5 and p.z > c.z) or (wide and _off and o.length() < 1.04 and p.z > c.z and absf(p.x - t.x) < h.x * 0.55 and player.move_input.y < -0.85): board(); return  # đi thẳng vào đuôi Cụ mới tính, đi sượt thì không
-	if cyc.phase == DayCycle.P.DAY and cyc.left < 12.0 and not _warned: _warned = true; hint.emit("Sắp hoàng hôn rồi!"); Audio.sfx("chuong", 0.35, 0.0)
+	if cyc.phase == DayCycle.P.DAY and cyc.rest() < 12.0 and not _warned: _warned = true; hint.emit("Sắp hoàng hôn rồi!"); Audio.sfx("chuong", 0.35, 0.0)
 	_packs(dt, p); _riding(dt, p)
 	if Tribe.regen() > 0:
 		_regen_t -= dt
@@ -1306,22 +1332,27 @@ func _cam_goal() -> Vector3:
 	if _glimpse(): c = BACK + Vector3(c.x * 0.10, 0, -1.3)  # đầu ngày lướt qua cả con rùa rồi sà xuống hero
 	elif at == "back": c.x *= (0.66 if _w <= 1.0 else 0.74) if _bd.is_empty() else float(_bd.cam[2])
 	if story and at == "hunt" and story.look != Vector3.INF: c = story.look  # cảnh chuyện dẫn máy quay đi một nhịp
+	if at == "back" and cine.has("look"): return (cine.look as Vector3) + Basis(Vector3.UP, deg_to_rad(float(cine.get("yaw", 0.0)))) * Vector3(0, sin(a), cos(a)) * _dist
 	if at == "back" and night_look != Vector3.INF: c = night_look; c.y = 0.0
 	elif at == "back" and cyc.phase == DayCycle.P.NIGHT and bool(Story.rule("weak_fire", false)): c = _night_cam(c)
 	if _night_view() and boss and is_instance_valid(boss): c += (boss.global_position - c).limit_length(8.0) * 0.35; c.y = 0.0
 	return c + Vector3(0, 0.6, -0.7) + Vector3(0, sin(a), cos(a)) * _dist
 func _far() -> float:  # khoảng cách máy quay
+	if cine.has("dist") and at == "back": return float(cine.dist)
 	if at != "back": return 18.6 if cyc.phase != DayCycle.P.DUSK else 20.2
 	if not _bd.is_empty(): return float(_bd.cam[1]) if _glimpse() else float(_bd.cam[0]) * (1.06 if boss and is_instance_valid(boss) else 1.0)
 	if not _glimpse(): return (17.6 if _w <= 1.0 else 18.8) if not (boss and is_instance_valid(boss)) else 18.6 * (1.0 if _w <= 1.0 else 1.08)
 	return 36.0 * (1.0 if _w <= 1.0 else 1.14)
 var _dist: float = 18.6
+var cine: Dictionary = {}    # cảnh ngắn đặt máy: {look, pitch, dist}; cầm cần là thôi
 var _over: float = 0.0  # còn mấy giây nhìn trọn con rùa lúc đầu ngày
 var _pitch: float = 44.0
 func _process(dt: float) -> void:
 	if player == null: return
 	if night_look != Vector3.INF and player.move_input.length() > 0.1: night_look = Vector3.INF  # người chơi cầm cần: trả máy quay ngay
+	if not cine.is_empty() and player.move_input.length() > 0.1: cine = {}
 	_over = maxf(0.0, _over - dt) if Vector2(player.velocity.x, player.velocity.z).length() < 0.5 else 0.0; _pitch = lerpf(_pitch, _tilt(), 1.0 - exp(-2.5 * dt)); _dist = lerpf(_dist, _far(), 1.0 - exp(-2.5 * dt)); player.set_rim(1.0 if _glimpse() else 0.0); cam.rotation_degrees.x = -_pitch
+	cam.rotation.y = lerp_angle(cam.rotation.y, deg_to_rad(float(cine.get("yaw", 0.0))), 1.0 - exp(-2.5 * dt))
 	super(dt); _govern(dt)
 	if _lamp.visible: _lamp.position = player.seen() + Vector3(0, 2.7, 0.6)
 	if at != "back" or _road == null: return
@@ -1338,7 +1369,7 @@ func _gaze() -> void:  # đêm Cụ Rùa ngó theo con gần đầu nhất, ngà
 	for e in enemies:
 		if is_instance_valid(e) and not e.health.dead and (best == null or e.flat_dist(h) < best.flat_dist(h)): best = e
 	ride.gaze(best.global_position if best else BACK + Vector3(sin(Time.get_ticks_msec() * 0.00035) * 14.0, 0, -22))
-func _tilt() -> float: return 59.0 if at != "back" else ((42.0 if _bd.is_empty() else 55.0) if _glimpse() else 57.0)  # góc cúi: càng lớn càng nhìn từ trên cao
+func _tilt() -> float: return float(cine.pitch) if cine.has("pitch") and at == "back" else 59.0 if at != "back" else ((42.0 if _bd.is_empty() else 55.0) if _glimpse() else 57.0)  # góc cúi: càng lớn càng nhìn từ trên cao
 func _snap_cam(show_turtle := false) -> void: _over = 1.2 if show_turtle else 0.0; _pitch = _tilt(); _dist = _far(); cam.rotation_degrees.x = -_pitch; cam.position = _cam_goal()
 
 const MOODS := {  # nắng, độ sáng, màu nền, độ sáng nền, sương, góc nắng, lửa
@@ -1393,10 +1424,12 @@ func warn_night(dt: float, sec: float) -> void:
 	if night_warn == 0.0:
 		mood("dusk"); night_soon.emit(sec); Audio.sfx("chuong", 0.6, 0.0); _warn_n = 0
 		_warn = Node3D.new(); back.add_child(_warn)
-		var q := PlaneMesh.new(); q.size = Vector2(12.0, 26.0); var sh := MeshInstance3D.new(); sh.name = "tay"; sh.mesh = q; sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _warn.add_child(sh); sh.position = Vector3(-10.5, 0.4, 0)
+		var q := PlaneMesh.new(); q.size = Vector2(18.0, 34.0); var sh := MeshInstance3D.new(); sh.name = "tay"; sh.mesh = q; sh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; _warn.add_child(sh); sh.position = Vector3(-8.5, 0.5, 0)
 		var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.albedo_color = Color(0.05, 0.02, 0.15, 0.0); sh.material_override = m
+		var soft := GradientTexture2D.new(); soft.width = 128; soft.height = 128; soft.fill = GradientTexture2D.FILL_RADIAL; soft.fill_from = Vector2(0.5, 0.5); soft.fill_to = Vector2(0.5, 0.0)
+		var g := Gradient.new(); g.offsets = PackedFloat32Array([0.0, 0.35, 0.65, 0.85, 1.0]); g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.85), Color(1, 1, 1, 0.4), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.0)]); soft.gradient = g; m.albedo_texture = soft
 	night_warn += maxf(dt, 0.001)
-	var west: MeshInstance3D = _warn.get_node("tay"); (west.material_override as StandardMaterial3D).albedo_color.a = 0.55 * clampf(night_warn / (sec * 0.7), 0.0, 1.0)
+	var west: MeshInstance3D = _warn.get_node("tay"); (west.material_override as StandardMaterial3D).albedo_color.a = 0.7 * clampf(night_warn / (sec * 0.7), 0.0, 1.0)
 	var spots := [Vector3(-2.2, 0, -3.6), Vector3(2.4, 0, -2.6), Vector3(3.4, 0, 3.4), Vector3(-1.6, 0, 5.6), Vector3(-5.0, 0, 2.8), Vector3(-5.0, 0, -1.4)]
 	if _warn_n < spots.size() and night_warn > 0.6 + _warn_n * (sec - 2.0) / spots.size():  # đuốc bật từ trong ra, cuối cùng tới cổng tây
 		var p: Vector3 = spots[_warn_n] * _w; _warn_n += 1
@@ -1449,7 +1482,7 @@ func _feet_dust() -> void:
 	for x: float in [-6.0, 6.0]:
 		for z: float in [-5.0, 5.0]: vfx.burst(BACK + Vector3(x * _w, -_high() + 0.3, z * _w), Color("#d8c8a0"), 14, 4.0)
 func _turtle_stop() -> void:  # trên đất: Cụ dừng ở chỗ hợp chuyện; hoàng hôn vẫn đi nhưng không quá mốc (đá chắn, mép suối)
-	if Story.has() and String(Story.rule("travel", "")) == "rest": shell.speed = 0.0; return  # ngày chuyện Cụ nằm nghỉ: dưới đất cũng không tự trôi, về lúc nào Cụ vẫn ở đó
+	if Story.has() and String(Story.rule("travel", "")) == "rest": _greet(); return  # ngày chuyện Cụ nằm nghỉ: dưới đất cũng không tự trôi, về lúc nào Cụ vẫn ở đó
 	var halt := float(def.get("halt_z", -999.0)); var end := float(def.get("end_z", -999.0))
 	if cyc.phase == DayCycle.P.DAY and halt > -900.0:
 		var left := shell.position.z - halt
@@ -1458,6 +1491,20 @@ func _turtle_stop() -> void:  # trên đất: Cụ dừng ở chỗ hợp chuy�
 			if not _halted: _halted = true; shell.gaze(shell.position + Vector3(-6, 0, -10), 3.0); vfx.burst(shell.position + Vector3(-4, 0.3, -5), Color("#d8c8a0"), 14, 4.0); vfx.burst(shell.position + Vector3(-4, 0.3, 4), Color("#d8c8a0"), 14, 4.0); Audio.sfx("rua_buoc", 0.8)
 		else: shell.speed = float(Data.turtle.speed_day) * clampf(left / 3.0, 0.3, 1.0)
 	elif cyc.phase == DayCycle.P.DUSK and shell.position.z <= end: shell.position.z = end; shell.speed = 0.0
+
+const COME_V := 2.5
+var _steps_n: Node3D   # cầu thang, đi theo đuôi
+var _coming: bool = false
+func _greet() -> void:  # vừa lấy được lửa: Cụ đứng dậy, gầm, bước tới đón ở cửa lối tắt rồi nằm lại
+	var to := float(Story.rule("come", -999.0))
+	if to < -900.0 or not Story.flag("manh_am") or shell.position.z <= to: shell.speed = 0.0; _coming = false
+	else:
+		if not _coming:
+			_coming = true; shell.act("call"); shake(0.35); Audio.sfx("boss_xuat_hien", 0.7, 0.0); Audio.sfx("rua_buoc", 1.0, 0.0); shell.gaze(player.global_position, 3.0)
+			for x: float in [-5.0, 5.0]:
+				for z: float in [-5.0, 5.0]: vfx.burst(shell.position + Vector3(x, 0.3, z), Color("#d8c8a0"), 12, 4.0)
+		shell.speed = COME_V * clampf((shell.position.z - to) / 2.0, 0.35, 1.0)
+	if _steps_n and is_instance_valid(_steps_n): _steps_n.position = shell.tail() * Vector3(1, 0, 1)
 
 # ---------------- B4X: việc ban ngày hiện lên lưng rùa ----------------
 var _props: Node3D

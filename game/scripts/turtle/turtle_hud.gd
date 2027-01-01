@@ -388,7 +388,7 @@ func _draw_clock() -> void:
 		_clock.draw_circle(o, 8, c)
 		for i in 8: var d := Vector2.from_angle(i * TAU / 8); _clock.draw_line(o + d * 11, o + d * 16, c, 3.5)
 	var left := ceili(cy.left); var a := "Ngày %d" % Tribe.day(); var b := "Sáng"
-	if ph == DayCycle.P.DAY: b = "%d:%02d" % [left / 60, left % 60]
+	if ph == DayCycle.P.DAY: b = "%d:%02d" % [left / 60, left % 60] if cy.total > 0.0 else ""  # ngày không giới hạn giờ thì không đếm
 	elif hot: a = "Hoàng hôn"; b = str(left)
 	elif ph == DayCycle.P.NIGHT: a = "Đêm %d" % Tribe.day(); b = "Trùm" if Tribe.boss_night() else "%d quái" % _foes()
 	if NoRead.on() and HudGate.young():  # chỉ còn số: ngày, giờ, số quái
