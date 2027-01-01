@@ -76,3 +76,8 @@ Chỗ nối (ai cũng dựa vào, không đổi tên):
 - Chụp bằng `xvfb-run` ở 540x960 rồi **tự mở ảnh ra xem** và sửa cho tới khi nhìn đẹp và rõ. Ảnh nháp để ở `~/lam_viec/ph_b4x/log/anh_n1_<a|b|c|d>/`, xong thì xoá ảnh thừa, chỉ giữ cái cần báo cáo.
 - Commit vào nhánh của mình, `feat(b4x): ...` tiếng Anh ngắn, KHÔNG có dòng Co-Authored-By hay tên AI. Không push, không merge, không đổi nhánh khác, không xoá file cũ.
 - Chú thích mã tiếng Việt, cùng kiểu dòng dày như mã quanh đó. Không nói "đẹp", "vui" khi chưa nhìn ảnh; nói rõ cái gì chưa kiểm.
+
+## 7. Chủ dự án bổ sung (01/01/2027)
+Bắt buộc có trong ngày 1: một khoảnh khắc chiến đấu đã tay (trận lợn ở Đá Lửa, B), một khoảnh khắc khám phá bất ngờ (đường phụ, C), một thay đổi có ý nghĩa của Cụ Rùa (lửa làm Cụ ấm, tỉnh và đi được, D).
+Ít chữ không phải dễ hiểu; nhiều hiệu ứng không phải VFX đẹp; nhiều sự kiện không phải nội dung hay; test đạt không phải game vui. Chỉ lấy từ nghiên cứu thứ có giá trị trực tiếp cho ngày 1.
+Nghiệm thu: video liên tục của ba bản (1.5, bản 2,4/5 ở `b4x/doi_chung_2`, bản mới) đặt cạnh nhau.
