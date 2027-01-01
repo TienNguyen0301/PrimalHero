@@ -4,6 +4,11 @@ extends Node3D
 ## bước đi, rồi mới hé tường đá chắn đường và tên nơi kế 3-4 giây. Khoá tay vài giây, chạm sau 3 giây là bỏ qua.
 const LONG := 12.4
 const OPEN := Vector3(0, 0, 2.2)   # khung của nhịp đầu ngày: đứng lại 2 giây để so trước và sau
+# Các khung máy trước mặt Cụ: [điểm nhìn so với giữa lưng, góc cúi, khoảng cách, góc xoay]
+const FACE := [Vector3(-1.0, -1.8, -10.5), 17.0, 29.0, -148.0]   # áp mặt: thấy mắt mở
+const WALK := [Vector3(0.0, -2.8, -8.0), 22.0, 39.0, -140.0]     # lùi ra: chân bước, làng có lửa và chòi trên lưng
+const ROAD := [Vector3(0.0, -2.5, -18.5), 27.0, 43.0, -64.0]     # nhìn ngang: đầu Cụ bên này, tường đá bên kia
+const STOP := -22.5                                              # tường tới đây (ngay trước mũi Cụ) thì Cụ phải đứng lại
 var tw: TurtleWorld
 var then: Callable
 var t: float = 0.0
@@ -14,6 +19,7 @@ var _look := Vector3.ZERO
 func play(w: TurtleWorld, cb: Callable) -> void:
 	tw = w; then = cb; name = "dawn"; process_priority = -5; _look = TurtleWorld.BACK
 	tw.player.combat.cancel(); tw.player.set_physics_process(false); tw.player.velocity = Vector3.ZERO
+	_backdrop(); _neck(); _hud(false)
 
 func _at(s: float, n: int) -> bool:
 	if _beat > n or t < s: return false
@@ -28,22 +34,76 @@ func _process(dt: float) -> void:
 		if bm and bm.folk: bm.folk.cheer_t = 5.0
 		Audio.sfx("jingle_thang", 0.6); tw.vfx.ring(TurtleWorld.BACK + BeastMood.SPOT, 5.0, Color("#ffd35a"), false, 0.8)
 	if _at(2.2, 1): _look = TurtleWorld.BACK + OPEN  # đúng khung sáng hôm trước: sương tan, lửa cháy, có chòi
-	if _at(4.4, 2):  # Cụ mở mắt, ngẩng đầu
-		tw.awake = true; tw._over = 20.0; _look = TurtleWorld.BACK + Vector3(0, 0, -7.0); tw.ride.gaze(TurtleWorld.BACK + Vector3(0, 0, -30), 6.0); tw.ride.act("call"); Audio.sfx("rua_buoc", 1.0, 0.0)
-	if _at(5.4, 3):  # đứng dậy: đất tụt xuống (TurtleWorld._rest), bụi bốc quanh chân
-		tw.shake(0.4); tw._feet_dust(); Audio.sfx("da_roi", 0.6); Audio.buzz(60)
-	if _at(6.8, 4): tw.shake(0.3); tw._feet_dust(); Audio.sfx("rua_buoc", 1.0, 0.0)
-	if _at(8.0, 5): _wall(); _look = TurtleWorld.BACK + Vector3(0, 0, -29.0); tw.cine = {"pitch": 68.0, "dist": 25.0}
-	if _at(8.5, 6):  # chỉ bây giờ mới có tên nơi kế
+	if _at(4.4, 2):  # cắt sang trước mặt Cụ, mắt còn nhắm
+		if bm: bm.lid_hold = 1.0
+		_shot(FACE); tw.snap_cine()
+	if t >= 4.4 and t < 6.6: tw.cine.dist = FACE[2] - (t - 4.4) * 1.6  # máy nhích vào mặt
+	if bm and t >= 4.4 and t < 6.6: bm.lid_hold = clampf(1.0 - (t - 5.0) / 0.8, 0.0, 1.0)  # mí mở từ từ
+	if _at(5.8, 3):  # mở mắt xong thì gầm khẽ
+		tw.ride.act("call"); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.sfx("boss_xuat_hien", 0.3, 0.0)
+	if _at(6.6, 4):  # đứng dậy: đất tụt xuống (TurtleWorld._rest), bụi bốc quanh chân, rồi bước
+		tw.awake = true; _shot(WALK); tw.shake(0.4); tw._feet_dust(); Audio.sfx("da_roi", 0.6); Audio.buzz(60)
+	if _at(7.8, 5): tw.shake(0.3); tw._feet_dust(); Audio.sfx("rua_buoc", 1.0, 0.0)
+	if _at(8.8, 6): _wall(); _shot(ROAD); tw.snap_cine()
+	if _at(9.2, 7):  # chỉ bây giờ mới có tên nơi kế
 		var n := String((Story.rule("dawn", {}) as Dictionary).get("next", ""))
 		var s := NoRead.t(n)
 		if s != "" and wall:  # tên nơi kế đề ngay trên tường đá: không phụ thuộc dải chữ của HUD
-			var l := Label3D.new(); l.text = s; l.font = UiKit.title; l.font_size = 96; l.outline_size = 28; l.modulate = UiKit.AMBER; l.outline_modulate = Color("#1c140c"); l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.no_depth_test = true; l.render_priority = 10; l.outline_render_priority = 9; l.pixel_size = 0.014
-			wall.add_child(l); l.position = TurtleWorld.BACK + Vector3(0, -tw._high() + 6.5, -31.0)
-		Audio.sfx("jingle_mo_khoa", 0.8); tw._feet_dust(); tw.shake(0.2)
-	if wall: wall.position.z += dt * 0.9  # Cụ đang đi tới chỗ tường
-	tw.night_look = _look
+			var l := Label3D.new(); l.text = s; l.font = UiKit.title; l.font_size = 96; l.outline_size = 28; l.modulate = UiKit.AMBER; l.outline_modulate = Color("#1c140c"); l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.no_depth_test = true; l.render_priority = 10; l.outline_render_priority = 9; l.pixel_size = 0.013
+			add_child(l); l.position = TurtleWorld.BACK + Vector3(0.0, 8.0, -19.0)  # giữa khung nhìn ngang, không trôi theo tường
+		Audio.sfx("jingle_mo_khoa", 0.8)
+	if wall and not tw.halt:  # Cụ đang đi tới: tường trôi lại cùng tốc độ mặt đất, tới mũi thì Cụ khựng
+		var left := STOP - (_wall_z + wall.position.z)
+		wall.position.z += minf(left, dt * tw.ride.speed)
+		if left <= 0.02:
+			tw.halt = true; tw.shake(0.45); tw._feet_dust(); tw.vfx.burst(TurtleWorld.BACK + Vector3(0, -tw._high() + 2.5, STOP + 2.0), Color("#d8c8a0"), 26, 6.0); tw.ride.gaze(TurtleWorld.BACK + Vector3(-9, 0, -20), 4.0); Audio.sfx("vo_da", 0.7); Audio.buzz(40)
+	tw.night_look = _look; _neck_place()
 	if t >= LONG: _done()
+
+func _shot(q: Array) -> void: tw.cine = {"look": TurtleWorld.BACK + (q[0] as Vector3), "pitch": q[1], "dist": q[2], "yaw": q[3], "hold": true}
+
+## Đầu Cụ là một khối rời, nhìn từ trước thì như quả bóng lơ lửng: nối một đoạn cổ từ dưới mép mai ra sau đầu.
+var _co: MeshInstance3D
+func _neck() -> void:
+	var m := CylinderMesh.new(); m.top_radius = 2.1; m.bottom_radius = 3.0; m.height = 1.0; m.radial_segments = 14; m.rings = 1
+	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#8a7a38"); mat.roughness = 1.0; mat.metallic_specular = 0.0; mat.emission_enabled = true; mat.emission = Color("#3a3216")
+	_co = MeshInstance3D.new(); _co.name = "co"; _co.mesh = m; _co.material_override = mat; add_child(_co); _neck_place()
+func _neck_place() -> void:
+	var w := Tribe.wide(); var a := TurtleWorld.BACK + Vector3(0, -5.6, -9.0) * w; var b := tw.ride.mouth() + Vector3(0, -0.9, 2.6) * w
+	var v := b - a; var x := v.normalized().cross(Vector3.RIGHT).normalized(); var y := v.normalized()
+	_co.global_transform = Transform3D(Basis(y.cross(x) * w, y * v.length(), x * w), (a + b) * 0.5)
+
+func _hud(on: bool) -> void:  # cảnh kể chuyện: cất nút và thanh cho thoáng
+	var h: Variant = tw.get_parent().get("hud")
+	if h is CanvasItem or h is CanvasLayer: h.visible = on
+
+## Nền trời và đồi xa: máy hạ thấp thì mép mặt đất lộ ra nền trống. Game không dùng Sky nên quây một vòng trời chuyển màu,
+## thêm hai lớp đồi tròn; chỉ sống cùng cảnh này.
+static var _sky_sh: Shader
+func _backdrop() -> void:
+	if _sky_sh == null:
+		_sky_sh = Shader.new(); _sky_sh.code = """shader_type spatial;
+render_mode unshaded, fog_disabled, cull_disabled, shadows_disabled;
+uniform vec3 low : source_color; uniform vec3 mid : source_color; uniform vec3 high : source_color;
+uniform float base = 0.0; uniform float tall = 30.0;
+varying float h;
+void vertex() { h = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y; }
+void fragment() { float k = clamp((h - base) / tall, 0.0, 1.0); ALBEDO = mix(mix(low, mid, smoothstep(0.0, 0.35, k)), high, smoothstep(0.35, 1.0, k)); }"""
+	var y := -tw._high(); var root := Node3D.new(); root.name = "troi"; add_child(root); root.position = TurtleWorld.BACK + Vector3(0, y, 0)
+	var part := func(mesh: Mesh, p: Vector3, sc: Vector3, cols: Array, base: float, tall: float) -> void:
+		var o := MeshInstance3D.new(); o.mesh = mesh; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var m := ShaderMaterial.new(); m.shader = _sky_sh
+		for i in 3: m.set_shader_parameter(["low", "mid", "high"][i], Color(cols[i]))
+		m.set_shader_parameter("base", y + base); m.set_shader_parameter("tall", tall); o.material_override = m; root.add_child(o); o.position = p; o.scale = sc
+	var dome := CylinderMesh.new(); dome.top_radius = 70.0; dome.bottom_radius = 70.0; dome.height = 66.0; dome.radial_segments = 40; dome.rings = 1; dome.cap_top = false; dome.cap_bottom = false
+	part.call(dome, Vector3(0, 30.0, 0), Vector3.ONE, ["#c8c79c", "#f2d9ae", "#8fb8c8"], 2.0, 30.0)
+	var floor_ := PlaneMesh.new(); floor_.size = Vector2(150, 150)
+	part.call(floor_, Vector3(0, -1.2, 0), Vector3.ONE, ["#7c9a62", "#7c9a62", "#7c9a62"], 0.0, 1.0)
+	var ball := SphereMesh.new(); ball.radius = 1.0; ball.height = 2.0; ball.radial_segments = 24; ball.rings = 8
+	var rng := RandomNumberGenerator.new(); rng.seed = 12
+	for i in 34:  # lớp gần đậm, lớp xa nhạt hơn
+		var far := i % 2 == 0; var a := TAU * i / 34.0 + rng.randf_range(-0.08, 0.08); var r := 65.0 if far else 58.0
+		part.call(ball, Vector3(cos(a) * r, -1.0, sin(a) * r), Vector3(rng.randf_range(8.0, 13.0), rng.randf_range(9.0, 15.0) if far else rng.randf_range(4.0, 8.0), rng.randf_range(6.0, 9.0)),
+			["#a9b98c", "#93b098", "#86a6a2"] if far else ["#8aa866", "#6f9460", "#5f8a66"], 0.0, 14.0)
 
 var _done_pics: Array[Sprite3D] = []
 func _deeds(_dt: float) -> void:  # việc mình làm được hiện thành hình trên làng, từng cái một, kèm dấu tick
@@ -57,11 +117,12 @@ func _deeds(_dt: float) -> void:  # việc mình làm được hiện thành hì
 	if t > 2.8:
 		for s in _done_pics: s.modulate.a = clampf(1.0 - (t - 2.8) / 0.4, 0.0, 1.0)
 
+var _wall_z := -28.0
 func _wall() -> void:
-	var p := TurtleWorld.BACK + Vector3(0.6, -tw._high(), -31.0); var high := tw._high()
+	var p := TurtleWorld.BACK + Vector3(0.6, -tw._high(), _wall_z); var high := tw._high()
 	wall = Node3D.new(); add_child(wall)
-	for q: Array in [[-3.6, 0.0, 0.8, 3.6], [0.0, 0.0, 0.3, 4.2], [3.6, 0.0, 0.6, 3.7], [-1.9, 0.45, -0.3, 3.4], [2.0, 0.5, 0.0, 3.2], [0.1, 0.9, 0.1, 3.0], [-6.5, 0.0, 0.5, 3.4], [6.5, 0.0, 0.2, 3.3]]:
-		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); wall.add_child(n); n.position = p + Vector3(q[0], q[1] * high, q[2]); n.scale = Vector3.ONE * float(q[3]) * 0.72; n.rotation.y = float(q[0]) * 1.7; Toon.apply(n, false, 0.8, false, Color(1.1, 1.0, 0.9))
+	for q: Array in [[-3.6, 0.0, 0.8, 3.6], [0.0, 0.0, 0.3, 4.2], [3.6, 0.0, 0.6, 3.7], [-1.9, 0.45, -0.3, 3.4], [2.0, 0.5, 0.0, 3.2], [0.1, 0.9, 0.1, 3.0], [-6.5, 0.0, 0.5, 3.4], [6.5, 0.0, 0.2, 3.3], [-9.4, 0.0, 0.9, 3.0], [9.4, 0.0, 0.7, 3.1], [-4.6, 0.7, 0.0, 2.8], [4.8, 0.7, 0.3, 2.7]]:
+		var n: Node3D = Data.model("env", "env_boulder_moss").instantiate(); wall.add_child(n); n.position = p + Vector3(q[0], q[1] * high, q[2]); n.scale = Vector3.ONE * float(q[3]) * 0.9; n.rotation.y = float(q[0]) * 1.7; Toon.apply(n, false, 0.8, false, Color(1.1, 1.0, 0.9))
 	tw.vfx.burst(p + Vector3.UP * 2.0, Color("#d8c8a0"), 20, 5.0)
 	for i in 7:  # ánh lạ hắt ra từ khe đá: sau tường còn gì đó
 		var k := absf(i - 3.0) / 3.0
@@ -74,4 +135,6 @@ func _unhandled_input(e: InputEvent) -> void:
 func _done() -> void:
 	var cb := then; then = Callable()
 	if not cb.is_valid(): return
-	tw.awake = true; tw.cine = {}; tw.night_look = Vector3.INF; tw._over = 0.0; tw.player.set_physics_process(true); queue_free(); cb.call()
+	var bm: Node = tw.get_node_or_null("beast_mood")
+	if bm: bm.lid_hold = -1.0
+	tw.awake = true; tw.halt = false; tw.cine = {}; tw.night_look = Vector3.INF; tw._over = 0.0; tw.snap_cine(); _hud(true); tw.player.set_physics_process(true); queue_free(); cb.call()

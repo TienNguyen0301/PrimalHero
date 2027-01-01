@@ -34,6 +34,7 @@ var _breath_t: float = 0.4
 var _shiver_t: float = 3.0
 var _shiver: float = 0.0
 var _lid: float = 0.0
+var lid_hold: float = -1.0   # >= 0: cảnh sáng tự cầm mí mắt (1 nhắm, 0 mở)
 var _first := true
 
 func setup(t: TurtleWorld) -> void:
@@ -170,7 +171,7 @@ func _dim_head(t: Turtle) -> void:  # đầu Cụ hứng nắng và lửa: hạ 
 			if m == null: m = mi.material_override as ShaderMaterial
 			if m: m.set_shader_parameter("out_k", Vector3(0.66, 0.64, 0.66))
 
-func _face() -> Vector3: return _ride.mouth() + Vector3(-1.6, 1.0, 1.8)  # giữa mặt, nhìn chéo từ phía trước
+func _face() -> Vector3: return _ride.mouth() + Vector3(-4.0, 0.8, 1.8)  # giữa mặt (đầu đang ngoái về bếp nên lệch khỏi mõm), nhìn chéo từ phía trước
 
 func _frost() -> ShaderMaterial:  # sương trên rùa, kèm lượt hoa văn ấm
 	var m := _mat("frost"); m.next_pass = _veins; return m
@@ -203,7 +204,9 @@ func _scene(dt: float) -> void:
 		_ride.act("call"); Audio.sfx("rua_buoc", 1.0, 0.0); Audio.sfx("boss_xuat_hien", 0.3, 0.0); tw.shake(0.3); Audio.buzz(80)  # gầm khẽ
 		if tw.cyc.phase != DayCycle.P.NIGHT and not Story.rule("weak_fire", false): tw._over = 1.5  # liếc trọn con rùa; chạm cần là máy quay về ngay
 	var close := bool(Story.rule("weak_fire", false)) and tw.cyc.phase != DayCycle.P.NIGHT
-	if close and was < EYE and scene_t >= EYE: tw.cine = {"look": _face(), "pitch": 27.0, "dist": 19.0, "yaw": -142.0}; _looked = true  # khoảnh khắc chính: áp vào mắt Cụ
+	if close and was < EYE and scene_t >= EYE and tw.at == "back":  # khoảnh khắc chính: áp vào mắt Cụ; giữ máy, đang giữ cần cũng không huỷ được
+		tw.cine = {"look": _face(), "pitch": 27.0, "dist": 22.0, "yaw": -142.0}; _looked = true; tw.hold(2.4); tw.snap_cine()  # cắt thẳng vào mặt: lướt thì hết nửa cảnh mới tới
+	if _looked and tw.at != "back": tw.cine = {}; _looked = false; tw.hold_t = 0.0  # lỡ rời lưng giữa cảnh
 	if _looked and not tw.cine.is_empty(): tw.cine.look = _face()  # đầu Cụ còn đang ngẩng: máy bám theo
 	if close and was < EYE + 1.0 and scene_t >= EYE + 1.0: Audio.sfx("rua_buoc", 0.9, 0.0); tw.shake(0.2); tw.vfx.ring(_ride.mouth(), 2.6, Color("#ffd9a0"), false, 0.8)
 	if scene_t >= (EYE + 2.4 if close else FLY + MELT):
@@ -254,6 +257,7 @@ func _turtles(dt: float) -> void:  # hai con Cụ Rùa (trên lưng và dưới 
 	var opening := scene_t >= 0.0 and bool(Story.rule("weak_fire", false)) and tw.cyc.phase != DayCycle.P.NIGHT
 	if opening: _lid = clampf(1.0 - (scene_t - EYE - 0.6) / 0.7, 0.0, 1.0)  # nhắm cho tới khi máy đã áp vào, rồi mở từ từ
 	else: _lid = 0.0 if scene_t >= FLY or tw.awake or placed else lerpf(_lid, want_lid, 1.0 - exp(-14.0 * dt))
+	if lid_hold >= 0.0: _lid = lid_hold
 	var jit := sin(_t * 48.0) * 0.11 * sin(PI * clampf(_shiver / 0.8, 0.0, 1.0))
 	for q: Variant in [_ride, _shell]:
 		if q == null or not is_instance_valid(q): continue

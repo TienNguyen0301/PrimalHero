@@ -741,7 +741,7 @@ func ring_bell() -> void:  # xong việc trên lưng rùa thì gọi đêm tới
 
 # ---------------- đêm ----------------
 func begin_night(wait: float = 0.0) -> void:
-	_drop_hunt(); _boss_down = false; awake = false; warn_off(false)
+	_drop_hunt(); _boss_down = false; awake = false; warn_off(false); hold_t = 0.0; cine = {}
 	if Tribe.boss_due():  # đêm trùm: ghi mốc khi vào đêm, tắt game là quay lại sáng cùng ngày, trùm vẫn còn
 		Tribe.set_prep("fight")
 		if int(Tribe.d().prep.lost) > 0: Tribe.d().prep.s = "retry"
@@ -758,6 +758,7 @@ func begin_night(wait: float = 0.0) -> void:
 ## Đích trong làng ngày chuyện (hợp đồng mục 5): ra cổng, cục lửa đang bay vào bếp, dựng chòi, đi lấy đồ còn thiếu. {} là không có gì phải chỉ.
 func home_goal() -> Dictionary:
 	if not Story.has() or at != "back" or _busy: return {}
+	if awake or get_node_or_null("dawn") != null: return {}  # sáng đã thắng đêm (cảnh sáng, màn hết bản thử): không còn việc gì để chỉ
 	if cyc.phase == DayCycle.P.NIGHT: return _night_goal()
 	if cyc.phase not in [DayCycle.P.MORNING, DayCycle.P.DAY]: return {}
 	var free: Dictionary = Story.rule("free", {})
@@ -773,7 +774,7 @@ func home_goal() -> Dictionary:
 		var k := String(Tribe.left(id).keys()[0])
 		return {"p": exit_pos(), "word": "Cần gỗ" if k == "wood" else "Cần đá", "pic": [k]}
 	var auto: Dictionary = Story.rule("night_auto", {})
-	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0:  # trời sắp tự tối: đích là cổng tây cạnh chòi, không phải chuông
+	if not auto.is_empty() and Tribe.lv(String(auto.after)) > 0 and night_warn > 0.0:  # chỉ khi đang báo đêm (thẻ đã chọn xong); trời sắp tự tối: đích là cổng tây cạnh chòi, không phải chuông
 		return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Đêm tới!", "pic": ["warn"]}
 	return {}
 
@@ -785,7 +786,7 @@ func _night_goal() -> Dictionary:
 		if not is_instance_valid(e) or e.health.dead or e.hidden_now: continue
 		var d: float = e.flat_dist(tent.global_position) - (6.0 if e is NightEnemy and (e as NightEnemy).big else 0.0) - (30.0 if e.has_meta("blind") else 0.0)
 		if d < bd: bd = d; best = e
-	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Chặn cổng!", "pic": ["warn"]}
+	if best == null: return {"p": BACK + ZoneBuilder.v3(gates()["W"].p) * _w + Vector3(1.6, 0, 0), "word": "Chặn ở đây!", "pic": ["warn"]}
 	return {"p": best.global_position, "word": "Chặn!", "pic": ["warn"]}
 
 ## Máy quay đêm ngày chuyện: kéo về phía tây vừa đủ để thấy cổng và chòi mà hero vẫn ở trong khung.
@@ -964,6 +965,8 @@ func _drop_hunt() -> void:
 # ---------------- vòng lặp ----------------
 func _physics_process(dt: float) -> void:
 	if player == null: return
+	if hold_t > 0.0:  # tw chạy trước hero trong cùng nhịp (cha trước con): xoá cần ở đây là hero đứng yên
+		hold_t = maxf(0.0, hold_t - dt) if at == "back" and cyc.phase != DayCycle.P.NIGHT else 0.0; player.move_input = Vector2.ZERO
 	_full_t = maxf(0.0, _full_t - dt); combo_t = maxf(0.0, combo_t - dt)
 	if shell: shell.position.z -= shell.speed * dt
 	if shell and story: _turtle_stop()
@@ -1111,6 +1114,8 @@ func _specials(p: Vector3) -> void:
 				count("chest", "chest", 1); Audio.sfx("jingle_mo_khoa", 0.8); continue
 			for id: String in Data.turtle.chest:
 				for i in int(Data.turtle.chest[id]): drop(id, 1, n.position, 6.0)
+			if k == "chest" and story and String(story.now().get("type", "")) == "gather":  # ngày chuyện, đang gom gỗ: rương của gò đá có thêm gỗ
+				for i in StoryDay.CHEST_WOOD: drop("wood", 1, n.position, 6.0)
 			if k == "ruin":  # rương cổ: trang bị, Vỏ Sò và Ngọc
 				var e := Tribe.ev(); _loot(n.position, 2, false); count("ruin", "ruin", 1); Audio.sfx("jingle_mo_khoa", 0.8); var pr := {"gold": int(e.gold), "gem": int(e.gem)}
 				Progress.reward(pr); Progress.toast.emit("Rương cổ: +%d Vỏ Sò, +%d Ngọc" % [int(e.gold), int(e.gem)], "ev_ruin"); continue
@@ -1344,13 +1349,16 @@ func _far() -> float:  # khoảng cách máy quay
 	if not _glimpse(): return (17.6 if _w <= 1.0 else 18.8) if not (boss and is_instance_valid(boss)) else 18.6 * (1.0 if _w <= 1.0 else 1.08)
 	return 36.0 * (1.0 if _w <= 1.0 else 1.14)
 var _dist: float = 18.6
-var cine: Dictionary = {}    # cảnh ngắn đặt máy: {look, pitch, dist}; cầm cần là thôi
+var hold_t: float = 0.0       # còn mấy giây cảnh giữ tay: hero đứng yên, cần bị bỏ qua; tự hết, không có đường nào khoá mãi
+const HOLD_MAX := 2.5
+func hold(sec: float) -> void: hold_t = minf(sec, HOLD_MAX)
+var cine: Dictionary = {}    # cảnh ngắn đặt máy: {look, pitch, dist}; cầm cần là thôi, trừ khi có "hold" (bên đặt tự trả)
 var _over: float = 0.0  # còn mấy giây nhìn trọn con rùa lúc đầu ngày
 var _pitch: float = 44.0
 func _process(dt: float) -> void:
 	if player == null: return
 	if night_look != Vector3.INF and player.move_input.length() > 0.1: night_look = Vector3.INF  # người chơi cầm cần: trả máy quay ngay
-	if not cine.is_empty() and player.move_input.length() > 0.1: cine = {}
+	if not cine.is_empty() and not cine.get("hold", false) and hold_t <= 0.0 and player.move_input.length() > 0.1: cine = {}
 	_over = maxf(0.0, _over - dt) if Vector2(player.velocity.x, player.velocity.z).length() < 0.5 else 0.0; _pitch = lerpf(_pitch, _tilt(), 1.0 - exp(-2.5 * dt)); _dist = lerpf(_dist, _far(), 1.0 - exp(-2.5 * dt)); player.set_rim(1.0 if _glimpse() else 0.0); cam.rotation_degrees.x = -_pitch
 	cam.rotation.y = lerp_angle(cam.rotation.y, deg_to_rad(float(cine.get("yaw", 0.0))), 1.0 - exp(-2.5 * dt))
 	super(dt); _govern(dt)
@@ -1370,6 +1378,8 @@ func _gaze() -> void:  # đêm Cụ Rùa ngó theo con gần đầu nhất, ngà
 		if is_instance_valid(e) and not e.health.dead and (best == null or e.flat_dist(h) < best.flat_dist(h)): best = e
 	ride.gaze(best.global_position if best else BACK + Vector3(sin(Time.get_ticks_msec() * 0.00035) * 14.0, 0, -22))
 func _tilt() -> float: return float(cine.pitch) if cine.has("pitch") and at == "back" else 59.0 if at != "back" else ((42.0 if _bd.is_empty() else 55.0) if _glimpse() else 57.0)  # góc cúi: càng lớn càng nhìn từ trên cao
+func snap_cine() -> void:  # cắt máy: đặt thẳng vào khung đang đòi, không lướt
+	_pitch = _tilt(); _dist = _far(); cam.rotation = Vector3(-deg_to_rad(_pitch), deg_to_rad(float(cine.get("yaw", 0.0))), 0); cam.position = _cam_goal()
 func _snap_cam(show_turtle := false) -> void: _over = 1.2 if show_turtle else 0.0; _pitch = _tilt(); _dist = _far(); cam.rotation_degrees.x = -_pitch; cam.position = _cam_goal()
 
 const MOODS := {  # nắng, độ sáng, màu nền, độ sáng nền, sương, góc nắng, lửa
@@ -1445,6 +1455,7 @@ func warn_off(all: bool = true) -> void:
 	if all: _warn.queue_free(); _warn = null
 
 var awake: bool = false        # sáng đã thắng đêm: Cụ mở mắt, đứng dậy, bước đi (StoryDawn bật)
+var halt: bool = false         # đang đi thì đá chắn trước mũi: đứng lại (StoryDawn bật)
 var _sit: float = -1.0         # 1 là Cụ đang nằm nghỉ: đất dưới bụng cao lên, không trôi
 func _rest(dt: float) -> float:  # Cụ Rùa nằm nghỉ vì lạnh; trả hệ số đi 0..1
 	var want := 1.0 if Story.has() and String(Story.day().get("travel", "")) == "rest" and not awake else 0.0
@@ -1455,11 +1466,11 @@ func _rest(dt: float) -> float:  # Cụ Rùa nằm nghỉ vì lạnh; trả hệ
 			var dy := y - _under_g.position.y; _under_g.position.y = y
 			for n in _roll: n.position.y += dy
 	return 1.0 - _sit
-const SIT_H := 0.9
+const SIT_H := 2.2
 func _travel(dt: float, v: float) -> float:  # tốc độ Cụ đi sáng nay theo chuyện: chậm rồi nghỉ, đi rồi dừng hẳn, hoặc rẽ
 	if ride.model: ride.model.rotation.z = 0.0
 	var go := _rest(dt)
-	if Story.has() and String(Story.day().get("travel", "")) == "rest": return 1.7 * go if awake else 0.0
+	if Story.has() and String(Story.day().get("travel", "")) == "rest": return 1.7 * go if awake and not halt else 0.0
 	if not Story.has() or cyc.phase != DayCycle.P.MORNING: _beat_at = -1; return v
 	var t := cyc.went
 	match String(Story.day().get("travel", "")):

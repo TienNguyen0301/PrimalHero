@@ -244,8 +244,9 @@ func _sang_sau(d: int) -> void:  # hoàng hôn hết giờ -> chim cõng về ->
 	tw.waves.clear(); await sec(TurtleMain.DAWN + 0.5)
 	if d == 1:  # ngày chuyện: cảnh sáng (Cụ đứng dậy) rồi màn hết bản thử, không bảng tổng kết
 		ok(tw.get_node_or_null("dawn") != null and m.open == null, "ngày 1: qua đêm thì diễn cảnh sáng")
-		await sec(5.5); ok(tw.awake, "Cụ mở mắt đứng dậy"); await sec(7.5)
+		await sec(7.5); ok(tw.awake and tw.home_goal().is_empty(), "Cụ mở mắt đứng dậy, không còn đích nào trong làng"); await sec(5.5)
 		ok(m.open is StoryEnd and Tribe.day() == 1 and m.open.find_child("go", true, false) != null, "bản thử dừng sau đêm 1: có nút chơi lại")
+		ok(tw.home_goal().is_empty() and tw.cine.is_empty() and not tw.halt, "màn hết bản thử: không đích Đêm tới!, máy đã trả")
 		(m.open.find_child("more", true, false) as Button).pressed.emit(); await sec(1.5); await shut()
 	else:
 		ok(m.open is NightScreen and m.open.win, "ngày %d: qua đêm" % d)

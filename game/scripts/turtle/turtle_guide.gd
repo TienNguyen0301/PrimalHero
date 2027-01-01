@@ -165,7 +165,12 @@ func _alive(kind: String) -> Enemy:
 	return null
 
 func _process(dt: float) -> void:
-	var hw := _home.visible; super(dt); var tw := world as TurtleWorld; var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
+	var hw := _home.visible; super(dt); _point(dt, hw)
+	if (world as TurtleWorld).hold_t > 0.0: _arrow.visible = false; _mark.visible = false; _ring.visible = false; _lab.visible = false  # đang ngắm Cụ mở mắt: không mũi tên, không vòng đích
+
+func _point(dt: float, hw: bool) -> void:  # chỉnh mũi tên cho chế độ Lưng Rùa, rồi mũi tên về rùa
+	var tw := world as TurtleWorld
+	var show := tw.at == "hunt" and tw.shell != null and world.player != null and not world.player.health.dead
 	_home.visible = show; _hlab.visible = show
 	var one := B4x.on("story") and HudGate.young()
 	if tw.at == "back" and not one and (dist < 3.4 or (tw.pad_id != "" and (not B4x.on("story") or String(goal.get("plot", "")) == tw.pad_id))): _arrow.visible = false  # gần tới thì mũi tên trên đích là đủ

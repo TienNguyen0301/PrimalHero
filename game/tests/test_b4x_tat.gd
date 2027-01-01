@@ -69,4 +69,43 @@ func _ready() -> void:
 		var d := tw.shell.tail() - p.global_position; m.hud.joy.value = Vector2(d.x, d.z).normalized(); await sec(0.1)
 	m.hud.joy.value = Vector2.ZERO
 	ok(tw.at == "back", "Cụ đang đi vẫn lên được")
+	await canh_ap_mat()
+	await go_thuc()
 	het("B4X_TAT")
+
+## Lửa về, đang giữ cần: cảnh áp mặt không bị huỷ, hero đứng yên, và quyền điều khiển luôn trả lại.
+func canh_ap_mat() -> void:
+	await ngay(1); Story.mark("cuu_dan"); Story.mark("manh_am"); tw.story.idx = tw.story.steps.size(); tw.board()
+	m.hud.joy.value = Vector2(0.3, 0)  # đi ngang: phía trước là bếp, đi thẳng thì đụng
+	for i in 40:
+		if tw.hold_t > 0.0: break
+		await sec(0.1); await shut()
+	ok(tw.hold_t > 0.0 and tw.hold_t <= TurtleWorld.HOLD_MAX and tw.cine.has("look"), "giữ cần lúc Cụ mở mắt: máy vẫn áp vào mặt")
+	await sec(0.6); var cho := p.global_position; await sec(0.8)
+	ok(tw.cine.has("look") and p.global_position.distance_to(cho) < 0.1 and not tw.guide._arrow.visible and not tw.guide._ring.visible and not tw.guide._mark.visible, "trong cảnh: hero đứng yên, không mũi tên, không vòng đích (%.2f)" % p.global_position.distance_to(cho))
+	for i in 30:
+		if tw.hold_t <= 0.0: break
+		await sec(0.1)
+	cho = p.global_position; await sec(0.5)
+	ok(tw.hold_t == 0.0 and tw.cine.is_empty() and p.global_position.distance_to(cho) > 0.5, "hết cảnh: vẫn đang giữ cần thì hero đi ngay")
+	m.hud.joy.value = Vector2.ZERO
+	for cach: String in ["vao_dem", "roi_lung"]:
+		p.global_position = TurtleWorld.BACK + Vector3(0, 0, 2); tw.hold(99.0); ok(tw.hold_t <= TurtleWorld.HOLD_MAX, "giữ tay không quá %.1f giây" % TurtleWorld.HOLD_MAX)
+		if cach == "vao_dem": tw.ring_bell(); await sec(0.3); await shut()
+		else: tw.leave(); await sec(0.8); await shut()
+		ok(tw.hold_t == 0.0, "%s: trả quyền điều khiển ngay" % cach)
+
+## Gò đá nằm đúng đường chặt gỗ: cây gần nhất sau khi cứu bạn là cây kề gò, đứng chặt cây ấy là gò thức; rương còn đó thì mũi tên rủ mở.
+func go_thuc() -> void:
+	await ngay(1); var go: CanhGo = tw.story.terrain.root.find_children("*", "", true, false).filter(func(q: Node) -> bool: return q is CanhGo)[0]
+	var cuu := v(Story.day().steps[0].at); var cay: Vector3 = tw.nearest_node("wood", cuu).p
+	ok(cay.distance_to(Vector3(19.8, 0, 20.6)) < 0.1 and not go.awake, "cứu bạn xong, cây gần nhất là cây kề gò (%s)" % cay)
+	Story.mark("cuu_dan"); tw.story.idx = 1
+	var xa := cay + (cay - go.at).normalized() * 1.6  # đứng chặt ở phía xa gò nhất
+	ok(not tw.guide.path(cuu, cay).is_empty(), "đi từ chỗ cứu tới cây được")
+	await dat(xa); await sec(8.0)
+	ok(go.awake and tw._special.has("chest"), "chặt cây gần nhất là gò thức, lộ rương (cách gò %.1f)" % xa.distance_to(go.at))
+	ok(int(tw.story.gathered.get("wood", 0)) in range(5, 10) and (tw.story.aim().get("p", Vector3.INF) as Vector3).distance_to(tw.special_pos("chest")) < 0.1, "một cây chưa đủ 10 gỗ (%d), mũi tên chỉ rương" % int(tw.story.gathered.get("wood", 0)))
+	ok(not tw.guide.path(p.global_position, tw.special_pos("chest")).is_empty(), "từ cây tới rương không kẹt")
+	await dat(tw.special_pos("chest") + Vector3(-1.2, 0, 0.6)); await sec(2.5)
+	ok(not tw._special.has("chest") and int(tw.story.gathered.get("wood", 0)) >= 10, "mở rương là đủ 10 gỗ (%d)" % int(tw.story.gathered.get("wood", 0)))
