@@ -28,7 +28,7 @@ uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; 
 void fragment() { float n = 0.64 * noise3(lp * 2.4 + vec3(seed, -t * 2.4, 0.0)) + 0.36 * noise3(lp * 5.3 + vec3(0.0, -t * 4.0, seed)); float cut = t * 1.10 - 0.22; if (n < cut) discard;
  float f = clamp(dot(NORMAL, VIEW), 0.0, 1.0); float h = f * 0.50 + n * 1.35 - 0.24 - t * 0.95; vec3 dk = mix(b * 0.34, vec3(0.05, 0.035, 0.04), smoothstep(0.35, 0.9, t));
  vec3 c = h > 0.90 ? mix(a, vec3(1.0), 0.70) : (h > 0.62 ? a : (h > 0.26 ? b : dk)); if (f < 0.20 || n < cut + 0.035) c = dk; ALBEDO = c; }"""
-## Mặt đất. solid 0: sóng xung kích có viền bụi rách; 1: vũng dầu; 2: nứt đất nóng rồi nguội. 8: vòng tích thế đầy theo t; 9: đất vỡ mảng; 10: vành giáp đá.
+## Mặt đất. solid 0: sóng xung kích có viền bụi rách; 0,25: bản mịn của B4X, làn bụi mềm không viền; 1: vũng dầu; 2: nứt đất nóng rồi nguội. 8: vòng tích thế đầy theo t; 9: đất vỡ mảng; 10: vành giáp đá.
 const RING := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
 uniform float t = 0.0; uniform float seed = 0.0; uniform vec3 a : source_color; uniform float solid = 0.0; uniform float op = 1.0; varying vec3 lp;
 """ + NOISE + """void vertex() { lp = VERTEX; }
@@ -52,6 +52,8 @@ void fragment() { float r = length(lp.xz); float w = atan(lp.x, lp.z);
  else if (solid > 1.5) { float v = max(vein(w, r, 7.0, seed, 0.0), vein(w + 0.4, r, 11.0, seed + 5.0, 0.34) - 0.010); if (v < 0.001) discard; float hot = 1.0 - smoothstep(0.10, 0.50, t + r * 0.42);
   ALBEDO = v > 0.010 && hot > 0.05 ? mix(vec3(0.20, 0.10, 0.06), mix(a, vec3(1.0, 0.95, 0.75), 0.6 * step(0.022, v)), step(0.35, hot)) : vec3(0.12, 0.075, 0.055); ALPHA = 1.0 - smoothstep(0.6, 1.0, t); }
  else if (solid > 0.5) { float e = 0.86 + 0.09 * sin(w * 5.0) + 0.05 * sin(w * 9.0 + 1.0); if (r > e) discard; ALBEDO = mix(a, a * 2.6, smoothstep(e - 0.10, e, r) * 0.6 + 0.35 * step(0.93, sin(lp.x * 7.0 + lp.z * 4.0))); ALPHA = 0.82 * (1.0 - smoothstep(0.75, 1.0, t)); }
+ else if (solid > 0.1) { if (r > 1.0) discard; float d = r - t * 0.90; float n = 0.6 * noise3(vec3(lp.xz * 4.0, seed + t * 1.5)) + 0.4 * noise3(vec3(lp.xz * 9.0, seed)); float w1 = d > 0.0 ? 0.045 : 0.20; float band = exp(-d * d / (w1 * w1));
+  ALBEDO = a; ALPHA = band * smoothstep(0.22, 0.75, n) * 0.62 * (1.0 - t) * (1.0 - smoothstep(0.90, 1.0, r)); }
  else { float d = r - t * 0.93; float n = noise3(vec3(lp.xz * 6.0, t * 3.0 + seed)); float front = step(abs(d + 0.02), 0.050 * (1.0 - t) + 0.010); float tail = step(d, 0.0) * step(0.28 + -d * 1.5 + t * 0.35, n); if (front + tail < 0.5) discard;
   ALBEDO = front > 0.5 ? mix(a, vec3(1.0), 0.65 * (1.0 - t)) : a * 0.86; ALPHA = (front > 0.5 ? 1.0 : 0.72) * (1.0 - t * t); }
  ALPHA *= op; }"""
@@ -265,7 +267,7 @@ func _ball(p: Vector3, r: float, a: Color, b: Color, dur: float, drift: Vector3 
 func _stop(o: Node) -> void:  # node dùng lại khi hiệu ứng trước chưa xong: bỏ tween cũ, khỏi giật
 	if o.has_meta("tw") and (o.get_meta("tw") as Tween).is_valid(): (o.get_meta("tw") as Tween).kill()
 
-func ring(p: Vector3, r: float, c: Color, solid: bool = false, dur: float = 0.45) -> void: _disc(p, r, c, 1.0 if solid else 0.0, dur)
+func ring(p: Vector3, r: float, c: Color, solid: bool = false, dur: float = 0.45) -> void: _disc(p, r, c, 1.0 if solid else (0.25 if B4x.on("vfx2") else 0.0), dur)
 func _disc(p: Vector3, r: float, c: Color, kind: float, dur: float, up: float = 0.0) -> void:
 	var o := _rings[_ri]; _ri = (_ri + 1) % _rings.size(); var m: ShaderMaterial = o.material_override; _stop(o)
 	o.global_position = Vector3(p.x, up + (0.035 if kind > 1.5 else 0.05) + 0.002 * _ri, p.z); o.scale = Vector3(r, 1, r); o.visible = true; m.set_shader_parameter("a", c); m.set_shader_parameter("solid", kind); m.set_shader_parameter("seed", randf() * 40.0); m.set_shader_parameter("t", 0.0)

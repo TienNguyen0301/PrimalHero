@@ -172,6 +172,11 @@ func _group(mesh: Mesh, mat: Material, at: Array, shadow: bool) -> void:  # nhi�
 var _by: Dictionary = {}   # model -> [bóng, các bản]: cuối cùng mới vẽ, mỗi model một lượt
 func _one(id: String, l: Array, col: float = 0.0, shadow: bool = false) -> void:  # gộp các bản của một model; col > 0 thì mỗi bản chặn bán kính col × cỡ
 	if l.is_empty(): return
+	if col > 0.0 and id.begins_with("env_tree_canopy"):  # cây trong vùng đi lại: dựng rời để tán mờ đi lúc che hero (lưới gộp không mờ riêng từng cây được)
+		for x: Transform3D in l:
+			var n := z.put(id, x.origin, 0.0, 1.0, 0.0, shadow, true); n.transform = x; z.taken.pop_back()  # chỗ giữ do nơi gọi đặt, mỏ không đổi chỗ
+			z.wall(x.origin * Vector3(1, 0, 1), Vector3(col * x.basis.get_scale().x * 2.0, 2.5, 0), 0.0)
+		return
 	if not _by.has(id): _by[id] = [false, []]
 	_by[id][0] = _by[id][0] or shadow; (_by[id][1] as Array).append_array(l)
 	if col > 0.0:
