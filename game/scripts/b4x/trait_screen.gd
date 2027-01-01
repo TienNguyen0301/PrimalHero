@@ -21,7 +21,7 @@ func build() -> void:
 		if NoRead.on():  # không chữ: cảnh chiếm phần lớn, bên cạnh chỉ còn hình của thẻ
 			var ic := UiKit.icon(String(d.icon), 150); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; v.add_child(ic); stage.custom_minimum_size.x = 560; continue
 		v.add_child(UiKit.wrap(UiKit.label(NoRead.t(String(d.name)), 48, UiKit.AMBER, UiKit.title))); var l := UiKit.wrap(UiKit.label(String(SHORT.get(id, d.desc)), 34, UiKit.CREAM, UiKit.bold)); l.name = "desc"; v.add_child(l)
-const SHORT := {"da_chay": "Chạy đà: ném to", "dung_vung": "Đứng yên: đỡ đòn", "no_xac": "Gục là nổ", "choang_lan": "Choáng lây", "ne_sat": "Né sát: hồi nhanh", "vet_do": "Nhặt đồ: hồi nhanh", "pha_don": "Lao chặn đòn", "giu_leu": "Gần lều: mạnh hơn"}
+const SHORT := {"da_chay": "Đang chạy: đá to hơn", "dung_vung": "Đứng yên: đỡ đau", "no_xac": "Quái chết thì nổ", "choang_lan": "Choáng lây", "ne_sat": "Né sát: hồi nhanh", "vet_do": "Nhặt đồ: hồi nhanh", "pha_don": "Lao chặn đòn", "giu_leu": "Gần lều: mạnh hơn"}
 
 func pick(id: String) -> void:
 	if _done or Progress.pending_levels <= 0: return

@@ -202,7 +202,7 @@ func _one(dt: float) -> void:
 	var tw := world as TurtleWorld; var pl := world.player; var p := pl.seen(); var hunt := tw.at == "hunt" and tw.shell != null and not pl.health.dead
 	var has := goal.has("p"); var to := Vector2(goal.p.x - p.x, goal.p.z - p.z).length() if has else 0.0
 	homing = hunt and (red or tw.cyc.phase == DayCycle.P.DUSK or (tw.story != null and tw.story.done()) or (tw.bag_n() >= Tribe.cap() and (not has or tw.story == null or String(tw.story.now().get("type", "")) == "gather")) or (tw.story != null and String(tw.story.now().get("type", "")) == "home") or (has and goal.p.distance_to(tw.shell.tail()) < 2.5))
-	var on := has and not homing and to > NEAR_1 and not (tw.at == "back" and tw.pad_id != "" and String(goal.get("plot", "")) == tw.pad_id)
+	var on := has and not homing and to > (4.5 if tw.at == "back" else NEAR_1) and not (tw.at == "back" and tw.pad_id != "" and String(goal.get("plot", "")) == tw.pad_id)
 	_arrow.visible = on; _lab.visible = on and hunt and to > 5.0
 	_home.visible = homing and home_m > NEAR_1; _hlab.visible = _home.visible
 	var fight := pl.combat.target != null
