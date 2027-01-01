@@ -2,9 +2,10 @@ class_name FxSheet
 extends Node3D
 ## Hạt ảnh chuỗi dùng chung cho mọi hiệu ứng B4X: bụi và khói ("bui"), cháy nổ ("no"). Mỗi loại đúng một lượt vẽ dù có bao nhiêu hạt.
 ## puff() cho một hạt; burst() cho cả chùm toả ra. Giờ là giờ trong game: khựng hình hay chạy chậm thì hạt chậm theo.
-const DIR := "res://assets/vfx/b4x/"
+const DIR := "res://assets/vfx/b4x/"   # ảnh chuỗi bake bằng Blender, xem tools/vfx/
 const CAP := 72   # hạt cùng lúc mỗi loại; đầy thì bỏ hạt già nhất
-const KINDS := {"bui": [25, 5], "no": [25, 5]}
+## tên: [số khung, cột, hàng, đẩy về phía máy quay (phần của cỡ)]
+const KINDS := {"bui_1": [32, 8, 4, 0.16], "bui_2": [32, 8, 4, 0.16], "bui_3": [32, 8, 4, 0.16], "no_1": [32, 8, 4, 0.34], "no_2": [32, 8, 4, 0.34], "no_3": [32, 8, 4, 0.34], "khoi": [32, 8, 4, 0.2]}
 var _q: Dictionary = {}   # loại -> danh sách hạt
 var _mm: Dictionary = {}
 static var _mat: Dictionary = {}
@@ -16,23 +17,25 @@ static func of(w: Node3D) -> FxSheet:
 static func mat(kind: String) -> ShaderMaterial:
 	if not _mat.has(kind):
 		var m := ShaderMaterial.new(); m.shader = FxFire.sh("hat_chuoi"); m.render_priority = 2; m.set_shader_parameter("tex", load(DIR + kind + ".webp")); m.set_shader_parameter("nhieu", FxFire.noise())
-		m.set_shader_parameter("khung", float(KINDS[kind][0])); m.set_shader_parameter("luoi", Vector2.ONE * float(KINDS[kind][1])); _mat[kind] = m
+		m.set_shader_parameter("khung", float(KINDS[kind][0])); m.set_shader_parameter("luoi", Vector2(KINDS[kind][1], KINDS[kind][2])); m.set_shader_parameter("day", KINDS[kind][3]); _mat[kind] = m
 	return _mat[kind]
 
 func _ready() -> void:
 	top_level = true; process_priority = 11
-	for k: String in KINDS:
-		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := QuadMesh.new(); mm.mesh = q; mm.instance_count = CAP; mm.visible_instance_count = 0
-		var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = mat(k); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); add_child(o)
-		_mm[k] = mm; _q[k] = []
+
+func _open(k: String) -> void:  # lần đầu dùng loại nào mới dựng loại đó
+	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.use_custom_data = true; var q := QuadMesh.new(); mm.mesh = q; mm.instance_count = CAP; mm.visible_instance_count = 0
+	var o := MultiMeshInstance3D.new(); o.multimesh = mm; o.material_override = mat(k); o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.custom_aabb = AABB(Vector3(-400, -50, -400), Vector3(800, 100, 800)); add_child(o)
+	_mm[k] = mm; _q[k] = []
 
 ## Một cụm. size: bề ngang lúc nở hết (m). opt: f0, f1 khung đầu và cuối (0..24), grow cỡ lúc mới sinh (phần của size), drag cản gió, grav kéo xuống (m/s²),
 ## rise bốc lên, hot giữ màu cháy 0..1, spin xoay (rad/giây), wait trễ (giây), ero xói mòn lúc cuối 0..1.
 func puff(kind: String, p: Vector3, v: Vector3, size: float, life: float, c: Color = Color.WHITE, opt: Dictionary = {}) -> void:
-	var l: Array = _q.get(kind, []); if not _mm.has(kind): return
+	if not _mm.has(kind): _open(kind)
+	var l: Array = _q[kind]
 	if l.size() >= CAP: l.pop_front()
 	l.append({"p": p, "v": v, "s": size, "t": -float(opt.get("wait", 0.0)), "d": maxf(0.03, life), "c": c, "a": c.a, "r": float(opt.get("rot", randf() * 0.9 - 0.45)), "w": float(opt.get("spin", randf_range(-0.6, 0.6))),
-		"f0": float(opt.get("f0", 2.0)), "f1": float(opt.get("f1", 23.0)), "g": float(opt.get("grow", 0.35)), "k": float(opt.get("drag", 4.0)), "gr": float(opt.get("grav", 0.0)), "up": float(opt.get("rise", 0.25)), "h": float(opt.get("hot", 0.0)), "e": float(opt.get("ero", 0.75))})
+		"f0": float(opt.get("f0", 0.0)), "f1": float(opt.get("f1", 31.0)), "g": float(opt.get("grow", 1.0)), "k": float(opt.get("drag", 4.0)), "gr": float(opt.get("grav", 0.0)), "up": float(opt.get("rise", 0.25)), "h": float(opt.get("hot", 1.0)), "ease": float(opt.get("ease", 1.0)), "e": float(opt.get("ero", 0.0))})
 
 ## Cả chùm toả ra từ một điểm. dir ZERO là toả tròn sát đất; có hướng thì phụt theo hướng, spread là độ xoè.
 func burst(kind: String, p: Vector3, dir: Vector3, n: int, speed: float, size: float, life: float, c: Color, spread: float = 0.6, opt: Dictionary = {}) -> void:
@@ -56,5 +59,5 @@ func _process(dt: float) -> void:
 			var v: Vector3 = o.v; v *= exp(-float(o.k) * dt); v.y += (float(o.up) - float(o.gr)) * dt; o.v = v; var p: Vector3 = o.p + v * dt; p.y = maxf(p.y, 0.05); o.p = p; o.r += float(o.w) * dt
 			var u: float = o.t / o.d; var g := 1.0 - (1.0 - u) * (1.0 - u); var s: float = o.s * lerpf(o.g, 1.0, g)
 			mm.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(s, s, s)), p)); var c: Color = o.c; c.a = o.a; mm.set_instance_color(n, c)
-			mm.set_instance_custom_data(n, Color(lerpf(o.f0, o.f1, u), o.r, maxf(0.0, (u - 0.35) / 0.65) * float(o.e), o.h)); n += 1
+			mm.set_instance_custom_data(n, Color(lerpf(o.f0, o.f1, u ** float(o.ease)), o.r, maxf(0.0, (u - 0.35) / 0.65) * float(o.e), o.h)); n += 1
 		_q[k] = keep; mm.visible_instance_count = n

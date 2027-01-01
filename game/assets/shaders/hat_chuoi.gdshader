@@ -2,18 +2,18 @@ shader_type spatial;
 render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never, blend_premul_alpha, fog_disabled, skip_vertex_transform;
 // Hạt ảnh chuỗi dùng chung (bụi, nổ). Mỗi hạt: COLOR = màu nhuộm và độ đục; CUSTOM = (khung hiện tại, góc xoay, xói mòn 0..1, mức cháy 0..1).
 // Xói mòn cắt cụm thành mảng theo nhiễu, không mờ đều. Mức cháy giữ nguyên màu nóng của ảnh, không nhuộm.
-uniform sampler2D tex : source_color, filter_linear, repeat_disable; uniform sampler2D nhieu : filter_linear, repeat_enable; uniform vec2 luoi = vec2(5.0); uniform float khung = 25.0;
+uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_disable; uniform sampler2D nhieu : filter_linear, repeat_enable; uniform vec2 luoi = vec2(5.0); uniform float khung = 25.0; uniform float day = 0.15;
 varying vec2 u; varying vec4 cu; varying vec4 co; varying float id;
 void vertex() {
 	cu = INSTANCE_CUSTOM; co = COLOR; id = fract(sin(float(INSTANCE_ID) * 91.345) * 47453.5453);
 	float s = length(MODEL_MATRIX[0].xyz); vec3 v = (VIEW_MATRIX * vec4(MODEL_MATRIX[3].xyz, 1.0)).xyz; float r = cu.y;
-	VERTEX = v + vec3(mat2(vec2(cos(r), sin(r)), vec2(-sin(r), cos(r))) * VERTEX.xy * s, s * 0.15); NORMAL = vec3(0.0, 0.0, 1.0); u = UV;  // nhích về phía máy quay: cụm bụi không bị mặt đất cắt ngang
+	VERTEX = v + vec3(mat2(vec2(cos(r), sin(r)), vec2(-sin(r), cos(r))) * VERTEX.xy * s, s * day); NORMAL = vec3(0.0, 0.0, 1.0); u = UV;  // nhích về phía máy quay: cụm bụi không bị mặt đất cắt ngang
 }
-vec4 o_(float f) { f = clamp(f, 0.0, khung - 1.0); return texture(tex, (vec2(mod(f, luoi.x), floor(f / luoi.x)) + clamp(u, vec2(0.01), vec2(0.99))) / luoi); }
+vec4 o_(float f) { f = clamp(f, 0.0, khung - 1.0); return texture(tex, (vec2(mod(f, luoi.x), floor(f / luoi.x)) + clamp(u, vec2(0.004), vec2(0.996))) / luoi); }
 vec3 dau_ra(vec3 m, float a) { return pow((m * a + 0.055) / 1.055, vec3(2.4)) * step(0.001, a); }  // đảo đúng phép đổi màu cuối của Compatibility: mép trong suốt không bị sẫm
 void fragment() {
 	float f = floor(cu.x); vec4 c = mix(o_(f), o_(f + 1.0), fract(cu.x));
 	float n = texture(nhieu, u * 0.9 + id * 5.0).r; float mon = smoothstep(cu.z * 1.3 - 0.20, cu.z * 1.3 + 0.02, n);
-	float a = c.a * co.a * mon; vec3 m = mix(c.rgb * co.rgb * 1.55, c.rgb, cu.w);
+	float a = c.a * co.a * mon; vec3 m = c.rgb * mix(co.rgb, vec3(1.0), cu.w);
 	ALBEDO = dau_ra(pow(max(m, vec3(0.0)), vec3(0.4545)), a); ALPHA = a;
 }
