@@ -328,7 +328,7 @@ func _run_shots(dt: float) -> void:
 		var q: Projectile = f.q
 		if not q.active or q.id != f.fid:
 			if f.get("bolt") != null: (f.bolt as Node3D).visible = false
-			if f.id == "spear" and _now - _pinned_at > 0.12:  # trượt: cắm xuống đất, "phập"
+			if f.id == "spear" and _now - _pinned_at > 0.12 and not (q.id == f.fid and q.mode == "chong" and q._heavy):  # trượt: cắm xuống đất, "phập"
 				stick(q._b - f.dir * _back(q._b), f.dir, Progress.weapon_shot("spear"), 0.4 if f.strong else 0.3, 1.0 if f.strong else 0.55, f.strong); snd("chat_go", 0.5, 0.75)
 			continue
 		var p := q.global_position; var d: Vector3 = p - f.was

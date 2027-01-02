@@ -12,7 +12,7 @@ func build() -> void:
 	wallet = false
 	if not r.is_empty(): _over(); return
 	frame("Cổng Đá", "gate", false, "none"); _run_card()
-	var t := UiKit.label("Cách bắn Ná", 44, UiKit.AMBER, UiKit.title, true); body.add_child(t); _kinds()
+	var t := UiKit.label("Cách đánh", 44, UiKit.AMBER, UiKit.title, true); body.add_child(t); _kinds()
 	var b := UiKit.button("Đi tiếp hành trình", func() -> void: close(); tw.leave.call_deferred(), UiKit.MOSS, "map"); b.name = "on"; b.custom_minimum_size.y = 128; body.add_child(b)
 
 func _stars(v: int, fresh: int, s: float) -> HBoxContainer:
@@ -32,21 +32,8 @@ func _run_card() -> void:
 	elif best > 0.0: q.add_child(UiKit.icon("cooldown", 52)); q.add_child(UiKit.label(clock(best), 42, UiKit.CREAM, UiKit.bold))
 	else: q.add_child(UiKit.label("Chạm để vào", 42, UiKit.AMBER, UiKit.bold))
 
-func _kinds(only: String = "") -> void:
-	var h := UiKit.row(16); h.name = "kieu"; body.add_child(h); var wear := Side.worn("sling")
-	for v: String in Side.kinds("sling"):
-		if only != "" and v != only: continue
-		var q := Side.kind("sling", v); var own := Side.has(v); var on: bool = v == (wear if wear != "" else "goc"); var b := UiKit.card_button(on, use.bind(v), 400 if only == "" else 420); b.name = "k_" + v; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(b)
-		var c := UiKit.col(4); c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); c.offset_left = 12; c.offset_right = -12; c.offset_top = 12; c.offset_bottom = -12; c.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(c)
-		var st := KindStage.new(v); st.name = "stage"; st.custom_minimum_size = Vector2(0, 210 if only == "" else 270); st.size_flags_horizontal = Control.SIZE_EXPAND_FILL; st.modulate = Color.WHITE if own else Color(0.55, 0.58, 0.58); c.add_child(st)
-		c.add_child(UiKit.one(String(q.name), 42, 270.0 if only == "" else 700.0, UiKit.CREAM, UiKit.title))
-		if own: c.add_child(UiKit.one("Đang dùng" if on else String(q.say), 32, 270.0 if only == "" else 700.0, UiKit.AMBER if on else UiKit.SOFT, UiKit.bold)); continue
-		var k := UiKit.row(8); k.alignment = BoxContainer.ALIGNMENT_CENTER; k.add_child(UiKit.icon("lock", 44)); k.add_child(UiKit.icon(KEY[v][0], 44)); c.add_child(k); c.add_child(UiKit.one(KEY[v][1], 32, 270.0, UiKit.SOFT, UiKit.bold))
-func use(v: String) -> void:  # chạm là đổi, món khác đang cầm thì cầm Ná lên
-	if not Side.has(v): warn("Chưa có: %s" % KEY[v][1], find_child("k_" + v, true, false)); return
-	Side.wear("sling", v)
-	if Progress.main_weapon() != "sling": Progress.carry_at("stone", "sling")
-	Stance.reset(); Progress.commit(); Audio.sfx("ui_mua"); rebuild()
+func _kinds() -> void: body.add_child(KindsPanel.new(self, not r.is_empty()))
+func use(v: String) -> void: (find_child("chon", true, false) as KindsPanel).use(v)
 
 func _over() -> void:
 	can_close = false; var win: bool = r.win; frame("Qua Giếng Đá!" if win else "Lên khỏi giếng", "trophy" if win else "retry", false, "none", "plaque_green" if win else "")
@@ -59,32 +46,3 @@ func _over() -> void:
 	var h := UiKit.row(20); body.add_child(h)
 	for q: Array in [["Vào lại", UiKit.MOSS if win else UiKit.AMBER, "retry", func() -> void: close(); tw.side_enter.call_deferred(ID)], ["Về làng", UiKit.AMBER if win else UiKit.MOSS, "go_village", close]]:
 		var b := UiKit.button(q[0], q[3], q[1], q[2]); b.name = "lai" if q[0] == "Vào lại" else "ve"; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.custom_minimum_size.y = 130; h.add_child(b)
-
-## Cảnh nhỏ diễn cách bắn: cùng bộ khung với cảnh của thẻ nét.
-class KindStage extends TraitScreen.TraitStage:
-	func _build() -> void:
-		_hold("wp_sling_1", "sling"); cam.fov = 17.0; fx.s = []
-		for i in 4: (fx.s as Array).append(_thing("wp_pebble", 0.34))
-		for i in (2 if id == "doi" else 1): _foe("enemy_wild_boar", 0.58)
-	func _beat(u: float) -> void:
-		var s: Array = fx.s; var left := -FACE
-		for o: Node3D in s: o.visible = false
-		match id:
-			"goc":  # vừa chạy vừa bắn từng viên
-				_put(hero, lerpf(-1.35, -0.35, u / LOOP), FACE); _play(hero, "Run"); var f := fmod(u, 0.65) / 0.65
-				_fly(s[0], hero.position + Vector3(0.3, 1.2, 0), Vector3(1.15, 0.7, 0), f * 1.6); _put(foes[0], 1.25, left); _play(foes[0], "hit" if f > 0.62 else "idle")
-			"doi":  # chạy, hai viên bay quanh người rồi mỗi viên vào một con
-				_put(hero, lerpf(-1.3, -0.55, u / LOOP), FACE); _play(hero, "Run"); var f := fmod(u, 1.3) / 1.3; var spots := [Vector3(1.05, 0.6, -0.8), Vector3(1.2, 0.6, 0.8)]
-				for i in 2:
-					if f < 0.55: _orb(s[i], i, 2)
-					else: _fly(s[i], hero.position + Vector3(0.3, 1.2, 0), spots[i], (f - 0.55) / 0.25)
-					_put(foes[i], spots[i].x + 0.1, left, spots[i].z); _play(foes[i], "hit" if f > 0.78 else "idle")
-			"nap":  # chạy thì sỏi tụ dần quanh người, đứng lại là xả
-				var run := u < 1.5; _put(hero, lerpf(-1.35, -0.5, minf(u / 1.5, 1.0)), FACE); _play(hero, "Run" if run else "Attack"); _put(foes[0], 1.2 + clampf((u - 1.75) * 0.5, 0.0, 0.35), left); _play(foes[0], "hit" if u > 1.75 and u < 2.3 else "idle")
-				for i in 4:
-					if run or u < 1.55 + i * 0.13:
-						if u > 0.25 + i * 0.32: _orb(s[i], i, 4)
-					else: _fly(s[i], hero.position + Vector3(0.3, 1.2, 0), Vector3(1.15, 0.7, 0), (u - 1.55 - i * 0.13) / 0.24)
-	func _orb(o: Node3D, i: int, n: int) -> void:
-		var a := t * 4.0 + TAU * i / n; o.visible = true; o.position = hero.position + Vector3(cos(a) * 0.62, 1.15, sin(a) * 0.5)
-	func _over() -> void: pass

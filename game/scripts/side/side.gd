@@ -1,7 +1,7 @@
 class_name Side
 extends RefCounted
 ## Chuyến phụ buổi sáng và kiểu đánh: luật mở khoá, sao, kỷ lục. Dữ liệu ở data/side.json; phần diễn ở SideRun, màn chọn ở SideScreen.
-## Lưu thêm hai khoá trong rua, chỉ có khi đã dùng: side {mã: {stars, best, n}}, variant {own: [kiểu], on: {vũ khí: kiểu}}.
+## Lưu thêm hai khoá trong rua, chỉ có khi đã dùng: side {mã: {stars, best, n}}, variant {own: [kiểu], on: {vũ khí: kiểu}, deed: {kiểu: đã làm}}.
 const STARS := 3  # bit 0 qua giếng, bit 1 rương kín, bit 2 không trúng đá
 static func def(id: String) -> Dictionary: return (Data.side.get("runs", {}) as Dictionary).get(id, {})
 static func on() -> bool: return B4x.on("side") and B4x.on("story") and B4x.on("terrain") and Tribe.stage() in [2, 3, 4, 5]
@@ -30,6 +30,24 @@ static func own(v: String) -> void: if not has(v): (_v().own as Array).append(v)
 static func worn(w: String) -> String:  # kiểu đang dùng của món này, "" là gốc
 	var v := String(((Tribe.d().get("variant", {}) as Dictionary).get("on", {}) as Dictionary).get(w, "")); return v if v != "goc" and has(v) and v in kinds(w) else ""
 static func wear(w: String, v: String) -> void: if has(v): _v().on[w] = v
+static func weapon_of(v: String) -> String:  # kiểu này của loại vũ khí nào; "goc" thì loại nào cũng có nên trả ""
+	for w: String in (Data.side.get("variants", {}) as Dictionary):
+		if v != "goc" and v in kinds(w): return w
+	return ""
+
+# ---------------- kiểu mở bằng việc ----------------
+static func need(v: String) -> int: return int(kind(weapon_of(v), v).get("deed", 0))
+static func done(v: String) -> int: return int(((Tribe.d().get("variant", {}) as Dictionary).get("deed", {}) as Dictionary).get(v, 0))
+static func deed(v: String, world: World) -> void:  # làm được một lần; chỉ đếm khi món đó đang ở ô chính, đủ số thì có kiểu
+	if not B4x.on("variant") or Progress.mode != "rua" or not Progress.s.has("rua") or Progress.main_weapon() != weapon_of(v) or has(v) or need(v) <= 0: return
+	var d: Dictionary = _v().get("deed", {}); d[v] = done(v) + 1; _v()["deed"] = d
+	if done(v) < need(v): return
+	own(v); var q := kind(weapon_of(v), v); var tw := world as TurtleWorld
+	if tw: tw.banner.emit(String(q.name) + "!", String(q.say))
+	Audio.sfx("jingle_mo_khoa", 1.0); Audio.buzz(50); Progress.commit()
+static func on_death(e: Enemy) -> void:  # Vệt độc: quái chết trong khói hay đang ngấm độc khi hero đang chạy
+	var w := e.world
+	if w.player != null and e.health.venom and w.player.combat.moving(): deed("vet", w)
 
 static func clean(r: Dictionary) -> void:  # bản lưu đọc lên: sai kiểu thì bỏ, không kéo hỏng phần khác
 	if r.has("side"):
@@ -40,3 +58,8 @@ static func clean(r: Dictionary) -> void:  # bản lưu đọc lên: sai kiểu 
 		r.variant["own"] = (r.variant.get("own", []) as Array).filter(func(x: Variant) -> bool: return x is String) if r.variant.get("own") is Array else []
 		if not r.variant.get("on") is Dictionary: r.variant["on"] = {}
 		for k: String in r.variant.on.keys(): if not r.variant.on[k] is String: r.variant.on.erase(k)
+		if r.variant.has("deed"):
+			if not r.variant.deed is Dictionary: r.variant.erase("deed"); return
+			for k: Variant in r.variant.deed.keys():
+				var n: Variant = r.variant.deed[k]
+				if not (k is String and (n is int or n is float) and n >= 0): r.variant.deed.erase(k)

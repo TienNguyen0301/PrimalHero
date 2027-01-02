@@ -26,6 +26,33 @@ static func shot(w: World, id: String, from: Vector3, to: Vector3, strong: bool)
 static func style_shot(w: World, from: Vector3, to: Vector3, left: int) -> void:  # phát của kiểu đánh: loé vàng ở tay, tiếng cao dần theo viên
 	var f := _fx(w)
 	if f: f.style_shot(from, to, left)
+static func kind_shot(w: World, mode: String, from: Vector3, to: Vector3) -> void:  # loé ở tay của kiểu đánh (KindFx vẽ)
+	var f := _fx(w)
+	if f: KindFx.shot(f, mode, from, ((to - from) * Vector3(1, 0, 1)).normalized())
+static func thread(w: World, a: Vector3, b: Vector3) -> void:
+	var f := _fx(w)
+	if f: KindFx.thread(f, a, b)
+static func bead(e: Enemy, dir: Vector3, i: int) -> void:
+	var f := _foe(e)
+	if f: KindFx.bead(f, e.global_position + Vector3.UP * e.mid, dir, i)
+static func orbit(w: World, p: Vector3, tang: Vector3, key: int) -> void:
+	var f := _fx(w)
+	if f: KindFx.orbit(f, p, tang, key)
+static func plant(w: World, p: Vector3, r: float, sec: float) -> void:
+	var f := _fx(w)
+	if f: KindFx.plant(f, p, r, sec)
+static func trap_idle(w: World, p: Vector3, r: float) -> void:
+	var f := _fx(w)
+	if f: KindFx.idle(f, p, r)
+static func sprung(e: Enemy) -> void:
+	var f := _foe(e)
+	if f: calm(e); e.squash(Vector3.BACK); KindFx.sprung(f, e.global_position + Vector3.UP * e.mid, e.global_position * Vector3(1, 0, 1))
+static func puddle(w: World, p: Vector3, r: float, sec: float) -> void:
+	var f := _fx(w)
+	if f: KindFx.puddle(f, p, r, sec)
+static func slam(w: World, at: Vector3, dir: Vector3) -> void:
+	var f := _fx(w)
+	if f: KindFx.slam(f, at, dir)
 static func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: bool) -> void:  # đòn thường trúng
 	var f := _foe(e)
 	if f: calm(e); f.hit(e, id, p, dir, strong, crit)
