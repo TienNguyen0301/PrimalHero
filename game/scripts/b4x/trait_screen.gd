@@ -107,10 +107,17 @@ class TraitStage extends SubViewportContainer:
 		if flat: m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.cull_mode = BaseMaterial3D.CULL_DISABLED
 		n.material_override = m; n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; vp.add_child(n); return n
 	func _ball(c: Color) -> MeshInstance3D: var s := SphereMesh.new(); s.radius = 1.0; s.height = 2.0; s.radial_segments = 16; s.rings = 8; return _mesh(s, c)
-	func _ring(c: Color, thick: float = 0.09) -> MeshInstance3D: var s := TorusMesh.new(); s.inner_radius = 1.0 - thick; s.outer_radius = 1.0; s.rings = 32; s.ring_segments = 6; return _mesh(s, c)
-	func _disk(c: Color) -> MeshInstance3D: var s := CylinderMesh.new(); s.top_radius = 1.0; s.bottom_radius = 1.0; s.height = 0.02; s.radial_segments = 32; return _mesh(s, c)
+	func _mark3(kieu: int, c: Color) -> MeshInstance3D: var m := FxMark.make(kieu, c, 1.0, 0); vp.add_child(m); return m
+	func _ring(c: Color, thick: float = 0.09) -> MeshInstance3D:
+		if FxMark.on(): return _mark3(FxMark.TAM if thick < 0.1 else FxMark.TOI, c)
+		var s := TorusMesh.new(); s.inner_radius = 1.0 - thick; s.outer_radius = 1.0; s.rings = 32; s.ring_segments = 6; return _mesh(s, c)
+	func _disk(c: Color) -> MeshInstance3D:
+		if FxMark.on(): return _mark3(FxMark.TOI, c)
+		var s := CylinderMesh.new(); s.top_radius = 1.0; s.bottom_radius = 1.0; s.height = 0.02; s.radial_segments = 32; return _mesh(s, c)
 	func _fade(n: MeshInstance3D, a: float) -> void:
-		n.visible = a > 0.01; (n.material_override as StandardMaterial3D).albedo_color.a = clampf(a, 0.0, 1.0)
+		n.visible = a > 0.01
+		if n is FxMark: (n as FxMark).fade(clampf(a * 1.6, 0.0, 1.0)); return
+		(n.material_override as StandardMaterial3D).albedo_color.a = clampf(a, 0.0, 1.0)
 
 	func _build() -> void:
 		match id:

@@ -49,7 +49,8 @@ func _tower(live: bool) -> void:
 	tower_ghost = _keep(tower_ghost, want, _make_tower)
 	if tower_ghost:
 		_slots()
-		var ring: Node3D = tower_ghost.get_node("tam"); ring.rotation.y += get_process_delta_time() * 0.25; ring.scale = Vector3.ONE * (1.0 + 0.02 * sin(_t * 4.0))
+		var ring: Node3D = tower_ghost.get_node("tam")
+		if not ring.has_meta("yen"): ring.rotation.y += get_process_delta_time() * 0.25; ring.scale = Vector3.ONE * (1.0 + 0.02 * sin(_t * 4.0))
 
 func _make_tower() -> Node3D:
 	var q := _plot("tower"); var o := _node("bong_choi"); o.position = tw.BACK + q.lp
@@ -58,7 +59,10 @@ func _make_tower() -> Node3D:
 	var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.albedo_color = Color(1.0, 0.82, 0.3, 0.75)
 	var dash := BoxMesh.new(); dash.size = Vector3(0.18, 0.04, TAU * R / 64.0)
 	var blind := Story.night().any(func(g: Dictionary) -> bool: return bool(g.get("blind", false)))
-	for i in 40:  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1; đêm có lối chòi không với tới thì chỉ vẽ phía tây
+	if FxMark.on():
+		var z := FxMark.make(FxMark.TAM, Color(1.0, 0.80, 0.34), R, 0); ring.add_child(z); z.position.y = 0.10; ring.set_meta("yen", true)
+		if blind: z.cut(0.8)
+	for i in (0 if FxMark.on() else 40):  # vòng nét đứt: đúng tầm bắn thật của chòi cấp 1; đêm có lối chòi không với tới thì chỉ vẽ phía tây
 		if blind and q.lp.x + cos(TAU * i / 40.0) * R > -0.8: continue
 		var d := MeshInstance3D.new(); d.mesh = dash; d.material_override = m; d.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; ring.add_child(d); var a := TAU * i / 40.0; d.position = Vector3(cos(a) * R, 0.12, sin(a) * R); d.rotation.y = -a
 	# tối đa 5 khấc to trước ô, mỗi khấc một bó gỗ hay đống đá: góp đủ phần nào thì khấc đó sáng

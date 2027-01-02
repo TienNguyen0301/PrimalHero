@@ -26,8 +26,13 @@ func _ready() -> void:
 	_flat(_arrow, pts, 0.10, Color("#2a1d10"), 0.0, 3); _flat(_arrow, pts, 0.0, Color("#ffc94d"), 0.01, 4)
 	_mark = Node3D.new(); add_child(_mark); var m := Node3D.new(); m.rotation_degrees.x = 90.0 - World.CAM_PITCH; _mark.add_child(m); _flat(m, pts, 0.10, Color("#2a1d10"), 0.0, 5); _flat(m, pts, 0.0, Color("#ffc94d"), 0.01, 6)
 	_me = Node3D.new(); add_child(_me); var k := Node3D.new(); k.rotation_degrees.x = 90.0 - World.ARENA_PITCH; k.scale = Vector3.ONE * 0.7; _me.add_child(k); _flat(k, pts, 0.10, Color("#0d2a27"), 0.0, 5); _flat(k, pts, 0.0, Color("#37d0c2"), 0.01, 6)
-	_ring = MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = 0.92; tm.outer_radius = 1.08; tm.rings = 32; tm.ring_segments = 4; _ring.mesh = tm; _ring.scale.y = 0.2; _ring.material_override = _mat(Color("#ffc94d"), 2); _ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_ring)
+	if FxMark.on(): _ring = FxMark.make(FxMark.TOI, Color("#ffc94d")); add_child(_ring)
+	else: _ring = MeshInstance3D.new(); var tm := TorusMesh.new(); tm.inner_radius = 0.92; tm.outer_radius = 1.08; tm.rings = 32; tm.ring_segments = 4; _ring.mesh = tm; _ring.scale.y = 0.2; _ring.material_override = _mat(Color("#ffc94d"), 2); _ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(_ring)
 	_lab = Label3D.new(); _lab.font = UiKit.bold; _lab.billboard = BaseMaterial3D.BILLBOARD_ENABLED; _lab.no_depth_test = true; _lab.pixel_size = 0.0075; _lab.font_size = 52; _lab.outline_size = 16; _lab.modulate = Color("#fff0c8"); _lab.outline_modulate = Color("#202B29"); _lab.render_priority = 8; _lab.outline_render_priority = 7; add_child(_lab)
+
+func ring_tint(c: Color) -> void:
+	if _ring is FxMark: (_ring as FxMark).tint(c)
+	else: (_ring.material_override as StandardMaterial3D).albedo_color = c
 
 func _mat(c: Color, pr: int) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new(); m.albedo_color = c; m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.no_depth_test = true; m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; m.cull_mode = BaseMaterial3D.CULL_DISABLED; m.render_priority = pr; m.disable_fog = true; _mats.append(m)
@@ -268,7 +273,7 @@ func _process(dt: float) -> void:
 	_arrow.global_position = p + f * ((2.5 if f.z < -0.5 else 1.6) + beat * 0.10) + Vector3.UP * 0.08; _arrow.rotation.y = _yaw
 	_lab.global_position = p + f * (3.35 if f.z < -0.5 else 2.5) + Vector3.UP * 0.25; _lab.text = "%d m" % roundi(dist)
 	var h := 1.9 if e == null else e.mid * 2.0 + 1.1
-	_mark.global_position = goal.p + Vector3.UP * (h + absf(beat) * 0.35); _ring.global_position = goal.p + Vector3.UP * 0.06; _ring.scale = Vector3(1.25 + beat * 0.12, 0.2, 1.25 + beat * 0.12)
+	_mark.global_position = goal.p + Vector3.UP * (h + absf(beat) * 0.35); _ring.global_position = goal.p + Vector3.UP * 0.06; _ring.scale = Vector3.ONE * 1.1 if _ring is FxMark else Vector3(1.25 + beat * 0.12, 0.2, 1.25 + beat * 0.12)
 	var a := 0.45 if pl.combat.target != null else 1.0  # đang đánh thì mũi tên mờ đi cho đỡ rối
 	_lab.modulate.a = a; _lab.outline_modulate.a = a
 	_mats[0].albedo_color.a = a; _mats[1].albedo_color.a = a

@@ -159,7 +159,13 @@ func stomp(p: Vector3, r: float) -> void:  # dậm đất: vành bụi và đá 
 func spikes(p: Vector3, r: float) -> void:  # gai đá trồi lên dưới chân quái
 	play("spikes", p, r * 1.5); rocks(p, ROCK, 5, 6.0, 0.8)
 
-func fall_mark(p: Vector3, r: float, c: Color, dur: float) -> void: _disc(p, r, c, 4.0, dur)  # vòng báo chỗ đá sắp rơi, tâm đầy dần
+var _falls: Array[Telegraph] = []
+func fall_mark(p: Vector3, r: float, c: Color, dur: float) -> void:
+	if FxStrike.on() and c.r > c.b * 2.0:  # đá rơi, thiên thạch: cùng một kiểu đất nung với đòn của quái
+		for t in _falls:
+			if not t.active: t.circle(p, r, dur); return
+		var o := Telegraph.new(); add_child(o); _falls.append(o); o.circle(p, r, dur); return
+	_disc(p, r, c, 4.0, dur)  # vòng báo chỗ đá sắp rơi, tâm đầy dần
 
 func rock_hit(p: Vector3, r: float) -> void:  # đá lửa rơi
 	if FxStrike.on(): FxElem.no(get_parent(), p, r); return
@@ -280,7 +286,9 @@ func _ball(p: Vector3, r: float, a: Color, b: Color, dur: float, drift: Vector3 
 func _stop(o: Node) -> void:  # node dùng lại khi hiệu ứng trước chưa xong: bỏ tween cũ, khỏi giật
 	if o.has_meta("tw") and (o.get_meta("tw") as Tween).is_valid(): (o.get_meta("tw") as Tween).kill()
 
-func ring(p: Vector3, r: float, c: Color, solid: bool = false, dur: float = 0.45) -> void: _disc(p, r, c, 1.0 if solid else (0.25 if B4x.on("vfx2") else 0.0), dur)
+func ring(p: Vector3, r: float, c: Color, solid: bool = false, dur: float = 0.45) -> void:
+	if FxStrike.on() and not solid: FxFine.of(get_parent()).pulse(p, r, c, dur); return
+	_disc(p, r, c, 1.0 if solid else (0.25 if B4x.on("vfx2") else 0.0), dur)
 func _disc(p: Vector3, r: float, c: Color, kind: float, dur: float, up: float = 0.0) -> void:
 	var o := _rings[_ri]; _ri = (_ri + 1) % _rings.size(); var m: ShaderMaterial = o.material_override; _stop(o)
 	o.global_position = Vector3(p.x, up + (0.035 if kind > 1.5 else 0.05) + 0.002 * _ri, p.z); o.scale = Vector3(r, 1, r); o.visible = true; m.set_shader_parameter("a", c); m.set_shader_parameter("solid", kind); m.set_shader_parameter("seed", randf() * 40.0); m.set_shader_parameter("t", 0.0)

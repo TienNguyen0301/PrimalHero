@@ -409,24 +409,9 @@ func _dim(k: float, sec: float) -> void:
 	var a := tw._light.light_energy; var b := tw._env.ambient_light_energy; var c := tw._light.light_color; var t := create_tween(); t.tween_method(func(u: float) -> void: tw._light.light_energy = lerpf(a, a * k, u); tw._env.ambient_light_energy = lerpf(b, b * 0.9, u); tw._light.light_color = c.lerp(Color("#a9b8ea"), u * 0.7), 0.0, 1.0, sec)
 
 
-## Vành tiến độ nằm trên đất: nét mảnh màu hổ phách, chạy vòng theo phần đã đứng đủ.
-class HoldRing extends MeshInstance3D:
-	static var sh: Shader
-	var _m: ShaderMaterial
-	var _k: float = 0.0
-	func _init() -> void:
-		if sh == null:
-			sh = Shader.new(); sh.code = """shader_type spatial;
-render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
-uniform float k = 0.0; uniform float a = 1.0;
-void fragment() {
-	vec2 p = UV * 2.0 - 1.0; float r = length(p); float g = fract(atan(p.x, -p.y) / 6.28318 + 1.0);
-	float line = smoothstep(0.030, 0.006, abs(r - 0.86)); float soft = smoothstep(0.30, 0.0, abs(r - 0.80)) * step(r, 1.0);
-	float on = smoothstep(0.012, 0.0, g - k); float head = smoothstep(0.05, 0.0, abs(g - k)) * step(0.01, k);
-	float fill = smoothstep(0.86, 0.1, r) * 0.10 * k;
-	ALBEDO = mix(vec3(0.98, 0.56, 0.14), vec3(1.0, 0.80, 0.42), head);  // hổ phách đặc, không cộng sáng: nền sáng cũng không hoá vòng trắng
-	ALPHA = clamp(line * (0.16 + 0.80 * on + head) + soft * (0.03 + 0.14 * on) + fill * 1.6, 0.0, 1.0) * a;
-}"""
-		var q := PlaneMesh.new(); q.size = Vector2(2, 2); mesh = q; _m = ShaderMaterial.new(); _m.shader = sh; _m.render_priority = 2; material_override = _m; cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; visible = false
-	func put(at: Vector3, r: float, k: float) -> void: visible = true; global_position = Vector3(at.x, at.y + 0.07, at.z); scale = Vector3(r, 1, r); _m.set_shader_parameter("k", k)
+## Đứng giữ một chỗ: sáng thấm lên từ giữa rồi loang dần ra mép theo phần đã xong. Không vẽ đường tròn.
+class HoldRing extends Node3D:
+	var _m: FxMark
+	func _init() -> void: _m = FxMark.make(FxMark.GIU, Color(1.0, 0.72, 0.28)); add_child(_m); visible = false
+	func put(at: Vector3, r: float, k: float) -> void: visible = true; _m.at(Vector3(at.x, at.y + 0.07, at.z), r); _m.fill(k)
 	func off() -> void: visible = false

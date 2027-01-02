@@ -94,6 +94,7 @@ func _plate(k: String, x: Transform3D, d: float, wait: float, pr: int, par: Dict
 		else: var pm := PlaneMesh.new(); pm.size = Vector2(2, 2); ms = pm
 		if k == "nut": m.set_shader_parameter("tex", load(DIR + "min_nut.png"))
 		else: m.set_shader_parameter("nhieu", _noise())
+		if k == "vung": m.set_shader_parameter("ke", FxMark.ke())
 		var o := MeshInstance3D.new(); o.mesh = ms; o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; o.visible = false; add_child(o); c = {"o": o, "m": m, "k": k}; _tam.append(c)
 	c.a = gio + wait; c.d = d; (c.o as Node3D).global_transform = x; (c.o as Node3D).visible = false; (c.m as ShaderMaterial).set_shader_parameter("seed", randf())
 	for p: String in par: (c.m as ShaderMaterial).set_shader_parameter(p, par[p])
@@ -185,6 +186,12 @@ func zone(p: Vector3, r: float, sec: float, c: Color = Color(1.0, 0.62, 0.22)) -
 	_plate("vung", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.12), Vector3(p.x, p.y + 0.055, p.z)), sec, 0.0, -1, {"manh": 1.0, "mau": c}); var n := FxTier.count(22)
 	for i in n:
 		var a := TAU * (i + randf()) / n; var w := sec * 0.70 * randf(); _put("hat", Vector3(p.x, p.y + 0.15, p.z), Vector3(cos(a), randf_range(0.0, 0.25), sin(a)) * r * randf_range(0.80, 1.0), Vector3(w, maxf(0.15, sec - w), 0.060 * tier(i, n)), Vector3(0, 0, 0.09), c, Color(2, randf(), 0.25, randf_range(0.3, 0.9)))
+## Nhịp báo trên đất, thay vòng lan: một đợt sáng thấm đất rồi tắt, đốm bật thấp ra ngoài, vài đốm bay lên. Màu đất thì chỉ là bụi.
+func pulse(p: Vector3, r: float, c: Color, sec: float = 0.45) -> void:
+	var g := Vector3(p.x, p.y, p.z); var s := clampf(r, 0.6, 9.0)
+	if c.s < 0.48: dust(g, s * 0.30, FxTier.count(clampi(roundi(5.0 + s), 5, 12)), s * 1.5, clampf(s * 0.26, 0.28, 1.1), 0.55 + s * 0.04, 0.34, 0.0, c.lerp(DUST, 0.5)); return
+	if s < 1.0: motes(g + Vector3.UP * 0.4, s * 0.5, FxTier.count(4), 0.45, c, 0.10, 0.8); return
+	ground_light(g, s * 1.15, sec * 1.5, 0.62 if s < 3.5 else 0.40, c); sparks(g + Vector3.UP * 0.12, FxTier.count(clampi(roundi(7.0 + s * 2.0), 8, 22)), s * 2.6, 0.062, 0.55, c, Vector2(0.05, 0.55)); embers(g + Vector3.UP * 0.2, s * 0.6, FxTier.count(clampi(roundi(5.0 + s), 6, 14)), 1.1, c, 0.8, 0.055)
 func lamp(p: Vector3, r: float, life: float, k: float, wait: float = 0.0) -> void: _lamp.global_position = p; _lamp.omni_range = r; _la = [gio + wait, life, k]
 func crack(p: Vector3, r: float, life: float = 1.6, hot: float = 1.0, c: Color = Color(1.0, 0.56, 0.18), wait: float = 0.0) -> void:  # nứt đất có nhiệt
 	_plate("nut", Transform3D(Basis(Vector3.UP, randf() * TAU).scaled(Vector3(r, 1, r)), Vector3(p.x, p.y + 0.04, p.z)), life, wait, -2, {"nong": hot, "mau": c})

@@ -158,7 +158,8 @@ func _setup_trail(b: TurtleZones) -> void:
 func _draw() -> void:  # mọi dấu trên đất vẽ chung một lần
 	var o := MultiMeshInstance3D.new(); o.multimesh = _marks; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; var mat := StandardMaterial3D.new(); mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mat.vertex_color_use_as_albedo = true; mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mat.cull_mode = BaseMaterial3D.CULL_DISABLED; o.material_override = mat; add_child(o)
 
-func _ring(r: float, col: Color) -> void:  # vành đứt đoạn quanh mỏ mạch, dưới chân đầu đàn
+func _ring(r: float, col: Color) -> void:  # dấu quanh mỏ mạch, dưới chân đầu đàn
+	if FxMark.on(): _glow = FxMark.make(FxMark.TOI, col, r); tw.hunt.add_child(_glow); _glow.position = _pos + Vector3.UP * 0.07; return
 	var v := PackedVector3Array()
 	for i in 24:
 		if i % 4 == 3: continue
@@ -181,6 +182,7 @@ func _spawn_alpha() -> void:
 
 func _alive() -> bool: return is_instance_valid(foe) and not foe.health.dead
 
+var _glow: FxMark
 func _paw() -> ArrayMesh:  # một dấu chân ba ngón dựng bằng mã, mũi hướng +Z
 	var v := PackedVector3Array()
 	for d: Array in [[0.0, -0.16, 0.34, 0.30], [-0.34, 0.24, 0.14, 0.20], [0.0, 0.40, 0.15, 0.22], [0.34, 0.24, 0.14, 0.20]]:
@@ -217,6 +219,7 @@ func aim() -> Dictionary:  # chỗ mũi tên vàng nên chỉ; {} khi hôm nay k
 	return {"p": e.global_position, "e": e} if e else {"p": _cage_at}
 
 func tick(dt: float, hero: Vector3) -> void:
+	if _glow and over: _glow.visible = false
 	if over or q.is_empty(): return
 	_t += dt
 	match String(q.kind):
@@ -225,7 +228,10 @@ func tick(dt: float, hero: Vector3) -> void:
 			if not tw._special.has("chest"): over = true  # mở rồi: thưởng do TurtleWorld trao
 			return
 		"alpha":
-			if _alive(): _marks.set_instance_transform(0, Transform3D(Basis(Vector3.UP, _t), foe.global_position * Vector3(1, 0, 1) + Vector3.UP * 0.07))
+			if _glow:
+				_glow.visible = _alive()
+				if _glow.visible: _glow.global_position = foe.global_position * Vector3(1, 0, 1) + Vector3.UP * 0.07
+			elif _alive(): _marks.set_instance_transform(0, Transform3D(Basis(Vector3.UP, _t), foe.global_position * Vector3(1, 0, 1) + Vector3.UP * 0.07))
 			return
 	if freed(): _follow(dt, hero); return
 	if step < 3:
@@ -246,6 +252,7 @@ func _gathered() -> bool:  # việc ngày gom đúng loại này đã đủ
 func _tick_vein() -> void:
 	if _gathered() or tw.nearest_node(q.id, _pos).is_empty(): over = true; visible = false; return
 	visible = int(_node.get("left", 0)) > 0  # mỏ lớn đã khai hết thì bỏ vành, mũi tên chỉ sang mỏ cùng loại
+	if _glow: _glow.visible = visible; return
 	_marks.set_instance_color(0, Color(1.0, 0.86, 0.36, 0.7 + 0.3 * sin(_t * 4.0)))
 
 func _follow(dt: float, hero: Vector3) -> void:

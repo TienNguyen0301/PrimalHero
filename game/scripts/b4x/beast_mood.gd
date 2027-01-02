@@ -74,8 +74,7 @@ float wave(vec2 p) { return sin(p.x * 1.15 + sin(p.y * 0.9) * 1.6) + sin(p.y * 1
 void fragment() {
 	vec2 d = wp.xz - c.xz; float l = length(d);
 	float line = 1.0 - smoothstep(0.0, 0.12, abs(wave(wp.xz * 0.85)));
-	float ring = 1.0 - smoothstep(0.0, 0.12, abs(fract(l * 0.34) - 0.5));
-	float a = max(line, ring * 0.45) * (1.0 - smoothstep(r - 1.2, r, l)) * smoothstep(0.15, 0.6, up);
+	float a = line * (1.0 - smoothstep(r - 1.2, r, l)) * smoothstep(0.15, 0.6, up);
 	float front = (1.0 - smoothstep(0.0, 1.1, abs(l - r + 0.6))) * step(r, 15.5);
 	float body = smoothstep(zmin - 1.0, zmin + 1.0, wp.z - c.z);
 	a *= body; front *= body;

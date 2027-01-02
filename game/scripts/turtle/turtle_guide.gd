@@ -213,9 +213,9 @@ func _one(dt: float) -> void:
 	_home.visible = homing and home_m > HOME_1; _hlab.visible = _home.visible
 	var fight := pl.combat.target != null
 	if homing or fight: _mark.visible = false; _ring.visible = false  # đang đánh: đừng che con quái và thanh máu
-	var col := HOT if homing and red else (TEAL.lightened(0.25) if homing else GOLD); (_ring.material_override as StandardMaterial3D).albedo_color = col
+	var col := HOT if homing and red else (TEAL.lightened(0.25) if homing else GOLD); ring_tint(col)
 	if homing and not fight:  # về làng: một vòng sáng to ở đúng chân cầu thang đuôi rùa
-		var beat := sin(Time.get_ticks_msec() * 0.006); _ring.visible = true; _ring.global_position = tw.shell.tail() * Vector3(1, 0, 1) + Vector3.UP * 0.08; _ring.scale = Vector3(1.9 + beat * 0.18, 0.2, 1.9 + beat * 0.18)
+		var beat := sin(Time.get_ticks_msec() * 0.006); _ring.visible = true; _ring.global_position = tw.shell.tail() * Vector3(1, 0, 1) + Vector3.UP * 0.08; _ring.scale = Vector3.ONE * 1.5 if _ring is FxMark else Vector3(1.9 + beat * 0.18, 0.2, 1.9 + beat * 0.18)
 	var e: Enemy = goal.get("e")
 	if e and not e.health.dead and e.flat_dist(p) < 6.0: _mark.visible = false  # tới gần con quái rồi thì chính nó là đích
 	# Mỗi lúc một mũi tên: còn mũi tên dưới chân thì đích chỉ đánh dấu bằng vành và cột sáng.
@@ -238,7 +238,7 @@ func _one(dt: float) -> void:
 ## Quầng trên đất và cột sáng mảnh: tấm đứng quay mặt về máy quay (máy quay không xoay ngang).
 func _draw_beacon(col: Color) -> void:
 	var t := Time.get_ticks_msec() * 0.001; var beat := 0.5 + 0.5 * sin(t * 3.2); var c := beacon + Vector3.UP * 0.05
-	_dab(c, Vector3.RIGHT, 1.45 + 0.12 * beat, 1.45 + 0.12 * beat, Color(col, (0.34 + 0.12 * beat) * _ba))
+	if not (_ring is FxMark and _ring.visible): _dab(c, Vector3.RIGHT, 1.45 + 0.12 * beat, 1.45 + 0.12 * beat, Color(col, (0.34 + 0.12 * beat) * _ba))
 	_card(c + Vector3.UP * 2.6, 0.70 + 0.06 * beat, 3.4, Color(col, 0.50 * _ba))
 	_card(c + Vector3.UP * 2.3, 0.24, 2.8, Color(col.lerp(Color.WHITE, 0.75), (0.55 + 0.2 * beat) * _ba))
 	for i in 4:  # đốm sáng bay lên, cho thấy đây là chỗ sống chứ không phải vệt sơn
