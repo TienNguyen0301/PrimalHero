@@ -5,7 +5,7 @@ const NHOM := {"1": ["_ngay1", "_cuu_sau", "_hut1", "_bo_qua_da"], "2": ["_ngay2
 
 func _ready() -> void:  # tham số: 1 | 2 | 2b | 3 | dem | gio | di (mỗi phần chạy độc lập, song song được); không có thì chạy hết
 	var p_ := (OS.get_cmdline_user_args() + PackedStringArray([""]))[0]
-	bat_dau("b4x_chuyen" + p_)
+	bat_dau("b4x_chuyen" + p_); Data.b4x["stop"] = 7  # bài này soi cả màn hết bản thử; game thật không dừng (stop = 0)
 	for k: String in ([p_] if p_ != "" else NHOM.keys()):
 		for f: String in NHOM[k]: await call(f)
 	het("B4X_CHUYEN " + p_)

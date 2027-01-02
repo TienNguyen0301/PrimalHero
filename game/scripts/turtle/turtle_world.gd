@@ -636,7 +636,8 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 	if key == "g3": f["tip:g3"] = true
 	var kinds: Array = (Tribe.today().get("kinds", {}) as Dictionary).values() if Tribe.econ() else (["D"] if Tribe.needs_route() and Progress.trail_today() != "" else [])
 	for k: String in ["D", "M", "R", "A"]:  # lần đầu gặp mỗi loại mục tiêu: vì sao nên chọn nó. Cờ giữ số ngày để huy hiệu trên thẻ biết là hôm nay
-		if k in kinds and not f.has("tip:loi_" + k): f["tip:loi_" + k] = Tribe.day(); o.append_array(K["loi_" + k])
+		if k in kinds and not f.has("tip:loi_" + k): f["tip:loi_" + k] = Tribe.day(); if not Story.late(): o.append_array(K["loi_" + k])
+	if Story.late(): return o  # lịch mới: không câu dạy nào chắn màn buổi sáng, nút và ô đã có dấu báo
 	var bag_: Array = Progress.s.weapons.keys() + Progress.s.gear.keys(); var first := {"sp": int(Progress.s.sp) > 0, "tienhoa": Tribe.works("bench") > 0 and bag_.any(func(q: String) -> bool: return Progress.at_edge(q) and Progress.evolve_wait(q) == ""), "lo": Tribe.forging("bench"), "doi": Data.beasts.items.keys().any(Beast.owned)}
 	for k: String in first:  # hệ khác mở dần: mỗi sáng nhiều nhất một câu, nhường ngày có bài học về đường
 		if o.size() < 3 and first[k] and not f.has("tip:" + k) and Tribe.day() > 3: f["tip:" + k] = true; o.append_array(K["tip_" + k]); break
