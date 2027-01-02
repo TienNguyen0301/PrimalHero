@@ -1,0 +1,19 @@
+{
+ "TN-da_chay": "Chạy liền 2 giây: phát kế to và đau gấp đôi. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-dung_vung": "Đứng yên 1 giây: đỡ một đòn (hồi 8 giây). Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-no_xac": "Quái gục thì nổ, làm đau con bên cạnh. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-choang_lan": "Con đang choáng mà gục: con bên cạnh choáng. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-ne_sat": "Né vùng đỏ sát giờ: kỹ năng hồi nhanh 3 giây. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-vet_do": "Nhặt đồ thì kỹ năng hồi nhanh hơn. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-pha_don": "Đòn nổ trúng quái đang gồng thì huỷ đòn. Thẻ đổi cách đánh, mang tối đa 3",
+ "TN-giu_leu": "Ban đêm đứng gần lều: đánh mạnh hơn 40%. Thẻ đổi cách đánh, mang tối đa 3",
+ "EN-hoa_gam_night": "Trùm đêm 40; cùng model cho Hoả Gầm Tàn Lửa, trùm cuối đêm 45. Chiêu: quét, dập, lao, gọi gai. Máu 27000",
+ "EN-thach_night": "Trùm đêm 15. Chiêu: quét, dập, lao, gọi gai. Máu 8200",
+ "EN-gum_night": "Trùm đêm 27. Chiêu: quét, dập, lao, gọi gai. Máu 15500",
+ "EN-old_boar": "Trùm chuyến Săn Heo Đá ở Cổng Đá: dụ nó húc đá để vỡ giáp, rồi đuổi. Máu 3600, to hơn thú cưỡi 1,75 lần",
+ "EN-trau_lua": "Quái hoang húc thẳng, người chơi nhử cho nó húc lấp đường. Máu 100",
+ "IC-bait": "Mồi nhử Heo Đá trong chuyến Cổng Đá",
+ "IC-quartz": "Thạch anh, thứ phải lấy trong chuyến Hầm Pha Lê",
+ "IC-steam": "Chỉ dẫn \"Nhử qua hơi\" khi đánh trùm và hơi nước nóng (bỏng, chậm)",
+ "IC-water": "Chỉ dẫn \"Lấy nước\", \"Dội nước\" khi đánh trùm lửa"
+}

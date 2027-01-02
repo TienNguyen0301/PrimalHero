@@ -1,0 +1,2472 @@
+[
+ {
+  "id": "UI-03",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Màn Làng: thẻ đủ nguyên liệu sáng như nút nhưng chạm không có gì",
+  "mo_ta": "Thẻ công trình đủ gỗ/đá được viền vàng, trông như bấm để nâng, nhưng thẻ bỏ qua chạm và không nói phải ra ô trên lưng. Ngoài làng có ô mũi tên vàng nên người chơi vẫn tự tìm được.",
+  "asset_ids": [],
+  "man": [
+   "d09_02_village",
+   "d40_02_village"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_02_village.jpg",
+   "screenshots/ui/d14/d14_02_village.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/village_screen.gd:10",
+   "scripts/ui/screen.gd:179-181"
+  ],
+  "de_xuat": "Chạm thẻ thì đóng màn và chỉ mũi tên tới ô công trình (hoặc hiện hình 'đứng vào ô'). Thiếu đồ thì báo thiếu bao nhiêu.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P1); Mở d09_02_village và village_screen.gd/screen.gd:180: thẻ đúng là bỏ qua chạm. Nhưng ngoài làng đã có ô mũi tên vàng để đứng vào, nên không chặn chơi. (mã gốc A-01)",
+  "ma_goc": "A-01"
+ },
+ {
+  "id": "UI-01",
+  "muc": "P1",
+  "loai": "ui",
+  "tieu_de": "Đồ cự thú ghi \"Chế được\" cả khi thiếu nguyên liệu",
+  "mo_ta": "Mọi món đã tới mốc đều ghi \"Chế được\", kể cả món không đủ gỗ/đá. Khác biệt duy nhất là mũi tên xanh nhỏ ở góc: d09 có 5 ô \"Chế được\" nhưng chỉ 3 ô có mũi tên; d40 có 8 ô thì 3 ô có mũi tên.",
+  "asset_ids": [],
+  "man": [
+   "d09_05_beast_gear",
+   "d40_05_beast_gear"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_05_beast_gear.jpg",
+   "screenshots/ui/d40/d40_05_beast_gear.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/turtle_screen.gd:79-80"
+  ],
+  "de_xuat": "Chỉ ghi \"Chế được\" khi can = true; còn lại hiện giá thiếu (icon gỗ/đá màu đỏ) hoặc chữ \"Thiếu\".",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_05/d40_05_beast_gear và turtle_screen.gd: _gears ghi 'Chế được' theo tg_open, không xét đủ nguyên liệu (can). (mã gốc A-02)",
+  "ma_goc": "A-02"
+ },
+ {
+  "id": "UI-04",
+  "muc": "P2",
+  "loai": "tham_my",
+  "tieu_de": "Cảnh \"Vũ khí mới\" dùng hình người que và quả cầu đỏ có sừng, trông như bản thử",
+  "mo_ta": "Ở khoảnh khắc thưởng lớn (nhận Lao), hai thẻ chọn cách cầm chính vẽ người que trắng và quái là hình tròn đỏ, lệch hẳn phong cách dựng khối vẽ tay của cả game.",
+  "asset_ids": [],
+  "man": [
+   "d14_14_mo_vu_khi"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d14/d14_14_mo_vu_khi.jpg"
+  ],
+  "nguon": [
+   "scripts/b4x/unlock_screen.gd:35-41",
+   "scripts/ui/stick_art.gd:1"
+  ],
+  "de_xuat": "Thay StickArt bằng cảnh 3D xem trước như thẻ lên cấp, dùng model Róc và quái thật.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P1); Mở d14_14_mo_vu_khi: đúng là người que. Không cần vẽ tranh mới vì thẻ lên cấp đã có cảnh 3D xem trước (trait_screen.gd) để dùng lại. (mã gốc A-03)",
+  "ma_goc": "A-03"
+ },
+ {
+  "id": "UI-02",
+  "muc": "P1",
+  "loai": "ui",
+  "tieu_de": "Lựa chọn \"Giữ lại / Thả đi\" chỉ có icon và phần trăm, không hiểu được gì, mất gì",
+  "mo_ta": "Thẻ Gùm: \"Giữ lại\" hiện khiên, trăng đỏ, dấu chân, \"+12%\" màu đỏ; \"Thả đi\" hiện \"-10%\" xanh. Không đoán ra khiên là \"Gùm đánh cùng\" còn \"+12%\" là \"đêm thêm quái\". Đây là lựa chọn giữ tới hết game nhưng câu cảnh báo cũng đã bị bỏ ở bản hình.",
+  "asset_ids": [],
+  "man": [
+   "d09_13_gum",
+   "d09_13_to_trung"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_13_gum.jpg",
+   "screenshots/ui/d09/d09_13_to_trung.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/nest_screen.gd:8",
+   "scripts/turtle/nest_screen.gd:15-21"
+  ],
+  "de_xuat": "Tách hai dòng: dòng được (icon + \"Gùm đánh cùng\") và dòng mất (icon đàn quái + \"+12% quái đêm\"). Giữ ít chữ nhưng mỗi icon phải có 2–3 chữ.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_13_gum, d09_13_to_trung và nest_screen.gd (_hinh): chỉ icon và phần trăm, lựa chọn giữ tới hết game. (mã gốc A-04)",
+  "ma_goc": "A-04"
+ },
+ {
+  "id": "AS-02",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Icon công trình là icon chỉ số dùng chung, trùng nhau và không giống công trình ngoài làng",
+  "mo_ta": "Màn Làng, Giao việc, Sắp chỗ nhà dùng icon chung: Hàng rào và Lò gạch cùng hình khiên (cũng là Giáp); Chòi ném đá và Tháp đồng cùng hình hồng tâm (cũng là Chí mạng, nhiệm vụ hạ quái); Bếp lửa là trái tim (Máu), Đài pha lê là tia sét, Lò rèn là ngọn lửa (thẻ Nổ xác). Không nhận ra nhà ngoài làng.",
+  "asset_ids": [
+   "BL-bench-1",
+   "BL-store-1",
+   "BL-tower-1",
+   "BL-fence-1",
+   "BL-home-1",
+   "BL-pen-1",
+   "BL-lumber-1",
+   "BL-quarry-1",
+   "BL-kitchen-1",
+   "BL-spire-1",
+   "BL-forge-1",
+   "BL-brick-1",
+   "BL-bronze-1",
+   "BL-heart-1"
+  ],
+  "man": [
+   "d09_02_village",
+   "d09_02_village_b",
+   "d14_13_sap_nha",
+   "d09_03_villager"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_02_village.jpg",
+   "screenshots/ui/d09/d09_02_village_b.jpg",
+   "screenshots/ui/d14/d14_13_sap_nha.jpg"
+  ],
+  "nguon": [
+   "data/buildings.json (trường icon)",
+   "scripts/turtle/village_screen.gd:10",
+   "scripts/turtle/lay_screen.gd:42"
+  ],
+  "de_xuat": "Kết xuất icon cho 14 công trình từ model trong làng rồi đổi trường icon trong buildings.json. Làm sau khi tách dáng mái (AS-11, AS-14) để icon không trùng.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở cong-trinh-1/2 và d09_02_village: icon chỉ số dùng cho nhà, Hàng rào=Lò gạch, Chòi=Tháp đồng. Đã có model nên kết xuất icon từ model là đủ. (mã gốc A-05)",
+  "ma_goc": "A-05"
+ },
+ {
+  "id": "UI-05",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Đêm đầu: bong bóng \"Cả hai phía!\" đè lên thanh máu Lều, che số máu",
+  "mo_ta": "Bong bóng hội thoại che chữ \"Lều 500\" (chỉ còn đọc được \"Lều\" và \"00\"), thêm bảng \"Chặn ở đây!\" ngay trên: ba lớp chồng nhau đúng lúc cần nhìn máu lều.",
+  "asset_ids": [],
+  "man": [
+   "d03_00_hud_dem"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d03/d03_00_hud_dem.jpg"
+  ],
+  "nguon": [
+   "scripts/b4x/bubble.gd:72-77",
+   "scripts/turtle/turtle_hud.gd:424"
+  ],
+  "de_xuat": "Đưa khung thanh Lều vào vùng cấm của bong bóng (dùng toạ độ thật của thanh), hoặc hoãn bong bóng khi bảng mục tiêu đang to.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d03_00_hud_dem: bong bóng và bảng 'Chặn ở đây!' che chữ máu Lều. (mã gốc A-07)",
+  "ma_goc": "A-07"
+ },
+ {
+  "id": "UI-06",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Nhiều chữ dưới mức đọc được trên điện thoại (23–24 đơn vị)",
+  "mo_ta": "Dải chỉ số màn Nhân vật ghi tên bằng cỡ 23 (\"Sát thương\", \"Tốc đánh\"); màn Sắp chỗ nhà tên nhà và \"Đầu/Đuôi\" cỡ 24. Trên máy 6 inch gần như không đọc được.",
+  "asset_ids": [],
+  "man": [
+   "d09_01_hero_wp",
+   "d14_13_sap_nha"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_01_hero_wp.jpg",
+   "screenshots/ui/d14/d14_13_sap_nha.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/kit_screen.gd:36",
+   "scripts/turtle/lay_screen.gd:44"
+  ],
+  "de_xuat": "Tối thiểu cỡ 28–30. Dải chỉ số chia hai hàng 3 ô; màn sắp nhà tăng chữ và ô.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_01_hero_wp, d14_13_sap_nha và bản r360: chữ chỉ số và tên nhà rất nhỏ; kit_screen/lay_screen dùng cỡ 23–24. (mã gốc A-08)",
+  "ma_goc": "A-08"
+ },
+ {
+  "id": "UI-14",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Màn \"Sắp chỗ nhà\" là một hình tròn phẳng và ba vạch, trông như sơ đồ thử",
+  "mo_ta": "Lưng cự thú chỉ là đĩa xanh trơn, đường đi là ba vạch nâu chạy ra ngoài mép, không cho biết đây là con nào; khác hẳn chất lượng các màn còn lại.",
+  "asset_ids": [],
+  "man": [
+   "d14_13_sap_nha"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d14/d14_13_sap_nha.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/lay_screen.gd:32-37"
+  ],
+  "de_xuat": "Dựng nền bằng ảnh nhìn từ trên của model cự thú đang ở (SubViewport), giữ ô nhà đè lên.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); Mở d14_13_sap_nha: đúng là sơ đồ phẳng, nhưng vẫn đọc được và ít khi mở. Có model cự thú, chụp từ trên làm nền là đủ. (mã gốc A-09)",
+  "ma_goc": "A-09"
+ },
+ {
+  "id": "UI-07",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Cổng Đá: ba hình \"Cách đánh\" gần như giống nhau, điều kiện sao quá bé",
+  "mo_ta": "\"Sỏi thường\" và \"Sỏi nạp\" là cùng một cảnh đứng yên, \"Sỏi đôi\" chỉ thêm một con heo: không biết khác gì. Ba ngôi sao có icon điều kiện nhỏ khoảng 20–30 điểm ảnh, mờ, không nhận ra.",
+  "asset_ids": [],
+  "man": [
+   "d09_09_cong_da"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_09_cong_da.jpg"
+  ],
+  "nguon": [
+   "scripts/side/side_screen.gd:15",
+   "scripts/side/side_screen.gd:27",
+   "scripts/side/side_screen.gd:42"
+  ],
+  "de_xuat": "Hình xem trước phải thấy đường đạn/tác dụng (2 viên, viên to đang nạp) hoặc chạy động; thêm một dòng ngắn dưới tên. Icon điều kiện to ít nhất 48 đơn vị, không làm mờ quá.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_09_cong_da: ba hình cách đánh gần như nhau, icon điều kiện sao rất bé. Sửa bằng mã. (mã gốc A-10)",
+  "ma_goc": "A-10"
+ },
+ {
+  "id": "UI-15",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Màn Nhân vật: phần trên chiếm nửa màn, danh sách vũ khí chỉ thấy 2 hàng",
+  "mo_ta": "Khung nhân vật + chỉ số + tab + \"Mặc tốt nhất\" cao 956 đơn vị, thêm hàng ba thẻ nét: 6 loại vũ khí chỉ thấy 4 ô trọn, Boomerang và Ống thổi bị khuất, phải cuộn trong vùng rất hẹp.",
+  "asset_ids": [],
+  "man": [
+   "d09_01_hero_wp"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_01_hero_wp.jpg",
+   "screenshots/ui/d40/d40_01_hero_wp.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/kit_screen.gd:19"
+  ],
+  "de_xuat": "Thu khung nhân vật khi ở tab Vũ khí hoặc khi cuộn; đưa \"Mặc tốt nhất\" vào dải chỉ số; ba thẻ nét gộp thành hàng icon nhỏ.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_01_hero_wp (chỉ thấy trọn 4 ô) và bản 960×1280: chật thật nhưng cuộn được. (mã gốc A-11)",
+  "ma_goc": "A-11"
+ },
+ {
+  "id": "UI-16",
+  "muc": "P3",
+  "loai": "data",
+  "tieu_de": "Đồ cự thú dùng chữ \"Mai\" (mai rùa) cho Ma Mút, Rồng, Hươu…",
+  "mo_ta": "Ô trang bị và món \"Mai gai\", \"Mai khiên đá\", mô tả ô \"Mai\" vẫn hiện khi làng đang ở trên voi hay rồng, là những con không có mai.",
+  "asset_ids": [],
+  "man": [
+   "d09_05_beast_gear",
+   "d45_05_beast_gear"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_05_beast_gear.jpg",
+   "screenshots/ui/d45/d45_05_beast_gear.jpg"
+  ],
+  "nguon": [
+   "data/tgear.json:7",
+   "scripts/turtle/turtle_screen.gd:71"
+  ],
+  "de_xuat": "Đổi tên ô thành \"Giáp\" (Giáp gai, Giáp khiên đá), hoặc tên ô theo từng cự thú.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_05_beast_gear và tgear.json slots: ô 'Mai' hiện cả khi cưỡi voi. Chỉ là chữ. (mã gốc A-13)",
+  "ma_goc": "A-13"
+ },
+ {
+  "id": "UI-17",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Cài đặt: lựa chọn \"Cao\" chưa chọn dùng nút xám, trông như bị khoá",
+  "mo_ta": "Nút xám ở cửa hàng/thẻ nghĩa là thiếu tiền hoặc không dùng được; ở đây lại chỉ là \"chưa chọn\".",
+  "asset_ids": [],
+  "man": [
+   "d09_07_settings"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_07_settings.jpg",
+   "screenshots/ui/d09/d09_06_shop_chest.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/settings_screen.gd:19-20"
+  ],
+  "de_xuat": "Dùng kiểu phân đoạn: ô đang chọn xanh có dấu tích, ô kia nền tối viền mảnh, chữ sáng.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_07_settings: 'Cao' xám giống nút khoá; lỗi nhỏ. (mã gốc A-14)",
+  "ma_goc": "A-14"
+ },
+ {
+  "id": "UI-08",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Cửa hàng bán \"1 Lõi Thú\" ghi \"Chưa tới mốc mở\" nhưng nút mua vẫn sáng",
+  "mo_ta": "Dòng dưới tên hàng đọc như \"món này chưa mở\", trong khi vẫn mua được giá 80 Vỏ Sò. Người chơi không biết Lõi Thú dùng làm gì.",
+  "asset_ids": [],
+  "man": [
+   "d09_06_shop_day"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_06_shop_day.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/shop_screen.gd:49"
+  ],
+  "de_xuat": "Đổi dòng phụ thành công dụng: \"Để tiến hoá vũ khí\".",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_06_shop_day và shop_screen.gd: '1 Lõi Thú · Chưa tới mốc mở' trong khi nút mua sáng. (mã gốc A-15)",
+  "ma_goc": "A-15"
+ },
+ {
+  "id": "UI-18",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Dấu tích đè lên chữ \"Cấp\" của ô vũ khí đang chọn",
+  "mo_ta": "Ở hàng \"Chọn loại vũ khí\" trong Tiến hoá, dấu tích xanh che số cấp của ô đang chọn (\"Cấp 4\" chỉ còn \"Cấp\").",
+  "asset_ids": [],
+  "man": [
+   "d09_08_evolve",
+   "d45_30_evolve"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_08_evolve.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/board.gd:27"
+  ],
+  "de_xuat": "Đặt dấu tích lên góc trên khi ô nhỏ có chữ cấp.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_08_evolve và d45_30_evolve: dấu tích đè chữ 'Cấp'. (mã gốc A-16)",
+  "ma_goc": "A-16"
+ },
+ {
+  "id": "UI-19",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Món chưa có bị làm tối quá, chỉ thấy bóng đen",
+  "mo_ta": "Thú cưỡi bậc 4–8, skin khoá, bậc tiến hoá khoá và đồ cự thú khoá gần chìm vào nền, người chơi không thấy thứ mình đang phấn đấu.",
+  "asset_ids": [],
+  "man": [
+   "d09_01_hero_mount",
+   "d09_01_hero_skin",
+   "d09_08_evolve"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_01_hero_mount.jpg",
+   "screenshots/ui/d09/d09_01_hero_skin.jpg",
+   "screenshots/ui/d09/d09_08_evolve.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/board.gd:19"
+  ],
+  "de_xuat": "Tăng modulate từ khoảng 0,3 lên 0,55 và giữ ổ khoá.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_01_hero_mount/skin: món khoá gần đen. (mã gốc A-17)",
+  "ma_goc": "A-17"
+ },
+ {
+  "id": "UI-20",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Ba thẻ \"Đà chạy / Đứng vững / Nổ xác\" không có tiêu đề hay trạng thái",
+  "mo_ta": "Nằm giữa tab và danh sách vũ khí, nhìn như ba nút lọc; không biết là thẻ nét đang mang.",
+  "asset_ids": [],
+  "man": [
+   "d09_01_hero_wp"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_01_hero_wp.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/kit_screen.gd:53"
+  ],
+  "de_xuat": "Thêm tiêu đề nhỏ \"Thẻ nét\" và khung dạng ô gắn.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_01_hero_wp: ba thẻ nét không có tiêu đề. (mã gốc A-18)",
+  "ma_goc": "A-18"
+ },
+ {
+  "id": "UI-21",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "HUD có dấu + ở Ngọc dù đang tắt bán Ngọc",
+  "mo_ta": "Dữ liệu tắt bán gói (sell=false) nên Cửa hàng không có '+' ở Ngọc, nhưng HUD vẫn vẽ, dẫn người chơi tới chỗ không mua được.",
+  "asset_ids": [],
+  "man": [
+   "d09_06_shop_chest"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_06_shop_chest.jpg",
+   "screenshots/ui/d09/d09_00_hud_lang.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/screen.gd:72"
+  ],
+  "de_xuat": "HUD bỏ '+' Ngọc khi Data.shop.sell = false, giống screen.gd:_plus.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; shop.json:3 sell=false nên screen.gd _plus cố ý bỏ '+' Ngọc ở Cửa hàng. Chỗ sai là HUD (turtle_hud.gd:313) vẫn vẽ '+' Ngọc. (mã gốc A-19)",
+  "ma_goc": "A-19"
+ },
+ {
+  "id": "UI-22",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Rương pha lê viền vàng \"đang được\" dù không đủ Ngọc",
+  "mo_ta": "Viền vàng ở màn Làng nghĩa là làm được ngay; ở đây thẻ viền vàng nhưng nút xám.",
+  "asset_ids": [],
+  "man": [
+   "d09_06_shop_chest"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d09/d09_06_shop_chest.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/shop_screen.gd:57"
+  ],
+  "de_xuat": "Dùng màu bậc (tím) để phân biệt rương quý, viền vàng chỉ khi mua được.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở d09_06_shop_chest: viền vàng trong khi nút xám. (mã gốc A-20)",
+  "ma_goc": "A-20"
+ },
+ {
+  "id": "AS-03",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "7 hình icon bị dùng chung cho Thẻ nét và Thẻ số (và cả chỉ số, nhiệm vụ)",
+  "mo_ta": "Cùng một hình mang nhiều nghĩa khác hẳn nhau. Tia sét: 'Bắn nhanh' và 'Choáng lan'. Giày: 'Chân gió', 'Đà chạy', còn là đường 'An toàn', mục tiêu 'đi tới'. Khiên: 'Giáp xương', 'Đứng vững', chỉ số Giáp, Hàng rào. Lửa: 'Nổ rộng', 'Nổ xác', Núi Lửa. Tâm ngắm: 'Mắt tinh' (chí mạng), 'Né sát', nhiệm vụ 'Hạ # quái', mốc trên bản đồ. Chân thú: 'Tay nhặt', 'Vét đồ', 'Quái đã hạ', cứu thú. Đá vỡ: 'Tay khỏe', 'Phá đòn', chỉ số Sát thương, 'Hạ liền # quái'. Người chơi không phân biệt được nét đổi cách đánh với thẻ cộng số.",
+  "asset_ids": [
+   "TN-da_chay",
+   "TN-dung_vung",
+   "TN-no_xac",
+   "TN-choang_lan",
+   "TN-ne_sat",
+   "TN-vet_do",
+   "TN-pha_don",
+   "TS-dmg",
+   "TS-rate",
+   "TS-speed",
+   "TS-crit",
+   "TS-armor",
+   "TS-area",
+   "TS-magnet"
+  ],
+  "man": [
+   "d14_01_hero_wp",
+   "d14_14_len_cap",
+   "d45_07_tasks"
+  ],
+  "bang_chung": [
+   "contact-sheets/icon-ky-nang-the.jpg",
+   "screenshots/chung/B_a.jpg",
+   "screenshots/chung/B_c.jpg"
+  ],
+  "nguon": [
+   "data/traits.json:5",
+   "data/traits.json:6",
+   "data/traits.json:7",
+   "data/traits.json:8",
+   "data/traits.json:9",
+   "data/traits.json:10",
+   "data/traits.json:11",
+   "data/progression.json:5",
+   "data/progression.json:6",
+   "data/progression.json:8",
+   "data/progression.json:9",
+   "data/progression.json:10",
+   "data/progression.json:11",
+   "data/progression.json:13",
+   "data/shop.json:257",
+   "data/shop.json:294",
+   "scripts/ui/kit_screen.gd:32",
+   "scripts/ui/kit_screen.gd:185",
+   "scripts/ui/profile_screen.gd:56",
+   "scripts/ui/profile_screen.gd:57",
+   "scripts/turtle/route_screen.gd:18",
+   "scripts/turtle/route_screen.gd:46",
+   "scripts/turtle/night_screen.gd:12",
+   "scripts/turtle/turtle_hud.gd:426",
+   "scripts/turtle/journey_screen.gd:62",
+   "scripts/ui/map_screen.gd:19"
+  ],
+  "de_xuat": "Giữ 7 icon cũ cho Thẻ số/chỉ số. Vẽ 7 icon riêng cho Thẻ nét (TN-giu_leu đã riêng, giữ), khung khác hẳn (ví dụ huy hiệu tròn viền xương) để nhận ra là 'nét đánh', rồi đổi trường icon trong traits.json.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "TN-da_chay",
+    "loai": "icon 2D",
+    "hinh_moi": "Róc (hero tóc nâu, khăn xanh ngọc, KHÔNG vẽ người que) chạy có vệt gió, trước mặt một viên đá to gấp đôi đang bay",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-dung_vung",
+    "loai": "icon 2D",
+    "hinh_moi": "Hai bàn chân cắm chặt xuống đá, vòng chắn tròn mỏng đỡ một móng vuốt",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-no_xac",
+    "loai": "icon 2D",
+    "hinh_moi": "Con quái nhỏ gục (mắt X) phụt nổ mảnh sang hai con bên cạnh",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-choang_lan",
+    "loai": "icon 2D",
+    "hinh_moi": "Vòng sao choáng lan từ đầu một con quái sang đầu con kế bên",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-ne_sat",
+    "loai": "icon 2D",
+    "hinh_moi": "Róc lách khỏi mép một vòng tròn đỏ dưới đất",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-vet_do",
+    "loai": "icon 2D",
+    "hinh_moi": "Bàn tay chộp chiếc túi đồ, mũi tên vòng hồi chiêu quanh túi",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "TN-pha_don",
+    "loai": "icon 2D",
+    "hinh_moi": "Con heo đang gồng (vầng đỏ) bị một mũi lao/đá chặn ngang, vầng đỏ nứt vỡ",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P1); Mở cs/icon-ky-nang-the: 7 cặp thẻ nét và thẻ số dùng y một hình. Thẻ có tên đi kèm nên không tới P1. (mã gốc B-01)",
+  "ma_goc": "B-01"
+ },
+ {
+  "id": "AS-17",
+  "muc": "P3",
+  "loai": "icon",
+  "tieu_de": "Bậc 4 'Sừng Sét' trông như dung nham, gần giống hệt bậc 6 'Nham Thạch'",
+  "mo_ta": "Ná, Cung, Boomerang bậc 4 và bậc 6 cùng thân nâu tím, vết nứt cam, đai vàng. Người chơi thấy 'lửa' chứ không thấy 'sét', trong khi dữ liệu là giật lan sét, vệt tím #c9a6ff, màu bộ tím. Đạn bậc 4 (tên, tên nỏ, phi tiêu) cũng đầu nâu vết cam như bậc 5–6. Không đổi ý tưởng món, chỉ đổi màu vết nứt và điểm nhận dạng.",
+  "asset_ids": [
+   "WP-sling-4",
+   "WP-bow-4",
+   "WP-rang-4",
+   "WP-spear-4",
+   "PR-bow-4",
+   "PR-xbow-4",
+   "PR-blow-4",
+   "PR-sling-4"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/B_t46.jpg",
+   "contact-sheets/dan-theo-bac.jpg",
+   "contact-sheets/vu-khi-sling.jpg"
+  ],
+  "nguon": [
+   "data/weapons.json:456",
+   "data/weapons.json:460",
+   "data/weapons.json:1112"
+  ],
+  "de_xuat": "Chỉnh màu vệt nứt bậc 4 sang vàng nhạt–tím bằng sửa màu texture/icon có sẵn, không đổi dáng.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); Mở cs/vu-khi-sling, bow, dan-theo-bac: bậc 4 có vệt sét vàng và khung bậc khác bậc 6; 'gần giống hệt' là nói quá. Đổi màu vệt bằng chỉnh texture là đủ. (mã gốc B-02)",
+  "ma_goc": "B-02"
+ },
+ {
+  "id": "AS-18",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Nỏ Thần Lửa vẽ 5 mũi tên, Nỏ Gỗ vẽ 2 mũi, nhưng mỗi phát chỉ bắn 1",
+  "mo_ta": "Icon và model WP-xbow-5 có chùm 5 mũi tên lửa xoè quạt, người chơi sẽ tưởng bắn chùm 5. WP-xbow-1 có 2 mũi. Dữ liệu fam xbow bắn một viên (pr_bolt), nội tại chỉ là hất văng, bậc 5 chỉ thêm đốt. Trên tay ở cỡ nhỏ, bậc 5 còn thành một dãy đốm tròn không ra nỏ.",
+  "asset_ids": [
+   "WP-xbow-5",
+   "WP-xbow-1"
+  ],
+  "man": [
+   "d14_10_the_wp_xbow"
+  ],
+  "bang_chung": [
+   "contact-sheets/vu-khi-xbow.jpg",
+   "screenshots/chung/B_zoom_sling.jpg",
+   "contact-sheets/dan-theo-bac.jpg"
+  ],
+  "nguon": [
+   "data/weapons.json:770",
+   "data/weapons.json:813"
+  ],
+  "de_xuat": "Hỏi chủ dự án. Nếu muốn khớp cách bắn thì chỉ giảm mũi tên ở Nỏ Thần Lửa.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); Mở cs/vu-khi-xbow: đúng là bậc 5 có 5 mũi. Nhưng đó là ý tưởng món đã duyệt ('nỏ thần'), không nên vẽ lại khi chủ dự án chưa yêu cầu. Nỏ Gỗ 2 mũi không đáng kể. (mã gốc B-03)",
+  "ma_goc": "B-03"
+ },
+ {
+  "id": "AS-04",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Icon Ná và Cung không có dây",
+  "mo_ta": "Cả 8 icon ná không có dây chun/túi đá, 8 icon cung không có dây cung: nhìn như cành chạc và thanh cong. Trong trận thì mã tự gắn dây và đạn, nên icon lệch với vật cầm trên tay. Ô icon nhỏ (thẻ, ô chọn, nút hồi chiêu) càng khó nhận ra loại vũ khí.",
+  "asset_ids": [
+   "WP-sling-1",
+   "WP-sling-2",
+   "WP-sling-3",
+   "WP-sling-4",
+   "WP-sling-5",
+   "WP-sling-6",
+   "WP-sling-7",
+   "WP-sling-8",
+   "WP-bow-1",
+   "WP-bow-2",
+   "WP-bow-3",
+   "WP-bow-4",
+   "WP-bow-5",
+   "WP-bow-6",
+   "WP-bow-7",
+   "WP-bow-8"
+  ],
+  "man": [
+   "d14_10_the_wp_sling",
+   "d45_08_evolve"
+  ],
+  "bang_chung": [
+   "contact-sheets/vu-khi-sling.jpg",
+   "contact-sheets/vu-khi-bow.jpg",
+   "screenshots/chung/B_zoom_sling.jpg",
+   "screenshots/chung/B_a.jpg"
+  ],
+  "nguon": [
+   "scripts/actors/held.gd:117",
+   "scripts/actors/held.gd:18"
+  ],
+  "de_xuat": "Ghép thêm dây (và túi đá với ná) vào 16 icon có sẵn, không vẽ lại thân.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở cs/vu-khi-sling, bow: 16 icon không có dây, trong khi icon nỏ có dây. Dây là nét đơn giản nối hai đầu, ghép bằng script hoặc kết xuất lại có dây từ held.gd. (mã gốc B-04)",
+  "ma_goc": "B-04"
+ },
+ {
+  "id": "AS-05",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Ảnh 3 skin bán Ngọc bị cắt khung, thiếu viền, lệch hẳn 5 skin còn lại",
+  "mo_ta": "Sát thủ đêm, Hoa anh đào, Chiến tướng ngọc: nhân vật nhỏ hơn, dồn xuống đáy, cụt vai bên phải, không có viền đen. Năm skin kia canh giữa, có viền. Đúng ba món phải trả tiền lại trông kém nhất, thấy rõ ở Cửa hàng và popup mua.",
+  "asset_ids": [
+   "SN-night",
+   "SN-sakura",
+   "SN-jade"
+  ],
+  "man": [
+   "d14_06_shop_decor",
+   "d14_10_the_skin_jade",
+   "d14_01_hero_skin"
+  ],
+  "bang_chung": [
+   "screenshots/chung/B_skin.jpg",
+   "contact-sheets/skin.jpg",
+   "screenshots/chung/B_b.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/kit_screen.gd:183",
+   "data/skins.json:33"
+  ],
+  "de_xuat": "Kết xuất lại skin_/ava_skin_ night, sakura, jade từ model, cùng máy ảnh và viền như 5 skin đầu.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở cs/skin và d14_06_shop_decor: 3 ảnh skin mua bị cụt vai, dồn đáy, không viền. Kết xuất lại từ model cùng cách với 5 ảnh kia là đủ. (mã gốc B-06)",
+  "ma_goc": "B-06"
+ },
+ {
+  "id": "AS-19",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Skin chỉ là đổi màu; skin mua 'Sát thủ đêm' gần trùng 'Vua bộ lạc' được tặng",
+  "mo_ta": "Vua bộ lạc (miễn phí ngày 12) và Sát thủ đêm (60 Ngọc) đều khăn tím tóc đen, chỉ khác đai vàng/xám; ở cỡ trong trận khó thấy khác. 'Vua bộ lạc' không có dấu hiệu vua. 'Chiến tướng ngọc' (120 Ngọc) cũng gần tông xanh của Róc gốc. Người mua không thấy đáng tiền.",
+  "asset_ids": [
+   "SN-night",
+   "SN-gold",
+   "SN-jade",
+   "SN-base"
+  ],
+  "man": [
+   "d14_06_shop_decor"
+  ],
+  "bang_chung": [
+   "contact-sheets/skin.jpg",
+   "screenshots/chung/B_skin.jpg"
+  ],
+  "nguon": [
+   "data/skins.json:27",
+   "data/skins.json:33",
+   "data/skins.json:45"
+  ],
+  "de_xuat": "Đổi bảng màu Sát thủ đêm sang đen chàm và Vua bộ lạc sang vàng đỏ; không thêm model.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); Mở cs/skin: Vua bộ lạc và Sát thủ đêm cùng tím, khác đai; đổi màu bằng texture/mã là đủ. (mã gốc B-07)",
+  "ma_goc": "B-07"
+ },
+ {
+  "id": "AS-06",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Gói tân thủ vẽ tinh thể xanh (hình tiền cũ) trong khi tặng Ngọc Rùa",
+  "mo_ta": "Gói cho 80 Ngọc Rùa + 300 Vỏ Sò, nhưng icon vẽ vỏ sò và tinh thể xanh ngọc. Ngọc Rùa ở mọi nơi khác (thanh tiền, túi/hũ/rương ngọc) là viên lục giác xanh lá lõi hồng. Tinh thể xanh còn là hình của XP và Đá Tim. Gói đang tắt bán (sell=false) nên chưa ảnh hưởng người chơi; phải sửa trước khi mở bán.",
+  "asset_ids": [
+   "PK-starter",
+   "IC-gem"
+  ],
+  "man": [
+   "d14_07_offer",
+   "d14_06_shop_pack"
+  ],
+  "bang_chung": [
+   "contact-sheets/icon-cua-hang-su-kien.jpg",
+   "contact-sheets/icon-giao-dien.jpg"
+  ],
+  "nguon": [
+   "data/shop.json:205",
+   "scripts/services/data_db.gd:37",
+   "scripts/services/data_db.gd:32"
+  ],
+  "de_xuat": "Vẽ lại icon gói với đúng Ngọc Rùa.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "PK-starter",
+    "loai": "icon 2D",
+    "hinh_moi": "Giữ ba lô da và vỏ sò vàng; thay tinh thể xanh bằng 2–3 viên Ngọc Rùa lục giác xanh lá lõi hồng (như IC-tgem); thêm một mảnh giáp nhỏ thò ra vì gói có trang bị",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 45°, cùng hướng sáng và viền với bộ icon hiện tại",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   }
+  ],
+  "kiem": "F giữ nguyên; Mở cs/icon-cua-hang-su-kien và shop.json: gói tặng Ngọc Rùa nhưng vẽ tinh thể xanh. (mã gốc B-08)",
+  "ma_goc": "B-08"
+ },
+ {
+  "id": "UI-09",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Tin báo bằng hình đổi 'Vỏ Sò' và 'Ngọc' ra icon tiền cũ (xu vàng, tinh thể xanh)",
+  "mo_ta": "Bảng quy đổi chữ → hình gắn cứng Vỏ Sò = coin, Ngọc = gem. Chế độ đang chơi dùng shell và tgem. Khi tin hiện bằng hình (giai đoạn đầu, HudGate.young) sẽ ra xu vàng/tinh thể, có thể đứng cạnh vỏ sò trong cùng một tin. Suy từ mã, không có ảnh chụp tin này.",
+  "asset_ids": [
+   "IC-coin",
+   "IC-gem",
+   "IC-shell",
+   "IC-tgem"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/icon-giao-dien.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/turtle_hud.gd:63",
+   "scripts/turtle/turtle_hud.gd:43",
+   "scripts/turtle/turtle_hud.gd:65",
+   "scripts/services/data_db.gd:37"
+  ],
+  "de_xuat": "Trong pictures() lấy Data.RES_ICON['gold'] và Data.RES_ICON['gem'] thay chữ cố định.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Đọc turtle_hud.gd:63 và data_db.gd:37: bảng hình gắn cứng coin/gem thay vì shell/tgem. Chưa có ảnh tin này. (mã gốc B-09)",
+  "ma_goc": "B-09"
+ },
+ {
+  "id": "AS-07",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Bốn icon mồi, thạch anh, hơi nước, nước là ảnh khối thô, khác hẳn bộ vẽ tay",
+  "mo_ta": "IC-bait, IC-quartz, IC-steam, IC-water là ảnh render khối phẳng không viền, không đế đá/xương; nhỏ lọt thỏm trong ô. Đặt cạnh các icon khác trông như đồ chưa làm xong. Chúng hiện trong chuyến Cổng Đá và trận trùm.",
+  "asset_ids": [
+   "IC-bait",
+   "IC-quartz",
+   "IC-steam",
+   "IC-water"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/icon-giao-dien.jpg"
+  ],
+  "nguon": [
+   "data/side.json:1396",
+   "data/side.json:2295",
+   "scripts/b4x/boss_home.gd:148",
+   "scripts/b4x/boss_home.gd:153"
+  ],
+  "de_xuat": "Vẽ lại cùng phong cách bộ icon.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "IC-bait",
+    "loai": "icon 2D",
+    "hinh_moi": "Đùi thịt sống buộc dây trên bó lá, vài quả cam, đế đá nhỏ",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 3/4 như bộ icon",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "IC-quartz",
+    "loai": "icon 2D",
+    "hinh_moi": "Cụm thạch anh tím 3 trụ to, viền rõ, quấn dây xương ở gốc",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 3/4 như bộ icon",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "IC-steam",
+    "loai": "icon 2D",
+    "hinh_moi": "Khe đá nứt phun cột hơi trắng to, dễ thấy là hơi nước",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 3/4 như bộ icon",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "IC-water",
+    "loai": "icon 2D",
+    "hinh_moi": "Vò đất nung đầy nước xanh, một giọt nước to bắn lên",
+    "kich_thuoc": "1024×1024, xuất 192×192",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "chéo 3/4 như bộ icon",
+    "dinh_dang": "PNG RGBA",
+    "turnaround": "không"
+   }
+  ],
+  "kiem": "F giữ nguyên; Mở cs/icon-giao-dien: bait, quartz, steam, water là khối render thô, lệch cả bộ. (mã gốc B-10)",
+  "ma_goc": "B-10"
+ },
+ {
+  "id": "AS-20",
+  "muc": "P3",
+  "loai": "model",
+  "tieu_de": "Model trang bị bậc 1–2 phẳng, ít chi tiết; áo bậc 1 trông như lông vũ/lá thay vì lông thú",
+  "mo_ta": "Mũ 1–2, Giáp 1–2 (và phần nào Giày 1–2) là khối tô màu phẳng, trong khi bậc 3–8 có hoạ tiết vẽ; icon cùng món lại đầy chi tiết. GR-body-1 icon là áo lông xù, model thành các phiến nhọn xếp lớp. GR-body-2 tên 'Xương Sườn' nhưng model/icon giống dải da gấp, không thấy sườn. Đây là đồ người mới thấy đầu tiên.",
+  "asset_ids": [
+   "GR-hat-1",
+   "GR-hat-2",
+   "GR-body-1",
+   "GR-body-2",
+   "GR-boots-1",
+   "GR-boots-2"
+  ],
+  "man": [
+   "d14_01_hero_gear"
+  ],
+  "bang_chung": [
+   "contact-sheets/trang-bi-body.jpg",
+   "contact-sheets/trang-bi-hat.jpg",
+   "contact-sheets/trang-bi-boots.jpg",
+   "contact-sheets/trang-bi-mac-tron-bo.jpg"
+  ],
+  "nguon": [
+   "data/gear.json:306"
+  ],
+  "de_xuat": "Vẽ texture cùng độ chi tiết với bậc 3–8; không đổi ý tưởng và dáng lắp.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "GR-hat-1",
+    "loai": "texture",
+    "hinh_moi": "Dải da có đường khâu, nếp sờn; ba lông chim có gân lông",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "GR-hat-2",
+    "loai": "texture",
+    "hinh_moi": "Mũ da sẫm có mối khâu, sừng xương có vân và đầu ngả nâu",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "GR-body-1",
+    "loai": "texture",
+    "hinh_moi": "Lông thú xù từng lọn mềm (không phải phiến nhọn), dây da chéo có đường khâu",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "GR-body-2",
+    "loai": "texture",
+    "hinh_moi": "Các xương sườn cong trắng ngà thấy rõ đầu khớp, buộc dây da, nền da sẫm tương phản",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "GR-boots-1",
+    "loai": "texture",
+    "hinh_moi": "Lông thú xù ở cổ ghệt, quai da có đường khâu",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "GR-boots-2",
+    "loai": "texture",
+    "hinh_moi": "Ống xương có vân, đầu khớp tròn, dây buộc",
+    "kich_thuoc": "cỡ texture như bậc 3",
+    "ty_le": "1:1",
+    "nen": "trong suốt",
+    "goc_nhin": "theo UV model hiện tại",
+    "dinh_dang": "albedo PNG/JPG",
+    "turnaround": "không"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P2); Mở cs/trang-bi-hat/body/boots/mac-tron-bo: bậc 1–2 phẳng hơn bậc 3–8 thật, nhưng ở cỡ trong trận khó thấy. (mã gốc B-11)",
+  "ma_goc": "B-11"
+ },
+ {
+  "id": "AS-21",
+  "muc": "P3",
+  "loai": "data",
+  "tieu_de": "'Địa chấn' thực ra là giảm hồi chiêu; 'Phá đòn' ghi mỗi nơi một kiểu",
+  "mo_ta": "Thẻ số 'Địa chấn' (tên và icon đá xoáy gợi đòn đập đất) chỉ giảm 10% hồi chiêu, tên sót từ kỹ năng cũ 'Dậm đất'. Nét 'Phá đòn' mô tả 'đòn nổ', dòng ngắn ghi 'Lao chặn đòn' kèm ảnh động ném lao, còn mã chạy cho mọi vũ khí có bán kính nổ (nỏ, boomerang, ống…).",
+  "asset_ids": [
+   "TS-skill",
+   "TN-pha_don"
+  ],
+  "man": [
+   "d14_14_len_cap"
+  ],
+  "bang_chung": [
+   "screenshots/chung/B_b.jpg",
+   "contact-sheets/icon-ky-nang-the.jpg"
+  ],
+  "nguon": [
+   "data/progression.json:12",
+   "data/progression.json:2",
+   "data/traits.json:11",
+   "scripts/b4x/trait_screen.gd:24",
+   "scripts/combat/projectile.gd:341"
+  ],
+  "de_xuat": "Đổi tên 'Địa chấn' thành 'Hồi sức'; dòng ngắn Phá đòn thành 'Đòn nổ chặn đòn quái'.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; progression.json:12 tên 'Địa chấn' chỉ giảm hồi chiêu; projectile.gd:341 Phá đòn chạy cho mọi đòn nổ. Đổi chữ là đủ, giữ icon. (mã gốc B-12)",
+  "ma_goc": "B-12"
+ },
+ {
+  "id": "AS-22",
+  "muc": "P3",
+  "loai": "data",
+  "tieu_de": "Ná/Cung bậc 5 giật lan nhưng không nói; mô tả nỏ lặp 'hất văng'",
+  "mo_ta": "Ná Than Hồng và Cung Phượng Tro có chain=2 mà mô tả chỉ ghi 'Đốt cháy' (bậc 4 ghi 'Giật lan 3 con'). Nỏ: 'hất văng cả đám. Hất văng nhẹ' và nội tại 'Hất văng xa hơn' nói cùng một ý hai ba lần.",
+  "asset_ids": [
+   "WP-sling-5",
+   "WP-bow-5",
+   "WP-xbow-2"
+  ],
+  "man": [
+   "d14_10_the_wp_xbow"
+  ],
+  "bang_chung": [
+   "screenshots/chung/B_a.jpg"
+  ],
+  "nguon": [
+   "data/weapons.json:466",
+   "data/weapons.json:696",
+   "data/weapons.json:779"
+  ],
+  "de_xuat": "Thêm 'lan lửa sang 2 con'; Nỏ Xương ghi 'Hất văng mạnh hơn', bỏ câu lặp.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Dump weapons.json: Ná/Cung bậc 5 có chain=2 mà mô tả chỉ 'Đốt cháy'; mô tả nỏ lặp 'hất văng'. (mã gốc B-13)",
+  "ma_goc": "B-13"
+ },
+ {
+  "id": "UI-23",
+  "muc": "P3",
+  "loai": "ui",
+  "tieu_de": "Màn Nhân vật gọi 'Áo', 'Vòng cổ' còn dữ liệu gọi 'Giáp', 'Bùa'",
+  "mo_ta": "Ô mặc ghi 'Áo' và 'Vòng cổ'; tên món bên dưới và popup là 'Giáp …', 'Bùa …'. Người chơi phải tự ghép.",
+  "asset_ids": [
+   "GR-body-1",
+   "GR-neck-1"
+  ],
+  "man": [
+   "d14_01_hero_gear",
+   "d14_10_the_gear_hat"
+  ],
+  "bang_chung": [
+   "screenshots/chung/B_a.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/kit_screen.gd:7",
+   "data/gear.json:306"
+  ],
+  "de_xuat": "Dùng một bộ tên lấy từ gear.json slots.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; gear.json slots (Giáp, Bùa) khác kit_screen.gd:7 (Áo, Vòng cổ). (mã gốc B-14)",
+  "ma_goc": "B-14"
+ },
+ {
+  "id": "AS-08",
+  "muc": "P2",
+  "loai": "model",
+  "tieu_de": "Heo Đá Già (sau khi vỡ giáp) và Trâu lửa vẫn là thú cưỡi còn yên",
+  "mo_ta": "Hai con quái dùng model thú cưỡi. Heo Đá Già lúc đầu phủ giáp đá nên còn phân biệt được, vỡ giáp thì lộ yên và cờ giống con người chơi đang cưỡi. Trâu lửa còn nguyên yên.",
+  "asset_ids": [
+   "EN-old_boar",
+   "EN-trau_lua",
+   "MT-boar",
+   "MT-lavabuffalo"
+  ],
+  "man": [
+   "heo/14_05duoi",
+   "d37 Khe Trâu Lửa"
+  ],
+  "bang_chung": [
+   "screenshots/chung/C_heo3.jpg",
+   "contact-sheets/quai-trum-1.jpg",
+   "contact-sheets/quai-trum-3.jpg"
+  ],
+  "nguon": [
+   "data/enemies.json:40",
+   "data/enemies.json:655",
+   "scripts/ai/enemy.gd:144",
+   "scripts/side/hunt_boar.gd:37",
+   "data/story_4.json:3736",
+   "scripts/actors/mounts.gd:8"
+  ],
+  "de_xuat": "Làm biến thể không yên, không cờ và đổi màu đậm (chung khung xương, một việc cho cả hai).",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "EN-old_boar",
+    "loai": "model 3D",
+    "hinh_moi": "Heo đá rất già, to: lông xám bạc, lưng và trán phủ mảng đá rêu, một ngà gãy, sẹo qua mắt, KHÔNG yên, không cờ, không trang sức. Nhìn từ trên vẫn khác hẳn Lợn Gai cam. Động tác cần: idle, walk, run, attack (cào đất rồi húc), hit, death.",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2",
+    "nen": "trơn một màu",
+    "goc_nhin": "sáu góc; kiểm ở góc camera gameplay từ trên xuống",
+    "dinh_dang": "PNG turnaround + .glb",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "EN-trau_lua",
+    "loai": "model 3D",
+    "hinh_moi": "Trâu rừng lửa hoang: thân đá bazan nứt đỏ, bờm than cháy, sừng to chĩa trước, đuôi lửa nhỏ, mắt đỏ, KHÔNG yên, không cờ. Động tác cần: idle, walk, run, attack (cào đất rồi húc), hit, death.",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2",
+    "nen": "trơn một màu",
+    "goc_nhin": "sáu góc; kiểm ở góc camera gameplay từ trên xuống",
+    "dinh_dang": "PNG turnaround + .glb",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P1); Mở cs/quai-trum-1/3 và heo/14_05duoi: Heo Đá Già có giáp đá trên lưng lúc đầu, vỡ giáp mới lộ yên; to hơn và có mũi tên chỉ. Trâu lửa còn nguyên yên. (mã gốc C-01)",
+  "ma_goc": "C-01"
+ },
+ {
+  "id": "AS-23",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Quái tinh anh và quái con chỉ là quái thường phóng to hoặc thu nhỏ",
+  "mo_ta": "Lợn đầu đàn (ngày 2, lợn rừng ×1.85), Bọ chúa (canh Mèo ngày 9–11, bọ pha lê ×2.2), Thằn lằn than đầu đàn (canh Vèo ngày 19–21, ×2.4), Bọ bazan khổng lồ (canh Gầm ngày 33–35, ×2.3) không thêm bộ phận hay màu nào. Khác biệt duy nhất trên màn là cỡ và thanh máu màu cam dài hơn. Thằn lằn con (×1.05 so với ×1.3), Bọ con, Thằn lằn than con cũng là bản thu nhỏ. Tê giác giáp đá là tinh anh duy nhất có model riêng.",
+  "asset_ids": [
+   "EN-boar_alpha",
+   "EN-beetle_queen",
+   "EN-raptor_chief",
+   "EN-basalt_king",
+   "EN-baby_lizard",
+   "EN-baby_beetle",
+   "EN-ember_pup",
+   "EN-hoa_gam_last",
+   "EN-hoa_gam_night"
+  ],
+  "man": [
+   "trum_40",
+   "trum_45"
+  ],
+  "bang_chung": [
+   "contact-sheets/quai-trum-2.jpg",
+   "contact-sheets/quai-trum-3.jpg",
+   "screenshots/chung/C_trum.jpg"
+  ],
+  "nguon": [
+   "data/enemies.json:184",
+   "data/enemies.json:261",
+   "data/enemies.json:405",
+   "data/enemies.json:427",
+   "scripts/turtle/tribe.gd:69",
+   "scripts/turtle/journey_screen.gd:7",
+   "scripts/world/enemy_bar.gd:20"
+  ],
+  "de_xuat": "Tô màu riêng (tint/viền sáng) cho 4 tinh anh và Hoả Gầm Tàn Lửa bằng mã.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); Mở cs/quai-trum: tinh anh là bản phóng to, nhưng đã có thanh máu cam. Đổi màu bằng mã là đủ ở mức này. Gộp luôn trùm cuối (C-10).; gộp C-10 (mã gốc C-02)",
+  "ma_goc": "C-02"
+ },
+ {
+  "id": "AS-09",
+  "muc": "P2",
+  "loai": "anim",
+  "tieu_de": "Ba trùm sau (Thạch Vương, Gùm, Hoả Gầm) dùng một động tác đánh cho mọi chiêu, cử động rất nhẹ",
+  "mo_ta": "Quét, giậm đất, gai trồi đều phát cùng clip \"Attack\"; trúng đòn và hồi sức cùng dùng \"Stagger\". 6 khung Charge, Walk của Gùm và Hoả Gầm gần như giống hệt nhau; Attack chỉ nhấc đầu nhẹ. Người chơi không đoán được chiêu qua thân trùm, chỉ dựa vào vùng báo dưới đất. Vua Sừng Đá có quét, giậm, húc khác hẳn nhau nên ba trùm sau thua trùm đầu.",
+  "asset_ids": [
+   "EN-thach_night",
+   "EN-gum_night",
+   "EN-hoa_gam_night",
+   "EN-hoa_gam_last"
+  ],
+  "man": [
+   "trum_15",
+   "trum_27",
+   "trum_40",
+   "trum_45"
+  ],
+  "bang_chung": [
+   "contact-sheets/hoat-anh-quai-1.jpg",
+   "contact-sheets/hoat-anh-quai-2.jpg",
+   "screenshots/chung/C_boss_atk.jpg"
+  ],
+  "nguon": [
+   "data/enemies.json:283",
+   "data/enemies.json:449",
+   "data/enemies.json:517",
+   "scripts/ai/boss.gd:55",
+   "scripts/ai/boss.gd:63"
+  ],
+  "de_xuat": "Thêm clip riêng cho sweep (quay cả thân hoặc vung đầu, đuôi), stomp (chồm hai chân trước rồi đập), charge (cúi sừng, chạy thấy chân), gọi gai; biên độ bằng Vua Sừng Đá. Không cần vẽ lại model.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "EN-thach_night",
+    "loai": "dải hoạt ảnh",
+    "hinh_moi": "sweep: vung đuôi chuỳ một vòng; stomp: chồm lên đập hai tay; charge: cúi gai pha lê, chạy rõ chân; gọi gai: gầm, pha lê loé.",
+    "kich_thuoc": "clip trong .glb hiện có",
+    "ty_le": "-",
+    "nen": "-",
+    "goc_nhin": "góc camera gameplay",
+    "dinh_dang": ".glb",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "EN-gum_night",
+    "loai": "dải hoạt ảnh",
+    "hinh_moi": "sweep: vung đầu ngà ngang; stomp: đứng hai chân sau rồi đổ người; charge: cào đất, cúi ngà, phi; gọi gai: dúi ngà xuống đất.",
+    "kich_thuoc": "clip trong .glb hiện có",
+    "ty_le": "-",
+    "nen": "-",
+    "goc_nhin": "góc camera gameplay",
+    "dinh_dang": ".glb",
+    "turnaround": "không"
+   },
+   {
+    "asset_id": "EN-hoa_gam_night",
+    "loai": "dải hoạt ảnh",
+    "hinh_moi": "sweep: xoay mai gai; stomp: nhảy dập; charge: cuộn đầu, gai dựng, lao; gọi gai: gai lưng xoè và phụt lửa (dùng chung cho Hoả Gầm Tàn Lửa).",
+    "kich_thuoc": "clip trong .glb hiện có",
+    "ty_le": "-",
+    "nen": "-",
+    "goc_nhin": "góc camera gameplay",
+    "dinh_dang": ".glb",
+    "turnaround": "không"
+   }
+  ],
+  "kiem": "F giữ nguyên; enemies.json clips: sweep/stomp/spikes đều trỏ 'Attack', recover trỏ 'Stagger'; boss_thach/gum/hoa_gam.glb chỉ có 6 clip, Vua Sừng Đá có đủ. (mã gốc C-03)",
+  "ma_goc": "C-03"
+ },
+ {
+  "id": "AS-24",
+  "muc": "P3",
+  "loai": "anim",
+  "tieu_de": "21 thú cưỡi chỉ có đứng và chạy: húc, mổ, quật đuôi, giậm đất đều không thấy con thú làm gì",
+  "mo_ta": "Mọi model thú chỉ có idle và run. Khi húc, mổ (Chim Mỏ Sọ), quật đuôi (Giáp Long Lửa), giậm (Ma Mút Con), nhảy vồ (Báo Đốm) thân thú vẫn chạy như thường, chỉ có tia nổ ở quái. Nét riêng của con thú đắt tiền vì vậy gần như không cảm nhận được.",
+  "asset_ids": [
+   "MT-skullbird",
+   "MT-ankylo",
+   "MT-mammoth",
+   "MT-jaguar",
+   "MT-rhino",
+   "MT-tricera",
+   "MT-lavabuffalo",
+   "MT-boar"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/hoat-anh-thu-cuoi-1.jpg",
+   "contact-sheets/thu-cuoi-3.jpg"
+  ],
+  "nguon": [
+   "scripts/actors/mounts.gd:8",
+   "scripts/actors/player.gd:170",
+   "scripts/turtle/mount_perk.gd:85"
+  ],
+  "de_xuat": "Trong mã cho thân thú chúi tới khi húc, xoay khi quật đuôi, nảy khi giậm.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); mounts chỉ có idle/run, nhưng đòn thú có hiệu ứng riêng. Cho thân chúi, xoay, nhún bằng mã là đủ. (mã gốc C-04)",
+  "ma_goc": "C-04"
+ },
+ {
+  "id": "AS-25",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "Khả năng hồi máu, khiên đỡ đòn, chạy tăng tốc của thú không có dấu hiệu duy trì",
+  "mo_ta": "Hồi máu (Kỳ Nhông, Hươu Thần Con) chỉ cộng số vào thanh máu, không có hạt hay số. Khiên Nghê Ngọc loé một vòng lúc bật rồi không còn gì cho biết đang có khiên. Ngựa Vằn Sét càng chạy càng mạnh nhưng hình không đổi. Đây là kết luận từ đọc mã, chưa có ảnh trong trận của từng con.",
+  "asset_ids": [
+   "MT-axolotl",
+   "MT-deer",
+   "MT-nghe",
+   "MT-zebra"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/thu-cuoi-3.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/mount_perk.gd:41",
+   "scripts/turtle/mount_perk.gd:43",
+   "scripts/turtle/mount_perk.gd:66",
+   "scripts/combat/health.gd:48"
+  ],
+  "de_xuat": "Thêm bằng mã: vài hạt xanh bay lên mỗi nhịp hồi; quầng khiên ngọc mỏng quanh người khi còn khiên; vệt sét ở chân tăng dần theo đà chạy. Giữ phong cách VFX 3D mịn.",
+  "chac": "thấp",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Chỉ đọc mã, chưa có ảnh trong trận; thêm bằng mã. (mã gốc C-05)",
+  "ma_goc": "C-05"
+ },
+ {
+  "id": "AS-26",
+  "muc": "P3",
+  "loai": "data",
+  "tieu_de": "Lái buôn: tranh là ông già râu bạc, ngoài làng săn lại là dân làng trẻ cầm cuốc",
+  "mo_ta": "Màn \"Lái buôn\" dùng tranh ông già râu bạc đeo bao hàng và lời xưng \"cháu\". Người đứng ở quầy ngoài đời là npc_villager_b: thanh niên tóc đen cầm cuốc, giống hệt thợ đá trong làng. Người chơi khó nhận ra đó là lái buôn. Kết luận từ mã và model; chưa có ảnh chụp quầy trong trận.",
+  "asset_ids": [
+   "NP-npc_villager_b",
+   "UI-art-trader"
+  ],
+  "man": [
+   "trader_screen"
+  ],
+  "bang_chung": [
+   "contact-sheets/tranh-chan-dung.jpg",
+   "contact-sheets/nhan-vat.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/turtle_world.gd:351",
+   "scripts/turtle/trader_screen.gd:24"
+  ],
+  "de_xuat": "Thay bằng npc_chief_guide đổi màu áo, đặt cạnh quầy hàng; chỉ dựng model mới nếu vẫn lẫn với trưởng làng.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); turtle_world.gd:351 dùng npc_villager_b, khác tranh ông già (cs/nhan-vat). Sự kiện hiếm, chưa có ảnh trong trận; thử dùng lại model già có sẵn trước. (mã gốc C-07)",
+  "ma_goc": "C-07"
+ },
+ {
+  "id": "VC-02",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Icon và khung xem cự thú xám lạnh hơn model và tranh gặp mặt",
+  "mo_ta": "Icon Ma Mút, Tê Tê, Rồng Sấm tối, xám; khung 3D ở màn Cự thú cũng ám xám. Tranh gặp mặt ấm và rực nên người chơi tưởng con khác.",
+  "asset_ids": [
+   "BE-mammoth",
+   "BE-pangolin",
+   "BE-dragon",
+   "BE-triceratops",
+   "BE-deer"
+  ],
+  "man": [
+   "d14_05_beast",
+   "d48_05_beast",
+   "d14_12_gap_cu_thu",
+   "d09_12_gap_cu_thu",
+   "d09_05_beast"
+  ],
+  "bang_chung": [
+   "screenshots/chung/C_be.jpg",
+   "screenshots/chung/C_turtle.jpg",
+   "screenshots/chung/C_gap.jpg",
+   "screenshots/ui/d09/d09_12_gap_cu_thu.jpg",
+   "screenshots/ui/d14/d14_05_beast.jpg"
+  ],
+  "nguon": [
+   "assets/ui/icons2/beast_mammoth.png"
+  ],
+  "de_xuat": "Chỉnh ánh sáng khung xem 3D ấm hơn; kết xuất lại 5 icon từ model cùng ánh sáng. Không vẽ lại tranh, không sửa model.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở model_beast cạnh icons2: icon tối và xám hơn; khung xem ở màn Cự thú là 3D sống (turtle_screen.gd _beast) nên phải chỉnh đèn, không phải do icon. Gộp A-06.; gộp A-06 (mã gốc C-08)",
+  "ma_goc": "C-08"
+ },
+ {
+  "id": "AS-10",
+  "muc": "P2",
+  "loai": "anim",
+  "tieu_de": "Hoả Gầm luôn quay lưng về camera trong trận, nhìn như cái đèn lồng",
+  "mo_ta": "Trong mọi khung đêm 40 và 45, Hoả Gầm đi về phía Lều nên quay lưng lại người chơi: chỉ thấy vòm sọc cam, không thấy mặt và ngà. Model tự nó đẹp, có đủ đầu, ngà và đuôi (xem ảnh studio).",
+  "asset_ids": [
+   "EN-hoa_gam_night",
+   "EN-hoa_gam_last"
+  ],
+  "man": [
+   "trum_40",
+   "trum_45"
+  ],
+  "bang_chung": [
+   "screenshots/chung/C_trum.jpg",
+   "screenshots/chung/model_boss_boss_hoa_gam_g.jpg",
+   "screenshots/tran/trum-45/07_nga.jpg"
+  ],
+  "nguon": [
+   "data/enemies.json:517"
+  ],
+  "de_xuat": "Không dựng lại model. Cho nó xoay mặt về Róc khi gồng chiêu, khi choáng và lúc mới vào sân. Nếu vẫn khó đọc mới nâng đầu cao hơn mép mai.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "C và F đề nghị dựng lại model vì không thấy đầu đuôi; chủ phiên mở lại render studio, model có đủ đầu, ngà, đuôi, lỗi nằm ở hướng quay trong trận nên bỏ phiếu dựng lại (mã gốc C-11)",
+  "ma_goc": "C-11"
+ },
+ {
+  "id": "AS-27",
+  "muc": "P3",
+  "loai": "anim",
+  "tieu_de": "Cự thú gọi và ăn gần như đứng yên, rõ nhất Tê Tê Pha Lê",
+  "mo_ta": "6 khung \"call\" và \"eat\" của Tê Tê gần như trùng nhau (đo phần đổi 1–2%); Ba Sừng gọi, Ma Mút ăn cũng rất nhẹ (khoảng 5%). Đây là lúc kể chuyện (ăn Đá Tim buổi sáng, gọi lúc chuông, tung tường băng) nên người chơi chỉ thấy rung màn hình và vòng tròn.",
+  "asset_ids": [
+   "BE-pangolin",
+   "BE-triceratops",
+   "BE-mammoth"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/hoat-anh-cu-thu-npc-2.jpg",
+   "contact-sheets/hoat-anh-cu-thu-npc-1.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/turtle.gd:103",
+   "scripts/turtle/beast_power.gd:49",
+   "scripts/turtle/turtle_main.gd:174"
+  ],
+  "de_xuat": "Tăng biên độ: ngẩng cao đầu khi gọi, cúi đầu sát đất khi ăn, Tê Tê dựng vảy.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Dựa trên đo khung của Agent C (cs/hoat-anh-cu-thu); là đề xuất, chưa cần dựng lại gấp. (mã gốc C-12)",
+  "ma_goc": "C-12"
+ },
+ {
+  "id": "AS-11",
+  "muc": "P2",
+  "loai": "model",
+  "tieu_de": "Bàn chế tạo, Lán gỗ và Kho cùng một mái rạ, từ trên khó phân biệt",
+  "mo_ta": "Bàn chế tạo cấp 2–5, Kho, Lán gỗ và Chòi cấp 2–5 đều chỉ thấy mái rạ cùng màu. Mái che mất bàn và đe của Bàn chế tạo; Lán gỗ không thấy gỗ, cưa hay rìu; Kho không thấy hàng hoá (trong khi icon là thùng). Trong làng các mái chồng thành một khối, chỉ phân biệt được nhờ chữ tên.",
+  "asset_ids": [
+   "BL-bench-2",
+   "BL-bench-3",
+   "BL-bench-4",
+   "BL-bench-5",
+   "BL-store-1",
+   "BL-store-2",
+   "BL-store-3",
+   "BL-store-4",
+   "BL-store-5",
+   "BL-lumber-1",
+   "BL-lumber-2",
+   "BL-lumber-3",
+   "BL-lumber-4",
+   "BL-lumber-5",
+   "BL-tower-2",
+   "BL-tower-3",
+   "BL-tower-4",
+   "BL-tower-5"
+  ],
+  "man": [
+   "d09_00_hud_lang",
+   "d14_00_hud_lang",
+   "d45_30_hud_max"
+  ],
+  "bang_chung": [
+   "contact-sheets/cong-trinh-1.jpg",
+   "screenshots/chung/D_lang1.jpg",
+   "screenshots/chung/D_max.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.bench/store/lumber/tower.models)"
+  ],
+  "de_xuat": "Bàn chế tạo: bỏ hoặc thu mái, để lộ đe và giá vũ khí. Lán gỗ: đống gỗ tròn to, gốc cắm rìu, mái nhỏ. Giữ Kho và Chòi.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "BL-bench-2",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 2, cùng bộ BL-bench-2..5] Bàn thợ lộ thiên, đe đá, giá vũ khí; mỗi cấp thêm lò nhỏ, búa lớn; mái da chỉ che góc sau",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-bench-3",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 3, cùng bộ BL-bench-2..5] Bàn thợ lộ thiên, đe đá, giá vũ khí; mỗi cấp thêm lò nhỏ, búa lớn; mái da chỉ che góc sau",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-bench-4",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 4, cùng bộ BL-bench-2..5] Bàn thợ lộ thiên, đe đá, giá vũ khí; mỗi cấp thêm lò nhỏ, búa lớn; mái da chỉ che góc sau",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-bench-5",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 5, cùng bộ BL-bench-2..5] Bàn thợ lộ thiên, đe đá, giá vũ khí; mỗi cấp thêm lò nhỏ, búa lớn; mái da chỉ che góc sau",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-lumber-1",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 1, cùng bộ BL-lumber-1..5] Bãi xẻ gỗ: chồng gỗ tròn nhìn thấy đầu vân, rìu cắm gốc, cưa; cấp cao thêm bánh cưa và chồng ván",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-lumber-2",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 2, cùng bộ BL-lumber-1..5] Bãi xẻ gỗ: chồng gỗ tròn nhìn thấy đầu vân, rìu cắm gốc, cưa; cấp cao thêm bánh cưa và chồng ván",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   },
+   {
+    "asset_id": "BL-lumber-3",
+    "loai": "model 3D",
+    "hinh_moi": "[Cấp 3, cùng bộ BL-lumber-1..5] Bãi xẻ gỗ: chồng gỗ tròn nhìn thấy đầu vân, rìu cắm gốc, cưa; cấp cao thêm bánh cưa và chồng ván",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P1); Mở cs/cong-trinh-1 và con/mammoth_1: Bàn, Kho, Lán gỗ cùng mái rạ. Có nhãn tên nên không tới P1; Chòi có chân cao, đủ khác. (mã gốc D-01)",
+  "ma_goc": "D-01"
+ },
+ {
+  "id": "AS-01",
+  "muc": "P1",
+  "loai": "model",
+  "tieu_de": "Lửa chậu than là khối vàng cứng; Bếp lửa không ra bếp",
+  "mo_ta": "Bếp lửa là chậu than dùng chung, lửa là vài khối vàng cứng, trong làng nhìn như chậu quặng vàng; ban đêm chậu thành màu xanh đậm. Cả 5 cấp cùng model. Cùng chậu này còn được đặt làm đồ trang trí cạnh nhà khác. Cấp 2 thêm một nhà Kho thu nhỏ cạnh bếp, dễ tưởng là Kho.",
+  "asset_ids": [
+   "BL-kitchen-1",
+   "BL-kitchen-2",
+   "BL-kitchen-3",
+   "BL-kitchen-4",
+   "BL-kitchen-5"
+  ],
+  "man": [
+   "d25_00_hud_lang",
+   "d45_30_hud_max",
+   "34_9dem"
+  ],
+  "bang_chung": [
+   "contact-sheets/cong-trinh-2.jpg",
+   "screenshots/chung/D_max.jpg",
+   "screenshots/chung/D_fn.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.kitchen.models, add cấp 2 env_storage_hut)",
+   "game/data/buildings.json (items.home/forge/bronze.add env_brazier)"
+  ],
+  "de_xuat": "Thay khối vàng của env_brazier bằng lửa vẽ tay đã duyệt cho mọi chỗ (mã). Riêng Bếp thêm nồi trên giá; bỏ Kho thu nhỏ ở cấp 2.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "BL-kitchen-1",
+    "loai": "model 3D",
+    "hinh_moi": "Ưu tiên cấp 1; các cấp sau thêm dần, nếu làm đủ bộ thì: C1 vòng đá và xiên thịt; C2 thêm nồi treo; C3 giá phơi cá, thịt; C4 lò đất nướng; C5 bếp lớn có mái khói nhỏ và bàn ăn. Lửa cam, có khói",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F sửa nội dung; Mở d45_00_hud_lang, cong-trinh-2, zones.gd:205-227: lửa khối vàng như cục quặng, dùng ở bếp, lửa làng, cổng, đường ra. Phần lửa sửa bằng mã với lửa vẽ tay đã duyệt. (mã gốc D-02)",
+  "ma_goc": "D-02"
+ },
+ {
+  "id": "AS-12",
+  "muc": "P2",
+  "loai": "data",
+  "tieu_de": "Chuồng thú nhốt quái địch (bọ pha lê, dơi) và lấn sang hình Đài pha lê",
+  "mo_ta": "Cấp 4 thêm bọ pha lê, cấp 5 thêm dơi hang, đều là model quái địch. Ban đêm khi quái tấn công làng, người chơi dễ tưởng quái đã lọt vào. Thú bên trong dồn đống, không nhận ra con nào.",
+  "asset_ids": [
+   "BL-pen-4",
+   "BL-pen-5"
+  ],
+  "man": [
+   "d45_30_hud_max",
+   "34_9dem"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_fn.jpg",
+   "contact-sheets/cong-trinh-1.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.pen.add: enemy_crystal_beetle, enemy_cave_bat)"
+  ],
+  "de_xuat": "Đổi sang thú nuôi/thú cưỡi (pet_*, mount_*) và giảm số con cho còn thấy từng con.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P1); buildings.json pen.add có enemy_crystal_beetle, enemy_cave_bat. Quái đêm vào từ cổng nên ít nhầm; đổi gán là xong. (mã gốc D-03)",
+  "ma_goc": "D-03"
+ },
+ {
+  "id": "AS-13",
+  "muc": "P2",
+  "loai": "data",
+  "tieu_de": "Cấp 5 của nhiều nhà đặt thêm bản sao Đài pha lê và các đạo cụ chung",
+  "mo_ta": "Lều dân, Chuồng, Lán gỗ, Mỏ đá cấp 5 đều thêm env_ley_pillar, chính là model của Đài pha lê. Làng cấp cao có nhiều 'đài giả'. Nâng cấp chủ yếu là rải thêm thạch anh tím, cây pha lê, bia đá, chậu than giống nhau nên các nhà càng giống nhau, dáng nhà không đổi.",
+  "asset_ids": [
+   "BL-home-5",
+   "BL-pen-5",
+   "BL-lumber-4",
+   "BL-lumber-5",
+   "BL-quarry-4",
+   "BL-quarry-5",
+   "BL-forge-5",
+   "BL-brick-5",
+   "BL-bronze-4",
+   "BL-bronze-5"
+  ],
+  "man": [
+   "d45_30_hud_max",
+   "d48_00_hud_lang"
+  ],
+  "bang_chung": [
+   "contact-sheets/cong-trinh-1.jpg",
+   "contact-sheets/cong-trinh-2.jpg",
+   "screenshots/chung/D_max.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.*.add)",
+   "game/scripts/turtle/zones.gd:17-23"
+  ],
+  "de_xuat": "Bỏ env_ley_pillar khỏi các nhà khác; đạo cụ thêm theo đúng nghề bằng model env có sẵn.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P1); buildings.json: home/pen/lumber/quarry cấp 5 thêm env_ley_pillar (model Đài pha lê); lò rèn/gạch/đồng dùng monolith. Sửa dữ liệu, không vẽ. (mã gốc D-04)",
+  "ma_goc": "D-04"
+ },
+ {
+  "id": "AS-28",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Nhiều nhà giữ nguyên một dáng qua các cấp",
+  "mo_ta": "Lều dân, Chuồng, Bếp, Đài, Lò rèn, Lò gạch, Tháp đồng, Tượng Tim dùng một model cho cả 5 cấp; Lán gỗ và Mỏ đá cấp 3, 4, 5 cùng model. Ở cỡ trong làng, khác biệt giữa cấp 1 và 3 (phóng nhẹ, thêm vật nhỏ) rất khó thấy.",
+  "asset_ids": [
+   "BL-lumber-3",
+   "BL-lumber-4",
+   "BL-lumber-5",
+   "BL-quarry-3",
+   "BL-quarry-4",
+   "BL-quarry-5",
+   "BL-home-1",
+   "BL-home-2",
+   "BL-home-3",
+   "BL-home-4",
+   "BL-home-5",
+   "BL-spire-1",
+   "BL-spire-2",
+   "BL-spire-3",
+   "BL-spire-4",
+   "BL-spire-5",
+   "BL-forge-1",
+   "BL-forge-2",
+   "BL-forge-3",
+   "BL-forge-4",
+   "BL-forge-5",
+   "BL-brick-1",
+   "BL-brick-2",
+   "BL-brick-3",
+   "BL-brick-4",
+   "BL-brick-5",
+   "BL-bronze-1",
+   "BL-bronze-2",
+   "BL-bronze-3",
+   "BL-bronze-4",
+   "BL-bronze-5",
+   "BL-heart-1",
+   "BL-heart-2",
+   "BL-heart-3",
+   "BL-heart-4",
+   "BL-heart-5"
+  ],
+  "man": [
+   "d40_02_village"
+  ],
+  "bang_chung": [
+   "contact-sheets/cong-trinh-1.jpg",
+   "contact-sheets/cong-trinh-2.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (models)",
+   "game/scripts/turtle/zones.gd:16"
+  ],
+  "de_xuat": "Ưu tiên ba mốc dáng (cấp 1, 3, 5) đổi chiều cao và bóng hình, thay cho rải đạo cụ.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); buildings.json xác nhận một model cho nhiều cấp, nhưng đã có phóng to và đạo cụ theo cấp. Đề xuất dài hạn, chưa cần dựng lại. (mã gốc D-05)",
+  "ma_goc": "D-05"
+ },
+ {
+  "id": "AS-14",
+  "muc": "P2",
+  "loai": "model",
+  "tieu_de": "Lều dân trùng model với Lều trưởng",
+  "mo_ta": "Lều dân là Lều trưởng thu nhỏ (cùng env_chief_tent, kể cả lều phụ cấp 3–4). Trong làng hai thứ giống hệt, chỉ khác cỡ và chữ tên, không đoán được đâu là chỗ nói chuyện với trưởng làng, đâu là nhà cho dân.",
+  "asset_ids": [
+   "BL-home-1",
+   "BL-home-2",
+   "BL-home-3",
+   "BL-home-4",
+   "BL-home-5"
+  ],
+  "man": [
+   "d14_00_hud_lang",
+   "d40_00_hud_lang"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_lang2.jpg",
+   "contact-sheets/cong-trinh-1.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.home.models)",
+   "game/scripts/turtle/zones.gd:221"
+  ],
+  "de_xuat": "Làm lều dân riêng: lều da thú thấp, cửa mở, đồ sinh hoạt, không sừng không cờ.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "BL-home-1",
+    "loai": "model 3D",
+    "hinh_moi": "C1 một lều da thấp; C3 cụm hai lều khác hình và dây phơi; C5 nhà sàn nhỏ mái da có đèn",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P1); buildings.json home dùng env_chief_tent cả 5 cấp; có nhãn tên nên không chặn chơi. (mã gốc D-06)",
+  "ma_goc": "D-06"
+ },
+ {
+  "id": "AS-15",
+  "muc": "P2",
+  "loai": "model",
+  "tieu_de": "Hàng rào cấp 5 nhìn như thùng xanh cắm pha lê, đứt phong cách với cấp 1–4",
+  "mo_ta": "Cấp 1–4 là cọc gỗ, cấp 5 thành khối gạch hộp. Trong trận (nhất là đêm) nó ngả xanh đậm, pha lê tím đều tăm tắp, nhìn như bồn hoa hoặc thùng, không giống tường chắn có gai đâm lại như mô tả.",
+  "asset_ids": [
+   "BL-fence-5"
+  ],
+  "man": [
+   "25_9dem",
+   "34_9dem",
+   "d40_00_hud_dem"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_fn.jpg",
+   "screenshots/chung/D_san_dem.jpg",
+   "contact-sheets/cong-trinh-1.jpg"
+  ],
+  "nguon": [
+   "game/data/buildings.json (items.fence: 'gai đâm lại')"
+  ],
+  "de_xuat": "Giữ khung cọc gỗ, thêm chân đá và gai xương/đá chĩa ra ngoài phía quái; pha lê chỉ điểm vài chỗ.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "BL-fence-5",
+    "loai": "model 3D",
+    "hinh_moi": "Tường cọc gỗ to bọc chân đá, hàng gai nhọn chĩa ra ngoài, dây buộc, 2 tinh thể nhỏ; mảnh thẳng ghép được",
+    "kich_thuoc": "turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2 (tờ turnaround)",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trong làng",
+    "dinh_dang": ".glb kèm tờ PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F sửa (mức ban đầu P1); Mở cong-trinh-1 và h2 (d40/d45 đêm): rào cấp 5 thành khối hộp xanh, đứt kiểu với cọc gỗ 1–4. (mã gốc D-07)",
+  "ma_goc": "D-07"
+ },
+ {
+  "id": "UI-10",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Làng cấp cao chật: mái, đạo cụ và nhãn 'Cấp 5' đè nhau",
+  "mo_ta": "Từ ngày 25, nhà, đạo cụ, cây pha lê và nhãn tên chồng lên nhau (Bàn chế tạo, Chòi, Lán gỗ thành một đống; chữ đè chữ). Lưng hẹp (Tê Tê) còn dồn hơn.",
+  "asset_ids": [],
+  "man": [
+   "d25_00_hud_lang",
+   "d45_30_hud_max",
+   "d48_00_hud_lang",
+   "d45_00_hud_lang",
+   "d40_00_hud_lang"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_lang2.jpg",
+   "screenshots/chung/D_max.jpg",
+   "screenshots/ui/d45/d45_00_hud_lang.jpg",
+   "screenshots/ui/d40/d40_00_hud_lang.jpg"
+  ],
+  "nguon": [
+   "game/scripts/turtle/turtle_world.gd:434-445",
+   "game/data/buildings.json (grow, add)"
+  ],
+  "de_xuat": "Chỉ hiện nhãn khi hero đứng gần hoặc nhà nâng được; bớt đạo cụ thêm và cây pha lê.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở d40/d45/d48_00_hud_lang: nhãn và mái chồng nhau. Gộp A-12.; gộp A-12 (mã gốc D-08)",
+  "ma_goc": "D-08"
+ },
+ {
+  "id": "AS-29",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "Hàng rào bị phá thì biến mất, nhà hỏng chỉ nghiêng và xám",
+  "mo_ta": "Rào hỏng không dựng gì, không cọc gãy hay đổ nát (đọc mã, chưa có ảnh). Nhà hỏng nhuộm đỏ, nghiêng và có chữ Hỏng nên đọc được, nhưng không khói, không mảnh vỡ.",
+  "asset_ids": [
+   "BL-fence-1",
+   "BL-fence-2",
+   "BL-fence-3",
+   "BL-fence-4",
+   "BL-fence-5"
+  ],
+  "man": [],
+  "bang_chung": [
+   "contact-sheets/cong-trinh-1.jpg",
+   "screenshots/tran/lang/78_hong.jpg"
+  ],
+  "nguon": [
+   "game/scripts/turtle/turtle_world.gd:515-516",
+   "game/scripts/turtle/turtle_world.gd:526-528"
+  ],
+  "de_xuat": "Rào hỏng: giữ model cấp 1 nghiêng, xám bằng mã; nhà hỏng thêm khói.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa (mức ban đầu P2); turtle_world.gd _build: rào hỏng không dựng gì; nhà hỏng nghiêng xám (d09_20_nha_hong đọc được). Rào gãy có thể làm bằng cách nghiêng model cũ bằng mã. (mã gốc D-09)",
+  "ma_goc": "D-09"
+ },
+ {
+  "id": "VC-01",
+  "muc": "P1",
+  "loai": "icon",
+  "tieu_de": "Tảng đá khai thác trong rừng săn nhìn như khối kính mờ, khác hẳn icon đá",
+  "mo_ta": "Đá khai thác trông nhạt, trong mờ, thấy cả đường mặt bên trong, vài chấm vàng; giống băng hay nhựa hơn đá. Icon nổi trên đầu lại là đống đá nâu có hoa văn, nhìn như hai vật khác nhau.",
+  "asset_ids": [
+   "EV3-env_chop_rock"
+  ],
+  "man": [
+   "25_2o_b",
+   "30_3xong",
+   "41_3dat"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_rock.jpg",
+   "screenshots/tran/dat-san/25_2o_b.jpg",
+   "contact-sheets/moi-truong.jpg"
+  ],
+  "nguon": [
+   "game/scripts/turtle/harvest.gd:28-36"
+  ],
+  "de_xuat": "Giảm LIT và viền nắng cho đá (harvest.gd) để đá đặc, đậm như model gốc. Không vẽ lại.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở chung/D_rock và harvest.gd:28-40: đá trong trận như kính mờ; model gốc đẹp, lỗi do tô sáng LIT/viền nắng. Chỉ sửa mã. (mã gốc D-10)",
+  "ma_goc": "D-10"
+ },
+ {
+  "id": "VC-03",
+  "muc": "P2",
+  "loai": "tham_my",
+  "tieu_de": "Đất săn là mảng phẳng rộng, vệt ô vuông và vạch lặp, ít vật",
+  "mo_ta": "Nhiều khung hình gần như chỉ có một màu đất, đốm hình chữ thập/ô vuông và vạch mưa lặp đều; không đá, cỏ, vết nứt nhỏ nên trông như chưa làm xong, nhất là Đồng Tro, Tim Núi Lửa, Hang.",
+  "asset_ids": [],
+  "man": [
+   "25_2o",
+   "18_2troi",
+   "12_1xuong",
+   "34_1xuong",
+   "14_1xuong",
+   "38_1xuong"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_z1.jpg",
+   "screenshots/chung/D_san_xuong.jpg",
+   "screenshots/chung/D_z2.jpg",
+   "screenshots/chung/D_mid1.jpg",
+   "screenshots/chung/D_hudsan.jpg"
+  ],
+  "nguon": [
+   "game/assets/shaders/rua_ground.gdshader",
+   "game/data/turtle.json (themes)"
+  ],
+  "de_xuat": "Làm mềm đốm nền trong rua_ground.gdshader; rải dày cỏ, sỏi, xương, thân cháy, tinh thể (model env có sẵn) theo từng vùng.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở d09–d45_00_hud_san: đất một màu, đốm vuông lặp. Sửa shader và rải đạo cụ có sẵn. Gộp D-12.; gộp D-12 (mã gốc D-11)",
+  "ma_goc": "D-11"
+ },
+ {
+  "id": "VC-04",
+  "muc": "P2",
+  "loai": "icon",
+  "tieu_de": "Vách và bậc đất là dải sọc kéo dài, nhìn như tấm ván hoặc lốp",
+  "mo_ta": "Vách hai bên lối đi là các dải sọc song song đều, không đá, không mặt gãy; lặp ở Khe Dơi, dốc than, Giếng Đá, Hầm.",
+  "asset_ids": [],
+  "man": [
+   "9_2nghe",
+   "18_3chay",
+   "25_2xong"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_z2.jpg",
+   "screenshots/chung/D_z5.jpg",
+   "screenshots/chung/D_z4.jpg"
+  ],
+  "nguon": [
+   "game/scripts/b4x/terrain.gd"
+  ],
+  "de_xuat": "Texture vách có khối đá xếp lớp lệch, mép trên gồ ghề; xen đá tảng phá đường thẳng.",
+  "chac": "vừa",
+  "tao_lai": [
+   {
+    "asset_id": "NEW-cliff_texture",
+    "loai": "texture",
+    "hinh_moi": "Vách đá xếp khối vẽ tay, lặp liền mạch, 3 màu (rừng, tro, hang)",
+    "kich_thuoc": "1024×512",
+    "ty_le": "2:1",
+    "nen": "đặc",
+    "goc_nhin": "thẳng mặt vách",
+    "dinh_dang": "PNG",
+    "turnaround": "không",
+    "ten": "Texture vách đá và bậc đất",
+    "cong_dung": "Phủ vách cao, bậc đất, mép vùng săn trong terrain.gd"
+   }
+  ],
+  "kiem": "F giữ nguyên; Mở chung/D_z2 và heo/14_05duoi: vách là dải sọc như ván. terrain.gd; cần một texture vách lát lặp. (mã gốc D-13)",
+  "ma_goc": "D-13"
+ },
+ {
+  "id": "VC-05",
+  "muc": "P2",
+  "loai": "tham_my",
+  "tieu_de": "Đêm và làng cấp cao: tím và xanh đậm át hết",
+  "mo_ta": "Đêm, đá và vật tối ngả xanh navy đặc (chuồng, lò, rào thành mảng tối khó nhận). Cộng pha lê, cây pha lê tím rải khắp và trùm đêm tím, màn hình chuyển thành một khối tím, mắt khó tách quái với công trình.",
+  "asset_ids": [
+   "EV3-env_crystal_tree",
+   "EV3-env_quartz",
+   "EN-gum_night"
+  ],
+  "man": [
+   "41_9dem",
+   "44_9dem",
+   "trum_15",
+   "trum_40",
+   "trum_27"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_san_dem.jpg",
+   "screenshots/chung/D_t1.jpg",
+   "screenshots/chung/D_fn.jpg",
+   "screenshots/chung/C_gum.jpg",
+   "screenshots/chung/C_ava.jpg"
+  ],
+  "nguon": [
+   "game/scripts/turtle/day_cycle.gd",
+   "game/data/buildings.json (add env_quartz/env_crystal_tree)"
+  ],
+  "de_xuat": "Nâng ánh sáng phụ ban đêm, bớt xanh; viền sáng riêng cho trùm; bớt pha lê tím trong làng.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F sửa nội dung; Mở h2 đêm và chung/C_gum: đêm tím xanh, Gùm chìm vào rào và vảy. Chỉnh đèn bằng mã. Gộp C-09.; gộp C-09 (mã gốc D-14)",
+  "ma_goc": "D-14"
+ },
+ {
+  "id": "VC-06",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Sương lạnh ngày đầu đọc như nước ngập làng",
+  "mo_ta": "Ngày 1–3 viền làng và nhà phủ mảng trắng xanh có gân loé giống mặt nước, làm mờ nhà và mép lưng rùa. Mã cho biết đây là sương bám trên Cụ Rùa.",
+  "asset_ids": [],
+  "man": [
+   "d01_00_hud_lang",
+   "3_0lang",
+   "3_9dem"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_w.jpg"
+  ],
+  "nguon": [
+   "game/scripts/b4x/beast_mood.gd:106",
+   "game/assets/shaders/frost.gdshader"
+  ],
+  "de_xuat": "Đổi sang tinh thể băng/hạt sương trắng đặc ở mép mai, không phủ lên nền làng; thêm bông tuyết hoặc hơi lạnh để đọc ra là lạnh.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở chung/D_w: sương giá ngày 1–4 trông như nước ngập. Sửa shader. (mã gốc D-15)",
+  "ma_goc": "D-15"
+ },
+ {
+  "id": "VC-13",
+  "muc": "P3",
+  "loai": "model",
+  "tieu_de": "Cổng pha lê nhìn từ trên giống chồng thùng, che người",
+  "mo_ta": "Ở chặng đi cùng Mèo, vật lớn nhìn như vài thùng gỗ/đá xếp chồng, không rõ là cổng, hero bị lẫn vào.",
+  "asset_ids": [
+   "EV3-env_crystal_arch"
+  ],
+  "man": [
+   "12_2dua"
+  ],
+  "bang_chung": [
+   "screenshots/chung/D_z2.jpg"
+  ],
+  "nguon": [
+   "game/scripts/turtle/zones.gd"
+  ],
+  "de_xuat": "Kiểm lại vật và góc đặt; nếu là cổng thì xoay để thấy lỗ vòm, hoặc làm mờ khi che hero.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở chung/D_z2: cổng pha lê như chồng thùng che hero. Làm mờ khi che hoặc xoay bằng mã. (mã gốc D-16)",
+  "ma_goc": "D-16"
+ },
+ {
+  "id": "VC-07",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Bậc 4 \"Giật lan 3 con\": Lao, Ống thổi đánh đàn đứng sát thì không thấy sét nào",
+  "mo_ta": "Ná, Cung, Nỏ bậc 4 có tia sét rõ. Lao và Ống thổi bậc 4 chỉ ra bụi be hoặc khói xanh, y như bậc thường (Boomerang chỉ có vài vạch mảnh). Mã: sét chỉ nhảy sang con CHƯA trúng; đòn vùng đã trúng hết cả đám nên không còn con để nhảy. Người chơi mua bậc sét mà không thấy sét, cũng không được thêm sát thương lan.",
+  "asset_ids": [
+   "WP-spear-4",
+   "WP-blow-4"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_t4.jpg",
+   "screenshots/chung/vk_96_spear_4_b.jpg",
+   "screenshots/chung/vk_96_blow_4_c.jpg",
+   "screenshots/chung/vk_96_sling_4_b.jpg"
+  ],
+  "nguon": [
+   "scripts/combat/projectile.gd:206",
+   "scripts/combat/projectile.gd:303"
+  ],
+  "de_xuat": "Với đòn vùng: cho sét giật cả con đã trúng (ít nhất phần hình, dùng FxElem.set_ sẵn có nối con giữa ra 3 con). Có cộng sát thương lan hay không là quyết định cân bằng, cần chủ dự án chốt.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_t4: Ná/Cung/Nỏ có sét, Lao/Ống thổi không; projectile.gd:206 chỉ nhảy sang con chưa trúng. Chỉ khi đàn đứng sát. (mã gốc E-01)",
+  "ma_goc": "E-01"
+ },
+ {
+  "id": "VC-08",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Ống thổi 8 bậc gần như cùng một đám khói xanh, không đọc ra nguyên tố",
+  "mo_ta": "Bậc 1, 4, 7, 8 giống hệt nhau: khói xanh non và cả đàn quái bị nhuộm xanh. Bậc 3 (băng) chỉ đổi màu thân quái sang xanh dương, bậc 5 và 6 (lửa) nhuộm nâu hồng và có icon cháy, nhưng hình chính vẫn là khói xanh. Khói đặc, sáng nhất màn, phủ giữa đàn; đất nóng bậc 6 bị khói che.",
+  "asset_ids": [
+   "WP-blow-3",
+   "WP-blow-4",
+   "WP-blow-5",
+   "WP-blow-6",
+   "WP-blow-7",
+   "WP-blow-8"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_blow.jpg",
+   "screenshots/chung/E_vk_blow.jpg"
+  ],
+  "nguon": [
+   "data/weapons.json:1026",
+   "data/weapons.json:1048",
+   "scripts/combat/projectile.gd:197"
+  ],
+  "de_xuat": "Giữ hiệu ứng đã duyệt làm nền; ở bậc 3–6 thêm hình nguyên tố sẵn có (FxElem.bang, sét, lửa) tại điểm trúng, bớt độ sáng và độ đục của khói, bớt độ nhuộm xanh trên thân quái.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_blow: mọi bậc vẫn là khói xanh; thêm lớp nguyên tố có sẵn. (mã gốc E-02)",
+  "ma_goc": "E-02"
+ },
+ {
+  "id": "VC-09",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Chớp hình sao phẳng, to, mép cứng che đầu hero và quái",
+  "mo_ta": "Kỹ năng Loạt tên xuyên: ngôi sao 8 cánh trắng viền cam to gần bằng hero, đè lên đầu hero nhiều khung liền mỗi lượt bắn. Cú Sỏi khổng lồ cũng rải sao phẳng lên từng con. Chuẩn chiến đấu đã chốt cấm \"sao phẳng\" (VFX_COMBAT_3D_MIN mục 1), nên đây là chỗ còn sót chứ không phải mở lại hướng đã duyệt.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_hero.jpg",
+   "screenshots/chung/kn_97_xbow_5_3.jpg",
+   "screenshots/chung/E_z_boul.jpg"
+  ],
+  "nguon": [
+   "scripts/combat/skill_fx.gd:138",
+   "scripts/combat/skill_fx.gd:222"
+  ],
+  "de_xuat": "Tìm đúng lớp sinh sao (loé ở miệng bắn hoặc điểm trúng), thay bằng loé mềm; dời loé miệng bắn ra trước hero, cỡ còn khoảng một nửa.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_hero: sao 8 cánh phẳng viền cam đè đầu hero. (mã gốc E-03)",
+  "ma_goc": "E-03"
+ },
+ {
+  "id": "VC-10",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Vẫn còn vòng kẻ khép kín: đĩa băng hai viền trắng, bong bóng độc viền trắng, vòng cam mưa tên",
+  "mo_ta": "Sau đòn băng của Lao và Boomerang xuất hiện một đĩa xanh trong suốt có hai đường viền trắng mảnh, phủ nửa đàn và che trước mặt hero, trông như khiên/bong bóng. Kỹ năng Ba hơi độc có bong bóng xanh viền trắng tròn ngay đầu hero. Vùng Mưa tên là một vòng cam liền nét. Chủ dự án đã chê vòng kẻ nhiều lần (F54).",
+  "asset_ids": [
+   "WP-spear-3",
+   "WP-rang-3"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_disc.jpg",
+   "screenshots/chung/vk_96_spear_4_a.jpg",
+   "screenshots/chung/vk_96_rang_4_a.jpg",
+   "screenshots/chung/E_z_hero.jpg",
+   "screenshots/chung/E_z_rain2.jpg"
+  ],
+  "nguon": [
+   "scripts/b4x/fx_elem.gd:32",
+   "scripts/combat/skill_fx.gd:289",
+   "scripts/combat/skill_fx.gd:54"
+  ],
+  "de_xuat": "Bật từng lớp trong phòng thử để tìm lớp vẽ đường viền (chưa xác định được từ mã), thay bằng mép loang mềm hoặc đứt mảng.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_disc, z_hero: đĩa băng hai viền trắng và bong bóng viền trắng. (mã gốc E-04)",
+  "ma_goc": "E-04"
+ },
+ {
+  "id": "VC-11",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Kỹ năng đánh liên tục làm cả đàn quái chớp trắng toát, mất hình",
+  "mo_ta": "Mưa tên, Vòng xoáy boomerang, Rừng lao, Sỏi khổng lồ: nhiều khung cả đàn thành bóng trắng kem phẳng, không còn thấy vảy, đầu, đuôi; nhấp nháy lặp lại suốt kỹ năng, trông như thiếu texture và mỏi mắt. Mã chớp trúng đòn đặt mạnh 0,55 cho mọi lần trúng.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_rain.jpg",
+   "screenshots/chung/E_kn_rang.jpg",
+   "screenshots/chung/kn_97_sling_5_6.jpg",
+   "screenshots/chung/kn_97_bow_5_22.jpg"
+  ],
+  "nguon": [
+   "scripts/ai/enemy.gd:250",
+   "scripts/ai/enemy.gd:254",
+   "scripts/ai/enemy.gd:450"
+  ],
+  "de_xuat": "Giảm còn khoảng 0,3 và không chớp lại trong 0,25 giây cho sát thương nhịp liên tục; chỉ đòn đầu và chí mạng chớp mạnh.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_rain: cả đàn thành bóng trắng phẳng. (mã gốc E-05)",
+  "ma_goc": "E-05"
+ },
+ {
+  "id": "UI-11",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Số sát thương, dấu \"!\" và icon trạng thái chồng lên nhau, đọc không ra",
+  "mo_ta": "Trúng nhiều lần thì các số đè khít lên nhau (74 trên 74, 156 trên 156, \"353!\" trên \"576!\"), dấu \"!\" vàng to cắt ngang con số, thêm icon cháy và thanh máu cùng một chỗ. Đàn đông thì phía trên quái là một mảng chữ che hình trúng đòn.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_ico.jpg",
+   "screenshots/chung/E_z_jav.jpg",
+   "screenshots/chung/E_z_rain2.jpg",
+   "screenshots/chung/trum_40_05_nga.jpg"
+  ],
+  "nguon": [
+   "scripts/world/vfx.gd:310",
+   "scripts/world/vfx.gd:318",
+   "scripts/world/enemy_bar.gd:23"
+  ],
+  "de_xuat": "Cộng dồn số của cùng một con trong 0,3 giây (hoặc xếp lệch tầng), dấu \"!\" đặt cao hơn số hoặc ẩn khi đang hiện số.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_ico và trum_40/05: số đè nhau, '!' cắt số. (mã gốc E-06)",
+  "ma_goc": "E-06"
+ },
+ {
+  "id": "AS-30",
+  "muc": "P3",
+  "loai": "icon",
+  "tieu_de": "Icon \"đang cháy\" trên đầu quái là hình bếp lửa có đá kê",
+  "mo_ta": "Trạng thái cháy dùng icon fire.png: ngọn lửa trên đống đá và củi. Ở cỡ 20 px trông như mỗi con đội một đống lửa trại, dễ hiểu là vật phẩm hay công trình.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_ico.jpg",
+   "screenshots/chung/E_fireicon.jpg"
+  ],
+  "nguon": [
+   "scripts/world/enemy_bar.gd:22",
+   "scripts/world/enemy_bar.gd:23"
+  ],
+  "de_xuat": "Tạo st_burn.png bằng cách cắt phần ngọn lửa của fire.png, thêm viền tối.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_ico: icon cháy là bếp lửa có đá. Cắt riêng ngọn lửa từ fire.png là đủ, không cần vẽ mới. (mã gốc E-07)",
+  "ma_goc": "E-07"
+ },
+ {
+  "id": "AS-16",
+  "muc": "P2",
+  "loai": "model",
+  "tieu_de": "Mũi tên Cung Phượng Tro trông như cây đuốc, \"Mưa tên\" đọc thành mưa đuốc",
+  "mo_ta": "Đạn bậc 5 có thân to ngắn, đầu là cụm lửa lớn, đuôi cũng là cụm lửa: không có mũi nhọn, không có lông đuôi. Khi kỹ năng Mưa tên phóng to và bắn hàng loạt, người chơi thấy đuốc/ly lửa bay chứ không phải tên.",
+  "asset_ids": [
+   "PR-bow-5"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_pr.jpg",
+   "screenshots/chung/E_z_rain2.jpg",
+   "screenshots/chung/kn_97_bow_5_3.jpg"
+  ],
+  "nguon": [
+   "data/weapons.json (fam.bow.tiers[4].shot)",
+   "scripts/combat/skill_fx.gd:52"
+  ],
+  "de_xuat": "Vẽ lại đạn: thân mảnh dài, mũi nhọn rõ, lông đuôi; lửa chỉ ôm đầu mũi.",
+  "chac": "cao",
+  "tao_lai": [
+   {
+    "asset_id": "PR-bow-5",
+    "loai": "model 3D",
+    "hinh_moi": "Mũi tên thân mảnh (dài gấp 8 lần đường kính), đầu đá lửa nhọn có ngọn lửa nhỏ liếm về sau, đuôi ba lông vũ đỏ cam xẻ rõ; giữ hoa văn thoi và vòng ngọc",
+    "kich_thuoc": "tờ turnaround 1536×1024 lưới 3×2, xuất .glb",
+    "ty_le": "3:2",
+    "nen": "trơn trung tính",
+    "goc_nhin": "chéo từ trên như camera trận",
+    "dinh_dang": ".glb kèm PNG",
+    "turnaround": "sáu góc (trước, 3/4 trước, bên, 3/4 sau, sau, trên)"
+   }
+  ],
+  "kiem": "F giữ nguyên; Mở pr, z_rain2: đạn Cung Phượng Tro có lửa hai đầu, đọc thành đuốc. (mã gốc E-08)",
+  "ma_goc": "E-08"
+ },
+ {
+  "id": "VC-12",
+  "muc": "P2",
+  "loai": "vfx",
+  "tieu_de": "Đêm trùm: đám khói xám trắng to phủ kín trùm",
+  "mo_ta": "Đêm 40 và 45, sau cú nổ lửa là một đám khói/bụi xám trắng rộng hơn thân trùm, che gần hết Hoả Gầm trong ít nhất hai khung chụp liền nhau; không thấy trùm đang làm gì, quay hướng nào. Màu trắng sữa cũng lạc với bụi đất nâu ở nơi khác.",
+  "asset_ids": [
+   "EN-hoa_gam_night",
+   "EN-hoa_gam_last"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/trum_40_05_nga.jpg",
+   "screenshots/chung/trum_40_06_nga.jpg",
+   "screenshots/chung/trum_45_05_nga.jpg",
+   "screenshots/chung/trum_45_06_nga.jpg"
+  ],
+  "nguon": [
+   "scripts/b4x/fx_strike.gd",
+   "scripts/b4x/fx_fine.gd"
+  ],
+  "de_xuat": "Bụi chỉ ở mép (luật đã có: giữa vùng để trống, đục tối đa 0,35), nhuộm màu đất, đời ngắn hơn khi trúng trùm cỡ lớn.",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở trum_40/05-06, trum_45/05-06: khói trắng che gần hết trùm. (mã gốc E-09)",
+  "ma_goc": "E-09"
+ },
+ {
+  "id": "VC-14",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "Trận ở tổ lửa: hero chìm trong đám lửa, mảnh vụn, số",
+  "mo_ta": "Ngày 25 và 30, quanh hero là lửa, mảnh vỡ, đồ rơi, quái cam và số cùng một dải màu cam nâu; không tìm ra hero trong một cái nhìn.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/tran/dat-san/25_2o.jpg",
+   "screenshots/tran/dat-san/30_2o.jpg"
+  ],
+  "nguon": [
+   "docs/b4x/vfx/kho/VFX_COMBAT_3D_MIN.md mục 3"
+  ],
+  "de_xuat": "Thêm viền sáng hoặc vầng tối mềm quanh hero khi có nhiều hiệu ứng; đồ rơi bay vào người thì nhỏ và mờ hơn.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở san/25_2o, 30_2o: hero lẫn trong đám lửa cam. (mã gốc E-10)",
+  "ma_goc": "E-10"
+ },
+ {
+  "id": "VC-15",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "Cây/bụi làm mờ quanh hero hiện thành ô lưới chấm",
+  "mo_ta": "Ngày 44, quanh hero có một mảng xanh lấm tấm đều như lưới (kiểu trong suốt bằng chấm), mép vuông, trông như lỗi hiển thị và che nửa người.",
+  "asset_ids": [],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_sq.jpg",
+   "screenshots/tran/dat-san/44_4da.jpg"
+  ],
+  "nguon": [
+   "scripts/turtle/harvest.gd:30"
+  ],
+  "de_xuat": "Kiểm cách làm mờ tán cây; dùng alpha mờ đều hoặc chấm mịn hơn.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở san/44_4da: mảng lưới chấm quanh hero do tán cây mờ kiểu chấm. (mã gốc E-11)",
+  "ma_goc": "E-11"
+ },
+ {
+  "id": "VC-16",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "\"Đất nóng\" bậc 6 trông như cái hố đất",
+  "mo_ta": "Vũng để lại là mảng nâu sẫm phẳng, viền cam, chấm tròn đều: không có than hồng, lửa nhỏ hay khói, nhìn như hố hoặc bùn nên không hiểu là còn đốt quái.",
+  "asset_ids": [
+   "WP-spear-6",
+   "WP-sling-6",
+   "WP-bow-6",
+   "WP-xbow-6"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/E_z_t6.jpg",
+   "screenshots/chung/vk_96_spear_7_a.jpg"
+  ],
+  "nguon": [
+   "scripts/combat/cloud.gd:33",
+   "data/weapons.json (gas burn)"
+  ],
+  "de_xuat": "Thêm vết nứt hắt cam nhấp nháy và vài tàn lửa bay lên trong vùng, giữ mép loang.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở z_t6: vùng đất nóng như cái hố. (mã gốc E-12)",
+  "ma_goc": "E-12"
+ },
+ {
+  "id": "VC-17",
+  "muc": "P3",
+  "loai": "vfx",
+  "tieu_de": "Vùng báo đòn của trùm ban đêm mờ hoặc lẫn màu lửa của ta",
+  "mo_ta": "Gùm đêm 27: cung đỏ báo đòn rất mảnh, nhạt trên nền tím. Hoả Gầm đêm 40: đường báo là vệt nứt dung nham cam, cùng màu hiệu ứng lửa của người chơi nên khi nổ thì không tách được đâu là vùng nguy hiểm. Mỗi trường hợp mới thấy ở ảnh tĩnh.",
+  "asset_ids": [
+   "EN-gum_night",
+   "EN-hoa_gam_night"
+  ],
+  "man": [],
+  "bang_chung": [
+   "screenshots/chung/trum_27_06_nga.jpg",
+   "screenshots/chung/trum_40_02_vac.jpg"
+  ],
+  "nguon": [
+   "scripts/world/telegraph.gd"
+  ],
+  "de_xuat": "Quay chuỗi khung lúc trùm gồng để kiểm; nếu đúng thì giữ đỏ, tăng độ đậm ban đêm và thêm viền tối.",
+  "chac": "thấp",
+  "tao_lai": [],
+  "kiem": "F giữ nguyên; Mở trum_27/06, trum_40/02: cung đỏ nhạt trên nền tím; chỉ ảnh tĩnh. (mã gốc E-13)",
+  "ma_goc": "E-13"
+ },
+ {
+  "id": "UI-12",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Hai ô 'gỗ 60 / đá 60' hiện trong popup không liên quan",
+  "mo_ta": "Lên cấp, Gùm xin ở lại, Ổ quái con, Chơi mới?, Lều sập, Giữ được làng, Ai đi săn? đều có hai ô gỗ và đá ngay dưới tiêu đề. Chúng chiếm chỗ, làm người chơi tưởng phải trả gỗ đá.",
+  "asset_ids": [],
+  "man": [
+   "d14_14_len_cap",
+   "d14_13_gum",
+   "d14_15_xac_nhan",
+   "d14_11_dem_thang",
+   "d14_11_dem_thua"
+  ],
+  "bang_chung": [
+   "screenshots/ui/d14/d14_14_len_cap.jpg",
+   "screenshots/ui/d14/d14_13_gum.jpg",
+   "screenshots/ui/d14/d14_15_xac_nhan.jpg",
+   "screenshots/ui/d14/d14_11_dem_thang.jpg",
+   "screenshots/ui/d14/d14_11_dem_thua.jpg"
+  ],
+  "nguon": [
+   "scripts/ui/screen.gd:18 (coins = wood, stone)",
+   "scripts/ui/screen.gd:116-119 (_frame_pop hiện coins khi tab != \"none\")",
+   "scripts/ui/level_up_screen.gd:10",
+   "scripts/turtle/nest_screen.gd:7",
+   "scripts/ui/confirm_screen.gd:6",
+   "scripts/turtle/night_screen.gd:68",
+   "scripts/turtle/hunter_screen.gd:6"
+  ],
+  "de_xuat": "Các popup này truyền tab = \"none\" (hoặc đổi mặc định để popup không hiện ví, chỉ bật ở màn có tiêu tiền như Tiến hoá).",
+  "chac": "cao",
+  "tao_lai": [],
+  "kiem": "F và chủ phiên cùng thấy (mã gốc F-01)",
+  "ma_goc": "F-01"
+ },
+ {
+  "id": "UI-13",
+  "muc": "P2",
+  "loai": "ui",
+  "tieu_de": "Thông báo dài bị cắt ở mép màn hoặc tràn khỏi khung",
+  "mo_ta": "Khi dọn làng, dòng 'Thiếu ô: … cất tạm, công dụng vẫn giữ' bị cắt giữa chữ ở mép phải. Tin '4 thú cưỡi mới' có dòng phụ rất nhỏ và tràn ra ngoài khung. (Ảnh từ cảnh dựng thử, chỉ chấm hình.) Bản mới có hàng đợi tin nhưng xử lý bằng cách thu chữ tới 22–26 đơn vị, vẫn khó đọc trên điện thoại.",
+  "asset_ids": [],
+  "man": [
+   "con/mammoth",
+   "con/pangolin",
+   "thucuoi"
+  ],
+  "bang_chung": [
+   "screenshots/tran/cu-thu/mammoth_1_toan.jpg",
+   "screenshots/tran/cu-thu/pangolin_1_toan.jpg",
+   "screenshots/chung/F_toast.jpg"
+  ],
+  "nguon": [
+   "scripts/b4x/notice_queue.gd:87-90 (banner một dòng, cỡ nhỏ nhất 26)",
+   "scripts/b4x/notice_queue.gd:99-108 (dòng phụ loot)",
+   "scripts/turtle/turtle_world.gd:181"
+  ],
+  "de_xuat": "Cho dòng phụ tự xuống hàng (2 dòng), khung cao theo nội dung; không thu chữ dưới 28.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F và chủ phiên cùng thấy (mã gốc F-02)",
+  "ma_goc": "F-02"
+ },
+ {
+  "id": "VC-18",
+  "muc": "P3",
+  "loai": "tham_my",
+  "tieu_de": "Cảnh sáng ngày 2–4 có dải màu phẳng cạnh cứng ở đầu màn",
+  "mo_ta": "Lúc máy quay lùi xa giới thiệu nơi mới, khoảng 1/8 trên cùng là một dải xanh nhạt phẳng, cắt ngang mặt đất thành đường thẳng, như hết bản đồ.",
+  "asset_ids": [],
+  "man": [
+   "san/2_0lang",
+   "san/3_0lang",
+   "san/3_1xuong"
+  ],
+  "bang_chung": [
+   "screenshots/tran/dat-san/2_0lang.jpg",
+   "screenshots/tran/dat-san/3_0lang.jpg"
+  ],
+  "nguon": [],
+  "de_xuat": "Kéo dài mặt đất ra xa hơn hoặc cho mép tan vào sương; kiểm lại trên điện thoại.",
+  "chac": "vừa",
+  "tao_lai": [],
+  "kiem": "F thấy, chưa rõ nguyên nhân (mã gốc F-03)",
+  "ma_goc": "F-03"
+ }
+]
