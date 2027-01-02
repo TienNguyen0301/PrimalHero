@@ -1,0 +1,7 @@
+building_key,filename,source_sheet,position,change
+home,bld_home.png,A01_home_kitchen.png,left,Lều da tròn hai phòng
+kitchen,bld_kitchen.png,A01_home_kitchen.png,right,Nồi treo trên ba cọc
+lumber,bld_lumber.png,A02_lumber_quarry.png,left,Giá gỗ hai tầng và giá cưa
+quarry,bld_quarry.png,A02_lumber_quarry.png,right,Cần cẩu kéo đá
+forge,bld_forge.png,A03_forge_store.png,left,Lò gốm tròn có ống khói và đe
+store,bld_store.png,A03_forge_store.png,right,Mái da phẳng và thùng gỗ
