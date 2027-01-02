@@ -1,0 +1,15 @@
+building_key,name_vi,old_shared_icon,new_icon,sheet,cell
+bench,Bàn chế tạo,hammer.png,bld_bench.png,AS02_01_core.png,H1 C1
+store,Kho,crate.png,bld_store.png,AS02_01_core.png,H1 C2
+tower,Chòi ném đá,target.png,bld_tower.png,AS02_01_core.png,H2 C1
+fence,Hàng rào,shield.png,bld_fence.png,AS02_01_core.png,H2 C2
+home,Lều dân,camp.png,bld_home.png,AS02_02_village.png,H1 C1
+pen,Chuồng thú,paw.png,bld_pen.png,AS02_02_village.png,H1 C2
+lumber,Lán gỗ,wood.png,bld_lumber.png,AS02_02_village.png,H2 C1
+quarry,Mỏ đá,stone.png,bld_quarry.png,AS02_02_village.png,H2 C2
+kitchen,Bếp lửa,heart.png,bld_kitchen.png,AS02_03_craft.png,H1 C1
+spire,Đài pha lê,bolt.png,bld_spire.png,AS02_03_craft.png,H1 C2
+forge,Lò rèn,fire.png,bld_forge.png,AS02_03_craft.png,H2 C1
+brick,Lò gạch,shield.png,bld_brick.png,AS02_03_craft.png,H2 C2
+bronze,Tháp đồng,target.png,bld_bronze.png,AS02_04_special.png,H1 C1
+heart,Tượng Tim,heart_stone.png,bld_heart.png,AS02_04_special.png,H1 C2
