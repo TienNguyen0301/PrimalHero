@@ -16,6 +16,7 @@ static func code(day: int, route: String) -> String:  # mã khung của một l�
 	return k if late % 2 == 0 else k[0] + ("2" if k[1] == "1" else "1") + k.substr(2)  # kẹt lại một ngày kịch bản (chưa hạ được trùm) thì đổi biến thể để hai ngày liền không y hệt
 
 static func base(day: int, route: String) -> Dictionary:  # {} = giữ bố cục cũ
+	if day == Tribe.day() and not Story.frame().is_empty(): return Story.frame()  # B4X: chương có chuyện dùng khung của chuyện
 	var k := code(day, route)
 	if k == "": return {}
 	var F: Dictionary = Data.layouts.frames[k[0]]; var v: Dictionary = F["var"][k[1]]; var o := {"map": k, "lat": k.ends_with("'"), "paths": F.paths.duplicate(true), "clusters": F.clusters.duplicate(true), "nodes": F.nodes.duplicate(true), "ridges": [], "spots": {"goal": v.goal.duplicate(), "cage": v.cage.duplicate(), "nest": F.nest.duplicate()}}

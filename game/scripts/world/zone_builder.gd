@@ -31,12 +31,17 @@ func put(id: String, p: Vector3, yaw: float = 0.0, sc: float = 1.0, col: float =
 
 func wall(p: Vector3, size: Vector3, yaw: float) -> void:  # size.z == 0 → trụ tròn đường kính size.x
 	w.solids.append([p, size, yaw])
-	var b := StaticBody3D.new(); b.collision_layer = 1; b.collision_mask = 0; var c := CollisionShape3D.new()
+	var c := CollisionShape3D.new()
 	if size.z == 0.0:
 		var s := CylinderShape3D.new(); s.radius = size.x * 0.5; s.height = size.y; c.shape = s
 	else:
 		var s := BoxShape3D.new(); s.size = size; c.shape = s
+	if w is TurtleWorld and root == (w as TurtleWorld).hunt and Story.late():  # chương 2 tới 5: mọi cây đá dưới đất chung một thân tĩnh, mỗi khối một hình: bớt hơn 60 node
+		if _chung == null: _chung = StaticBody3D.new(); _chung.name = "chung"; _chung.collision_layer = 1; _chung.collision_mask = 0; root.add_child(_chung)
+		_chung.add_child(c); c.position = p + Vector3.UP * size.y * 0.5; c.rotation.y = yaw; return
+	var b := StaticBody3D.new(); b.collision_layer = 1; b.collision_mask = 0
 	c.position.y = size.y * 0.5; b.add_child(c); root.add_child(b); b.position = p; b.rotation.y = yaw
+var _chung: StaticBody3D
 
 var _seg := PackedVector2Array()  # các đoạn đường, từng cặp điểm đầu và cuối
 var _segn: int = -1

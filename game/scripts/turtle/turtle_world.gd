@@ -244,7 +244,7 @@ func _glint() -> void:  # viền nắng phập phồng chậm; mỏ trong khung 
 	if _tick % 8 != 0: return
 	var p := player.global_position; var full := bag_n() >= Tribe.cap()
 	for n in _nodes: (n.n as Harvest).hint(int(n.left) > 0 and not full and n != _wk and Vector2(p.x - n.p.x, p.z - n.p.z).length() < 18.0)
-func hinted(p: Vector3) -> bool: return _nodes.any(func(n: Dictionary) -> bool: return (n.n as Harvest).tip.visible and Vector2(n.p.x - p.x, n.p.z - p.z).length() < 0.3)
+func hinted(p: Vector3) -> bool: return _nodes.any(func(n: Dictionary) -> bool: return (n.n as Harvest).tip != null and (n.n as Harvest).tip.visible and Vector2(n.p.x - p.x, n.p.z - p.z).length() < 0.3)
 func _stair() -> void:  # cầu thang ở đuôi Cụ: bậc gỗ, cột sáng, vòng vàng dưới chân. Đây là đích "về làng"
 	var o := Node3D.new(); o.name = "cau_thang"; hunt.add_child(o); o.position = shell.tail(); o.position.y = 0.0; _steps_n = o; _coming = false
 	for i in 5: Terrain._box(o, Terrain._mat("wood"), Vector3(2.2, 0.22, 0.6), Vector3(0, 0.15 + i * 0.42, -0.2 - i * 0.55), 0.0, 0.0, true)
@@ -278,7 +278,7 @@ func _build_hunt() -> void:
 	for c: Dictionary in def.clusters:
 		if c.enemies.has("stone_rhino") and not Tribe.want_rescue(): continue
 		var cl := {"once": true, "c": ZoneBuilder.v3(c.center), "r": float(c.radius), "list": c.enemies, "alive": [], "t": 0.0}; _clusters.append(cl); _spawn_cluster(cl)
-	if Tribe.want_rescue() and story == null:
+	if Tribe.want_rescue() and (story == null or Story.late()):
 		var at_ := ZoneBuilder.v3(def.get("cage", [-21, -9])); _cage = b.put("env_cage", at_, 0.0, 1.0, 0.9); _make_bup(hunt, at_, Tribe.captive())
 		if not def.has("cage") or Tribe.captive() != "bup": spawn(Tribe.guard(), at_ + Vector3(3.5, 0, 2.0 if at_.z < 0.0 else -2.0))
 	if Story.has() and String(Story.rule("travel", "")) == "rest": _stair()
@@ -290,7 +290,7 @@ func _build_hunt() -> void:
 	if not def.has("prep"):
 		for i in Tribe.crew().size(): _hire(i)
 	if not (def.get("hazard", {}) as Dictionary).is_empty(): hazard = Hazard.new(); hazard.tw = self; hazard.d = def.hazard; hunt.add_child(hazard)
-	var pl: Dictionary = {} if def.has("prep") or story else HuntPoi.plan(def, Tribe.day(), String(Tribe.d().route))  # lượt chuẩn bị đánh trùm không có mục tiêu
+	var pl: Dictionary = {} if def.has("prep") or story and not Story.late() else HuntPoi.plan(def, Tribe.day(), String(Tribe.d().route))  # lượt chuẩn bị đánh trùm không có mục tiêu
 	if not pl.is_empty(): poi = HuntPoi.new(); hunt.add_child(poi); poi.done.connect(func(k: String, _id: String) -> void: count("poi", k, 1)); poi.setup(self, b, pl)
 var story: StoryDay  # B4X: chuyện của ngày đang diễn, null khi không có
 var terrain: Terrain  # khối chắn khai trong chuyện (vách, suối, tường nứt); null khi bản đồ không khai
@@ -320,7 +320,8 @@ func _begin_story(b: TurtleZones) -> void:
 	_banked = {}; _fight_t = 0.0; _halted = false; story = null
 	if terrain: player.collision_mask |= Terrain.WATER
 	if not def.get("story", false): return
-	def["sec"] = int(Story.day().get("sec", 100)); def["after"] = String(Story.day().get("after", ""))
+	if not Story.late(): def["sec"] = int(Story.day().get("sec", 100))
+	def["after"] = String(Story.day().get("after", def.get("after", "")))
 	if def.has("prep"): return
 	story = StoryDay.new(); hunt.add_child(story)
 	story.setup(self, terrain, b)
@@ -616,6 +617,7 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 	if Story.has():  # ngày có chuyện: khoảnh khắc mở đầu đúng một lần, còn lại nói bằng hình
 		if Tribe.day() == 1 and not f.has("tip:story_open"): f["tip:story_open"] = true; tell.call_deferred("open")
 		tell.call_deferred("morning"); return o
+	if Story.late() and not Story.pic("morning").is_empty(): tell.call_deferred("morning")
 	var key := "m%d" % Tribe.day()
 	if Tribe.day() > Tribe.last() and not Tribe.done(): key = "noheart"
 	if Tribe.stage() == 2:
@@ -627,7 +629,7 @@ func _morning_talk() -> Array:  # lời thoại sáng nay: chuyện của ngày,
 		if v == 6: Tribe.d().flags["tip:g9"] = true
 		elif v < 5 and Tribe.c() > Tribe.span(): key = "noheart%d" % v if Tribe.want_heart() else ""
 	if key == "m3" and Tribe.econ(): key = "m3_loi"  # câu cũ nói lối dữ có rương và nhiều đồ hơn, chỉ đúng với luật cũ
-	if K.has(key) and not (key in ["m3", "m3_loi"] and f.has("tip:duong")): o.append_array(K[key])
+	if K.has(key) and not (Story.late() and not key.begins_with("noheart")) and not (key in ["m3", "m3_loi"] and f.has("tip:duong")): o.append_array(K[key])
 	if key in ["m3", "m3_loi"]: f["tip:duong"] = true
 	var nen := o.size(); var lap := key.begins_with("noheart") or key == "g3" and f.has("tip:g3")  # câu lặp lại mỗi sáng khi còn kẹt
 	if key == "g3": f["tip:g3"] = true
@@ -1095,10 +1097,14 @@ func _unblock(p: Vector3) -> void:  # đồ đã lấy hết thì gỡ luôn kh�
 		if _hsol[i][1].z == 0.0 and Vector2(_hsol[i][0].x - p.x, _hsol[i][0].z - p.z).length() < 0.05: _hsol.remove_at(i)
 	for c in hunt.get_children():
 		if c is StaticBody3D and Vector2(c.position.x - p.x, c.position.z - p.z).length() < 0.05: c.queue_free()
+	var ch := hunt.get_node_or_null("chung")
+	if ch:
+		for c: Node3D in ch.get_children():
+			if Vector2(c.position.x - p.x, c.position.z - p.z).length() < 0.05: c.queue_free()
 	if at == "hunt": guide.open(p)
 
 func _packs(dt: float, p: Vector3) -> void:  # quái kéo tới theo tốp để lúc nào cũng có cái đánh; giữa ngày có con đầu đàn
-	if cyc.phase != DayCycle.P.DAY or story: return  # ngày có chuyện: đạo diễn là chuyện, không chen tốp quái hay đầu đàn
+	if cyc.phase != DayCycle.P.DAY or story and not (Story.late() and story.calm()): return  # ngày có chuyện: đạo diễn là chuyện, không chen tốp quái hay đầu đàn
 	var near := 0
 	for e in enemies:
 		if not e.health.dead and e.flat_dist(p) < 15.0: near += 1
@@ -1167,7 +1173,8 @@ func _bup_follow(dt: float) -> void:
 	if not _following():
 		bup.rotation.y = lerp_angle(bup.rotation.y, atan2(to.x, to.z), 0.1)
 		if not Story.has() and to.length() < 2.6 and (guide as TurtleGuide)._alive(Tribe.guard()) == null:
-			vfx.burst(_cage.global_position + Vector3.UP, Color("#9a6a40"), 24, 6.0); Audio.sfx("bom_no", 0.6); _unblock(_cage.position); _cage.queue_free(); _cage = null; count("rescue", Tribe.captive(), 1); _bup_ap.play("Celebrate"); say.emit(Data.turtle.talk["rescue" if Tribe.captive() == "bup" else "rescue_" + Tribe.captive()], Callable())
+			vfx.burst(_cage.global_position + Vector3.UP, Color("#9a6a40"), 24, 6.0); Audio.sfx("bom_no", 0.6); _unblock(_cage.position); _cage.queue_free(); _cage = null; count("rescue", Tribe.captive(), 1); _bup_ap.play("Celebrate")
+			if not Story.late(): say.emit(Data.turtle.talk["rescue" if Tribe.captive() == "bup" else "rescue_" + Tribe.captive()], Callable())
 		return
 	if bup_busy > 0.0: return
 	if to.length() > 14.0: bup.global_position = player.global_position + Vector3(1.0, 0, 3.0)

@@ -1765,6 +1765,11 @@
    "stone": 1,
    "gold": 1
   },
+  "trau_lua": {
+   "xp": 14,
+   "wood": 2,
+   "gold": 2
+  },
   "wild_boar": {
    "xp": 14,
    "wood": 2,

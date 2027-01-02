@@ -37,9 +37,14 @@ var tip: Sprite3D        # icon gỗ hoặc đá, vào khung hình là hiện
 var _tt: Tween
 func mark() -> Array[ShaderMaterial]:  # người chơi khai thác được: sáng màu, viền nắng; cây đá của dân làng thì để thường
 	var ms := _paint(LIT[kind] * tint)
-	tip = Sprite3D.new(); tip.texture = Data.icon(kind); tip.billboard = BaseMaterial3D.BILLBOARD_ENABLED; tip.no_depth_test = true; tip.render_priority = 2; tip.top_level = true; tip.visible = false; add_child(tip); tip.pixel_size = 0.90 / maxf(1.0, tip.texture.get_width()); tip.global_position = global_position + Vector3(0, (3.9 if kind == "wood" else 2.0) * scale.x + (0.65 if kind == "wood" else 0.95), 0)
+	_marked = true
+	if not Story.late(): _mk_tip()  # chương 2 tới 5: cây nào vào khung hình mới dựng icon, đỡ hàng chục node nằm chờ
 	return ms
+var _marked: bool = false
+func _mk_tip() -> void:
+	tip = Sprite3D.new(); tip.texture = Data.icon(kind); tip.billboard = BaseMaterial3D.BILLBOARD_ENABLED; tip.no_depth_test = true; tip.render_priority = 2; tip.top_level = true; tip.visible = false; add_child(tip); tip.pixel_size = 0.90 / maxf(1.0, tip.texture.get_width()); tip.global_position = global_position + Vector3(0, (3.9 if kind == "wood" else 2.0) * scale.x + (0.65 if kind == "wood" else 0.95), 0)
 func hint(on: bool) -> void:
+	if tip == null and on and _marked: _mk_tip()
 	if tip == null or on == bool(tip.get_meta("on", false)): return
 	tip.set_meta("on", on)
 	if _tt and _tt.is_valid(): _tt.kill()

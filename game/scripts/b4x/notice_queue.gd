@@ -25,6 +25,8 @@ class View extends Control:
 	var t: float = 0.0
 	var top: float = 440.0  # mép trên của khối, HUD đẩy xuống khi phía trên có thanh trùm hay lều
 	var maxw: float = 940.0
+	var nhuong: bool = false  # ô việc đang hiện to giữa màn: tin thường chờ, trừ băng tên nơi
+	func _cho(m: Dictionary, fight: bool) -> bool: return int(m.prio) < 2 and (fight or nhuong and String(m.icon) != "map")
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE; set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -36,7 +38,7 @@ class View extends Control:
 		var hold := get_tree().paused; visible = not hold
 		if hold: return  # màn khác đang che: đứng yên, không mất tin
 		var fight := tw != null and tw.player != null and tw.in_fight()
-		if fight and not now.is_empty() and int(now.prio) < 2:  # trận nổ ra: cất lại đầu hàng, xong trận hiện tiếp
+		if not now.is_empty() and _cho(now, fight):  # trận nổ ra: cất lại đầu hàng, xong trận hiện tiếp
 			Notice.q.push_front(now); now = {}; queue_redraw()
 		if not now.is_empty():
 			t += dt
@@ -44,7 +46,7 @@ class View extends Control:
 			queue_redraw()
 		if now.is_empty():
 			for i in Notice.q.size():
-				if fight and int(Notice.q[i].prio) < 2: continue
+				if _cho(Notice.q[i], fight): continue
 				now = Notice.q.pop_at(i); t = 0.0; queue_redraw()
 				if now.kind == "loot": Audio.sfx("jingle_mo_khoa", 0.7)
 				break

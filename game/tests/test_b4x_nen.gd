@@ -23,15 +23,26 @@ func _dat(v: int, c: int, cal: bool) -> void:  # đặt bản lưu ở ngày th�
 func _anh() -> String:  # mọi con số của ngày này
 	var o: Array = [Tribe.stage(), Tribe.c(), Tribe.needs_route(), Tribe.night_def(), Tribe.foe_k(), Tribe.today(), Tribe.boss_night(), Tribe.night_kind(Tribe.day()), Data.unlocks.items.map(func(u: Dictionary) -> bool: return Tribe.on(u.id)), Data.tgear.items.keys().map(func(k: String) -> bool: return Progress.tg_open(k))]
 	for rt: String in ["safe", "danger"]:
-		if Tribe.needs_route(): Tribe.d().route = rt; var q := Tribe.route_def(rt); q.erase("seed"); o.append(q)
+		if Tribe.needs_route(): Tribe.d().route = rt; o.append(_can(Tribe.route_def(rt)))
 	Tribe.d().route = ""
 	var t: Dictionary = (o[5] as Dictionary).duplicate(true); t.erase("day"); o[5] = t
 	return JSON.stringify(o)
+func _can(q: Dictionary) -> Dictionary:  # chương 2 tới 5 của lịch mới đổi HÌNH đường và chỗ đặt, không được đổi số: bao nhiêu quái loài gì, bao nhiêu mỏ mỗi loại, giờ, hệ số, việc, hiểm hoạ
+	var bay: Array = []; for c: Dictionary in q.get("clusters", []): bay.append_array(c.enemies)
+	bay.sort(); var mo: Array = q.get("nodes", []).map(func(n_: Variant) -> String: return String(n_[0])); mo.sort()
+	var o := {"bay": bay, "mo": mo}
+	for k: String in ["sec", "mult", "goals", "hazard", "theme", "after"]: if q.has(k): o[k] = q[k]
+	for k: String in ["cage", "heart", "chest", "trader", "ruin", "nest"]: o["co_" + k] = q.has(k)
+	return o
+func _khac(a: String, b: String) -> String:
+	var x: Variant = JSON.parse_string(a); var y: Variant = JSON.parse_string(b); var l: Array = []
+	for i in mini(x.size(), y.size()): if str(x[i]) != str(y[i]): l.append("mục %d: %s | %s" % [i, str(x[i]).left(260), str(y[i]).left(260)])
+	return "" if a == b else " ".join(l)
 func _lich() -> void:
 	for v in range(2, 6):
 		for c in range(1, mini(13 if v == 4 else 99, int(Tribe.LENS[v - 1])) + (0 if v == 4 else 1)):  # vùng 4 rút còn 13 ngày: so 12 ngày đầu
 			_dat(v, c, false); var a := _anh(); var sa := Tribe.script_day(); _dat(v, c, true); var b := _anh()
-			ok(a == b, "vùng %d ngày %d: số cân bằng hai lịch bằng nhau" % [v, c])
+			ok(a == b, "vùng %d ngày %d: số cân bằng hai lịch bằng nhau %s" % [v, c, _khac(a, b)])
 			ok(Tribe.script_day() == sa + (2 if v < 5 else 0), "vùng %d ngày %d: ngày hiện ra lệch đúng (%d, %d)" % [v, c, sa, Tribe.script_day()])
 	var het := 0
 	for x: int in Journey.lens(): het += x
@@ -59,7 +70,7 @@ func _tat() -> void:
 func _hanh_trinh() -> void:
 	_dat(1, 1, true); ok(Journey.stops().size() == 7 and Journey.stop().id == "bia_rung" and Journey.next().id == "mo_da" and Journey.next_chapter().id == "hang_pha_le", "ngày 1: biết mình ở đâu, nơi kế, chương kế")
 	_dat(1, 7, true); ok(Journey.next().is_empty() and bool(Journey.stop().get("boss", false)), "ngày 7 là tổ trùm")
-	_dat(2, 1, true); ok(Journey.chapter().id == "hang_pha_le" and Journey.stop().is_empty(), "chương chưa khai nơi dừng: không lỗi")
+	_dat(2, 1, true); ok(Journey.chapter().id == "hang_pha_le" and Journey.stops().size() == 8 and int(Journey.stop().get("day", 0)) == 1, "chương 2 có đủ tám nơi dừng")
 func _chuyen() -> void:
 	_dat(1, 3, true); var a := Story.night().size(); Story.mark("cau"); ok(Story.night().size() < a, "hạ cầu thì đêm 3 bớt đợt quái"); ok(Story.ok("") and Story.ok("cau") and not Story.ok("!cau") and not Story.ok("cau&x") and Story.ok("cau&!x"), "luật cờ")
 	_dat(1, 1, true); ok(not Tribe.shown("bench"), "ngày 1 chưa bày bàn chế tạo"); _dat(1, 2, true); ok(Tribe.shown("bench") and Tribe.lv("fence") == 0, "ngày 2 bày bàn"); Tribe.st("bench").lv = 1; ok(not Tribe.shown("fence"), "ngày 2 chưa bày rào"); Progress.s.rua.day = 3; Progress.s.wallet.wood = 0; ok(not Tribe.shown("fence"), "ngày 3 chưa có gỗ: chưa bày rào"); Progress.s.wallet.wood = 3; ok(Tribe.shown("fence"), "ngày 3 có gỗ: bày rào")

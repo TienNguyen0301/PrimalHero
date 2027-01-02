@@ -67,7 +67,7 @@ static func captive() -> String:  # ai còn đang bị nhốt chờ cứu
 	var n := stage(); if not SAVED.has(n): return ""
 	return SAVED[n][0] if cn(n) >= int(SAVED[n][1]) and not d().flags.has(SAVED[n][0]) else ""
 static func guard() -> String: return {"bup": "stone_rhino", "veo": "raptor_chief", "gam": "basalt_king"}.get(captive(), "beetle_queen")
-static func want_nest() -> bool: return stage() == 2 and c2() >= LAST2 and not d().flags.has("nest")
+static func want_nest() -> bool: return stage() == 2 and c2() >= (LAST2 - 1 if Story.late() else LAST2) and not d().flags.has("nest")
 static func bld(id: String) -> Dictionary: return Data.buildings.items[id]
 
 static func _open_day() -> int:  # lịch mới mượn ngày cũ có lúc lùi (ngày 6 mượn ngày 2): tính năng đã mở thì không đóng lại
@@ -86,7 +86,7 @@ static func needs_route() -> bool:  # ngày có trùm hoặc có người cần 
 	return on("route") and (day() == 3 or (day() > last() and done() and not want_rescue()))
 static func cave_def(route: String) -> Dictionary: return _cave(route, kind_of(route))  # từ vùng 2: bố cục có sẵn, quái, màu và việc riêng từng ngày; lối dữ thêm quái, đồ và rương
 static func _cave(route: String, kind: String) -> Dictionary:  # kind "" là luật safe/danger cũ; có loại thì id lối chỉ còn quyết bố cục, tên, seed
-	var T: Dictionary = Data.turtle; var w := maxi(2, here()); var C: Dictionary = land(w); var q: Dictionary = C.days[clampi(cn(w), 1, C.days.size()) - 1]; var more: Array = C.get("extra", [["crystal_beetle", "cave_bat"], ["cave_bat", "cave_bat"]]); var lane := route == "danger"; var hard := lane if kind == "" else kind in ["R", "A"]; var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]
+	var T: Dictionary = Data.turtle; var w := maxi(2, here()); var C: Dictionary = land(w); var q: Dictionary = C.days[-1 if B4x.cal() and at_end() else clampi(cn(w), 1, C.days.size()) - 1]; var more: Array = C.get("extra", [["crystal_beetle", "cave_bat"], ["cave_bat", "cave_bat"]]); var lane := route == "danger"; var hard := lane if kind == "" else kind in ["R", "A"]; var src: Array = [T.days[1], T.danger, T.days[2], T.days[3], T.days[4]]
 	var o: Dictionary = _lay((src[(int(q.base) + 2) % 3 if lane else int(q.base)] as Dictionary).duplicate(true), route); var had: Variant = o.get("heart"); var cg: Variant = o.get("cage")
 	for k: String in ["cage", "heart", "chest", "talk"]: o.erase(k)
 	o["theme"] = q.theme; o["name"] = String(q.name) if not lane else (HuntMap.place(day(), route) if HuntMap.place(day(), route) != "" else String(q.name) + " · lối sâu"); o["seed"] = 300 + (w - 2) * 200 + cn(w) * 11 + (5 if lane else 0); o["hazard"] = C.get("hazard", {}); o["sec"] = int(C.sec); o["mult"] = float(C.hard if hard and kind == "" else C.mult); o["after"] = q.after; o["goals"] = q.goals.duplicate(true)
@@ -204,7 +204,7 @@ static func _open_spot(o: Dictionary) -> Array:  # chỗ trống nhất bên l�
 static func day_def() -> Dictionary: return _with_event(_day_def())
 static func route_def(route: String) -> Dictionary: return _with_event(_route_def(route))
 static func _day_def() -> Dictionary:
-	if stage() in [2, 3, 4, 5]: return cave_def(String(d().route))
+	if stage() in [2, 3, 4, 5]: return Story.lay(cave_def(String(d().route)))
 	if Story.has(): return Story.hunt()
 	if day() > last() and done() and not want_rescue(): return free_def(String(d().route))
 	if needs_route() and d().route == "danger": return _first(Data.turtle.danger, "danger")
@@ -261,8 +261,8 @@ static func nest_grow() -> float:  # nuôi quái con, nhận Gùm thì đêm đ�
 static func kin() -> bool: return d().flags.get("nest", "") is String and d().flags.get("nest", "") == "keep" and d().flags.get("gum", "") is String and d().flags.get("gum", "") == "keep"  # nhận quái ở cả hai ngã rẽ: kết muôn loài
 static func want_gum() -> bool: return beaten(3) and not d().flags.has("gum")
 static func allies() -> Array:  # ai canh đêm cùng hero, từ vùng 4
-	if not on("ally"): return []
-	var o: Array = []
+	if not on("ally"): return Story.friends()
+	var o: Array = Story.friends()
 	if d().flags.get("nest", "") is String and d().flags.get("nest", "") == "keep": o.append_array(["cub", "cub", "cub"])
 	if d().flags.get("gum", "") is String and d().flags.get("gum", "") == "keep": o.append("gum")
 	return o if not o.is_empty() else ["folk", "folk"]
@@ -270,7 +270,7 @@ static func foe_k() -> Array:  # quái đêm khoẻ thêm bao nhiêu lần: [má
 	var h: Dictionary = Data.nights.hard; var n := day() - shift() if stage() <= 2 else mini(day() - shift(), int(h.cap)); var a := maxi(0, n - int(h.from)); var b := maxi(0, bal() - int(h.cap)) if stage() > 2 else 0
 	var l: Array = h.land.get(str(stage()), [1.0, 1.0]); return [(1.0 + float(h.hp) * a + float(h.hp2) * b) * float(l[0]) * pow(float(h.tier), Progress.tier_open() - 1), (1.0 + float(h.hit) * a + float(h.hit2) * b) * float(l[1])]
 
-static func night_def() -> Array: return _grown(_night_def(), float(ev().foe)) if event() == "moon" and not boss_night() else _night_def()
+static func night_def() -> Array: return _night_def() if boss_night() else Story.dusk(_grown(_night_def(), float(ev().foe)) if event() == "moon" else _night_def())
 static func _night_def() -> Array:
 	var n := stage()
 	if n == 6: return _grown(Data.nights.after, (1.0 + float(Data.nights.free_grow) * 0.3 * mini(c() - span(), 10)) * nest_grow())

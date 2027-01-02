@@ -50,13 +50,15 @@ var acts: StoryActs                # việc riêng của ngày 4 tới 7, null k
 func setup(t: TurtleWorld, ter: Terrain, z: TurtleZones) -> void:
 	tw = t; terrain = ter; _rng.seed = 41; steps = (Story.day().get("steps", []) as Array).duplicate(true); name = "story"
 	for s: Dictionary in steps: _prop(s, z)
-	if steps.any(func(s: Dictionary) -> bool: return String(s.type) in StoryActs.TYPES): acts = StoryActs.new(); add_child(acts); acts.setup(self, z)
+	if Story.late(): acts = StoryLate.new(); add_child(acts); acts.setup(self, z)
+	elif steps.any(func(s: Dictionary) -> bool: return String(s.type) in StoryActs.TYPES): acts = StoryActs.new(); add_child(acts); acts.setup(self, z)
 	for s: Dictionary in steps:
 		if String(s.type) == "kill" and s.get("early", false): _pre[s.id] = _foe(s, false)
 	for q: Array in tw.def.get("tracks", []): _tracks({"at": [q[0], q[1]], "to": [q[2], q[3]], "size": q[4]}, z)  # vết móng rải thêm, to dần
 
 func now() -> Dictionary: return steps[idx] if idx < steps.size() else {}
 func done() -> bool: return idx >= steps.size()
+func calm() -> bool: return done() or String(now().type) in ["reach", "trail", "see", "gather", "haul", "free", "stone", "brood", "lead"] and not tw.in_fight()  # chương sau: tốp quái thường vẫn tới, trừ lúc đang diễn việc gấp
 static func _v(a: Array) -> Vector3: return Vector3(float(a[0]), 0, float(a[1]))
 static func _spots(s: Dictionary, k: String = "at") -> Array:  # một điểm [x, z] hoặc nhiều điểm
 	var a: Array = s.get(k, [])
@@ -87,7 +89,7 @@ func goal() -> Dictionary:  # cùng dạng goals của ngày thường: {type, t
 		"pick": o.type = "pick"
 		"scene": o.type = "scene"
 		_:
-			if acts and String(s.type) in StoryActs.TYPES: acts.goal(s, o)
+			if acts and StoryLate.knows(String(s.type)): acts.goal(s, o)
 	return o
 
 func _got(s: Dictionary) -> int:  # "fill": tính cả đồ đã có ở kho và phần đã góp vào công trình ấy, khỏi bắt gom lại từ đầu
@@ -621,7 +623,7 @@ func _prop(s: Dictionary, z: TurtleZones) -> void:
 		_bush[String(s.id)] = l
 	if String(s.type) == "rescue": _make_rescue(s, z)
 	if s.has("demo"): z.keep(_v(s.demo), 1.8)
-	match String(s.get("look", "")):
+	match str(s.get("look", "")):
 		"track": _tracks(s, z)
 		"ember": _make_ember(_v(s.at)); z.keep(_v(s.at), 4.0)
 		"horn": _marks[s.id] = horn(self, _v(s.at), 1.7); z.keep(_v(s.at), 2.5)

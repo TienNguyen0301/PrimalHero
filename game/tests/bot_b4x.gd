@@ -46,6 +46,7 @@ func _ready() -> void:
 		var d := Tribe.day()
 		if p == DayCycle.P.DAY: _d0 = t; tong[d] = {"hp": 999, "trong": 0.0, "danh": 0.0}
 		elif p == DayCycle.P.NIGHT and tong.has(d): tong[d]["san"] = t - _d0; tong[d]["co"] = DAU.filter(func(k: String) -> bool: return Story.flag(k)); _n0 = t; print("   [%5.1f] vào đêm %d" % [t - _d0, d])
+		elif p == DayCycle.P.MORNING and a.has("den") and d > int(a.den) and not finished: _het.call_deferred()
 		elif p == DayCycle.P.MORNING and tong.has(d) and _n0 > 0.0: print("   [%5.1f] hết đêm: %.1f giây, lều còn %d/%d, gục %d" % [t - _d0, t - _n0, tw.tent.health.hp, tw.tent.health.max_hp, Progress.s.stats.deaths]); tong[d]["het"] = t - _d0; _n0 = 0.0)
 
 func _o_xay() -> String: return "" if a.has("khongxay") else super()
@@ -73,9 +74,13 @@ func _goal(w: World, p: Player) -> Vector3:
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
 	if kieu == "luoi": return pos if tw.cyc.left > 20.0 else super(w, p)
 	if gd.red: return super(w, p)
-	var s := tw.story.now(); rush = String(s.type) in ["lure", "break", "chase", "cage", "choice", "heart"]
+	var s := tw.story.now(); rush = String(s.type) in ["lure", "break", "chase", "cage", "choice", "heart", "haul", "flee", "cross", "lead", "see", "trail"]
 	if String(s.type) == "kill" and tw.story._st.get("foes", []).any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).rock > 0): rush = true  # còn giáp: đứng sau đá như mũi tên chỉ
 	if String(s.type) == "choice" and tw.story.acts: var c: Dictionary = tw.story.acts._pick; var q: Vector3 = c.a if a.get("chon", "tru") == "con" else c.b; return q if pos.distance_to(q) > 1.2 else pos
+	if String(s.type) == "fork":
+		var c: Dictionary = s.a if a.get("chon", "a") != "b" else s.b; var q := Vector3(c.at[0], 0, c.at[1]); rush = true
+		if pos.distance_to(q) <= 1.9: return pos
+		var rr := gd.path(pos, q); return gd.ahead(pos, rr) if rr.size() > 2 else q
 	if String(s.type) == "chase" and not a.has("khongda") and tw.story.acts and tw.story.acts.load_ == null:  # ôm tảng đá trong hốc
 		for q: Dictionary in tw.story.acts._halls: if q.p.z < pos.z + 1.0: return q.p if pos.distance_to(q.p) > 1.2 else pos
 	var to: Vector3 = Vector3.INF
@@ -120,7 +125,7 @@ func _mo(w: World, p: Player) -> Vector3:
 	if tw.at == "back" and gd.goal.has("plot") and pos.distance_to(gd.goal.p) < 3.4 and _thay_duoc(gd.goal.p): _thay = "ô xây đang sáng"; return _toi(gd.goal.p, pos)  # gần ô thì mũi tên tắt, còn ô và hình đồ cần góp vẫn sáng
 	if gd._arrow.visible: _thay = "mũi tên vàng"; return pos + Vector3(sin(gd._yaw), 0, cos(gd._yaw)) * 3.0
 	if gd._mark.visible and _thay_duoc(_dat_(gd._mark.global_position)): _thay = "dấu chỉ đích"; return _toi(_dat_(gd._mark.global_position), pos)
-	var c := _gan(tw._nodes.filter(func(n: Dictionary) -> bool: return (n.n as Harvest).tip.visible).map(func(n: Dictionary) -> Vector3: return n.p), pos) if tw.at == "hunt" else Vector3.INF
+	var c := _gan(tw._nodes.filter(func(n: Dictionary) -> bool: return (n.n as Harvest).tip != null and (n.n as Harvest).tip.visible).map(func(n: Dictionary) -> Vector3: return n.p), pos) if tw.at == "hunt" else Vector3.INF
 	var pick := w.nearest_material(pos, 6.0)
 	if pick and w.clear_line(pos, pick.global_position) and tw.can_gain(pick.id): _thay = "đồ rơi"; return pick.global_position
 	if tw.story and tw.at == "hunt":  # đồ sáng của chuyện (mảnh sừng, túi): chỉ khi đang hiện

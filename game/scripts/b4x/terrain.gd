@@ -32,7 +32,7 @@ func reserve(z: ZoneBuilder, list: Array) -> void:
 		elif q.has("p") and String(q.type) != "step": z.keep(_v(q.p), 2.2)
 
 func build(t: TurtleWorld, z: TurtleZones, list: Array) -> void:
-	tw = t; root = z.root; _rng.seed = 77
+	tw = t; root = z.root; _rng.seed = 77; sac = String(z.th.get("kit", ""))
 	_cliffs = SurfaceTool.new(); _cliffs.begin(Mesh.PRIMITIVE_TRIANGLES); _tops = SurfaceTool.new(); _tops.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var made := false
 	for q: Dictionary in list:
@@ -59,7 +59,7 @@ func build(t: TurtleWorld, z: TurtleZones, list: Array) -> void:
 	_cliffs = null; _tops = null; _rocks = []
 
 func _reu(t: TurtleWorld) -> Material:  # rêu trên đỉnh vách: mỗi đất săn một sắc cho hợp cỏ quanh đó
-	var k := String((t.def.get("san", {}) as Dictionary).get("reu", "")); if k == "": return _mat("moss")
+	var k := String((t.def.get("san", {}) as Dictionary).get("reu", "")); if k == "" or SAC.has(sac): return _mat("moss")
 	var m := Toon.make(null, 0.0); m.set_shader_parameter("tex", _tex(Color(k), 0.02, 0.10)); return m
 
 # ---------------- khối chặn ----------------
@@ -299,9 +299,13 @@ static func _tex(base: Color, bands: float, noise: float) -> ImageTexture:  # v�
 			var k := 1.0 + row + r.randf_range(-noise, noise) - (bands * 2.2 if y % 5 == 0 else 0.0)
 			img.set_pixel(x, y, Color(clampf(base.r * k, 0, 1), clampf(base.g * k, 0, 1), clampf(base.b * k, 0, 1)))
 	return ImageTexture.create_from_image(img)
-static func _mat(k: String) -> ShaderMaterial:  # dùng shader toon sẵn có, không thêm shader mới
+static var sac: String = ""  # bộ màu của vùng: hang, tro/lửa; "" là rừng của chương 1
+const SAC := {"cave": {"cliff": [Color("#3e4a69"), 0.14, 0.07], "moss": [Color("#2f4a63"), 0.03, 0.14], "wall": [Color("#9fb0cc"), 0.0, 0.16], "wall2": [Color("#7f90b0"), 0.0, 0.16], "crack": [Color("#131a2c"), 0.0, 0.02]},
+	"fire": {"cliff": [Color("#57494a"), 0.14, 0.07], "moss": [Color("#75605a"), 0.02, 0.10], "wall": [Color("#a58a78"), 0.0, 0.16], "wall2": [Color("#85695c"), 0.0, 0.16]}}
+static func _mat(name_: String) -> ShaderMaterial:  # dùng shader toon sẵn có, không thêm shader mới
+	var k := name_ + sac if SAC.get(sac, {}).has(name_) else name_
 	if not _mats.has(k):
-		var d: Array = {"cliff": [Color("#8a7a68"), 0.14, 0.07], "moss": [Color("#7d9445"), 0.02, 0.10], "wall": [Color("#c3b196"), 0.0, 0.16], "wall2": [Color("#a8937a"), 0.0, 0.16], "crack": [Color("#2b1d14"), 0.0, 0.02], "wood": [Color("#8a5a36"), 0.12, 0.08], "wood_end": [Color("#d8b27c"), 0.10, 0.05], "ledge": [Color("#93a056"), 0.0, 0.05]}[k]
+		var d: Array = SAC[sac][name_] if k != name_ else {"cliff": [Color("#8a7a68"), 0.14, 0.07], "moss": [Color("#7d9445"), 0.02, 0.10], "wall": [Color("#c3b196"), 0.0, 0.16], "wall2": [Color("#a8937a"), 0.0, 0.16], "crack": [Color("#2b1d14"), 0.0, 0.02], "wood": [Color("#8a5a36"), 0.12, 0.08], "wood_end": [Color("#d8b27c"), 0.10, 0.05], "ledge": [Color("#93a056"), 0.0, 0.05]}[name_]
 		var m := Toon.make(null, 0.0); m.set_shader_parameter("tex", _tex(d[0], d[1], d[2])); _mats[k] = m
 	return _mats[k]
 static func _mesh(parent: Node3D, mesh: Mesh, mat: Material, shadow: bool) -> MeshInstance3D:
@@ -438,10 +442,11 @@ static func _ribbon(a: Vector3, b: Vector3, w: float, y: float, fade: float = 0.
 		st.set_uv(Vector2(0, u)); st.add_vertex(p - side); st.set_uv(Vector2(1, u)); st.add_vertex(p + side)
 	return st.commit()
 static func water_mat(deep: bool) -> ShaderMaterial:
-	var k := "deep" if deep else "shallow"
+	var k := ("deep" if deep else "shallow") + sac
 	if not _mats.has(k):
 		var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/rua_river.gdshader")
-		m.set_shader_parameter("deep", Color(0.04, 0.17, 0.33) if deep else Color(0.42, 0.62, 0.52)); m.set_shader_parameter("pale", Color(0.16, 0.45, 0.62) if deep else Color(0.74, 0.82, 0.62)); m.set_shader_parameter("blend", 0.0 if deep else 1.0); _mats[k] = m
+		var c: Array = {"cave": [Color(0.03, 0.10, 0.24), Color(0.10, 0.30, 0.48), Color(0.16, 0.30, 0.42), Color(0.30, 0.50, 0.60)], "fire": [Color(0.07, 0.13, 0.19), Color(0.20, 0.32, 0.38), Color(0.36, 0.38, 0.36), Color(0.56, 0.56, 0.48)]}.get(sac, [Color(0.04, 0.17, 0.33), Color(0.16, 0.45, 0.62), Color(0.42, 0.62, 0.52), Color(0.74, 0.82, 0.62)])
+		m.set_shader_parameter("deep", c[0] if deep else c[2]); m.set_shader_parameter("pale", c[1] if deep else c[3]); m.set_shader_parameter("blend", 0.0 if deep else 1.0); _mats[k] = m
 	return _mats[k]
 func _water(q: Dictionary, shallow: bool) -> void:
 	var a := _v(q.a); var b := _v(q.b); var w := float(q.w)

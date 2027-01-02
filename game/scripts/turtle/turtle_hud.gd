@@ -142,7 +142,7 @@ func _on_sky(_a: String, b: String, _s: float) -> void:
 	if b == "night" and not _soon: dusk.play(true)
 	elif b == "morning": _soon = false; dusk.play(false)
 func _naming() -> bool:  # ba ngày đầu: băng tên nơi và ô việc hiện lần lượt, không đè nhau
-	if not HudGate.young() or note == null: return false
+	if not (HudGate.young() or Story.late()) or note == null: return false
 	var ten := func(q: Dictionary) -> bool: return q.get("icon", "") == "map"
 	return ten.call(note.now) or not tw.in_fight() and Notice.q.any(ten)
 func _ve() -> Dictionary: return {"id": "ve", "type": "home", "word": "Về rùa", "text": String(tw.def.get("after", ""))}
@@ -193,6 +193,7 @@ func _grow(dt: float) -> void:
 	if s: strip.offset_top = y; strip.offset_bottom = y + StoryHud.Strip.H; y += StoryHud.Strip.H + 12.0; strip.queue_redraw()
 	_home_task(); _count_pop(get_process_delta_time())
 	goal.wait = dusk.on() or _naming()
+	if note: note.nhuong = Story.late() and goal.visible and goal.intro > 0.0 and not goal.wait
 	goal.visible = (tw.at == "hunt" or String(goal.step.get("id", "")).begins_with("h:") or goal.tick > 0.0) and not goal.idle() and (not night or String(goal.step.get("id", "")).begins_with("h:")) and (young or not _boss.visible)
 	if goal.visible:
 		var gy := 530.0 + _sa.y if _boss.visible else 250.0 + _sa.y if HudGate.lite() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
@@ -508,10 +509,14 @@ var _card: Control
 var _new: Control
 var _loot: Array = []
 var _card_t: float = 0.0
+const CAM := ["hú cưỡi mới", "Đồ cho cự thú", "Skin mới", "đã về làng", "ô đất"]
 func _on_loot(ic: String, a: String, b: String, c: Color) -> void:
 	if note:
 		if HudGate.young() and a.begins_with("Vũ khí mới"): return  # ba ngày đầu có cảnh nhận món riêng
 		if HudGate.young(): _pic_say(a + " " + b, ic, 1); Audio.buzz(25); return
+		if Story.late():  # chương 2 tới 5: tin nhận đồ chỉ còn hình và số; thú, đồ cự thú, trang phục mới thì có dấu trên tab
+			for q: String in CAM: if a.contains(q): return
+			_pic_say(a + " " + b if not b.contains("cấp 10") else a, ic, 1); Audio.buzz(25); return
 		Notice.say("loot", a, b, ic, 1, c); Audio.buzz(25); return
 	_loot.append([ic, a, b, c])
 	if _loot.size() == 1: _card_t = 0.0; Audio.sfx("jingle_mo_khoa", 0.7); Audio.buzz(25)

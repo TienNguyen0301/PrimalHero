@@ -57,6 +57,10 @@ uniform float k = 1.0; varying vec2 w;
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
 float no(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void vertex() { w = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz; }
-void fragment() { float d = length(UV - 0.5) * 2.0 + (no(w * 2.6) - 0.5) * 0.45; float a = smoothstep(1.0, 0.72, d) * k; float n = no(w * 3.2 + vec2(0.0, TIME * 0.5)); float v = smoothstep(0.42, 0.62, n);
- ALBEDO = mix(vec3(0.16, 0.05, 0.03), mix(vec3(0.95, 0.25, 0.04), vec3(1.0, 0.72, 0.22), smoothstep(0.62, 0.85, n)), v); ALPHA = a * mix(0.72, 0.95, v); }"""
+mat2 xoay() { return mat2(vec2(0.80, 0.60), vec2(-0.60, 0.80)); }
+void fragment() { vec2 q = w * 0.9 + vec2(no(w * 0.7), no(w * 0.7 + 9.0)) * 1.1;  // uốn miền và xoay lưới từng lớp: vảy nguội cong, không ra ô vuông
+ float n = no(q + vec2(0.0, TIME * 0.10)) * 0.55 + no(xoay() * q * 2.1 + vec2(TIME * 0.12, 0.0)) * 0.30 + no(xoay() * xoay() * q * 4.3) * 0.15;
+ float d = length(UV - 0.5) * 2.0 + (n - 0.5) * 0.9; float a = smoothstep(1.0, 0.80, d) * k; float heat = smoothstep(0.95, 0.15, d);
+ float v = smoothstep(0.43, 0.56, n) * mix(0.35, 1.0, heat);  // khe nóng sáng dần vào lòng vũng, mép đã nguội
+ ALBEDO = mix(vec3(0.13, 0.06, 0.05), mix(vec3(0.86, 0.20, 0.04), vec3(1.0, 0.66, 0.24), smoothstep(0.58, 0.74, n) * heat), v); ALPHA = a * mix(0.80, 0.96, v); }"""
 	var m := MeshInstance3D.new(); var pm := PlaneMesh.new(); pm.size = Vector2(r, r) * 2.3; m.mesh = pm; var sm := ShaderMaterial.new(); sm.shader = _sh; m.material_override = sm; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(m); m.global_position = Vector3(p.x, 0.05, p.z); return m
