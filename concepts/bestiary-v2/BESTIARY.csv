@@ -1,0 +1,33 @@
+id_de_xuat,ten_vi,nhom,file,vi_tri,vai_tro,dau_hieu_va_cach_doi_pho
+EX-rung-raptor,Raptor lá,Quái thường,01_enemies/01_rung_co.png,H1,Săn đuổi nhanh,Cúi đầu trước khi lao; chạy ngang
+EX-rung-rootspider,Nhện rễ,Quái thường,01_enemies/01_rung_co.png,H2,Gài bẫy rễ,Chân gõ đất trước khi phóng rễ; đổi hướng
+EX-rung-hedgehog,Nhím gai đá,Quái thường,01_enemies/01_rung_co.png,H3,Cận chiến phản đòn,Co tròn gai dựng; đợi mở thân
+EX-rung-frog,Ếch nhựa cây,Quái thường,01_enemies/01_rung_co.png,H4,Nhảy đánh vùng nhỏ,Co chân và bóng điểm rơi; tránh ra
+EX-dongco-bird,Chim chạy đà,Quái thường,01_enemies/02_dong_co.png,H1,Đuổi theo theo đường thẳng,Giậm chân trước cú mổ; né bên
+EX-dongco-shieldbeetle,Bọ khiên,Quái thường,01_enemies/02_dong_co.png,H2,Chặn hướng trước,Giáp trước hạ thấp; vòng sang bên hoặc sau
+EX-dongco-sandlizard,Kỳ nhông cát,Quái thường,01_enemies/02_dong_co.png,H3,Đào và tập kích,Cát dịch chuyển; né điểm trồi lên
+EX-dongco-goat,Dê sừng xoắn hoang,Quái thường,01_enemies/02_dong_co.png,H4,Lao húc,Cào chân và hạ sừng; nhử qua chướng ngại
+EX-hang-throwbeetle,Bọ ném tinh thể,Quái thường,01_enemies/03_hang_pha_le.png,H1,Tấn công tầm xa,Giơ tinh thể trước khi ném; áp sát theo góc
+EX-hang-burrowworm,Sâu đá đào hang,Quái thường,01_enemies/03_hang_pha_le.png,H2,Đào cắt đường,Đất nhô lên; đổi tuyến
+EX-hang-lightbeetle,Bọ cánh sáng,Quái thường,01_enemies/03_hang_pha_le.png,H3,Hỗ trợ đàn,Bụng nhấp sáng khi hỗ trợ; ưu tiên hạ
+EX-hang-echolizard,Thằn lằn âm vang,Quái thường,01_enemies/03_hang_pha_le.png,H4,Phóng sóng hướng,Hai vây cổ dựng; né ra bên hông
+EX-dam-croc,Cá sấu bùn,Quái thường,01_enemies/04_dam_lay.png,H1,Phục kích cận chiến,Đuôi quẫy và hàm mở; giữ khoảng cách
+EX-dam-mosquito,Muỗi đầm,Quái thường,01_enemies/04_dam_lay.png,H2,Bay lao nhanh,Dừng giữa không trung trước khi lao; né
+EX-dam-crab,Cua rêu,Quái thường,01_enemies/04_dam_lay.png,H3,Quét càng ngang,Càng lớn nâng lên; vòng ra sau
+EX-dam-toad,Cóc độc,Quái thường,01_enemies/04_dam_lay.png,H4,Phun vùng độc,Túi họng phồng; tránh vũng
+EX-tro-emberbug,Bọ than nổ,Quái thường,01_enemies/05_vung_tro.png,H1,Tiến gần tự nổ,Bụng sáng tăng dần; kết liễu từ xa
+EX-tro-ashsnake,Rắn tro,Quái thường,01_enemies/05_vung_tro.png,H2,Trườn và mổ,Cuộn cổ ngắn; né tạt sang bên
+EX-tro-vulture,Chim kền kền tro,Quái thường,01_enemies/05_vung_tro.png,H3,Bổ nhào tầm xa,Bóng cánh thu nhỏ; rời điểm đáp
+EX-tro-pangolin,Tê tê dung nham,Quái thường,01_enemies/05_vung_tro.png,H4,Lăn xuyên đám đông,Cuộn vảy thành cầu; né đường lăn
+EX-elite-rootbear,Gấu rễ cổ,Tinh anh,01_enemies/06_tinh_anh.png,H1,Chặn đường và đập rộng,Hai tay nâng; đứng ngoài vùng dập
+EX-elite-crystalscorpion,Bọ cạp pha lê,Tinh anh,01_enemies/06_tinh_anh.png,H2,Tầm giữa và đánh đuôi,Đuôi gập về sau; né khỏi hướng đâm
+EX-elite-stormlizard,Kỳ đà bão,Tinh anh,01_enemies/06_tinh_anh.png,H3,Quét sóng theo tuyến,Màng cổ dựng và ánh vàng; đi lệch tuyến
+EX-elite-bronzecrab,Cua núi giáp đồng,Tinh anh,01_enemies/06_tinh_anh.png,H4,Giáp nặng và tóm càng,Càng mở rộng; vòng ra sườn
+EX-boss-rootmammoth,Voi Rễ Cổ,Boss,02_bosses/BOSS_01_voi_rung.png,6 góc,Quét ngà / dậm / gọi rễ,Ngà xoay và chân nâng; né ngang và tránh rễ
+EX-boss-windbird,Điểu Vương Sừng Gió,Boss,02_bosses/BOSS_02_chim_sung.png,6 góc,Mổ lao / quạt cánh / bước nhảy,Mào dựng cánh xòe; tránh hướng gió
+EX-boss-crystalscorpion,Bọ Cạp Tinh Vương,Boss,02_bosses/BOSS_03_bo_cap.png,6 góc,Càng kẹp / đuôi đâm / tinh thể,Đuôi nâng hoặc càng mở; né hướng đòn
+EX-boss-marshcroc,Ngạc Vương Đầm Sâu,Boss,02_bosses/BOSS_04_ca_sau.png,6 góc,Lao cắn / quét đuôi / ẩn bùn,Mõm hạ và đuôi vung; giữ hông thoáng
+EX-boss-rootspider,Mẫu Nhện Rễ Đen,Boss,02_bosses/BOSS_05_nhen.png,6 góc,Phóng tơ / dập chân / gọi con,Bụng nhô chân nâng; phá tơ và né vùng đáp
+EX-boss-ashsnake,Xà Vương Tro Lửa,Boss,02_bosses/BOSS_06_ran.png,6 góc,Phun theo hướng / lao mổ / cuộn vùng,Mào mở thân cuộn; di chuyển giữa các vùng
+EX-boss-stonesnail,Ốc Núi Cổ Đại,Boss,02_bosses/BOSS_07_oc.png,6 góc,Giáp vỏ / phun / rút đầu,Đầu rút vào vỏ; đợi mở điểm yếu
+EX-boss-stormape,Vượn Thần Sấm,Boss,02_bosses/BOSS_08_khi.png,6 góc,Ném đá / dập tay / nhảy,Giơ đá hoặc cúi gối; né vùng rơi
