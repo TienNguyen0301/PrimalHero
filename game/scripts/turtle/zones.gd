@@ -187,7 +187,8 @@ func _river(day: Dictionary) -> void:  # suối cạn, lội qua được; chỉ
 	var o := MeshInstance3D.new(); o.mesh = st.commit(); var m := ShaderMaterial.new(); m.shader = load("res://assets/shaders/rua_river.gdshader"); o.material_override = m; o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; root.add_child(o)
 
 func _walls() -> void:
-	wall(Vector3(-31, 0, 4), Vector3(2, 3, 76), 0); wall(Vector3(47, 0, 4), Vector3(2, 3, 100), 0); wall(Vector3(8, 0, -31), Vector3(80, 3, 2), 0); wall(Vector3(-2, 0, 31), Vector3(60, 3, 2), 0); wall(Vector3(26.5, 0, 42), Vector3(3, 3, 24), 0); wall(Vector3(37, 0, 47), Vector3(24, 3, 2), 0)
+	wall(Vector3(-31, 0, 4), Vector3(2, 3, 76), 0); wall(Vector3(47, 0, 4), Vector3(2, 3, 100), 0); wall(Vector3(8, 0, -31), Vector3(80, 3, 2), 0)
+	if Story.side.is_empty(): wall(Vector3(-2, 0, 31), Vector3(60, 3, 2), 0); wall(Vector3(26.5, 0, 42), Vector3(3, 3, 24), 0); wall(Vector3(37, 0, 47), Vector3(24, 3, 2), 0)
 
 # ---------------- lưng rùa ----------------
 func back() -> void:

@@ -43,7 +43,7 @@ func use(id: String) -> bool:  # người chơi chạm ô vũ khí: ném ngay m�
 	_want = id; return true
 
 func _begin(id: String, t: Enemy) -> void:
-	cd[id] = Progress.weapon_cd(id); _wind = WINDUP; _wind_id = id; _wind_target = t; aim_time = 0.45
+	var xa := Stance.burst(id); cd[id] = Stance.gap() if xa and Stance.loaded() > 1 else Progress.weapon_cd(id); _wind = 0.03 if xa else WINDUP; _wind_id = id; _wind_target = t; aim_time = 0.45
 	if id == Progress.main_weapon() and Stance.kind() == "still" and Stance.k() >= 1.0: Juice.glint(player)  # ném nặng: mũi lao loé một nhịp trước khi rời tay
 const FIRE_WAIT := 0.7  # lửa chờ dầu tối đa chừng này giây để tự ra phản ứng
 
@@ -105,8 +105,24 @@ func _physics_process(dt: float) -> void:
 		_free = false; _begin(id, t)
 		return
 
+## Sỏi đôi: viên thứ hai bay sang con khác gần đó; chỉ có một con thì cả hai vào nó.
+func _second(id: String, from: Vector3, t: Enemy, k: float) -> void:
+	var o := t
+	for e in _reachable():
+		if e != t: o = e; break
+	var side := Vector3(cos(player._yaw_to), 0, -sin(player._yaw_to)) * 0.45; Projectile.next = {"mult": k, "twin": true}
+	if o == null: world.throw_ahead(id, from + side, player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0 + side * 2.0)
+	else: world.throw_weapon(id, from + side, o)
+var _load: FxLoad
+func _orbit() -> void:
+	var n := Stance.orbit()
+	if _load == null or not is_instance_valid(_load):
+		if n == 0: return
+		_load = FxLoad.new(); player.add_child(_load)
+	_load.put(n)
+
 func ready_order() -> Array:  # hồi chiêu dài đánh trước để không bị đá cuội chen mất lượt
-	var out: Array = Progress.s.equipped.filter(func(id: String) -> bool: return id != "" and float(cd.get(id, 9.0)) <= 0.0)
+	var out: Array = Progress.s.equipped.filter(func(id: String) -> bool: return id != "" and float(cd.get(id, 9.0)) <= 0.0 and not Stance.holding(id, moving()) and (Stance.trial == "" or id == Progress.main_weapon()))  # đang thử kiểu đánh mới: chỉ Ná bắn cho rõ
 	out.sort_custom(func(a: String, b: String) -> bool: return float(Data.weapon(a).cooldown) > float(Data.weapon(b).cooldown))
 	return out
 
@@ -120,9 +136,11 @@ func _release() -> void:
 		return
 	shots += 1
 	var from := player.hand_pos(); var goal := wall if wall != NO_WALL else player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0
-	Projectile.next = Stance.take(id, moving()); var strong := not Projectile.next.is_empty(); var dash := Projectile.next.has("dash")
+	Projectile.next = Stance.take(id, moving()); var strong := not Projectile.next.is_empty(); var dash := Projectile.next.has("dash"); var pair := float(Projectile.next.get("pair", 0.0))
+	if pair > 0.0: strong = dash; Projectile.next["mult"] = float(Projectile.next.get("mult", 1.0)) * pair
 	if t == null: world.throw_ahead(id, from, goal)
 	else: goal = t.global_position; world.throw_weapon(id, from, t)
+	if pair > 0.0: _second(id, from, t, pair)
 	Projectile.next = {}  # hết đạn trống thì không để phần thưởng rơi sang phát khác
 	Juice.shot(world, id, from, goal, strong)
 	if dash: Juice.trait_fx(world, "da_chay", player.global_position)
@@ -175,6 +193,8 @@ func _aim_wall() -> void:  # không có quái mà ở gần tường nứt: lao 
 
 func _nets(dt: float, mv: bool) -> void:  # thế đánh và các thẻ cần nhìn từng nhịp
 	Stance.step(mv, dt)
+	if Stance.style() == "nap" and not mv and Stance.loaded() > 0 and cd.get(Progress.main_weapon(), 0.0) > Stance.gap(): cd[Progress.main_weapon()] = 0.0  # vừa dừng chân là xả ngay
+	_orbit()
 	if Stance.kind() == "run" and aiming(): Juice.ready(player, "run", Stance.k())  # không có quái thì chạy bình thường; Lao không có dấu tích
 	if Traits.on("dung_vung"):
 		_ward_cd = maxf(0.0, _ward_cd - dt); _still_t = 0.0 if mv else _still_t + dt

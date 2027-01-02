@@ -25,6 +25,10 @@ func _begin_b4x() -> void:
 	bub = Bubble.new(); bub.tw = tw; hud.add_child(bub); tw.bubble.connect(bub.put); tw.moment.connect(func(k: String) -> void: _due = k; _due_t = 0.0)
 	teach = Teach.new(); tw.add_child(teach); teach.setup(tw); beast = BeastMood.new(); tw.add_child(beast); beast.setup(tw)
 	if NoRead.mute(): AudioServer.set_bus_mute(0, true)
+	if B4x.on("side"): var g := SideGate.new(); tw.add_child(g); g.setup(tw); tw.ask_side.connect(func() -> void: _side({})); tw.zone_changed.connect(func(_z: String) -> void: if tw.trip: bub.clear()); tw.side_over.connect(func(r: Dictionary) -> void: _later(_side.bind(r)))
+func _side(r: Dictionary) -> void:
+	if open != null: return
+	var s: Variant = Late.make("side/side_screen"); s.tw = tw; s.r = r; _show(s)
 const WAIT := 6.0
 func _moment(dt: float) -> void:  # chỉ mở lúc không đánh và không giữ cần; chờ lâu quá thì nói bằng hình, không cướp tay người chơi
 	if _due == "" or open != null or tw._busy: return

@@ -280,7 +280,7 @@ func _yard() -> void:
 	_one("env_burnt_trunk", trunk, 0.45)
 
 func _decor_ok(p: Vector2) -> bool:  # cảnh thấp không chặn ai: được ra tới sát viền vùng săn
-	return _near(main, p) > 3.3 and _near(tat, p) > 2.4 and sides.all(func(l: PackedVector2Array) -> bool: return _near(l, p) > 1.9) and p.distance_to(_p(c.da)) > float(c.da_r) + 0.6 and p.x < 31.0 and p.y < 31.6 and not tw.terrain.inside(_v3(p), 0.5)
+	return _near(main, p) > 3.3 and _near(tat, p) > 2.4 and sides.all(func(l: PackedVector2Array) -> bool: return _near(l, p) > 1.9) and p.distance_to(_p(c.da)) > float(c.da_r) + 0.6 and p.x < 31.0 and p.y < (31.6 if Story.side.is_empty() else 44.0) and not tw.terrain.inside(_v3(p), 0.5)
 
 ## Lớp cảnh thấp hai bên đường chính: cụm hoa dại nhạt và đá dẹt, không che ai, dày hơn phía gần máy quay (nửa dưới khung hình).
 func _low() -> void:

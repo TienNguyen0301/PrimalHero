@@ -25,6 +25,7 @@ var b4x: Dictionary      # công tắc, hành trình, chuyện từng ngày, th�
 var journey: Dictionary
 var story: Dictionary
 var traits: Dictionary
+var side: Dictionary     # chuyến phụ buổi sáng và kiểu đánh
 var error: String = ""
 
 var RES_NAME := {"gold": "Vàng", "stone": "Đá", "wood": "Gỗ", "bone": "Xương", "gem": "Ngọc", "heart": "Tim", "heart_stone": "Đá Tim", "core": "Lõi Thú"}
@@ -43,6 +44,7 @@ func load_all() -> bool:
 	weapons = _read("weapons"); statuses = _read("statuses"); enemies = _read("enemies"); loot = _read("loot")
 	quests = _read("quests"); prog = _read("progression"); areas = _read("areas"); gear = _read("gear")
 	turtle = _read("turtle"); map = _read("map"); buildings = _read("buildings"); nights = _read("nights"); unlocks = _read("unlocks"); skills = _read("skills"); skins = _read("skins"); mounts = _read("mounts"); tgear = _read("tgear"); shop = _read("shop"); poi = _read("poi"); layouts = _read("layouts"); beasts = _read("beasts"); b4x = _read("b4x"); journey = _read("journey"); story = _read("story"); traits = _read("traits")
+	side = _read("side")
 	for n in range(2, 6):  # mỗi chương sau một file
 		if FileAccess.file_exists("res://data/story_%d.json" % n): (story.days as Dictionary).merge(_read("story_%d" % n).get("days", {}))
 	return error == ""

@@ -58,7 +58,7 @@ func _banner(a: String, b: String) -> void:
 		else: _pic_say(a + " " + b, "warn" if a.ends_with("!") else "info", 1)
 		return
 	if b.begins_with("Gom đồ"): b = ""
-	Notice.say("banner", a, b, "info", 2 if a.begins_with("Hoàng hôn") or a.begins_with("Đêm ") else 1)
+	Notice.say("banner", a, b, "info", 2 if a.begins_with("Hoàng hôn") or a.begins_with("Đêm ") or tw.trip != null else 1)
 ## Một câu thành hàng hình: icon của tin, rồi từng món kèm số đọc từ câu. Không có gì để vẽ thì bỏ luôn tin.
 const _THINGS := {"gỗ": "wood", "đá": "stone", "Vỏ Sò": "coin", "Ngọc": "gem", "món": ""}
 static var _num_re: RegEx
@@ -199,7 +199,23 @@ func _grow(dt: float) -> void:
 		var gy := 530.0 + _sa.y if _boss.visible else 250.0 + _sa.y if HudGate.lite() else maxf(y, 250.0 + _sa.y)  # giữa phía trên, ngay dưới thanh máu
 		goal.offset_top = gy; goal.offset_bottom = gy + 240.0; goal.modulate.a = 0.85 if fight else 1.0
 	for ra in _rails: ra.offset_top = maxf(276.0 + _sa.y, y if s and ra.right else 0.0)
-	_bag.modulate.a = 1.0
+	_bag.modulate.a = 1.0; _side_hud()
+
+## Trong chuyến phụ không có ví, đồng hồ, bao đồ, tab: chỉ máu, ô việc và một nút ra.
+var _quit: Button
+var _quit_t: float = 0.0
+func _side_hud() -> void:
+	var on := tw.trip != null
+	for c: Control in [_purse, _clock, _bag, _tools]:
+		if on: c.visible = false
+		elif c == _purse: c.visible = true
+	if _quit == null:
+		if not on: return
+		_quit = UiKit.icon_button("exit", func() -> void:
+			if _quit_t > 0.0: _quit_t = 0.0; tw.side_quit()
+			else: _quit_t = 2.5, 132); _quit.name = "ra_gieng"; add_child(_quit); _quit.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT); _at(_quit, -164 - _sa.z, 44 + _sa.y, 132, 132)
+		var l := UiKit.outlined(UiKit.label("Bỏ?", 44, UiKit.AMBER, UiKit.title, true), 12); l.name = "hoi"; l.position = Vector2(-10, 130); l.size = Vector2(152, 60); _quit.add_child(l)  # chu-thiet-yeu: hỏi lại trước khi bỏ chuyến
+	_quit.visible = on; _quit_t = maxf(0.0, _quit_t - get_process_delta_time()); (_quit.get_node("hoi") as Label).visible = _quit_t > 0.0; _quit.modulate.a = 1.0 if _quit_t > 0.0 else 0.75; _quit.pivot_offset = Vector2(66, 66); _quit.scale = Vector2.ONE * (1.08 + 0.06 * sin(_quit_t * 12.0) if _quit_t > 0.0 else 1.0)  # đang chờ bấm lần hai thì nút đập
 
 var _purse: Control
 var _rails: Array[SideRail] = []

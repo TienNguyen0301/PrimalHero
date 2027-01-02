@@ -190,6 +190,7 @@ func _screen() -> void:
 		s.close()
 	elif s is NightScreen: s.close(); s.on_next.call()
 	elif s is StoryEnd: _het(); return
+	elif s is ChapterScreen and a.has("noi") and Tribe.last_won() < 5: print("NOI hạ trùm %d ở ngày %d, lên con mới" % [Tribe.last_won(), Tribe.day()]); s._go()  # noi=1: đi tiếp sang vùng sau như người chơi
 	else: super()
 
 func _het() -> void:

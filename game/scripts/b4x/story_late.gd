@@ -13,6 +13,7 @@ extends StoryActs
 ##   fork   {a: {at, m, k, ic, flag}, b: {...}}: chọn một trong hai, đứng cạnh một nhịp. Không mũi tên nào đẩy về một phía.
 ##   free, stone, brood: cứu người trong lồng, lấy Đá Tim, gặp ổ con non của chính trò chơi; ở đây chỉ dẫn đường và chờ xong.
 ## "props" của ngày: vật bày cảnh; "buddy": người đi săn cùng.
+const TANG := 2.9  # bán kính tảng đá đuổi
 const KINDS := ["see", "trail", "escort", "haul", "guard", "nests", "flee", "cross", "lead", "fork", "free", "stone", "brood"]
 const HURT := 0.07
 var o: Dictionary = {}        # mã bước -> đồ diễn của bước
@@ -298,12 +299,15 @@ func _make_guard(s: Dictionary, z: TurtleZones) -> void:
 		var f := Node3D.new(); add_child(f); f.position = at
 		for x: float in [-1.5, 1.5]: Terrain._box(f, Terrain._mat("wood"), Vector3(0.28, 3.4, 0.28), Vector3(x, 1.7, 0), 0.0, 0.0, true)
 		Terrain._box(f, Terrain._mat("wood"), Vector3(3.6, 0.28, 0.34), Vector3(0, 3.35, 0), 0.0, 0.0, true); q["bell"] = _model(f, "env", "env_bell", Vector3(0, 1.5, 0), 0.9)
+	elif String(s.look) == "cage":  # thú con bị nhốt: đứng cạnh phá lồng, quái kéo tới ngăn
+		q["cage"] = _model(self, "env", "env_cage", at, 0.95); q["pet"] = _who("mount_goat", at, 0.6)
 	else:
 		q["fire"] = _model(self, "env", "env_brazier", at, 1.0, 0.0, Color.WHITE, 1.2)
 	z.wall(at, Vector3(1.3, 2.5, 0), 0.0); q["halo"] = StoryDay._halo(self, Color(1.0, 0.72, 0.34, 0.5), 4.0, at + Vector3.UP * 1.4, false)
 	q["idle"] = func(dt: float, t: float) -> void:
 		var k := clampf(float(q.t) / float(s.sec), 0.0, 1.0); (q.halo as Sprite3D).scale = Vector3.ONE * (0.6 + 1.5 * k); (q.halo as Sprite3D).modulate.a = (0.25 + 0.5 * k) * (0.9 + 0.1 * sin(t * 5.0))
 		if q.has("bell") and q.get("in", false): (q.bell as Node3D).rotation.z = sin(t * 6.0) * 0.28 * (0.4 + 0.6 * k)
+		if q.has("cage") and is_instance_valid(q.cage): (q.cage as Node3D).rotation.z = sin(t * 22.0) * 0.03 * k if q.get("in", false) else 0.0; _clip((q.pet as Dictionary).ap, "run" if q.get("in", false) else "idle")
 		if q.has("fire") and _rng.randf() < dt * (3.0 + 10.0 * k): FxFine.of(tw).embers(at + Vector3.UP * 1.3, 0.5 + 0.4 * k, 2, 1.8 + k, WARM, 0.6)
 func _guard(s: Dictionary, p: Vector3, dt: float) -> bool:
 	var q: Dictionary = o[s.id]; var at := _v(s.at); var inn := _flat(p, at) <= float(s.r); q["in"] = inn
@@ -318,6 +322,7 @@ func _guard(s: Dictionary, p: Vector3, dt: float) -> bool:
 		for i in (g[1] as Array).size(): sd._spawn(String(g[1][i]), tw.inside(_v(g[2]) + Vector3((i % 3) * 1.3 - 1.3, 0, (i / 3) * 1.3)))
 		Audio.sfx("canh_bao_bo", 0.8)
 	if float(q.t) < float(s.sec): return false
+	if q.has("cage"): (q.cage as Node3D).queue_free(); q.erase("cage"); FxImpact.of(tw).debris("go", at + Vector3.UP, Vector3.ZERO, 10, 4.5, 0.35, 1.0, 1.2, 0.9, true); tw._unblock(at)
 	ring.off(); FxFine.of(tw).flare(at + Vector3.UP * 2.0, 3.2, 0.4, 1.0, WARM); tw.shake(0.3); Audio.sfx("jingle_mo_khoa", 1.0); Audio.sfx("chuong" if q.has("bell") else "jingle_mo_khoa", 0.8); return true
 
 # ---------------- phá ổ ----------------
@@ -358,7 +363,7 @@ func _flee(s: Dictionary, p: Vector3, dt: float) -> bool:
 		if s.has("pic_say"): sd._say(String(s.pic_say))
 	run["t"] = float(run.t) + dt; run["stun"] = maxf(0.0, float(run.stun) - dt); var z: float = run.z; var gap := (p.z - z) * dir
 	if float(run.t) < 1.2: sd.look = Vector3(cx, 0, lerpf(p.z, z, 0.6))  # ngó lại một nhịp: cho thấy thứ gì đang tới
-	else: sd.look = Vector3.INF
+	else: sd.look = Vector3(p.x, 0, p.z - dir * 1.8) if String(s.look) == "tang" else Vector3.INF  # đá đuổi: lùi máy để luôn thấy nó sau lưng
 	if float(run.stun) <= 0.0 and float(run.t) > 0.9:
 		z += dir * Progress.move_speed() * float(s.get("k", 0.8)) * dt * (1.3 if gap > 12.0 else 1.0)
 		if (z - (p.z - dir * 0.9)) * dir > 0.0 and absf(p.x - cx) < half + 1.0: z = p.z - dir * 1.0; run["z"] = z; _swept(p, dir, cx)
@@ -377,6 +382,9 @@ func _front(s: Dictionary, cx: float, half: float) -> void:
 		"lava":
 			var m := MeshInstance3D.new(); var pm := BoxMesh.new(); pm.size = Vector3(half * 2.0 + 1.0, 0.5, 46.0); m.mesh = pm; var sm := ShaderMaterial.new(); sm.shader = lava(); m.material_override = sm; m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; add_child(m); run["lava"] = m
 			for i in 6: run.l.append({"n": _model(self, "env", "env_obsidian", Vector3(cx - half + 1.0 + i * (half * 2.0 - 2.0) / 5.0, 0, float(run.z)), 0.8 + 0.3 * (i % 2), i * 1.3)})
+		"tang":  # một tảng đá tròn to gần kín hẻm
+			var n := Node3D.new(); add_child(n); var m := _model(n, "env", "env_boulder_moss", Vector3(0, -TANG, 0), TANG * 0.93, 0.0, Color(1.06, 1.0, 0.94), 0.8); m.position.y = -TANG; n.position = Vector3(cx, TANG, float(run.z)); run.l.append({"n": n}); run["cr"] = (s.get("crush", []) as Array).duplicate()
+			FxFine.of(tw).dust(Vector3(cx, 0, float(run.z)), 2.4, 16, 3.0, 2.0, 1.0, 0.45)
 		"quake", "ash":
 			_fill = MultiMesh.new(); _fill.transform_format = MultiMesh.TRANSFORM_3D; var src := Terrain.merged(self, "env_boulder_moss", [Transform3D.IDENTITY], true, Color(0.62, 0.56, 0.58)); var mi: MeshInstance3D = src[0]; _fill.mesh = mi.mesh; _fill.instance_count = 96; _fill.visible_instance_count = 0
 			var g := MultiMeshInstance3D.new(); g.multimesh = _fill; g.material_override = mi.material_override if mi.material_override else mi.get_surface_override_material(0); add_child(g); g.custom_aabb = AABB(Vector3(-60, -5, -60), Vector3(120, 30, 120)); mi.queue_free()
@@ -392,6 +400,14 @@ func _front_move(s: Dictionary, z: float, dir: float, dt: float) -> void:
 			for i in run.l.size(): var n: Node3D = run.l[i].n; n.position.z = z - dir * (0.4 + 0.5 * absf(sin(t * 1.3 + i))); n.position.y = -0.35 + 0.18 * sin(t * 2.0 + i * 1.7)
 			if fr % 7 == 0: f.embers(Vector3(cx + _rng.randf_range(-half, half), 0.5, z), 0.8, 3, 2.4, WARM, 0.7)
 			if fr % 22 == 0: f.dust(Vector3(cx + _rng.randf_range(-half, half), 0.2, z), 0.9, 4, 1.4, 1.6, 0.9, 0.35); Audio.sfx("da_roi", 0.25, 0.2)
+		"tang":
+			var n: Node3D = run.l[0].n; var was := n.position.z; n.position.z = z - dir * TANG * 0.8; n.position.y = TANG + 0.12 * absf(sin(z * 1.1)); n.rotate_x((n.position.z - was) / TANG); n.position.x = cx + 0.18 * sin(z * 0.7)
+			for id: String in (run.cr as Array).duplicate():  # đá chắn lối bị nghiền nát khi nó lăn qua
+				var b := sd.terrain.find(id)
+				if b.is_empty(): run.cr.erase(id)
+				elif (z - float(b.solid[0].z)) * dir > -0.9: run.cr.erase(id); FxImpact.of(tw).debris("tang", b.solid[0] + Vector3.UP, Vector3(0, 1.0, dir * 3.0), 10, 6.0, 0.42, 1.1, 1.2, 1.0, true); sd.terrain.shatter(id); tw.shake(0.35); Audio.sfx("vo_da", 0.9, 0.1)
+			if fr % 5 == 0: f.dust(Vector3(cx + _rng.randf_range(-half, half) * 0.8, 0, z - dir * 1.5), 0.9, 4, 1.8, 1.6, 0.8, 0.42)
+			if fr % 14 == 0: tw.shake(0.07); Audio.sfx("rua_buoc", 0.45, 0.15)
 		_:
 			while (z - float(run.row)) * dir > 1.3:
 				run["row"] = float(run.row) + dir * 1.35
@@ -404,6 +420,7 @@ func _front_end(s: Dictionary) -> void:
 		if not is_instance_valid(w.n) or String(s.look) != "bats": continue
 		var n: Node3D = w.n; var t := n.create_tween(); t.tween_property(n, "position", n.position + Vector3(_rng.randf_range(-8, 8), 14.0, _rng.randf_range(-6, 6)), 1.2); t.tween_callback(n.queue_free)
 	var z := float(run.z)
+	if String(s.look) == "tang": FxImpact.of(tw).debris("tang", Vector3(float(s.cx), 1.6, z), Vector3(0, 1.0, 2.0), 14, 6.0, 0.45, 1.2, 1.4, 1.0, true); FxFine.of(tw).dust(Vector3(float(s.cx), 0, z), 2.2, 18, 3.4, 2.0, 1.1, 0.45)
 	if String(s.look) != "bats": _block(Vector3(float(s.cx), 0, z - signf(float(s.to) - float(s.from)) * 1.0), Vector3(float(s.half) * 2.0, 2.5, 1.6))
 static var _lava_sh: Shader
 static func lava() -> Shader:  # mặt dung nham: vảy nguội sẫm trôi trên nền đỏ cam

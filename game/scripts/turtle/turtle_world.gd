@@ -715,6 +715,47 @@ func _timeout(p: int) -> void:
 			if Tribe.ad_ok("wait") and Tribe.day() > 1: near_spot = "wait"; spot_changed.emit("wait")
 		DayCycle.P.DUSK: late("Trễ mất rồi!")
 
+# ---------------- chuyến phụ buổi sáng (SideRun): không có Cụ, không đồ rơi, không đồng hồ; về lưng là vẫn buổi sáng ấy ----------------
+signal side_over(r: Dictionary)  # {id, win, time, stars, got, best, new}
+signal ask_side  # bước vào cổng đá
+var trip: SideRun
+func side_out() -> Vector3: return SideGate.out(self)
+func side_enter(id: String) -> void:
+	if _busy or at != "back" or cyc.phase != DayCycle.P.MORNING or not Side.on() or Side.wait(id) != "": return
+	if not Late.full: WaitScreen.hold(get_tree(), side_enter.bind(id)); return
+	_busy = true; Audio.sfx("rua_buoc", 0.8)
+	fade_request.emit(func() -> void:
+		Late.flush(); _build_side(id); at = "hunt"; zone = "side"; root = hunt; _doze(true); solids = _hsol; _fades = _hfade; guide.org = Vector3(0, 0, 6); guide.build()
+		player.global_position = StoryDay._v(Side.def(id).start); player.combat.cancel(); player.set_mount(false); player.health.heal(9999); player.move_input = Vector2.ZERO; near_spot = ""; spot_changed.emit(""); pad_id = ""
+		_snap_cam(); mood("day"); Audio.music("bgm_rung"); zone_changed.emit("hunt"); _busy = false)
+func _build_side(id: String) -> void:
+	_drop_hunt(); var q := Side.def(id); Story.side = q; Story._tam = {"flags": {}}; def = SideRun.build_def(q); goal_n = {}; _hsol = []; _special.clear(); carry_heart = false; bag = {"wood": 0, "stone": 0}; combo = 0; hazard = null; _steps_n = null
+	hunt = Node3D.new(); add_child(hunt); root = hunt; solids = _hsol; terrain = null; shell = null; var b := TurtleZones.new(self, hunt); b.hunt(def); _hfade = b.fades
+	_begin_story(b); trip = SideRun.new(); hunt.add_child(trip); trip.setup(self, id, b); story.tick(0.0, player.global_position)
+func _siding(dt: float) -> void:
+	var p := player.global_position
+	if player.health.dead: return
+	if Tribe.regen() > 0:
+		_regen_t -= dt
+		if _regen_t <= 0.0: _regen_t = 1.0; player.health.heal(Tribe.regen())
+	story.tick(dt, p)
+	if trip: trip.tick(dt, player.global_position)
+func _side_kill(e: Enemy) -> void:  # hạ quái trong chuyến phụ: đủ hình, đủ tim, không kinh nghiệm, không đồ, không tính nhiệm vụ ngày
+	enemies.erase(e); vfx.burst(e.global_position + Vector3.UP * 0.5, Color("#d8c8a0"), 12, 4.5); vfx.sparks(e.global_position + Vector3.UP * 0.7, Color("#ffe08a"), 10, 8.5, 0.12); enemy_died.emit(e.kind); combo = combo + 1 if combo_t > 0.0 else 1; combo_t = 2.6
+	_shake = maxf(_shake, 0.32 if e.def.get("elite", false) else 0.14); Audio.sfx("bom_no", 0.35, 0.15)
+	if e.def.get("elite", false) or randf() < 0.2: drop("heart", 1, e.global_position)
+func side_end(r: Dictionary) -> void:  # ra khỏi giếng, gục, hay bỏ giữa chừng: đều về cổng đá, đầy máu, buổi sáng còn nguyên
+	if trip == null or _busy: return
+	_busy = true; player.combat.cancel(); player.move_input = Vector2.ZERO; var id := String(r.id); var had := Side.stars(id); var was := float(Side.rec(id).get("best", 0.0))
+	fade_request.emit(func() -> void:
+		trip.give_back(); trip = null; Story.side = {}; Story._tam = {"flags": {}}; _drop_hunt(); at = "back"; zone = "back"; root = back; solids = _bsol; _fades = _bfade; _doze(false); guide.org = BACK; guide.build(); def = {}; combo = 0
+		if player.health.dead: player.health.dead = false; player.revive(BACK + side_out())
+		player.global_position = BACK + side_out(); player.health.heal(9999); player.combat.cancel(); _leave_ok = false; Stance.reset()
+		if r.win: Side.record(id, r); Progress.commit()
+		r["new"] = int(r.stars) & ~had; r["was"] = was; r["first"] = r.win and had & 1 == 0
+		_snap_cam(); mood("morning"); Audio.music("bgm_trai"); zone_changed.emit("back"); bag_changed.emit(); _busy = false; side_over.emit(r))
+func side_quit() -> void: if trip: trip.fail()
+
 func late(why: String) -> void:  # chim cõng về, rơi 30% đồ của chuyến đó
 	if _busy or at != "hunt": return
 	_busy = true; near_spot = ""; spot_changed.emit(""); var had := bag.duplicate(); var n := Tribe.lose(bag); dropped += n
@@ -1016,7 +1057,8 @@ func _physics_process(dt: float) -> void:
 	if _busy: return
 	_tick += 1; _crew(dt)
 	if _wait_t > 0.0 and shell and cyc.phase == DayCycle.P.DUSK: _wait_t -= dt; shell.speed = 0.0 if _wait_t > 0.0 else float(Data.turtle.speed_dusk)
-	if at == "hunt": _hunting(dt); _glint()
+	if trip and at == "hunt": _siding(dt)
+	elif at == "hunt": _hunting(dt); _glint()
 	else: _on_back(dt)
 	if _tick % 6 == 0: _fade_blockers()
 
@@ -1321,6 +1363,7 @@ func _spread(e: Enemy) -> void:  # nội tại Ống thổi: con dính độc ch
 	if not g.is_empty(): vfx.toxic(e.global_position, 1.4)
 func on_enemy_died(e: Enemy) -> void:
 	_spread(e)
+	if trip: _side_kill(e); return
 	enemies.erase(e); Progress.s.stats.kills += 1; vfx.burst(e.global_position + Vector3.UP * 0.5, Color("#d8c8a0"), 12, 4.5); enemy_died.emit(e.kind); count("kill", e.kind, 1); combo = combo + 1 if combo_t > 0.0 else 1; combo_t = 2.6; Tasks.add("combo", combo, true); vfx.sparks(e.global_position + Vector3.UP * 0.7, Color("#ffe08a"), 10, 8.5, 0.12); var rung := 0.07 if not e.def.get("elite", false) else 0.3
 	if B4x.on("juice"): _shake = maxf(_shake, rung)  # lượt mới: hạ cả bầy thì rung một nhịp gọn, không cộng dồn
 	else: shake(rung)
@@ -1362,6 +1405,7 @@ func inside(p: Vector3) -> Vector3:
 	return Vector3(o.x * 5.9, p.y, BACK.z + o.y * 8.6)
 
 func _on_player_died() -> void:
+	if trip: get_tree().create_timer(1.1, false).timeout.connect(func() -> void: if trip: trip.fail()); return
 	Progress.s.stats.deaths += 1; _down_t = 0.0
 	if at == "hunt": get_tree().create_timer(1.3, false).timeout.connect(func() -> void: late("Róc gục rồi!"))
 	else: hint.emit("Róc gục! 6 giây nữa dậy lại, giữ lều nhé")

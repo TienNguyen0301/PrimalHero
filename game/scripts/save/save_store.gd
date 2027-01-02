@@ -232,7 +232,7 @@ static func _rua_keys(r: Dictionary, herd: bool = true) -> void:  # khoá thêm 
 		r.today = {"day": int(t.day), "kinds": t.kinds.duplicate(), "mat": t.mat, "slot": t.slot}
 		if t.get("paid") is bool and t.paid: r.today["paid"] = true
 const OPT := {"ads": {}, "event": {}, "haul": {}, "lay": {}, "prep": {}, "ev_bag": [], "ev_next": 0.0, "forged": 0.0, "lv_wait": 0.0, "lay_day": 0.0, "ch2": 0.0, "ch3": 0.0, "ch4": 0.0, "ch5": 0.0,
-	"hunter": "", "lay_free": "", "beast": "", "came": "", "won_gift": "", "cal": 0.0, "story": {}, "traits": {}, "journey": ""}  # khoá rua chỉ có khi đã dùng tới, giá trị mẫu cho biết kiểu
+	"hunter": "", "lay_free": "", "beast": "", "came": "", "won_gift": "", "cal": 0.0, "story": {}, "traits": {}, "journey": "", "side": {}, "variant": {}}  # khoá rua chỉ có khi đã dùng tới, giá trị mẫu cho biết kiểu
 static func _opt_keys(r: Dictionary) -> void:  # sai kiểu thì bỏ khoá, game coi như chưa dùng tới. Số nào _whole không nhận thì ở đây cũng phải sửa, kẻo phục hồi xong mở lại vẫn bị coi là hỏng
 	if not _so(r.day, 1.0): r.day = 1
 	if not _so(r.nights, 0.0): r.nights = 0
@@ -241,6 +241,7 @@ static func _opt_keys(r: Dictionary) -> void:  # sai kiểu thì bỏ khoá, gam
 		if r.flags.has(k) and not r.has(k): r[k] = int(r.day)  # mất ngày vào vùng: coi như vào hôm nay, không tặng lại quà vùng
 	for k: String in OPT:
 		if r.has(k) and typeof(r[k]) != typeof(OPT[k]) and not (OPT[k] is float and r[k] is int): r.erase(k)
+	Side.clean(r)
 	if r.has("cal") and int(r.cal) != B4x.CAL: r.erase("cal")
 	if r.has("story") and not r.story.get("flags") is Dictionary: r.story["flags"] = {}
 	for k: String in ["own", "on"]:

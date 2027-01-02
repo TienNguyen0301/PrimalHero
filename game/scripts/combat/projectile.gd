@@ -51,9 +51,9 @@ func _show(key: String, sc: float) -> void:
 func fire(w: String, model: String, a: Vector3, b: Vector3, speed: float, arc: float, follow: Enemy = null) -> void:
 	id = _next; _next += 1; weapon = w; _a = a; _b = b; _follow = follow; _t = 0.0; _arc = arc; _hit.clear(); active = true; visible = true; _back = false; tint = Color(1.0, 0.95, 0.80, 0.75)
 	_dur = clampf(a.distance_to(b) / speed, 0.12, 1.2); _spin = Vector3(randf_range(6, 11), randf_range(2, 5), 0)
-	boost = float(next.get("mult", 1.0)); _pin = float(next.get("pin", 0.0)); _heavy = bool(next.get("heavy", false)); next = {}
+	boost = float(next.get("mult", 1.0)); _pin = float(next.get("pin", 0.0)); _heavy = bool(next.get("heavy", false)); var twin := bool(next.get("twin", false)); next = {}
 	if w != "" and not from_enemy and not ally and not Data.is_stone(w) and B4x.cal(): b = world.wall_stop(a, b); _b = b; _dur = clampf(a.distance_to(b) / speed, 0.12, 1.2)
-	_k = 1.0; _goc = true; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85)) * (1.0 if boost <= 1.0 else 1.25 if FxStrike.on() and not Juice.own(w) else 1.6)); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
+	_k = 1.0; _goc = not twin; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85)) * (1.0 if boost <= 1.0 else 1.25 if FxStrike.on() and not Juice.own(w) else 1.6)); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
 
 func _aim(d: Vector3, dt: float) -> void:  # model vũ khí dựng với mũi ở trục Y
 	match _fly:

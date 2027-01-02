@@ -2,7 +2,7 @@ class_name Late
 extends Node
 ## Những thứ chưa cần lúc vào làng thì làm sau: mã các màn phủ, ảnh hiệu ứng, và trên web là gói dữ liệu thứ hai (trang tải kéo ngầm).
 ## Nạp từng món lúc hero đứng yên; còn sót thì nạp nốt khi màn hình tối lúc xuống đất. Màn nào mở sớm hơn thì tự nạp ngay lúc mở.
-const SCREENS := ["ui/confirm_screen", "ui/settings_screen", "ui/profile_screen", "ui/kit_screen", "turtle/shop_screen", "turtle/turtle_screen", "turtle/village_screen", "turtle/journey_screen", "turtle/villager_screen", "turtle/night_screen", "turtle/lay_screen", "ui/level_up_screen", "ui/result_screen", "turtle/route_screen", "turtle/nest_screen", "turtle/hunter_screen", "turtle/chapter_screen", "turtle/tasks_screen", "turtle/offer_screen", "turtle/evolve_screen", "turtle/trader_screen", "b4x/journey_map_screen", "b4x/trait_screen", "b4x/unlock_screen"]
+const SCREENS := ["ui/confirm_screen", "ui/settings_screen", "ui/profile_screen", "ui/kit_screen", "turtle/shop_screen", "turtle/turtle_screen", "turtle/village_screen", "turtle/journey_screen", "turtle/villager_screen", "turtle/night_screen", "turtle/lay_screen", "side/side_screen", "ui/level_up_screen", "ui/result_screen", "turtle/route_screen", "turtle/nest_screen", "turtle/hunter_screen", "turtle/chapter_screen", "turtle/tasks_screen", "turtle/offer_screen", "turtle/evolve_screen", "turtle/trader_screen", "b4x/journey_map_screen", "b4x/trait_screen", "b4x/unlock_screen"]
 const SHEETS := ["dust", "boulder", "bomb", "slam", "lava", "icehit", "thunder", "ice", "toxic", "react", "meteor", "spikes"]
 const PACK := "/tmp/them.pck"  # trang tải chép gói thứ hai vào đây
 static var full: bool = true  # đã có đủ dữ liệu; bản máy tính luôn đủ

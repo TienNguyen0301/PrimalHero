@@ -2,15 +2,18 @@ class_name Story
 extends RefCounted
 ## Luật của chuyện từng ngày: đọc data/story.json và cờ trong rua.story.flags. Không đụng cảnh; phần diễn ở StoryDay.
 ## Cờ đặt trong ngày chỉ xuống đĩa cùng mốc sáng hôm sau, nên tắt game giữa ngày là chơi lại đúng ngày đó, không kẹt.
-static func on() -> bool: return B4x.on("story") and Tribe.stage() == 1 and not Tribe.done()
+static var side: Dictionary = {}  # đang ở một chuyến phụ (SideRun): mọi câu hỏi "hôm nay có chuyện gì" trả lời bằng chuyến đó. Cờ ghi tạm, hết chuyến là bỏ
+static var _tam: Dictionary = {"flags": {}}
+static func on() -> bool: return side.is_empty() and B4x.on("story") and Tribe.stage() == 1 and not Tribe.done()
 ## Chương 2 tới 5 (ngày 8 tới 45): data/story_2..5.json. Ở đây chuyện chỉ thay HÌNH đường và chỗ đặt, rồi thêm việc; quái, gỗ đá, hai lối, sự kiện, thưởng vẫn do Tribe tính như cũ.
 ## has() vẫn chỉ nói về chương 1 (mọi luật dẫn người mới); chỗ nào chương sau cũng cần thì hỏi late().
-static func late() -> bool: return B4x.on("story") and Tribe.stage() in [2, 3, 4, 5] and _raw(Tribe.script_day()).has("steps")
+static func late() -> bool: return not side.is_empty() or B4x.on("story") and Tribe.stage() in [2, 3, 4, 5] and _raw(Tribe.script_day()).has("steps")
 static func _raw(n: int) -> Dictionary: return (Data.story.get("days", {}) as Dictionary).get(str(n), {})
-static func day(n: int = 0) -> Dictionary: return _raw(n) if n > 0 else (_raw(Tribe.day()) if Tribe.stage() == 1 else (_raw(Tribe.script_day()) if late() else {}))
+static func day(n: int = 0) -> Dictionary: return _raw(n) if n > 0 else side if not side.is_empty() else (_raw(Tribe.day()) if Tribe.stage() == 1 else (_raw(Tribe.script_day()) if late() else {}))
 static func has() -> bool: return on() and not day().is_empty()
 static func rule(k: String, d: Variant = null) -> Variant: return day().get(k, d) if has() else d  # luật riêng của ngày chuyện (banner, ô bày sẵn, đêm tự tới...), ngày khác trả d
 static func st() -> Dictionary:
+	if not side.is_empty(): return _tam
 	if not Tribe.d().get("story") is Dictionary: Tribe.d()["story"] = {"flags": {}}
 	if not Tribe.d().story.get("flags") is Dictionary: Tribe.d().story["flags"] = {}
 	return Tribe.d().story
