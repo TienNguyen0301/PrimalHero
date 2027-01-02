@@ -10,6 +10,7 @@ func _lam() -> void:
 		var s := st.now(); var i0 := st.idx; var m := "%02d%s" % [k, s.id]; k += 1
 		if toi != "" and s.id != toi: _tele(StoryDay._v(s.at if s.has("at") else (s.pts[-1] if s.has("pts") else [0, 2])) + Vector3(0, 0, 2.5)); st._jump(i0 + 1); continue
 		toi = ""; print("== ", s.id); var n := 0
+		if a.has("nhin"): _tele(StoryDay._v(s.at) + Vector3(0.4, 0, 3.6)); await _cho(0.8); await _shot("nhin"); get_tree().quit(0); return
 		if a.has("cui"):  # chỉ xem cảnh heo chịu thua
 			for i in 24: await get_tree().physics_frame
 			var h: Enemy = tw.trip.act.e; h.health.hp = 1; _tele(h.global_position + Vector3(1.5, 0, 3.4))
