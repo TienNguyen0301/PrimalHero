@@ -29,15 +29,15 @@ func _stars(id: String, v: int, fresh: int, s: float) -> HBoxContainer:
 	return h
 
 func _run_card(id: String) -> void:
-	var w := Side.wait(id); var d := Side.def(id); var b := UiKit.card_button(w == "", func() -> void: if Side.wait(id) == "": close(); tw.side_enter.call_deferred(id) else: warn(w, find_child("vao_" + id, true, false)), 232); b.name = "vao_" + id; body.add_child(b)
+	var w := Side.wait(id); var d := Side.def(id); var b := UiKit.card_button(w == "", func() -> void: if Side.wait(id) == "": close(); tw.side_enter.call_deferred(id) else: warn(w, find_child("vao_" + id, true, false)), 198); b.name = "vao_" + id; body.add_child(b)
 	var h := UiKit.row(24); h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); h.offset_left = 20; h.offset_right = -24; h.mouse_filter = Control.MOUSE_FILTER_IGNORE; b.add_child(h)
-	var im := TextureRect.new(); im.texture = Data.tex("art/side_" + id); im.custom_minimum_size = Vector2(232, 194); im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; im.size_flags_vertical = Control.SIZE_SHRINK_CENTER; im.mouse_filter = Control.MOUSE_FILTER_IGNORE; im.modulate = Color.WHITE if w == "" else Color(0.45, 0.48, 0.48); h.add_child(im)
+	var im := TextureRect.new(); im.texture = Data.tex("art/side_" + id); im.custom_minimum_size = Vector2(214, 162); im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; im.size_flags_vertical = Control.SIZE_SHRINK_CENTER; im.mouse_filter = Control.MOUSE_FILTER_IGNORE; im.modulate = Color.WHITE if w == "" else Color(0.45, 0.48, 0.48); h.add_child(im)
 	var v := UiKit.col(6); v.alignment = BoxContainer.ALIGNMENT_CENTER; v.size_flags_horizontal = Control.SIZE_EXPAND_FILL; h.add_child(v); v.add_child(UiKit.one(String(d.name), 48, 380.0, UiKit.CREAM, UiKit.title))
 	if w != "":
 		var q := UiKit.row(10); q.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(q); q.add_child(UiKit.icon("lock", 48)); var l := UiKit.label(w, 38, UiKit.AMBER, UiKit.bold); l.name = "cho"; q.add_child(l)
-	else: v.add_child(_stars(id, Side.stars(id), 0, 62))
+	else: v.add_child(_stars(id, Side.stars(id), 0, 54))
 	var best := float(Side.rec(id).get("best", 0.0)); var p := UiKit.col(4); p.name = "qua"; p.alignment = BoxContainer.ALIGNMENT_CENTER; p.custom_minimum_size.x = 210; h.add_child(p)  # bên phải: thứ sẽ nhận, qua rồi thì là giờ nhanh nhất
-	var ic := UiKit.icon("cooldown" if Side.won(id) else String(d.prize[0]), 92); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; p.add_child(ic); p.add_child(UiKit.one(clock(best) if Side.won(id) else String(d.prize[1]), 34, 206.0, UiKit.CREAM if Side.won(id) else UiKit.AMBER, UiKit.bold))
+	var ic := UiKit.icon("cooldown" if Side.won(id) else String(d.prize[0]), 80); ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER; p.add_child(ic); p.add_child(UiKit.one(clock(best) if Side.won(id) else String(d.prize[1]), 34, 206.0, UiKit.CREAM if Side.won(id) else UiKit.AMBER, UiKit.bold))
 
 func _kinds() -> void: body.add_child(KindsPanel.new(self, not r.is_empty()))
 func use(v: String) -> void: (find_child("chon", true, false) as KindsPanel).use(v)

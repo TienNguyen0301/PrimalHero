@@ -3,7 +3,7 @@ extends "res://tests/chup_ngay.gd"
 func _lam() -> void:
 	set_process(false); await _cho(1.0); await _dong()
 	if g.open: g.open.close()
-	await _cho(0.2); if int(a.tu) > 9: Side.record("gieng", 5, 104.0)
+	await _cho(0.2); if int(a.tu) > 9: Side.record("gieng", {"win": true, "stars": 5, "time": 104.0, "got": ["nap"]})
 	g._side({}); await _cho(0.9); await _shot("cong"); g.open.close(); await _cho(0.2)
 	if int(a.tu) >= 13:
 		for id: String in ["heo", "ham"]:
