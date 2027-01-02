@@ -16,7 +16,7 @@ func _dung(q: Vector3, s: float) -> void:  # đứng yên một chỗ
 	for i in int(s / 0.1): p.global_position = q * Vector3(1, 0, 1); await sec(0.1)
 
 func _lich() -> void:
-	pre = {"cal": 2}; await fresh(6, DU); ok(B4x.stop() == 7, "bản thử dừng sau ngày 7")
+	pre = {"cal": 2}; await fresh(6, DU); ok(B4x.stop() == 0, "chơi trọn 45 ngày, không dừng sau ngày 7")
 	ok(Tribe.on("villager") and Tribe.on("mount"), "ngày 6: tính năng mở từ ngày 4 không đóng lại")
 	for d in [4, 5, 6, 7]:
 		var q := Story.day(d); ok(not q.is_empty() and q.has("dawn") and not (q.deeds as Array).is_empty(), "ngày %d có chuyện riêng" % d)
@@ -115,5 +115,4 @@ func _thua() -> void:
 
 func _het7() -> void:
 	var b := await _len_trum({"con_non": true}); b.health.hold = false; b.health.hit(999999, 1.0, 1.0, false); await sec(4.5); ok(Tribe.beaten(1) and tw.get_node_or_null("dawn") is StoryHeart, "thắng: vào cảnh ủ đá, không thoại"); ok(not m.open is TurtleTalk, "không hộp thoại")
-	await sec(StoryHeart.FULL + 1.0); ok(m.open is StoryEnd, "xem xong là hết chương 1"); var e: StoryEnd = m.open
-	if e: e.close(); e.on_more.call(); await sec(1.5); ok(Beast.pending() != "" or m.open != null, "xem tiếp: gặp cự thú mới")
+	await sec(StoryHeart.FULL + 1.0); ok(m.open is ChapterScreen and Beast.pending() != "", "xem xong là gặp cự thú mới, đi tiếp được")
