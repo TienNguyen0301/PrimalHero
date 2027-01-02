@@ -1,0 +1,11 @@
+id_de_xuat,ten_vi,row,view_sheet,views_left_right,attack_sheet,poses_left_to_right,vai_tro_de_xuat
+EX-rung-rootspider,Nhện rễ,1,C_enemy_views/C01_rung_rear_top.png,REAR | TOP,C_enemy_attacks/C02_rung_attack.png,WINDUP | IMPACT | END,Gài bẫy rễ
+EX-rung-frog,Ếch nhựa cây,2,C_enemy_views/C01_rung_rear_top.png,REAR | TOP,C_enemy_attacks/C02_rung_attack.png,WINDUP | IMPACT | END,Nhảy đánh vùng nhỏ
+EX-dongco-shieldbeetle,Bọ khiên,1,C_enemy_views/C01_dongco_rear_top.png,REAR | TOP,C_enemy_attacks/C02_dongco_attack.png,WINDUP | IMPACT | END,Chắn mặt trước
+EX-dongco-sandlizard,Kỳ nhông cát,2,C_enemy_views/C01_dongco_rear_top.png,REAR | TOP,C_enemy_attacks/C02_dongco_attack.png,WINDUP | IMPACT | END,Đào và tập kích
+EX-hang-burrowworm,Sâu đá đào hang,1,C_enemy_views/C01_hang_rear_top.png,REAR | TOP,C_enemy_attacks/C02_hang_attack.png,WINDUP | IMPACT | END,Đào cắt đường
+EX-hang-lightbeetle,Bọ cánh sáng,2,C_enemy_views/C01_hang_rear_top.png,REAR | TOP,C_enemy_attacks/C02_hang_attack.png,WINDUP | IMPACT | END,Hỗ trợ đàn
+EX-hang-echolizard,Thằn lằn âm vang,3,C_enemy_views/C01_hang_rear_top.png,REAR | TOP,C_enemy_attacks/C02_hang_attack.png,WINDUP | IMPACT | END,Phóng sóng hướng
+EX-tro-emberbug,Bọ than nổ,1,C_enemy_views/C01_tro_rear_top.png,REAR | TOP,C_enemy_attacks/C02_tro_attack.png,WINDUP | IMPACT | END,Tiến gần tự nổ
+EX-tro-vulture,Chim kền kền tro,2,C_enemy_views/C01_tro_rear_top.png,REAR | TOP,C_enemy_attacks/C02_tro_attack.png,WINDUP | IMPACT | END,Bổ nhào
+EX-tro-pangolin,Tê tê dung nham,3,C_enemy_views/C01_tro_rear_top.png,REAR | TOP,C_enemy_attacks/C02_tro_attack.png,WINDUP | IMPACT | END,Lăn xuyên đám đông
