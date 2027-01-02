@@ -79,6 +79,9 @@ func _burn() -> float: return maxf(1.0, _dmg() / float(Data.statuses.items.burn.
 func warded() -> void:  # vừa đỡ hộ một đòn
 	_t = float(_q.get("every", 10.0)); var p := tw.player.global_position; tw.vfx.ring(p, 1.8, JADE, false, 0.35); tw.vfx.sparks(p + Vector3.UP * 1.2, JADE, 8, 7.0); Audio.sfx("da_trung_nguoi", 0.7, 0.0)
 
+func _break(e: Enemy) -> void:  # Lợn Gai đã liên kết với Heo Đá Già: húc là rơi giáp đá; trong chính chuyến săn ấy thì được dùng thử
+	if tw.trip and tw.trip.act is HuntBoar and e == tw.trip.act.e: tw.trip.act.peel(); return
+	if Side.on() and Side.bond(Progress.mount_id()): e.peel(1.2); tw._ram[e.get_instance_id()] = 1.3
 func ram(e: Enemy, p: Vector3, big: bool = true) -> void:  # cú húc: sát thương gốc rồi cộng nét riêng của con thú
 	var n := Progress.mount_stat("dmg"); var el := ""; var kn := 1.5; var i := e.get_instance_id(); var c := Color("#fff0b8")
 	match kind():
@@ -89,6 +92,7 @@ func ram(e: Enemy, p: Vector3, big: bool = true) -> void:  # cú húc: sát thư
 		"rush": n *= 1.0 + float(_q.mul) * charge()
 		"leap": if _leap > 0.0: n *= 1.0 + float(_q.mul); c = JADE
 		"line": kn = float(_q.knock)
+	if e.rock > 0 and big: _break(e)
 	_hit(e, n, el, _burn() if el == "fire" else 1.0); e.knock(p, kn); tw.vfx.impact(e.global_position + Vector3.UP * e.mid, true, c)
 	if not big: return
 	match kind():

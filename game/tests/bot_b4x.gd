@@ -74,7 +74,7 @@ func _goal(w: World, p: Player) -> Vector3:
 	var pos := p.global_position; var gd := tw.guide as TurtleGuide
 	if kieu == "luoi": return pos if tw.cyc.left > 20.0 else super(w, p)
 	if gd.red: return super(w, p)
-	var s := tw.story.now(); rush = String(s.type) in ["lure", "break", "chase", "cage", "choice", "heart", "haul", "flee", "cross", "lead", "see", "trail"]
+	var s := tw.story.now(); rush = String(s.type) in ["lure", "break", "chase", "cage", "choice", "heart", "haul", "flee", "cross", "lead", "see", "trail", "act"]
 	if String(s.type) == "kill" and tw.story._st.get("foes", []).any(func(e: Variant) -> bool: return is_instance_valid(e) and (e as Enemy).rock > 0): rush = true  # còn giáp: đứng sau đá như mũi tên chỉ
 	if String(s.type) == "choice" and tw.story.acts: var c: Dictionary = tw.story.acts._pick; var q: Vector3 = c.a if a.get("chon", "tru") == "con" else c.b; return q if pos.distance_to(q) > 1.2 else pos
 	if String(s.type) == "fork":

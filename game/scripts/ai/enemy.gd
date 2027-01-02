@@ -103,7 +103,13 @@ func pin(sec: float) -> void:  # lao nặng ghim chân: trùm và con giáp đá
 	if def.get("boss", false) or rock > 0 or _pin_cd > 0.0 or health.dead: return
 	_pin_cd = PIN_REST; stagger(sec)
 
+func peel(sec: float) -> void:  # thú cưỡi húc vỡ: rơi một lớp giáp như khi đâm vào đá
+	if rock <= 0 or health.dead: return
+	_chip_off(global_position + Vector3.UP * mid)
+	if sec > 0.0: stagger(sec)
 func _crash(col: Object, p: Vector3) -> void:  # húc vào vật cứng: mẻ một lớp giáp, choáng
+	_chip_off(p); stagger(CRASH_STUN); crashed.emit(col, p)
+func _chip_off(p: Vector3) -> void:
 	if rock > 0:
 		rock -= 1; Juice.crash(self, p)
 		if rock == 0:
@@ -112,7 +118,6 @@ func _crash(col: Object, p: Vector3) -> void:  # húc vào vật cứng: mẻ m�
 			for r in _plates: r.queue_free()
 			_plates.clear()
 	else: Juice.crash(self, p)
-	stagger(CRASH_STUN); crashed.emit(col, p)
 
 func setup(k: String, w: World, p: Vector3) -> void:
 	kind = k; world = w; def = Data.enemy(k); home = p; position = p

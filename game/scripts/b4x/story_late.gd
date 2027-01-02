@@ -11,10 +11,11 @@ extends StoryActs
 ##   cross  {lanes: [[z, hướng]], beyond}: đàn thú chạy ngang theo nhịp, báo trước bằng bụi và dải đất rung; lựa lúc mà qua.
 ##   lead   {from: [...], to, m, r}: tới gần con nào thì con ấy đi theo; dẫn đủ tới nơi.
 ##   fork   {a: {at, m, k, ic, flag}, b: {...}}: chọn một trong hai, đứng cạnh một nhịp. Không mũi tên nào đẩy về một phía.
+##   act    {do}: việc riêng của một chuyến phụ, do SideRun.act diễn (săn thú, hầm pha lê).
 ##   free, stone, brood: cứu người trong lồng, lấy Đá Tim, gặp ổ con non của chính trò chơi; ở đây chỉ dẫn đường và chờ xong.
 ## "props" của ngày: vật bày cảnh; "buddy": người đi săn cùng.
 const TANG := 2.9  # bán kính tảng đá đuổi
-const KINDS := ["see", "trail", "escort", "haul", "guard", "nests", "flee", "cross", "lead", "fork", "free", "stone", "brood"]
+const KINDS := ["see", "trail", "escort", "haul", "guard", "nests", "flee", "cross", "lead", "fork", "free", "stone", "brood", "act"]
 const HURT := 0.07
 var o: Dictionary = {}        # mã bước -> đồ diễn của bước
 var cam_t: float = 0.0
@@ -109,6 +110,7 @@ func goal(s: Dictionary, g: Dictionary) -> void:
 	if String(s.type) in TYPES: super(s, g); return
 	var q: Dictionary = o.get(s.id, {}); g.type = String(s.type)
 	match String(s.type):
+		"act": if tw.trip and tw.trip.act: tw.trip.act.goal(s, g)
 		"trail": g.n = (s.pts as Array).size(); g.have = int(q.get("i", 0))
 		"guard": g.n = int(s.sec); g.have = mini(int(s.sec), int(q.get("t", 0.0)))
 		"nests": g.n = (q.l as Array).size(); g.have = (q.l as Array).filter(func(c: Dictionary) -> bool: return c.st == 3).size()
@@ -119,6 +121,7 @@ func aim(s: Dictionary, p: Vector3) -> Dictionary:
 	if not _h.is_empty() or cam_t > 0.0: return {}
 	var q: Dictionary = o.get(s.id, {})
 	match String(s.type):
+		"act": return tw.trip.act.aim(s, p) if tw.trip and tw.trip.act else {}
 		"see": return {"p": _v(s.at)}
 		"trail": return {"p": (q.n as Node3D).position * Vector3(1, 0, 1)} if String(s.look) == "beetle" and is_instance_valid(q.n) else {"p": _v(s.pts[mini(int(q.i), s.pts.size() - 1)])}
 		"escort":
@@ -151,6 +154,7 @@ func aim(s: Dictionary, p: Vector3) -> Dictionary:
 func step(s: Dictionary, p: Vector3, dt: float) -> bool:
 	if String(s.type) in TYPES: return super(s, p, dt)
 	match String(s.type):
+		"act": return tw.trip == null or tw.trip.act == null or tw.trip.act.step(s, p, dt)
 		"see": return _see(s, p, dt)
 		"trail": return _trail(s, p)
 		"escort": return _escort(s, p, dt)

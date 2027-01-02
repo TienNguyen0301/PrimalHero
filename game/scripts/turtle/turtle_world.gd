@@ -721,6 +721,10 @@ func _timeout(p: int) -> void:
 signal side_over(r: Dictionary)  # {id, win, time, stars, got, best, new}
 signal ask_side  # bước vào cổng đá
 var trip: SideRun
+func zone_wall(p: Vector3, r: float) -> void: _hz.wall(p, Vector3(r, 2.5, 0), 0.0)
+func beam_len(p: Vector3, d: Vector3, l: float) -> float:  # tia sáng: chạm vách mới dừng, xuyên qua quái và người
+	_q.from = p + Vector3.UP * 0.7; _q.to = _q.from + d * l; var r := get_world_3d().direct_space_state.intersect_ray(_q); return l if r.is_empty() else _q.from.distance_to(r.position)
+var _hz: TurtleZones
 func side_out() -> Vector3: return SideGate.out(self)
 func side_enter(id: String) -> void:
 	if _busy or at != "back" or cyc.phase != DayCycle.P.MORNING or not Side.on() or Side.wait(id) != "": return
@@ -733,13 +737,14 @@ func side_enter(id: String) -> void:
 func _build_side(id: String) -> void:
 	_drop_hunt(); var q := Side.def(id); Story.side = q; Story._tam = {"flags": {}}; def = SideRun.build_def(q); goal_n = {}; _hsol = []; _special.clear(); carry_heart = false; bag = {"wood": 0, "stone": 0}; combo = 0; hazard = null; _steps_n = null
 	hunt = Node3D.new(); add_child(hunt); root = hunt; solids = _hsol; terrain = null; shell = null; var b := TurtleZones.new(self, hunt); b.hunt(def); _hfade = b.fades
-	_begin_story(b); trip = SideRun.new(); hunt.add_child(trip); trip.setup(self, id, b); story.tick(0.0, player.global_position)
+	_hz = b; _begin_story(b); trip = SideRun.new(); hunt.add_child(trip); trip.setup(self, id, b); story.tick(0.0, player.global_position)
 func _siding(dt: float) -> void:
 	var p := player.global_position
 	if player.health.dead: return
 	if Tribe.regen() > 0:
 		_regen_t -= dt
 		if _regen_t <= 0.0: _regen_t = 1.0; player.health.heal(Tribe.regen())
+	if player.mount: _riding(dt, p)
 	story.tick(dt, p)
 	if trip: trip.tick(dt, player.global_position)
 func _side_kill(e: Enemy) -> void:  # hạ quái trong chuyến phụ: đủ hình, đủ tim, không kinh nghiệm, không đồ, không tính nhiệm vụ ngày

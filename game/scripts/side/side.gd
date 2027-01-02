@@ -9,7 +9,11 @@ static func shown() -> bool: return on() and Tribe.day() >= int(Data.side.seal) 
 static func wait(id: String) -> String:  # còn thiếu gì mới vào được, "" là vào được
 	if Tribe.day() < int(def(id).get("from", 1)): return "Ngày %d" % int(def(id).from)
 	if Tribe.prepping() or Tribe.script_day() in (Data.side.shut as Array).map(func(x: float) -> int: return int(x)): return "Sau trùm"
+	match String(def(id).get("need", "")):
+		"boar": if Tribe.works("pen") == 0 or not "boar" in Tribe.mounts(): return "Cần Lợn Gai"
 	return ""
+static func ids() -> Array: return (Data.side.get("runs", {}) as Dictionary).keys()
+static func bond(k: String) -> bool: return k in (Tribe.d().get("bond", []) as Array)  # thú cưỡi đã được liên kết
 static func rec(id: String) -> Dictionary: return (Tribe.d().get("side", {}) as Dictionary).get(id, {})
 static func stars(id: String) -> int: return int(rec(id).get("stars", 0))
 static func won(id: String) -> bool: return stars(id) & 1 == 1
@@ -18,10 +22,15 @@ static func record(id: String, r: Dictionary) -> void:  # chỉ gọi khi đã q
 	var old := rec(id); var best := float(old.get("best", 0.0))
 	Tribe.d().side[id] = {"stars": stars(id) | int(r.stars), "best": float(r.time) if best <= 0.0 else minf(best, float(r.time)), "n": int(old.get("n", 0)) + 1}
 	for v: String in r.got: own(v)
+	var b := String(def(id).get("bond", ""))
+	if b != "" and not bond(b): Tribe.d()["bond"] = (Tribe.d().get("bond", []) as Array) + [b]
 
 # ---------------- kiểu đánh ----------------
 static func kinds(w: String) -> Array: return ((Data.side.get("variants", {}) as Dictionary).get(w, {}) as Dictionary).get("order", [])
 static func kind(w: String, v: String) -> Dictionary: return ((Data.side.get("variants", {}) as Dictionary).get(w, {}) as Dictionary).get(v, {})
+static func weapon_of(v: String) -> String:  # kiểu này là của loại vũ khí nào
+	for w: String in Data.side.get("variants", {}): if v in kinds(w): return w
+	return "sling"
 static func _v() -> Dictionary:
 	if not Tribe.d().has("variant"): Tribe.d()["variant"] = {"own": [], "on": {}}
 	return Tribe.d().variant
@@ -36,6 +45,7 @@ static func clean(r: Dictionary) -> void:  # bản lưu đọc lên: sai kiểu 
 		for k: String in (r.side as Dictionary).keys():
 			var q: Variant = r.side[k]
 			if not q is Dictionary or not ["stars", "best", "n"].all(func(x: String) -> bool: return q.get(x) is float or q.get(x) is int): r.side.erase(k)
+	if r.has("bond"): r["bond"] = (r.bond as Array).filter(func(x: Variant) -> bool: return x is String and Data.mounts.items.has(x))
 	if r.has("variant"):
 		r.variant["own"] = (r.variant.get("own", []) as Array).filter(func(x: Variant) -> bool: return x is String) if r.variant.get("own") is Array else []
 		if not r.variant.get("on") is Dictionary: r.variant["on"] = {}

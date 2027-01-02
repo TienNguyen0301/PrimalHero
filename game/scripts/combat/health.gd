@@ -20,6 +20,7 @@ var ward: bool = false   # được đỡ hộ đúng một đòn kế tiếp
 var guard: float = 1.0    # khiên đá: nhân sát thương nhận vào
 var plate: float = 1.0   # giáp đá của quái: đòn thường (không phải kỹ năng) chỉ còn chừng này
 var hold: bool = false   # quái giáp đá chưa kịp húc lần nào: đòn thường không hạ được
+var spare: int = 0       # không tụt dưới mức này (chuyến săn: con thú không chết, phần cuối do chuyến diễn)
 var stun_k: float = 1.0  # đang choáng thì ăn đòn đau hơn
 
 func setup(m: int, a: float) -> void:
@@ -54,6 +55,9 @@ func _lose(n: int, crit: bool, kind: String) -> void:
 		n = maxi(1, roundi(n * plate))
 		if hold: n = mini(n, hp - 1)
 		chipped.emit()
+		if n <= 0: return
+	if spare > 0:
+		n = mini(n, hp - spare)
 		if n <= 0: return
 	hp = maxi(0, hp - n)
 	damaged.emit(n, crit, kind); changed.emit()

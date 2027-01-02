@@ -6,11 +6,14 @@ const ROLL := 7.2       # đá lăn nhanh chừng này mét một giây
 const WARN := 0.95      # bụi và sỏi nhảy trước khi đá ló ra
 const R := 0.95
 const CRUSH := 60.0     # quái đứng trên đường đá lăn cũng bị cán
+const ACTS := {"heo": "hunt_boar", "ham": "light_vault"}  # chuyến có màn diễn riêng
 var tw: TurtleWorld
+var act: Node3D
 var id: String
 var q: Dictionary
 var time: float = 0.0
 var hits: int = 0       # số lần trúng đá lăn
+var chest: bool = false # đã mở rương kín
 var got: Array = []     # kiểu đánh lấy được trong chuyến này
 var ended: bool = false
 var _keep: Dictionary = {}
@@ -27,11 +30,19 @@ static func build_def(run: Dictionary) -> Dictionary:  # đúng dạng bản đ�
 
 func setup(t: TurtleWorld, k: String, z: TurtleZones) -> void:
 	tw = t; id = k; q = Side.def(k); name = "side"; _rng.seed = 7; _keep = {"load": Progress.s.load.duplicate(), "pick": Progress.s.pick.duplicate()}; _of = Progress.s
-	tw.story_done.connect(_done); var c: Dictionary = q.secret
+	tw.story_done.connect(_done)
+	if q.has("secret"): _make_chest(z)
+	if q.has("take"): _make_gift()
+	if q.has("lanes"): _make_lanes(z)
+	if ACTS.has(k): act = (load("res://scripts/side/%s.gd" % ACTS[k]) as GDScript).new(); add_child(act); act.setup(self)
+	if q.has("ride"): _keep["mount"] = Progress.s.mount; Progress.s.mount = String(q.ride)
+func step_id() -> String: return String(tw.story.now().get("id", "")) if tw.story else ""
+func _make_chest(z: TurtleZones) -> void:
+	var c: Dictionary = q.secret
 	_chest = z.put("env_chest", StoryDay._v(c.at), 0.0, 0.85, 0.7); StoryDay._halo(self, Color(1.0, 0.80, 0.42, 0.55), 3.2, StoryDay._v(c.at) + Vector3.UP * 0.6, false)
+func _make_gift() -> void:
 	_gift = Node3D.new(); add_child(_gift); _gift.position = _at(String(q.take)); var b: Node3D = Data.model("env", "env_monolith").instantiate(); _gift.add_child(b); b.scale = Vector3.ONE * 0.5; b.position.z = -1.1; Toon.apply(b, false, 1.2)
 	var l := FxLoad.new(); _gift.add_child(l); l.position = Vector3(0, 0.1, 0); l.put(4); l.big = 1.5; StoryDay._halo(_gift, Color(0.45, 1.0, 0.92, 0.6), 3.4, Vector3(0, 1.1, 0), false)
-	if q.has("lanes"): _make_lanes(z)
 
 func _at(step: String) -> Vector3:
 	for s: Dictionary in q.steps: if s.id == step: return StoryDay._v(s.at)
@@ -39,35 +50,44 @@ func _at(step: String) -> Vector3:
 
 func tick(dt: float, p: Vector3) -> void:
 	if ended or tw.player.health.dead: return
-	time += dt; _safe = maxf(0.0, _safe - dt); _roll(dt, p); _secret(dt, p)
+	time += dt; _safe = maxf(0.0, _safe - dt); _roll(dt, p)
+	if q.has("secret"): _secret(dt, p)
+	if act: act.tick(dt, p)
 	_follow(dt, p)
 	if is_instance_valid(_gift): _gift.rotation.y += dt * 0.6
 
 # ---------------- việc xong thì mở cửa, trao đồ ----------------
 func _done(step: String) -> void:
-	if (q.open as Dictionary).has(step):
+	if (q.get("open", {}) as Dictionary).has(step):
 		var g := tw.terrain.find(String(q.open[step]))
 		if not g.is_empty(): tw.terrain._open_gate(g); tw.shake(0.35); Audio.sfx("vo_da", 1.0); Audio.sfx("bom_no", 0.6)
 	if step == "cuu": _pet = tw.story.acts.o[step].pet; tw.vfx.ring(_pet.n.global_position, 1.6, Color("#ffd35a"))
-	if step == String(q.take): _gift.queue_free(); _learn(String(q.gives), _at(step))
+	if step == String(q.get("take", "?")): _gift.queue_free(); _learn(String(q.gives), _at(step))
 	if step == String(q.end): finish()
 
+func _open_chest(v: String, at: Vector3) -> void:
+	if v != "": _learn(v, at); return
+	FxFine.of(tw).flare(at + Vector3.UP, 2.4, 0.35, 1.0, Color(1.0, 0.82, 0.42)); FxFine.of(tw).motes(at + Vector3.UP * 0.6, 1.0, 16, 1.0, Color(1.0, 0.86, 0.5)); Audio.sfx("jingle_mo_khoa", 1.0); Audio.buzz(40)
+	for i in 3: tw.drop("heart", 1, at + Vector3(i - 1, 0, 1.0))
 func _learn(v: String, p: Vector3) -> void:  # lấy được kiểu đánh: cầm Ná và dùng thử ngay
 	if not v in got: got.append(v)
-	if Progress.main_weapon() != "sling" and Progress.s.weapons.has("sling"): Progress.carry_at("stone", "sling")
+	var w := Side.weapon_of(v)
+	if Progress.main_weapon() != w and Progress.s.weapons.has(w): Progress.carry_at("stone", w)
 	Stance.trial = v; tw.player.combat.cancel()
 	FxFine.of(tw).flare(p + Vector3.UP * 1.2, 2.6, 0.35, 1.1, Color(1.0, 0.82, 0.42)); FxFine.of(tw).motes(p + Vector3.UP * 0.6, 1.2, 18, 1.1, Color(1.0, 0.86, 0.5)); Audio.sfx("jingle_mo_khoa", 1.0); Audio.buzz(50); tw.shake(0.15)
-	tw.banner.emit(String(Side.kind("sling", v).name) + "!", String(Side.kind("sling", v).say))
+	tw.banner.emit(String(Side.kind(w, v).name) + "!", String(Side.kind(w, v).say))
 
 func finish() -> void:
 	if ended: return
-	ended = true; var s := 1 | (2 if String(q.secret.gives) in got else 0) | (4 if hits == 0 else 0); tw.side_end({"id": id, "win": true, "time": time, "stars": s, "got": got.duplicate()})
+	ended = true; var s := 1 | (2 if (chest if q.has("secret") else act.clean) else 0) | (4 if (time <= float(q.par) if q.has("par") else hits == 0) else 0); tw.side_end({"id": id, "win": true, "time": time, "stars": s, "got": got.duplicate()})
 func fail() -> void:
 	if ended: return
 	ended = true; tw.side_end({"id": id, "win": false, "time": time, "stars": 0, "got": []})
 func give_back() -> void:  # trả đúng món người chơi đang cầm trước chuyến
 	Stance.trial = ""
 	if _keep.is_empty() or not is_same(_of, Progress.s): return
+	if _keep.has("mount"): Progress.s.mount = _keep.mount
+	if is_instance_valid(tw) and is_instance_valid(tw.player) and tw.player.is_inside_tree(): tw.player.set_mount(false)
 	Progress.s.load = _keep.load; Progress.s.pick = _keep.pick; _keep = {}; Progress._fit(); Progress.weapons_changed.emit()
 func _exit_tree() -> void: give_back()
 
@@ -88,8 +108,8 @@ func _secret(dt: float, p: Vector3) -> void:
 	if _chest and Vector2(p.x - _chest.position.x, p.z - _chest.position.z).length() < 1.9:
 		for n in _chest.find_children("*", "Node3D", true, false):
 			if String(n.name).to_lower().contains("lid"): tw._lid_open(n)
-		var at := _chest.position; _chest = null; _learn(String(c.gives), at); return
-	if tw.terrain.find(String(c.wall)).is_empty(): return
+		var at := _chest.position; _chest = null; chest = true; _open_chest(String(c.get("gives", "")), at); return
+	if not c.has("wall") or tw.terrain.find(String(c.wall)).is_empty(): return
 	var wl := tw.terrain.find(String(c.wall))
 	for e: Enemy in tw.enemies:  # đang lao mà sượt tới sát tường là tính húc trúng, không bắt canh từng phân
 		if is_instance_valid(e) and e.state == Enemy.St.ATTACK and tw.terrain.dist(wl, e.global_position) < float(e.def.radius) + 0.9: e.stagger(1.5); tw.terrain.break_wall(String(c.wall)); return

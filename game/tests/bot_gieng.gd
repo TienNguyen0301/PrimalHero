@@ -19,7 +19,7 @@ func _process(d: float) -> void:
 		if t - _g0 > 420.0: print("QUA 420 GIAY o buoc ", tw.story.now().get("id", "")); print("KET THUC HONG"); finished = true; get_tree().quit(1)
 	elif not _vao and g.open == null and tw.at == "back" and not tw._busy and t > 0.5:
 		if a.has("dung"): Side.own(a.dung); Side.wear("sling", a.dung)
-		tw.side_enter("gieng")
+		tw.side_enter(a.get("chuyen", "gieng"))
 var _in := false
 func _luoi() -> void:  # in lưới tìm đường: # là chặn
 	var gd := tw.guide as TurtleGuide
@@ -30,7 +30,7 @@ func _luoi() -> void:  # in lưới tìm đường: # là chặn
 		for x in range(-10, 19): l += "#" if gd._grid.is_point_solid(gd._cell(Vector3(x, 0, z))) else "."
 		print("LUOI %4d %s" % [z, l])
 func _goal(w: World, p: Player) -> Vector3:
-	if tw.trip and a.has("kin") and tw.trip._chest and tw.story.idx == 2:  # ổ đã dập: vào phòng kín
+	if tw.trip and a.has("kin") and is_instance_valid(tw.trip._chest) and tw.story.idx == 2:  # ổ đã dập: vào phòng kín
 		var pos := p.global_position; rush = true; var gd := tw.guide as TurtleGuide; var wall := tw.terrain.find("tuong_kin")
 		var to := Vector3(12.5, 0, 12.6) if wall.is_empty() else Vector3(12.5, 0, 18.6)  # đứng trước tường cho lợn húc
 		if pos.distance_to(to) < 0.5: return pos
