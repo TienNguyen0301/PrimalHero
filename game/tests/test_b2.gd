@@ -106,7 +106,7 @@ func _sang() -> void:  # qua game thật: sáng ngày, đổi vùng, cứu ngư�
 func _giao_dien() -> void:
 	await fresh(3, {"bench": 1}); await shut()
 	m.show_screen("hero"); await sec(0.3); var ks := m.open as KitScreen
-	ok(_text(ks, "Vũ khí kế tiếp: Cung. Hạ Vua Sừng Đá"), "màn Nhân vật luôn hiện mục tiêu kế tiếp")
+	ok(_text(ks.find_child("wp_bow", true, false), "Hạ Vua Sừng Đá") and _text(ks.find_child("wp_xbow", true, false), "Chưa mở"), "màn Nhân vật luôn hiện mục tiêu kế tiếp, ngay trên thẻ của món đó")
 	for id: String in FLAG:
 		ks._quiet = true; ks._info("wp", id); await sec(0.15); ok(_text(ks, Progress.weapon_need(id)) and _nut(ks, "Mang") == null and _nut(ks, "Nâng cấp") == null, "thẻ %s khoá: báo '%s', không có nút mang/nâng" % [id, Progress.weapon_need(id)]); ks.shut_pop()
 	await shut()

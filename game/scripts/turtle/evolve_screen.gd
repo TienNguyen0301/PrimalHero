@@ -4,7 +4,7 @@ extends Board
 var pick: String = ""
 
 func build() -> void:
-	if pick == "": pick = _first()
+	tiers = true; if pick == "": pick = _first()
 	coins = ["gold", "core"]; frame("Tiến hoá vũ khí", "evolve", false); pop_x(close); var w := panel.size.x - 104.0; var s := 250.0; var own: bool = Progress.s.weapons.has(pick); var t := Progress.tier(pick); var lv := Progress.sub_lv(pick); var last := t == 8; var d := Data.fam_at(pick, t)
 	var r := UiKit.row(26); r.name = "o"; r.alignment = BoxContainer.ALIGNMENT_CENTER; body.add_child(r); var a := tile(Data.icon(d.icon), UiKit.WP + t, lv if own else 0, false, own, false, Callable(), s); a.name = "nay"; a.mouse_filter = Control.MOUSE_FILTER_IGNORE; r.add_child(a)
 	if not last: var n := Data.fam_at(pick, t + 1); var ar := UiKit.label("›", 120, UiKit.AMBER, UiKit.title, true); ar.size_flags_vertical = Control.SIZE_SHRINK_CENTER; r.add_child(ar); var b := tile(Data.icon(n.icon), UiKit.WP + t + 1, 1, false, true, false, Callable(), s); b.name = "sau"; b.mouse_filter = Control.MOUSE_FILTER_IGNORE; r.add_child(b)

@@ -5,6 +5,7 @@ const RAR := ["Thường", "Hiếm", "Quý"]
 var _pop: Control
 var _pivot: Node3D
 var _drag: bool = false
+var tiers: bool = false  # màn có món tám bậc thì ô nào cũng mang dấu số bậc ở góc
 
 static func hue(tier: int) -> Color: return UiKit.tier_hue(tier)
 
@@ -21,7 +22,9 @@ func tile(ic: Texture2D, tier: int, lv: int, on: bool, own: bool, up: bool, cb: 
 	elif lv > 0: var l := UiKit.outlined(UiKit.label("Cấp %d" % lv, 27, UiKit.CREAM, UiKit.bold, true), 9); l.position = Vector2(0, s - 52); l.size = Vector2(s, 34); b.add_child(l)
 	if up: _mark(b, "badge_up", Rect2(s - 50, 2, 48, 48))
 	elif not own and tier > 0: _mark(b, "badge_lock", Rect2(s - 50, 4, 44, 44))
-	if on: _mark(b, "badge_check", Rect2(3, 3, 46, 46))
+	var nb := tiers and tier > UiKit.WP
+	if nb: var q := KitParts.Chip.new(tier - UiKit.WP, maxf(50.0, s * 0.34)); q.position = Vector2(-6, -6); b.add_child(q)
+	if on: _mark(b, "badge_check", Rect2(s - 46, s - 48, 46, 46) if nb else Rect2(3, 3, 46, 46))
 	return b
 func _mark(b: Control, n: String, r: Rect2) -> void: var i := UiKit.image("kit4/" + n, r.size); i.stretch_mode = TextureRect.STRETCH_SCALE; i.position = r.position; i.size = r.size; b.add_child(i)
 

@@ -508,6 +508,10 @@ func _shots() -> void:
 				var k: KitScreen = g.open; k._info(q, {"wp": "bow", "gear": "body", "mount": "lizard", "skin": "sakura"}[q]); await wait(0.4); await snap("k_%s_the" % q)
 				if q == "gear": k.shut_pop(); k._tap("hat", "hat"); await wait(0.5); await snap("k_o_mu")
 				g.open.close(); await wait(0.1)
+		"kit3":  # người mới: một, hai món; món chưa có; đủ cấp 10 chờ tiến hoá; bậc cao nhất
+			await _go_day(3, {}, []); Progress.s.weapons = {"sling": 3, "spear": 1}; Progress.s.gear = {"hat": 1}; Progress._fit(); g.hud._loot.clear(); g.show_screen("hero"); await wait(0.6); await snap("m_wp"); var k3: KitScreen = g.open; k3._info("wp", "bow"); await wait(0.3); await snap("m_chua"); k3.shut_pop(); k3._to("gear"); await wait(0.3); await snap("m_gear"); g.open.close(); await wait(0.1)
+			for id: String in Data.weapons.fam_order: Progress.s.weapons[id] = 80
+			Progress.s.weapons["rang"] = 50; Progress.s.weapons["blow"] = 65; Progress.s.gear = {"hat": 79, "body": 75, "boots": 74, "neck": 73}; Progress._fit(); g.show_screen("hero"); await wait(0.6); await snap("m_cao"); k3 = g.open; k3._info("wp", "sling"); await wait(0.3); await snap("m_cao_the"); k3._info("wp", "rang"); await wait(0.3); await snap("m_len_bac"); ((k3._pop.find_child("bac_8", true, false)) as Button).pressed.emit(); await wait(0.2); await snap("m_cham_bac"); g.open.close()
 		"thucuoi":  # 21 thú cưỡi: màn chọn thú (đủ, chưa đủ), rồi cưỡi từng con ngoài đất săn
 			await _go_day(16, {"bench": 3, "pen": 5}, ["bup", "won", "heart", "meo", "won2"]); Progress.new_mounts(); g.hud._loot.clear(); await wait(0.3); g._first = "mount"; g.show_screen("hero"); await wait(0.7); await snap("man_thieu"); (g.open.body.get_parent() as ScrollContainer).scroll_vertical = 9999; await wait(0.2); await snap("man_thieu_b"); (g.open as KitScreen)._info("mount", "tricera"); await wait(0.4); await snap("the_chua_co"); g.open.close(); await wait(0.1)
 			for id: String in Data.mounts.items: Progress.s.mounts[id] = 3
