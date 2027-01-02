@@ -305,7 +305,7 @@ const SAC := {"cave": {"cliff": [Color("#3e4a69"), 0.14, 0.07], "moss": [Color("
 static func _mat(name_: String) -> ShaderMaterial:  # dùng shader toon sẵn có, không thêm shader mới
 	var k := name_ + sac if SAC.get(sac, {}).has(name_) else name_
 	if not _mats.has(k):
-		var d: Array = SAC[sac][name_] if k != name_ else {"cliff": [Color("#8a7a68"), 0.14, 0.07], "moss": [Color("#7d9445"), 0.02, 0.10], "wall": [Color("#c3b196"), 0.0, 0.16], "wall2": [Color("#a8937a"), 0.0, 0.16], "crack": [Color("#2b1d14"), 0.0, 0.02], "wood": [Color("#8a5a36"), 0.12, 0.08], "wood_end": [Color("#d8b27c"), 0.10, 0.05], "ledge": [Color("#93a056"), 0.0, 0.05]}[name_]
+		var d: Array = SAC[sac][name_] if k != name_ else {"cliff": [Color("#8a7a68"), 0.14, 0.07], "moss": [Color("#7d9445"), 0.02, 0.10], "wall": [Color("#c3b196"), 0.0, 0.16], "wall2": [Color("#a8937a"), 0.0, 0.16], "crack": [Color("#2b1d14"), 0.0, 0.02], "wood": [Color("#8a5a36"), 0.12, 0.08], "wood_end": [Color("#d8b27c"), 0.10, 0.05], "ledge": [Color("#93a056"), 0.0, 0.05], "pot": [Color("#b5653a"), 0.05, 0.08]}[name_]
 		var m := Toon.make(null, 0.0); m.set_shader_parameter("tex", _tex(d[0], d[1], d[2])); _mats[k] = m
 	return _mats[k]
 static func _mesh(parent: Node3D, mesh: Mesh, mat: Material, shadow: bool) -> MeshInstance3D:

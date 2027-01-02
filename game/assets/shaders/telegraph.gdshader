@@ -24,13 +24,13 @@ void fragment() {
     if (d < 0.0) discard;
     if (mem > 0.5) {
         float n = texture(nhieu, wp * 0.20 + vec2(0.0, TIME * 0.03)).r; vec3 e = texture(ke, wp * 0.27).rgb;
-        float ne = texture(nhieu, wp * 0.42 + vec2(TIME * 0.10, -TIME * 0.07)).r; float song = 0.38 + 0.62 * smoothstep(0.38, 0.62, ne);
-        float soi = (exp(-pow((d - 0.06) * 16.0, 2.0)) * 0.42 + exp(-d * 6.0) * 0.62) * (0.45 + 0.55 * song); float vao = exp(-d * 3.1) * (0.55 + 0.45 * song);
+        float ne = texture(nhieu, wp * 0.42 + vec2(TIME * 0.10, -TIME * 0.07)).r; d -= smoothstep(0.30, 0.70, ne) * 0.14; float song = 0.38 + 0.62 * smoothstep(0.38, 0.62, ne);
+        float soi = (exp(-pow((d - 0.14) * 8.0, 2.0)) * 0.24 + exp(-max(d, 0.0) * 5.0) * 0.50) * (0.45 + 0.55 * song); float vao = exp(-d * 3.1) * (0.55 + 0.45 * song);
         float q = f + (n - 0.5) * 0.12 + (e.b - 0.5) * 0.14; float day = smoothstep(prog + 0.02, prog - 0.16, q) * step(0.01, prog); float mui = exp(-pow((q - prog) * 11.0, 2.0)) * step(0.02, prog);
         float khe = (smoothstep(0.05, 0.85, e.r) * 0.8 + e.g * e.g * 0.5) * max(day, mui * 0.7);  // kẽ đất đỏ rực ở phần đã nung
         float a = 0.10 + 0.08 * n + vao * 0.30 + day * (0.22 + 0.16 * n) + mui * 0.20; float nong = clamp(soi * 0.80 + mui * 0.30 * n + khe * (0.25 + 0.55 * prog) + vao * 0.15, 0.0, 1.0);
         vec3 c = mix(vec3(0.34, 0.055, 0.035), vec3(0.84, 0.20, 0.07), smoothstep(0.0, 0.45, nong + vao * 0.35 + day * 0.18)); c = mix(c, vec3(1.0, 0.62, 0.26), smoothstep(0.42, 0.95, nong));
-        ALBEDO = mix(c, vec3(1.0, 0.90, 0.72), chop * 0.80); ALPHA = clamp(max(max(a, nong * 0.92), chop * 0.72), 0.0, 0.94) * smoothstep(0.0, 0.035, d);
+        ALBEDO = mix(c, vec3(1.0, 0.90, 0.72), chop * 0.80); ALPHA = clamp(max(max(a, nong * 0.92), chop * 0.72), 0.0, 0.94) * smoothstep(0.0, 0.13, d);
     } else {
     float edge = smoothstep(0.16, 0.09, d);
     float stripe = smoothstep(0.42, 0.5, abs(fract((p.x + p.y) * 0.9) - 0.5) * 1.0 + 0.12);

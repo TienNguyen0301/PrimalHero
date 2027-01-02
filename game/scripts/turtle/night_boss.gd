@@ -35,6 +35,23 @@ func _home() -> StoryHome: var h: StoryHome = (world as TurtleWorld).home; retur
 func hush(p: Vector3, sec: float) -> void:  # con non gọi: bỏ dở đòn, quay đầu nhìn
 	_calm = p; stagger(sec); play("idle", 0.7)
 
+## Lối giữa hai nhà hẹp hơn thân nó (lưng Tê Tê): giậm chân tại chỗ một nhịp thì nó xô qua, không đứng kẹt tới sáng.
+var _jam: float = 0.0
+var _jam_p := Vector3.INF
+var _thru: float = 0.0
+func _shove(dt: float) -> void:
+	if _thru > 0.0:
+		_thru -= dt
+		if _thru <= 0.0: collision_mask = solid
+		return
+	if state != St.CHASE or staggered() or off(prey()).length() < float(def.range): _jam = 0.0; _jam_p = global_position; return
+	_jam += dt
+	if _jam < (4.0 if flat_dist(world.player.global_position) < 7.5 else 1.5): return  # đang giáp mặt thì cứ đánh ở đó, bỏ mặc nó thì nó xô vào
+	if global_position.distance_to(_jam_p) < 0.5: _thru = 1.6; collision_mask = 0; world.shake(0.2); Audio.sfx("chat_go", 0.9); FxFine.of(world).dust(global_position, 1.3, 10, 2.2, 1.2, 0.7, 0.4)
+	_jam = 0.0; _jam_p = global_position
+func topple(sec: float) -> void:  # hơi phụt, nước dội: bỏ dở mọi đòn, khuỵu xuống
+	velocity = Vector3.ZERO; chain.clear(); _post = {}; _done(0.3); stagger(sec); play("recover", 0.5)
+
 func _on_died() -> void:
 	super()
 	if B4x.cal() and Tribe.stage() == 1 and kind == "stonehorn_night": play("recover", 0.5)  # không chết: quỵ xuống, cảnh sau nó đứng dậy bỏ đi
@@ -55,6 +72,7 @@ func _physics_process(dt: float) -> void:
 			position.y = 0.0; _model.rotation = Vector3(0, _yaw, 0); collision_layer = 4; hidden_now = false; world.shake(0.5); world.vfx.ring(global_position, 5.0, Color("#e0a050")); world.vfx.burst(global_position, Color("#7a6a58"), 26, 7.0); Audio.sfx("bom_no_to"); start(); world.boss_started.emit(self)
 		return
 	super(dt)
+	if B4x.cal(): _shove(dt)
 	if _calm != Vector3.INF:
 		if not staggered(): _calm = Vector3.INF
 		else: var d := _calm - global_position; _yaw = lerp_angle(_yaw, atan2(d.x, d.z), 1.0 - exp(-7.0 * dt)); _model.rotation.y = _yaw
@@ -66,6 +84,7 @@ func _resolve(pl: Player) -> void:
 		if not _post.is_empty(): _left = maxf(0.6, StoryActs._flat(global_position, _post.p) - 1.3)
 		return
 	if move == "spikes":
+		if _home() is BossHome: (_home() as BossHome).grow(_spots, pl.global_position)
 		for s in (world as TurtleWorld).structs():
 			for q in _spots:
 				if Vector2(s.closest(q).x - q.x, s.closest(q).z - q.z).length() < float(c.radius) * 0.7: s.health.hit(float(def.attack) * float(def.tent) * 0.5, 1.0, 1.0, false); break

@@ -132,7 +132,7 @@ func ribbons(p: Vector3, n: int, tu: float, den: float, cao: Vector2, life: floa
 		_put("dai", p, Vector3(tu * randf_range(0.75, 1.15), den * randf_range(0.8, 1.2), quet * randf_range(0.7, 1.25)), Vector3(wait + randf() * life * 0.30, life * randf_range(0.75, 1.1), width * tier(i, n)), Vector3(cao.x * randf_range(0.5, 1.3), cao.y * randf_range(0.7, 1.2), dai * randf_range(0.7, 1.2)), c, Color(a0 + TAU * (i + randf() * 0.5) / n, randf(), randf_range(0.0, 0.5), randf_range(0.8, 1.6)))
 ## 6. Sóng xung kích trong mờ, nằm trên đất; mép dừng đúng bán kính r.
 func shock(p: Vector3, r: float, life: float = 0.45, k: float = 1.0, c1: Color = Color(1.0, 0.82, 0.48), c2: Color = Color(0.80, 0.42, 0.18), wait: float = 0.0, mem: float = 0.0) -> void:  # mem 1: luồng bụi lăn không có đường mép, cho đòn thường
-	_plate("song", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.14), Vector3(p.x, p.y + 0.06, p.z)), life, wait, -1, {"manh": k, "c1": c1, "c2": c2, "mem": mem})
+	_plate("song", Transform3D(Basis.from_scale(Vector3(r, 1, r) * 1.14), Vector3(p.x, p.y + 0.06, p.z)), life, wait, -1, {"manh": k, "c1": c1, "c2": c2, "mem": maxf(mem, 0.7)})  # chủ dự án chê mọi vòng kẻ: sóng nào cũng là luồng bụi, không còn đường mép
 func haze(p: Vector3, r: float, life: float = 0.45, k: float = 1.0, c1: Color = Color(1.0, 0.82, 0.48), c2: Color = Color(0.80, 0.42, 0.18), wait: float = 0.0) -> void: shock(p, r, life * 0.85, k * 0.42, c1, c2, wait, 1.0)  # chỉ là hơi bụi loang: đậm hơn nữa thì thành cái đĩa màu trên cỏ
 ## 7. Nạp năng lượng: hạt và dải bị hút về p, lõi sáng dần. sec: đúng bằng lúc tung đòn.
 func charge(p: Vector3, r: float, sec: float, c: Color = GOLD, n: int = 34) -> void:

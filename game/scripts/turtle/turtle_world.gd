@@ -800,6 +800,7 @@ func begin_night(wait: float = 0.0) -> void:
 		if int(Tribe.d().prep.lost) > 0: Tribe.d().prep.s = "retry"
 		Progress.commit()
 	arms.ready_night(); power.ready_night()
+	if BossHome.want() and not (home and is_instance_valid(home)): home = BossHome.new(); back.add_child(home); home.setup(self)  # đêm trùm chương sau: thứ để quật ngã nó
 	if home and is_instance_valid(home): home.refill()
 	if StoryHome.silent(): arms._t["back"] = INF
 	siege_lost = false; player.health.heal(9999); night_t = -2.5 - wait; waves.clear(); boss = null; near_spot = ""; spot_changed.emit("")
@@ -814,6 +815,7 @@ func begin_night(wait: float = 0.0) -> void:
 const BUILD := {"tower": "Dựng chòi", "bench": "Dựng bàn", "fence": "Dựng rào"}
 ## Đích trong làng ngày chuyện (hợp đồng mục 5): ra cổng, cục lửa đang bay vào bếp, dựng chòi, đi lấy đồ còn thiếu. {} là không có gì phải chỉ.
 func home_goal() -> Dictionary:
+	if is_instance_valid(home) and home is BossHome and at == "back" and not _busy and cyc.phase == DayCycle.P.NIGHT: return home.goal()
 	if not Story.has() or at != "back" or _busy: return {}
 	if awake or get_node_or_null("dawn") != null: return {}  # sáng đã thắng đêm (cảnh sáng, màn hết bản thử): không còn việc gì để chỉ
 	if home and is_instance_valid(home) and (cyc.phase == DayCycle.P.NIGHT or story != null and story.done()):
@@ -1621,6 +1623,9 @@ var _wake: Node3D           # con suối đã ở lại phía sau, hoặc đang 
 var _pile: Dictionary = {}  # đống đá chặn cổng: {p, r, slow, dir}
 func _story_back() -> void:
 	if _props and is_instance_valid(_props): _props.queue_free()
+	if is_instance_valid(home) and home is BossHome:
+		if BossHome.want(): return
+		home.queue_free()
 	_props = null; _wake = null; _pile = {}; home = null
 	if not Story.on() or back == null: return
 	_props = Node3D.new(); back.add_child(_props)
