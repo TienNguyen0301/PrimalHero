@@ -144,17 +144,17 @@ func _bolt_slot() -> Node3D:
 	root.visible = false; _bolts.append(root); return root
 
 func _bolt_move(f: Dictionary, p: Vector3, dt: float) -> void:  # đặt sỏi (nếu là Ná) và vệt hình nêm chỉ ngược hướng bay
-	var root: Node3D = f.bolt; var sling: bool = f.id == "sling"; var d: Vector3 = f.dir
+	var root: Node3D = f.bolt; var sling: bool = f.id == "sling"; var d: Vector3 = f.dir; var manh: bool = f.strong or f.get("q") != null and (f.q as Projectile).kieu
 	var da: Node3D = root.get_child(0); var tail: Node3D = root.get_child(1); var side := d.cross(Vector3.UP).normalized()
 	da.visible = sling
 	if sling:
-		var s := 0.58 if f.strong else 0.40
+		var s := 0.58 if manh else 0.40
 		f.spin = float(f.get("spin", 0.0)) + dt * 22.0
 		da.position = p; da.basis = Basis(side, f.spin).scaled(Vector3.ONE * s)
 	var flown := Vector2(p.x - f.from.x, p.z - f.from.z).length()
 	var lg := minf((1.4 if f.strong else 0.68) if sling else (3.4 if f.strong else 2.6), flown)
 	var w := (0.30 if f.strong else 0.17) if sling else (0.36 if f.strong else 0.28)
-	if FxStrike.on(): tail.visible = false; FxHit.fly(world, not sling, p, d, flown, f.strong, int(f.get("fid", 1))); root.visible = true; return
+	if FxStrike.on(): tail.visible = false; FxHit.fly(world, not sling, p, d, flown, manh, int(f.get("fid", 1))); root.visible = true; return
 	tail.visible = sling and lg > 0.15  # lao: vệt mềm vẽ ở _run_shots, nêm đặc viền đen trông như lưỡi dao
 	if tail.visible:
 		var head := p - d * (0.12 if sling else 0.55) - Vector3.UP * (0.0 if sling else 0.12)
@@ -264,6 +264,10 @@ func puff(p: Vector3, n: int, v: float, wide: float, life: float, c: Color) -> v
 
 # ---------------- đạn ----------------
 ## Ná: "tách" cao, giòn. Lao: "vù" trầm. Đòn mạnh thêm bụi dưới chân, tiếng trầm và máy giật ngược.
+const LUA_VANG := Color(1.0, 0.80, 0.36)
+func style_shot(from: Vector3, to: Vector3, left: int) -> void:
+	var d := ((to - from) * Vector3(1, 0, 1)).normalized(); snd("ban_na", 0.9, 1.45 - 0.12 * left); kick(-d, 0.07)
+	if FxStrike.on(): var f := FxFine.of(world); f.flare(from + d * 0.3, 0.95, 0.12, 1.0, LUA_VANG, 0.0, false, 0.4); f.lance(from + d * 1.3, d, 2.4, 0.30, 0.16, LUA_VANG, 1.1, 0.4); f.sparks(from, FxTier.count(6), 5.5, 0.055, 0.30, LUA_VANG, Vector2(0.1, 0.8), d, 0.5)
 func shot(id: String, from: Vector3, to: Vector3, strong: bool) -> void:
 	var dir := (to - from) * Vector3(1, 0, 1); dir = dir.normalized() if dir.length() > 0.01 else Vector3.BACK
 	var spear := id == "spear"; var feet := Vector3(from.x, 0.15, from.z) - dir * 0.6
@@ -353,7 +357,7 @@ func _duoi4() -> void:
 		q.set_meta("duoi_id", q.id)
 		if d.length() < 0.02: d = q.get_meta("duoi_d", q._b - q._a)
 		d = d.normalized(); q.set_meta("duoi_p", p); q.set_meta("duoi_d", d)
-		FxHit.fly4(world, loai, p, d, p.distance_to(q._a), -q._t * q._dur * 24.0, q.boost > 1.0, 9000 + q.id % 500, Color(q._def.get("trail", "#ffd98f")))
+		FxHit.fly4(world, loai, p, d, p.distance_to(q._a), -q._t * q._dur * 24.0, q.boost > 1.0 or q.kieu, 9000 + q.id % 500, Color(q._def.get("trail", "#ffd98f")))
 
 func _back(at: Vector3) -> float:  # cắm trước mặt con vật vừa trúng, con càng to càng lùi: không chìm vào hông nó
 	var back := 0.8

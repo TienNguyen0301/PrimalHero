@@ -7,6 +7,7 @@ var boost: float = 1.0  # nhân sát thương của phát này
 const HEAVY_SIDE := 1.3
 var _pin: float = 0.0
 var _heavy: bool = false  # ném nặng: chạm đất, tường thì báo cho chuyện
+var kieu: bool = false   # phát của kiểu đánh: to hơn, đuôi đậm
 var active: bool = false
 var id: int = 0
 var weapon: String = ""
@@ -51,7 +52,7 @@ func _show(key: String, sc: float) -> void:
 func fire(w: String, model: String, a: Vector3, b: Vector3, speed: float, arc: float, follow: Enemy = null) -> void:
 	id = _next; _next += 1; weapon = w; _a = a; _b = b; _follow = follow; _t = 0.0; _arc = arc; _hit.clear(); active = true; visible = true; _back = false; tint = Color(1.0, 0.95, 0.80, 0.75)
 	_dur = clampf(a.distance_to(b) / speed, 0.12, 1.2); _spin = Vector3(randf_range(6, 11), randf_range(2, 5), 0)
-	boost = float(next.get("mult", 1.0)); _pin = float(next.get("pin", 0.0)); _heavy = bool(next.get("heavy", false)); var twin := bool(next.get("twin", false)); next = {}
+	boost = float(next.get("mult", 1.0)); _pin = float(next.get("pin", 0.0)); _heavy = bool(next.get("heavy", false)); var twin := bool(next.get("twin", false)); kieu = twin or next.has("pair") or next.has("style"); next = {}
 	if w != "" and not from_enemy and not ally and not Data.is_stone(w) and B4x.cal(): b = world.wall_stop(a, b); _b = b; _dur = clampf(a.distance_to(b) / speed, 0.12, 1.2)
 	_k = 1.0; _goc = not twin; bounce = 0; _stone = Data.is_stone(w); _def = Data.weapon(w) if w != "" else {}; _bomblet = false; _show(model, float(_def.get("size", 0.85)) * (1.0 if boost <= 1.0 else 1.25 if FxStrike.on() and not Juice.own(w) else 1.6)); _fly = String(_def.get("fly", "tumble")); _side = (1.5 if randf() < 0.5 else -1.5) if _fly == "flat" else 0.0; global_position = a; rotation = Vector3.ZERO; _aim((b - a).normalized() + Vector3.UP * arc * 4.0 / maxf(1.0, a.distance_to(b)), 0.0); reset_physics_interpolation()
 
@@ -255,6 +256,7 @@ func _strike(e: Enemy, d: Dictionary, mult: float, crit: bool) -> void:
 	var gong := e.state == Enemy.St.WINDUP  # nhìn trước khi đánh: đòn này có thể huỷ cú gồng
 	e.health.hit(float(d.base_damage), mult, 1.0, crit, d.element, "hit", ngam)
 	Juice.hit(e, weapon, e.global_position + Vector3.UP * e.mid, Vector3(_b.x - _a.x, 0, _b.z - _a.z).normalized(), boost > 1.0, crit)
+	if kieu and FxStrike.on(): var ff := FxFine.of(world); var at := e.global_position + Vector3.UP * e.mid; ff.flare(at, 1.25, 0.14, 0.9, FxLayer.LUA_VANG, 0.0, false, 0.6); ff.sparks(at, FxTier.count(7), 6.0, 0.06, 0.34, FxLayer.LUA_VANG, Vector2(0.1, 1.0), Vector3(_b.x - _a.x, 0, _b.z - _a.z).normalized(), 0.8)
 	if e.health.dead: return
 	if _pin > 0.0: e.pin(_pin)
 	if gong and Progress.weapon_radius(weapon) > 0.0 and e.rock == 0 and not e.def.get("boss", false) and Traits.on("pha_don"):

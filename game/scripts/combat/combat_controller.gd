@@ -124,7 +124,10 @@ func _orbit() -> void:
 func ready_order() -> Array:  # hồi chiêu dài đánh trước để không bị đá cuội chen mất lượt
 	var out: Array = Progress.s.equipped.filter(func(id: String) -> bool: return id != "" and float(cd.get(id, 9.0)) <= 0.0 and not Stance.holding(id, moving()) and (Stance.trial == "" or id == Progress.main_weapon()))  # đang thử kiểu đánh mới: chỉ Ná bắn cho rõ
 	out.sort_custom(func(a: String, b: String) -> bool: return float(Data.weapon(a).cooldown) > float(Data.weapon(b).cooldown))
+	var m := Progress.main_weapon()
+	if Stance.special(moving()) and float(cd.get(m, 9.0)) < LEAD: return out.filter(func(id: String) -> bool: return id == m)  # phát của kiểu đánh ra liền mạch, món phụ nhường một nhịp (hồi chiêu của nó vẫn chạy)
 	return out
+const LEAD := 0.25
 
 func _release() -> void:
 	var id := _wind_id; var t := _wind_target
@@ -137,12 +140,14 @@ func _release() -> void:
 	shots += 1
 	var from := player.hand_pos(); var goal := wall if wall != NO_WALL else player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0
 	Projectile.next = Stance.take(id, moving()); var strong := not Projectile.next.is_empty(); var dash := Projectile.next.has("dash"); var pair := float(Projectile.next.get("pair", 0.0))
+	var mark := pair > 0.0 or Projectile.next.has("style")
 	if pair > 0.0: strong = dash; Projectile.next["mult"] = float(Projectile.next.get("mult", 1.0)) * pair
 	if t == null: world.throw_ahead(id, from, goal)
 	else: goal = t.global_position; world.throw_weapon(id, from, t)
 	if pair > 0.0: _second(id, from, t, pair)
 	Projectile.next = {}  # hết đạn trống thì không để phần thưởng rơi sang phát khác
 	Juice.shot(world, id, from, goal, strong)
+	if mark: Juice.style_shot(world, from, goal, Stance.loaded() if Stance.style() == "nap" else 1)
 	if dash: Juice.trait_fx(world, "da_chay", player.global_position)
 	if Traits.damage_mult(world) > 1.0: Juice.trait_fx(world, "giu_leu", player.global_position)
 	player._held.fire()

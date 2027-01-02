@@ -31,6 +31,8 @@ static func orbit() -> int:  # số viên sỏi bay quanh người
 ## Sỏi nạp: đang chạy thì giữ lại, nạp dần; đứng lại mới bắn, xả hết số đã nạp rồi bắn nhịp thường.
 static func holding(id: String, moving: bool) -> bool: return moving and style() == "nap" and id == Progress.main_weapon()
 static func burst(id: String) -> bool: return style() == "nap" and id == Progress.main_weapon() and loaded() >= 1
+static func special(moving: bool) -> bool:  # phát kế của món chính là phát của kiểu đánh
+	return style() == "nap" and not moving and loaded() >= 1 or style() == "doi" and moving and orbit() > 0
 static func gap() -> float: return float(_q().get("gap", 0.1))
 
 ## Ná có thẻ Đà chạy thì chung một vạch: vạch đầy đúng lúc phát to sẵn sàng, không có hai vạch chồng nhau.
@@ -60,7 +62,7 @@ static func take(id: String, moving: bool) -> Dictionary:
 	if not B4x.on("traits") or id != Progress.main_weapon(): return {}
 	var o := {}
 	if kind() == "still" and not moving and _still >= STILL_NEED: o = {"mult": HEAVY, "pin": PIN, "heavy": true}; _still = 0.0
-	if burst(id): _sac -= 1.0
+	if burst(id): _sac -= 1.0; o["style"] = true
 	var two := style() == "doi" and moving and _run >= float(_q().sec)
 	if _big and Traits.on("da_chay"): o["mult"] = maxf(float(o.get("mult", 1.0)), float(Traits.def("da_chay").mult)); o["dash"] = true; _big = false; _run = 0.0
 	if two: o["pair"] = float(_q().k)  # hai viên, mỗi viên nhẹ hơn: nhân vào phần đã có

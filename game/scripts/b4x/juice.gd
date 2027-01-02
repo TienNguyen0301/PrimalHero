@@ -23,6 +23,9 @@ static func ping(p: Vector3) -> void:  # sỏi nảy khỏi vật quá cứng: t
 static func shot(w: World, id: String, from: Vector3, to: Vector3, strong: bool) -> void:  # lúc đạn rời tay
 	var f := _fx(w)
 	if f: f.shot(id, from, to, strong)
+static func style_shot(w: World, from: Vector3, to: Vector3, left: int) -> void:  # phát của kiểu đánh: loé vàng ở tay, tiếng cao dần theo viên
+	var f := _fx(w)
+	if f: f.style_shot(from, to, left)
 static func hit(e: Enemy, id: String, p: Vector3, dir: Vector3, strong: bool, crit: bool) -> void:  # đòn thường trúng
 	var f := _foe(e)
 	if f: calm(e); f.hit(e, id, p, dir, strong, crit)
