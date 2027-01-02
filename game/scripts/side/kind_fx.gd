@@ -28,7 +28,7 @@ static func bead(f: FxLayer, at: Vector3, d: Vector3, i: int) -> void:  # con th
 static func orbit(f: FxLayer, p: Vector3, tang: Vector3, key: int) -> void:  # Xoáy quanh: đuôi gió dài bám theo món đang quay (gọi mỗi khung)
 	var w := FxFine.of(f.world)
 	w.tail(p, -tang * 2.2, 0.42, 1.15, CAM.lerp(VANG, 0.5), 7000 + key % 500, 0.75)
-	if Engine.get_physics_frames() % 2 == 0: w.lance(p, tang, 1.5, 0.30, 0.22, CAM, 1.1, 0.7)  # mỗi dư ảnh tắt sau 0,22 giây: nối lại thành cung, thấy cả đường quay
+	if Engine.get_physics_frames() % 2 == 0: w.lance(p, tang, 1.7, 0.46, 0.34, CAM, 1.3, 0.75)  # mỗi dư ảnh tắt sau 0,34 giây: nối lại thành cung, thấy cả đường quay
 	if Engine.get_physics_frames() % 3 == 0:
 		w.embers(p, 0.25, 2, 0.55, VANG, 0.4, 0.06); w.ground_light(p * Vector3(1, 0, 1), 0.85, 0.18, 0.55, VANG)
 		w.dust(p * Vector3(1, 0, 1), 0.1, 1, 0.4, 0.55, 0.40, 0.26)
