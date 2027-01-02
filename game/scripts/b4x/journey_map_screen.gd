@@ -66,6 +66,7 @@ func turtle_at() -> Vector2: return _way.sample_baked(_s)
 func _head_h() -> float: return _head.position.y + _head.size.y + 20.0 if _head else 360.0
 func _low() -> float: return (_foot.position.y if _foot else get_viewport_rect().size.y - 420.0) - 20.0
 func _cam_max() -> float: return maxf(0.0, TALL - (_low() + 100.0) / _z)  # mép dưới bản đồ được chui dưới bảng, để cự thú ở nơi đầu tiên không bị bảng che
+func _glow_at(p: Vector2, r: float) -> void: _map.draw_texture_rect(JourneyScreen._soft(), Rect2(p - Vector2(r, r) * _z, Vector2(r, r) * 2.0 * _z), false, Color(1.0, 0.82, 0.42, 0.7))  # vũng sáng mềm, không vòng kẻ
 func _frame() -> void:  # cả chặng rừng, từ chỗ đang đứng tới Đá Tim, gọn giữa hai bảng: nhìn một cái thấy đích
 	var vs := get_viewport_rect().size; var top_ := _head_h(); var low := _low()
 	var a := spot(_at_len.size() - 1).y - 250.0; var b := spot(0).y + 190.0
@@ -298,11 +299,11 @@ func _stops(now: float) -> void:
 			if near: _label(u + Vector2(0, -126), String(s.name), int(29 * _z), UiKit.CREAM); _marks(s, u + Vector2(0, -66))
 			else: _label(u + Vector2(52 * side, -16), String(s.name), int(29 * _z), UiKit.CREAM, Color(0.045, 0.08, 0.065, 0.86), side); _marks(s, u + Vector2(86 * side, 46))
 		elif here:
-			_map.draw_circle(p, (70.0 + 10.0 * sin(now * 3.0)) * _z, Color(1.0, 0.85, 0.4, 0.24)); _map.draw_arc(p, 62.0 * _z, 0, TAU, 48, UiKit.AMBER, 8.0, true)
+			_glow_at(p, 104.0 + 10.0 * sin(now * 3.0))
 			if walking: _disc(p, 52.0 * _z, Color("#2d4a38"), UiKit.AMBER, 7.0); _icon(String((s.get("icons", [s.icon]) as Array)[0]), p, 42.0 * _z)  # cự thú chưa tới: vẫn thấy đích
 		elif next:
 			var tu := turtle_at(); if tu.x > u.x and tu.x - u.x < 340.0 and absf(tu.y - u.y) < 200.0: side = -1  # cự thú đứng bên phải thì nhãn né sang trái
-			var f := fmod(now * 0.8, 1.0); _map.draw_arc(p, (54.0 + 34.0 * f) * _z, 0, TAU, 48, Color(1.0, 0.85, 0.4, 1.0 - f), 7.0, true)
+			_glow_at(p, 108.0 + 14.0 * sin(now * 3.0))
 			var ic: Array = s.get("icons", [s.icon]); _disc(p, 52.0 * _z, Color("#2d4a38"), UiKit.AMBER, 7.0); _icon(String(ic[0]), p, 42.0 * _z); _label(u + Vector2(68 * side, 0), String(s.name), int(34 * _z), UiKit.AMBER, Color(0.045, 0.08, 0.065, 0.9), side)
 			if mode == "end":  # có người bị nhốt đang gọi
 				var q := _p(u + Vector2(72 * side, -82)); _disc(q, 46.0 * _z, Color("#f6ebd6"), Color("#c2502f"), 5.0); _icon("heart", q, 34.0 * _z * (1.0 + 0.12 * sin(now * 7.0)))

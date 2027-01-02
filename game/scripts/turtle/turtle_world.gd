@@ -1486,7 +1486,7 @@ const MOODS := {  # nắng, độ sáng, màu nền, độ sáng nền, sương,
 	"morning": ["#f7e6d2", 0.76, "#aab4d0", 0.32, "#c8c79c", -40.0, 0.5], "day": ["#fbead2", 0.82, "#a8b8cc", 0.31, "#9fbf8a", -52.0, 0.0],
 	"dusk": ["#f5935a", 0.88, "#b08aa8", 0.40, "#e08a5a", -24.0, 0.6], "night": ["#9db6f5", 0.60, "#5f74b0", 0.50, "#26355c", -58.0, 1.25]}
 func mood(n: String) -> void:
-	var m: Array = MOODS[n].duplicate(); var th: Dictionary = Data.turtle.themes.get(def.get("theme", "forest"), {}) if at == "hunt" else {}
+	var m: Array = MOODS[n].duplicate(); var th: Dictionary = TurtleZones.theme(String(def.get("theme", "forest"))) if at == "hunt" else {}
 	if n == "day" and th.has("sun"): m[0] = th.sun; m[4] = th.fog
 	var cv: bool = th.get("kit", "") == "cave"; _lamp.visible = cv
 	if cv: m[1] = float(th.energy) * (1.0 if n == "day" else 1.25); m[2] = th.amb; m[3] = th.amb_e; m[4] = th.fog; _lamp.light_energy = 1.15

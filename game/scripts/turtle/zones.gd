@@ -36,11 +36,18 @@ func put(id: String, p: Vector3, yaw: float = 0.0, sc: float = 1.0, col: float =
 	if _wild and id in FLAT:
 		for q in Toon.meshes(n): (q.get_surface_override_material(0) as ShaderMaterial).set_shader_parameter("glow_k", 0.18)  # vết sáng trên đá thường dễ tưởng là quặng
 	return n
+static func theme(k: String) -> Dictionary:  # màu đất, nắng của vùng; bản mới nâng sáng các vùng quá tối (hang, tro, dung nham) để thấy rõ người và quái
+	var t: Dictionary = Data.turtle.themes.get(k, {})
+	if not (B4x.cal() and B4x.on("story")) or not t.has("g1") or Color(t.g1).get_luminance() > 0.29: return t
+	var o := t.duplicate(); var l := clampf((0.31 - Color(t.g1).get_luminance()) * 1.1, 0.05, 0.15)
+	for c: String in ["g1", "g2", "d1", "d2"]: if t.has(c): o[c] = "#" + Color(t[c]).lightened(l).to_html(false)
+	if t.has("energy"): o["energy"] = float(t.energy) + 0.12; o["amb_e"] = float(t.amb_e) + 0.16
+	return o
 func hunt(day: Dictionary) -> void:
 	_wild = true
 	rng.seed = int(day.seed); var lane := float(day.get("lane_x", Data.turtle.lane_x)); paths = [[[lane - 3, 62], [lane - 3, -62]], [[lane, 62], [lane, -62]], [[lane + 3, 62], [lane + 3, -62]]]
 	for l: Array in day.paths: paths.append(l)
-	th = Data.turtle.themes.get(day.get("theme", "forest"), {})
+	th = theme(String(day.get("theme", "forest")))
 	for k: String in ["g1", "g2", "d1", "d2"]:
 		if th.has(k): tone[k] = Color(th[k])
 	for k: String in ["leaf", "rock"]:
