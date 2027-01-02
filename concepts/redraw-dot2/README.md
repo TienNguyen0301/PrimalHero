@@ -21,3 +21,8 @@ Bản bàn giao art, không thay source game, không đổi chỉ số hoặc c�
 2. Chọn đúng quái Đợt 1 từ mapping C; dùng concept gốc cùng với tờ góc sau/trên, kiểm ở camera thật của game.
 3. Dựng animation theo nhịp báo đòn/phát đòn/hồi thế, song song test đối phó bằng di chuyển.
 4. Không ghi đè asset tốt chưa có yêu cầu; chụp ảnh sau tích hợp đối chứng.
+
+## Bổ sung — sáu góc Nỏ & tư thế chiến đấu
+- [B_weapon_turnarounds](B_weapon_turnarounds): WP-xbow-1 và WP-xbow-5, sáu góc, mỗi cây chỉ một mũi tên.
+- [BOSS_03_bo_cap_attacks_v2.png](C_boss_attack/BOSS_03_bo_cap_attacks_v2.png): 4 hàng, 12 pose; ba hàng cũ giữ nguyên, hàng 4 là đâm trụ / kẹt đuôi và hở lưng / rút đuôi loạng choạng. [Hàng 4 gốc riêng](C_boss_attack/BOSS_03_bo_cap_attack04_stuck.png).
+- [EX-tro-vulture_recovery_v2.png](C_enemy_attacks/EX-tro-vulture_recovery_v2.png): pose HỒI mới, thay cho ô hàng 2 cột 3 của `C_enemy_attacks/C02_tro_attack.png`. Mỏ cắm xuống đất, hai cánh xoè rũ, chân bám đất giằng rút mỏ; không bay lên. Các pose còn lại giữ nguyên. Dùng pose riêng để dựng animation, không dùng khung hồi cũ.
