@@ -7,6 +7,7 @@ Làm lại trải nghiệm 45 ngày: chơi là hiểu, ít chữ, mỗi ngày m�
 
 ## Chỗ làm
 - Mã mới nhất: `~/lam_viec/ph_b4x/tien`, nhánh `b4x/tien_trinh`. Kho git của cây này là `~/lam_viec/ph_b432/w/.git`, không phải thư mục `/mnt/hdd/tiennh/GameFree/PrimalHero`.
+- Đã đẩy lên GitHub ngày 02/01/2027 theo lời chủ dự án: nhánh `b4x/tien_trinh` ở `https://github.com/TienNguyen0301/PrimalHero` (kho công khai). Máy khác: `git clone -b b4x/tien_trinh <kho>`, rồi chạy Godot 4.7.2 `--headless --path game --import` một lượt. Các script trong `tools/ph_b4x/` viết cho đường dẫn của máy này. `origin` của cây `tien` là thư mục trong máy, muốn đẩy thì ghi thẳng địa chỉ GitHub.
 - `kieu` (`b4x/kieu_danh`) đã gộp hết vào `tien`, không cần dùng nữa.
 - Tài liệu gốc sửa ở `/mnt/hdd/tiennh/GameFree/PrimalHero/docs/`, bản chép nằm trong nhánh.
 - Công cụ: `~/lam_viec/ph_b4x/*.sh`, bản chép ở `tools/ph_b4x/` trong nhánh.
@@ -40,7 +41,7 @@ Làm lại trải nghiệm 45 ngày: chơi là hiểu, ít chữ, mỗi ngày m�
 Chưa có người thật chơi các chuyến mới, chưa nghe tiếng, chưa đo FPS. Một chuyến khoảng hơn 2 phút, mục tiêu 3–5 phút.
 
 ## Luật đã chốt
-- Không push, không merge main, không đụng bản 1.5, không deploy, không đụng cổng 8787 và 8791–8799 khi chưa được bảo. Commit ở máy trên `b4x/*` thì được.
+- Không push thêm, không merge main, không đụng bản 1.5, không deploy, không đụng cổng 8787 và 8791–8799 khi chưa được bảo. Commit ở máy trên `b4x/*` thì được.
 - Giữ schema 3, tính năng mới tắt được. Không tăng máu quái theo sức hero. Không tự trao thưởng việc chưa làm.
 - Không đo trên Redmi. Không dùng vòng tròn kẻ. Không gợi ý chuyện ngày sau. Mũi tên chỉ sai là lỗi nặng.
 - Commit không có dòng ghi tên AI.
