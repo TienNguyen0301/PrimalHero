@@ -21,6 +21,19 @@ func _dong() -> void:
 		if s is TurtleTalk and (s.then as Callable).is_valid(): s.then.call()
 		await _cho(0.1)
 func _vi() -> Dictionary: return {"w": Progress.s.wallet.duplicate(), "xp": Progress.s.xp, "lv": Progress.s.level, "g": Progress.s.gear.duplicate(true), "wp": Progress.s.weapons.duplicate(true), "day": Tribe.day(), "load": Progress.s.load.duplicate(), "mount": Progress.s.mount}
+func _lot(gd: TurtleGuide, z: float) -> Array:  # các ô đi được ngay trên đường cửa (loang từ nam lên bắc qua dải ±2 m)
+	var o: Array = []; var seen := {}; var hang: Array = []; var c0 := gd._cell(Vector3(0, 0, z + 2.5)); var c1 := gd._cell(Vector3(0, 0, z - 2.5)); var y0 := mini(c0.y, c1.y); var y1 := maxi(c0.y, c1.y); var tu := c0.y; var den := c1.y
+	for x in range(gd._cell(Vector3(-11, 0, z)).x, gd._cell(Vector3(11, 0, z)).x + 1): hang.append(Vector2i(x, tu))
+	hang = hang.filter(func(c: Vector2i) -> bool: return not gd._grid.is_point_solid(c) and absf(gd._pos(c).x) < 7.2)
+	for c: Vector2i in hang: seen[c] = true
+	while not hang.is_empty():
+		var c: Vector2i = hang.pop_back()
+		if c.y == den: o.append(snappedf(gd._pos(c).x, 0.1)); continue
+		for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var q := c + d
+			if seen.has(q) or q.y < y0 or q.y > y1 or not gd._grid.is_in_boundsv(q) or gd._grid.is_point_solid(q): continue
+			seen[q] = true; hang.append(q)
+	return o
 func _the(id: String) -> Node: return g.open.find_child("vao_" + id, true, false)
 func _lam() -> void:
 	# --- màn cổng: chỉ hiện nơi đã mở và một nơi kế ---
@@ -39,6 +52,16 @@ func _lam() -> void:
 		var f: Dictionary = SaveStore.new("user://test_san_%d.json" % q[2]).load_save().data as Dictionary; ok(int(f.schema_version) == 3 and int(f.rua.side[q[0]].stars) == 7, "%s: xuống đĩa, schema 3" % q[0])
 		if q[0] == "heo": ok(Side.bond("boar") and "boar" in f.rua.get("bond", []), "liên kết Lợn Gai còn trên đĩa")
 		else: ok(Side.has("chong") and "chong" in f.rua.variant.own, "Lao chông còn trên đĩa")
+	# --- cửa: đóng thì không có đường nào lách qua, việc xong thì mở ---
+	for id: String in Side.ids():
+		tw.side_enter(id); await _cho(1.0); var gd := tw.guide as TurtleGuide
+		for b: Dictionary in Side.def(id).map.blocks:
+			if b.type != "gate" or absf(float(b.a[1]) - float(b.b[1])) > 0.5: continue
+			var za := (StoryDay._v(b.a) + StoryDay._v(b.b)) * 0.5; var lo := _lot(gd, za.z); ok(lo.is_empty(), "%s: cửa %s đóng mà còn khe ở x=%s" % [id, b.id, lo])
+		tw.side_quit(); await _cho(1.0); await _dong()
+	tw.side_enter("ham"); await _cho(1.0)
+	for k: String in ["mat1", "vac", "mat2", "kieu", "giu"]: tw.story_done.emit(k)
+	await _cho(0.5); ok(tw.terrain.find("cua3").is_empty(), "hạ bọ chúa thì cửa ra mở"); tw.side_quit(); await _cho(1.0); await _dong()
 	# --- hầm: con lạc ở phòng trước không giữ chân ---
 	tw.side_enter("ham"); await _cho(1.0); var v: LightVault = tw.trip.act; var s: Dictionary = {}
 	for q: Dictionary in tw.trip.q.steps: if q.id == "giu": s = q.duplicate(true)

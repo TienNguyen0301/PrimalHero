@@ -2176,6 +2176,9 @@
    "gives": "chong",
    "take": "kieu",
    "end": "ra",
+   "open": {
+    "giu": "cua3"
+   },
    "par": 150,
    "secret": {
     "at": [

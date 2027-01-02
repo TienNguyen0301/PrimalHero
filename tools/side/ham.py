@@ -18,7 +18,7 @@ eyes={"m1":{"p":[5.6,26.2],"lamp":"g1","gate":"cua1","yaw":-20},"m2":{"p":[-5.8,
 P=[{"m":"env_gate_keystone","p":[0,-27.0],"s":0.8,"halo":["#5cf0e6",4.0,1.4]}]
 for i,(x,z,s) in enumerate([(-6.7,39,.9),(6.6,36.5,.8),(-6.8,29,1.0),(6.9,8.0,.9),(-6.9,13.5,.8),(-6.8,-6.6,1.0),(6.8,-9.4,.9),(-6.9,-16.5,.9),(6.9,-15.0,.8)]): P.append({"m":"env_quartz" if i%3 else "env_crystal_rock","p":[x,z],"s":s,"yaw":i*50})
 P+=[{"m":"env_monolith","p":[-3.9,-25.8],"s":0.8,"yaw":25},{"m":"env_monolith","p":[3.9,-25.8],"s":0.8,"yaw":-25}]
-ham={"id":"ham","name":"Hầm Pha Lê","from":14,"place":"Hầm Pha Lê","start":[0,41.2],"gives":"chong","take":"kieu","end":"ra","par":150,
+ham={"id":"ham","name":"Hầm Pha Lê","from":14,"place":"Hầm Pha Lê","start":[0,41.2],"gives":"chong","take":"kieu","end":"ra","open":{"giu":"cua3"},"par":150,
  "secret":{"at":[13.4,16.8]},"lamps":lamps,"eyes":eyes,"win":"Qua Hầm Pha Lê!","lose":"Lên khỏi hầm","prize":["wp_spear_1","Lao chông"],"why":[["exit","Ra khỏi hầm"],["chest","Chiếu mắt kín"],["cooldown","Dưới 2:30"]],
  "steps":S,"props":P,"after":"",
  "map":{"seed":1414,"theme":"cave_teal","more":0,"lane_x":900,"paths":[main],"clusters":[],"nodes":[],"goals":[],"blocks":B,

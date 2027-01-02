@@ -44,7 +44,7 @@ func _make_gift() -> void:
 	_gift = Node3D.new(); add_child(_gift); _gift.position = _at(String(q.take)); var b: Node3D = Data.model("env", "env_monolith").instantiate(); _gift.add_child(b); b.scale = Vector3.ONE * 0.5; b.position.z = -1.1; Toon.apply(b, false, 1.2)
 	var w := Side.weapon_of(String(q.gives))
 	if w == "sling" or w == "": var l := FxLoad.new(); _gift.add_child(l); l.position = Vector3(0, 0.1, 0); l.put(4); l.big = 1.5
-	else: var m: Node3D = Data.model("weapons", String(Data.weapon(w).model)).instantiate(); _gift.add_child(m); m.position = Vector3(0, 1.3, 0); m.scale = Vector3.ONE * 1.3; Toon.apply(m, false, 1.3)
+	else: var m: Node3D = Data.model("weapons", String(Data.weapon(w).model)).instantiate(); _gift.add_child(m); m.position = Vector3(0, 1.1, 0.2); m.scale = Vector3.ONE * 2.0; m.rotation = Vector3(0.0, 0.0, -PI * 0.3); Toon.apply(m, false, 1.3)
 	StoryDay._halo(_gift, Color(0.45, 1.0, 0.92, 0.6), 3.4, Vector3(0, 1.1, 0), false)
 
 func _at(step: String) -> Vector3:
@@ -78,7 +78,8 @@ func _learn(v: String, p: Vector3) -> void:  # lấy được kiểu đánh: c�
 	if Progress.main_weapon() != w and Progress.s.weapons.has(w): Progress.carry_at("stone", w)
 	Stance.trial = v; tw.player.combat.cancel()
 	FxFine.of(tw).flare(p + Vector3.UP * 1.2, 2.6, 0.35, 1.1, Color(1.0, 0.82, 0.42)); FxFine.of(tw).motes(p + Vector3.UP * 0.6, 1.2, 18, 1.1, Color(1.0, 0.86, 0.5)); Audio.sfx("jingle_mo_khoa", 1.0); Audio.buzz(50); tw.shake(0.15)
-	tw.banner.emit(String(Side.kind(w, v).name) + "!", String(Side.kind(w, v).say))
+	var say := func() -> void: if not ended and is_instance_valid(tw): tw.banner.emit(String(Side.kind(w, v).name) + "!", String(Side.kind(w, v).say))
+	create_tween().tween_callback(say).set_delay(1.7 if v == String(q.get("gives", "")) else 0.05)  # việc kế cũng vừa hiện to giữa màn: chờ nó thu về góc rồi mới nói tên kiểu
 
 func finish() -> void:
 	if ended: return

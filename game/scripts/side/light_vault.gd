@@ -7,7 +7,7 @@ const REACH := 7.5      # đứng trong chừng này thì tia theo mình
 const LONG := 15.0
 const TURN := 3.4       # tia xoay nhanh chừng này rad một giây
 const LOCK := 1.1       # chiếu vào mắt đá chừng này giây thì mở
-const SNAP := 0.30      # lệch dưới chừng này rad thì tia tự ngậm vào mắt đá
+const SNAP := 0.38      # lệch dưới chừng này rad thì tia tự ngậm vào mắt đá
 const WIDE := 0.55
 const BURN := 0.20      # mỗi nhịp đốt một phần năm giây
 const SEAR := 0.075     # phần máu mất mỗi nhịp; con to ăn ít hơn
@@ -133,7 +133,7 @@ func _assist(k: String, yaw: float) -> float:  # đứng gần đúng hướng m
 	for i: String in eyes:
 		if eyes[i].open or String(run.q.eyes[i].lamp) != k: continue
 		var v: Vector3 = eyes[i].p - lamps[k].p; var a := atan2(v.x, v.z)
-		if absf(angle_difference(yaw, a)) < SNAP: return a
+		if absf(angle_difference(yaw, a)) < SNAP or StoryLate._flat(tw.player.global_position, stand(i)) < 1.7: return a  # đứng trên vết sáng dưới đất là tia trúng
 	return yaw
 func _off(l: Dictionary, dir: Vector3, at: Vector3) -> Vector2:  # [dọc tia, lệch ngang]
 	var v: Vector3 = (at - (l.p as Vector3)) * Vector3(1, 0, 1); var a := v.dot(dir); return Vector2(a, (v - dir * a).length())
