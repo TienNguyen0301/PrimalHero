@@ -163,9 +163,10 @@ func _last(p: Vector3, dt: float) -> bool:
 	_bow = 0.0; _still(true); e.health.immune = true; e.hidden_now = true; tw.player.combat.cancel(); e._go(Enemy.St.CHASE, 99.0); e._stagger = 0.0
 	for t in tw._tele: if t.owner_id == e.get_instance_id(): t.stop()
 	for o: Enemy in tw.enemies.duplicate(): if o != e and is_instance_valid(o) and not o.health.dead: o.health.hit(99999.0, 1.0, 1.0, false, "", "skill")
+	var s := tw.story.now(); s["word"] = "Nó chịu thua"; s["text"] = "Nó chịu thua"; s["pic"] = ["heart"]; tw.story_step.emit(s, tw.story.idx, tw.story.steps.size())
 	e.play("idle", 0.7); tw.player.health.immune = true; Audio.sfx("rua_buoc", 0.7); FxFine.of(tw).dust(e.global_position, 1.6, 14, 2.0, 1.4, 1.0, 0.45); return false
 func _yield(p: Vector3, dt: float) -> bool:  # cúi đầu: gục mõm xuống, bụi vàng bay lên, hai con chạm nhau
-	var was := _bow; _bow += dt; var k := smoothstep(0.0, 0.9, _bow) * (1.0 - smoothstep(2.3, 2.9, _bow)); e._yaw = lerp_angle(e._yaw, atan2(p.x - e.global_position.x, p.z - e.global_position.z), 1.0 - exp(-6.0 * dt)); e._model.rotation = Vector3(0.34 * k, e._yaw, 0); e._model.position.y = -0.12 * k
+	var was := _bow; _bow += dt; var k := smoothstep(0.0, 0.9, _bow) * (1.0 - smoothstep(2.3, 2.9, _bow)); e._yaw = lerp_angle(e._yaw, atan2(p.x - e.global_position.x, p.z - e.global_position.z), 1.0 - exp(-6.0 * dt)); e._model.rotation = Vector3(0.52 * k, e._yaw, 0); e._model.position.y = -0.16 * k
 	tw.story.look = (e.global_position + p) * 0.5 if _bow < 2.8 else Vector3.INF
 	if was < 1.0 and _bow >= 1.0:
 		var m := (e.global_position + p) * 0.5 + Vector3.UP * 1.2; FxFine.of(tw).flare(m, 2.8, 0.4, 1.0, Color(1.0, 0.82, 0.42)); FxFine.of(tw).motes(m, 1.8, 26, 1.4, Color(1.0, 0.86, 0.5)); Audio.sfx("jingle_mo_khoa", 1.0); Audio.buzz(50)

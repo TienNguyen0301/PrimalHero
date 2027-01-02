@@ -36,6 +36,8 @@ static func effects(w: World) -> void:  # mỗi lần mở game chỉ cần mộ
 	var sh: Array = [Site.cut_shader(), TurtleZones._glow_sh()]
 	for n: String in ["toon", "toon_fade", "ground", "rua_ground", "rua_river", "rua_pad"] + (["frost", "frost_ground", "frost_puff"] if B4x.on("story") else []): sh.append(load("res://assets/shaders/%s.gdshader" % n))
 	_keep = sh
+	if B4x.on("vfx2"): sh.append_array([FxFire.sh("min_dau"), FxFire.sh("min_dom")])
+	if B4x.on("side") and B4x.cal(): sh.append(LightVault.sh())
 	for s: Shader in sh: var m := ShaderMaterial.new(); m.shader = s; _put(bin, m)
 	_put(bin, Carry.mat()); _put(bin, Spirit.mat())
 	var pk := Pickup.new(); pk.world = w; bin.add_child(pk); pk._spr.texture = Data.icon("wood"); pk.set_process(false)
