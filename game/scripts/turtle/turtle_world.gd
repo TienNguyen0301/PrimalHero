@@ -145,6 +145,7 @@ func goal_now() -> Dictionary:
 # ---------------- dựng vùng ----------------
 func begin() -> void:  # vào game: luôn bắt đầu từ buổi sáng
 	Progress.riding = false; _make_back(); _lamp = OmniLight3D.new(); add_child(_lamp); _lamp.omni_range = 9.5; _lamp.light_color = Color("#f2e0d2"); _lamp.light_energy = 0.0; _lamp.omni_attenuation = 0.9; _lamp.visible = false
+	Story.side = {}; Story._tam = {"flags": {}}; Stance.trial = ""  # cảnh trước bị bỏ giữa chuyến phụ (chơi lại từ đầu): không mang gì sang
 	player = Player.new(); player.setup(self, "roc"); player.position = BACK + spot("mid", Vector3(0, 0, 4.6)); add_child(player); player.died.connect(_on_player_died); player.health.warded.connect(func() -> void: if perk: perk.warded()); player.health.damaged.connect(func(_n: int, _c: bool, _k: String) -> void: _hurt_at = _clock); carry = Carry.new(); carry.world = self; player._model.add_child(carry)
 	at = "back"; zone = "back"; dress_turtle()
 	var won := Tribe.prep_state() == "won"  # tắt game ngay sau khi hạ trùm: diễn lại đoạn chuyển vùng, không đánh lại

@@ -14,6 +14,7 @@ var hits: int = 0       # số lần trúng đá lăn
 var got: Array = []     # kiểu đánh lấy được trong chuyến này
 var ended: bool = false
 var _keep: Dictionary = {}
+var _of: Dictionary  # bản lưu lúc vào chuyến: đã đổi sang lượt khác thì không trả gì vào đó
 var _lanes: Array = []
 var _chest: Node3D
 var _gift: Node3D
@@ -25,7 +26,7 @@ static func build_def(run: Dictionary) -> Dictionary:  # đúng dạng bản đ�
 	var o: Dictionary = (run.map as Dictionary).duplicate(true); o["name"] = String(run.place); o["story"] = true; o["side"] = true; o["sec"] = 0; o["after"] = ""; return o
 
 func setup(t: TurtleWorld, k: String, z: TurtleZones) -> void:
-	tw = t; id = k; q = Side.def(k); name = "side"; _rng.seed = 7; _keep = {"load": Progress.s.load.duplicate(), "pick": Progress.s.pick.duplicate()}
+	tw = t; id = k; q = Side.def(k); name = "side"; _rng.seed = 7; _keep = {"load": Progress.s.load.duplicate(), "pick": Progress.s.pick.duplicate()}; _of = Progress.s
 	tw.story_done.connect(_done); var c: Dictionary = q.secret
 	_chest = z.put("env_chest", StoryDay._v(c.at), 0.0, 0.85, 0.7); StoryDay._halo(self, Color(1.0, 0.80, 0.42, 0.55), 3.2, StoryDay._v(c.at) + Vector3.UP * 0.6, false)
 	_gift = Node3D.new(); add_child(_gift); _gift.position = _at(String(q.take)); var b: Node3D = Data.model("env", "env_monolith").instantiate(); _gift.add_child(b); b.scale = Vector3.ONE * 0.5; b.position.z = -1.1; Toon.apply(b, false, 1.2)
@@ -66,7 +67,7 @@ func fail() -> void:
 	ended = true; tw.side_end({"id": id, "win": false, "time": time, "stars": 0, "got": []})
 func give_back() -> void:  # trả đúng món người chơi đang cầm trước chuyến
 	Stance.trial = ""
-	if _keep.is_empty(): return
+	if _keep.is_empty() or not is_same(_of, Progress.s): return
 	Progress.s.load = _keep.load; Progress.s.pick = _keep.pick; _keep = {}; Progress._fit(); Progress.weapons_changed.emit()
 func _exit_tree() -> void: give_back()
 

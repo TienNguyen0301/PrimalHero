@@ -39,6 +39,9 @@ func _lam() -> void:
 	# --- hạ quái không có thưởng, qua giếng thì ghi ---
 	tw.side_enter("gieng"); await _cho(1.0); var e := tw.spawn("wild_boar", tw.player.global_position + Vector3(0, 0, -3)); e.health.hit(99999, 1.0, 1.0, false); await _cho(0.5); ok(tw._pick.all(func(p: Variant) -> bool: return not p.active or p.id == "heart"), "quái trong giếng không rơi đồ, trừ tim")
 	tw.trip._learn("doi", tw.player.global_position); tw.trip._learn("nap", tw.player.global_position); tw.trip.finish(); await _cho(1.0); ok(Side.stars("gieng") == 7 and Side.has("doi") and Side.has("nap"), "qua giếng: ba sao, hai kiểu"); var t1 := _vi(); ok(t1 == t0, "qua giếng: không gỗ đá, kinh nghiệm, đồ"); await _dong()
+	# --- đang trong giếng thì chơi lại từ đầu ---
+	tw.side_enter("gieng"); await _cho(1.0); tw.trip._learn("nap", tw.player.global_position); var s0 := Progress.s; await _mo(10); ok(Story.side.is_empty() and Stance.trial == "" and tw.at == "back" and not is_same(s0, Progress.s), "nạp lại cảnh giữa chuyến: không sót gì"); ok(not Side.has("nap"), "lượt mới không có kiểu thử")
+	await _mo(9); tw.side_enter("gieng"); await _cho(1.0); tw.trip.got.append("doi"); tw.trip.got.append("nap"); tw.trip.finish(); await _cho(1.0); await _dong()
 	# --- lưu ---
 	var f: Dictionary = SaveStore.new("user://test_gieng_9.json").load_save().data as Dictionary; ok(f.rua.has("side") and int(f.rua.side.gieng.stars) == 7 and f.rua.variant.own.size() == 2 and int(f.schema_version) == 3, "xuống đĩa đủ, schema 3")
 	var xau := {"side": {"gieng": 5, "b": {"stars": 1.0, "best": 2.0, "n": 1.0}}, "variant": {"own": ["doi", 4], "on": {"sling": 3}}}; Side.clean(xau); ok(not xau.side.has("gieng") and xau.side.has("b") and xau.variant.own == ["doi"] and xau.variant.on.is_empty(), "bản lưu sai kiểu thì bỏ phần sai")
@@ -56,7 +59,7 @@ func _lam() -> void:
 		print("SUC thẻ Đà chạy %s: %s nhịp %.2f" % [the, l, Progress.weapon_cd("sling")]); var g0: float = l.goc[0]
 		ok(absf(l.doi[0] / g0 - 1.0) < 0.15 and absf(l.nap[0] / g0 - 1.0) < 0.15, "ba kiểu chơi đúng cách chênh dưới 15%%: %s" % l)
 	# --- đêm và hệ tắt ---
-	tw.begin_night(); await _cho(1.5); ok(not gate.visible, "đêm cổng lặn")
+	gate = tw.get_node("side_gate"); tw.begin_night(); await _cho(1.5); ok(not gate.visible, "đêm cổng lặn")
 	Data.b4x.on["side"] = false; Data.b4x.on["variant"] = false; ok(not Side.shown() and Stance.style() == "", "tắt công tắc là hết"); Data.b4x.on["side"] = true; Data.b4x.on["variant"] = true
 	print("test_gieng: %d test, %d hong" % [n, hong]); get_tree().quit(1 if hong else 0)
 func _suc(run: bool, the: bool) -> float:  # số viên quy về sức gốc trong 40 giây, 1.0 là đứng bắn thường
