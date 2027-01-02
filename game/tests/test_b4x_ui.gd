@@ -233,7 +233,7 @@ func _to48(root: Node, tag: String) -> void:  # nút của màn mới: cạnh ng
 		if minf(r.size.x, r.size.y) < 131.0: loi.get_or_add("vùng chạm [%s] %dx%d" % [_ten(b), r.size.x, r.size.y], tag)
 
 func _man_moi(tag: String) -> void:
-	await moi(4, {"bench": 1}); await _xong_man(); var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.4); await _xem(s, tag + " bản đồ sáng"); _to48(s, tag + " bản đồ"); _trong(s, tag); await _xong_man()
+	await moi(4, {"bench": 1}); await _xong_man(); Data.b4x.on["hud"] = false; var s := JourneyMapScreen.new(); s.mode = "view"; m._show(s); await sec(0.4); await _xem(s, tag + " bản đồ sáng"); _to48(s, tag + " bản đồ"); _trong(s, tag); await _xong_man(); Data.b4x.on["hud"] = true  # chương 1 không có màn bản đồ, tắt tầng che để vẫn soát chữ
 	await moi(2, {"bench": 1}); await _xong_man(); await sec(2.4)
 	var h := m.hud as TurtleHud; Progress.s.wallet.wood = 98888; Progress.s.wallet.stone = 98888; Story.mark("nghe_rung")
 	tw.story_step.emit({"id": "x", "type": "lure", "text": "Đứng yên ném lao thật mạnh vào tường nứt", "alt": "Hoặc đi vòng lối mòn phía nam"}, 0, 3); h.goal.age = 13.0; await sec(0.8); await _hud_xem(tag + " HUD ngày 1"); _chong(h, tag); _to48(h, tag + " HUD")
