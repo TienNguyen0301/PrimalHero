@@ -1,6 +1,18 @@
 # Bàn giao cho ChatGPT review
 
-Cập nhật 31/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/game-source`.
+Cập nhật 01/01/2027.
+
+## Mới nhất: B4X, ba ngày đầu "chơi là hiểu"
+
+- Nhánh `b4x/moc_a`, mã game cuối `e3aa524`, chỉ ở máy, **chưa push, chưa merge**. Tách từ `d5f526e`; bản 1.5 không đổi.
+- Đã làm: từ 25 lần dừng nói chuyện còn tối đa 3; mỗi cơ chế học bằng cách làm; chế độ thử không chữ, không tiếng.
+- **Đang dừng chờ chủ dự án chơi.** Ngày 4–7 chưa làm.
+- Chưa có bằng chứng người mới hiểu và thấy vui; chưa đo điện thoại; chưa duyệt âm thanh.
+- Đọc: [báo cáo](docs/b4x/BAO_CAO_MOC_A.md), [phiếu chơi](docs/b4x/CHECKLIST_CHOI_MOC_A.md), [thử với người lạ](docs/b4x/THU_KHONG_CHU.md), [asset cần làm](docs/b4x/ASSET_CAN_SAN_XUAT.md).
+
+---
+
+Phần dưới đây là B4.5, viết ngày 31/12/2026. Repo `TienNguyen0301/PrimalHero`, nhánh `checkpoint/game-source`.
 
 ## Đang ở đâu
 
