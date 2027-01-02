@@ -113,6 +113,11 @@ func _second(id: String, from: Vector3, t: Enemy, k: float) -> void:
 	var side := Vector3(cos(player._yaw_to), 0, -sin(player._yaw_to)) * 0.45; Projectile.next = {"mult": k, "twin": true}
 	if o == null: world.throw_ahead(id, from + side, player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0 + side * 2.0)
 	else: world.throw_weapon(id, from + side, o)
+func _puddle() -> void:  # Vệt độc: một vũng khói độc nhỏ ngay sau chân người đang chạy
+	var w := Progress.main_weapon(); var back := Vector3(player.velocity.x, 0, player.velocity.z).normalized()
+	var c := Cloud.new(); c.world = world; c.r = Stance.num("r"); c.left = Stance.num("life"); c.k = Progress.weapon_mult(w); c.dmg = float(Data.weapon(w).base_damage) * c.k * Stance.num("puddle"); world.add_child(c)
+	c.global_position = world.wall_stop(player.global_position, player.global_position - back * 0.9) * Vector3(1, 0, 1)
+	Juice.puddle(world, c.global_position, c.r, c.left)
 var _load: FxLoad
 func _orbit() -> void:
 	var n := Stance.orbit()
@@ -121,11 +126,14 @@ func _orbit() -> void:
 		_load = FxLoad.new(); player.add_child(_load)
 	_load.put(n)
 
+func _wait_close(id: String) -> bool:  # Xoáy quanh không bay xa: chưa con nào đủ gần thì giữ lại, khỏi quay vào chỗ trống
+	return id == Progress.main_weapon() and Stance.style() == "quy" and world.enemies_in(player.global_position, Projectile.orbit_r()).is_empty()
+
 func ready_order() -> Array:  # hồi chiêu dài đánh trước để không bị đá cuội chen mất lượt
-	var out: Array = Progress.s.equipped.filter(func(id: String) -> bool: return id != "" and float(cd.get(id, 9.0)) <= 0.0 and not Stance.holding(id, moving()) and (Stance.trial == "" or id == Progress.main_weapon()))  # đang thử kiểu đánh mới: chỉ Ná bắn cho rõ
+	var out: Array = Progress.s.equipped.filter(func(id: String) -> bool: return id != "" and float(cd.get(id, 9.0)) <= 0.0 and not Stance.holding(id, moving()) and not _wait_close(id) and (Stance.trial == "" or id == Progress.main_weapon()))  # đang thử kiểu đánh mới: chỉ Ná bắn cho rõ
 	out.sort_custom(func(a: String, b: String) -> bool: return float(Data.weapon(a).cooldown) > float(Data.weapon(b).cooldown))
 	var m := Progress.main_weapon()
-	if Stance.special(moving()) and float(cd.get(m, 9.0)) < LEAD: return out.filter(func(id: String) -> bool: return id == m)  # phát của kiểu đánh ra liền mạch, món phụ nhường một nhịp (hồi chiêu của nó vẫn chạy)
+	if Stance.special(moving()) and float(cd.get(m, 9.0)) < LEAD and not _wait_close(m): return out.filter(func(id: String) -> bool: return id == m)  # phát của kiểu đánh ra liền mạch, món phụ nhường một nhịp (hồi chiêu của nó vẫn chạy)
 	return out
 const LEAD := 0.25
 
@@ -140,6 +148,8 @@ func _release() -> void:
 	shots += 1
 	var from := player.hand_pos(); var goal := wall if wall != NO_WALL else player.global_position + Vector3(sin(player._yaw_to), 0, cos(player._yaw_to)) * 6.0
 	Projectile.next = Stance.take(id, moving()); var strong := not Projectile.next.is_empty(); var dash := Projectile.next.has("dash"); var pair := float(Projectile.next.get("pair", 0.0))
+	var mode_ := Stance.style() if id == Progress.main_weapon() else ""
+	if mode_ in Projectile.MODES: Projectile.next["mode"] = mode_
 	var mark := pair > 0.0 or Projectile.next.has("style")
 	if pair > 0.0: strong = dash; Projectile.next["mult"] = float(Projectile.next.get("mult", 1.0)) * pair
 	if t == null: world.throw_ahead(id, from, goal)
@@ -148,6 +158,7 @@ func _release() -> void:
 	Projectile.next = {}  # hết đạn trống thì không để phần thưởng rơi sang phát khác
 	Juice.shot(world, id, from, goal, strong)
 	if mark: Juice.style_shot(world, from, goal, Stance.loaded() if Stance.style() == "nap" else 1)
+	if mode_ in ["xau", "quy", "ep"]: Juice.kind_shot(world, mode_, from, goal)
 	if dash: Juice.trait_fx(world, "da_chay", player.global_position)
 	if Traits.damage_mult(world) > 1.0: Juice.trait_fx(world, "giu_leu", player.global_position)
 	player._held.fire()
@@ -200,6 +211,7 @@ func _nets(dt: float, mv: bool) -> void:  # thế đánh và các thẻ cần nh
 	Stance.step(mv, dt)
 	if Stance.style() == "nap" and not mv and Stance.loaded() > 0 and cd.get(Progress.main_weapon(), 0.0) > Stance.gap(): cd[Progress.main_weapon()] = 0.0  # vừa dừng chân là xả ngay
 	_orbit()
+	if Stance.drop(): _puddle()
 	if Stance.kind() == "run" and aiming(): Juice.ready(player, "run", Stance.k())  # không có quái thì chạy bình thường; Lao không có dấu tích
 	if Traits.on("dung_vung"):
 		_ward_cd = maxf(0.0, _ward_cd - dt); _still_t = 0.0 if mv else _still_t + dt

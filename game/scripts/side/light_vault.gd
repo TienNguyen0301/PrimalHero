@@ -105,7 +105,7 @@ func _hold(s: Dictionary, p: Vector3, dt: float) -> bool:
 		if _t < float(s.sec): return false
 		_sent = true; _queen = tw.story._spawn(String(s.last), StoryDay._v(s.last_at)); tw.rumble.emit(0.6); tw.shake(0.4); Audio.sfx("canh_bao_bo", 1.0); s["word"] = s.word2; s["text"] = s.word2; s["pic"] = s.pic2; tw.story_step.emit(s, tw.story.idx, tw.story.steps.size()); return false
 	if is_instance_valid(_queen) and not _queen.health.dead: return false
-	return not tw.enemies.any(func(e: Enemy) -> bool: return is_instance_valid(e) and not e.health.dead)
+	return not tw.enemies.any(func(e: Enemy) -> bool: return is_instance_valid(e) and not e.health.dead and StoryLate._flat(e.global_position, StoryDay._v(s.at)) < 13.0)  # con lạc lại ở phòng trước không giữ chân người chơi
 
 func tick(dt: float, p: Vector3) -> void:
 	_burn -= dt; var bite := _burn <= 0.0

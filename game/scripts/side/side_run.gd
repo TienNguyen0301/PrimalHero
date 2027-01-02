@@ -42,7 +42,10 @@ func _make_chest(z: TurtleZones) -> void:
 	_chest = z.put("env_chest", StoryDay._v(c.at), 0.0, 0.85, 0.7); StoryDay._halo(self, Color(1.0, 0.80, 0.42, 0.55), 3.2, StoryDay._v(c.at) + Vector3.UP * 0.6, false)
 func _make_gift() -> void:
 	_gift = Node3D.new(); add_child(_gift); _gift.position = _at(String(q.take)); var b: Node3D = Data.model("env", "env_monolith").instantiate(); _gift.add_child(b); b.scale = Vector3.ONE * 0.5; b.position.z = -1.1; Toon.apply(b, false, 1.2)
-	var l := FxLoad.new(); _gift.add_child(l); l.position = Vector3(0, 0.1, 0); l.put(4); l.big = 1.5; StoryDay._halo(_gift, Color(0.45, 1.0, 0.92, 0.6), 3.4, Vector3(0, 1.1, 0), false)
+	var w := Side.weapon_of(String(q.gives))
+	if w == "sling" or w == "": var l := FxLoad.new(); _gift.add_child(l); l.position = Vector3(0, 0.1, 0); l.put(4); l.big = 1.5
+	else: var m: Node3D = Data.model("weapons", String(Data.weapon(w).model)).instantiate(); _gift.add_child(m); m.position = Vector3(0, 1.3, 0); m.scale = Vector3.ONE * 1.3; Toon.apply(m, false, 1.3)
+	StoryDay._halo(_gift, Color(0.45, 1.0, 0.92, 0.6), 3.4, Vector3(0, 1.1, 0), false)
 
 func _at(step: String) -> Vector3:
 	for s: Dictionary in q.steps: if s.id == step: return StoryDay._v(s.at)
@@ -79,7 +82,7 @@ func _learn(v: String, p: Vector3) -> void:  # lấy được kiểu đánh: c�
 
 func finish() -> void:
 	if ended: return
-	ended = true; var s := 1 | (2 if (chest if q.has("secret") else act.clean) else 0) | (4 if (time <= float(q.par) if q.has("par") else hits == 0) else 0); tw.side_end({"id": id, "win": true, "time": time, "stars": s, "got": got.duplicate()})
+	ended = true; var s := 1 | (2 if (chest or String(q.secret.get("gives", "?")) in got if q.has("secret") else act.clean) else 0) | (4 if (time <= float(q.par) if q.has("par") else hits == 0) else 0); tw.side_end({"id": id, "win": true, "time": time, "stars": s, "got": got.duplicate()})
 func fail() -> void:
 	if ended: return
 	ended = true; tw.side_end({"id": id, "win": false, "time": time, "stars": 0, "got": []})

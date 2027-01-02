@@ -1,4 +1,5 @@
-import json
+import json,os
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 L=8.6
 def cliff(a,b,h=2.6,t=2.0): return {"type":"cliff","a":a,"b":b,"h":h,"t":t}
 def cua(z,i): return [cliff([-L,z],[-2.7,z],2.2,1.6), cliff([2.7,z],[L,z],2.2,1.6), {"type":"gate","id":i,"a":[-2.9,z],"b":[2.9,z]}]
@@ -24,4 +25,4 @@ ham={"id":"ham","name":"Hầm Pha Lê","from":14,"place":"Hầm Pha Lê","start"
   "san":{"main":main,"side":[[[0,16.8],[8,16.8],[13.4,16.8]],[[-6.2,20.6],[0,18]]],"dat":{"g1":"#2b4150","g2":"#35505f","d1":"#56697a","d2":"#66798a","r1":"#7c8e9c","r2":"#90a3b0"},
    "patches":[[0,33,5.6],[0,15,6.0],[0,-12,7.0],[13,16.8,3.2],[0,-25.6,3.0]],"giu":[[0,37,8.5],[0,30,8.5],[0,18,9],[0,8,9],[13,16.8,4.4],[0,-5,8.5],[0,-13,9],[0,-20,8.5],[0,-26,4]],
    "xe":[],"gian":[],"reu":"#4f8f88","cay":0.3,"xa":40,"bui_bay":"#9ff5ea"}}}
-f='/home/tiennh/lam_viec/ph_b4x/tien/game/data/side.json'; d=json.load(open(f)); d["runs"]["ham"]=ham; json.dump(d,open(f,'w'),ensure_ascii=False,indent=1)
+f=ROOT+'/game/data/side.json'; d=json.load(open(f)); d["runs"]["ham"]=ham; json.dump(d,open(f,'w'),ensure_ascii=False,indent=1)

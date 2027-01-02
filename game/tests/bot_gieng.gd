@@ -5,6 +5,7 @@ var _vao := false
 var _chuyen := 0
 var _g0 := 0.0
 var _mau := 9999
+var _soi_t := -1
 func _ready() -> void:
 	super(); tw.side_over.connect(func(r: Dictionary) -> void:
 		_chuyen += 1; print("GIENG chuyen %d: %s %.0f giây, sao %d%d%d, máu thấp nhất %d/%d, lấy %s, lưu %s" % [_chuyen, "QUA" if r.win else "GỤC", r.time, int(r.stars) & 1, (int(r.stars) >> 1) & 1, (int(r.stars) >> 2) & 1, _mau, tw.player.health.max_hp, r.got, Side.rec("gieng")]); _vao = false; _mau = 9999
@@ -14,6 +15,9 @@ func _process(d: float) -> void:
 	super(d)
 	if tw == null or not is_instance_valid(tw) or tw.player == null or finished: return
 	if tw.trip:
+		if a.has("soi") and int(t) != _soi_t and int(t) % 5 == 0:
+			_soi_t = int(t)
+			for e: Enemy in tw.enemies: print("SOI chua ", e.kind, " st=", e.state, " hp=", e.health.hp, "/", e.health.max_hp, " rock=", e.rock, " vt=", e.global_position.snapped(Vector3.ONE * 0.1), " an=", e.hidden_now, " ng=", tw.player.global_position.snapped(Vector3.ONE * 0.1))
 		_mau = mini(_mau, tw.player.health.hp)
 		if a.has("luoi") and not _in and tw.story.idx == 1 and t - _g0 > 8.0: _in = true; _luoi()
 		if t - _g0 > 420.0: print("QUA 420 GIAY o buoc ", tw.story.now().get("id", "")); print("KET THUC HONG"); finished = true; get_tree().quit(1)

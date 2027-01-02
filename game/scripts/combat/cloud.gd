@@ -7,6 +7,8 @@ var r: float = 2.0
 var left: float = 4.0
 var gas: String = "poison"
 var k: float = 1.0  # lực ngấm của nguồn thả ra
+var dmg: float = 0.0  # vũng Vệt độc còn cắn trực tiếp mỗi nửa giây; nhiều vũng chồng nhau vẫn chỉ một nhịp
+const BITE := 30  # khung vật lý giữa hai lần cắn
 var _t: float = 0.0
 var _p: float = 0.0
 const DECAL := """shader_type spatial; render_mode unshaded, shadows_disabled, cull_disabled, depth_draw_never;
@@ -39,6 +41,7 @@ func _physics_process(dt: float) -> void:
 	if _t <= 0.0:
 		_t = 0.25
 		for e in world.enemies_in(global_position, r): _soak(e)
+	if dmg > 0.0: _bite()
 	if _p <= 0.0 and _min: _p = 0.11 / maxf(0.7, r * 0.5); _khi()
 	elif _p <= 0.0:
 		_p = 0.16; var a := randf() * TAU; var q := global_position + Vector3(cos(a), 0, sin(a)) * r * sqrt(randf()); world.vfx.line(q + Vector3.UP * 0.2, Vector3.UP * randf_range(1.0, 2.0), 0.26, 0.24, 0.7, GAS[gas][3])
@@ -52,5 +55,10 @@ func _khi() -> void:  # khí, tàn bốc lên từ cả vùng, thưa dần khi s
 			if randf() < 0.35: f.crown(q, 0.42, 0.45, 1.5, 0.75, FxElem.LUA)
 		"steam": f.dust(q, 0.1, 1, 0.3, r * 0.46, 1.2, 0.58, 0.0, FxElem.SUONG, 0.9)
 		_: f.dust(q, 0.1, 1, 0.25, r * 0.48, 1.5, 0.60, 0.0, Color("#9cc748"), 0.40); f.embers(q, 0.3, 1, 1.3, FxElem.DOC, 0.40, 0.080)
+func _bite() -> void:
+	var now := Engine.get_physics_frames()
+	for e in world.enemies_in(global_position, r):
+		if now - int(e.get_meta("vet_t", -BITE)) < BITE: continue
+		e.set_meta("vet_t", now); e.health.hit(dmg, Traits.damage_mult(world), 1.0, false, "", "burn")
 func _soak(e: Enemy) -> void:
 	for q: String in GAS[gas][0]: e.health.status.apply(q, k)

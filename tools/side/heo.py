@@ -1,4 +1,5 @@
-import json
+import json,os
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 W=11.5; I=4.4
 def cliff(a,b,h=2.6,t=2.0): return {"type":"cliff","a":a,"b":b,"h":h,"t":t}
 def gate(i,x0,x1,z): return {"type":"gate","id":i,"a":[x0,z],"b":[x1,z]}
@@ -32,7 +33,7 @@ heo={"id":"heo","name":"Heo Đá Già","from":13,"need":"boar","ride":"boar","bo
   "san":{"main":trail,"side":[ring],"dat":{"g1":"#5d6238","g2":"#6c7040","d1":"#80683f","d2":"#94794c","r1":"#94805f","r2":"#a8946f"},
    "patches":[[0,3,8.0],[6.5,35,3.6],[-7,30,3.8],[7,21,3.8],[0,-26,4.2],[-7.9,-16,3.4],[7.9,-16,3.4]],"giu":[[-8,17,4.5],[0,40,8],[6.5,35,5],[-7,30,5],[0,25.6,8],[7,20,5],[0,17,7],[0,3,11],[-7.9,-9,4.4],[-7.9,-18,4.4],[-7.9,-26,4.4],[0,-26.3,6],[7.9,-26,4.4],[7.9,-18,4.4],[7.9,-9,4.4]],
    "xe":[],"gian":[],"reu":"#8a8a48","cay":0.45,"xa":40,"bui_bay":"#f0dca0"}}}
-f='/home/tiennh/lam_viec/ph_b4x/tien/game/data/side.json'; d=json.load(open(f)); d["runs"]["heo"]=heo; json.dump(d,open(f,'w'),ensure_ascii=False,indent=1)
-f='/home/tiennh/lam_viec/ph_b4x/tien/game/data/enemies.json'; s=open(f).read(); e=json.loads(s)
+f=ROOT+'/game/data/side.json'; d=json.load(open(f)); d["runs"]["heo"]=heo; json.dump(d,open(f,'w'),ensure_ascii=False,indent=1)
+f=ROOT+'/game/data/enemies.json'; s=open(f).read(); e=json.loads(s)
 e["items"]["old_boar"]={"name":"Heo Đá Già","hp":3600,"armor":10,"attack":24,"speed":2.6,"ai":"charge","range":9.0,"windup":0.9,"recover":1.6,"charge_speed":12.5,"charge_len":12.0,"charge_w":2.2,"radius":1.05,"bar":3.5,"mid":1.3,"scale":1.75,"loot":"elite","elite":True,"model":"mount_boar"}
 json.dump(e,open(f,'w'),ensure_ascii=False,indent=1)

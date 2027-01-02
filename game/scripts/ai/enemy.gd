@@ -475,6 +475,7 @@ func _on_died() -> void:
 		_fx.visible = false
 	play("death"); world.on_enemy_died(self); Juice.death(self)
 	if B4x.on("traits"): Traits.on_death(self)
+	if B4x.on("variant"): Side.on_death(self)
 
 func _status_fx() -> void:
 	_tick = (_tick + 1) % 6
